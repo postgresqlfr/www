@@ -147,3 +147,6 @@ pymdownx.tabbed.combine_header_slug = true
 pymdownx.tasklist.custom_checkbox = true
 pymdownx.tilde = {}
 toc.toc_depth = 0
+
+# Blog: posts in src/blog/posts (migrated from blog.postgresql.fr, see design/blog.md)
+[project.plugins.blog]
