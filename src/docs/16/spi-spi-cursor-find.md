@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>SPI_cursor_find</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="spi-spi-cursor-parse-open.html" title="SPI_cursor_parse_open" /><link rel="next" href="spi-spi-cursor-fetch.html" title="SPI_cursor_fetch" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="spi.html">Interface de programmation serveur</a></span> » <span class="breadcrumb-link"><a href="spi-interface.html">Fonctions d'interface</a></span> » <span class="breadcrumb-node">SPI_cursor_find</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="spi-spi-cursor-parse-open.html" title="SPI_cursor_parse_open">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="spi-interface.html" title="47.1. Fonctions d'interface">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="spi-spi-cursor-fetch.html" title="SPI_cursor_fetch">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">SPI_cursor_parse_open </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> SPI_cursor_fetch</td></tr></table></div><div class="refentry" id="SPI-SPI-CURSOR-FIND"><div class="titlepage"></div><a id="id-1.8.12.8.23.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">SPI_cursor_find</span></h2><p>SPI_cursor_find — recherche un curseur existant par nom</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">Portal SPI_cursor_find(const char * <em class="parameter"><code>name</code></em>)</pre></div><div class="refsect1" id="id-1.8.12.8.23.5"><h2>Description</h2><p>
+   <code class="function">SPI_cursor_find</code> recherche un portail par nom.
+   Ceci est principalement utile pour résoudre un nom de curseur renvoyé
+   en tant que texte par une autre fonction.
+  </p></div><div class="refsect1" id="id-1.8.12.8.23.6"><h2>Arguments</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">const char * <em class="parameter"><code>name</code></em></code></span></dt><dd><p>
+      nom du portail
+     </p></dd></dl></div></div><div class="refsect1" id="id-1.8.12.8.23.7"><h2>Valeur de retour</h2><p>
+   Pointeur vers le portail portant le nom spécifié ou
+   <code class="symbol">NULL</code> si aucun n'a été trouvé
+  </p></div><div class="refsect1" id="id-1.8.12.8.23.8"><h2>Notes</h2><p>
+   Attention, cette fonction peut renvoyer un objet <code class="type">Portal</code> qui
+   n'a pas de propriétés identiques aux curseurs ; par exemple, elle
+   pourrait ne pas renvoyer de lignes. Si vous lui passez simplement un
+   pointeur <code class="type">Portal</code> vers d'autres fonctions SPI, elles peuvent
+   se défendre de tels cas mais une attention est nécessaire lors d'une
+   inspection directe du <code class="type">Portal</code>.
+  </p></div></div></div></body></html>

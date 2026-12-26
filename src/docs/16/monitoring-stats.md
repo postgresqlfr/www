@@ -1,0 +1,2985 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>28.2. Le système de statistiques cumulatives</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="monitoring-ps.html" title="28.1. Outils Unix standard" /><link rel="next" href="monitoring-locks.html" title="28.3. Visualiser les verrous" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="monitoring.html">Superviser l'activité de la base de données</a></span> » <span class="breadcrumb-node">Le système de statistiques cumulatives</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="monitoring-ps.html" title="28.1. Outils Unix standard">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="monitoring.html" title="Chapitre 28. Superviser l'activité de la base de données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="monitoring-locks.html" title="28.3. Visualiser les verrous">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">28.1. Outils Unix standard </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 28.3. Visualiser les verrous</td></tr></table></div><div class="sect1" id="MONITORING-STATS"><div class="titlepage"><div><div><h2 class="title" style="clear: both">28.2. Le système de statistiques cumulatives <a href="#MONITORING-STATS" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-STATS-SETUP">28.2.1. Configuration de la récupération de statistiques</a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-STATS-VIEWS">28.2.2. Visualiser les statistiques</a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-ACTIVITY-VIEW">28.2.3. <code class="structname">pg_stat_activity</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-REPLICATION-VIEW">28.2.4. <code class="structname">pg_stat_replication</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-REPLICATION-SLOTS-VIEW">28.2.5. <code class="structname">pg_stat_replication_slots</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-WAL-RECEIVER-VIEW">28.2.6. <code class="structname">pg_stat_wal_receiver</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-RECOVERY-PREFETCH">28.2.7. <code class="structname">pg_stat_recovery_prefetch</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-SUBSCRIPTION">28.2.8. <code class="structname">pg_stat_subscription</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-SUBSCRIPTION-STATS">28.2.9. <code class="structname">pg_stat_subscription_stats</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-SSL-VIEW">28.2.10. <code class="structname">pg_stat_ssl</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-GSSAPI-VIEW">28.2.11. <code class="structname">pg_stat_gssapi</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-ARCHIVER-VIEW">28.2.12. <code class="structname">pg_stat_archiver</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-IO-VIEW">28.2.13. <code class="structname">pg_stat_io</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-BGWRITER-VIEW">28.2.14. <code class="structname">pg_stat_bgwriter</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-WAL-VIEW">28.2.15. <code class="structname">pg_stat_wal</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-DATABASE-VIEW">28.2.16. <code class="structname">pg_stat_database</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-DATABASE-CONFLICTS-VIEW">28.2.17. <code class="structname">pg_stat_database_conflicts</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-ALL-TABLES-VIEW">28.2.18. <code class="structname">pg_stat_all_tables</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-ALL-INDEXES-VIEW">28.2.19. <code class="structname">pg_stat_all_indexes</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STATIO-ALL-TABLES-VIEW">28.2.20. <code class="structname">pg_statio_all_tables</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STATIO-ALL-INDEXES-VIEW">28.2.21. <code class="structname">pg_statio_all_indexes</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STATIO-ALL-SEQUENCES-VIEW">28.2.22. <code class="structname">pg_statio_all_sequences</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-USER-FUNCTIONS-VIEW">28.2.23. <code class="structname">pg_stat_user_functions</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-SLRU-VIEW">28.2.24. <code class="structname">pg_stat_slru</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-STATS-FUNCTIONS">28.2.25. Fonctions statistiques</a></span></dt></dl></div><a id="id-1.6.15.7.2" class="indexterm"></a><p>
+   Le <em class="firstterm">système de statistiques cumulatives</em> de
+   <span class="productname">PostgreSQL</span> récupère et fournit des informations
+   sur l'activité du serveur. Actuellement, l'accès aux tables et index est
+   comptabilisé en terme d'accès aux lignes et aux blocs. Le nombre total de
+   lignes de chaque table et les informations sur les opérations de nettoyage
+   et de calcul de statistiques sont aussi récupérées pour chaque table. Si
+   activé, les appels aux fonctions des utilisateurs et le temps total passé
+   dans chacune sont aussi comptabilisés.
+  </p><p>
+   <span class="productname">PostgreSQL</span> est également capable de
+   renvoyer des informations dynamiques en temps réel sur ce qu'il se passe exactement
+   dans le système, comme la commande exacte en cours
+   d'exécution par d'autres processus serveur et les autres
+   connexions qui existent dans le système. Cette fonctionnalité est indépendante
+   du système de statistiques cumulatives.
+  </p><div class="sect2" id="MONITORING-STATS-SETUP"><div class="titlepage"><div><div><h3 class="title">28.2.1. Configuration de la récupération de statistiques <a href="#MONITORING-STATS-SETUP" class="id_link">#</a></h3></div></div></div><p>
+    Comme la récupération de statistiques ajoute un temps supplémentaire à
+    l'exécution de la requête, le système peut être configuré pour récupérer ou
+    non des informations. Ceci est contrôlé par les paramètres de configuration
+    qui sont normalement initialisés dans <code class="filename">postgresql.conf</code> (voir
+    <a class="xref" href="runtime-config.html" title="Chapitre 20. Configuration du serveur">Chapitre 20</a> pour plus de détails sur leur
+    initialisation).
+   </p><p>
+    Le paramètre <a class="xref" href="runtime-config-statistics.html#GUC-TRACK-ACTIVITIES">track_activities</a> active la collecte
+    d'informations sur la commande en cours d'exécution pour n'importe quel
+    processus serveur.
+   </p><p>
+    Le paramètre <a class="xref" href="runtime-config-statistics.html#GUC-TRACK-COUNTS">track_counts</a> contrôle si les statistiques
+    cumulatives sont récupérées pour les accès aux tables et index.
+   </p><p>
+    Le paramètre <a class="xref" href="runtime-config-statistics.html#GUC-TRACK-FUNCTIONS">track_functions</a> active le calcul de
+    statistiques sur l'utilisation des fonctions définies par l'utilisateur.
+   </p><p>
+    Le paramètre <a class="xref" href="runtime-config-statistics.html#GUC-TRACK-IO-TIMING">track_io_timing</a> active la collecte
+    des temps de lecture, d'écriture, d'extension et de synchronisation des
+    blocs.
+   </p><p>
+   Le paramètre <a class="xref" href="runtime-config-statistics.html#GUC-TRACK-WAL-IO-TIMING">track_wal_io_timing</a> active la collecte des
+   temps d'écriture et de synchronisation des journaux de transactions.
+  </p><p>
+    Normalement, ces paramètres sont configurés dans
+    <code class="filename">postgresql.conf</code> de façon à ce qu'ils s'appliquent à tous les
+    processus serveur, mais il est possible de les activer/désactiver sur des
+    sessions individuelles en utilisant la commande <a class="xref" href="sql-set.html" title="SET"><span class="refentrytitle">SET</span></a> (pour empêcher les utilisateurs
+    ordinaires de cacher leur activité à l'administrateur, seuls les
+    superutilisateurs sont autorisés à modifier ces paramètres avec
+    <code class="command">SET</code>).
+   </p><p>
+    Les statistiques cumulatives sont placées en mémoire partagée. Chaque
+    processus  <span class="productname">PostgreSQL</span> récupère les statistiques
+    localement, puis met à jour les données partagées à des intervalles
+    adéquats. Quand un serveur, y compris un secondaire physique, s'arrête
+    proprement, une copie permanente des données statistiques est enregistrée
+    dans le sous-répertoire <code class="filename">pg_stat</code>, pour que les
+    statistiques survivent aux redémarrages du serveur. Par contre, en cas de
+    démarrage après un arrêt sale (autrement dit, après un arrêt immédiat, un
+    crash du serveur, un démarrage suite à la restauration d'une sauvegarde de
+    base), tous les compteurs statistiques sont réinitialisés.
+   </p></div><div class="sect2" id="MONITORING-STATS-VIEWS"><div class="titlepage"><div><div><h3 class="title">28.2.2. Visualiser les statistiques <a href="#MONITORING-STATS-VIEWS" class="id_link">#</a></h3></div></div></div><p>
+    Plusieurs vues prédéfinies, listées à <a class="xref" href="monitoring-stats.html#MONITORING-STATS-DYNAMIC-VIEWS-TABLE" title="Tableau 28.1. Vues statistiques dynamiques">Tableau 28.1</a>, sont disponibles pour
+    montrer l'état courant du système. Il existe aussi plusieurs autres
+    vues, listées à <a class="xref" href="monitoring-stats.html#MONITORING-STATS-VIEWS-TABLE" title="Tableau 28.2. Vues sur les statistiques récupérées">Tableau 28.2</a>,
+    qui montrent les statistiques accumulées.
+    De manière alternative, il est possible de
+    créer des vues personnalisées qui utilisent les
+    fonctions statistiques sous-jacentes, comme discuté à <a class="xref" href="monitoring-stats.html#MONITORING-STATS-FUNCTIONS" title="28.2.25. Fonctions statistiques">Section 28.2.25</a>.
+   </p><p>
+    Lors de l'utilisation des vues et fonctions des statistiques cumulatives
+    pour superviser les données collectées, il est important de savoir que
+    l'information n'est pas mise à jour instantanément. Chaque processus serveur
+    individuel vide les statistiques accumulées en mémoire partagée avant d'être
+    de nouveau en attente, mais cela n'arrive pas plus fréquemment qu'une fois
+    toutes les <code class="varname">PGSTAT_MIN_INTERVAL</code> millisecondes (1 seconde
+    sauf si cette constante est modifiée avant la compilation du serveur) ;
+    donc une requête ou une transaction toujours en cours n'affecte pas les
+    totaux affichés et l'information est de ce fait en retard par rapport à
+    l'activité en cours. Néanmoins, l'information de la requête en cours
+    récupérée par <code class="varname">track_activities</code> est toujours à jour.
+   </p><p>
+    Un autre point important est que, lorsqu'un processus serveur se voit
+    demander d'afficher une des statistiques accumulées, les valeurs accédées
+    sont mises en cache jusqu'à la fin de la transaction courante dans la
+    configuration par défaut. Donc les statistiques afficheront une information
+    statique tout au long de la vue de la transaction. De façon similaire,
+    l'information sur les requêtes en cours de toutes les sessions est
+    récupérée quand cette information est demandée pour la première fois à
+    l'intérieur d'une transaction, et la même information sera affichée tout au
+    long de la transaction. Ceci est une fonctionnalité, et non pas un bug, car
+    cela vous permet de réaliser plusieurs requêtes sur les statistiques et de
+    corréler les résultats sans vous soucier que les nombres changent entre
+    temps. Lors de l'analyse interactive des statistiques ou avec des requêtes
+    coûteuses, le delta du temps entre les accès aux statistiques individuelles
+    peut amener à des valeurs fausses significativement dans les statistiques
+    en cache. Pour minimiser cela, <code class="varname">stats_fetch_consistency</code>
+    peut être configuré à <code class="literal">snapshot</code>, au prix d'une
+    utilisation mémoire accrue pour meetre en cache des données statistiques
+    inutiles. Par contre, s'il est connu que les statistiques ne sont accédées
+    qu'une seule fois, mettre en cache les statistiques accédées n'est pas
+    nécessaire et peut être évité en configurant
+    <code class="varname">stats_fetch_consistency</code> à <code class="literal">none</code>. Vous
+    pouvez exécuter <code class="function">pg_stat_clear_snapshot()</code> pour annuler
+    l'image des statistiques de la transaction en cours ou les valeurs en
+    cache, si applicable. La prochaine utilisation des informations
+    statistiques causera (en mode snapshot) la construction d'un nouveau
+    snapshot ou (en mode cache) la mise en cache des statistiques accédées.
+   </p><p>
+    Une transaction peut aussi voir ses propres statistiques (pas encore vidées
+    dans les statistiques en mémoire partagée) dans les vues
+    <code class="structname">pg_stat_xact_all_tables</code>,
+    <code class="structname">pg_stat_xact_sys_tables</code>,
+    <code class="structname">pg_stat_xact_user_tables</code> et
+    <code class="structname">pg_stat_xact_user_functions</code>. Ces nombres
+    n'agissent pas comme indiqués ci-dessus ; ils sont au contraire mis à
+    jour en continue tout au long de la transaction.
+   </p><p>
+    Certaines des informations des vues statistiques dynamiques montrées dans
+    <a class="xref" href="monitoring-stats.html#MONITORING-STATS-DYNAMIC-VIEWS-TABLE" title="Tableau 28.1. Vues statistiques dynamiques">Tableau 28.1</a> sont à accès
+    restreint. Les utilisateurs ordinaires peuvent seulement voir toutes les
+    informations sur leur propres sessions (les sessions appartenant à un rôle
+    dont ils sont membres). Les lignes des autres sessions auront de nombreuses
+    colonnes à NULL. Notez néanmoins que l'existence d'une session et ses
+    propriétés générales, tel que l'utilisateur et la base de données, sont
+    visibles à tous les utilisateurs. Les superutilisateurs et les rôles
+    disposant des droits du
+    rôle interne <code class="literal">pg_read_all_stats</code> (voir aussi <a class="xref" href="predefined-roles.html" title="22.5. Rôles prédéfinis">Section 22.5</a>) peuvent accéder à toutes les informations sur
+    les sessions.
+   </p><div class="table" id="MONITORING-STATS-DYNAMIC-VIEWS-TABLE"><p class="title"><strong>Tableau 28.1. Vues statistiques dynamiques</strong></p><div class="table-contents"><table class="table" summary="Vues statistiques dynamiques" border="1"><colgroup><col /><col /></colgroup><thead><tr><th>Nom de la vue</th><th>Description</th></tr></thead><tbody><tr><td>
+        <code class="structname">pg_stat_activity</code>
+        <a id="id-1.6.15.7.6.7.2.4.1.1.2" class="indexterm"></a>
+       </td><td>
+        Une ligne par processus serveur, montrant les informations
+        liées à l'activité courante du processus, comme l'état et la
+        requête en cours. Voir <a class="link" href="monitoring-stats.html#MONITORING-PG-STAT-ACTIVITY-VIEW" title="28.2.3. pg_stat_activity">
+         <code class="structname">pg_stat_activity</code></a>
+        pour plus de détails.
+       </td></tr><tr><td><code class="structname">pg_stat_replication</code><a id="id-1.6.15.7.6.7.2.4.2.1.2" class="indexterm"></a></td><td>Une ligne par processus d'envoi de WAL, montrant les
+        statistiques sur la réplication vers le serveur standby connecté
+        au processus.
+        Voir <a class="link" href="monitoring-stats.html#MONITORING-PG-STAT-REPLICATION-VIEW" title="28.2.4. pg_stat_replication">
+         <code class="structname">pg_stat_replication</code></a> pour les détails.
+       </td></tr><tr><td><code class="structname">pg_stat_wal_receiver</code><a id="id-1.6.15.7.6.7.2.4.3.1.2" class="indexterm"></a></td><td>Seulement une ligne, affichant des statistiques sur le récepteur
+        WAL à partir du serveur ayant ce récepteur. Voir <a class="link" href="monitoring-stats.html#MONITORING-PG-STAT-WAL-RECEIVER-VIEW" title="28.2.6. pg_stat_wal_receiver">
+         <code class="structname">pg_stat_wal_receiver</code></a> pour les détails.
+       </td></tr><tr><td><code class="structname">pg_stat_recovery_prefetch</code><a id="id-1.6.15.7.6.7.2.4.4.1.2" class="indexterm"></a></td><td>Only one row, showing statistics about blocks prefetched during recovery.
+        See <a class="link" href="monitoring-stats.html#MONITORING-PG-STAT-RECOVERY-PREFETCH" title="28.2.7. pg_stat_recovery_prefetch">
+        <code class="structname">pg_stat_recovery_prefetch</code></a> for details.
+       </td></tr><tr><td><code class="structname">pg_stat_subscription</code><a id="id-1.6.15.7.6.7.2.4.5.1.2" class="indexterm"></a></td><td>Au moins une ligne par souscription, affichant des informations
+        sur les processus workers de souscription. Voir <a class="link" href="monitoring-stats.html#MONITORING-PG-STAT-SUBSCRIPTION" title="28.2.8. pg_stat_subscription">
+         <code class="structname">pg_stat_subscription</code></a> pour plus de détails.
+       </td></tr><tr><td><code class="structname">pg_stat_ssl</code><a id="id-1.6.15.7.6.7.2.4.6.1.2" class="indexterm"></a></td><td>Une ligne par connexion (régulière et de réplication),
+        montrant des informations sur le chiffrement SSL utilisé pour
+        ces connexions.
+        Voir <a class="link" href="monitoring-stats.html#MONITORING-PG-STAT-SSL-VIEW" title="28.2.10. pg_stat_ssl">
+         <code class="structname">pg_stat_ssl</code></a> pour les détails.
+       </td></tr><tr><td><code class="structname">pg_stat_gssapi</code><a id="id-1.6.15.7.6.7.2.4.7.1.2" class="indexterm"></a></td><td>Une ligne par connexion (standard et réplication), montrant des
+        informations sur l'authentification et le chiffrement GSSAPI utilisés
+        sur cette connexion. Voir <a class="link" href="monitoring-stats.html#MONITORING-PG-STAT-GSSAPI-VIEW" title="28.2.11. pg_stat_gssapi">
+         <code class="structname">pg_stat_gssapi</code></a> pour
+        les détails.
+       </td></tr><tr><td><code class="structname">pg_stat_progress_analyze</code><a id="id-1.6.15.7.6.7.2.4.8.1.2" class="indexterm"></a></td><td>Une ligne pour chaque connexion (incluant celles des processus
+        <span class="foreignphrase"><em class="foreignphrase">autovacuum worker</em></span>) exécutant un
+        <code class="command">ANALYZE</code>, pour indiquer le progrès actuel.
+        Voir <a class="xref" href="progress-reporting.html#ANALYZE-PROGRESS-REPORTING" title="28.4.1. Rapporter la progression d'ANALYZE">Section 28.4.1</a>.
+       </td></tr><tr><td><code class="structname">pg_stat_progress_create_index</code><a id="id-1.6.15.7.6.7.2.4.9.1.2" class="indexterm"></a></td><td>Une ligne pour chaque processus serveur exécutant un <code class="command">CREATE
+         INDEX</code> ou un <code class="command">REINDEX</code>, affichant la
+        progression actuelle. Voir
+        <a class="xref" href="progress-reporting.html#CREATE-INDEX-PROGRESS-REPORTING" title="28.4.4. Rapporter la progression du CREATE INDEX">Section 28.4.4</a>.
+       </td></tr><tr><td><code class="structname">pg_stat_progress_vacuum</code><a id="id-1.6.15.7.6.7.2.4.10.1.2" class="indexterm"></a></td><td>Une ligne pour chaque processus (incluant les processus
+        autovacuum worker) exécutant un <code class="command">VACUUM</code>, affichant le
+        progrès en cours. Voir <a class="xref" href="progress-reporting.html#VACUUM-PROGRESS-REPORTING" title="28.4.5. Rapporter la progression du VACUUM">Section 28.4.5</a>.</td></tr><tr><td><code class="structname">pg_stat_progress_cluster</code><a id="id-1.6.15.7.6.7.2.4.11.1.2" class="indexterm"></a></td><td>Une ligne pour chaque processus serveur exécutant
+        <code class="command">CLUSTER</code> ou <code class="command">VACUUM FULL</code>, affichant
+        le progrès en cours.
+        Voir <a class="xref" href="progress-reporting.html#CLUSTER-PROGRESS-REPORTING" title="28.4.2. Rapporter la progression de CLUSTER">Section 28.4.2</a>.
+       </td></tr><tr><td><code class="structname">pg_stat_progress_basebackup</code><a id="id-1.6.15.7.6.7.2.4.12.1.2" class="indexterm"></a></td><td>Une ligne pour chaque processus walsender envoyant une sauvegarde de base,
+        en affichant le progrès actuel.
+        Voir <a class="xref" href="progress-reporting.html#BASEBACKUP-PROGRESS-REPORTING" title="28.4.6. Rapporter la progression de la sauvegarde de base">Section 28.4.6</a>.
+       </td></tr><tr><td><code class="structname">pg_stat_progress_copy</code><a id="id-1.6.15.7.6.7.2.4.13.1.2" class="indexterm"></a></td><td>Une ligne pour chaque processus en cours d'exécution de
+       <code class="command">COPY</code>, affichant le progrès actuel.
+       Voir <a class="xref" href="progress-reporting.html#COPY-PROGRESS-REPORTING" title="28.4.3. Rapporter la progression de COPY">Section 28.4.3</a>.
+      </td></tr></tbody></table></div></div><br class="table-break" /><div class="table" id="MONITORING-STATS-VIEWS-TABLE"><p class="title"><strong>Tableau 28.2. Vues sur les statistiques récupérées</strong></p><div class="table-contents"><table class="table" summary="Vues sur les statistiques récupérées" border="1"><colgroup><col /><col /></colgroup><thead><tr><th>Nom de la vue</th><th>Description</th></tr></thead><tbody><tr><td><code class="structname">pg_stat_archiver</code><a id="id-1.6.15.7.6.8.2.2.1.1.2" class="indexterm"></a></td><td>Une seule ligne, montrant les statistiques sur l'activité du
+        processus d'archivage des journaux de transactions. Voir <a class="link" href="monitoring-stats.html#MONITORING-PG-STAT-ARCHIVER-VIEW" title="28.2.12. pg_stat_archiver">
+         <code class="structname">pg_stat_archiver</code></a> pour les détails.
+       </td></tr><tr><td><code class="structname">pg_stat_bgwriter</code><a id="id-1.6.15.7.6.8.2.2.2.1.2" class="indexterm"></a></td><td>Une seule ligne, montrant les statistiques
+        d'activité du processus d'écriture d'arrière-plan.
+        Voir <a class="link" href="monitoring-stats.html#MONITORING-PG-STAT-BGWRITER-VIEW" title="28.2.14. pg_stat_bgwriter">
+         <code class="structname">pg_stat_bgwriter</code></a> pour plus de détails.
+       </td></tr><tr><td><code class="structname">pg_stat_database</code><a id="id-1.6.15.7.6.8.2.2.3.1.2" class="indexterm"></a></td><td>Une ligne par base de données, montrant les statistiques
+        globales des bases. Voir <a class="link" href="monitoring-stats.html#MONITORING-PG-STAT-DATABASE-VIEW" title="28.2.16. pg_stat_database">
+         <code class="structname">pg_stat_database</code></a>
+        pour plus de détails.
+       </td></tr><tr><td><code class="structname">pg_stat_database_conflicts</code><a id="id-1.6.15.7.6.8.2.2.4.1.2" class="indexterm"></a></td><td>
+        Une ligne par base de données, montrant les statistiques au
+        niveau de la base concernant les requêtes annulées à cause de
+        conflits avec les serveurs standby en restauration.
+        Voir <a class="link" href="monitoring-stats.html#MONITORING-PG-STAT-DATABASE-CONFLICTS-VIEW" title="28.2.17. pg_stat_database_conflicts">
+         <code class="structname">pg_stat_database_conflicts</code></a> pour plus de détails.
+       </td></tr><tr><td><code class="structname">pg_stat_io</code><a id="id-1.6.15.7.6.8.2.2.5.1.2" class="indexterm"></a></td><td>
+       Une ligne pour chaque combinaison de type de processus, contexte et objet
+       cible contenant des statistiques disques sur l'instance. Voir
+       <a class="link" href="monitoring-stats.html#MONITORING-PG-STAT-IO-VIEW" title="28.2.13. pg_stat_io">
+       <code class="structname">pg_stat_io</code></a> pour plus de détails.
+     </td></tr><tr><td><code class="structname">pg_stat_replication_slots</code><a id="id-1.6.15.7.6.8.2.2.6.1.2" class="indexterm"></a></td><td>Une ligne par slot de réplication, affichant des statistiques sur
+      l'utilisation des slots de réplication. Voir
+       <a class="link" href="monitoring-stats.html#MONITORING-PG-STAT-REPLICATION-SLOTS-VIEW" title="28.2.5. pg_stat_replication_slots">
+       <code class="structname">pg_stat_replication_slots</code></a> pour plus de
+       détails.
+      </td></tr><tr><td><code class="structname">pg_stat_slru</code><a id="id-1.6.15.7.6.8.2.2.7.1.2" class="indexterm"></a></td><td>Une ligne par SLRU, affichant les statistiques des opérations. Voir
+       <a class="link" href="monitoring-stats.html#MONITORING-PG-STAT-SLRU-VIEW" title="28.2.24. pg_stat_slru">
+       <code class="structname">pg_stat_slru</code></a> pour plus de détails.
+      </td></tr><tr><td><code class="structname">pg_stat_subscription_stats</code><a id="id-1.6.15.7.6.8.2.2.8.1.2" class="indexterm"></a></td><td>Une ligne par souscription, affichant des statistiques sur les
+      erreurs.
+      Voir <a class="link" href="monitoring-stats.html#MONITORING-PG-STAT-SUBSCRIPTION-STATS" title="28.2.9. pg_stat_subscription_stats">
+      <code class="structname">pg_stat_subscription_stats</code></a> pour les détails.
+      </td></tr><tr><td><code class="structname">pg_stat_wal</code><a id="id-1.6.15.7.6.8.2.2.9.1.2" class="indexterm"></a></td><td>Une seule ligne, montrant les statistiques d'activité WAL. Voir
+       <a class="link" href="monitoring-stats.html#MONITORING-PG-STAT-WAL-VIEW" title="28.2.15. pg_stat_wal">
+       <code class="structname">pg_stat_wal</code></a> pour plus de détails.
+      </td></tr><tr><td><code class="structname">pg_stat_all_tables</code><a id="id-1.6.15.7.6.8.2.2.10.1.2" class="indexterm"></a></td><td>
+        Une ligne par table de la base de données courante, montrant les
+        statistiques d'accès de chaque table spécifiquement. Voir
+        <a class="link" href="monitoring-stats.html#MONITORING-PG-STAT-ALL-TABLES-VIEW" title="28.2.18. pg_stat_all_tables">
+         <code class="structname">pg_stat_all_tables</code></a> pour plus de détails.
+       </td></tr><tr><td><code class="structname">pg_stat_sys_tables</code><a id="id-1.6.15.7.6.8.2.2.11.1.2" class="indexterm"></a></td><td>Identique à <code class="structname">pg_stat_all_tables</code>, sauf que seules les
+        tables systèmes sont affichées</td></tr><tr><td><code class="structname">pg_stat_user_tables</code><a id="id-1.6.15.7.6.8.2.2.12.1.2" class="indexterm"></a></td><td>Identique à <code class="structname">pg_stat_all_tables</code>, sauf que seules les
+        tables utilisateurs sont affichées</td></tr><tr><td><code class="structname">pg_stat_xact_all_tables</code><a id="id-1.6.15.7.6.8.2.2.13.1.2" class="indexterm"></a></td><td>Similaire à <code class="structname">pg_stat_all_tables</code>, mais
+        décompte les actions prises dans la transaction en cours (qui ne
+        sont <span class="emphasis"><em>pas</em></span> encore pris en compte dans la vue
+        <code class="structname">pg_stat_all_tables</code> et les vues du même
+        type). Les colonnes correspondant au nombre de lignes vivantes et
+        mortes, ainsi que celles pour les actions du VACUUM et de l'ANALYZE
+        ne sont pas présentes dans cette vue</td></tr><tr><td><code class="structname">pg_stat_xact_sys_tables</code><a id="id-1.6.15.7.6.8.2.2.14.1.2" class="indexterm"></a></td><td>Identique à <code class="structname">pg_stat_xact_all_tables</code>,
+        sauf que seules les tables systèmes sont affichées</td></tr><tr><td><code class="structname">pg_stat_xact_user_tables</code><a id="id-1.6.15.7.6.8.2.2.15.1.2" class="indexterm"></a></td><td>Identique à <code class="structname">pg_stat_xact_all_tables</code>, sauf que seules les
+        tables utilisateurs sont affichées</td></tr><tr><td><code class="structname">pg_stat_all_indexes</code><a id="id-1.6.15.7.6.8.2.2.16.1.2" class="indexterm"></a></td><td>
+        Une ligne par index de la base de données courante, montrant les
+        statistiques d'accès de chaque index spécifiquement. Voir
+        <a class="link" href="monitoring-stats.html#MONITORING-PG-STAT-ALL-INDEXES-VIEW" title="28.2.19. pg_stat_all_indexes">
+         <code class="structname">pg_stat_all_indexes</code></a> pour plus de détails.
+       </td></tr><tr><td><code class="structname">pg_stat_sys_indexes</code><a id="id-1.6.15.7.6.8.2.2.17.1.2" class="indexterm"></a></td><td>Identique à <code class="structname">pg_stat_all_indexes</code>, sauf que seules les
+        tables systèmes sont affichées</td></tr><tr><td><code class="structname">pg_stat_user_indexes</code><a id="id-1.6.15.7.6.8.2.2.18.1.2" class="indexterm"></a></td><td>Identique à <code class="structname">pg_stat_all_indexes</code>, sauf que seules
+        les tables utilisateurs sont affichées</td></tr><tr><td><code class="structname">pg_stat_user_functions</code><a id="id-1.6.15.7.6.8.2.2.19.1.2" class="indexterm"></a></td><td>
+       Une ligne pour chaque fonction tracée, affichant des statistiques
+       sur l'exécution de cette fonction. Voir
+       <a class="link" href="monitoring-stats.html#MONITORING-PG-STAT-USER-FUNCTIONS-VIEW" title="28.2.23. pg_stat_user_functions">
+       <code class="structname">pg_stat_user_functions</code></a> pour des détails.
+      </td></tr><tr><td><code class="structname">pg_stat_xact_user_functions</code><a id="id-1.6.15.7.6.8.2.2.20.1.2" class="indexterm"></a></td><td>Similaire à <code class="structname">pg_stat_user_functions</code>, mais
+      compte seulement les appels lors de la transaction en cours
+      (qui ne sont <span class="emphasis"><em>pas</em></span> encore inclus dans
+      <code class="structname">pg_stat_user_functions</code>).</td></tr><tr><td><code class="structname">pg_statio_all_tables</code><a id="id-1.6.15.7.6.8.2.2.21.1.2" class="indexterm"></a></td><td>
+        Une ligne par table de la base de données courante, montrant les
+        statistiques d'entrées/sorties de chaque table spécifiquement. Voir
+        <a class="link" href="monitoring-stats.html#MONITORING-PG-STATIO-ALL-TABLES-VIEW" title="28.2.20. pg_statio_all_tables">
+         <code class="structname">pg_statio_all_tables</code></a> pour plus de détails.
+       </td></tr><tr><td><code class="structname">pg_statio_sys_tables</code><a id="id-1.6.15.7.6.8.2.2.22.1.2" class="indexterm"></a></td><td>Identique à <code class="structname">pg_statio_all_tables</code>, sauf que seules
+        les tables systèmes sont affichées</td></tr><tr><td><code class="structname">pg_statio_user_tables</code><a id="id-1.6.15.7.6.8.2.2.23.1.2" class="indexterm"></a></td><td>Identique à <code class="structname">pg_statio_all_tables</code>, sauf que seules
+        les tables utilisateur sont affichées</td></tr><tr><td><code class="structname">pg_statio_all_indexes</code><a id="id-1.6.15.7.6.8.2.2.24.1.2" class="indexterm"></a></td><td>
+        Une ligne par index de la base de données courante, montrant les
+        les statistiques d'entrées/sorties de chaque index spécifiquement. Voir
+        <a class="link" href="monitoring-stats.html#MONITORING-PG-STATIO-ALL-INDEXES-VIEW" title="28.2.21. pg_statio_all_indexes">
+         <code class="structname">pg_statio_all_indexes</code></a> pour plus de détails.
+       </td></tr><tr><td><code class="structname">pg_statio_sys_indexes</code><a id="id-1.6.15.7.6.8.2.2.25.1.2" class="indexterm"></a></td><td>Identique à <code class="structname">pg_statio_all_indexes</code>, sauf que seuls
+        les index systèmes sont affichés</td></tr><tr><td><code class="structname">pg_statio_user_indexes</code><a id="id-1.6.15.7.6.8.2.2.26.1.2" class="indexterm"></a></td><td>Identique à <code class="structname">pg_statio_all_indexes</code>, sauf que seuls
+        les index utilisateur sont affichés</td></tr><tr><td><code class="structname">pg_statio_all_sequences</code><a id="id-1.6.15.7.6.8.2.2.27.1.2" class="indexterm"></a></td><td>
+        Une ligne par séquence de la base de données courante, montrant les
+        statistiques d'entrées/sorties de chaque séquence spécifiquement. Voir
+        <a class="link" href="monitoring-stats.html#MONITORING-PG-STATIO-ALL-SEQUENCES-VIEW" title="28.2.22. pg_statio_all_sequences">
+         <code class="structname">pg_statio_all_sequences</code></a> pour plus de détails.
+       </td></tr><tr><td><code class="structname">pg_statio_sys_sequences</code><a id="id-1.6.15.7.6.8.2.2.28.1.2" class="indexterm"></a></td><td>Identique à <code class="structname">pg_statio_all_sequences</code>, sauf que
+        seules les séquences système sont affichées (actuellement, aucune
+        séquence système n'est définie, donc cette vue est toujours vide)</td></tr><tr><td><code class="structname">pg_statio_user_sequences</code><a id="id-1.6.15.7.6.8.2.2.29.1.2" class="indexterm"></a></td><td>Identique à <code class="structname">pg_statio_all_sequences</code>, sauf que
+        seules les séquences utilisateur sont affichées</td></tr></tbody></table></div></div><br class="table-break" /><p>
+    Les statistiques par index sont particulièrement utiles pour déterminer
+    les index utilisés et leur efficacité.
+   </p><p>
+    L'ensemble de vues <code class="structname">pg_stat_io</code> et
+    <code class="structname">pg_statio_</code> est utile pour déterminer l'efficacité
+    du cache disque. Elles peuvent être utilisées pour calculer un ratio
+    de lecture en cache. Notez que, bien que les statistiques d'entrées/sorties
+    disques de <span class="productname">PostgreSQL</span> capturent la plupart des
+    fois pour lequel le noyau a été appelé réaliser des entrées/sorties disques,
+    elles ne différencient pas entre les données qui ont été récupérées du
+    disque et celles qui résidaient déjà dans le cache disque du noyau. Il est
+    conseillé aux utilisateurs de combiner les vues statistiques de
+    <span class="productname">PostgreSQL</span> avec des outils systèmes pour avoir
+    un vision plus complète des performances des entrées/sorties disque de la
+    base de données.
+   </p></div><div class="sect2" id="MONITORING-PG-STAT-ACTIVITY-VIEW"><div class="titlepage"><div><div><h3 class="title">28.2.3. <code class="structname">pg_stat_activity</code> <a href="#MONITORING-PG-STAT-ACTIVITY-VIEW" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.7.2" class="indexterm"></a><p>
+    La vue <code class="structname">pg_stat_activity</code> aura une ligne par
+    processus serveur, montrant des informations liées à l'activité courante de
+    ce processus.
+   </p><div class="table" id="PG-STAT-ACTIVITY-VIEW"><p class="title"><strong>Tableau 28.3. Vue <code class="structname">pg_stat_activity</code></strong></p><div class="table-contents"><table class="table" summary="Vue pg_stat_activity" border="1"><colgroup><col /></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
+         Type
+        </p>
+        <p>
+         Description
+        </p></th></tr></thead><tbody><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">datid</code> <code class="type">oid</code>
+        </p>
+        <p>
+         OID de la base de données auquel ce processus serveur est connecté
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">datname</code> <code class="type">name</code>
+        </p>
+        <p>
+         Nom de la base de données auquel ce processus serveur est connecté
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">pid</code> <code class="type">integer</code>
+        </p>
+        <p>
+         Identifiant du processus serveur
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">leader_pid</code> <code class="type">integer</code>
+        </p>
+        <p>
+         Identifiant du processus du leader pour une requête parallélisée si ce
+         si ce processus est un worker, identifiant du processus d'un leader pour
+         la réplication logique parallélisée si ce processus est un worker
+         d'application parallélisée de la réplication logique.
+         <code class="literal">NULL</code> indique que ce processus est le leader pour
+         une requête parallélisée ou pour une application parallélisée sur la
+         réplication logique, ou ne participe pas à une requête parallélisée.
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">usesysid</code> <code class="type">oid</code>
+        </p>
+        <p>
+         OID de l'utilisateur connecté à ce processus serveur
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">usename</code> <code class="type">name</code>
+        </p>
+        <p>
+         Nom de l'utilisateur connecté à ce processus serveur
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">application_name</code> <code class="type">text</code>
+        </p>
+        <p>
+         Nom de l'application connectée à ce processus serveur
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">client_addr</code> <code class="type">inet</code>
+        </p>
+        <p>
+         Adresse IP du client pour ce processus serveur.
+         Si ce champ est vide, cela indique soit que le client est
+         connecté via un socket Unix sur la machine serveur soit qu'il
+         s'agit d'un processus interne tel qu'autovacuum.
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">client_hostname</code> <code class="type">text</code>
+        </p>
+        <p>
+         Nom d'hôte du client connecté, comme reporté par une recherche DNS
+         inverse sur <code class="structfield">client_addr</code>. Ce champ ne sera rempli que
+         pour les connexions IP, et seulement quand <a class="xref" href="runtime-config-logging.html#GUC-LOG-HOSTNAME">log_hostname</a> est activé.
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">client_port</code> <code class="type">integer</code>
+        </p>
+        <p>
+         Numéro de port TCP que le client utilise pour communiquer
+         avec le processus serveur,
+         ou <code class="literal">-1</code> si un socket Unix est utilisé.
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">backend_start</code> <code class="type">timestamp with time zone</code>
+        </p>
+        <p>
+         Heure de démarrage du processus.  Pour les processus backends,
+         c'est l'heure où le client s'est connecté au serveur.
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">xact_start</code> <code class="type">timestamp with time zone</code>
+        </p>
+        <p>
+         Heure de démarrage de la transaction courante du
+         processus, ou NULL si aucune transaction n'est active. Si la
+         requête courante est la première de sa transaction, cette
+         colonne a la même valeur que la colonne
+         <code class="structfield">query_start</code>.
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">query_start</code> <code class="type">timestamp with time zone</code>
+        </p>
+        <p>
+         Heure à laquelle la requête active a été démarrée, ou
+         si <code class="structfield">state</code> ne vaut pas
+         <code class="literal">active</code>, quand la dernière requête
+         a été lancée.
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">state_change</code> <code class="type">timestamp with time zone</code>
+        </p>
+        <p>
+         Heure à laquelle l'état (<code class="structfield">state</code>) a été modifié en dernier
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">wait_event_type</code> <code class="type">text</code>
+        </p>
+        <p>
+         Type de l'événement pour lequel le processus est en attente 
+         sinon NULL. Voir <a class="xref" href="monitoring-stats.html#WAIT-EVENT-TABLE" title="Tableau 28.4. Types de Wait Event">Tableau 28.4</a>.
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">wait_event</code> <code class="type">text</code>
+        </p>
+        <p>
+         Nom de l'événement d'attente si le processus est en attente, NULL
+         dans le cas contraire. Voir <a class="xref" href="monitoring-stats.html#WAIT-EVENT-ACTIVITY-TABLE" title="Tableau 28.5. Wait Events de type Activity">Tableau 28.5</a>
+         jusqu'à <a class="xref" href="monitoring-stats.html#WAIT-EVENT-TIMEOUT-TABLE" title="Tableau 28.13. Wait Events de type Timeout">Tableau 28.13</a>.
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">state</code> <code class="type">text</code>
+        </p>
+        <p>
+         État général du processus serveur.
+         Les valeurs possibles sont :
+         </p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
+            <code class="literal">active</code> : le processus serveur exécute une
+            requête.
+           </p></li><li class="listitem"><p>
+            <code class="literal">idle</code> : le processus serveur est en attente
+            d'une commande par le client.
+           </p></li><li class="listitem"><p>
+            <code class="literal">idle in transaction</code> : le processus serveur
+            est en transaction, mais n'est pas en train d'exécuter une requête.
+           </p></li><li class="listitem"><p>
+            <code class="literal">idle in transaction (aborted)</code> : l'état est
+            similaire à <code class="literal">idle in transaction</code>, à la différence
+            qu'une des instructions de la transaction a généré une erreur.
+           </p></li><li class="listitem"><p>
+            <code class="literal">fastpath function call</code> : le processus serveur
+            exécute une fonction fast-path.
+           </p></li><li class="listitem"><p>
+            <code class="literal">disabled</code> : cet état est affiché si <a class="xref" href="runtime-config-statistics.html#GUC-TRACK-ACTIVITIES">track_activities</a> est désactivé pour ce processus
+            serveur.
+           </p></li></ul></div><p>
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">backend_xid</code> <code class="type">xid</code>
+        </p>
+        <p>
+         Identifiant de transaction de haut niveau de ce processus, si
+         disponible ;  voir
+         <a class="xref" href="transaction-id.html" title="74.1. Transactions et identifiants">Section 74.1</a>.
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">backend_xmin</code> <code class="type">xid</code>
+        </p>
+        <p>
+         L'horizon <code class="literal">xmin</code> de ce processus.
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+        <code class="structfield">query_id</code> <code class="type">bigint</code>
+       </p>
+       <p>
+        L'identifiant de la requête la plus récente du processus. Si
+        <code class="structfield">state</code> vaut <code class="literal">active</code>, alors cette colonne
+        indique l'identifiant de la requête en cours d'exécution. Pour les autres états,
+        cette colonne indique l'identifiant de la dernière requête exécutée par le processus.
+        Les identifiants de requêtes ne sont pas calculés par défaut, ainsi cette colonne
+        peut être nulle sauf si le paramètre <a class="xref" href="runtime-config-statistics.html#GUC-COMPUTE-QUERY-ID">compute_query_id</a> est activé
+        ou si un module tiers calculant les identifiants de requêtes est configuré.
+       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">query</code> <code class="type">text</code>
+        </p>
+        <p>
+         Texte de la requête la plus récente pour ce processus serveur. Si
+         <code class="structfield">state</code> vaut <code class="literal">active</code>, alors
+         ce champ affiche la requête en cours d'exécution. Dans tous les autres
+         cas, il affichera la dernière requête à avoir été exécutée. Par défaut,
+         le texte de la requête est tronqué à 1024 octets. Cette valeur peut
+         être modifiée avec le paramètre
+         <a class="xref" href="runtime-config-statistics.html#GUC-TRACK-ACTIVITY-QUERY-SIZE">track_activity_query_size</a>.
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">backend_type</code> <code class="type">text</code>
+        </p>
+        <p>
+         Type du processus actuel. Les types possibles sont
+         <code class="literal">autovacuum launcher</code>, <code class="literal">autovacuum worker</code>,
+         <code class="literal">logical replication launcher</code>,
+         <code class="literal">logical replication worker</code>,
+         <code class="literal">parallel worker</code>, <code class="literal">background writer</code>,
+         <code class="literal">client backend</code>, <code class="literal">checkpointer</code>,
+         <code class="literal">archiver</code>, <code class="literal">standalone backend</code>,
+         <code class="literal">startup</code>, <code class="literal">walreceiver</code>,
+         <code class="literal">walsender</code> et <code class="literal">walwriter</code>.
+         De plus, les background workers enregistrés par les extensions pourraient
+         avoir des types supplémentaires.
+        </p></td></tr></tbody></table></div></div><br class="table-break" /><div class="note"><h3 class="title">Note</h3><p>
+     Les colonnes <code class="structfield">wait_event</code> et
+     <code class="structfield">state</code> sont indépendantes. Si un processus
+     serveur est dans l'état <code class="literal">active</code>, il pourrait, ou non,
+     être en attente (<code class="literal">waiting</code>) d'un événement. Si l'état est
+     <code class="literal">active</code> et si <code class="structfield">wait_event</code> est
+     différent de NULL, cela signifie qu'une requête est en cours d'exécution,
+     mais que cette exécution est bloquée quelque part dans le système.
+    </p></div><div class="table" id="WAIT-EVENT-TABLE"><p class="title"><strong>Tableau 28.4. Types de Wait Event</strong></p><div class="table-contents"><table class="table" summary="Types de Wait Event" border="1"><colgroup><col /><col /></colgroup><thead><tr><th>Type de Wait Event</th><th>Description</th></tr></thead><tbody><tr><td><code class="literal">Activity</code></td><td>
+        Le processus serveur est en attente. Ce type d'événement indique un
+        processus attendant une activité dans sa boucle de traitement
+        principal. <code class="literal">wait_event</code> identifie le point d'attente
+        spécifique ; voir <a class="xref" href="monitoring-stats.html#WAIT-EVENT-ACTIVITY-TABLE" title="Tableau 28.5. Wait Events de type Activity">Tableau 28.5</a>.
+       </td></tr><tr><td><code class="literal">BufferPin</code></td><td>Le processus serveur est en attente d'un accès exclusif à un
+        tampon de données. Les attentes de ce type peuvent être prolongées si un
+        autre processus détient un curseur ouvert qui a lu des données du tampon
+        en question. Voir <a class="xref" href="monitoring-stats.html#WAIT-EVENT-BUFFERPIN-TABLE" title="Tableau 28.6. Wait Events de type BufferPin">Tableau 28.6</a>.
+       </td></tr><tr><td><code class="literal">Client</code></td><td>Le processus serveur est en attente d'activité sur un socket
+        connecté à une application utilisateur. De ce fait, le serveur s'attend
+        à une action indépendante de ses processus internes.
+        <code class="literal">wait_event</code> identifie le point d'attente
+        spécifique ; voir <a class="xref" href="monitoring-stats.html#WAIT-EVENT-CLIENT-TABLE" title="Tableau 28.7. Wait Events de type Client">Tableau 28.7</a>.
+       </td></tr><tr><td><code class="literal">Extension</code></td><td>Le processus serveur est en attente d'une condition définie par
+        une extension. Voir <a class="xref" href="monitoring-stats.html#WAIT-EVENT-EXTENSION-TABLE" title="Tableau 28.8. Wait Events de type Extension">Tableau 28.8</a>.
+       </td></tr><tr><td><code class="literal">IO</code></td><td>Le processus serveur est en attente de la fin d'une opération I/O.
+        <code class="literal">wait_event</code> identifie le point d'attente
+        spécifique ; voir <a class="xref" href="monitoring-stats.html#WAIT-EVENT-IO-TABLE" title="Tableau 28.9. Wait Events de type IO">Tableau 28.9</a>.
+       </td></tr><tr><td><code class="literal">IPC</code></td><td>Le processus serveur est en attente d'une interaction avec un
+        autre processus serveur. <code class="literal">wait_event</code> identifie le
+        point d'attente spécifique ; voir <a class="xref" href="monitoring-stats.html#WAIT-EVENT-IPC-TABLE" title="Tableau 28.10. Wait Events de type IPC">Tableau 28.10</a>.
+       </td></tr><tr><td><code class="literal">Lock</code></td><td>Le processus serveur est un attente d'un verrou lourd. Les verrous
+        lourds, aussi connus sous le nom de verrous du gestionnaire ou
+        simplement verrous, protègent principalement les objets SQL comme les
+        tables. Néanmoins, ils sont aussi utilisés pour assurer l'exclusion
+        mutuelle pour certaines opérations internes comme l'agrandissement
+        d'une relation. <code class="literal">wait_event</code> identifie le type de
+        verrou en attente ; voir <a class="xref" href="monitoring-stats.html#WAIT-EVENT-LOCK-TABLE" title="Tableau 28.11. Wait Events de type Lock">Tableau 28.11</a>.
+       </td></tr><tr><td><code class="literal">LWLock</code></td><td>Le processus serveur est en attente d'un verrou léger. La plupart
+        de ces types de verrou protègent une structure de données spécifique en
+        mémoire partagée. <code class="literal">wait_event</code> contient un nom
+        identifiant le but de ce verrou léger. (Certains verrous ont des noms
+        spécifiques ; les autres font partie d'un groupe de verrous,
+        chacun ayant le même but.) Voir <a class="xref" href="monitoring-stats.html#WAIT-EVENT-LWLOCK-TABLE" title="Tableau 28.12. Wait Events de type LWLock">Tableau 28.12</a>.
+       </td></tr><tr><td><code class="literal">Timeout</code></td><td>Le processus serveur est en attente de l'expiration d'un délai.
+        <code class="literal">wait_event</code> identifie le point d'attente
+        spécifique ; voir <a class="xref" href="monitoring-stats.html#WAIT-EVENT-TIMEOUT-TABLE" title="Tableau 28.13. Wait Events de type Timeout">Tableau 28.13</a>.
+       </td></tr></tbody></table></div></div><br class="table-break" /><div class="table" id="WAIT-EVENT-ACTIVITY-TABLE"><p class="title"><strong>Tableau 28.5. Wait Events de type <code class="literal">Activity</code></strong></p><div class="table-contents"><table class="table" summary="Wait Events de type Activity" border="1"><colgroup><col /><col /></colgroup><thead><tr><th>Wait Event <code class="literal">Activity</code></th><th>Description</th></tr></thead><tbody><tr><td><code class="literal">ArchiverMain</code></td><td>En attente dans la boucle principale du processus archiver.</td></tr><tr><td><code class="literal">AutoVacuumMain</code></td><td>En attente dans la boucle principale du processus autovacuum launcher.</td></tr><tr><td><code class="literal">BgWriterHibernate</code></td><td>En attente du processus background writer, en hibernation.</td></tr><tr><td><code class="literal">BgWriterMain</code></td><td>En attente dans la boucle principale du processus background writer.</td></tr><tr><td><code class="literal">CheckpointerMain</code></td><td>En attente dans la boucle principale du processus checkpointer.</td></tr><tr><td><code class="literal">LogicalApplyMain</code></td><td>En attente dans la boucle principale du processus logical replication apply.</td></tr><tr><td><code class="literal">LogicalLauncherMain</code></td><td>En attente dans la boucle principale du processus logical replication launcher.</td></tr><tr><td><code class="literal">LogicalParallelApplyMain</code></td><td>En attente dans la boucle principale d'un processus d'application
+       parallélisée de la réplication logique.</td></tr><tr><td><code class="literal">RecoveryWalStream</code></td><td>En attente dans la boucle principale du processus startup pour l'arrivée des WAL durant la réplication en flux.</td></tr><tr><td><code class="literal">SysLoggerMain</code></td><td>En attente dans la boucle principale du processus syslogger.</td></tr><tr><td><code class="literal">WalReceiverMain</code></td><td>En attente dans la boucle principale du processus WAL receiver.</td></tr><tr><td><code class="literal">WalSenderMain</code></td><td>En attente dans la boucle principale du processus WAL sender.</td></tr><tr><td><code class="literal">WalWriterMain</code></td><td>En attente dans la boucle principale du processus WAL writer.</td></tr></tbody></table></div></div><br class="table-break" /><div class="table" id="WAIT-EVENT-BUFFERPIN-TABLE"><p class="title"><strong>Tableau 28.6. Wait Events de type <code class="literal">BufferPin</code></strong></p><div class="table-contents"><table class="table" summary="Wait Events de type BufferPin" border="1"><colgroup><col /><col /></colgroup><thead><tr><th>Wait Event <code class="literal">BufferPin</code></th><th>Description</th></tr></thead><tbody><tr><td><code class="literal">BufferPin</code></td><td>En attente de l'acquisition d'un verrou exclusif sur un tampon.</td></tr></tbody></table></div></div><br class="table-break" /><div class="table" id="WAIT-EVENT-CLIENT-TABLE"><p class="title"><strong>Tableau 28.7. Wait Events de type <code class="literal">Client</code></strong></p><div class="table-contents"><table class="table" summary="Wait Events de type Client" border="1"><colgroup><col /><col /></colgroup><thead><tr><th>Wait Event <code class="literal">Client</code></th><th>Description</th></tr></thead><tbody><tr><td><code class="literal">ClientRead</code></td><td>En attente d'une lecture de données provenant du client.</td></tr><tr><td><code class="literal">ClientWrite</code></td><td>En attente d'écriture de données vers le client.</td></tr><tr><td><code class="literal">GSSOpenServer</code></td><td>En attente de lecture de données provenant du client lors de
+        l'établissement d'une session GSSAPI.</td></tr><tr><td><code class="literal">LibPQWalReceiverConnect</code></td><td>En attente de WAL receiver pour établir une connexion vers un
+        serveur distant.</td></tr><tr><td><code class="literal">LibPQWalReceiverReceive</code></td><td>En attente de WAL receiver pour recevoir des données provenant
+        d'un serveur distant.</td></tr><tr><td><code class="literal">SSLOpenServer</code></td><td>En attente de SSL lors d'une tentative de connexion.</td></tr><tr><td><code class="literal">WalSenderWaitForWAL</code></td><td>En attente de l'envoi des WAL au processus WAL sender.</td></tr><tr><td><code class="literal">WalSenderWriteData</code></td><td>En attente de toute activité pendant le traitement des réponses
+        provenant du WAL receiver dans le processus WAL sender.</td></tr></tbody></table></div></div><br class="table-break" /><div class="table" id="WAIT-EVENT-EXTENSION-TABLE"><p class="title"><strong>Tableau 28.8. Wait Events de type <code class="literal">Extension</code></strong></p><div class="table-contents"><table class="table" summary="Wait Events de type Extension" border="1"><colgroup><col /><col /></colgroup><thead><tr><th>Wait Event <code class="literal">Extension</code></th><th>Description</th></tr></thead><tbody><tr><td><code class="literal">Extension</code></td><td>En attente d'une extension.</td></tr></tbody></table></div></div><br class="table-break" /><div class="table" id="WAIT-EVENT-IO-TABLE"><p class="title"><strong>Tableau 28.9. Wait Events de type <code class="literal">IO</code></strong></p><div class="table-contents"><table class="table" summary="Wait Events de type IO" border="1"><colgroup><col /><col /></colgroup><thead><tr><th>Wait Event <code class="literal">IO</code></th><th>Description</th></tr></thead><tbody><tr><td><code class="literal">BaseBackupRead</code></td><td>En attente que la sauvegarde de base lise un fichier.</td></tr><tr><td><code class="literal">BaseBackupSync</code></td><td>En attente que les données écrites par une sauvegarde de base
+       atteignent un stockage durable.</td></tr><tr><td><code class="literal">BaseBackupWrite</code></td><td>En attente que la sauvegarde de base écrive un fichier.</td></tr><tr><td><code class="literal">BufFileRead</code></td><td>En attente d'une lecture d'un fichier en cache.</td></tr><tr><td><code class="literal">BufFileTruncate</code></td><td>En attente de la troncature d'un fichier en cache.</td></tr><tr><td><code class="literal">BufFileWrite</code></td><td>En attente d'une écriture dans un fichier en cache.</td></tr><tr><td><code class="literal">ControlFileRead</code></td><td>En attente d'une lecture à partir du fichier
+        <code class="filename">pg_control</code>.</td></tr><tr><td><code class="literal">ControlFileSync</code></td><td>En attente que le fichier <code class="filename">pg_control</code> atteigne
+        un stockage stable.</td></tr><tr><td><code class="literal">ControlFileSyncUpdate</code></td><td>En attente qu'une mise à jour du fichier
+        <code class="filename">pg_control</code> atteigne un stockage stable.</td></tr><tr><td><code class="literal">ControlFileWrite</code></td><td>En attente d'une écriture dans le fichier
+        <code class="filename">pg_control</code>.</td></tr><tr><td><code class="literal">ControlFileWriteUpdate</code></td><td>En attente d'une écriture pour mettre à jour le fichier
+        <code class="filename">pg_control</code>.</td></tr><tr><td><code class="literal">CopyFileRead</code></td><td>En attente d'une lecture lors d'une opération de copie de
+        fichier.</td></tr><tr><td><code class="literal">CopyFileWrite</code></td><td>En attente d'une écriture lors d'une opération de copie de
+        fichier.</td></tr><tr><td><code class="literal">DSMAllocate</code></td><td>En attente de l'allocation d'un segment de mémoire partagée
+       dynamique.</td></tr><tr><td><code class="literal">DSMFillZeroWrite</code></td><td>En attente du remplissage d'un fichier de mémoire partagée
+        dynamique avec des zéros.</td></tr><tr><td><code class="literal">DataFileExtend</code></td><td>En attente de l'agrandissement d'un fichier de données.</td></tr><tr><td><code class="literal">DataFileFlush</code></td><td>En attente que le fichier de données atteigne un stockage
+        stable.</td></tr><tr><td><code class="literal">DataFileImmediateSync</code></td><td>En attente d'une synchronisation immédiate d'un fichier de données
+        vers un stockage stable.</td></tr><tr><td><code class="literal">DataFilePrefetch</code></td><td>En attente d'une prélecture asynchrone à partir d'un fichier de
+        données.</td></tr><tr><td><code class="literal">DataFileRead</code></td><td>En attente d'une lecture à partir d'un fichier de données.</td></tr><tr><td><code class="literal">DataFileSync</code></td><td>En attente de modifications dans un fichier de données pour
+        atteindre un stockage stable.</td></tr><tr><td><code class="literal">DataFileTruncate</code></td><td>En attente de la troncature d'un fichier de données.</td></tr><tr><td><code class="literal">DataFileWrite</code></td><td>En attente de l'écriture d'un fichier de données.</td></tr><tr><td><code class="literal">LockFileAddToDataDirRead</code></td><td>En attente d'une lecture lors de l'ajout d'une ligne dans le
+        fichier de verrouillage du répertoire des données.</td></tr><tr><td><code class="literal">LockFileAddToDataDirSync</code></td><td>En attente que les données atteignent un stockage stable lors de
+        l'ajout d'une ligne dans le fichier de verrouillage du répertoire des
+        données.</td></tr><tr><td><code class="literal">LockFileAddToDataDirWrite</code></td><td>En attente d'une écriture lors de l'ajout d'une ligne dans le
+        fichier de verrouillage du répertoire des données.</td></tr><tr><td><code class="literal">LockFileCreateRead</code></td><td>En attente d'une lecture lors de la création du fichier de
+        verrouillage du répertoire des données.</td></tr><tr><td><code class="literal">LockFileCreateSync</code></td><td>En attente des données pour atteindre un stockage stable lors
+        de la création du fichier de verrouillage du répertoire des données.</td></tr><tr><td><code class="literal">LockFileCreateWrite</code></td><td>En attente d'une écriture lors de la création du fichier de
+        verrouillage du répertoire des données.</td></tr><tr><td><code class="literal">LockFileReCheckDataDirRead</code></td><td>En attente d'une lecture lors de la vérification du fichier de
+        verrouillage du répertoire des données.</td></tr><tr><td><code class="literal">LogicalRewriteCheckpointSync</code></td><td>En attente que les correspondances de réécriture logique
+        atteignent un stockage stable lors d'un checkpoint.</td></tr><tr><td><code class="literal">LogicalRewriteMappingSync</code></td><td>En attente que les données de correspondance atteignent un
+        stockage stable lors d'une réécriture logique.</td></tr><tr><td><code class="literal">LogicalRewriteMappingWrite</code></td><td>En attente d'une écriture des données de correspondance lors
+        d'une réécriture logique.</td></tr><tr><td><code class="literal">LogicalRewriteSync</code></td><td>En attente que les correspondances de réécriture logique atteignent
+        un stockage stable.</td></tr><tr><td><code class="literal">LogicalRewriteTruncate</code></td><td>En attente de la troncature de données de correspondance lors d'une
+        réécriture logique.</td></tr><tr><td><code class="literal">LogicalRewriteWrite</code></td><td>En attente d'une écriture des correspondances de réécriture
+        logique.</td></tr><tr><td><code class="literal">RelationMapRead</code></td><td>En attente d'une lecture du fichier de carte des relations.</td></tr><tr><td><code class="literal">RelationMapReplace</code></td><td>En attente d'un remplacement durable d'une carte de la
+        relation.</td></tr><tr><td><code class="literal">RelationMapWrite</code></td><td>En attente d'une écriture dans le fichier de carte des
+        relations.</td></tr><tr><td><code class="literal">ReorderBufferRead</code></td><td>En attente d'une lecture lors de la gestion des tampons
+        réordonnés.</td></tr><tr><td><code class="literal">ReorderBufferWrite</code></td><td>En attente d'une écriture lors de la gestion des tampons
+        réordonnés.</td></tr><tr><td><code class="literal">ReorderLogicalMappingRead</code></td><td>En attente d'une lecture d'une correspondance logique lors de
+        la gestion des tampons réordonnés.</td></tr><tr><td><code class="literal">ReplicationSlotRead</code></td><td>En attente d'une lecture d'un fichier de contrôle d'un slot de
+        réplication.</td></tr><tr><td><code class="literal">ReplicationSlotRestoreSync</code></td><td>En attente que le fichier de contrôle du slot de réplication
+        atteigne un stockage stable pour le restaurer en mémoire.</td></tr><tr><td><code class="literal">ReplicationSlotSync</code></td><td>En attente que le fichier de contrôle du slot de réplication
+        atteigne un stockage stable.</td></tr><tr><td><code class="literal">ReplicationSlotWrite</code></td><td>En attente de l'écriture d'un fichier de contrôle du slot de
+        réplication.</td></tr><tr><td><code class="literal">SLRUFlushSync</code></td><td>En attente que les données SLRU atteignent un stockage stable
+        lors d'un checkpoint ou d'un arrêt de base.</td></tr><tr><td><code class="literal">SLRURead</code></td><td>En attente d'une lecture d'une page SLRU.</td></tr><tr><td><code class="literal">SLRUSync</code></td><td>En attente que les données SLRU atteignent un stockage stable
+        suivant l'écriture d'une page.</td></tr><tr><td><code class="literal">SLRUWrite</code></td><td>En attente d'une écriture d'une page SLRU.</td></tr><tr><td><code class="literal">SnapbuildRead</code></td><td>En attente d'une lecture d'une image d'un catalogue historique
+        sérialisé.</td></tr><tr><td><code class="literal">SnapbuildSync</code></td><td>En attente qu'une image d'un catalogue historique sérialisé
+        atteigne un stockage stable.</td></tr><tr><td><code class="literal">SnapbuildWrite</code></td><td>En attente d'une écriture d'une image d'un catalogue historique
+        sérialisé.</td></tr><tr><td><code class="literal">TimelineHistoryFileSync</code></td><td>En attente qu'un fichier d'historique des timelines soit reçu via
+        la réplication en flux pour atteindre un stockage stable.</td></tr><tr><td><code class="literal">TimelineHistoryFileWrite</code></td><td>En attente de l'écriture d'un fichier d'historique des timelines
+        reçu via la réplication en flux.</td></tr><tr><td><code class="literal">TimelineHistoryRead</code></td><td>En attente de la lecture d'un fichier d'historique des
+        timelines.</td></tr><tr><td><code class="literal">TimelineHistorySync</code></td><td>En attente qu'un fichier d'historique des timelines nouvellement
+        créé atteigne un stockage stable.</td></tr><tr><td><code class="literal">TimelineHistoryWrite</code></td><td>En attente de l'écriture d'un fichier d'historique des timelines
+        nouvellement créé.</td></tr><tr><td><code class="literal">TwophaseFileRead</code></td><td>En attente de la lecture d'un fichier d'état pour le 2PC.</td></tr><tr><td><code class="literal">TwophaseFileSync</code></td><td>En attente que le fichier d'état pour le 2PC atteigne un stockage
+        stable.</td></tr><tr><td><code class="literal">TwophaseFileWrite</code></td><td>En attente d'une écriture d'un fichier d'état pour le 2PC.</td></tr><tr><td><code class="literal">VersionFileSync</code></td><td>En attente que le fichier version atteigne un stockage stable lors
+        de la création d'une base.</td></tr><tr><td><code class="literal">VersionFileWrite</code></td><td>En attente d'une écriture du fichier version lors de la création
+        d'une base.</td></tr><tr><td><code class="literal">WALBootstrapSync</code></td><td>En attente que le WAL atteigne un stockage stable lors du
+        bootstrapping.</td></tr><tr><td><code class="literal">WALBootstrapWrite</code></td><td>En attente d'un écriture d'une page WAL lors du
+        bootstrapping.</td></tr><tr><td><code class="literal">WALCopyRead</code></td><td>En attente d'une lecture lors de la création d'un nouveau segment
+        WAL en copiant un WAL existant.</td></tr><tr><td><code class="literal">WALCopySync</code></td><td>En attente d'un nouveau segment WAL copié un WAL existant pour
+        atteindre un stockage stable.</td></tr><tr><td><code class="literal">WALCopyWrite</code></td><td>En attente d'une écriture lors de la création d'un nouveau segment
+        WAL en en copiant un existant.</td></tr><tr><td><code class="literal">WALInitSync</code></td><td>En attente que le fichier WAL nouvellement initialisé atteigne un
+        stockage stable.</td></tr><tr><td><code class="literal">WALInitWrite</code></td><td>En attente d'une écriture lors de l'initialisation d'un nouveau
+        fichier WAL.</td></tr><tr><td><code class="literal">WALRead</code></td><td>En attente d'une lecture à partir d'un fichier WAL.</td></tr><tr><td><code class="literal">WALSenderTimelineHistoryRead</code></td><td>En attente d'une lecture à partir d'un fichier d'historique des
+        timelines lors qu'une commande de timeline d'un walsender.</td></tr><tr><td><code class="literal">WALSync</code></td><td>En attente qu'un fichier WAL atteigne un stockage stable.</td></tr><tr><td><code class="literal">WALSyncMethodAssign</code></td><td>En attente que les données atteignent un stockage stable lors de
+        l'affectation d'une nouvelle méthode de synchronisation des WAL.</td></tr><tr><td><code class="literal">WALWrite</code></td><td>En attente d'une écriture dans un fichier WAL.</td></tr></tbody></table></div></div><br class="table-break" /><div class="table" id="WAIT-EVENT-IPC-TABLE"><p class="title"><strong>Tableau 28.10. Wait Events de type <code class="literal">IPC</code></strong></p><div class="table-contents"><table class="table" summary="Wait Events de type IPC" border="1"><colgroup><col /><col /></colgroup><thead><tr><th>Wait Event <code class="literal">IPC</code></th><th>Description</th></tr></thead><tbody><tr><td><code class="literal">AppendReady</code></td><td>En attente que les nœuds enfants d'un nœud
+        <code class="literal">Append</code> soit prêt.</td></tr><tr><td><code class="literal">ArchiveCleanupCommand</code></td><td>Waiting for <a class="xref" href="runtime-config-wal.html#GUC-ARCHIVE-CLEANUP-COMMAND">archive_cleanup_command</a> to
+        complete.</td></tr><tr><td><code class="literal">ArchiveCommand</code></td><td>Waiting for <a class="xref" href="runtime-config-wal.html#GUC-ARCHIVE-COMMAND">archive_command</a> to
+        complete.</td></tr><tr><td><code class="literal">BackendTermination</code></td><td>En attente de la fin d'un autre processus.</td></tr><tr><td><code class="literal">BackupWaitWalArchive</code></td><td>En attente que les fichiers WAL requis pour une sauvegarde
+        soient correctement archivés.</td></tr><tr><td><code class="literal">BgWorkerShutdown</code></td><td>En attente de l'arrêt du background worker.</td></tr><tr><td><code class="literal">BgWorkerStartup</code></td><td>En attente du démarrage du background worker.</td></tr><tr><td><code class="literal">BtreePage</code></td><td>En attente que le numéro de page requis pour continuer un parcours
+        parallélisé d'un index B-tree soit disponible.</td></tr><tr><td><code class="literal">BufferIO</code></td><td>En attente que les opérations I/O se terminent.</td></tr><tr><td><code class="literal">CheckpointDone</code></td><td>En attente de la fin d'un checkpoint.</td></tr><tr><td><code class="literal">CheckpointStart</code></td><td>En attente du démarrage d'un checkpoint.</td></tr><tr><td><code class="literal">ExecuteGather</code></td><td>En attente de l'activité d'un processus fils lors de l'exécution
+        du nœud <code class="literal">Gather</code>.</td></tr><tr><td><code class="literal">HashBatchAllocate</code></td><td>En attente qu'un participant d'un Parallel Hash alloue une table
+        de hachage.</td></tr><tr><td><code class="literal">HashBatchElect</code></td><td>En attente de l'élection d'un participant d'un Parallel Hash pour
+        allouer une table de hachage.</td></tr><tr><td><code class="literal">HashBatchLoad</code></td><td>En attente que les autres participants d'un Parallel Hash
+        finissent de charger une table de hachage.</td></tr><tr><td><code class="literal">HashBuildAllocate</code></td><td>En attente qu'un participant élu d'un Parallel Hash alloue la
+        table de hachage initiale.</td></tr><tr><td><code class="literal">HashBuildElect</code></td><td>En attente de l'élection d'un participant à un Parallel Hash pour
+        allouer la table de hachage.</td></tr><tr><td><code class="literal">HashBuildHashInner</code></td><td>En attente que les autres participants à un Parallel Hash
+        finissent le hachage de la relation interne.</td></tr><tr><td><code class="literal">HashBuildHashOuter</code></td><td>En attente que les autres participants à un Parallel Hash
+        finissent le partitionnement de la relation externe.</td></tr><tr><td><code class="literal">RegisterSyncRequest</code></td><td>Attente lors de l'envoi des demandes de synchronisation au
+       checkpointer car la queue de demandes est remplie.</td></tr><tr><td><code class="literal">HashGrowBatchesDecide</code></td><td>En attente de l'élection d'un participant à un Parallel Hash pour
+        décider de l'agrandissement futur du batch.</td></tr><tr><td><code class="literal">HashGrowBatchesElect</code></td><td>En attente de l'élection d'un participant à un Parallel Hash pour
+        participer à l'allocation d'un plus grand nombre de batches.</td></tr><tr><td><code class="literal">HashGrowBatchesFinish</code></td><td>En attente de l'élection d'un participant à un Parallel Hash pour
+        décider de l'agrandissement futur du batch.</td></tr><tr><td><code class="literal">HashGrowBatchesReallocate</code></td><td>En attente d'un participant élu pour allouer plus de
+        batches pour un Parallel Hash.</td></tr><tr><td><code class="literal">HashGrowBatchesRepartition</code></td><td>En attente que les autres participants d'un Parallel Hash terminent
+        le repartitionement.</td></tr><tr><td><code class="literal">HashGrowBucketsAllocate</code></td><td>En attente qu'un participant élu à un Parallel Hash fissent
+        l'allocation d'un plus grand nombre de buckets.</td></tr><tr><td><code class="literal">HashGrowBucketsElect</code></td><td>En attente de l'élection d'un participant à un Parallel Hash pour
+        allouer plus de buckets.</td></tr><tr><td><code class="literal">HashGrowBucketsReallocate</code></td><td>En attente qu'un participant élu à un Parallel Hash finisse
+        d'allouer plus de buckets.</td></tr><tr><td><code class="literal">HashGrowBucketsReinsert</code></td><td>En attente que les autres participants d'un Parallel Hash
+        finissent d'insérer des lignes dans les nouveaux buckets.</td></tr><tr><td><code class="literal">LogicalApplySendData</code></td><td>En attente que le processus leader de réplication logique
+        envoie des données au processus d'application parallélisé.</td></tr><tr><td><code class="literal">LogicalParallelApplyStateChange</code></td><td>En attente que le processus d'application parallélisée
+        de réplication logique modifie l'état.</td></tr><tr><td><code class="literal">LogicalSyncData</code></td><td>En attente qu'un serveur distant de réplication logique envoie les
+        données pour la synchronisation initiale de la table.</td></tr><tr><td><code class="literal">LogicalSyncStateChange</code></td><td>En attente qu'un serveur distant de réplication logique change
+        l'état.</td></tr><tr><td><code class="literal">MessageQueueInternal</code></td><td>En attente qu'un autre processus soit attaché à une queue de
+        messages partagé.</td></tr><tr><td><code class="literal">MessageQueuePutMessage</code></td><td>En attente de l'écriture d'un message de protocole dans une queue
+        de messages partagé.</td></tr><tr><td><code class="literal">MessageQueueReceive</code></td><td>En attente de la réception d'octets à partir d'une queue de
+        messages partagé.</td></tr><tr><td><code class="literal">MessageQueueSend</code></td><td>En attente de l'envoi d'octets vers une queue de messages partagé.
+       </td></tr><tr><td><code class="literal">ParallelBitmapScan</code></td><td>En attente que le parcours parallélisé de bitmap soit initialisé.
+       </td></tr><tr><td><code class="literal">ParallelCreateIndexScan</code></td><td>En attente que les workers parallélisés d'un <code class="command">CREATE INDEX</code>
+        finissent le parcours de la table.</td></tr><tr><td><code class="literal">ParallelFinish</code></td><td>En attente que les workers parallélisés finissent le traitement.
+       </td></tr><tr><td><code class="literal">ProcArrayGroupUpdate</code></td><td>En attente que le leader du groupe efface l'identifiant de
+        transaction à la fin d'une transaction.</td></tr><tr><td><code class="literal">ProcSignalBarrier</code></td><td>En attente qu'un événement <span class="foreignphrase"><em class="foreignphrase">barrier</em></span>
+        soit traité par tous les processus serveurs.</td></tr><tr><td><code class="literal">Promote</code></td><td>En attente de la promotion du standby.</td></tr><tr><td><code class="literal">RecoveryConflictSnapshot</code></td><td>En attente de la résolution du conflit de restauration pour un
+        nettoyage par VACUUM.</td></tr><tr><td><code class="literal">RecoveryConflictTablespace</code></td><td>En attente de la résolution du conflit de restauration suite à
+        la suppression d'un tablespace.</td></tr><tr><td><code class="literal">RecoveryEndCommand</code></td><td>Waiting for <a class="xref" href="runtime-config-wal.html#GUC-RECOVERY-END-COMMAND">recovery_end_command</a> to
+        complete.</td></tr><tr><td><code class="literal">RecoveryPause</code></td><td>En attente de la remise en route de la restauration.</td></tr><tr><td><code class="literal">ReplicationOriginDrop</code></td><td>En attente que l'origine de réplication devienne inactive, pour
+        qu'elle puisse être supprimée.</td></tr><tr><td><code class="literal">ReplicationSlotDrop</code></td><td>En attente que le slot de réplication devienne inactif pour qu'il
+        puisse être supprimé.</td></tr><tr><td><code class="literal">RestoreCommand</code></td><td>Waiting for <a class="xref" href="runtime-config-wal.html#GUC-RESTORE-COMMAND">restore_command</a> to
+        complete.</td></tr><tr><td><code class="literal">SafeSnapshot</code></td><td>En attente de l'obtention d'une image valide pour une transaction
+        <code class="literal">READ ONLY DEFERRABLE</code>.</td></tr><tr><td><code class="literal">SyncRep</code></td><td>En attente de la confirmation d'un serveur distant pour une
+        réplication synchrone.</td></tr><tr><td><code class="literal">WalReceiverExit</code></td><td>En attente que le processus wal receiver quitte.</td></tr><tr><td><code class="literal">WalReceiverWaitStart</code></td><td>En attente que le processus de démarrage envoie les données d'initialisation
+       pour la réplication en flux.</td></tr><tr><td><code class="literal">XactGroupUpdate</code></td><td>En attente du leader pour la mise à jour du statut de transaction
+        à la fin d'une transaction.</td></tr></tbody></table></div></div><br class="table-break" /><div class="table" id="WAIT-EVENT-LOCK-TABLE"><p class="title"><strong>Tableau 28.11. Wait Events de type <code class="literal">Lock</code></strong></p><div class="table-contents"><table class="table" summary="Wait Events de type Lock" border="1"><colgroup><col /><col /></colgroup><thead><tr><th>Wait Event <code class="literal">Lock</code></th><th>Description</th></tr></thead><tbody><tr><td><code class="literal">advisory</code></td><td>En attente de l'acquisition d'un verrou informatif.</td></tr><tr><td><code class="literal">applytransaction</code></td><td>En attente de l'acquisition d'un verrou sur une transaction
+       distante en cours d'application par un abonné de la réplication
+       logique.</td></tr><tr><td><code class="literal">extend</code></td><td>En attente de l'agrandissement d'une relation.</td></tr><tr><td><code class="literal">frozenid</code></td><td>En attente de la mise à jour de
+        <code class="structname">pg_database</code>.<code class="structfield">datfrozenxid</code>
+        et <code class="structname">pg_database</code>.<code class="structfield">datminmxid</code>.</td></tr><tr><td><code class="literal">object</code></td><td>En attente de l'acquisition d'un verrou sur un objet de la base
+        qui n'est pas une relation.</td></tr><tr><td><code class="literal">page</code></td><td>En attente de l'acquisition d'un verrou sur une page d'une
+        relation.</td></tr><tr><td><code class="literal">relation</code></td><td>En attente de l'acquisition d'un verrou sur une relation.</td></tr><tr><td><code class="literal">spectoken</code></td><td>En attente de l'acquisition d'un verrou d'insertion
+        spéculatif.</td></tr><tr><td><code class="literal">transactionid</code></td><td>En attente de la fin d'une transaction.</td></tr><tr><td><code class="literal">tuple</code></td><td>En attente de l'acquisition d'un verrou sur une ligne.</td></tr><tr><td><code class="literal">userlock</code></td><td>En attente de l'acquisition d'un verrou utilisateur.</td></tr><tr><td><code class="literal">virtualxid</code></td><td>En attente de l'acquisition d'un verrou sur un identifiant de
+        transaction virtuel ; voir
+        <a class="xref" href="transaction-id.html" title="74.1. Transactions et identifiants">Section 74.1</a>.</td></tr></tbody></table></div></div><br class="table-break" /><div class="table" id="WAIT-EVENT-LWLOCK-TABLE"><p class="title"><strong>Tableau 28.12. Wait Events de type <code class="literal">LWLock</code></strong></p><div class="table-contents"><table class="table" summary="Wait Events de type LWLock" border="1"><colgroup><col /><col /></colgroup><thead><tr><th>Wait Event <code class="literal">LWLock</code></th><th>Description</th></tr></thead><tbody><tr><td><code class="literal">AddinShmemInit</code></td><td>En attente de la gestion d'une allocation d'espace de l'extension
+        dans la mémoire partagée.</td></tr><tr><td><code class="literal">AutoFile</code></td><td>En attente de la mise à jour du fichier
+        <code class="filename">postgresql.auto.conf</code>.</td></tr><tr><td><code class="literal">Autovacuum</code></td><td>En attente de la lecture ou de la mise à jour de l'état courant
+        des workers de l'autovacuum.</td></tr><tr><td><code class="literal">AutovacuumSchedule</code></td><td>En attente de l'assurance qu'une table sélectionnée pour
+        l'autovacuum a toujours besoin d'être traité.</td></tr><tr><td><code class="literal">BackgroundWorker</code></td><td>En attente de la lecture ou de la mise à jour de l'état du
+        background worker.</td></tr><tr><td><code class="literal">BtreeVacuum</code></td><td>En attente de la lecture ou de la mise à jour des informations
+        liées au vacuum pour un index B-tree.</td></tr><tr><td><code class="literal">BufferContent</code></td><td>En attente de l'accès à une page de données en mémoire.</td></tr><tr><td><code class="literal">BufferMapping</code></td><td>En attente de l'association d'un bloc de données avec un tampon
+        dans le cache.</td></tr><tr><td><code class="literal">CheckpointerComm</code></td><td>En attente de la gestion des demandes de fsync.</td></tr><tr><td><code class="literal">CommitTs</code></td><td>En attente de la lecture ou la mise à jour de la dernière valeur
+        pour l'horodatage de la validation d'une transaction.</td></tr><tr><td><code class="literal">CommitTsBuffer</code></td><td>En attente des I/O sur un tampon SLRU d'horodatage de validation
+        de transaction.</td></tr><tr><td><code class="literal">CommitTsSLRU</code></td><td>En attente de l'accès au cache SLRU d'horodatage de validation de
+        transaction.</td></tr><tr><td><code class="literal">ControlFile</code></td><td>En attente de la lecture ou de la mise à jour du fichier
+        <code class="filename">pg_control</code> ou de la création d'un nouveau fichier
+        WAL.</td></tr><tr><td><code class="literal">DynamicSharedMemoryControl</code></td><td>En attente de lecture ou de la mise à jour des informations
+        d'allocation de mémoire partagée dynamique.</td></tr><tr><td><code class="literal">LockFastPath</code></td><td>En attente de la lecture ou mise à jour des informations
+        du verrou <span class="foreignphrase"><em class="foreignphrase">fast-path</em></span> d'un processus.</td></tr><tr><td><code class="literal">LockManager</code></td><td>En attente de la lecture ou mise à jour des informations sur les
+        verrous <span class="quote">« <span class="quote">heavyweight</span> »</span>.</td></tr><tr><td><code class="literal">LogicalRepLauncherDSA</code></td><td>En attente de l'allocateur de mémoire partagée dynamique du
+        lanceur de réplication logique.</td></tr><tr><td><code class="literal">LogicalRepLauncherHash</code></td><td>En attente d'accéder à la table de hachage du lanceur de
+        réplication logique.</td></tr><tr><td><code class="literal">LogicalRepWorker</code></td><td>En attente de la lecture ou de la mise à jour de l'état des
+        workers de réplication logique.</td></tr><tr><td><code class="literal">MultiXactGen</code></td><td>En attente de la lecture ou de la mise à jour de l'état des
+        identifiants partagés de multi-transactions.</td></tr><tr><td><code class="literal">MultiXactMemberBuffer</code></td><td>En attente des I/O sur un tampon SLRU pour les membres
+        multixact.</td></tr><tr><td><code class="literal">MultiXactMemberSLRU</code></td><td>En attente de l'accès au cache SLRU des membres multixact.</td></tr><tr><td><code class="literal">MultiXactOffsetBuffer</code></td><td>En attente des I/O sur un tampon SLRU des décalages multixact.</td></tr><tr><td><code class="literal">MultiXactOffsetSLRU</code></td><td>En attente de l'accès au cache SLRU des décalages multixact.</td></tr><tr><td><code class="literal">MultiXactTruncation</code></td><td>En attente de la lecture ou de la troncature des informations
+        multixact.</td></tr><tr><td><code class="literal">NotifyBuffer</code></td><td>En attente des I/O sur un tampon SLRU pour les messages
+        <code class="command">NOTIFY</code>.</td></tr><tr><td><code class="literal">NotifyQueue</code></td><td>En attente de la lecture ou de la mise à jour des messages
+        <code class="command">NOTIFY</code>.</td></tr><tr><td><code class="literal">NotifyQueueTail</code></td><td>En attente de la mise à jour de la limite sur le stockage des
+        messages <code class="command">NOTIFY</code>.</td></tr><tr><td><code class="literal">NotifySLRU</code></td><td>En attente de l'accçs à un cache SLRU des messages
+        <code class="command">NOTIFY</code>.</td></tr><tr><td><code class="literal">OidGen</code></td><td>En attente de l'allocation d'un nouvel OID.</td></tr><tr><td><code class="literal">OldSnapshotTimeMap</code></td><td>En attente de la lecture ou de la mise à jour des informations sur
+        le contrôle des images.</td></tr><tr><td><code class="literal">ParallelAppend</code></td><td>En attente de la sélection du prochain sous-plan dans l'exécution
+        d'un nœud Parallel Append.</td></tr><tr><td><code class="literal">ParallelHashJoin</code></td><td>En attente de la synchronisation des workers lors de l'exécution
+        d'un plan Parallel Hash Join.</td></tr><tr><td><code class="literal">ParallelQueryDSA</code></td><td>En attente de l'allocation de la mémoire partagée dynamique pour
+        une requête parallélisée.</td></tr><tr><td><code class="literal">PerSessionDSA</code></td><td>En attente de l'allocation de la mémoire partagée dynamique pour
+        une requête parallélisée.</td></tr><tr><td><code class="literal">PerSessionRecordType</code></td><td>En attente de l'accès aux informations d'une requête parallélisée
+        sur les types composites.</td></tr><tr><td><code class="literal">PerSessionRecordTypmod</code></td><td>En attente de l'accès aux informations d'une requête parallélisée
+        sur les modificateurs de type qui identifient les types de record
+        anonymes.</td></tr><tr><td><code class="literal">PerXactPredicateList</code></td><td>En attente de l'accès à la liste des verrous de prédicat détenus
+        par la transaction sérialisable actuelle lors d'une requête
+        parallélisée.</td></tr><tr><td><code class="literal">PgStatsData</code></td><td>En attente pour l'accès aux statistiques des données en mémoire
+        partagée</td></tr><tr><td><code class="literal">PgStatsDSA</code></td><td>En attente pour l'accès aux statistiques de l'allocateur de la
+        mémoire partagée dynamique</td></tr><tr><td><code class="literal">PgStatsHash</code></td><td>En attente pour l'accès aux statistiques de la table de hachage
+        de la mémoire partagée</td></tr><tr><td><code class="literal">PredicateLockManager</code></td><td>En attente de l'accès aux informations de verrou de prédicat utilisées
+        par les transactions sérialisables.</td></tr><tr><td><code class="literal">ProcArray</code></td><td>En attente de l'accès aux structures de données partagées
+        (typiquement, pour obtenir une image ou pour récupérer l'identifiant de
+        transaction d'une session).</td></tr><tr><td><code class="literal">RelationMapping</code></td><td>En attente de la lecture ou de la mise à jour d'un fichier
+        <code class="filename">pg_filenode.map</code> (utilisé pour tracer les affectations
+        de numéros de fichiers de certains catalogues systèmes).</td></tr><tr><td><code class="literal">RelCacheInit</code></td><td>En attente de la lecture ou de la mise à jour du fichier
+        d'initialisation du cache des relations,
+        <code class="filename">pg_internal.init</code>.</td></tr><tr><td><code class="literal">ReplicationOrigin</code></td><td>En attente de la création, de la suppression ou de l'utilisation
+        d'une origine de réplication.</td></tr><tr><td><code class="literal">ReplicationOriginState</code></td><td>En attente de la lecture ou la mise à jour de la progression d'une
+        origine de réplication.</td></tr><tr><td><code class="literal">ReplicationSlotAllocation</code></td><td>En attente de l'allocation ou de la libération d'un slot de
+        réplication.</td></tr><tr><td><code class="literal">ReplicationSlotControl</code></td><td>En attente de la lecture ou de la mise à jour d'un état d'un slot
+        de réplication.</td></tr><tr><td><code class="literal">ReplicationSlotIO</code></td><td>En attente des I/O sur un slot de réplication.</td></tr><tr><td><code class="literal">SerialBuffer</code></td><td>En attente des I/O sur un tampon SLRU pour la gestion des conflits
+        des transactions sérialisables.</td></tr><tr><td><code class="literal">SerializableFinishedList</code></td><td>En attente de l'accès à la liste des transactions sérialisées
+        terminées.</td></tr><tr><td><code class="literal">SerializablePredicateList</code></td><td>En attente de l'accès à la liste des verrous de prédicat détenus
+        par les transactions sérialisées.</td></tr><tr><td><code class="literal">SerializableXactHash</code></td><td>En attente de la lecture ou de la mise à jour des informations sur
+        les transactions sérialisables.</td></tr><tr><td><code class="literal">SerialSLRU</code></td><td>En attente de l'accès au cache SLRU de gestion des conflits pour
+        les transactions sérialisées.</td></tr><tr><td><code class="literal">SharedTidBitmap</code></td><td>En attente de l'accès à une bitmap partagé de TID lors d'un parcours
+        d'index bitmap parallélisé.</td></tr><tr><td><code class="literal">SharedTupleStore</code></td><td>En attente de l'accès à un stockage de ligne partagé lors d'une
+        requête parallélisée.</td></tr><tr><td><code class="literal">ShmemIndex</code></td><td>En attente de la recherche ou de l'allocation d'espace en mémoire
+        partagée.</td></tr><tr><td><code class="literal">SInvalRead</code></td><td>En attente de la récupération de messages en provenance de la queue
+        d'invalidation des catalogues partagées.</td></tr><tr><td><code class="literal">SInvalWrite</code></td><td>En attente de l'ajout d'un message dans la queue d'invalidation
+        des catalogues partagées.</td></tr><tr><td><code class="literal">SubtransBuffer</code></td><td>En attente des I/O sur un tampon SLRU d'une sous-transaction.</td></tr><tr><td><code class="literal">SubtransSLRU</code></td><td>En attente de l'accès à un cache SLRU de sous-transaction.</td></tr><tr><td><code class="literal">SyncRep</code></td><td>En attente de la lecture ou de la mise à jour d'informations sur
+        l'état de la réplication synchrone.</td></tr><tr><td><code class="literal">SyncScan</code></td><td>En attente de la sélection de l'emplacement de démarrage d'un
+        parcours synchronisé de table.</td></tr><tr><td><code class="literal">TablespaceCreate</code></td><td>En attente de la création ou suppression d'un tablespace.</td></tr><tr><td><code class="literal">TwoPhaseState</code></td><td>En attente de la lecture ou de la mise à jour de l'état des
+        transactions préparées.</td></tr><tr><td><code class="literal">WALBufMapping</code></td><td>En attente du remplacement d'un bloc dans le cache des WAL.</td></tr><tr><td><code class="literal">WALInsert</code></td><td>En attente de l'insertion de données WAL dans un tampon mémoire.</td></tr><tr><td><code class="literal">WALWrite</code></td><td>En attente que les tampons WAL soient écrits sur disque.</td></tr><tr><td><code class="literal">WrapLimitsVacuum</code></td><td>En attente de la mise à jour des limites sur la consommation des
+        identifiants de transaction et des identifiants multixact.</td></tr><tr><td><code class="literal">XactBuffer</code></td><td>En attente des I/O sur un tampon SLRU de statut de transaction.</td></tr><tr><td><code class="literal">XactSLRU</code></td><td>En attente de l'accès au cache SLRU de statut de transaction.</td></tr><tr><td><code class="literal">XactTruncation</code></td><td>En attente de l'exécution de <code class="function">pg_xact_status</code>
+        ou de la mise à jour du plus ancien identifiant de transaction
+        disponible.</td></tr><tr><td><code class="literal">XidGen</code></td><td>En attente de l'allocation d'un nouvel identifiant de transaction.</td></tr></tbody></table></div></div><br class="table-break" /><div class="note"><h3 class="title">Note</h3><p>
+     Les extensions peuvent ajouter des types <code class="literal">LWLock</code> à la
+     liste affichée dans le <a class="xref" href="monitoring-stats.html#WAIT-EVENT-LWLOCK-TABLE" title="Tableau 28.12. Wait Events de type LWLock">Tableau 28.12</a>. Dans
+     certains cas, le nom affecté par une extension ne sera pas disponible
+     dans tous les processus serveurs ; donc un <span class="foreignphrase"><em class="foreignphrase">wait
+      event</em></span> de type <code class="literal">LWLock</code> pourrait être
+     rapporté comme simplement une <span class="quote">« <span class="quote"><code class="literal">extension</code></span> »</span>
+     plutôt que comme le nom affecté par l'extension.
+    </p></div><div class="table" id="WAIT-EVENT-TIMEOUT-TABLE"><p class="title"><strong>Tableau 28.13. Wait Events de type <code class="literal">Timeout</code></strong></p><div class="table-contents"><table class="table" summary="Wait Events de type Timeout" border="1"><colgroup><col /><col /></colgroup><thead><tr><th>Wait Event <code class="literal">Timeout</code></th><th>Description</th></tr></thead><tbody><tr><td><code class="literal">BaseBackupThrottle</code></td><td>En attente pendant la sauvegarde de base lors de la limitation de
+        l'activité.</td></tr><tr><td><code class="literal">CheckpointWriteDelay</code></td><td>En attente entre les écritures d'un checkpoint.</td></tr><tr><td><code class="literal">PgSleep</code></td><td>En attente suite à un appel à <code class="function">pg_sleep</code> ou à
+        une fonction du même type.</td></tr><tr><td><code class="literal">RecoveryApplyDelay</code></td><td>En attente de l'application des WAL lors de la restauration à
+        cause du paramétrage d'un délai.</td></tr><tr><td><code class="literal">RecoveryRetrieveRetryInterval</code></td><td>En attente de la restauration quand les données WAL ne sont pas
+        disponibles quelque soit la source (<code class="filename">pg_wal</code>, archive
+        ou flux).</td></tr><tr><td><code class="literal">VacuumDelay</code></td><td>En attente de la fin d'un délai du VACUUM après dépassement d'un
+        délai.</td></tr><tr><td><code class="literal">SpinDelay</code></td><td>En attente de l'acquisition d'un verrou spinlock contesté.</td></tr><tr><td><code class="literal">VacuumTruncate</code></td><td>En attente de l'acquisition d'un verrou exclusive pour
+        tronquer les blocs vides à la fin d'une table nettoyée.</td></tr></tbody></table></div></div><br class="table-break" /><p>
+    Voici un exemple pour voir les <span class="foreignphrase"><em class="foreignphrase">wait
+     events</em></span> :
+
+    </p><pre class="programlisting">
+SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE wait_event is NOT NULL;
+
+ pid  | wait_event_type | wait_event
+------+-----------------+------------
+ 2540 | Lock            | relation
+ 6644 | LWLock          | ProcArray
+(2 rows)
+    </pre><p>
+   </p></div><div class="sect2" id="MONITORING-PG-STAT-REPLICATION-VIEW"><div class="titlepage"><div><div><h3 class="title">28.2.4. <code class="structname">pg_stat_replication</code> <a href="#MONITORING-PG-STAT-REPLICATION-VIEW" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.8.2" class="indexterm"></a><p>
+    La vue <code class="structname">pg_stat_replication</code> contiendra une
+    ligne par processus d'envoi de WAL, montrant des statistiques sur
+    la réplication avec le serveur standby connecté au processus. Seuls
+    les serveurs standby directement connectés sont listés ; aucune
+    information n'est disponible concernant les serveurs standby en aval.
+   </p><div class="table" id="PG-STAT-REPLICATION-VIEW"><p class="title"><strong>Tableau 28.14. Vue <code class="structname">pg_stat_replication</code></strong></p><div class="table-contents"><table class="table" summary="Vue pg_stat_replication" border="1"><colgroup><col /></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
+         Type
+        </p>
+        <p>
+         Description
+        </p></th></tr></thead><tbody><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">pid</code> <code class="type">integer</code>
+        </p>
+        <p>
+         Identifiant du processus d'envoi des WAL
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">usesysid</code> <code class="type">oid</code>
+        </p>
+        <p>
+         OID de l'utilisateur connecté à ce processus
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">usename</code> <code class="type">name</code>
+        </p>
+        <p>
+         Nom de l'utilisateur connecté à ce processus
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">application_name</code> <code class="type">text</code>
+        </p>
+        <p>
+         Nom de l'application qui est connectée à ce processus
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">client_addr</code> <code class="type">inet</code>
+        </p>
+        <p>
+         Adresse IP du client connecté à ce processus. Si ce champ est
+         NULL, ceci signifie que le client est connecté via un socket Unix sur
+         la machine serveur.
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">client_hostname</code> <code class="type">text</code>
+        </p>
+        <p>
+         Nom de l'hôte du client connecté, comme renvoyé par une
+         recherche DNS inverse sur <code class="structfield">client_addr</code>. Ce
+         champ sera uniquement non NULL pour les connexions IP, et seulement
+         si <a class="xref" href="runtime-config-logging.html#GUC-LOG-HOSTNAME">log_hostname</a> est activé.
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">client_port</code> <code class="type">integer</code>
+        </p>
+        <p>
+         Numéro du port TCP que le client utilise pour la
+         communication avec ce processus, ou <code class="literal">-1</code> si un socket
+         Unix est utilisée.
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">backend_start</code> <code class="type">timestamp with time zone</code>
+        </p>
+        <p>
+         Heure à laquelle ce processus a été démarré, exemple,
+         lorsque le client s'est connecté à ce processus expéditeur
+         de WALs.
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">backend_xmin</code> <code class="type">xid</code>
+        </p>
+        <p>
+         L'horizon <code class="literal">xmin</code> de ce serveur standby
+         renvoyé par <a class="xref" href="runtime-config-replication.html#GUC-HOT-STANDBY-FEEDBACK">hot_standby</a>.
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">state</code> <code class="type">text</code>
+        </p>
+        <p>
+         État courant du processus walsender.
+         Les valeurs possibles sont :
+         </p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
+            <code class="literal">startup</code> : Le processus walsender est en
+            cours de démarrage.
+           </p></li><li class="listitem"><p>
+            <code class="literal">catchup</code> : Le secondaire connecté au
+            processus walsender est en cours de rattrapage du primaire.
+           </p></li><li class="listitem"><p>
+            <code class="literal">streaming</code> : Ce processus walsender envoie
+            les modifications au serveur secondaire connecté depuis que ce
+            dernier a rattrapé le primaire.
+           </p></li><li class="listitem"><p>
+            <code class="literal">backup</code> : Ce processus walsender est en
+            train d'envoyer une sauvegarde.
+           </p></li><li class="listitem"><p>
+            <code class="literal">stopping</code> : Ce processus walsender est en
+            cours d'arrêt.
+           </p></li></ul></div><p>
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">sent_lsn</code> <code class="type">pg_lsn</code>
+        </p>
+        <p>
+         La position de la dernière transaction envoyée sur cette
+         connexion
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">write_lsn</code> <code class="type">pg_lsn</code>
+        </p>
+        <p>
+         La position de la dernière transaction écrite sur disque
+         par ce serveur standby
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">flush_lsn</code> <code class="type">pg_lsn</code>
+        </p>
+        <p>
+         La position de la dernière transaction vidée sur disque
+         par ce serveur standby
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">replay_lsn</code> <code class="type">pg_lsn</code>
+        </p>
+        <p>
+         La position de la dernière transaction rejouée dans la
+         base de données par ce serveur standby
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">write_lag</code> <code class="type">interval</code>
+        </p>
+        <p>
+         Durée passée entre le vidage local des WAL récents et la réception
+         de notification que ce serveur secondaire les a bien écrites (mais pas
+         encore vidées ou appliquées). Ceci peut être utilisé pour mesurer le
+         délai que le niveau <code class="literal">remote_write</code> de
+         <code class="literal">synchronous_commit</code> coûterait lors de la validation si
+         ce serveur était configuré comme un serveur secondaire
+         synchrone.
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">flush_lag</code> <code class="type">interval</code>
+        </p>
+        <p>
+         Durée passée entre le vidage local des WAL récents et la réception
+         de notification que ce serveur secondaire les a bien écrites et vidées
+         sur disque (mais pas encore appliquées). Ceci peut être utilisé pour
+         mesurer le délai que le niveau <code class="literal">on</code> de
+         <code class="literal">synchronous_commit</code> coûterait lors de la validation si
+         ce serveur était configuré comme un serveur secondaire
+         synchrone.
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">replay_lag</code> <code class="type">interval</code>
+        </p>
+        <p>
+         Durée passée entre le vidage local des WAL récents et la réception
+         de notification que ce serveur secondaire les a bien écrites, vidées
+         sur disque et appliquées. Ceci peut être utilisé pour
+         mesurer le délai que le niveau <code class="literal">remote_apply</code> de
+         <code class="literal">synchronous_commit</code> coûterait lors de la validation si
+         ce serveur était configuré comme un serveur secondaire
+         synchrone.
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">sync_priority</code> <code class="type">integer</code>
+        </p>
+        <p>
+         Priorité de ce serveur standby pour être choisi comme le serveur
+         <code class="literal">standby</code> synchrone dans une réplication synchrone basée
+         sur la priorité. Ceci n'a pas d'effet sur une réplication synchrone basée
+         sur un quorum.
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">sync_state</code> <code class="type">text</code>
+        </p>
+        <p>
+         État synchrone de ce serveur standby.
+         Les valeurs possibles sont :
+         </p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
+            <code class="literal">async</code> : Ce serveur standby est asynchrone.
+           </p></li><li class="listitem"><p>
+            <code class="literal">potential</code> : Ce serveur standby est maintenant
+            asynchrone, mais peut potentiellement devenir synchrone si un des
+            synchrones échoue.
+           </p></li><li class="listitem"><p>
+            <code class="literal">sync</code> : Ce serveur standby est synchrone.
+           </p></li><li class="listitem"><p>
+            <code class="literal">quorum</code> : Ce serveur standby est considéré
+            comme un candidat dans les standbys avec quorum.
+           </p></li></ul></div><p>
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">reply_time</code> <code class="type">timestamp with time zone</code>
+        </p>
+        <p>
+         Horodatage d'envoi du dernier message de réponse reçu par le
+         standby
+        </p></td></tr></tbody></table></div></div><br class="table-break" /><p>
+    Les délais rapportés dans la vue
+    <code class="structname">pg_stat_replication</code> sont des mesures de temps
+    prises pour l'écriture, le vidage sur disque et le rejeu des données
+    récentes des WAL et pour que le serveur d'envoi soit mis au courant. Ces
+    durées représentent le délai de validation qui a été (ou aurait été)
+    introduit par chaque niveau de validation synchrone si le serveur distant
+    était configuré comme un standby synchrone. Pour un standby asynchrone, la
+    colonne <code class="structfield">replay_lag</code> renvoie une approximation du
+    délai avant que les transactions récentes deviennent visibles aux requêtes.
+    Si le serveur standby a complètement rattrapé le serveur d'envoi et qu'il
+    n'y a plus d'activité en écriture (donc plus de nouveaux enregistrements
+    dans les journaux de transactions), les délais mesurés le plus récemment
+    continueront à être affichés pendant un court instant, puis seront mis à
+    NULL.
+   </p><p>
+    Les délais fonctionnent automatiquement pour la réplication physique. Les
+    plugins de décodage logique pourraient émettre des messages de trace. S'ils
+    ne le font pas, le mécanisme de trace affichera simplement une valeur NULL.
+   </p><div class="note"><h3 class="title">Note</h3><p>
+     Les délais rapportés ne sont pas des prédictions du temps pris par le
+     serveur standby pour rattraper le serveur d'envoi en constatant le taux
+     actuel de rejeu. Un tel système afficherait des temps similaires alors que
+     de nouveaux journaux de transactions seraient générés, mais différeraient
+     lorsque le serveur deviendrait inactif. En particulier, quand le serveur
+     standby a complètement rattrapé le serveur d'envoi,
+     <code class="structname">pg_stat_replication</code> affiche le temps pris pour
+     écrire, vider sur disque et rejouer l'emplacement de l'enregistrement le
+     plus récemment rapporté plutôt que zéro comme certains utilisateurs
+     pourraient s'y attendre. Ceci est cohérent avec le but de mesurer les
+     délais de la validation synchrone et de la visibilité des transactions
+     pour les transactions récentes en écriture. Pour réduire la confusion pour
+     les utilisateurs s'attendant à un autre modèle de retard, les colonnes de
+     retard sont réinitialisées à NULL après un court moment sur un système
+     entièrement à jour et complètement inactif. Les systèmes de supervision
+     devraient choisir s'ils souhaitent représenter ces colonnes comme des
+     données manquantes, des données à zéro, ou continuer à afficher la
+     dernière valeur connue.
+    </p></div></div><div class="sect2" id="MONITORING-PG-STAT-REPLICATION-SLOTS-VIEW"><div class="titlepage"><div><div><h3 class="title">28.2.5. <code class="structname">pg_stat_replication_slots</code> <a href="#MONITORING-PG-STAT-REPLICATION-SLOTS-VIEW" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.9.2" class="indexterm"></a><p>
+   La vue <code class="structname">pg_stat_replication_slots</code> contiendra
+   une ligne par slot de réplication logique, montrant les statistiques de son utilisation.
+  </p><div class="table" id="PG-STAT-REPLICATION-SLOTS-VIEW"><p class="title"><strong>Tableau 28.15. <code class="structname">pg_stat_replication_slots</code> View</strong></p><div class="table-contents"><table class="table" summary="pg_stat_replication_slots View" border="1"><colgroup><col /></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
+        Type de la colonne
+       </p>
+       <p>
+        Description
+      </p></th></tr></thead><tbody><tr><td class="catalog_table_entry"><p class="column_definition">
+        <code class="structfield">slot_name</code> <code class="type">text</code>
+       </p>
+       <p>
+        Un identifiant, unique à l'instance, pour le slot de réplication
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+        <code class="structfield">spill_txns</code> <code class="type">bigint</code>
+       </p>
+       <p>
+        Nombre de transactions déversées sur disque une fois que la mémoire
+        utilisée par le décodage logique pour décoder les changements depuis les WAL, a
+        dépassé <code class="literal">logical_decoding_work_mem</code>. Le compteur
+        est incrémenté pour à la fois les transactions de plus haut niveau et les sous-transactions.
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+        <code class="structfield">spill_count</code> <code class="type">bigint</code>
+       </p>
+       <p>
+        Nombre de fois où des transactions sont déversées sur disque pendant le
+        décodage des changements des WAL pour ce slot. Ce compteur est incrémenté chaque
+        fois qu'une transaction est déversée, et une même transaction peut déverser
+        plusieurs fois.
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+        <code class="structfield">spill_bytes</code> <code class="type">bigint</code>
+       </p>
+       <p>
+        Quantité de données de transaction décodées déversées sur disque pendant
+        le décodage des changements des WAL pour ce slot. Ce compteur et
+        ceux liés au déversement sur disque peuvent être utilisés pour mesurer les
+        E/S qui se produisent lors du décodage logique et permettre d'optimiser
+        <code class="literal">logical_decoding_work_mem</code>.
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+        <code class="structfield">stream_txns</code> <code class="type">bigint</code>
+       </p>
+       <p>
+        Nombre de transactions en cours envoyées au plugin de sortie de décodage logique
+        après que la mémoire utilisée par le décodage logique pour décoder les changements
+        depuis les WAL pour ce slot a dépassé <code class="literal">logical_decoding_work_mem</code>.
+        Le flux de réplication ne fonctionne qu'avec les transactions de plus haut niveau
+        (les sous-transactions ne sont pas envoyées indépendemment), ainsi le compteur
+        n'est pas incrémenté pour les sous-transactions.
+       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+        <code class="structfield">stream_count</code><code class="type">bigint</code>
+       </p>
+       <p>
+        Nombre de fois ou des transactions en cours sont envoyées au plugin de sortie
+        de décodage logique lors du décodage des changements depuis les WAL
+        pour ce slot. Ce compteur est incrémenté chaque fois qu'une transaction est
+        envoyée, et la même transaction peut être envoyée plusieurs fois.
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+        <code class="structfield">stream_bytes</code><code class="type">bigint</code>
+       </p>
+       <p>
+        Quantité de données de transactions décodées pour les transactions en cours
+        envoyées par flux au plugin de sortie de décodage logique pendant que
+        des changements sont décodés pour ce slot depuis les WAL. Ce compteur et
+        les compteurs similaires liés pour ce slot peuvent être utilisés
+        pour optimiser <code class="literal">logical_decoding_work_mem</code>.
+       </p>
+      </td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+        <code class="structfield">total_txns</code> <code class="type">bigint</code>
+       </p>
+       <p>
+        Nombre de transactions décodées envoyées au plugin de sortie de décodage
+        pour ce slot. Cela ne comprend que les transactions de plus haut niveau
+        pour ce slot, et ce compteur n'est pas incrémenté pour les sous-transactions.
+        Notez que cela inclut les transactions qui sont envoyées par flux et/ou
+        déversées sur disque.
+       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+        <code class="structfield">total_bytes</code><code class="type">bigint</code>
+       </p>
+       <p>
+        Quantité de données de transactions décodées pour envoyer les transactions
+        au plugin de sortie de décodage pendant que les changements sont décodés
+        depuis les WAL pour ce slot.
+        Notez que cela inclut les transactions qui sont envoyées par flux et/ou
+        déversées sur disque.
+       </p>
+      </td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+        <code class="structfield">stats_reset</code> <code class="type">timestamp with time zone</code>
+       </p>
+       <p>
+        Date où ces statistiques ont été remises à zéro.
+       </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="MONITORING-PG-STAT-WAL-RECEIVER-VIEW"><div class="titlepage"><div><div><h3 class="title">28.2.6. <code class="structname">pg_stat_wal_receiver</code> <a href="#MONITORING-PG-STAT-WAL-RECEIVER-VIEW" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.10.2" class="indexterm"></a><p>
+    La vue <code class="structname">pg_stat_wal_receiver</code> contiendra seulement
+    une ligne, affichant les statistiques du walreceiver du serveur de
+    connexion.
+   </p><div class="table" id="PG-STAT-WAL-RECEIVER-VIEW"><p class="title"><strong>Tableau 28.16. Vue <code class="structname">pg_stat_wal_receiver</code></strong></p><div class="table-contents"><table class="table" summary="Vue pg_stat_wal_receiver" border="1"><colgroup><col /></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
+         Type
+        </p>
+        <p>
+         Description
+        </p></th></tr></thead><tbody><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">pid</code> <code class="type">integer</code>
+        </p>
+        <p>
+         Identifiant du processus de réception des enregistrements de
+         transaction
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">status</code> <code class="type">text</code>
+        </p>
+        <p>
+         Statut d'activité du processus walreceiver
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">receive_start_lsn</code> <code class="type">pg_lsn</code>
+        </p>
+        <p>
+         Première position dans le journal de transaction utilisée
+         quand walreceiver a été démarré
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">receive_start_tli</code> <code class="type">integer</code>
+        </p>
+        <p>
+         Première ligne de temps utilisée quand walreceiver a été démarré
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">written_lsn</code> <code class="type">pg_lsn</code>
+        </p>
+        <p>
+         Dernier emplacement dans les journaux de transactions ayant déjà été
+         reçu et écrit sur disque, mais non vidé du cache. Ceci ne doit pas être
+         utilisé pour des vérifications sur l'intégrité des données.
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">flushed_lsn</code> <code class="type">pg_lsn</code>
+        </p>
+        <p>
+         Dernier emplacement dans les journaux de transactions ayant déjà été
+         reçu et écrit sur disque, et le cache vidé, la valeur initiale de ce
+         champ étant le premier emplacement utilisé lorsque le processus
+         walreceiver a été démarré.
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">received_tli</code> <code class="type">integer</code>
+        </p>
+        <p>
+         Numéro de la ligne de temps de la dernière position des journaux
+         de transactions, déjà reçue et écrite sur disque, la valeur initiale de
+         ce champ étant la ligne de temps de la première position dans les
+         journaux de transactions utilisée lors du démarrage du
+         walreceiver
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">last_msg_send_time</code> <code class="type">timestamp with time zone</code>
+        </p>
+        <p>
+         Horodatage d'envoi du dernier message reçu à partir du walsender
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">last_msg_receipt_time</code> <code class="type">timestamp with time zone</code>
+        </p>
+        <p>
+         Horodatage de la réception du dernier message à partir du walsender
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">latest_end_lsn</code> <code class="type">pg_lsn</code>
+        </p>
+        <p>
+         Dernière position de transaction reportée par le walsender associé
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">latest_end_time</code> <code class="type">timestamp with time zone</code>
+        </p>
+        <p>
+         Horodatage de la dernière position de transaction reportée par le
+         walsender associé
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">slot_name</code> <code class="type">text</code>
+        </p>
+        <p>
+         Nom du slot de réplication utilisé par ce walreceiver
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">sender_host</code> <code class="type">text</code>
+        </p>
+        <p>
+         Hôte de l'instance <span class="productname">PostgreSQL</span> auquel ce processus
+         <span class="quote">« <span class="quote">wal receiver</span> »</span> est connecté. Il peut s'agir d'un nom d'hôte,
+         d'une adresse <code class="literal">IP</code> ou d'un chemin d'accès à un répertoire
+         si la connexion se fait via un socket Unix (dans ce dernier cas, il est facile
+         de le distinguer car il s'agira toujours d'un chemin absolu débutant
+         par le caractère (<code class="literal">/</code>).)
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">sender_port</code> <code class="type">integer</code>
+        </p>
+        <p>
+         Numéro de port de l'instance <span class="productname">PostgreSQL</span> auquel
+         wal receiver est connecté.
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">conninfo</code> <code class="type">text</code>
+        </p>
+        <p>
+         Chaîne de connexion utilisée par ce wal receiver, les informations sensibles
+         au niveau sécurité sont cachés.
+        </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="MONITORING-PG-STAT-RECOVERY-PREFETCH"><div class="titlepage"><div><div><h3 class="title">28.2.7. <code class="structname">pg_stat_recovery_prefetch</code> <a href="#MONITORING-PG-STAT-RECOVERY-PREFETCH" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.11.2" class="indexterm"></a><p>
+    The <code class="structname">pg_stat_recovery_prefetch</code> view will contain
+    only one row.  The columns <code class="structfield">wal_distance</code>,
+    <code class="structfield">block_distance</code> and
+    <code class="structfield">io_depth</code> show current values, and the
+    other columns show cumulative counters that can be reset
+    with the <code class="function">pg_stat_reset_shared</code> function.
+   </p><div class="table" id="PG-STAT-RECOVERY-PREFETCH-VIEW"><p class="title"><strong>Tableau 28.17. <code class="structname">pg_stat_recovery_prefetch</code> View</strong></p><div class="table-contents"><table class="table" summary="pg_stat_recovery_prefetch View" border="1"><colgroup><col /></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
+        Column Type
+       </p>
+       <p>
+        Description
+       </p></th></tr></thead><tbody><tr><td class="catalog_table_entry">
+        <p class="column_definition">
+         <code class="structfield">stats_reset</code> <code class="type">timestamp with time zone</code>
+        </p>
+        <p>
+         Time at which these statistics were last reset
+        </p>
+       </td></tr><tr><td class="catalog_table_entry">
+        <p class="column_definition">
+         <code class="structfield">prefetch</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Number of blocks prefetched because they were not in the buffer pool
+        </p>
+       </td></tr><tr><td class="catalog_table_entry">
+        <p class="column_definition">
+         <code class="structfield">hit</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Number of blocks not prefetched because they were already in the buffer pool
+        </p>
+       </td></tr><tr><td class="catalog_table_entry">
+        <p class="column_definition">
+         <code class="structfield">skip_init</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Number of blocks not prefetched because they would be zero-initialized
+        </p>
+       </td></tr><tr><td class="catalog_table_entry">
+        <p class="column_definition">
+         <code class="structfield">skip_new</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Number of blocks not prefetched because they didn't exist yet
+        </p>
+       </td></tr><tr><td class="catalog_table_entry">
+        <p class="column_definition">
+         <code class="structfield">skip_fpw</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Number of blocks not prefetched because a full page image was included in the WAL
+        </p>
+       </td></tr><tr><td class="catalog_table_entry">
+        <p class="column_definition">
+         <code class="structfield">skip_rep</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Number of blocks not prefetched because they were already recently prefetched
+        </p>
+       </td></tr><tr><td class="catalog_table_entry">
+        <p class="column_definition">
+         <code class="structfield">wal_distance</code> <code class="type">int</code>
+        </p>
+        <p>
+         How many bytes ahead the prefetcher is looking
+        </p>
+       </td></tr><tr><td class="catalog_table_entry">
+        <p class="column_definition">
+         <code class="structfield">block_distance</code> <code class="type">int</code>
+        </p>
+        <p>
+         How many blocks ahead the prefetcher is looking
+        </p>
+       </td></tr><tr><td class="catalog_table_entry">
+        <p class="column_definition">
+         <code class="structfield">io_depth</code> <code class="type">int</code>
+        </p>
+        <p>
+         How many prefetches have been initiated but are not yet known to have completed
+        </p>
+       </td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="MONITORING-PG-STAT-SUBSCRIPTION"><div class="titlepage"><div><div><h3 class="title">28.2.8. <code class="structname">pg_stat_subscription</code> <a href="#MONITORING-PG-STAT-SUBSCRIPTION" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.12.2" class="indexterm"></a><p>
+    La vue <code class="structname">pg_stat_subscription</code> contiendra une ligne
+    par souscription du worker principal (avec le PID NULL si le processus
+    worker n'est pas en cours d'exécution), et des lignes supplémentaires pour
+    les workers gérant la copie initiale de données des tables souscrites.
+   </p><div class="table" id="PG-STAT-SUBSCRIPTION"><p class="title"><strong>Tableau 28.18. Vue <code class="structname">pg_stat_subscription</code></strong></p><div class="table-contents"><table class="table" summary="Vue pg_stat_subscription" border="1"><colgroup><col /></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
+         Type
+        </p>
+        <p>
+         Description
+        </p></th></tr></thead><tbody><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">subid</code> <code class="type">oid</code>
+        </p>
+        <p>
+         OID de la souscription
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">subname</code> <code class="type">name</code>
+        </p>
+        <p>
+         Nom de la souscription
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">pid</code> <code class="type">integer</code>
+        </p>
+        <p>
+         Identifiant du processus worker de la souscription
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+        <code class="structfield">leader_pid</code> <code class="type">integer</code>
+       </p>
+       <p>
+        Identifiant du processus leader si ce processus est un worker
+        d'application parallélisé ; NULL si ce processus est un worker
+        d'application autonome ou un worker de synchronisation
+       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">relid</code> <code class="type">oid</code>
+        </p>
+        <p>
+         OID de la relation que le processus worker synchronise ;
+         NULL pour le processus worker apply principal et ses workers
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">received_lsn</code> <code class="type">pg_lsn</code>
+        </p>
+        <p>
+         Dernier emplacement de journal de transactions reçu, la valeur
+         initiale de ce champ étant 0 ; NULL pour les workers apply
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">last_msg_send_time</code> <code class="type">timestamp with time zone</code>
+        </p>
+        <p>
+         Horodatage d'envoi du dernier message reçu à partir du walsender
+         original ; NULL pour les workers apply
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">last_msg_receipt_time</code> <code class="type">timestamp with time zone</code>
+        </p>
+        <p>
+         Horodatage de réception du dernier message reçu du walsender
+         original ; NULL pour les workers apply
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">latest_end_lsn</code> <code class="type">pg_lsn</code>
+        </p>
+        <p>
+         Dernier emplacement des journaux de transactions rapporté par le
+         walsender original ; NULL pour les workers apply
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">latest_end_time</code> <code class="type">timestamp with time zone</code>
+        </p>
+        <p>
+         Horodatage du dernier emplacement de journal de transactions
+         rapporté par le walsender original
+        </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="MONITORING-PG-STAT-SUBSCRIPTION-STATS"><div class="titlepage"><div><div><h3 class="title">28.2.9. <code class="structname">pg_stat_subscription_stats</code> <a href="#MONITORING-PG-STAT-SUBSCRIPTION-STATS" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.13.2" class="indexterm"></a><p>
+    The <code class="structname">pg_stat_subscription_stats</code> view will contain
+    one row per subscription.
+   </p><div class="table" id="PG-STAT-SUBSCRIPTION-STATS"><p class="title"><strong>Tableau 28.19. <code class="structname">pg_stat_subscription_stats</code> View</strong></p><div class="table-contents"><table class="table" summary="pg_stat_subscription_stats View" border="1"><colgroup><col /></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
+        Column Type
+       </p>
+       <p>
+        Description
+       </p></th></tr></thead><tbody><tr><td class="catalog_table_entry"><p class="column_definition">
+        <code class="structfield">subid</code> <code class="type">oid</code>
+       </p>
+       <p>
+        OID of the subscription
+       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+        <code class="structfield">subname</code> <code class="type">name</code>
+       </p>
+       <p>
+        Name of the subscription
+       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+        <code class="structfield">apply_error_count</code> <code class="type">bigint</code>
+       </p>
+       <p>
+        Number of times an error occurred while applying changes
+       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+        <code class="structfield">sync_error_count</code> <code class="type">bigint</code>
+       </p>
+       <p>
+        Number of times an error occurred during the initial table
+        synchronization
+       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+        <code class="structfield">stats_reset</code> <code class="type">timestamp with time zone</code>
+       </p>
+       <p>
+        Time at which these statistics were last reset
+       </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="MONITORING-PG-STAT-SSL-VIEW"><div class="titlepage"><div><div><h3 class="title">28.2.10. <code class="structname">pg_stat_ssl</code> <a href="#MONITORING-PG-STAT-SSL-VIEW" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.14.2" class="indexterm"></a><p>
+    La vue <code class="structname">pg_stat_ssl</code> contiendra une
+    ligne par backend ou processus d'envoi de WAL, montrant
+    des statistiques sur l'usage de SSL dans cette connexion. Elle
+    peut être jointe à <code class="structname">pg_stat_activity</code>
+    ou <code class="structname">pg_stat_replication</code> sur la colonne
+    <code class="structfield">pid</code> pour obtenir plus de détails sur
+    la connexion.
+   </p><div class="table" id="PG-STAT-SSL-VIEW"><p class="title"><strong>Tableau 28.20. Vue <code class="structname">pg_stat_ssl</code></strong></p><div class="table-contents"><table class="table" summary="Vue pg_stat_ssl" border="1"><colgroup><col /></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
+         Type
+        </p>
+        <p>
+         Description
+        </p></th></tr></thead><tbody><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">pid</code> <code class="type">integer</code>
+        </p>
+        <p>
+         ID du processus backend ou du processus d'envoi de WAL
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">ssl</code> <code class="type">boolean</code>
+        </p>
+        <p>
+         True si SSL est utilisé dans cette connexion
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">version</code> <code class="type">text</code>
+        </p>
+        <p>
+         Version de SSL utilisée, ou NULL si SSL n'est pas utilisé
+         pour cette connexion
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">cipher</code> <code class="type">text</code>
+        </p>
+        <p>
+         Nom du chiffrement SSL utilisé, ou NULL si SSL n'est pas
+         utilisé pour cette connexion
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">bits</code> <code class="type">integer</code>
+        </p>
+        <p>
+         Nombre de bits dans l'algorithme de chiffrement utilisé,
+         ou NULL si SSL n'est pas utilisé pour cette connexion
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">client_dn</code> <code class="type">text</code>
+        </p>
+        <p>
+         Champ Distinguished Name (DN) utilisé par le certificat du
+         client, ou NULL si aucun certificat client n'a été fourni ou si
+         SSL n'est pas utilisé pour cette connexion. Ce champ est tronqué
+         si le champ DN est plus long que <code class="symbol">NAMEDATALEN</code>
+         (64 caractères dans une compilation standard).
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">client_serial</code> <code class="type">numeric</code>
+        </p>
+        <p>
+         Numéro de série du certificat client ou NULL si aucun certificat
+         n'a été fourni ou si le SSL n'est pas utilisé dans cette connexion. La
+         combinaison du numéro de série du certification et de l'émetteur du
+         certificat identifie de façon unique un certificat (sauf si l'émetteur
+         réutilise par erreur les numéros de série).
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">issuer_dn</code> <code class="type">text</code>
+        </p>
+        <p>
+         DN de l'émetteur du certificat client ou NULL si aucun certificat
+         client n'a été fourni ou si le SSL n'est pas utilisé dans cette
+         connexion. Ce champ est tronqué comme
+         <code class="structfield">client_dn</code>.
+        </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="MONITORING-PG-STAT-GSSAPI-VIEW"><div class="titlepage"><div><div><h3 class="title">28.2.11. <code class="structname">pg_stat_gssapi</code> <a href="#MONITORING-PG-STAT-GSSAPI-VIEW" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.15.2" class="indexterm"></a><p>
+    La vue <code class="structname">pg_stat_gssapi</code> contient une ligne par
+    processus serveur, affichant des informations sur l'utilisation de GSSAPI
+    pour cette connexion. Elle peut être jointe à
+    <code class="structname">pg_stat_activity</code> ou
+    <code class="structname">pg_stat_replication</code> sur la colonne
+    <code class="structfield">pid</code> pour obtenir plus de détails sur la
+    connexion.
+   </p><div class="table" id="PG-STAT-GSSAPI-VIEW"><p class="title"><strong>Tableau 28.21. Vue <code class="structname">pg_stat_gssapi</code></strong></p><div class="table-contents"><table class="table" summary="Vue pg_stat_gssapi" border="1"><colgroup><col /></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
+         Type
+        </p>
+        <p>
+         Description
+        </p></th></tr></thead><tbody><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">pid</code> <code class="type">integer</code>
+        </p>
+        <p>
+         Identifiant du processus serveur
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">gss_authenticated</code> <code class="type">boolean</code>
+        </p>
+        <p>
+         True si l'authentification GSSAPI a été utilisée pour cette connexion
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">principal</code> <code class="type">text</code>
+        </p>
+        <p>
+         Principal utilisé pour authentifier cette connexion, ou NULL si
+         GSSAPI n'a pas été utilisé pour authentifier cette connexion. Ce champ
+         est tronqué si le principal est plus long que
+         <code class="symbol">NAMEDATALEN</code> (64 caractères dans une construction
+         standard).
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">encrypted</code> <code class="type">boolean</code>
+        </p>
+        <p>
+         True si le chiffrement GSSAPI est utilisé avec cette connexion
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+        <code class="structfield">credentials_delegated</code> <code class="type">boolean</code>
+       </p>
+       <p>
+        Vrai si les informations d'identification GSSAPI ont été déléguées sur
+        cette connexion.
+       </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="MONITORING-PG-STAT-ARCHIVER-VIEW"><div class="titlepage"><div><div><h3 class="title">28.2.12. <code class="structname">pg_stat_archiver</code> <a href="#MONITORING-PG-STAT-ARCHIVER-VIEW" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.16.2" class="indexterm"></a><p>
+    La vue <code class="structname">pg_stat_archiver</code> aura toujours une seule
+    ligne contenant les données du processus d'archivage de l'instance.
+   </p><div class="table" id="PG-STAT-ARCHIVER-VIEW"><p class="title"><strong>Tableau 28.22. Vue <code class="structname">pg_stat_archiver</code></strong></p><div class="table-contents"><table class="table" summary="Vue pg_stat_archiver" border="1"><colgroup><col /></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
+         Type
+        </p>
+        <p>
+         Description
+        </p></th></tr></thead><tbody><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">archived_count</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de journaux de transactions archivés avec succès
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">last_archived_wal</code> <code class="type">text</code>
+        </p>
+        <p>
+         Nom du plus récent journal de transaction archivé avec succès
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">last_archived_time</code> <code class="type">timestamp with time zone</code>
+        </p>
+        <p>
+         Horodatage de la plus récente opération d'archivage réussie
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">failed_count</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre d'échecs d'archivage de journaux de transactions
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">last_failed_wal</code> <code class="type">text</code>
+        </p>
+        <p>
+         Nom du journal de transactions correspondant au plus récent archivage
+         échoué
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">last_failed_time</code> <code class="type">timestamp with time zone</code>
+        </p>
+        <p>
+         Horodatage de la plus récente  opération d'archivage échouée
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">stats_reset</code> <code class="type">timestamp with time zone</code>
+        </p>
+        <p>
+         Horodatage de la dernière réinitialisation de ces statistiques
+        </p></td></tr></tbody></table></div></div><br class="table-break" /><p>
+    Normally, WAL files are archived in order, oldest to newest, but that is
+    not guaranteed, and does not hold under special circumstances like when
+    promoting a standby or after crash recovery. Therefore it is not safe to
+    assume that all files older than
+    <code class="structfield">last_archived_wal</code> have also been successfully
+    archived.
+   </p></div><div class="sect2" id="MONITORING-PG-STAT-IO-VIEW"><div class="titlepage"><div><div><h3 class="title">28.2.13. <code class="structname">pg_stat_io</code> <a href="#MONITORING-PG-STAT-IO-VIEW" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.17.2" class="indexterm"></a><p>
+   La vue <code class="structname">pg_stat_io</code> contient une ligne pour chaque
+   combinaisons de type de processusn objet cible d'entrées/sorties disques,
+   et contexte d'entrées/sorties disques, affichant des statistiques sur
+   l'utilisation des entrées/sorties disques par l'instance. Les combinaisons
+   qui n'ont pas de sens sont omises.
+  </p><p>
+   Actuellement, les entrées/sorties disques sur des relations (par exemple,
+   tables, index) sont tracées. Néanmoins, les entrées/sorties disques qui
+   ne passent pas par le cache disque (par exemple lors du déplacement
+   d'une table d'un tablespace à un autre) ne sont pas actuellement tracées.
+  </p><div class="table" id="PG-STAT-IO-VIEW"><p class="title"><strong>Tableau 28.23. Vue de <code class="structname">pg_stat_io</code></strong></p><div class="table-contents"><table class="table" summary="Vue de pg_stat_io" border="1"><colgroup><col /></colgroup><thead><tr><th class="catalog_table_entry">
+       <p class="column_definition">
+        Type de colonne
+       </p>
+       <p>
+        Description
+       </p>
+      </th></tr></thead><tbody><tr><td class="catalog_table_entry">
+       <p class="column_definition">
+        <code class="structfield">backend_type</code> <code class="type">text</code>
+       </p>
+       <p>
+        Type de processus backend (par exemple un background worker, un autovacuum
+        worker). Voir <a class="link" href="monitoring-stats.html#MONITORING-PG-STAT-ACTIVITY-VIEW" title="28.2.3. pg_stat_activity">
+        <code class="structname">pg_stat_activity</code></a> pour plus d'informations
+        sur les différents <code class="varname">backend_type</code>. Certains
+        <code class="varname">backend_type</code> n'accumulent pas de statistiques sur les
+        entrées/sorties disques et ne seront pas inclus dans la vue.
+       </p>
+      </td></tr><tr><td class="catalog_table_entry">
+       <p class="column_definition">
+        <code class="structfield">object</code> <code class="type">text</code>
+       </p>
+       <p>
+        Objet cible d'une opération d'entrées/sorties disques. Les valeurs
+        possibles sont :
+       </p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
+          <code class="literal">relation</code> : relations permanentes.
+         </p></li><li class="listitem"><p>
+          <code class="literal">temp relation</code> : relations temporaires.
+         </p></li></ul></div><p>
+       </p>
+      </td></tr><tr><td class="catalog_table_entry">
+       <p class="column_definition">
+        <code class="structfield">context</code> <code class="type">text</code>
+       </p>
+       <p>
+        Le contexte d'une opération d'entrées/sorties disques. Les valeurs
+        possibles sont :
+       </p>
+       <div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
+          <code class="literal">normal</code> : Le <code class="varname">context</code> par défaut
+          ou standard pour un type d'opérations d'entrées/sorties disques. Par
+          exemple, par défaut, les données des relation sont lues et écrites via
+          le cache disque. De ce fait, les lectures et écritures des données
+          des relations à partir du cache sont tracées dans le
+          <code class="varname">context</code> <code class="literal">normal</code>.
+         </p></li><li class="listitem"><p>
+          <code class="literal">vacuum</code> : les opérations d'entrées/sorties disques
+          réalisées en dehors du cache disque lors du nettoyage et de l'analyse
+          des relations permanentes. Le nettoyage des tables temporaires
+          utilisent le même cache local que les autres opérations d'entrées/sorties
+          disques des tables temporaires et sont tracées dans le
+          <code class="varname">context</code> <code class="literal">normal</code>.
+         </p></li><li class="listitem"><p>
+          <code class="literal">bulkread</code> : certaines grosses opérations de
+          lecture faites en dehors du cache disque, par exemple pour un parcours
+          séquentiel d'une grosse table.
+         </p></li><li class="listitem"><p>
+          <code class="literal">bulkwrite</code> : certaines grosses opérations
+          d'écriture faites en dehors du cache disque, telles que
+          <code class="command">COPY</code>.
+         </p></li></ul></div>
+      </td></tr><tr><td class="catalog_table_entry">
+       <p class="column_definition">
+        <code class="structfield">reads</code> <code class="type">bigint</code>
+       </p>
+       <p>
+        Nombre d'opérations de lectures, chacune de la taille indiquée dans
+        <code class="varname">op_bytes</code>.
+       </p>
+      </td></tr><tr><td class="catalog_table_entry">
+       <p class="column_definition">
+        <code class="structfield">read_time</code> <code class="type">double precision</code>
+       </p>
+       <p>
+        Temps passés aux opérations de lecture en millisecondes (si
+        <a class="xref" href="runtime-config-statistics.html#GUC-TRACK-IO-TIMING">track_io_timing</a> est activé, sinon zéro)
+       </p>
+      </td></tr><tr><td class="catalog_table_entry">
+       <p class="column_definition">
+        <code class="structfield">writes</code> <code class="type">bigint</code>
+       </p>
+       <p>
+        Nombre d'opérations d'écritures, chacune de la taille indiquée dans
+        <code class="varname">op_bytes</code>.
+       </p>
+      </td></tr><tr><td class="catalog_table_entry">
+       <p class="column_definition">
+        <code class="structfield">write_time</code> <code class="type">double precision</code>
+       </p>
+       <p>
+        Temps passés aux opérations d'écriture en millisecondes (si
+        <a class="xref" href="runtime-config-statistics.html#GUC-TRACK-IO-TIMING">track_io_timing</a> est activé, sinon zéro)
+       </p>
+      </td></tr><tr><td class="catalog_table_entry">
+       <p class="column_definition">
+        <code class="structfield">writebacks</code> <code class="type">bigint</code>
+       </p>
+       <p>
+        Nombre d'unités de la taille <code class="varname">op_bytes</code> que le
+        processus a réclamé au noyau pour une écriture sur un stockage permanent.
+       </p>
+      </td></tr><tr><td class="catalog_table_entry">
+       <p class="column_definition">
+        <code class="structfield">writeback_time</code> <code class="type">double precision</code>
+       </p>
+       <p>
+        Temps passé en opérations de réécriture en millisecondes (si
+        <a class="xref" href="runtime-config-statistics.html#GUC-TRACK-IO-TIMING">track_io_timing</a> est activé, sinon zéro). Ceci
+        inclut le temps passé en queue pour les demandes d'écriture et,
+        potentiellement, le temps passé à écrire des données modifiées.
+       </p>
+      </td></tr><tr><td class="catalog_table_entry">
+       <p class="column_definition">
+        <code class="structfield">extends</code> <code class="type">bigint</code>
+       </p>
+       <p>
+        Nombre d'opérations d'agrandissement de relations, chacune de la taille
+        spécifiée dans <code class="varname">op_bytes</code>.
+       </p>
+      </td></tr><tr><td class="catalog_table_entry">
+       <p class="column_definition">
+        <code class="structfield">extend_time</code> <code class="type">double precision</code>
+       </p>
+       <p>
+        Temps passé dans des opérations d'agrandissement en millisecondes (si
+        <a class="xref" href="runtime-config-statistics.html#GUC-TRACK-IO-TIMING">track_io_timing</a> est activé, sinon zéro)
+       </p>
+      </td></tr><tr><td class="catalog_table_entry">
+       <p class="column_definition">
+        <code class="structfield">op_bytes</code> <code class="type">bigint</code>
+       </p>
+       <p>
+        Nombre d'octets par unité de lecture, écriture ou agrandissement.
+       </p>
+       <p>
+        Les lectures, écritures et agrandissements des relations sont faites
+        dans des unités de <code class="varname">block_size</code>, dérivées à partir
+        du paramètre de compilation <code class="symbol">BLCKSZ</code>, qui vaut par
+        défaut <code class="literal">8192</code>.
+       </p>
+      </td></tr><tr><td class="catalog_table_entry">
+       <p class="column_definition">
+        <code class="structfield">hits</code> <code class="type">bigint</code>
+       </p>
+       <p>
+        Nombre de fois qu'un bloc désiré a été trouvé dans le cache disque.
+       </p>
+      </td></tr><tr><td class="catalog_table_entry">
+       <p class="column_definition">
+        <code class="structfield">evictions</code> <code class="type">bigint</code>
+       </p>
+       <p>
+        Nombre de fois qu'un bloc a été écrit à partir d'un cache partagé ou local
+        pour le rendre disponible à d'autres utilisations.
+       </p>
+       <p>
+        Dans un <code class="varname">context</code> <code class="literal">normal</code>, cela compte
+        le nombre de fois où un bloc a été enlevé d'un cache et remplacé par un
+        autre bloc. Dans les contextes <code class="literal">bulkwrite</code>,
+        <code class="literal">bulkread</code> et <code class="literal">vacuum</code>, cela compte le
+        nombre de fois où un bloc a été enlevé du cache partagé pour ajouter le bloc
+        dans un buffer séparé de taille limitée pour une utilisation dans le cas
+        d'opération d'entrées/sorties disques en masse.
+        </p>
+      </td></tr><tr><td class="catalog_table_entry">
+       <p class="column_definition">
+        <code class="structfield">reuses</code> <code class="type">bigint</code>
+       </p>
+       <p>
+        Le nombre de fois où un buffer existant dans un buffer de taille limité a
+        été réutilisé dans le cadre d'une opération d'entrées/sorties disques des
+        contextes <code class="literal">bulkread</code>, <code class="literal">bulkwrite</code> ou
+        <code class="literal">vacuum</code>.
+       </p>
+      </td></tr><tr><td class="catalog_table_entry">
+       <p class="column_definition">
+        <code class="structfield">fsyncs</code> <code class="type">bigint</code>
+       </p>
+       <p>
+        Nombre d'appels à <code class="literal">fsync</code>. Ils sont tracés uniquement
+        dans le <code class="varname">context</code> <code class="literal">normal</code>.
+       </p>
+      </td></tr><tr><td class="catalog_table_entry">
+       <p class="column_definition">
+        <code class="structfield">fsync_time</code> <code class="type">double precision</code>
+       </p>
+       <p>
+        Temps passé dans les opérations fsync en millisecondes (si
+        <a class="xref" href="runtime-config-statistics.html#GUC-TRACK-IO-TIMING">track_io_timing</a> est activé, sinon zéro)
+       </p>
+      </td></tr><tr><td class="catalog_table_entry">
+       <p class="column_definition">
+        <code class="structfield">stats_reset</code> <code class="type">timestamp with time zone</code>
+       </p>
+       <p>
+        Horodatage de la dernière réinitialisation des statistiques.
+       </p>
+      </td></tr></tbody></table></div></div><br class="table-break" /><p>
+   Certains types de processus backend ne réalisent jamais d'opérations
+   d'entrées/sorties sur certains objets et/ou certains contextes. Ces lignes
+   sont omises de la vue. Par exemple, le checkpointer ne s'occupe pas des
+   tables temporaires, donc il n'y aura pas de lignes pour
+   <code class="varname">backend_type</code> <code class="literal">checkpointer</code> et
+   <code class="varname">object</code> <code class="literal">temp relation</code>.
+  </p><p>
+   De plus, certaines opérations d'entrées/sorties disques ne seront jamais
+   réalisées, soit par certains types de backends soit par certains objets
+   soit par certains contextes. Ces cellules seront à NULL. Par exemple, les
+   tables temporaires ne sont jamais synchronisées sur disque
+   (<code class="literal">fsync</code>), donc la colonne <code class="varname">fsyncs</code> sera
+   à  NULL pour <code class="varname">object</code> <code class="literal">temp relation</code>. De
+   plus, le background writer ne fait pas de lectures, donc la colonne
+   <code class="varname">reads</code> seront NULL pour les lignes
+   <code class="varname">backend_type</code> <code class="literal">background writer</code>.
+  </p><p>
+   <code class="structname">pg_stat_io</code> peut être utilisé pour informer
+   sur l'optimisation de la base.
+   Par exemple :
+   </p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
+      Un grand nombre d'<code class="varname">évictions</code> peut indiquer que le cache
+      disque (paramètre <code class="literal">shared_buffers</code>) doit être
+      augmenté.
+     </p></li><li class="listitem"><p>
+      Les backends clients se basent sur le checkpointer pour s'assurer que
+      les données sont enregistrées sur un stockage permanent. De grands nombres
+      pour <code class="varname">fsyncs</code> pour <code class="literal">client backend</code>
+      pourrait indiquer une mauvaise configuration du cache disque ou du
+      checkpointer. Il existe plus d'informations sur la configuration du
+      checkpointer dans <a class="xref" href="wal-configuration.html" title="30.5. Configuration des journaux de transaction">Section 30.5</a>.
+     </p></li><li class="listitem"><p>
+      Habituellement, les backends client doivent être capable de se baser sur
+      les processus auxiliaires tels que le checkpointer et le background writer
+      pour écrire autant que possible les données modifiées. De grands nombres d'écritures par des backends clients peuvent indiquer une mauvaise
+      configuration du cache disque ou du checkpointer. Plus d'informations sur
+      le checkpointer sont disponibles dans <a class="xref" href="wal-configuration.html" title="30.5. Configuration des journaux de transaction">Section 30.5</a>.
+     </p></li></ul></div><p>
+  </p><div class="note"><h3 class="title">Note</h3><p>
+    Les colonnes traçant les durées des entrées/sorties disques seront à des
+    valeurs différentes de zéro si <a class="xref" href="runtime-config-statistics.html#GUC-TRACK-IO-TIMING">track_io_timing</a> est
+    activé. L'utilisateur doit faire attention lors de l'utilisation de ces
+    colonnes avec celles opérations d'entrée/sorties disqe correspondantes
+    au cas où <code class="varname">track_io_timing</code> n'était pas activé en
+    permanence depuis la dernière réinitialisation des statistiques.
+   </p></div></div><div class="sect2" id="MONITORING-PG-STAT-BGWRITER-VIEW"><div class="titlepage"><div><div><h3 class="title">28.2.14. <code class="structname">pg_stat_bgwriter</code> <a href="#MONITORING-PG-STAT-BGWRITER-VIEW" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.18.2" class="indexterm"></a><p>
+    La vue <code class="structname">pg_stat_bgwriter</code> aura toujours une ligne
+    unique, contenant les données globales de l'instance.
+   </p><div class="table" id="PG-STAT-BGWRITER-VIEW"><p class="title"><strong>Tableau 28.24. Vue <code class="structname">pg_stat_bgwriter</code></strong></p><div class="table-contents"><table class="table" summary="Vue pg_stat_bgwriter" border="1"><colgroup><col /></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
+         Type
+        </p>
+        <p>
+         Description
+        </p></th></tr></thead><tbody><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">checkpoints_timed</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de checkpoints planifiés ayant été effectués
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">checkpoints_req</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de checkpoints demandés ayant été effectués
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">checkpoint_write_time</code> <code class="type">double precision</code>
+        </p>
+        <p>
+         Temps total passé dans la partie des checkpoints
+         où les fichiers sont écrits sur disque, en millisecondes.
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">checkpoint_sync_time</code> <code class="type">double precision</code>
+        </p>
+        <p>
+         Temps total passé dans la partie des checkpoints
+         où les fichiers sont synchronisés sur le disque, en millisecondes.
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">buffers_checkpoint</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de tampons écrits durant des checkpoints
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">buffers_clean</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de tampons écrits par le processus background writer
+         (processus d'écriture en tâche de fond)
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">maxwritten_clean</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de fois que le processus background writer a arrêté
+         son parcours de nettoyage pour avoir écrit trop de tampons
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">buffers_backend</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de tampons écrits directement par un processus serveur
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">buffers_backend_fsync</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de fois qu'un processus serveur a du exécuter son propre appel à
+         <code class="function">fsync</code> (normalement le processus background writer
+         gère ces appels même quand le processus serveur effectue sa propre
+         écriture)
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">buffers_alloc</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de tampons alloués
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">stats_reset</code> <code class="type">timestamp with time zone</code>
+        </p>
+        <p>
+         Dernière fois que ces statistiques ont été réinitialisées
+        </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="MONITORING-PG-STAT-WAL-VIEW"><div class="titlepage"><div><div><h3 class="title">28.2.15. <code class="structname">pg_stat_wal</code> <a href="#MONITORING-PG-STAT-WAL-VIEW" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.19.2" class="indexterm"></a><p>
+   La vue <code class="structname">pg_stat_wal</code> a toujours une ligne,
+   contenant les données sur l'activité des journaux de transaction de
+   l'instance.
+  </p><div class="table" id="PG-STAT-WAL-VIEW"><p class="title"><strong>Tableau 28.25. <code class="structname">pg_stat_wal</code> View</strong></p><div class="table-contents"><table class="table" summary="pg_stat_wal View" border="1"><colgroup><col /></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
+       Type de la colonne
+      </p>
+      <p>
+       Description
+      </p></th></tr></thead><tbody><tr><td class="catalog_table_entry"><p class="column_definition">
+       <code class="structfield">wal_records</code> <code class="type">bigint</code>
+      </p>
+      <p>
+       Nombre total d'enregistrements générés dans les journaux de transaction
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+       <code class="structfield">wal_fpi</code> <code class="type">bigint</code>
+      </p>
+      <p>
+       Nombre total d'images de pages complètes générées dans les journaux de
+       transactions
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+       <code class="structfield">wal_bytes</code> <code class="type">numeric</code>
+      </p>
+      <p>
+       Quantité totale de journaux de transactions générés en octets.
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+       <code class="structfield">wal_buffers_full</code> <code class="type">bigint</code>
+      </p>
+      <p>
+       Nombre de fois où des données de journaux de transactions ont été
+       écrites sur disque parce que le cache des journaux de transactions était
+       rempli
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+       <code class="structfield">wal_write</code> <code class="type">bigint</code>
+      </p>
+      <p>
+       Nombre de fois où les tampons de journaux de transactions ont été écrits
+       sur disque via des appels à <code class="function">XLogWrite</code>.
+       Voir <a class="xref" href="wal-configuration.html" title="30.5. Configuration des journaux de transaction">Section 30.5</a> pour plus d'informations sur la
+       fonction interne de journaux de transactions
+       <code class="function">XLogWrite</code>.
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+       <code class="structfield">wal_sync</code> <code class="type">bigint</code>
+      </p>
+      <p>
+       Nombre de fois où les fichiers des journaux de transactions ont été
+       synchronisés sur disque via des appels à
+       <code class="function">issue_xlog_fsync</code> (si
+       <a class="xref" href="runtime-config-wal.html#GUC-FSYNC">fsync</a> est à <code class="literal">on</code> et
+       <a class="xref" href="runtime-config-wal.html#GUC-WAL-SYNC-METHOD">wal_sync_method</a> vaut soit
+       <code class="literal">fdatasync</code>, <code class="literal">fsync</code> soit
+       <code class="literal">fsync_writethrough</code>), sinon zéro.
+       Voir <a class="xref" href="wal-configuration.html" title="30.5. Configuration des journaux de transaction">Section 30.5</a> pour plus d'informations sur la
+       fonction interne des journaux de transaction
+       <code class="function">issue_xlog_fsync</code>.
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+       <code class="structfield">wal_write_time</code> <code class="type">double precision</code>
+      </p>
+      <p>
+       Temps total dépensé à l'écriture du cache des journaux de transactions
+       sur disque via des appels à <code class="function">XLogWrite</code>, en
+       millisecondes (si <a class="xref" href="runtime-config-statistics.html#GUC-TRACK-WAL-IO-TIMING">track_wal_io_timing</a> est activé,
+       sinon zéro). Cela inclut le temps de synchronisation quand
+       <code class="varname">wal_sync_method</code> vaut soit
+       <code class="literal">open_datasync</code> soit <code class="literal">open_sync</code>.
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+       <code class="structfield">wal_sync_time</code> <code class="type">double precision</code>
+      </p>
+      <p>
+       Temps total dépensé à synchroniser les fichiers des journaux de
+       transactions vers le disque via des appels à
+       <code class="function">issue_xlog_fsync</code>, en millisecondes
+       (si <code class="varname">track_wal_io_timing</code> est activé, et
+       <code class="varname">fsync</code> vaut <code class="literal">on</code>, et
+       <code class="varname">wal_sync_method</code> vaut soit
+       <code class="literal">fdatasync</code>, soit <code class="literal">fsync</code> soit
+       <code class="literal">fsync_writethrough</code>). Sinon zéro.
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+       <code class="structfield">stats_reset</code> <code class="type">timestamp with time zone</code>
+      </p>
+      <p>
+       Date où ces statistiques ont été remises à zéro
+      </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="MONITORING-PG-STAT-DATABASE-VIEW"><div class="titlepage"><div><div><h3 class="title">28.2.16. <code class="structname">pg_stat_database</code> <a href="#MONITORING-PG-STAT-DATABASE-VIEW" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.20.2" class="indexterm"></a><p>
+    La vue <code class="structname">pg_stat_database</code> ne contiendra qu'une ligne
+    pour chaque base de données dans l'instance, plus une pour les objets
+    partagés, montrant ses statistiques globales.
+   </p><div class="table" id="PG-STAT-DATABASE-VIEW"><p class="title"><strong>Tableau 28.26. Vue <code class="structname">pg_stat_database</code></strong></p><div class="table-contents"><table class="table" summary="Vue pg_stat_database" border="1"><colgroup><col /></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
+         Type
+        </p>
+        <p>
+         Description
+        </p></th></tr></thead><tbody><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">datid</code> <code class="type">oid</code>
+        </p>
+        <p>
+         OID d'une base de données, ou 0 pour les objets partagés
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">datname</code> <code class="type">name</code>
+        </p>
+        <p>
+         Nom de cette base de données, or <code class="literal">NULL</code> pour les objets
+         partagés
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">numbackends</code> <code class="type">integer</code>
+        </p>
+        <p>
+         Nombre de processus serveur actuellement connectés à cette base de
+         données, ou <code class="literal">NULL</code> pour les objets partagés. C'est la
+         seule colonne de cette vue qui renvoie une valeur reflétant l'état
+         actuel ; toutes les autres colonnes renvoient les valeurs
+         accumulées depuis la dernière réinitialisation
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">xact_commit</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de transactions de cette base de données qui ont été
+         validées
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">xact_rollback</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de transactions de cette base de données qui ont été
+         annulées
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">blks_read</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de blocs disques lus dans cette base de données
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">blks_hit</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de fois que des blocs disques étaient déjà dans le cache tampon,
+         et qu'il n'a donc pas été nécessaire de les lire sur disque (cela
+         n'inclut que les accès dans le cache tampon de PostgreSQL, pas dans le
+         cache de fichiers du système d'exploitation).
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">tup_returned</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Number of live rows fetched by sequential scans and index entries returned by index scans in this database
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">tup_fetched</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Number of live rows fetched by index scans in this database
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">tup_inserted</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de lignes insérées par des requêtes dans cette base de données
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">tup_updated</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de lignes mises à jour par des requêtes dans cette base de données
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">tup_deleted</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de lignes supprimées par des requêtes dans cette base de données
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">conflicts</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de requêtes annulées à cause de conflits avec la restauration dans cette
+         base de données. (Les conflits n'arrivent que sur des serveurs de standby ; voir
+         <a class="link" href="monitoring-stats.html#MONITORING-PG-STAT-DATABASE-CONFLICTS-VIEW" title="28.2.17. pg_stat_database_conflicts">
+          <code class="structname">pg_stat_database_conflicts</code></a> pour plus de détails.)
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">temp_files</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de fichiers temporaires créés par des requêtes dans cette base
+         de données. Tous les fichiers temporaires sont comptabilisés, quel que soit
+         la raison de la création du fichier temporaire (par exemple, un tri ou un hachage) et
+         quel que soit la valeur du paramètre <a class="xref" href="runtime-config-logging.html#GUC-LOG-TEMP-FILES">log_temp_files</a>.
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">temp_bytes</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Quantité totale de données écrites dans des fichiers temporaires
+         par des requêtes dans cette base de données. Tous les fichiers
+         temporaires sont comptabilisés, quel que soit la raison de la création
+         de ce fichier temporaire, et de la valeur du paramètre
+         <a class="xref" href="runtime-config-logging.html#GUC-LOG-TEMP-FILES">log_temp_files</a>.
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">deadlocks</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de verrous mortels détectés dans cette base de données
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">checksum_failures</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre d'échecs pour la vérification des sommes de contrôle détectés sur
+         cette base de données (ou sur un objet partagé), ou NULL si les sommes de
+         contrôle ne sont pas activées.
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">checksum_last_failure</code> <code class="type">timestamp with time zone</code>
+        </p>
+        <p>
+         Horodatage du dernier échec de vérification de somme de contrôle
+         pour un bloc détecté dans cette base (ou sur un objet partagé), ou NULL
+         si les sommes de contrôle ne sont pas activés.
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">blk_read_time</code> <code class="type">double precision</code>
+        </p>
+        <p>
+         Temps passé à lire des blocs de donnée dans des fichiers par des
+         processus serveur dans cette base de données, en millisecondes
+         (si <a class="xref" href="runtime-config-statistics.html#GUC-TRACK-IO-TIMING">track_io_timing</a> est activé, sinon zéro)
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">blk_write_time</code> <code class="type">double precision</code>
+        </p>
+        <p>
+         Temps passé à écrire des blocs de données dans des fichiers par
+         les processus serveur dans cette base de données, en millisecondes
+         (si <a class="xref" href="runtime-config-statistics.html#GUC-TRACK-IO-TIMING">track_io_timing</a> est activé, sinon zéro)
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+       <code class="structfield">session_time</code> <code class="type">double precision</code>
+      </p>
+      <p>
+       Temps passé à écrire par les sessions de cette base de données, en
+       millisecondes (notez que les statistiques sont seulement mises à jour
+       quand l'état d'une session change, ainsi si des sessions ont été
+       inactives longtemps, ce temps d'inactivité ne sera pas inclus)
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+       <code class="structfield">active_time</code> <code class="type">double precision</code>
+      </p>
+      <p>
+       Temps passé à exécuter des expressions SQL dans cette base de données,
+       en millisecondes (ceci correspond à l'état <code class="literal">actif</code> ainsi
+       qu'à l'<code class="literal">appel de fonction fastpath</code> dans
+       <a class="link" href="monitoring-stats.html#MONITORING-PG-STAT-ACTIVITY-VIEW" title="28.2.3. pg_stat_activity">
+       <code class="structname">pg_stat_activity</code></a>)
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+       <code class="structfield">idle_in_transaction_time</code> <code class="type">double precision</code>
+      </p>
+      <p>
+       Temps passé inactif dans une transaction dans cette base de données, en
+       millisecondes (cela correspond aux états <code class="literal">inactif dans une
+       transaction</code> (<span class="quote">« <span class="quote">idle in transaction</span> »</span>) et
+       <code class="literal">inactif dans une transaction (annulé)</code>
+       (<span class="quote">« <span class="quote">idle in transaction (aborted)</span> »</span>) dans <a class="link" href="monitoring-stats.html#MONITORING-PG-STAT-ACTIVITY-VIEW" title="28.2.3. pg_stat_activity"><code class="structname">pg_stat_activity</code></a>)
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+       <code class="structfield">sessions</code> <code class="type">bigint</code>
+      </p>
+      <p>
+       Nombre total de sessions établies dans cette base de données
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+       <code class="structfield">sessions_abandoned</code> <code class="type">bigint</code>
+      </p>
+      <p>
+       Nombre de sessions dans cette base de données qui ont été terminées
+       parce que la connexion au client a été perdue
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+       <code class="structfield">sessions_fatal</code> <code class="type">bigint</code>
+      </p>
+      <p>
+       Nombre de sessions dans cette base de données qui ont été terminées
+       par des erreurs fatales
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+       <code class="structfield">sessions_killed</code> <code class="type">bigint</code>
+      </p>
+      <p>
+       Nombre de sessions dans cette base de données qui ont été terminées
+       par l'intervention d'un opérateur
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">stats_reset</code> <code class="type">timestamp with time zone</code>
+        </p>
+        <p>
+         Dernière fois que ces statistiques ont été réinitialisées
+        </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="MONITORING-PG-STAT-DATABASE-CONFLICTS-VIEW"><div class="titlepage"><div><div><h3 class="title">28.2.17. <code class="structname">pg_stat_database_conflicts</code> <a href="#MONITORING-PG-STAT-DATABASE-CONFLICTS-VIEW" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.21.2" class="indexterm"></a><div class="warning"><h3 class="title">Avertissement</h3><p>
+     Utiliser <code class="function">pg_stat_reset()</code> réinitialise aussi les
+     compteurs que l'autovacuum utilise pour déterminer quand déclencher une
+     opération VACUUM ou une opération ANALYZE. Réinitialiser ces compteurs peut
+     empêcher l'autovacuum de réaliser un travail pourtant nécessaire, ce qui
+     entrainerait comme conséquence une fragmentation des tables ou des
+     statistiques obsolètes sur les données des tables. Un
+     <code class="command">ANALYZE</code> sur la base est recommandé après avoir
+     réinitialisé les statistiques.
+    </p></div><p>
+    La vue <code class="structname">pg_stat_database_conflicts</code> contiendra
+    une ligne par base de données, montrant des statistiques au niveau
+    de chaque base de données concernant les requêtes annulées survenant à
+    cause de conflits avec la restauration sur des serveurs standby. Cette
+    vue contiendra seulement des informations sur les serveurs standby,
+    dans la mesure où aucun conflit ne survient sur les serveurs
+    primaires.
+   </p><div class="table" id="PG-STAT-DATABASE-CONFLICTS-VIEW"><p class="title"><strong>Tableau 28.27. Vue <code class="structname">pg_stat_database_conflicts</code></strong></p><div class="table-contents"><table class="table" summary="Vue pg_stat_database_conflicts" border="1"><colgroup><col /></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
+         Type
+        </p>
+        <p>
+         Description
+        </p></th></tr></thead><tbody><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">datid</code> <code class="type">oid</code>
+        </p>
+        <p>
+         OID de la base de données
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">datname</code> <code class="type">name</code>
+        </p>
+        <p>
+         Nom de cette base de données
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">confl_tablespace</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de requêtes dans cette base de données qui ont
+         été annulées suite à la suppression de tablespaces
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">confl_lock</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de requêtes dans cette base de données qui
+         ont été annulées suite à des délais dépassés sur des
+         verrouillages
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">confl_snapshot</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de requêtes dans cette base de données qui ont
+         été annulées à cause d'instantanés trop vieux
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">confl_bufferpin</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de requêtes dans cette base de données qui ont
+         été annulées à cause de tampons verrouillés
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">confl_deadlock</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de requêtes dans cette base de données qui ont
+         été annulées à cause de <code class="literal">deadlocks</code>
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+        <code class="structfield">confl_active_logicalslot</code> <code class="type">bigint</code>
+       </p>
+       <p>
+        Nombre d'utilisations de slots logiques dans cette base de données qui
+        ont été annulées parce que le snapshot était trop ancien ou parce que
+        le paramètre <a class="xref" href="runtime-config-wal.html#GUC-WAL-LEVEL">wal_level</a> était trop bas sur le
+        primaire
+       </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="MONITORING-PG-STAT-ALL-TABLES-VIEW"><div class="titlepage"><div><div><h3 class="title">28.2.18. <code class="structname">pg_stat_all_tables</code> <a href="#MONITORING-PG-STAT-ALL-TABLES-VIEW" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.22.2" class="indexterm"></a><p>
+    La vue <code class="structname">pg_stat_all_tables</code> contiendra une ligne
+    par table dans la base de données courante (incluant les tables TOAST),
+    montrant les statistiques d'accès pour cette table spécifiquement. Les vues
+    <code class="structname">pg_stat_user_tables</code> et
+    <code class="structname">pg_stat_sys_tables</code> contiennent les mêmes informations,
+    mais filtrent respectivement les tables utilisateurs et les tables systèmes.
+   </p><div class="table" id="PG-STAT-ALL-TABLES-VIEW"><p class="title"><strong>Tableau 28.28. Vue <code class="structname">pg_stat_all_tables</code></strong></p><div class="table-contents"><table class="table" summary="Vue pg_stat_all_tables" border="1"><colgroup><col /></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
+         Type
+        </p>
+        <p>
+         Description
+        </p></th></tr></thead><tbody><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">relid</code> <code class="type">oid</code>
+        </p>
+        <p>
+         OID d'une table
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">schemaname</code> <code class="type">name</code>
+        </p>
+        <p>
+         Nom du schéma dans lequel se trouve cette table
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">relname</code> <code class="type">name</code>
+        </p>
+        <p>
+         Nom de cette table
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">seq_scan</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de parcours séquentiels initiés sur cette table
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+        <code class="structfield">last_seq_scan</code> <code class="type">timestamp with time zone</code>
+       </p>
+       <p>
+        Horodatage du dernier parcours séquentiel, basé sur l'heure de fin
+        de la transaction la plus récente
+       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">seq_tup_read</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de lignes vivantes rapportées par des parcours séquentiels
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">idx_scan</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de parcours d'index initiés sur cette table
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+        <code class="structfield">last_idx_scan</code> <code class="type">timestamp with time zone</code>
+       </p>
+       <p>
+        Horodatage du dernier parcours d'index, basé sur l'heure de fin
+        de la transaction la plus récente
+       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">idx_tup_fetch</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de lignes vivantes rapportées par des parcours d'index
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">n_tup_ins</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre total de lignes insérées
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">n_tup_upd</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre total de lignes mises à jour. (Ceci inclut les mises à jour
+         comptées dans <code class="structfield">n_tup_hot_upd</code> et
+         <code class="structfield">n_tup_newpage_upd</code>, ainsi que les mises
+         à jour non-<acronym class="acronym">HOT</acronym>.)
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">n_tup_del</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre total de lignes supprimées
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">n_tup_hot_upd</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de lignes <a class="link" href="storage-hot.html" title="73.7. Heap-Only Tuples (HOT)">mises à jour en utilisant
+         HOT</a>. Ce sont les mises à jour qui n'ont pas nécessitées de
+         nouvelles versions dans les index.
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">n_tup_newpage_upd</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de lignes mises à jour où la nouvelle version de ligne va sur
+         un <span class="emphasis"><em>nouveau</em></span> bloc du HEAP, laissant derrière
+         la version originale dont le
+         <a class="link" href="storage-page-layout.html#STORAGE-TUPLE-LAYOUT" title="73.6.1. Disposition d'une ligne de table">champ <code class="structfield">t_ctid</code>
+          </a> pointe vers un bloc HEAP différent. Ce sont toujours des
+         mises à jour non-<acronym class="acronym">HOT</acronym>.
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">n_live_tup</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre estimé de lignes vivantes
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">n_dead_tup</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre estimé de lignes mortes
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">n_mod_since_analyze</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre estimé de lignes modifiées depuis le dernier ANALYZE sur
+         cette table
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">n_ins_since_vacuum</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre estimé de lignes insérées depuis le dernier VACUUM sur
+         cette table
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">last_vacuum</code> <code class="type">timestamp with time zone</code>
+        </p>
+        <p>
+         Dernière fois qu'une opération VACUUM manuelle
+         a été faite sur cette table (sans compter 
+         <code class="command">VACUUM FULL</code>)
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">last_autovacuum</code> <code class="type">timestamp with time zone</code>
+        </p>
+        <p>
+         Dernière fois que le démon autovacuum a exécuté une
+         opération VACUUM sur cette table
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">last_analyze</code> <code class="type">timestamp with time zone</code>
+        </p>
+        <p>
+         Dernière fois qu'une opération ANALYZE a été lancée
+         manuellement sur cette table
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">last_autoanalyze</code> <code class="type">timestamp with time zone</code>
+        </p>
+        <p>
+         Dernière fois que le démon autovacuum a exécuté une
+         opération ANALYZE sur cette table
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">vacuum_count</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de fois qu'une opération VACUUM manuelle a été
+         lancée sur cette table (sans compter
+         <code class="command">VACUUM FULL</code>)
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">autovacuum_count</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de fois que le démon autovacuum a exécuté
+         une opération VACUUM manuelle
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">analyze_count</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de fois qu'une opération ANALYZE manuelle
+         a été lancée sur cette table
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">autoanalyze_count</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de fois que le démon autovacuum a exécuté une
+         opération ANALYZE sur cette table
+        </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="MONITORING-PG-STAT-ALL-INDEXES-VIEW"><div class="titlepage"><div><div><h3 class="title">28.2.19. <code class="structname">pg_stat_all_indexes</code> <a href="#MONITORING-PG-STAT-ALL-INDEXES-VIEW" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.23.2" class="indexterm"></a><p>
+    La vue <code class="structname">pg_stat_all_indexes</code> contiendra une
+    ligne pour chaque index dans la base de données courante, montrant les
+    statistiques d'accès sur cet index spécifiquement. Les vues
+    <code class="structname">pg_stat_user_indexes</code> et
+    <code class="structname">pg_stat_sys_indexes</code> contiennent la même
+    information, mais sont filtrées pour ne montrer respectivement que
+    les index utilisateurs et les index système.
+   </p><div class="table" id="PG-STAT-ALL-INDEXES-VIEW"><p class="title"><strong>Tableau 28.29. Vue <code class="structname">pg_stat_all_indexes</code></strong></p><div class="table-contents"><table class="table" summary="Vue pg_stat_all_indexes" border="1"><colgroup><col /></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
+         Type
+        </p>
+        <p>
+         Description
+        </p></th></tr></thead><tbody><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">relid</code> <code class="type">oid</code>
+        </p>
+        <p>
+         OID de la table pour cet index
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">indexrelid</code> <code class="type">oid</code>
+        </p>
+        <p>
+         OID de cet index
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">schemaname</code> <code class="type">name</code>
+        </p>
+        <p>
+         Nom du schéma dans lequel se trouve cet index
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">relname</code> <code class="type">name</code>
+        </p>
+        <p>
+         Nom de la table pour cet index
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">indexrelname</code> <code class="type">name</code>
+        </p>
+        <p>
+         Nom de cet index
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">idx_scan</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de parcours d'index initiés par cet index
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+        <code class="structfield">last_idx_scan</code> <code class="type">timestamp with time zone</code>
+       </p>
+       <p>
+        L'horodatage du dernier parcours de cet index, basé sur l'heure de fin
+        de la transaction la plus récente
+       </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">idx_tup_read</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre d'entrées d'index retournées par des parcours sur cet index
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">idx_tup_fetch</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de lignes vivantes de la table rapportées par des simples parcours
+         d'index utilisant cet index
+        </p></td></tr></tbody></table></div></div><br class="table-break" /><p>
+    Les index peuvent être utilisés avec un simple parcours d'index,
+    un parcours d'index  <span class="quote">« <span class="quote">bitmap</span> »</span> ou l'optimiseur. Dans un parcours de
+    bitmap, les sorties de plusieurs index peuvent être combinées avec
+    des règles AND ou OR, c'est pourquoi il est difficile d'associer des
+    lectures de lignes individuelles de la table avec des index spécifiques
+    quand un parcours de bitmap est utilisé. Par conséquent, un parcours de bitmap
+    incrémente le(s) valeur(s) de <code class="structname">pg_stat_all_indexes</code>.
+    <code class="structfield">idx_tup_read</code> pour le(s) index qu'il utilise, et
+    incrémente la valeur de <code class="structname">pg_stat_all_tables</code>.<code class="structfield">
+     idx_tup_fetch</code> pour la table, mais il n'affecte pas
+    <code class="structname">pg_stat_all_indexes</code>.<code class="structfield">idx_tup_fetch</code>.
+    L'optimiseur accède également aux index pour vérifier si des
+    constantes fournies sont en dehors des plages de valeurs enregistrées
+    par les statistiques de l'optimiseur car celles-ci peuvent ne pas
+    être à jour.
+   </p><div class="note"><h3 class="title">Note</h3><p>
+     Les valeurs de <code class="structfield">idx_tup_read</code> et <code class="structfield">idx_tup_fetch
+     </code> peuvent être différentes même sans aucune utilisation de parcours
+     de bitmap, car <code class="structfield">idx_tup_read</code> comptabilise les entrées
+     d'index récupérées de cet index alors que  <code class="structfield">idx_tup_fetch</code>
+     comptabilise le nombre de lignes vivantes rapportées de la table. Le second sera
+     moindre si des lignes mortes ou pas encore validées sont rapportées en utilisant
+     l'index, ou si des lectures de lignes de la table sont évitées grâce à un
+     parcours d'index seul.
+    </p></div></div><div class="sect2" id="MONITORING-PG-STATIO-ALL-TABLES-VIEW"><div class="titlepage"><div><div><h3 class="title">28.2.20. <code class="structname">pg_statio_all_tables</code> <a href="#MONITORING-PG-STATIO-ALL-TABLES-VIEW" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.24.2" class="indexterm"></a><p>
+    La vue <code class="structname">pg_statio_all_tables</code> contiendra
+    une ligne pour chaque table dans la base de données courante (en
+    incluant les tables TOAST), montrant les statistiques d'entrées/sorties
+    de chaque table spécifiquement. Les vues
+    <code class="structname">pg_statio_user_tables</code> et
+    <code class="structname">pg_statio_sys_tables</code> contiennent la même
+    information, mais sont filtrées pour ne montrer respectivement que
+    les tables utilisateurs et les tables système.
+   </p><div class="table" id="PG-STATIO-ALL-TABLES-VIEW"><p class="title"><strong>Tableau 28.30. Vue <code class="structname">pg_statio_all_tables</code></strong></p><div class="table-contents"><table class="table" summary="Vue pg_statio_all_tables" border="1"><colgroup><col /></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
+         Type
+        </p>
+        <p>
+         Description
+        </p></th></tr></thead><tbody><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">relid</code> <code class="type">oid</code>
+        </p>
+        <p>
+         OID d'une table
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">schemaname</code> <code class="type">name</code>
+        </p>
+        <p>
+         Nom du schéma dans lequel se trouve cette table
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">relname</code> <code class="type">name</code>
+        </p>
+        <p>
+         Nom de cette table
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">heap_blks_read</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de blocs disque lus hors cache pour cette table
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">heap_blks_hit</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de blocs disque lus dans le cache pour cette table
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">idx_blks_read</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de blocs disque lus hors cache pour tous les index de cette table
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">idx_blks_hit</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de tampons lus dans le cache pour tous les index de cette table
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">toast_blks_read</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de blocs disque lus sur la partie TOAST de cette table (si présente)
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">toast_blks_hit</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de tampons récupérés sur la partie TOAST de cette table (si présente)
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">tidx_blks_read</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de blocs disque lus sur les index de la partie TOAST de cette table (si présente)
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">tidx_blks_hit</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de tampons récupérés sur les index de la partie TOAST de cette table (si présente)
+        </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="MONITORING-PG-STATIO-ALL-INDEXES-VIEW"><div class="titlepage"><div><div><h3 class="title">28.2.21. <code class="structname">pg_statio_all_indexes</code> <a href="#MONITORING-PG-STATIO-ALL-INDEXES-VIEW" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.25.2" class="indexterm"></a><p>
+    La vue <code class="structname">pg_statio_all_indexes</code> contiendra
+    une ligne pour chaque index dans la base de données courante,
+    montrant les statistiques d'entrées/sorties sur chaque index
+    spécifiquement. Les vues
+    <code class="structname">pg_statio_user_indexes</code> et
+    <code class="structname">pg_statio_sys_indexes</code> contiennent la même
+    information, mais sont filtrées pour ne montrer respectivement
+    que les tables utilisateur et tables système.
+   </p><div class="table" id="PG-STATIO-ALL-INDEXES-VIEW"><p class="title"><strong>Tableau 28.31. Vue <code class="structname">pg_statio_all_indexes</code></strong></p><div class="table-contents"><table class="table" summary="Vue pg_statio_all_indexes" border="1"><colgroup><col /></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
+         Type
+        </p>
+        <p>
+         Description
+        </p></th></tr></thead><tbody><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">relid</code> <code class="type">oid</code>
+        </p>
+        <p>
+         OID de la table pour cet index
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">indexrelid</code> <code class="type">oid</code>
+        </p>
+        <p>
+         OID de cet index
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">schemaname</code> <code class="type">name</code>
+        </p>
+        <p>
+         Nom du schéma dans lequel se trouve cet index
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">relname</code> <code class="type">name</code>
+        </p>
+        <p>
+         Nom de la table pour cet index
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">indexrelname</code> <code class="type">name</code>
+        </p>
+        <p>
+         Nom de cet index
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">idx_blks_read</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de blocs disque lus pour cet index
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">idx_blks_hit</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de tampons récupérés sur cet index
+        </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="MONITORING-PG-STATIO-ALL-SEQUENCES-VIEW"><div class="titlepage"><div><div><h3 class="title">28.2.22. <code class="structname">pg_statio_all_sequences</code> <a href="#MONITORING-PG-STATIO-ALL-SEQUENCES-VIEW" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.26.2" class="indexterm"></a><p>
+    La vue <code class="structname">pg_statio_all_sequences</code> contiendra
+    une ligne pour chaque séquence dans la base de données courante,
+    montrant les statistiques d'entrées/sorties pour chaque séquence spécifiquement.
+   </p><div class="table" id="PG-STATIO-ALL-SEQUENCES-VIEW"><p class="title"><strong>Tableau 28.32. Vue <code class="structname">pg_statio_all_sequences</code></strong></p><div class="table-contents"><table class="table" summary="Vue pg_statio_all_sequences" border="1"><colgroup><col /></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
+         Type
+        </p>
+        <p>
+         Description
+        </p></th></tr></thead><tbody><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">relid</code> <code class="type">oid</code>
+        </p>
+        <p>
+         OID de cette séquence
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">schemaname</code> <code class="type">name</code>
+        </p>
+        <p>
+         Nom du schéma dans lequel se trouve cette séquence
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">relname</code> <code class="type">name</code>
+        </p>
+        <p>
+         Nom de cette séquence
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">blks_read</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de blocs disque lus pour cette séquence
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">blks_hit</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de tampons récupérés pour cette séquence
+        </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="MONITORING-PG-STAT-USER-FUNCTIONS-VIEW"><div class="titlepage"><div><div><h3 class="title">28.2.23. <code class="structname">pg_stat_user_functions</code> <a href="#MONITORING-PG-STAT-USER-FUNCTIONS-VIEW" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.27.2" class="indexterm"></a><p>
+    La vue <code class="structname">pg_stat_user_functions</code> contiendra une
+    ligne pour chaque fonction suivie, montrant les statistiques d'exécution
+    de cette fonction. Le paramètre <a class="xref" href="runtime-config-statistics.html#GUC-TRACK-FUNCTIONS">track_functions</a>
+    contrôle exactement quelles fonctions sont suivies.
+   </p><div class="table" id="PG-STAT-USER-FUNCTIONS-VIEW"><p class="title"><strong>Tableau 28.33. Vue <code class="structname">pg_stat_user_functions</code></strong></p><div class="table-contents"><table class="table" summary="Vue pg_stat_user_functions" border="1"><colgroup><col /></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
+         Type
+        </p>
+        <p>
+         Description
+        </p></th></tr></thead><tbody><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">funcid</code> <code class="type">oid</code>
+        </p>
+        <p>
+         OID de cette fonction
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">schemaname</code> <code class="type">name</code>
+        </p>
+        <p>
+         Nom du schéma dans lequel se trouve cette fonction
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">funcname</code> <code class="type">name</code>
+        </p>
+        <p>
+         Nom de cette fonction
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">calls</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de fois que cette fonction a été appelée
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">total_time</code> <code class="type">double precision</code>
+        </p>
+        <p>
+         Temps total passé dans cette fonction ainsi que dans toutes
+         les autres fonctions appelées par elle, en millisecondes
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">self_time</code> <code class="type">double precision</code>
+        </p>
+        <p>
+         Temps total passé dans cette fonction seule, sans inclure
+         les autres fonctions appelées par elle, en millisecondes
+        </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="MONITORING-PG-STAT-SLRU-VIEW"><div class="titlepage"><div><div><h3 class="title">28.2.24. <code class="structname">pg_stat_slru</code> <a href="#MONITORING-PG-STAT-SLRU-VIEW" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.28.2" class="indexterm"></a><a id="id-1.6.15.7.28.3" class="indexterm"></a><p>
+    <span class="productname">PostgreSQL</span> accède à certaines informations
+    stockées sur disque via des caches <em class="firstterm">SLRU</em>
+    (<span class="foreignphrase"><em class="foreignphrase">simple least-recently-used</em></span>). La vue
+    <code class="structname">pg_stat_slru</code> contiendra une ligne pour chaque
+    cache SLRU tracé, affichant des statistiques sur l'accès aux pages cachées.
+   </p><div class="table" id="PG-STAT-SLRU-VIEW"><p class="title"><strong>Tableau 28.34. Vue <code class="structname">pg_stat_slru</code></strong></p><div class="table-contents"><table class="table" summary="Vue pg_stat_slru" border="1"><colgroup><col /></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
+         Type
+        </p>
+        <p>
+         Description
+        </p></th></tr></thead><tbody><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">name</code> <code class="type">text</code>
+        </p>
+        <p>
+         Nom du cache SLRU
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">blks_zeroed</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de blocs initialisés à zéro
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">blks_hit</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de fois que les blocs disques ont été trouvés dans le cache
+         SLRU, et donc qu'une lecture disque n'était pas nécessaire (ceci
+         inclut seulement les lectures dans le cache SLRU, pas les lectures
+         dans le cache du système d'exploitation)
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">blks_read</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de blocs disques lus à partir de ce cache SLRU
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">blks_written</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de blocs disques écrit dans ce cache SLRU
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">blks_exists</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de blocs dont l'existence a été vérifiée dans ce cache SLRU
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">flushes</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de vidages de données modifiées pour ce cache SLRU
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">truncates</code> <code class="type">bigint</code>
+        </p>
+        <p>
+         Nombre de troncatures pour ce cache SLRU
+        </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+         <code class="structfield">stats_reset</code> <code class="type">timestamp with time zone</code>
+        </p>
+        <p>
+         Horodatage de la dernière réinitialisation de ces statistiques
+        </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="MONITORING-STATS-FUNCTIONS"><div class="titlepage"><div><div><h3 class="title">28.2.25. Fonctions statistiques <a href="#MONITORING-STATS-FUNCTIONS" class="id_link">#</a></h3></div></div></div><p>
+    Une autre façon de regarder les statistiques peut être mise en place
+    en écrivant des requêtes utilisant les mêmes fonctions d'accès sous-
+    jacentes utilisées par les vues standards montrées au-dessus.  Pour
+    des détails comme les noms de fonction, veuillez consulter les définitions
+    de ces vues standards. (Par exemple, dans <span class="application">psql</span>
+    vous pouvez utiliser <code class="literal">\d+ pg_stat_activity</code>.)
+    Les fonctions d'accès pour les statistiques par base de données prennent
+    comme argument un OID pour identifier sur quelle base de données travailler.
+    Les fonctions par table et par index utilisent un OID de table ou d'index.
+    Les fonctions pour les statistiques par fonctions utilisent un OID de fonction.
+    Notez que seuls les tables, index et fonctions dans la base de données
+    courante peuvent être vus avec ces fonctions.
+   </p><p>
+    Les fonctions supplémentaires liées au système de statistiques
+    cumulatives sont listées dans <a class="xref" href="monitoring-stats.html#MONITORING-STATS-FUNCS-TABLE" title="Tableau 28.35. Fonctions supplémentaires de statistiques">Tableau 28.35</a>.
+   </p><div class="table" id="MONITORING-STATS-FUNCS-TABLE"><p class="title"><strong>Tableau 28.35. Fonctions supplémentaires de statistiques</strong></p><div class="table-contents"><table class="table" summary="Fonctions supplémentaires de statistiques" border="1"><colgroup><col /></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
+         Fonction
+        </p>
+        <p>
+         Description
+        </p></th></tr></thead><tbody><tr><td class="func_table_entry"><p class="func_signature">
+         <code class="function">pg_backend_pid</code> ()
+         → <code class="returnvalue">integer</code>
+        </p>
+        <p>
+         Identifiant du processus serveur gérant la session courante.
+        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+       <a id="id-1.6.15.7.29.4.2.2.2.1.1.1" class="indexterm"></a>
+       <code class="function">pg_stat_get_xact_blocks_fetched</code> ( <code class="type">oid</code> )
+       → <code class="returnvalue">bigint</code>
+       </p>
+       <p>
+        Renvoie le nombre de demandes de lecture de bloc pour la table ou
+        l'index dans la transaction en cours. Ce nombre soustrait à
+        <code class="function">pg_stat_get_xact_blocks_hit</code> donne le nombre
+        d'appels à la fonction noyau <code class="function">read()</code> ; le
+        nombre de lectures physiques réelles est généralement plus basse grâce
+        au cache au niveau noyau.
+       </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+       <a id="id-1.6.15.7.29.4.2.2.3.1.1.1" class="indexterm"></a>
+       <code class="function">pg_stat_get_xact_blocks_hit</code> ( <code class="type">oid</code> )
+       → <code class="returnvalue">bigint</code>
+       </p>
+       <p>
+        Renvoie le nombre de demandes de lecture de bloc pour la table ou
+        l'index dans la transaction en cours, trouvé dans le cache (donc
+        ne déclenchant pas les appels à la fonction noyau
+        <code class="function">read()</code>).
+       </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+         <a id="id-1.6.15.7.29.4.2.2.4.1.1.1" class="indexterm"></a>
+         <code class="function">pg_stat_get_activity</code> ( <code class="type">integer</code> )
+         → <code class="returnvalue">setof record</code>
+        </p>
+        <p>
+         Retourne un enregistrement d'informations sur le processus serveur
+         du PID spécifié, ou un enregistrement pour chaque processus serveur
+         actif dans le système si <code class="symbol">NULL</code> est spécifié.
+         Les champs retournés sont des sous-ensembles de ceux dans la vue
+         <code class="structname">pg_stat_activity</code>.
+        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+         <a id="id-1.6.15.7.29.4.2.2.5.1.1.1" class="indexterm"></a>
+         <code class="function">pg_stat_get_snapshot_timestamp</code> ()
+         → <code class="returnvalue">timestamp with time zone</code>
+        </p>
+        <p>
+         Returns the timestamp of the current statistics snapshot, or NULL if
+         no statistics snapshot has been taken. A snapshot is taken the first
+         time cumulative statistics are accessed in a transaction if
+         <code class="varname">stats_fetch_consistency</code> is set to
+         <code class="literal">snapshot</code>
+        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+         <a id="id-1.6.15.7.29.4.2.2.6.1.1.1" class="indexterm"></a>
+         <code class="function">pg_stat_clear_snapshot</code> ()
+         → <code class="returnvalue">void</code>
+        </p>
+        <p>
+         Discards the current statistics snapshot or cached information.
+        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+         <a id="id-1.6.15.7.29.4.2.2.7.1.1.1" class="indexterm"></a>
+         <code class="function">pg_stat_reset</code> ()
+         → <code class="returnvalue">void</code>
+        </p>
+        <p>
+         Réinitialise à 0 tous les compteurs statistiques pour la base de
+         données actuelle.
+        </p>
+        <p>
+         Cette fonction est restreinte aux superutilisateurs par défaut, mais
+         d'autres utilisateurs peuvent avoir le droit EXECUTE pour exécuter la
+         fonction.
+        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+         <a id="id-1.6.15.7.29.4.2.2.8.1.1.1" class="indexterm"></a>
+         <code class="function">pg_stat_reset_shared</code> ( <code class="type">text</code> )
+         → <code class="returnvalue">void</code>
+        </p>
+        <p>
+         Réinitialise à 0 les compteurs statistiques de l'instance, suivant
+         l'argument. L'argument peut valoir <code class="literal">bgwriter</code> pour
+         réinitialiser tous les compteurs affichés dans la vue
+         <code class="structname">pg_stat_bgwriter</code>,
+         <code class="literal">archiver</code> pour réinitialiser tous les compteurs
+         affichés dans la vue <code class="structname">pg_stat_archiver</code>,
+         <code class="literal">io</code> pour réinitialiser tous les compteurs présents
+         dans la vue <code class="structname">pg_stat_io</code>,
+         <code class="literal">wal</code> pour réinitialiser tous les compteurs affichés
+         dans la vue <code class="structname">pg_stat_wal</code> ou
+         <code class="literal">recovery_prefetch</code> pour réinitialiser tous les
+         compteurs présents dans la vue
+         <code class="structname">pg_stat_recovery_prefetch</code>.
+        </p>
+        <p>
+         Cette fonction est restreinte aux superutilisateurs par défaut, mais
+         d'autres utilisateurs peuvent avoir le droit EXECUTE pour exécuter la
+         fonction.
+        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+         <a id="id-1.6.15.7.29.4.2.2.9.1.1.1" class="indexterm"></a>
+         <code class="function">pg_stat_reset_single_table_counters</code> ( <code class="type">oid</code> )
+         → <code class="returnvalue">void</code>
+        </p>
+        <p>
+         Réinitialise à 0 les statistiques pour une table ou un index
+         or shared across all databases in the cluster to zero.
+         dans la base de données courante.
+        </p>
+        <p>
+         Cette fonction est restreinte aux superutilisateurs par défaut, mais
+         d'autres utilisateurs peuvent avoir le droit EXECUTE pour exécuter la
+         fonction.
+        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+         <a id="id-1.6.15.7.29.4.2.2.10.1.1.1" class="indexterm"></a>
+         <code class="function">pg_stat_reset_single_function_counters</code> ( <code class="type">oid</code> )
+         → <code class="returnvalue">void</code>
+        </p>
+        <p>
+         Réinitialise à 0 les statistiques pour une fonction dans la base de
+         données courante.
+        </p>
+        <p>
+         Cette fonction est restreinte aux superutilisateurs par défaut, mais
+         d'autres utilisateurs peuvent avoir le droit EXECUTE pour exécuter la
+         fonction.
+        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+         <a id="id-1.6.15.7.29.4.2.2.11.1.1.1" class="indexterm"></a>
+         <code class="function">pg_stat_reset_slru</code> ( <code class="type">text</code> )
+         → <code class="returnvalue">void</code>
+        </p>
+        <p>
+         Réinitialise à 0 les statistiques à un cache SLRU, ou pour toutes les
+         SLRU de l'instance. Si l'argument est NULL, tous les compteurs
+         affichés dans la vue <code class="structname">pg_stat_slru</code> sont
+         réinitialisés pour tous les caches SLRU. L'argument fait partie de
+         <code class="literal">CommitTs</code>,
+         <code class="literal">MultiXactMember</code>,
+         <code class="literal">MultiXactOffset</code>,
+         <code class="literal">Notify</code>,
+         <code class="literal">Serial</code>,
+         <code class="literal">Subtrans</code> ou
+         <code class="literal">Xact</code>
+         pour réinitialiser les compteurs pour cette seule entrée. Si
+         l'argument est <code class="literal">other</code> (ou tout nom non reconnu),
+         alors les compteurs de tous les autres caches SLRU, comme ceux définis
+         par des extensions, sont réinitialisés.
+        </p>
+        <p>
+         Cette fonction est restreinte aux superutilisateurs par défaut, mais
+         d'autres utilisateurs peuvent avoir le droit EXECUTE pour exécuter la
+         fonction.
+        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+        <a id="id-1.6.15.7.29.4.2.2.12.1.1.1" class="indexterm"></a>
+        <code class="function">pg_stat_reset_replication_slot</code> ( <code class="type">text</code> )
+        → <code class="returnvalue">void</code>
+       </p>
+       <p>
+        Remet à zéro les statistiques du slot de réplication définies par l'argument. Si
+        l'argument est <code class="literal">NULL</code>, réinitialise les statistiques pour tous
+        les slots de réplication.
+       </p>
+       <p>
+         Cette fonction est restreinte aux superutilisateurs par défaut, mais
+         d'autres utilisateurs peuvent avoir le droit EXECUTE pour exécuter la fonction.
+       </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+        <a id="id-1.6.15.7.29.4.2.2.13.1.1.1" class="indexterm"></a>
+        <code class="function">pg_stat_reset_subscription_stats</code> ( <code class="type">oid</code> )
+        → <code class="returnvalue">void</code>
+       </p>
+       <p>
+        Resets statistics for a single subscription shown in the
+        <code class="structname">pg_stat_subscription_stats</code> view to zero. If
+        the argument is <code class="literal">NULL</code>, reset statistics for all
+        subscriptions.
+       </p>
+       <p>
+        This function is restricted to superusers by default, but other users
+        can be granted EXECUTE to run the function.
+       </p></td></tr></tbody></table></div></div><br class="table-break" /><p>
+    <code class="function">pg_stat_get_activity</code>, la fonction sous-jacente de la
+    vue <code class="structname">pg_stat_activity</code>, retourne un ensemble
+    d'enregistrements contenant toute l'information disponible sur chaque
+    processus serveur. Parfois il peut être plus pratique de n'obtenir qu'un
+    sous-ensemble de cette information. Dans ces cas-là, un autre ensemble
+    de fonctions d'accès aux statistiques par processus serveur peut être
+    utilisé ; celle-ci sont montrées dans <a class="xref" href="monitoring-stats.html#MONITORING-STATS-BACKEND-FUNCS-TABLE" title="Tableau 28.36. Fonctions statistiques par processus serveur">Tableau 28.36</a>. Ces fonctions d'accès
+    utilisent un numéro d'identifiant du processus serveur de la session, qui
+    est un très petit entier positive distinct de l'identifiant du processus
+    backend de toute session concurrente, bien qu'un identifiant de session
+    peut être recyclé dès qu'il n'est plus utilisé. L'identifiant de processus
+    backend est utilisé, entre autres choses, pour identifier le schéma
+    temporaire de la session s'il en a un. La fonction
+    <code class="function">pg_stat_get_backend_idset</code> fournit une manière pratique
+    de lister tous les numéros d'identifiant des processus serveurs actifs pour appeler ces
+    fonctions. Par exemple, pour montrer les <acronym class="acronym">PID</acronym> et requêtes
+    en cours de tous les processus serveur :
+
+    </p><pre class="programlisting">
+SELECT pg_stat_get_backend_pid(backendid) AS pid,
+       pg_stat_get_backend_activity(backendid) AS query
+FROM pg_stat_get_backend_idset() AS backendid;
+    </pre><p>
+   </p><div class="table" id="MONITORING-STATS-BACKEND-FUNCS-TABLE"><p class="title"><strong>Tableau 28.36. Fonctions statistiques par processus serveur</strong></p><div class="table-contents"><table class="table" summary="Fonctions statistiques par processus serveur" border="1"><colgroup><col /></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
+         Fonction
+        </p>
+        <p>
+         Description
+        </p></th></tr></thead><tbody><tr><td class="func_table_entry"><p class="func_signature">
+         <a id="id-1.6.15.7.29.6.2.2.1.1.1.1" class="indexterm"></a>
+         <code class="function">pg_stat_get_backend_activity</code> ( <code class="type">integer</code> )
+         → <code class="returnvalue">text</code>
+        </p>
+        <p>
+         Texte de la requête la plus récente de ce processus serveur
+        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+         <a id="id-1.6.15.7.29.6.2.2.2.1.1.1" class="indexterm"></a>
+         <code class="function">pg_stat_get_backend_activity_start</code> ( <code class="type">integer</code> )
+         → <code class="returnvalue">timestamp with time zone</code>
+        </p>
+        <p>
+         Heure à laquelle la requête la plus récente a été démarrée
+        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+         <a id="id-1.6.15.7.29.6.2.2.3.1.1.1" class="indexterm"></a>
+         <code class="function">pg_stat_get_backend_client_addr</code> ( <code class="type">integer</code> )
+         → <code class="returnvalue">inet</code>
+        </p>
+        <p>
+         Adresse IP du client connecté à ce processus serveur
+        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+         <a id="id-1.6.15.7.29.6.2.2.4.1.1.1" class="indexterm"></a>
+         <code class="function">pg_stat_get_backend_client_port</code> ( <code class="type">integer</code> )
+         → <code class="returnvalue">integer</code>
+        </p>
+        <p>
+         Numéro de port TCP que le client utilise pour communiquer
+        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+         <a id="id-1.6.15.7.29.6.2.2.5.1.1.1" class="indexterm"></a>
+         <code class="function">pg_stat_get_backend_dbid</code> ( <code class="type">integer</code> )
+         → <code class="returnvalue">oid</code>
+        </p>
+        <p>
+         OID de la base de données auquel ce processus serveur est connecté
+        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+         <a id="id-1.6.15.7.29.6.2.2.6.1.1.1" class="indexterm"></a>
+         <code class="function">pg_stat_get_backend_idset</code> ()
+         → <code class="returnvalue">setof integer</code>
+        </p>
+        <p>
+         Ensemble de numéros de processus serveur actuellement actifs
+        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+         <a id="id-1.6.15.7.29.6.2.2.7.1.1.1" class="indexterm"></a>
+         <code class="function">pg_stat_get_backend_pid</code> ( <code class="type">integer</code> )
+         → <code class="returnvalue">integer</code>
+        </p>
+        <p>
+         Identifiant du processus serveur
+        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+         <a id="id-1.6.15.7.29.6.2.2.8.1.1.1" class="indexterm"></a>
+         <code class="function">pg_stat_get_backend_start</code> ( <code class="type">integer</code> )
+         → <code class="returnvalue">timestamp with time zone</code>
+        </p>
+        <p>
+         Heure à laquelle ce processus a été démarré
+        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+        <a id="id-1.6.15.7.29.6.2.2.9.1.1.1" class="indexterm"></a>
+        <code class="function">pg_stat_get_backend_subxact</code> ( <code class="type">integer</code> )
+        → <code class="returnvalue">record</code>
+       </p>
+       <p>
+        Renvoie un enregistrement d'informations sur le backend ayant cet
+        identifiant. Les champs renvoyés sont
+        <em class="parameter"><code>subxact_count</code></em>, qui est le nombre de
+        sous-transactions dans le cache de sous-transactions du processus
+        backend, et <em class="parameter"><code>subxact_overflow</code></em>, qui indique si le
+        cache de sous-transaction du processus backend est rempli ou non.
+       </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+         <a id="id-1.6.15.7.29.6.2.2.10.1.1.1" class="indexterm"></a>
+         <code class="function">pg_stat_get_backend_userid</code> ( <code class="type">integer</code> )
+         → <code class="returnvalue">oid</code>
+        </p>
+        <p>
+         Renvoie l'OID de l'utilisateur connecté à ce processus serveur
+        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+         <a id="id-1.6.15.7.29.6.2.2.11.1.1.1" class="indexterm"></a>
+         <code class="function">pg_stat_get_backend_wait_event</code> ( <code class="type">integer</code> )
+         → <code class="returnvalue">text</code>
+        </p>
+        <p>
+         Renvoie le nom de l'événement d'attente si le processus est actuellement en
+         attente, NULL sinon. Voir <a class="xref" href="monitoring-stats.html#WAIT-EVENT-TABLE" title="Tableau 28.4. Types de Wait Event">Tableau 28.4</a> pour les
+         détails.
+        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+         <a id="id-1.6.15.7.29.6.2.2.12.1.1.1" class="indexterm"></a>
+         <code class="function">pg_stat_get_backend_wait_event_type</code> ( <code class="type">integer</code> )
+         → <code class="returnvalue">text</code>
+        </p>
+        <p>
+         Renvoie le nom du type d'événement d'attente si le processus est actuellement
+         en attente, NULL sinon. Voir <a class="xref" href="monitoring-stats.html#WAIT-EVENT-TABLE" title="Tableau 28.4. Types de Wait Event">Tableau 28.4</a> pour les
+         détails.
+        </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+         <a id="id-1.6.15.7.29.6.2.2.13.1.1.1" class="indexterm"></a>
+         <code class="function">pg_stat_get_backend_xact_start</code> ( <code class="type">integer</code> )
+         → <code class="returnvalue">timestamp with time zone</code>
+        </p>
+        <p>
+         Heure à laquelle la transaction courante a été démarrée
+        </p></td></tr></tbody></table></div></div><br class="table-break" /></div></div></div></body></html>

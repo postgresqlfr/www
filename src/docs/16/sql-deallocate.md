@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>DEALLOCATE</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-createview.html" title="CREATE VIEW" /><link rel="next" href="sql-declare.html" title="DECLARE" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">DEALLOCATE</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createview.html" title="CREATE VIEW">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-declare.html" title="DECLARE">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE VIEW </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> DECLARE</td></tr></table></div><div class="refentry" id="SQL-DEALLOCATE"><div class="titlepage"></div><a id="id-1.9.3.98.1" class="indexterm"></a><a id="id-1.9.3.98.2" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">DEALLOCATE</span></h2><p>DEALLOCATE — Désaffecter (libérer) une instruction préparée</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">DEALLOCATE [ PREPARE ] { <em class="replaceable"><code>nom</code></em> | ALL }
+  </pre></div><div class="refsect1" id="id-1.9.3.98.6"><h2>Description</h2><p>
+   <code class="command">DEALLOCATE</code> est utilisé pour désaffecter une instruction SQL
+   préparée précédemment. Une instruction préparée qui n'est pas explicitement
+   libérée l'est automatiquement en fin de session.
+  </p><p>
+   Pour plus d'informations sur les instructions préparées,
+   voir <a class="xref" href="sql-prepare.html" title="PREPARE"><span class="refentrytitle">PREPARE</span></a>.
+  </p></div><div class="refsect1" id="id-1.9.3.98.7"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">PREPARE</code></span></dt><dd><p>
+      Mot clé ignoré.
+     </p></dd><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
+      Le nom de l'instruction préparée à désaffecter.
+     </p></dd><dt><span class="term"><code class="literal">ALL</code></span></dt><dd><p>
+      Désaffecte toutes les instructions préparées.
+     </p></dd></dl></div></div><div class="refsect1" id="id-1.9.3.98.8"><h2>Compatibilité</h2><p>
+   Le standard SQL inclut une instruction <code class="command">DEALLOCATE</code> qui
+   n'est utilisée que pour le SQL imbriqué.
+  </p></div><div class="refsect1" id="id-1.9.3.98.9"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-execute.html" title="EXECUTE"><span class="refentrytitle">EXECUTE</span></a>, <a class="xref" href="sql-prepare.html" title="PREPARE"><span class="refentrytitle">PREPARE</span></a></span></div></div></div></body></html>

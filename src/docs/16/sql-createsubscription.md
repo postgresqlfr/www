@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>CREATE SUBSCRIPTION</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-createstatistics.html" title="CREATE STATISTICS" /><link rel="next" href="sql-createtable.html" title="CREATE TABLE" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE SUBSCRIPTION</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createstatistics.html" title="CREATE STATISTICS">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createtable.html" title="CREATE TABLE">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE STATISTICS </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE TABLE</td></tr></table></div><div class="refentry" id="SQL-CREATESUBSCRIPTION"><div class="titlepage"></div><a id="id-1.9.3.84.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">CREATE SUBSCRIPTION</span></h2><p>CREATE SUBSCRIPTION — définir une nouvelle souscription</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+CREATE SUBSCRIPTION <em class="replaceable"><code>nom_souscription</code></em>
+    CONNECTION '<em class="replaceable"><code>information_connexion</code></em>'
+    PUBLICATION <em class="replaceable"><code>nom_publication</code></em> [, ...]
+    [ WITH ( <em class="replaceable"><code>param_souscription</code></em> [= <em class="replaceable"><code>valeur</code></em>] [, ... ] ) ]
+  </pre></div><div class="refsect1" id="id-1.9.3.84.5"><h2>Description</h2><p>
+   <code class="command">CREATE SUBSCRIPTION</code> ajoute une nouvelle souscription de
+   réplication logique. L'utilisateur qui crée une souscription devient le
+   propriétaire de la souscription. Le nom de la souscription doit être différent
+   du nom de toutes les autres souscriptions existantes dans la base.
+  </p><p>
+   Une souscription représente une connexion de réplication vers un serveur
+   publiant des données. De ce fait, en plus d'ajouter les définitions dans les
+   catalogues locaux, cette commande crée normalement un slot de réplication sur
+   le publieur.
+  </p><p>
+   Un worker de réplication logique sera démarré pour répliquer les données pour
+   la nouvelle souscription à la validation de la transaction dans laquelle
+   cette commande est lancée, sauf si la souscription est désactivée à sa
+   création.
+  </p><p>
+   Pour créer une souscription, vous devez avoir les droits du rôle
+   <code class="literal">pg_create_subscription</code>, ainsi que le droit
+   <code class="literal">CREATE</code> sur la base de données où vous êtes connecté.
+  </p><p>
+   Des informations supplémentaires sur la souscription et la réplication
+   logique dans son ensemble sont également disponibles sur <a class="xref" href="logical-replication-subscription.html" title="31.2. Abonnement">Section 31.2</a> et <a class="xref" href="logical-replication.html" title="Chapitre 31. Réplication logique">Chapitre 31</a>.
+  </p></div><div class="refsect1" id="id-1.9.3.84.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt id="SQL-CREATESUBSCRIPTION-NAME"><span class="term"><em class="replaceable"><code>nom_souscription</code></em></span> <a href="#SQL-CREATESUBSCRIPTION-NAME" class="id_link">#</a></dt><dd><p>
+      Le nom de la nouvelle souscription.
+     </p></dd><dt id="SQL-CREATESUBSCRIPTION-CONNECTION"><span class="term"><code class="literal">CONNECTION '<em class="replaceable"><code>information_connexion</code></em>'</code></span> <a href="#SQL-CREATESUBSCRIPTION-CONNECTION" class="id_link">#</a></dt><dd><p>
+      La chaîne de connexion <span class="application">libpq</span> définissant la
+      façon de se connecter à la base publieur. Pour plus de détails voir <a class="xref" href="libpq-connect.html#LIBPQ-CONNSTRING" title="34.1.1. Chaînes de connexion">Section 34.1.1</a>.
+     </p></dd><dt id="SQL-CREATESUBSCRIPTION-PUBLICATION"><span class="term"><code class="literal">PUBLICATION <em class="replaceable"><code>publication_name</code></em> [, ...]</code></span> <a href="#SQL-CREATESUBSCRIPTION-PUBLICATION" class="id_link">#</a></dt><dd><p>
+      Nom des publications sur le serveur publiant les données auxquelles souscrire.
+     </p></dd><dt id="SQL-CREATESUBSCRIPTION-WITH"><span class="term"><code class="literal">WITH ( <em class="replaceable"><code>param_souscription</code></em> [= <em class="replaceable"><code>valeur</code></em>] [, ... ] )</code></span> <a href="#SQL-CREATESUBSCRIPTION-WITH" class="id_link">#</a></dt><dd><p>
+      Cette clause indique les paramètres optionnelles pour une souscription.
+     </p><p>
+      Les paramètres suivants contrôlent ce qui arrive lors de la création de
+      la souscription :
+
+      </p><div class="variablelist"><dl class="variablelist"><dt id="SQL-CREATESUBSCRIPTION-WITH-CONNECT"><span class="term"><code class="literal">connect</code> (<code class="type">boolean</code>)</span> <a href="#SQL-CREATESUBSCRIPTION-WITH-CONNECT" class="id_link">#</a></dt><dd><p>
+          Indique si la commande <code class="command">CREATE SUBSCRIPTION</code> doit se
+          connecter au publieur. La valeur par défaut est
+          <code class="literal">true</code>. Configuré à <code class="literal">false</code>, cela
+          forcera les valeurs de <code class="literal">create_slot</code>,
+          <code class="literal">enabled</code> et <code class="literal">copy_data</code> à
+          <code class="literal">false</code>.  (Vous ne pouvez pas combiner
+          <code class="literal">connect</code> à <code class="literal">false</code> avec
+          <code class="literal">create_slot</code>, <code class="literal">enabled</code> et/ou
+          <code class="literal">copy_data</code> à <code class="literal">true</code>.)
+         </p><p>
+          Comme aucune connexion n'a lieu quand cette option vaut
+          <code class="literal">false</code>, aucune table n'est souscrite. Pour initier
+          une réplication, vous devez créer manuellement le slot de réplication,
+          activer la souscription, et rafraichir la souscription. Voir
+          <a class="xref" href="logical-replication-subscription.html#LOGICAL-REPLICATION-SUBSCRIPTION-EXAMPLES-DEFERRED-SLOT" title="31.2.3. Exemples : Création de slot de réplication différée">Section 31.2.3</a>
+          pour des exemples.
+         </p></dd><dt id="SQL-CREATESUBSCRIPTION-WITH-CREATE-SLOT"><span class="term"><code class="literal">create_slot</code> (<code class="type">boolean</code>)</span> <a href="#SQL-CREATESUBSCRIPTION-WITH-CREATE-SLOT" class="id_link">#</a></dt><dd><p>
+          Spécifie si la commande devrait créer le slot de réplication sur le
+          serveur publiant les données.  La valeur par défaut est
+          <code class="literal">true</code>.
+         </p><p>
+          Si configuré à <code class="literal">false</code>, vous êtes responsable de la
+          création du slot du publieur. Voir
+          <a class="xref" href="logical-replication-subscription.html#LOGICAL-REPLICATION-SUBSCRIPTION-EXAMPLES-DEFERRED-SLOT" title="31.2.3. Exemples : Création de slot de réplication différée">Section 31.2.3</a>
+          pour des exemples.
+         </p></dd><dt id="SQL-CREATESUBSCRIPTION-WITH-ENABLED"><span class="term"><code class="literal">enabled</code> (<code class="type">boolean</code>)</span> <a href="#SQL-CREATESUBSCRIPTION-WITH-ENABLED" class="id_link">#</a></dt><dd><p>
+          Spécifie si la souscription devrait répliquer activement, ou si elle
+          devrait uniquement configurée mais pas démarrée. La valeur par
+          défaut est <code class="literal">true</code>.
+         </p></dd><dt id="SQL-CREATESUBSCRIPTION-WITH-SLOT-NAME"><span class="term"><code class="literal">slot_name</code> (<code class="type">string</code>)</span> <a href="#SQL-CREATESUBSCRIPTION-WITH-SLOT-NAME" class="id_link">#</a></dt><dd><p>
+          Nom du slot de réplication à utiliser. Par défaut, le nom
+          de la souscription est utilisé comme nom du slot.
+         </p><p>
+          Configurer <code class="literal">slot_name</code> à <code class="literal">NONE</code>
+          signifie qu'il n'y aura pas de slot de réplication associé avec la
+          souscription. De telles souscriptions doivent aussi avoir à la fois
+          <code class="literal">enabled</code> et <code class="literal">create_slot</code>
+          configurés à <code class="literal">false</code>. Utilisez-le quand vous créerez
+          le slot de réplication manuellement après coup. Voir
+          <a class="xref" href="logical-replication-subscription.html#LOGICAL-REPLICATION-SUBSCRIPTION-EXAMPLES-DEFERRED-SLOT" title="31.2.3. Exemples : Création de slot de réplication différée">Section 31.2.3</a>
+          pour des exemples.
+         </p></dd></dl></div><p>
+     </p><p>
+      Les paramètres suivants contrôlent le comportement de la réplication pour
+      la souscription après sa création :
+
+      </p><div class="variablelist"><dl class="variablelist"><dt id="SQL-CREATESUBSCRIPTION-WITH-BINARY"><span class="term"><code class="literal">binary</code> (<code class="type">boolean</code>)</span> <a href="#SQL-CREATESUBSCRIPTION-WITH-BINARY" class="id_link">#</a></dt><dd><p>
+          Indique si la souscription réclamera au publieur d'envoyer les données
+          au format binaire (en opposition à texte). La valeur par défaut est
+          <code class="literal">false</code>. Toute copie pour la synchronisation initiale
+          de table (voir <code class="literal">copy_data</code>) utilise aussi le même
+          format. Le format binaire peut être plus rapide que le format texte,
+          mais il est moins portable entre différentes architectures machines et
+          différentes versions de <span class="productname">PostgreSQL</span>. Le
+          format binaire est très spécifique au type de données ; par
+          exemple, il n'autorisera pas la copie d'une colonne
+          <code class="type">smallint</code> vers une colonne <code class="type">integer</code>, même
+          si cela fonctionne bien dans le format texte. Même quand cette option
+          est activée, seules les types de données ayant les fonctions
+          d'envoi et de réception binaires transféreront en binaire. Notez que
+          la synchronisation initiale requiert que tous les types de données
+          aient les fonctions d'envoi et de réception en binaire. Sinon, la
+          synchronisation échouera (voir <a class="xref" href="sql-createtype.html" title="CREATE TYPE"><span class="refentrytitle">CREATE TYPE</span></a> pour
+          plus d'informations les fonctions d'envoi et de réception).
+         </p><p>
+          Lors d'une réplication entre versions différentes, le publieur
+          pourrait avoir une fonction d'envoi binaire pour certains types de
+          données mais que le souscripteur n'ait pas de fonction de réception
+          binaire pour ce type. Dans ce cas, le transfert de données échouera
+          et l'option <code class="literal">binary</code> ne pourra pas être utilisée.
+         </p><p>
+          Si le publieur est sur une version de
+          <span class="productname">PostgreSQL</span> antérieure à la 16, alors
+          toute synchronisation initale de table utilisera le format texte,
+          même si <code class="literal">binary = true</code>.
+         </p></dd><dt id="SQL-CREATESUBSCRIPTION-WITH-COPY-DATA"><span class="term"><code class="literal">copy_data</code> (<code class="type">boolean</code>)</span> <a href="#SQL-CREATESUBSCRIPTION-WITH-COPY-DATA" class="id_link">#</a></dt><dd><p>
+          Spécifie si les données existantes dans les publications qui sont
+          en train d'être souscrites devraient être copiées une fois la
+          réplication démarrée. La valeur par défaut est
+          <code class="literal">true</code>.
+         </p><p>
+          Si les publications contiennent des clauses <code class="literal">WHERE</code>,
+          elles affecteront les données copiées. Référez-vous à <a class="xref" href="sql-createsubscription.html#SQL-CREATESUBSCRIPTION-NOTES" title="Notes">Notes</a> pour les détails.
+         </p><p>
+          Voir <a class="xref" href="sql-createsubscription.html#SQL-CREATESUBSCRIPTION-NOTES" title="Notes">Notes</a> pour des détails
+          sur comment <code class="literal">copy_data = true</code> peut interagir avec
+          le paramètre <code class="literal">origin</code>.
+         </p></dd><dt id="SQL-CREATESUBSCRIPTION-WITH-STREAMING"><span class="term"><code class="literal">streaming</code> (<code class="type">enum</code>)</span> <a href="#SQL-CREATESUBSCRIPTION-WITH-STREAMING" class="id_link">#</a></dt><dd><p>
+          Spécifie l'activation du flux de transactions en cours pour cette
+          souscription. The default value is <code class="literal">off</code>,
+          meaning all transactions are fully decoded on the publisher and only
+          then sent to the subscriber as a whole.
+         </p><p>
+          Si configuré à <code class="literal">on</code>, les modifications arrivant sont
+          écrites dans des fichiers temporaires, puis appliquées seulement après
+          la validation de la transaction sur le publieur et la réception par
+          l'abonné.
+         </p><p>
+          Si configuré à <code class="literal">parallel</code>, les modifications arrivant
+          sont directement appliquées vie un des workers d'application en
+          parallèle, si disponible. Si aucun worker n'est disponible pour gérer
+          les transactions en flux, alors les modifications sont écrites dans
+          des fichiers temporaires et appliquées une fois la transaction validée.
+          Notez que si une erreur survient dans un worker, le LSN de fin de la
+          transaction distante pourrait ne pas être indiqué dans les traces.
+         </p></dd><dt id="SQL-CREATESUBSCRIPTION-WITH-SYNCHRONOUS-COMMIT"><span class="term"><code class="literal">synchronous_commit</code> (<code class="type">enum</code>)</span> <a href="#SQL-CREATESUBSCRIPTION-WITH-SYNCHRONOUS-COMMIT" class="id_link">#</a></dt><dd><p>
+          La valeur de ce paramètre surcharge le paramètre <a class="xref" href="runtime-config-wal.html#GUC-SYNCHRONOUS-COMMIT">synchronous_commit</a> pour les processus workers
+          d'application de cette souscription. La valeur par défaut est
+          <code class="literal">off</code>.
+         </p><p>
+          Il est sans danger d'utiliser <code class="literal">off</code> pour la
+          réplication logique : si le souscripteur perd des transactions à
+          cause d'une synchronisation manquée, les données seront renvoyées par
+          le serveur publiant les données.
+         </p><p>
+          Un paramétrage différent peut être appropriée si l'on utilise une
+          réplication logique synchrone. Les workers de réplication logique
+          rapportent les positions d'écriture et de synchronisation au serveur
+          publiant les données, et, en réplication synchrone,
+          ce dernier attendra que la synchronisation ait lieu.
+          Cela veut dire que laisser <code class="literal">synchronous_commit</code>
+          à <code class="literal">off</code> sur une souscription
+          en réplication synchrone peut augmenter la
+          latence des <code class="command">COMMIT</code> sur le serveur publiant les
+          données. Dans ce scénario, il peut être avantageux de positionner
+	  <code class="literal">synchronous_commit</code> à <code class="literal">local</code> ou
+	  au-dessus.
+         </p></dd><dt id="SQL-CREATESUBSCRIPTION-WITH-TWO-PHASE"><span class="term"><code class="literal">two_phase</code> (<code class="type">boolean</code>)</span> <a href="#SQL-CREATESUBSCRIPTION-WITH-TWO-PHASE" class="id_link">#</a></dt><dd><p>
+          Spécifie si la validation en deux phases est activée pour cette
+          souscription. La valeur par défaut est <code class="literal">false</code>.
+         </p><p>
+          Quand la validation en deux phases est activée, les transactions
+          préparées sont envoyés au souscripteur au moment du <code class="command">PREPARE
+          TRANSACTION</code>, et sont traitées comme des transactions en deux
+          phases, y compris sur le souscripteur. Sinon, les requêtes préparées
+          sont envoyés au souscripteur uniquement quand elles sont validées, et
+          elles sont traitées immédiatement après par le souscripteur.
+         </p><p>
+          L'implémentation de la validation en deux phases requiert que la
+          réplication ait terminée avec succès la synchronisation initiale des
+          tables.  Donc même si <code class="literal">two_phase</code> est activé pour une
+          souscription, l'état interne de la validation en deux phases reste en
+          attente temporaire jusqu'à ce que la phase d'initialisation se
+          termine. Voir la colonne <code class="structfield">subtwophasestate</code>
+          de <a class="link" href="catalog-pg-subscription.html" title="53.54. pg_subscription"><code class="structname">pg_subscription</code></a>
+          pour connaître l'état actuel de two-phase.
+         </p></dd><dt id="SQL-CREATESUBSCRIPTION-WITH-DISABLE-ON-ERROR"><span class="term"><code class="literal">disable_on_error</code> (<code class="type">boolean</code>)</span> <a href="#SQL-CREATESUBSCRIPTION-WITH-DISABLE-ON-ERROR" class="id_link">#</a></dt><dd><p>
+          Spécifie si la souscription doit être désactivée automatiquement si
+          des erreurs sont détectées par les workers de la souscription lors de
+          la réplication des données du publieur. La valeur par défaut est
+          <code class="literal">false</code>.
+         </p></dd><dt id="SQL-CREATESUBSCRIPTION-WITH-PASSWORD-REQUIRED"><span class="term"><code class="literal">password_required</code> (<code class="type">boolean</code>)</span> <a href="#SQL-CREATESUBSCRIPTION-WITH-PASSWORD-REQUIRED" class="id_link">#</a></dt><dd><p>
+          Si configuré à <code class="literal">true</code>, les connexions au publieur
+          faite comme résultat de l'abonnement doivent utiliser
+          l'authentification par mot de passe et le mot de passe doit être
+          indiqué dans la chaîne de connexion. Ce paramètre est ignoré quant
+          l'abonnement est la propriété d'un superutilisateur. La valeur par
+          défaut est <code class="literal">true</code>. Seuls les superutilisateurs
+          peuvent configurer cette valeur à <code class="literal">false</code>.
+         </p></dd><dt id="SQL-CREATESUBSCRIPTION-WITH-RUN-AS-OWNER"><span class="term"><code class="literal">run_as_owner</code> (<code class="type">boolean</code>)</span> <a href="#SQL-CREATESUBSCRIPTION-WITH-RUN-AS-OWNER" class="id_link">#</a></dt><dd><p>
+          Si true, toutes les actions de réplication sont réalisées en tant que
+          le propriétaire de la souscription. Si false, les workers de
+          réplication réalisent les actions sur chaque table en tant que
+          propriétaire de la table. Cette dernière configuration est
+          généralement plus sécurisée, voir
+          <a class="xref" href="logical-replication-security.html" title="31.9. Sécurité">Section 31.9</a>.
+          La valeur par défaut est <code class="literal">false</code>.
+         </p></dd><dt id="SQL-CREATESUBSCRIPTION-WITH-ORIGIN"><span class="term"><code class="literal">origin</code> (<code class="type">string</code>)</span> <a href="#SQL-CREATESUBSCRIPTION-WITH-ORIGIN" class="id_link">#</a></dt><dd><p>
+          Indique si la souscription réclamera au publieur d'envoyer seulement
+          les modifications qui n'ont pas d'origine ou d'envoyer les
+          changements quelque soit l'origine. Configurer
+          <code class="literal">origin</code> à <code class="literal">none</code> signifie que la
+          souscription demandera au publieur d'envoyer uniquement les
+          changements qui n'ont pas d'origine. Configurer <code class="literal">origin</code>
+          à <code class="literal">any</code> signifie que le publieur envoie les changements
+          quelque soit leur origine. La valeur par défaut est
+          <code class="literal">any</code>.
+         </p><p>
+          Voir <a class="xref" href="sql-createsubscription.html#SQL-CREATESUBSCRIPTION-NOTES" title="Notes">Notes</a> pour des détails
+          sur comment <code class="literal">copy_data = true</code> peut interagir avec
+          le paramètre <code class="literal">origin</code>.
+         </p></dd></dl></div><p>
+     </p></dd></dl></div><p>
+   Lors de la spécification d'un paramètre de type <code class="type">boolean</code>,
+   la partie <code class="literal">=</code> <em class="replaceable"><code>valeur</code></em>
+   peut être omise, ce qui est équivalent à indiquer <code class="literal">TRUE</code>.
+  </p></div><div class="refsect1" id="SQL-CREATESUBSCRIPTION-NOTES"><h2>Notes</h2><p>
+   Voir <a class="xref" href="logical-replication-security.html" title="31.9. Sécurité">Section 31.9</a> pour plus de
+   détail sur comment configurer le contrôle d'accès entre la souscription et
+   l'instance de publication.
+  </p><p>
+   Lors de la création d'un slot de réplication (comportement par défaut),
+   <code class="command">CREATE SUBSCRIPTION</code> ne peut pas être exécuté à
+   l'intérieur d'un bloc de transaction.
+  </p><p>
+   Créer une souscription qui connecte la même instance (par exemple, pour
+   répliquer entre des bases de données de la même instance ou pour répliquer
+   dans la même base de données) réussira seulement si le slot de réplication
+   n'est pas créé dans la même commande. Sinon, l'appel à <code class="command">CREATE
+    SUBSCRIPTION</code> va pauser. Pour le faire fonctionner, créer le slot
+   de réplication séparément (en utilisant la fonction
+   <code class="function">pg_create_logical_replication_slot</code> avec le nom de
+   plugin <code class="literal">pgoutput</code>) et créer la souscription en utilisant
+   le paramètre <code class="literal">create_slot = false</code>. Voir
+   <a class="xref" href="logical-replication-subscription.html#LOGICAL-REPLICATION-SUBSCRIPTION-EXAMPLES-DEFERRED-SLOT" title="31.2.3. Exemples : Création de slot de réplication différée">Section 31.2.3</a>
+   pour des exemples. C'est une restriction
+   d'implémentation qui pourrait être supprimé dans une prochaine version.
+  </p><p>
+   Si une table dans la publication a une clause <code class="literal">WHERE</code>, les
+   lignes pour lesquelles l'<em class="replaceable"><code>expression</code></em> s'évalue à false ou null ne
+   seront pas publiées. Si la souscription a plusieurs publications dans
+   lesquelles la même table a été publiée avec des clauses
+   <code class="literal">WHERE</code> différentes, une ligne sera publiée si une des
+   expressions (référant à cette opération de publication) sera publiée si une
+   des expressions (référant à cette opération de publication) sont
+   satisfaites. Dans le cas où différentes clauses <code class="literal">WHERE</code>,
+   si une des publications n'a pas de clause <code class="literal">WHERE</code>
+   (référant à cette opération de publication) ou si la publication est
+   déclarée <a class="link" href="sql-createpublication.html#SQL-CREATEPUBLICATION-FOR-ALL-TABLES"><code class="literal">FOR
+   ALL TABLES</code></a> ou <a class="link" href="sql-createpublication.html#SQL-CREATEPUBLICATION-FOR-TABLES-IN-SCHEMA"><code class="literal">FOR TABLES IN
+   SCHEMA</code></a>&gt;, les lignes sont toujours publiées quelque soit la
+   définition des autres expressions.  Si le souscripteur est une version
+   <span class="productname">PostgreSQL</span> avant la 15, puis toute ligne
+   filtrante est ignorée lors de la phase de synchronisation initiale des
+   données. Pour ce cas, l'utilisateur pourrait vouloir considérer la
+   suppression des données copiées initialement qui serait incompatible avec un
+   filtrage précédent.  Comme la synchronisation des données ne prend pas en
+   compte le paramètre de publication <a class="link" href="sql-createpublication.html#SQL-CREATEPUBLICATION-WITH-PUBLISH"><code class="literal">publish</code></a>
+   lors de la copie des tables existantes, certaines lignes pourraient être
+   copiées sans être répliquées en utilisant DML. Voir <a class="xref" href="logical-replication-subscription.html#LOGICAL-REPLICATION-SUBSCRIPTION-EXAMPLES" title="31.2.2. Exemples : Mettre en place la réplication logique">Section 31.2.2</a> pour des exemples.
+  </p><p>
+   Les souscriptions ayant plusieurs publications pour lesquels la même table
+   a été publiée avec des listes de colonnes différentes ne sont pas
+   supportées.
+  </p><p>
+   Nous autorisons que des publications inexistantes soient indiquées pour que
+   les utilisateurs puissent les ajouter après coup. Ceci signifie que <a class="link" href="catalog-pg-subscription.html" title="53.54. pg_subscription"><code class="structname">pg_subscription</code></a>
+   peut avoir des publications inexistantes.
+  </p><p>
+   Lors de l'utilisation de la combinaison de paramètres de souscription
+   <code class="literal">copy_data = true</code> et <code class="literal">origin = NONE</code>,
+   les données de table de la synchronisation initiale sont copiées directement
+   à partir du publieur, ce qui signifie que la connaissance de la vraie origine
+   de cette donnée n'est pas possible. Si le publieur a aussi des souscriptions,
+   alors les données de table copiées pourraient avoir pour origine un flux plus
+   lointain. Ce scénario est détecté et un message d'avertissement est tracée
+   pour l'utilisateur, mais cet avertissement est seulement une indication
+   d'un problème potentiel ; c'est de la responsabilité de l'utilisateur de
+   faire les vérifications nécessaires pour s'assurer que l'origine des
+   données copiées sont bien celles souhaitées.
+  </p><p>
+   Pour trouver les tables incluant potentiellement des origines non locales
+   (à cause d'autres souscriptions créées sur le publieur), essayez cette
+   requête SQL :
+</p><pre class="programlisting">
+# substitute &lt;pub-names&gt; below with your publication name(s) to be queried
+SELECT DISTINCT PT.schemaname, PT.tablename
+FROM pg_publication_tables PT
+     JOIN pg_class C ON (C.relname = PT.tablename)
+     JOIN pg_namespace N ON (N.nspname = PT.schemaname),
+     pg_subscription_rel PS
+WHERE C.relnamespace = N.oid AND
+      (PS.srrelid = C.oid OR
+      C.oid IN (SELECT relid FROM pg_partition_ancestors(PS.srrelid) UNION
+                SELECT relid FROM pg_partition_tree(PS.srrelid))) AND
+      PT.pubname IN (&lt;pub-names&gt;);
+</pre></div><div class="refsect1" id="id-1.9.3.84.8"><h2>Exemples</h2><p>
+   Créer une souscription à un serveur distant qui réplique les tables dans la
+   publication <code class="literal">mypublication</code> et
+   <code class="literal">insert_only</code> et démarre la réplication immédiatement après
+   le commit :
+   </p><pre class="programlisting">
+CREATE SUBSCRIPTION mysub
+         CONNECTION 'host=192.168.1.50 port=5432 user=foo dbname=foodb'
+        PUBLICATION mypublication, insert_only;
+   </pre><p>
+  </p><p>
+   Crée une souscription vers un serveur distant qui réplique les tables
+   dans la publication <code class="literal">insert_only</code> et ne commence pas
+   la réplication jusqu'à ce qu'elle soit activée plus tard.
+   </p><pre class="programlisting">
+CREATE SUBSCRIPTION mysub
+         CONNECTION 'host=192.168.1.50 port=5432 user=foo dbname=foodb'
+        PUBLICATION insert_only
+               WITH (enabled = false);
+   </pre><p>
+  </p></div><div class="refsect1" id="id-1.9.3.84.9"><h2>Compatibilité</h2><p>
+   <code class="command">CREATE SUBSCRIPTION</code> est une extension
+   <span class="productname">PostgreSQL</span> au standard SQL.
+  </p></div><div class="refsect1" id="id-1.9.3.84.10"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-altersubscription.html" title="ALTER SUBSCRIPTION"><span class="refentrytitle">ALTER SUBSCRIPTION</span></a>, <a class="xref" href="sql-dropsubscription.html" title="DROP SUBSCRIPTION"><span class="refentrytitle">DROP SUBSCRIPTION</span></a>, <a class="xref" href="sql-createpublication.html" title="CREATE PUBLICATION"><span class="refentrytitle">CREATE PUBLICATION</span></a>, <a class="xref" href="sql-alterpublication.html" title="ALTER PUBLICATION"><span class="refentrytitle">ALTER PUBLICATION</span></a></span></div></div></div></body></html>

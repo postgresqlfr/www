@@ -1,28 +1,38 @@
 [project]
+docs_dir="src"
+use_directory_urls = false
 site_url = "https://www.postgresql.fr/"
-site_name = "PostgreSQLFr"
-# site_description = "Your project description"
+site_name = "PostgreSQL.fr"
+site_description = "Communauté francophone de Postgres"
 # site_author = "Your name"
 
-# copyright = "Copyright &copy; 2026 Your name"
+copyright = "Copyright &copy; 2003-2026 PostgreSQLFr"
 
 # repo_url = "https://github.com/user/repo"
 # repo_name = "user/repo"
 # edit_uri = "edit/main/docs/"
 
 nav = [
-  { "Get started" = "index.md" },
-  { "Markdown in 5min" = "markdown.md" },
+  { "Accueil" = "index.md" },
+  { "Actualités" = "blog/" },
+  { "Documentation" = "docs/" },
+  { "Association" = "asso/" },
+  { "Entreprises" = "entreprises/"},
+  { "Développeurs" = "dev.md" },
+  { "Planète" = "planete.md" },
+  { "Support" = "support.md" },
 ]
 
-# extra_css = ["stylesheets/extra.css"]
+extra_css = ["stylesheets/extra.css"]
 # extra_javascript = ["javascripts/extra.js"]
 
 [project.theme]
 variant = "modern"
-# custom_dir = "overrides"
+custom_dir = "overrides"
 # favicon = "images/favicon.png"
 language = "fr"
+# Open Sans is loaded from stylesheets/extra.css (the theme's link lacks weight 600)
+font = false
 features = [
   "announce.dismiss",
   # "content.action.edit",
@@ -44,7 +54,7 @@ features = [
   # "navigation.prune",
   #"navigation.sections",
   "navigation.tabs",
-  # "navigation.tabs.sticky",
+  "navigation.tabs.sticky",
   "navigation.top",
   #"navigation.tracking",
   "search.highlight",
@@ -52,7 +62,7 @@ features = [
   # "toc.integrate",
 ]
 
-# logo = "assets/logo.png"
+logo = "assets/logo.png"
 
 # [project.theme.icon]
 # logo = "lucide/smile"
@@ -63,28 +73,46 @@ features = [
 
 [[project.theme.palette]]
 media = "(prefers-color-scheme)"
+primary = "custom"
+accent = "custom"
 toggle.icon = "lucide/sun-moon"
 toggle.name = "Switch to light mode"
 
 [[project.theme.palette]]
 media = "(prefers-color-scheme: light)"
 scheme = "default"
+primary = "custom"
+accent = "custom"
 toggle.icon = "lucide/sun"
 toggle.name = "Switch to dark mode"
 
 [[project.theme.palette]]
 media = "(prefers-color-scheme: dark)"
 scheme = "slate"
+primary = "custom"
+accent = "custom"
 toggle.icon = "lucide/moon"
 toggle.name = "Switch to system preference"
 
-# [[project.extra.social]]
-# icon = "fontawesome/brands/github"
-# link = "https://github.com/user/repo"
+# Bandeau d'annonce au-dessus de la barre de navigation (bloc « announce »
+# du thème, overrides/main.html). HTML autorisé ; laisser text vide pour le
+# masquer. Le visiteur peut le fermer (feature announce.dismiss) ; il
+# réapparaît dès que le texte change.
+[project.extra.announce]
+text = 'Ce site est en construction !'
 
-# [[project.extra.social]]
-# icon = "fontawesome/brands/mastodon"
-# link = "https://fosstodon.org/@user"
+# Bandeau d'annonce sous la barre de navigation (overrides/main.html).
+# HTML autorisé ; laisser text vide pour masquer le bandeau.
+[project.extra.shoutbox]
+text = '19 novembre 2026 : <a href="https://www.postgresql.org/about/news/postgresql-19-released-3449/">PostgreSQL 19 est disponible !</a>'
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/postgresqlfr"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/linkedin"
+link = "https://www.linkedin.com/company/postgresqlfr"
 
 [project.markdown_extensions]
 abbr = {}
@@ -93,6 +121,8 @@ attr_list = {}
 def_list = {}
 footnotes = {}
 md_in_html = {}
+# Strip <html>/<head>/<body> wrappers from the raw HTML docs (custom/scripts/pgdoc_html.py)
+pgdoc_html = {}
 toc.permalink = true
 pymdownx.arithmatex.generic = true
 pymdownx.betterem = {}

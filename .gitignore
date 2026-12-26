@@ -1,2 +1,12 @@
 pgdocs_fr/
+
+# artefacts
 site/
+
+# fichiers générés par les scripts
+src/planete.md
+
+# python
+.venv/
+__pycache__
+custom/scripts/__pycache__

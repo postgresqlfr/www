@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{#
+  Bandeau d'annonce du thème, au-dessus de la barre de navigation.
+  Le texte se règle dans zensical.toml : [project.extra.announce] text = "..."
+#}
+{% block announce -%}
+  {%- if config.extra.announce and config.extra.announce.text -%}
+    {{ config.extra.announce.text | safe }}
+  {%- endif -%}
+{%- endblock %}
+
+{#
+  Bandeau d'annonce sous la barre de navigation, dans le style du
+  « pg-shout-box » de postgresql.org. Le texte se règle dans zensical.toml :
+  [project.extra.shoutbox] text = "..."
+#}
+{% block tabs %}
+  {{ super() }}
+  {% if config.extra.shoutbox and config.extra.shoutbox.text %}
+    <div class="pg-shout-box">
+      <div class="md-grid">{{ config.extra.shoutbox.text | safe }}</div>
+    </div>
+  {% endif %}
+{% endblock %}
