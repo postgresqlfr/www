@@ -1,0 +1,602 @@
+/*
+ * PostgreSQLFr theme: mimics the look of https://www.postgresql.org/
+ * Colours and sizes come from postgresql.org's /media/css/main.css.
+ *
+ * Applied on top of Zensical's "modern" variant. Requires, in zensical.toml:
+ *   - extra_css = ["stylesheets/extra.css"]
+ *   - theme.font = false            (fonts are loaded below)
+ *   - palette primary/accent = "custom"
+ *   - feature navigation.tabs.sticky (moves the tabs inside <header>)
+ */
+
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;1,400;1,600&display=swap");
+
+/* ------------------------------------------------------------------ Tokens */
+
+:root,
+[data-md-color-scheme="default"] {
+  --pgfr-border: #e7eae8;
+  --pgfr-control-border: #ced4da;
+  --pgfr-strong: #474747;
+  --pgfr-button-hover: #666;
+  --pgfr-navbar-shadow: rgba(0, 0, 0, 0.2);
+
+  --pgfr-table-border: #dee2e6;
+  --pgfr-table-th-bg: #e9ecef;
+  --pgfr-table-td-bg: #fff;
+
+  --pgfr-note-border: #ced4da;
+  --pgfr-note-bg: #d1ecf1;
+  --pgfr-tip-border: #84c578;
+  --pgfr-tip-bg: #e8f7e6;
+  --pgfr-caution-border: #e2b21f;
+  --pgfr-caution-bg: #fff3cd;
+  --pgfr-warning-border: #df421e;
+  --pgfr-warning-bg: #fbeded;
+
+  --md-text-font: "Open Sans";
+
+  --md-primary-fg-color: #336791;
+  --md-primary-fg-color--light: #688297;
+  --md-primary-fg-color--dark: #264d6d;
+  --md-primary-bg-color: #fff;
+  --md-primary-bg-color--light: rgba(255, 255, 255, 0.7);
+  --md-accent-fg-color: #193145;
+  --md-accent-fg-color--transparent: rgba(25, 49, 69, 0.1);
+  --md-accent-bg-color: #fff;
+  --md-accent-bg-color--light: rgba(255, 255, 255, 0.7);
+
+  --md-default-fg-color: #000;
+  --md-typeset-a-color: #840032;
+  --md-code-fg-color: #000;
+  --md-code-bg-color: #f8f9fa;
+  --md-code-bg-color--light: rgba(248, 249, 250, 0.7);
+  --md-code-bg-color--lighter: rgba(248, 249, 250, 0.3);
+}
+
+[data-md-color-scheme="slate"] {
+  --pgfr-border: #6b6b6b;
+  --pgfr-control-border: #6b6b6b;
+  --pgfr-strong: var(--md-default-fg-color);
+  --pgfr-button-hover: #50b0f0;
+  --pgfr-navbar-shadow: rgba(0, 0, 0, 0.6);
+
+  --pgfr-table-border: #6b6b6b;
+  --pgfr-table-th-bg: #6b6b6b;
+  --pgfr-table-td-bg: #212121;
+
+  --pgfr-note-border: #6b6b6b;
+  --pgfr-note-bg: #4a4a4a;
+  --pgfr-tip-border: #84c578;
+  --pgfr-tip-bg: transparent;
+  --pgfr-caution-border: #e2b21f;
+  --pgfr-caution-bg: #171709;
+  --pgfr-warning-border: #df421e;
+  --pgfr-warning-bg: #1e0c0c;
+
+  --md-primary-fg-color: #699eca;
+  --md-primary-fg-color--light: #8ab4d6;
+  --md-primary-fg-color--dark: #4f86b3;
+  --md-primary-bg-color: #000;
+  --md-primary-bg-color--light: rgba(0, 0, 0, 0.7);
+  --md-accent-fg-color: #50b0f0;
+  --md-accent-fg-color--transparent: rgba(80, 176, 240, 0.1);
+  --md-accent-bg-color: #000;
+  --md-accent-bg-color--light: rgba(0, 0, 0, 0.7);
+
+  --md-default-bg-color: #212121;
+  --md-default-bg-color--light: rgba(33, 33, 33, 0.54);
+  --md-default-bg-color--lighter: rgba(33, 33, 33, 0.26);
+  --md-default-bg-color--lightest: rgba(33, 33, 33, 0.07);
+  --md-default-fg-color: #f3f5f9;
+  --md-default-fg-color--light: rgba(243, 245, 249, 0.66);
+  --md-default-fg-color--lighter: rgba(243, 245, 249, 0.38);
+  --md-default-fg-color--lightest: rgba(243, 245, 249, 0.12);
+  --md-typeset-a-color: #699eca;
+  --md-code-fg-color: #f3f5f9;
+  --md-code-bg-color: #4a4a4a;
+  --md-code-bg-color--light: rgba(74, 74, 74, 0.9);
+  --md-code-bg-color--lighter: rgba(74, 74, 74, 0.54);
+}
+
+/* ------------------------------------------------------------ Page geometry */
+
+/* The theme scales the root font size with the viewport; postgresql.org doesn't. */
+html {
+  font-size: 125%;
+}
+
+.md-grid {
+  max-width: 72rem;
+}
+
+/* ------------------------------------------------------------------- Navbar */
+
+.md-header {
+  color: var(--md-primary-fg-color);
+  background-color: var(--md-default-bg-color);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 3px 15px var(--pgfr-navbar-shadow);
+}
+
+.md-header__button:hover {
+  color: var(--md-accent-fg-color);
+  opacity: 1;
+}
+
+.md-header__title,
+[data-md-color-scheme="slate"] .md-header__title {
+  color: var(--md-primary-fg-color);
+  letter-spacing: normal;
+}
+
+.md-header__topic:first-child {
+  font-weight: 600;
+}
+
+/* Search box and theme toggle, as bordered form controls */
+.md-search__button {
+  color: #6c757d;
+  border: 1px solid var(--pgfr-control-border);
+  border-radius: 0.2rem;
+}
+
+[data-md-color-scheme="slate"] .md-search__button {
+  color: var(--md-default-fg-color--light);
+}
+
+/* One-row navbar: logo, site name, links, search, theme toggle */
+@media screen and (min-width: 76.25em) {
+  .md-header--lifted {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 0.75rem;
+  }
+
+  .md-header--lifted > .md-header__inner {
+    display: contents;
+  }
+
+  .md-header--lifted .md-logo {
+    order: 1;
+  }
+
+  .md-header--lifted .md-header__title {
+    flex: 0 0 auto;
+    order: 2;
+    width: auto;
+    margin-left: 0.2rem;
+    margin-right: 0.4rem;
+    font-size: 0.8rem;
+  }
+
+  /* The theme swaps the site name for the page title when scrolling: keep the name */
+  .md-header--lifted .md-header__topic,
+  .md-header--lifted .md-header__title--active .md-header__topic {
+    position: static;
+    z-index: auto;
+    pointer-events: auto;
+    opacity: 1;
+    transform: none;
+  }
+
+  .md-header--lifted .md-header__topic + .md-header__topic,
+  .md-header--lifted .md-header__title--active .md-header__topic + .md-header__topic {
+    display: none;
+  }
+
+  .md-header--lifted .md-tabs {
+    flex: 1 1 auto;
+    order: 3;
+    width: auto;
+    min-width: 0;
+    margin-bottom: 0;
+    color: var(--md-primary-fg-color);
+    box-shadow: none;
+  }
+
+  .md-header--lifted .md-tabs > .md-grid {
+    max-width: none;
+    margin: 0;
+  }
+
+  .md-header--lifted .md-tabs__list {
+    margin: 0;
+  }
+
+  .md-header--lifted .md-tabs__item {
+    height: auto;
+    padding: 0 0.4rem;
+    border-bottom: 0;
+  }
+
+  .md-header--lifted .md-tabs__link {
+    margin: 0;
+    font-size: 0.76rem;
+    opacity: 1;
+    transition: color 0.2s ease-in-out;
+  }
+
+  .md-header--lifted .md-tabs__link:focus,
+  .md-header--lifted .md-tabs__link:hover {
+    color: var(--md-accent-fg-color);
+  }
+
+  .md-header--lifted .md-tabs__item--active .md-tabs__link {
+    font-weight: 600;
+  }
+
+  .md-header--lifted .md-search {
+    order: 4;
+  }
+
+  .md-header--lifted .md-header__option {
+    order: 5;
+  }
+
+  .md-header--lifted .md-header__source {
+    order: 6;
+  }
+
+  /* Reserves a repository widget's width even when repo_url isn't set */
+  .md-header--lifted .md-header__source:not(:has(a)) {
+    display: none;
+  }
+
+  .md-header--lifted .md-header__option .md-header__button {
+    margin: 0 0 0 0.2rem;
+    border: 1px solid var(--pgfr-control-border);
+    border-radius: 0.2rem;
+  }
+
+  /* Follow the shorter one-row header */
+  .md-header--lifted ~ .md-container .md-sidebar {
+    top: 2.75rem;
+  }
+
+  .md-header--lifted ~ .md-container .md-typeset :target {
+    --md-scroll-margin: 3.6rem;
+  }
+}
+
+/* Announcement bar */
+.md-banner {
+  font-weight: 600;
+  color: #fff;
+  text-align: center;
+  background-color: #336791;
+}
+
+.md-banner a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* -------------------------------------------------------------- Typography */
+
+.md-typeset {
+  font-size: 0.767rem;
+  line-height: 1.5;
+}
+
+.md-typeset strong {
+  font-weight: 600;
+  color: var(--pgfr-strong);
+}
+
+.md-typeset a {
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease-in-out;
+}
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4,
+.md-typeset h5,
+.md-typeset h6 {
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: normal;
+  color: var(--md-primary-fg-color);
+}
+
+.md-typeset h1 {
+  margin: 0 0 0.67em;
+  font-size: 2em;
+}
+
+/* Heading followed by a grey rule. Inline rather than flex, as on postgresql.org,
+   so that headings mixing text and `code` keep their spaces and wrap normally. */
+.md-typeset h2 {
+  margin: 1em 0;
+  overflow-x: clip;
+  font-size: 1.6em;
+}
+
+.md-typeset h2::after {
+  display: inline-block;
+  width: 100%;
+  height: 2px;
+  margin-left: 0.75em;
+  margin-right: -100%;
+  vertical-align: middle;
+  content: "";
+  background-color: var(--pgfr-border);
+}
+
+/* The hidden permalink shouldn't push the rule away from the heading text */
+.md-typeset h2 > .headerlink {
+  position: absolute;
+  padding: 0 0.25em;
+  margin-left: 0.25em;
+  background-color: var(--md-default-bg-color);
+}
+
+.md-typeset :is(h1, h2, h3, h4, h5, h6) code {
+  color: inherit;
+}
+
+.md-typeset h3 {
+  margin: 1em 0 0.5em;
+  font-size: 1.4em;
+  font-weight: 400;
+}
+
+.md-typeset h4 {
+  margin: 1em 0 0.5em;
+  font-size: 1.15em;
+}
+
+.md-typeset h5,
+.md-typeset h6 {
+  margin: 1em 0 0.5em;
+  font-size: 1em;
+  text-transform: none;
+}
+
+.md-typeset hr {
+  border-bottom: 2px solid var(--pgfr-border);
+}
+
+.md-typeset blockquote,
+[dir="ltr"] .md-typeset blockquote {
+  padding-left: 0.5em;
+  font-style: italic;
+  color: inherit;
+  border-left: 5px solid var(--pgfr-border);
+}
+
+/* ------------------------------------------------------------------- Code */
+
+.md-typeset code,
+.md-typeset pre > code {
+  font-size: 0.92em;
+  border-radius: 0.2rem;
+}
+
+.md-typeset pre > code {
+  border: 1px solid var(--pgfr-control-border);
+}
+
+/* ----------------------------------------------------------------- Buttons */
+
+.md-typeset .md-button {
+  font-size: 1em;
+  font-weight: 400;
+  color: var(--md-primary-fg-color);
+  background-color: var(--md-default-bg-color);
+  border: 2px solid var(--md-primary-fg-color);
+  border-radius: 0.2rem;
+}
+
+.md-typeset .md-button:focus,
+.md-typeset .md-button:hover {
+  color: var(--md-primary-fg-color);
+  background-color: var(--pgfr-border);
+}
+
+.md-typeset .md-button--primary {
+  color: var(--md-primary-bg-color);
+  background-color: var(--md-primary-fg-color);
+}
+
+.md-typeset .md-button--primary:focus,
+.md-typeset .md-button--primary:hover {
+  color: var(--md-primary-bg-color);
+  background-color: var(--pgfr-button-hover);
+  border-color: var(--pgfr-button-hover);
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------------ Tables */
+
+.md-typeset table:not([class]) {
+  font-size: inherit;
+  border: 2px solid var(--pgfr-table-border);
+  border-collapse: collapse;
+  border-radius: 0;
+}
+
+.md-typeset table:not([class]) th,
+.md-typeset table:not([class]) td {
+  padding: 0.5ex 1ex;
+  border: 1px solid var(--pgfr-table-border);
+}
+
+.md-typeset table:not([class]) th {
+  font-weight: 600;
+  color: var(--pgfr-strong);
+  background-color: var(--pgfr-table-th-bg);
+}
+
+.md-typeset table:not([class]) td {
+  background-color: var(--pgfr-table-td-bg);
+}
+
+/* -------------------------------------------------------------- Admonitions */
+
+.md-typeset .admonition,
+.md-typeset details {
+  --pgfr-callout-border: var(--pgfr-note-border);
+  --pgfr-callout-bg: var(--pgfr-note-bg);
+  padding: 0.8rem;
+  margin: 4ex auto;
+  font-size: inherit;
+  background-color: var(--pgfr-callout-bg);
+  border: 1px solid var(--pgfr-callout-border);
+  border-radius: 8px;
+}
+
+.md-typeset :is(.admonition, details):is(.tip, .hint, .success, .check, .done) {
+  --pgfr-callout-border: var(--pgfr-tip-border);
+  --pgfr-callout-bg: var(--pgfr-tip-bg);
+}
+
+.md-typeset :is(.admonition, details):is(.caution, .attention) {
+  --pgfr-callout-border: var(--pgfr-caution-border);
+  --pgfr-callout-bg: var(--pgfr-caution-bg);
+}
+
+.md-typeset :is(.admonition, details):is(.warning, .danger, .error, .failure, .fail, .missing, .bug) {
+  --pgfr-callout-border: var(--pgfr-warning-border);
+  --pgfr-callout-bg: var(--pgfr-warning-bg);
+}
+
+/* [class] outranks the theme's per-type backgrounds (.admonition.note, ...) */
+.md-typeset :is(.admonition, details)[class] {
+  background-color: var(--pgfr-callout-bg);
+}
+
+/* postgresql.org callouts are a narrow centred box under a centred, icon-less title */
+.md-typeset .admonition {
+  max-width: 32rem;
+}
+
+.md-typeset .admonition-title,
+[dir="ltr"] .md-typeset .admonition-title,
+[dir="rtl"] .md-typeset .admonition-title {
+  padding: 0;
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+  color: var(--md-primary-fg-color);
+  text-align: center;
+}
+
+.md-typeset .admonition > .admonition-title::before,
+.md-typeset details > summary::before {
+  display: none;
+}
+
+.md-typeset .admonition > :last-child {
+  margin-bottom: 0;
+}
+
+/* Collapsible blocks keep their full width and left-aligned title */
+[dir="ltr"] .md-typeset details > summary,
+[dir="rtl"] .md-typeset details > summary {
+  padding-left: 0;
+  margin: 0;
+  font-weight: 600;
+  color: var(--md-primary-fg-color);
+}
+
+.md-typeset details[open] > summary {
+  margin-bottom: 0.5rem;
+}
+
+.md-typeset details:not([open]) {
+  padding-bottom: 0.8rem;
+}
+
+.md-typeset details:not([open]) > summary {
+  margin-bottom: 0;
+}
+
+.md-typeset details > :last-child {
+  margin-bottom: 0;
+}
+
+.md-typeset :is(.admonition, details) > summary::after {
+  color: var(--md-primary-fg-color);
+}
+
+/* -------------------------------------------------------------- Navigation */
+
+.md-nav__link {
+  color: var(--md-primary-fg-color);
+  border-radius: 0;
+}
+
+.md-nav__link:hover,
+.md-nav__link:focus {
+  color: var(--md-accent-fg-color);
+}
+
+.md-nav__item .md-nav__link--active,
+.md-nav__item .md-nav__link--active code {
+  color: var(--md-primary-fg-color);
+}
+
+.md-nav--primary .md-nav__item .md-nav__link--active {
+  font-weight: 600;
+  color: var(--md-primary-fg-color);
+  background: none;
+}
+
+/* ------------------------------------------------------------------ Footer */
+
+.md-footer {
+  border-top: 2px solid var(--pgfr-border);
+}
+
+.md-footer__link {
+  color: var(--md-primary-fg-color);
+}
+
+.md-footer-meta {
+  background-color: transparent;
+}
+
+.md-footer-meta__inner {
+  justify-content: center;
+  text-align: center;
+}
+
+html .md-footer-meta.md-typeset a:not(:focus, :hover) {
+  color: var(--md-primary-fg-color);
+}
+
+/* ------------------------------------------------------- Shout box banner */
+/* Same as postgresql.org's .pg-shout-box (see overrides/main.html). */
+
+:root,
+[data-md-color-scheme="default"] {
+  --pgfr-shoutbox-bg: #336791;
+  --pgfr-shoutbox-fg: #fff;
+}
+
+[data-md-color-scheme="slate"] {
+  --pgfr-shoutbox-bg: #699eca;
+  --pgfr-shoutbox-fg: #000;
+}
+
+.pg-shout-box {
+  background-color: var(--pgfr-shoutbox-bg);
+  color: var(--pgfr-shoutbox-fg);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.5;
+  padding: 0.2rem 0.8rem;
+  text-align: center;
+}
+
+.pg-shout-box a,
+.pg-shout-box a:hover,
+.pg-shout-box a:focus {
+  color: var(--pgfr-shoutbox-fg);
+  text-decoration: underline;
+}

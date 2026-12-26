@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>SPI_cursor_fetch</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="spi-spi-cursor-find.html" title="SPI_cursor_find" /><link rel="next" href="spi-spi-cursor-move.html" title="SPI_cursor_move" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="spi.html">Interface de programmation serveur</a></span> » <span class="breadcrumb-link"><a href="spi-interface.html">Fonctions d'interface</a></span> » <span class="breadcrumb-node">SPI_cursor_fetch</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="spi-spi-cursor-find.html" title="SPI_cursor_find">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="spi-interface.html" title="47.1. Fonctions d'interface">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="spi-spi-cursor-move.html" title="SPI_cursor_move">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">SPI_cursor_find </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> SPI_cursor_move</td></tr></table></div><div class="refentry" id="SPI-SPI-CURSOR-FETCH"><div class="titlepage"></div><a id="id-1.8.12.8.24.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">SPI_cursor_fetch</span></h2><p>SPI_cursor_fetch — extrait des lignes à partir d'un curseur</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">void SPI_cursor_fetch(Portal <em class="parameter"><code>portal</code></em>, bool <em class="parameter"><code>forward</code></em>, long <em class="parameter"><code>count</code></em>)</pre></div><div class="refsect1" id="id-1.8.12.8.24.5"><h2>Description</h2><p>
+   <code class="function">SPI_cursor_fetch</code> extrait des lignes à partir d'un
+   curseur. Ceci est équivalent à un sous-ensemble de la commande SQL
+   <code class="command">FETCH</code> (voir <code class="function">SPI_scroll_cursor_fetch</code>
+   pour plus de détails).
+  </p></div><div class="refsect1" id="id-1.8.12.8.24.6"><h2>Arguments</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">Portal <em class="parameter"><code>portal</code></em></code></span></dt><dd><p>
+      portail contenant le curseur
+     </p></dd><dt><span class="term"><code class="literal">bool <em class="parameter"><code>forward</code></em></code></span></dt><dd><p>
+     vrai pour une extraction en avant, faux pour une extraction en arrière
+     </p></dd><dt><span class="term"><code class="literal">long <em class="parameter"><code>count</code></em></code></span></dt><dd><p>
+      nombre maximum de lignes à récupérer
+     </p></dd></dl></div></div><div class="refsect1" id="id-1.8.12.8.24.7"><h2>Valeur de retour</h2><p>
+   <code class="varname">SPI_processed</code> et
+   <code class="varname">SPI_tuptable</code> sont positionnés comme dans
+   <code class="function">SPI_execute</code> en cas de réussite.
+  </p></div><div class="refsect1" id="id-1.8.12.8.24.8"><h2>Notes</h2><p>
+   Récupérer en sens inverse pourrait échouer si le plan du curseur n'était pas
+   créé avec l'option <code class="symbol">CURSOR_OPT_SCROLL</code>.
+  </p></div></div></div></body></html>

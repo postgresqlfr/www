@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>UPDATE</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-unlisten.html" title="UNLISTEN" /><link rel="next" href="sql-vacuum.html" title="VACUUM" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">UPDATE</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-unlisten.html" title="UNLISTEN">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-vacuum.html" title="VACUUM">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">UNLISTEN </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> VACUUM</td></tr></table></div><div class="refentry" id="SQL-UPDATE"><div class="titlepage"></div><a id="id-1.9.3.183.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">UPDATE</span></h2><p>UPDATE — mettre à jour les lignes d'une table</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">[ WITH [ RECURSIVE ] <em class="replaceable"><code>requête_with</code></em> [, ...] ]
+UPDATE [ ONLY ] <em class="replaceable"><code>nom_table</code></em> [ * ] [ [ AS ] <em class="replaceable"><code>alias</code></em> ]
+    SET { <em class="replaceable"><code>nom_colonne</code></em> = { <em class="replaceable"><code>expression</code></em> | DEFAULT } |
+          ( <em class="replaceable"><code>nom_colonne</code></em> [, ...] ) = [ ROW ] ( { <em class="replaceable"><code>expression</code></em> | DEFAULT } [, ...] ) |
+          ( <em class="replaceable"><code>nom_colonne</code></em> [, ...] ) = ( <em class="replaceable"><code>sous-SELECT</code></em> )
+        } [, ...]
+    [ FROM <em class="replaceable"><code>element_from</code></em> [, ...] ]
+    [ WHERE <em class="replaceable"><code>condition</code></em> | WHERE CURRENT OF <em class="replaceable"><code>nom_curseur</code></em> ]
+    [ RETURNING { * | <em class="replaceable"><code>expression_sortie</code></em> [ [ AS ] <em class="replaceable"><code>nom_sortie</code></em> ] } [, ...] ]
+  </pre></div><div class="refsect1" id="id-1.9.3.183.5"><h2>Description</h2><p>
+   <code class="command">UPDATE</code> modifie les valeurs des colonnes spécifiées pour
+   toutes les lignes qui satisfont la condition. Seules les colonnes à
+   modifier doivent être mentionnées dans la clause
+   <code class="literal">SET</code> ; les autres colonnes conservent leur
+   valeur.
+  </p><p>
+   Il existe deux façons de modifier le contenu d'une table à partir d'informations
+   contenues dans d'autres tables de la base de données : à l'aide de
+   sous-requêtes ou en spécifiant des tables supplémentaires dans la clause
+   <code class="literal">FROM</code>. Le contexte permet de décider de la technique la plus appropriée.
+  </p><p>
+   La clause <code class="literal">RETURNING</code> optionnelle fait que
+   <code class="command">UPDATE</code> calcule et renvoie le(s) valeur(s) basée(s) sur
+   chaque ligne en cours de mise à jour. Toute expression utilisant les
+   colonnes de la table et/ou les colonnes d'autres tables mentionnées
+   dans <code class="literal">FROM</code> peut être calculée. La syntaxe de la liste
+   <code class="literal">RETURNING</code> est identique à celle de la commande
+   <code class="command">SELECT</code>.
+  </p><p>
+   L'utilisateur doit posséder le droit <code class="literal">UPDATE</code> sur la table,
+   ou au moins sur les colonnes listées pour la mise à jour. Vous devez aussi
+   avoir le droit <code class="literal">SELECT</code> sur toutes les colonnes dont les
+   valeurs sont lues dans les
+   <em class="replaceable"><code>expression</code></em>s ou
+   <em class="replaceable"><code>condition</code></em>.
+  </p></div><div class="refsect1" id="id-1.9.3.183.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>requête_with</code></em></span></dt><dd><p>
+      La clause <code class="literal">WITH</code> vous permet de spécifier une ou
+      plusieurs sous-requêtes qui peuvent être référencées par nom dans la
+      requête<code class="command">UPDATE</code>. Voir <a class="xref" href="queries-with.html" title="7.8. Requêtes WITH (Common Table Expressions)">Section 7.8</a> et
+      <a class="xref" href="sql-select.html" title="SELECT"><span class="refentrytitle">SELECT</span></a> pour les détails.
+     </p></dd><dt><span class="term"><em class="replaceable"><code>nom_table</code></em></span></dt><dd><p>
+      Le nom de la table à mettre à jour (éventuellement qualifié du nom du
+      schéma). Si <code class="literal">ONLY</code> est indiqué avant le nom de la table,
+      les lignes modifiées ne concernent que la table nommée. Si
+      <code class="literal">ONLY</code> n'est pas indiquée, les lignes modifiées font
+      partie de la table nommée et de ses tables filles. En option,
+      <code class="literal">*</code> peut être ajouté après le nom de la table pour
+      indiquer explicitement que les tables filles doivent être inclues.
+     </p></dd><dt><span class="term"><em class="replaceable"><code>alias</code></em></span></dt><dd><p>
+      Un nom de substitution pour la table cible. Quand un alias est fourni,
+      il cache complètement le nom réel de la table. Par exemple, avec
+      <code class="literal">UPDATE foo AS f</code>, le reste de l'instruction
+      <code class="command">UPDATE</code> doit référencer la table avec
+      <code class="literal">f</code> et non plus <code class="literal">foo</code>.
+     </p></dd><dt><span class="term"><em class="replaceable"><code>nom_colonne</code></em></span></dt><dd><p>
+      Le nom d'une colonne dans <em class="replaceable"><code>nom_table</code></em>.
+      Le nom de la colonne peut être qualifié avec un nom de sous-champ ou un
+      indice de tableau, si nécessaire. Ne pas inclure le nom de la table dans
+      la spécification d'une colonne cible  --  par exemple,
+      <code class="literal">UPDATE nom_table SET nom_table.col = 1</code> est invalide.
+     </p></dd><dt><span class="term"><em class="replaceable"><code>expression</code></em></span></dt><dd><p>
+      Une expression à affecter à la colonne. L'expression peut utiliser
+      les anciennes valeurs de cette colonne et d'autres colonnes de la table.
+     </p></dd><dt><span class="term"><code class="literal">DEFAULT</code></span></dt><dd><p>
+      Réinitialise la colonne à sa valeur par défaut (qui vaut NULL si aucune
+      expression par défaut ne lui a été affectée). Une colonne d'identité
+      sera configurée à une nouvelle valeur générée par la séquence associée.
+      Pour une colonne générée, spécifier ceci est permis mais ne fait que
+      surligner le comportement normal du calcul de la colonne à partir de
+      l'expression.
+     </p></dd><dt><span class="term"><em class="replaceable"><code>sous-SELECT</code></em></span></dt><dd><p>
+      Une sous-requête <code class="literal">SELECT</code> qui produit autant de
+      colonnes en sortie que de colonnes comprises dans la liste entre
+      parenthèses la précédant. La sous-requête doit ne renvoyer qu'une seule
+      ligne lors de son exécution. Si elle renvoie une seule ligne, les
+      valeurs des colonnes du résultat sont affectées aux colonnes cibles. Si
+      elle ne renvoie aucune ligne, des valeurs NULL sont affectées aux
+      colonnes cibles. La sous-requête peut faire référence aux anciennes
+      valeurs de la ligne en cours de mise à jour.
+     </p></dd><dt><span class="term"><em class="replaceable"><code>eelment_from</code></em></span></dt><dd><p>
+      Une expression de table, qui permet aux colonnes des autres tables
+      d'apparaître dans la condition <code class="literal">WHERE</code> et dans les
+      expressions de mise à jour. Cela utilise la même syntaxe que le <a class="link" href="sql-select.html#SQL-FROM" title="Clause FROM"><code class="literal">FROM</code></a> d'une instruction
+      <code class="command">SELECT</code> ; par exemple, un alias peut être indiqué
+      pour le nom de la table. Ne répétez pas la table cible dans un
+      <em class="replaceable"><code>element_from</code></em>, sauf si vous souhaitez faire un
+      jointure sur elle-même (auquel cas elle doit apparaitre avec un alias
+      dans <em class="replaceable"><code>element_from</code></em>).
+     </p></dd><dt><span class="term"><em class="replaceable"><code>condition</code></em></span></dt><dd><p>
+      Une expression qui renvoie une valeur de type <code class="type">boolean</code>.
+      Seules les lignes pour lesquelles cette expression renvoie
+      <code class="literal">true</code> sont mises à jour.
+     </p></dd><dt><span class="term"><em class="replaceable"><code>nom_curseur</code></em></span></dt><dd><p>
+      Le nom du curseur à utiliser dans une condition <code class="literal">WHERE CURRENT
+       OF</code>. La ligne à mettre à jour est la dernière récupérée à
+      partir de ce curseur. Le curseur doit être une requête sans regroupement
+      sur la table cible de l'<code class="command">UPDATE</code>.
+      Notez que <code class="literal">WHERE CURRENT OF</code> ne peut pas être
+      spécifié avec une condition booléenne. Voir
+      <a class="xref" href="sql-declare.html" title="DECLARE"><span class="refentrytitle">DECLARE</span></a> pour plus
+      d'informations sur l'utilisation des curseurs avec
+      <code class="literal">WHERE CURRENT OF</code>.
+     </p></dd><dt><span class="term"><em class="replaceable"><code>expression_sortie</code></em></span></dt><dd><p>
+      Une expression à calculer et renvoyée par la commande <code class="command">UPDATE</code>
+      après chaque mise à jour de ligne. L'expression peut utiliser tout nom de
+      colonne de la table nommée <em class="replaceable"><code>nom_table</code></em> ou des
+      tables listées dans le <code class="literal">FROM</code>.
+      Indiquez <code class="literal">*</code> pour que toutes les colonnes soient renvoyées.
+     </p></dd><dt><span class="term"><em class="replaceable"><code>nom_sortie</code></em></span></dt><dd><p>
+      Un nom à utiliser pour une colonne renvoyée.
+     </p></dd></dl></div></div><div class="refsect1" id="id-1.9.3.183.7"><h2>Sorties</h2><p>
+   En cas de succès, une commande <code class="command">UPDATE</code> renvoie un message
+   de la forme
+   </p><pre class="screen">UPDATE <em class="replaceable"><code>total</code></em>
+   </pre><p>
+   <em class="replaceable"><code>total</code></em> est le nombre de
+   lignes mises à jour, en incluant les lignes qui correspondent au filtre mais
+   dont la valeur des colonnes ne change pas. Notez que le nombre peut
+   être inférieur au nombre de lignes filtrées par la
+   <em class="replaceable"><code>condition</code></em> quand certaines
+   mises à jour sont supprimées par un trigger <code class="literal">BEFORE UPDATE</code>.
+   S'il vaut 0, aucune ligne n'a été mise à jour par cette requête
+   (ce qui n'est pas considéré comme une erreur).
+  </p></div><div class="refsect1" id="id-1.9.3.183.8"><h2>Notes</h2><p>
+   Lorsqu'une clause <code class="literal">FROM</code> est précisée, la table cible est jointe
+   aux tables mentionnées dans <em class="replaceable"><code>element_from</code></em>, et chaque
+   ligne en sortie de la jointure représente une opération de mise à jour pour
+   la table cible. Lors de l'utilisation de <code class="literal">FROM</code>, il faut s'assurer
+   que la jointure produit au plus une ligne en sortie par
+   ligne à modifier. En d'autres termes, une ligne cible ne doit pas être
+   jointe à plus d'une ligne des autres tables. Le cas échéant,
+   seule une ligne de jointure est utilisée pour mettre à jour la
+   ligne cible, mais il n'est pas possible de prédire laquelle.
+  </p><p>
+   À cause de ce manque de déterminisme, il est plus sûr de ne référencer
+   les autres tables qu'à l'intérieur de sous-requêtes. Même si c'est plus
+   difficile à lire et souvent plus lent que l'utilisation d'une jointure.
+  </p><p>
+   Dans le cas d'une table partitionnée, mettre à jour une ligne pourrait faire
+   qu'elle ne satisfait plus la contrainte de partitionnement de la partition
+   contenante. Dans ce cas, s'il existe une autre partition dans l'arbre de
+   partition pour laquelle cette ligne satisfait sa contrainte de
+   partitionnement, alors la ligne est déplacée dans cette partition. Si une
+   telle partition n'existe pas, une erreur sera levée. Dans les faits, un
+   mouvement de ligne est en fait une opération <code class="command">DELETE</code> suivi
+   d'un <code class="command">INSERT</code>.
+  </p><p>
+   Il est possible qu'une commande <code class="command">UPDATE</code> ou
+   <code class="command">DELETE</code> en concurrence sur la ligne en déplacement
+   obtienne une erreur d'échec de sérialisation. Supposons que la session 1
+   réalise un <code class="command">UPDATE</code> sur une clé de partitionnement alors
+   que la session 2, pour laquelle cette ligne est visible, réalise un
+   <code class="command">UPDATE</code> ou un <code class="command">DELETE</code> sur cette ligne.
+   Dans ce cas, l'opération <code class="command">UPDATE</code> ou
+   <code class="command">DELETE</code> de la session 2 détectera le déplacement de ligne
+   et renverra une erreur d'échec de sérialisation (qui renvoie toujours le
+   code SQLSTATE '40001'). Les applications pourraient souhaiter tenter de
+   nouveau la transaction si cela arrive. Dans le cas inhabituel où la table
+   n'est pas partitionné ou qu'il n'y a pas de mouvement de ligne, la session
+   2 aura identifié la ligne nouvellement mise à jour et continué l'opération
+   <code class="command">UPDATE</code>/<code class="command">DELETE</code> sur cette nouvelle
+   version de ligne.
+  </p><p>
+   Notez que, bien que les lignes puissent être déplacées des partitions
+   locales vers une partition distante (fournie par le foreign data wrapper
+   qui supporte le déplacement de lignes), elles ne peuvent pas être déplacées
+   d'une partition distante vers une autre partition.
+  </p><p>
+   Une tentative de déplacer une ligne d'une partition à une autre échouera
+   si une clé étrangère référence directement un ancêtre de la partition source
+   qui n'est pas le même que l'ancêtre mentionné dans la requête
+   <code class="command">UPDATE</code>.
+  </p><p>
+   Si la commande <code class="command">UPDATE</code> contient une clause
+   <code class="literal">RETURNING</code>, le résultat sera similaire à celui d'une
+   instruction <code class="command">SELECT</code> contenant les colonnes et les valeurs
+   définies dans la liste <code class="literal">RETURNING</code>, à partir de la liste
+   des lignes mises à jour par la commande, comme la
+   possibilité d'utiliser la clause <code class="literal">WITH</code> avec la commande
+   <code class="command">UPDATE</code>.
+  </p></div><div class="refsect1" id="id-1.9.3.183.9"><h2>Exemples</h2><p>
+   Changer le mot <code class="literal">Drame</code> en <code class="literal">Dramatique</code> dans la colonne
+   <code class="structfield">genre</code> de la table <code class="structname">films</code> :
+
+   </p><pre class="programlisting">UPDATE films SET genre = 'Dramatique' WHERE genre = 'Drame';
+   </pre><p>
+  </p><p>
+   Ajuster les entrées de température et réinitialiser la précipitation à sa
+   valeur par défaut dans une ligne de la table
+   <code class="structname">temps</code> :
+
+   </p><pre class="programlisting">UPDATE temps SET temp_basse = temp_basse+1, temp_haute = temp_basse+15, prcp = DEFAULT
+  WHERE ville = 'San Francisco' AND date = '2005-07-03';
+   </pre><p>
+  </p><p>
+   Réaliser la même opération et renvoyer les lignes mises à jour :
+
+   </p><pre class="programlisting">UPDATE temps SET temp_basse = temp_basse+1, temp_haute = temp_basse+15, prcp = DEFAULT
+  WHERE ville = 'San Francisco' AND date = '2003-07-03'
+  RETURNING temp_basse, temp_haute, prcp;
+   </pre><p>
+  </p><p>
+   Utiliser une autre syntaxe pour faire la même mise à jour :
+   </p><pre class="programlisting">UPDATE temps SET (temp_basse, temp_haute, prcp) = (temp_basse+1, temp_basse+15, DEFAULT)
+  WHERE ville = 'San Francisco' AND date = '2003-07-03';
+   </pre><p>
+  </p><p>
+   Incrémenter le total des ventes de la personne qui gère le compte d'Acme
+   Corporation, à l'aide de la clause <code class="literal">FROM</code> :
+   </p><pre class="programlisting">UPDATE employes SET total_ventes = total_ventes + 1 FROM comptes
+  WHERE compte.nom = 'Acme Corporation'
+  AND employes.id = compte.vendeur;
+   </pre><p>
+  </p><p>
+   Réaliser la même opération en utilisant une sous-requête dans la clause
+   <code class="literal">WHERE</code> :
+   </p><pre class="programlisting">UPDATE employes SET total_ventes = total_ventes + 1 WHERE id =
+  (SELECT vendeur FROM comptes WHERE nom = 'Acme Corporation');
+   </pre><p>
+  </p><p>
+   Mettre à jour les noms du contat dans la table comptes pour correspondre au
+   vendeur actuellement affecté :
+   </p><pre class="programlisting">
+UPDATE comptes SET (prenom_compte, nom_compte) =
+    (SELECT prenom, nom FROM vendeurs
+     WHERE vendeurs.id = comptes.id_vendeur);
+   </pre><p>
+   Un résultat similaire peut être obtenu avec une jointure :
+   </p><pre class="programlisting">
+UPDATE comptes SET prenom_contact = prenom,
+                    nom_contact = nom
+  FROM vendeurs WHERE vendeurs.id = comptes.id_vendeur;
+   </pre><p>
+   Néanmoins, la deuxième requête pourrait donner des résultats inattendus si
+   <code class="structname">vendeurs</code>.<code class="structfield">id</code> n'est pas
+   une clé unique alors que la première requête garantie la levée d'une erreur
+   si plusieurs <code class="structfield">id</code> correspondent. De plus, s'il n'y
+   a pas de correspondance pour un certain
+   <code class="structname">comptes</code>.<code class="structfield">id_vendeur</code>, la
+   première requête configurera les champs correspondants à NULL alors que la
+   deuxième requête ne mettra pas du tout la ligne à jour.
+  </p><p>
+   Mettre à jour les statistiques dans une table de résumé pour correspondre
+   aux données actuelles :
+   </p><pre class="programlisting">
+UPDATE resumes s SET (somme_x, somme_y, moyenne_x, moyenne_y) =
+    (SELECT sum(x), sum(y), avg(x), avg(y) FROM donnees d
+     WHERE d.id_groupe = s.id_groupe);
+   </pre><p>
+  </p><p>
+   Tenter d'insérer un nouvel élément dans le stock avec sa quantité. Si
+   l'élément existe déjà, mettre à jour le total du stock de l'élément.
+   Les points de sauvegarde sont utilisés pour ne pas avoir à annuler
+   l'intégralité de la transaction en cas d'erreur :
+   </p><pre class="programlisting">BEGIN;
+-- autres opérations
+SAVEPOINT sp1;
+INSERT INTO vins VALUES('Chateau Lafite 2003', '24');
+-- A supposer que l'instruction ci-dessus échoue du fait d'une violation de clé
+-- unique, les commandes suivantes sont exécutées :
+ROLLBACK TO sp1;
+UPDATE vins SET stock = stock + 24 WHERE nomvin = 'Chateau Lafite 2003';
+-- continuer avec les autres opérations, et finir
+COMMIT;
+   </pre><p>
+  </p><p>
+   Modifier la colonne <code class="structfield">genre</code> de la table
+   <code class="structname">films</code> dans la ligne où le curseur
+   <code class="literal">c_films</code> est actuellement positionné :
+   </p><pre class="programlisting">
+UPDATE films SET genre = 'Dramatic' WHERE CURRENT OF c_films;
+   </pre><p>
+  </p></div><div class="refsect1" id="id-1.9.3.183.10"><h2>Compatibilité</h2><p>
+   Cette commande est conforme au standard <acronym class="acronym">SQL</acronym>, à
+   l'exception des clauses <code class="literal">FROM</code> et <code class="literal">RETURNING</code>
+   qui sont des extensions <span class="productname">PostgreSQL</span>.
+  </p><p>
+   D'autres systèmes de bases de données offrent l'option
+   <code class="literal">FROM</code> dans laquelle la table cible est supposée être à nouveau
+   indiquée dans le <code class="literal">FROM</code>.
+   <span class="productname">PostgreSQL</span> n'interprète pas la clause <code class="literal">FROM</code>
+   ainsi. Il est important d'en tenir compte lors du portage d'applications qui
+   utilisent cette extension.
+  </p><p>
+   D'après le standard, la valeur source pour une sous-liste de noms de
+   colonnes peut être toute expression de ligne renvoyant le bon nombre de
+   colonnes. <span class="productname">PostgreSQL</span> autorise seulement la
+   valeur source à être un <a class="link" href="sql-expressions.html#SQL-SYNTAX-ROW-CONSTRUCTORS" title="4.2.13. Constructeurs de lignes">constructeur de ligne</a>
+   ou un sous-<code class="literal">SELECT</code>. Une valeur
+   mise à jour pour une colonne individuelle peut être spécifiée en tant que
+   <code class="literal">DEFAULT</code> dans le cas d'une liste d'expressions, mais pas à
+   l'intérieur d'un sous-<code class="literal">SELECT</code>.
+  </p></div></div></div></body></html>

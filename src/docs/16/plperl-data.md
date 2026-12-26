@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>45.2. Valeurs en PL/Perl</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="plperl-funcs.html" title="45.1. Fonctions et arguments PL/Perl" /><link rel="next" href="plperl-builtins.html" title="45.3. Fonctions incluses" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="plperl.html">PL/Perl  --  Langage de procédures Perl</a></span> » <span class="breadcrumb-node">Valeurs en PL/Perl</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="plperl-funcs.html" title="45.1. Fonctions et arguments PL/Perl">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="plperl.html" title="Chapitre 45. PL/Perl  --  Langage de procédures Perl">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="plperl-builtins.html" title="45.3. Fonctions incluses">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">45.1. Fonctions et arguments PL/Perl </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 45.3. Fonctions incluses</td></tr></table></div><div class="sect1" id="PLPERL-DATA"><div class="titlepage"><div><div><h2 class="title" style="clear: both">45.2. Valeurs en PL/Perl <a href="#PLPERL-DATA" class="id_link">#</a></h2></div></div></div><p>
+   Les valeurs des arguments fournis au code d'une fonction PL/Perl sont
+   simplement les arguments d'entrée convertis en tant que texte (comme s'ils
+   avaient été affichés par une commande <code class="command">SELECT</code>).
+   Inversement, les commandes <code class="function">return</code> et <code class="function">return_next</code>
+   accepteront toute chaîne qui a un format d'entrée acceptable
+   pour le type de retour déclaré de la fonction.
+  </p><p>
+   Si ce comportement n'est pas convenable pour une utilisation particulière,
+   il peut être amélioré en ajoutant une transformation comme cela a déjà été
+   illustré pour les valeurs de type <code class="type">bool</code>. Plusieurs exemples de
+   modules de transformation sont inclus dans la distribution
+   <span class="productname">PostgreSQL</span>.
+  </p></div></div></body></html>

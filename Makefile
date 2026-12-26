@@ -41,12 +41,15 @@ www/docs/%.md: $(PGDOCS_DIR)/postgresql/%.xml
 ## Site
 ## 
 
-.PHONY: site
-site: 
-	uvx zensical build
+.PHONY: site serve planete
+site: planete
+	PYTHONPATH=custom/scripts uv run zensical build
 
-serve:
-	uvx zensical serve
+serve: planete
+	PYTHONPATH=custom/scripts uv run zensical serve
+
+planete: #: générer src/planete.md depuis le flux Atom de la planète
+	uv run custom/scripts/planete.py src/planete.md 20
 
 ##
 ## Nettoyage

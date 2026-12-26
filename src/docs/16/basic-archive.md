@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>F.6. basic_archive -- module d'exemple pour l'archivage des journaux de transactions</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="basebackup-to-shell.html" title="F.5. basebackup_to_shell -- module d'exemple &quot;shell&quot; pour pg_basebackup" /><link rel="next" href="bloom.html" title="F.7. bloom -- méthode d'accès aux index pour des filtres bloom" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">basic_archive  --  module d'exemple pour l'archivage des journaux
+  de transactions</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="basebackup-to-shell.html" title="F.5. basebackup_to_shell  --  module d'exemple &quot;shell&quot; pour pg_basebackup">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="bloom.html" title="F.7. bloom  --  méthode d'accès aux index pour des filtres bloom">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.5. basebackup_to_shell  --  module d'exemple "shell" pour pg_basebackup </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.7. bloom  --  méthode d'accès aux index pour des filtres bloom</td></tr></table></div><div class="sect1" id="BASIC-ARCHIVE"><div class="titlepage"><div><div><h2 class="title" style="clear: both">F.6. basic_archive  --  module d'exemple pour l'archivage des journaux
+  de transactions <a href="#BASIC-ARCHIVE" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="basic-archive.html#BASIC-ARCHIVE-CONFIGURATION-PARAMETERS">F.6.1. Paramètres de configuration</a></span></dt><dt><span class="sect2"><a href="basic-archive.html#BASIC-ARCHIVE-NOTES">F.6.2. Notes</a></span></dt><dt><span class="sect2"><a href="basic-archive.html#BASIC-ARCHIVE-AUTHOR">F.6.3. Auteur</a></span></dt></dl></div><a id="id-1.11.7.17.2" class="indexterm"></a><p>
+  <code class="filename">basic_archive</code> est un exemple de module d'archivage. Ce
+  module copie les fichiers de segment WAL complets vers le répertoire spécifié.
+  Ce n'est pas spécialement utile, mais peut servir de point de
+  départ au développement de votre propre module d'archivage. Pour plus
+  d'informations à propos des modules d'archivage, voir
+  <a class="xref" href="archive-modules.html" title="Chapitre 51. Modules d'archivage">Chapitre 51</a>.
+ </p><p>
+  Pour fonctionner, ce module doit être chargé via
+  <a class="xref" href="runtime-config-wal.html#GUC-ARCHIVE-LIBRARY">archive_library</a>, et <a class="xref" href="runtime-config-wal.html#GUC-ARCHIVE-MODE">archive_mode</a>
+  doit être activé.
+ </p><div class="sect2" id="BASIC-ARCHIVE-CONFIGURATION-PARAMETERS"><div class="titlepage"><div><div><h3 class="title">F.6.1. Paramètres de configuration <a href="#BASIC-ARCHIVE-CONFIGURATION-PARAMETERS" class="id_link">#</a></h3></div></div></div><div class="variablelist"><dl class="variablelist"><dt><span class="term">
+     <code class="varname">basic_archive.archive_directory</code> (<code class="type">string</code>)
+     <a id="id-1.11.7.17.5.2.1.1.3" class="indexterm"></a>
+    </span></dt><dd><p>
+      Répertoire où le serveur devra copier les fichiers de segment WAL. Ce
+      répertoire doit déjà exister. La valeur par défaut est une chaîne de
+      caractères vide, ce qui stoppe l'archivage des WAL ; mais si
+      <a class="xref" href="runtime-config-wal.html#GUC-ARCHIVE-MODE">archive_mode</a> est activé, le serveur va se mettre à
+      accumuler les fichiers en attendant qu'on lui fournisse une nouvelle valeur.
+     </p></dd></dl></div><p>
+   Les paramètres suivants doivent être configurés dans le fichier <code class="filename">postgresql.conf</code>.
+   Une utilisation typique serait :
+  </p><pre class="programlisting">
+# postgresql.conf
+archive_mode = 'on'
+archive_library = 'basic_archive'
+basic_archive.archive_directory = '/chemin/vers/repertoire_archive'
+</pre></div><div class="sect2" id="BASIC-ARCHIVE-NOTES"><div class="titlepage"><div><div><h3 class="title">F.6.2. Notes <a href="#BASIC-ARCHIVE-NOTES" class="id_link">#</a></h3></div></div></div><p>
+   Des arrêts brutaux du serveur peuvent laisser des fichiers temporaires avec le préfixe
+   <code class="filename">archtemp</code> dans le répertoire d'archivage. Il est
+   recommandé de supprimer de tels fichiers avant de redémarrer le serveur après
+   un arrêt brutal. Il est tout à fait possible de les supprimer pendant
+   le fonctionnement du serveur, tant qu'ils ne sont plus liés à
+   aucun processus d'archivage encore en cours, bien qu'il faille tout de même
+   procéder avec prudence avec ce type d'opérations.
+  </p></div><div class="sect2" id="BASIC-ARCHIVE-AUTHOR"><div class="titlepage"><div><div><h3 class="title">F.6.3. Auteur <a href="#BASIC-ARCHIVE-AUTHOR" class="id_link">#</a></h3></div></div></div><p>
+   Nathan Bossart
+  </p></div></div></div></body></html>
