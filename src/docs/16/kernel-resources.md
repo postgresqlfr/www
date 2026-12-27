@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>19.4. Gérer les ressources du noyau</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="server-start.html" title="19.3. Lancer le serveur de bases de données" /><link rel="next" href="server-shutdown.html" title="19.5. Arrêter le serveur" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="runtime.html">Configuration du serveur et mise en place</a></span> » <span class="breadcrumb-node">Gérer les ressources du noyau</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="server-start.html" title="19.3. Lancer le serveur de bases de données">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="runtime.html" title="Chapitre 19. Configuration du serveur et mise en place">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="server-shutdown.html" title="19.5. Arrêter le serveur">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">19.3. Lancer le serveur de bases de données </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 19.5. Arrêter le serveur</td></tr></table></div><div class="sect1" id="KERNEL-RESOURCES"><div class="titlepage"><div><div><h2 class="title" style="clear: both">19.4. Gérer les ressources du noyau <a href="#KERNEL-RESOURCES" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="kernel-resources.html#SYSVIPC">19.4.1. Mémoire partagée et sémaphore</a></span></dt><dt><span class="sect2"><a href="kernel-resources.html#SYSTEMD-REMOVEIPC">19.4.2. systemd RemoveIPC</a></span></dt><dt><span class="sect2"><a href="kernel-resources.html#KERNEL-RESOURCES-LIMITS">19.4.3. Limites de ressources</a></span></dt><dt><span class="sect2"><a href="kernel-resources.html#LINUX-MEMORY-OVERCOMMIT">19.4.4. Linux memory overcommit</a></span></dt><dt><span class="sect2"><a href="kernel-resources.html#LINUX-HUGE-PAGES">19.4.5. Pages mémoire de grande taille
+---
+title: "19.4. Gérer les ressources du noyau"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="runtime.html">Configuration du serveur et mise en place</a></span> » <span class="breadcrumb-node">Gérer les ressources du noyau</span><div class="supported-versions">Supported Versions: <a href="../18/kernel-resources.html">18</a> / <a href="../17/kernel-resources.html">17</a> / <strong>16</strong> / <a href="../15/kernel-resources.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="server-start.html" title="19.3. Lancer le serveur de bases de données">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="runtime.html" title="Chapitre 19. Configuration du serveur et mise en place">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="server-shutdown.html" title="19.5. Arrêter le serveur">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">19.3. Lancer le serveur de bases de données </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 19.5. Arrêter le serveur</td></tr></table></div></div>
+
+## 19\.4\. Gérer les ressources du noyau { id="KERNEL-RESOURCES" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="kernel-resources.html#SYSVIPC">19.4.1. Mémoire partagée et sémaphore</a></span></dt><dt><span class="sect2"><a href="kernel-resources.html#SYSTEMD-REMOVEIPC">19.4.2. systemd RemoveIPC</a></span></dt><dt><span class="sect2"><a href="kernel-resources.html#KERNEL-RESOURCES-LIMITS">19.4.3. Limites de ressources</a></span></dt><dt><span class="sect2"><a href="kernel-resources.html#LINUX-MEMORY-OVERCOMMIT">19.4.4. Linux memory overcommit</a></span></dt><dt><span class="sect2"><a href="kernel-resources.html#LINUX-HUGE-PAGES">19.4.5. Pages mémoire de grande taille
     (<span class="foreignphrase"><em class="foreignphrase">huge pages</em></span>) sous Linux</a></span></dt></dl></div><p>
    <span class="productname">PostgreSQL</span> peut quelque fois dépasser les limites
    des ressources du système d'exploitation, tout spécialement quand plusieurs
@@ -7,7 +14,11 @@
    installations. Cette section explique les ressources du noyau utilisées par
    <span class="productname">PostgreSQL</span> et les étapes à suivre pour résoudre
    les problèmes liés à la consommation des ressources du noyau.
-  </p><div class="sect2" id="SYSVIPC"><div class="titlepage"><div><div><h3 class="title">19.4.1. Mémoire partagée et sémaphore <a href="#SYSVIPC" class="id_link">#</a></h3></div></div></div><a id="id-1.6.6.7.3.2" class="indexterm"></a><a id="id-1.6.6.7.3.3" class="indexterm"></a><p>
+  </p></div>
+
+### 19\.4\.1\. Mémoire partagée et sémaphore { id="SYSVIPC" }
+
+<div class="pgContent"><a id="id-1.6.6.7.3.2" class="indexterm"></a><a id="id-1.6.6.7.3.3" class="indexterm"></a><p>
     <span class="productname">PostgreSQL</span> a besoin que le système d'exploitation
     fournisse des fonctionnalités de communication inter-processus
     (<acronym class="acronym">IPC</acronym>), en particulier de la mémoire partagée et des
@@ -288,7 +299,11 @@ project.max-msg-ids=(priv,4096,deny)
    <em class="citetitle">System Administrator's Guide</em>
    pour plus d'informations sur les <code class="literal">projets</code> et
    <code class="command">prctl</code>.
-  </p></dd></dl></div></div><div class="sect2" id="SYSTEMD-REMOVEIPC"><div class="titlepage"><div><div><h3 class="title">19.4.2. systemd RemoveIPC <a href="#SYSTEMD-REMOVEIPC" class="id_link">#</a></h3></div></div></div><a id="id-1.6.6.7.4.2" class="indexterm"></a><p>
+  </p></dd></dl></div></div>
+
+### 19\.4\.2\. systemd RemoveIPC { id="SYSTEMD-REMOVEIPC" }
+
+<div class="pgContent"><a id="id-1.6.6.7.4.2" class="indexterm"></a><p>
 Si <span class="productname">systemd</span> est utilisé, certaines précautions
 sont de mise pour que les ressources IPC (incluant la mémoire partagée)
 ne soient pas supprimées par le système d'exploitation. Cela est
@@ -343,7 +358,11 @@ configuration approprié.
 </p><div class="caution"><h3 class="title">Attention</h3><p>
  Au moins une de ces deux choses doit être garantie, sinon le serveur
  PostgreSQL ne pourra être considéré comme fiable.
-</p></div></div><div class="sect2" id="KERNEL-RESOURCES-LIMITS"><div class="titlepage"><div><div><h3 class="title">19.4.3. Limites de ressources <a href="#KERNEL-RESOURCES-LIMITS" class="id_link">#</a></h3></div></div></div><p>
+</p></div></div>
+
+### 19\.4\.3\. Limites de ressources { id="KERNEL-RESOURCES-LIMITS" }
+
+<div class="pgContent"><p>
 Les systèmes d'exploitation style Unix renforcent différents types de
 limites de ressources qui pourraient interférer avec les opérations de votre
 serveur <span class="productname">PostgreSQL</span>. Les limites sur le nombre de
@@ -429,7 +448,11 @@ d'exploitation pour les détails. Les paramètres en question sont
     <code class="varname">net.core.somaxconn</code> sous Linux,
     <code class="varname">kern.ipc.soacceptqueue</code> sous les FreeBSD récents, et
     <code class="varname">kern.ipc.somaxconn</code> sur macOS et d'autres variantes BSD.
-   </p></div><div class="sect2" id="LINUX-MEMORY-OVERCOMMIT"><div class="titlepage"><div><div><h3 class="title">19.4.4. Linux memory overcommit <a href="#LINUX-MEMORY-OVERCOMMIT" class="id_link">#</a></h3></div></div></div><a id="id-1.6.6.7.6.2" class="indexterm"></a><a id="id-1.6.6.7.6.3" class="indexterm"></a><a id="id-1.6.6.7.6.4" class="indexterm"></a><p>
+   </p></div>
+
+### 19\.4\.4\. Linux memory overcommit { id="LINUX-MEMORY-OVERCOMMIT" }
+
+<div class="pgContent"><a id="id-1.6.6.7.6.2" class="indexterm"></a><a id="id-1.6.6.7.6.3" class="indexterm"></a><a id="id-1.6.6.7.6.4" class="indexterm"></a><p>
     Le comportement par défaut de la mémoire
     virtuelle sur Linux n'est pas optimal pour <span class="productname">PostgreSQL</span>.
     Du fait de l'implémentation du <span class="quote">« <span class="quote">memory overcommit</span> »</span> par le
@@ -514,8 +537,11 @@ export PG_OOM_ADJUST_VALUE=0
     le même ajustement de score OOM que le processus père postmaster, ce qui
     n'est pas conseillé car le but est de s'assurer que le processus
     postmaster soit protégé par la configuration.
-   </p></div><div class="sect2" id="LINUX-HUGE-PAGES"><div class="titlepage"><div><div><h3 class="title">19.4.5. Pages mémoire de grande taille
-    (<span class="foreignphrase"><em class="foreignphrase">huge pages</em></span>) sous Linux <a href="#LINUX-HUGE-PAGES" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 19\.4\.5\. Pages mémoire de grande taille (<span class="foreignphrase"><em class="foreignphrase">huge pages</em></span>) sous Linux { id="LINUX-HUGE-PAGES" }
+
+<div class="pgContent"><p>
     L'utilisation des <span class="foreignphrase"><em class="foreignphrase">huge pages</em></span> réduit la
     surcharge lors de l'utilisation de gros morceaux contigus de mémoire, ce que
     fait <span class="productname">PostgreSQL</span>, tout particulièrement lors de
@@ -603,4 +629,4 @@ $ <strong class="userinput"><code>cat /sys/kernel/mm/hugepages/hugepages-2048kB/
 
     Pour une description détaillée des <span class="foreignphrase"><em class="foreignphrase">huge
     pages</em></span> sous <span class="productname">Linux</span>, lisez <a class="ulink" href="https://www.kernel.org/doc/Documentation/vm/hugetlbpage.txt" target="_top">https://www.kernel.org/doc/Documentation/vm/hugetlbpage.txt</a>.
-   </p></div></div></div></body></html>
+   </p></div>

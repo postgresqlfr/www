@@ -1,7 +1,13 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>14.3. Contrôler le planificateur avec des clauses JOIN explicites</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="planner-stats.html" title="14.2. Statistiques utilisées par le planificateur" /><link rel="next" href="populate.html" title="14.4. Remplir une base de données" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="performance-tips.html">Conseils sur les performances</a></span> » <span class="breadcrumb-node">Contrôler le planificateur avec des clauses <code class="literal">JOIN</code>
-   explicites</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="planner-stats.html" title="14.2. Statistiques utilisées par le planificateur">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="performance-tips.html" title="Chapitre 14. Conseils sur les performances">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="populate.html" title="14.4. Remplir une base de données">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">14.2. Statistiques utilisées par le planificateur </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 14.4. Remplir une base de données</td></tr></table></div><div class="sect1" id="EXPLICIT-JOINS"><div class="titlepage"><div><div><h2 class="title" style="clear: both">14.3. Contrôler le planificateur avec des clauses <code class="literal">JOIN</code>
-   explicites <a href="#EXPLICIT-JOINS" class="id_link">#</a></h2></div></div></div><a id="id-1.5.13.6.2" class="indexterm"></a><p>
+---
+title: "14.3. Contrôler le planificateur avec des clauses JOIN explicites"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="performance-tips.html">Conseils sur les performances</a></span> » <span class="breadcrumb-node">Contrôler le planificateur avec des clauses <code class="literal">JOIN</code>
+   explicites</span><div class="supported-versions">Supported Versions: <a href="../18/explicit-joins.html">18</a> / <a href="../17/explicit-joins.html">17</a> / <strong>16</strong> / <a href="../15/explicit-joins.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="planner-stats.html" title="14.2. Statistiques utilisées par le planificateur">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="performance-tips.html" title="Chapitre 14. Conseils sur les performances">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="populate.html" title="14.4. Remplir une base de données">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">14.2. Statistiques utilisées par le planificateur </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 14.4. Remplir une base de données</td></tr></table></div></div>
+
+## 14\.3\. Contrôler le planificateur avec des clauses <code class="literal">JOIN</code> explicites { id="EXPLICIT-JOINS" }
+
+<div class="pgContent"><a id="id-1.5.13.6.2" class="indexterm"></a><p>
    Il est possible de contrôler le planificateur de requêtes jusqu'à un certain
    point en utilisant une syntaxe <code class="literal">JOIN</code> explicite. Pour
    voir en quoi ceci est important, nous avons besoin d'un peu de théorie.
@@ -156,4 +162,4 @@ WHERE quelquechosedautre;</pre><p>
    pouvez les définir différemment en essayant de configurer
    finement la relation entre le temps de planification et le temps
    d'exécution.
-  </p></div></div></body></html>
+  </p></div>

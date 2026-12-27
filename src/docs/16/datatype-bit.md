@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>8.10. Type chaîne de bits</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="datatype-net-types.html" title="8.9. Types adresses réseau" /><link rel="next" href="datatype-textsearch.html" title="8.11. Types de recherche plein texte" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="datatype.html">Types de données</a></span> » <span class="breadcrumb-node">Type chaîne de bits</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="datatype-net-types.html" title="8.9. Types adresses réseau">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="datatype.html" title="Chapitre 8. Types de données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="datatype-textsearch.html" title="8.11. Types de recherche plein texte">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">8.9. Types adresses réseau </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 8.11. Types de recherche plein texte</td></tr></table></div><div class="sect1" id="DATATYPE-BIT"><div class="titlepage"><div><div><h2 class="title" style="clear: both">8.10. Type chaîne de bits <a href="#DATATYPE-BIT" class="id_link">#</a></h2></div></div></div><a id="id-1.5.7.18.2" class="indexterm"></a><p>
+---
+title: "8.10. Type chaîne de bits"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="datatype.html">Types de données</a></span> » <span class="breadcrumb-node">Type chaîne de bits</span><div class="supported-versions">Supported Versions: <a href="../18/datatype-bit.html">18</a> / <a href="../17/datatype-bit.html">17</a> / <strong>16</strong> / <a href="../15/datatype-bit.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="datatype-net-types.html" title="8.9. Types adresses réseau">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="datatype.html" title="Chapitre 8. Types de données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="datatype-textsearch.html" title="8.11. Types de recherche plein texte">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">8.9. Types adresses réseau </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 8.11. Types de recherche plein texte</td></tr></table></div></div>
+
+## 8\.10\. Type chaîne de bits { id="DATATYPE-BIT" }
+
+<div class="pgContent"><a id="id-1.5.7.18.2" class="indexterm"></a><p>
        Les chaînes de bits sont des chaînes de 0 et de 1. Elles peuvent être
        utilisées pour stocker ou visualiser des masques de bits.
        Il y a deux types bits en SQL :
@@ -49,4 +56,4 @@ SELECT * FROM test;
     chaîne (les valeurs longues peuvent être compressées ou déplacées, comme
     expliqué dans <a class="xref" href="datatype-character.html" title="8.3. Types caractère">Section 8.3</a> pour les chaînes de
     caractères).
-   </p></div></div></body></html>
+   </p></div>

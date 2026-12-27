@@ -1,16 +1,47 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>DEALLOCATE DESCRIPTOR</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="ecpg-sql-connect.html" title="CONNECT" /><link rel="next" href="ecpg-sql-declare.html" title="DECLARE" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="ecpg.html"><span class="application">ECPG</span>  --  <acronym class="acronym">SQL</acronym> embarqué en C</a></span> » <span class="breadcrumb-link"><a href="ecpg-sql-commands.html">Commandes SQL Embarquées</a></span> » <span class="breadcrumb-node">DEALLOCATE DESCRIPTOR</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ecpg-sql-connect.html" title="CONNECT">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="ecpg-sql-commands.html" title="36.14. Commandes SQL Embarquées">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="ecpg-sql-declare.html" title="DECLARE">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CONNECT </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> DECLARE</td></tr></table></div><div class="refentry" id="ECPG-SQL-DEALLOCATE-DESCRIPTOR"><div class="titlepage"></div><div class="refnamediv"><h2>DEALLOCATE DESCRIPTOR</h2><p>DEALLOCATE DESCRIPTOR — désalloue une zone de descripteur SQL</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+---
+title: "DEALLOCATE DESCRIPTOR"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="ecpg.html"><span class="application">ECPG</span>  --  <acronym class="acronym">SQL</acronym> embarqué en C</a></span> » <span class="breadcrumb-link"><a href="ecpg-sql-commands.html">Commandes SQL Embarquées</a></span> » <span class="breadcrumb-node">DEALLOCATE DESCRIPTOR</span><div class="supported-versions">Supported Versions: <a href="../18/ecpg-sql-deallocate-descriptor.html">18</a> / <a href="../17/ecpg-sql-deallocate-descriptor.html">17</a> / <strong>16</strong> / <a href="../15/ecpg-sql-deallocate-descriptor.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ecpg-sql-connect.html" title="CONNECT">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="ecpg-sql-commands.html" title="36.14. Commandes SQL Embarquées">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="ecpg-sql-declare.html" title="DECLARE">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CONNECT </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> DECLARE</td></tr></table></div><a id="ECPG-SQL-DEALLOCATE-DESCRIPTOR"></a><div class="titlepage"></div></div>
+
+## DEALLOCATE DESCRIPTOR
+
+<div class="pgContent"><p>DEALLOCATE DESCRIPTOR — désalloue une zone de descripteur SQL</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">
 DEALLOCATE DESCRIPTOR <em class="replaceable"><code>name</code></em>
-   </pre></div><div class="refsect1" id="id-1.7.5.20.5.3"><h2>Description</h2><p>
+   </pre></div>
+
+## Description { id="id-1.7.5.20.5.3" }
+
+<div class="pgContent"><p>
     <code class="command">DEALLOCATE DESCRIPTOR</code> désalloue une zone de
     descripteur SQL nommée.
-   </p></div><div class="refsect1" id="id-1.7.5.20.5.4"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt id="ECPG-SQL-DEALLOCATE-DESCRIPTOR-NAME"><span class="term"><em class="replaceable"><code>name</code></em></span> <a href="#ECPG-SQL-DEALLOCATE-DESCRIPTOR-NAME" class="id_link">#</a></dt><dd><p>
+   </p></div>
+
+## Paramètres { id="id-1.7.5.20.5.4" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt id="ECPG-SQL-DEALLOCATE-DESCRIPTOR-NAME"><span class="term"><em class="replaceable"><code>name</code></em></span> <a href="#ECPG-SQL-DEALLOCATE-DESCRIPTOR-NAME" class="id_link">#</a></dt><dd><p>
        Le nom du descripteur qui va être désalloué.
        Il est sensible à la casse. Cela peut-être un identifiant SQL
        ou une variable hôte.
-      </p></dd></dl></div></div><div class="refsect1" id="id-1.7.5.20.5.5"><h2>Exemples</h2><pre class="programlisting">
+      </p></dd></dl></div></div>
+
+## Exemples { id="id-1.7.5.20.5.5" }
+
+<div class="pgContent"><pre class="programlisting">
 EXEC SQL DEALLOCATE DESCRIPTOR mydesc;
-   </pre></div><div class="refsect1" id="id-1.7.5.20.5.6"><h2>Compatibilité</h2><p>
+   </pre></div>
+
+## Compatibilité { id="id-1.7.5.20.5.6" }
+
+<div class="pgContent"><p>
     <code class="command">DEALLOCATE DESCRIPTOR</code> est spécifié dans le
     standard SQL
-   </p></div><div class="refsect1" id="id-1.7.5.20.5.7"><h2>See Also</h2><span class="simplelist"><a class="xref" href="ecpg-sql-allocate-descriptor.html" title="ALLOCATE DESCRIPTOR">ALLOCATE DESCRIPTOR</a>, <a class="xref" href="ecpg-sql-get-descriptor.html" title="GET DESCRIPTOR">GET DESCRIPTOR</a>, <a class="xref" href="ecpg-sql-set-descriptor.html" title="SET DESCRIPTOR">SET DESCRIPTOR</a></span></div></div></div></body></html>
+   </p></div>
+
+## See Also { id="id-1.7.5.20.5.7" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="ecpg-sql-allocate-descriptor.html" title="ALLOCATE DESCRIPTOR">ALLOCATE DESCRIPTOR</a>, <a class="xref" href="ecpg-sql-get-descriptor.html" title="GET DESCRIPTOR">GET DESCRIPTOR</a>, <a class="xref" href="ecpg-sql-set-descriptor.html" title="SET DESCRIPTOR">SET DESCRIPTOR</a></span></div>

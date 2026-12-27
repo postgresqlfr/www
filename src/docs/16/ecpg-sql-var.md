@@ -1,19 +1,46 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>VAR</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="ecpg-sql-type.html" title="TYPE" /><link rel="next" href="ecpg-sql-whenever.html" title="WHENEVER" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="ecpg.html"><span class="application">ECPG</span>  --  <acronym class="acronym">SQL</acronym> embarqué en C</a></span> » <span class="breadcrumb-link"><a href="ecpg-sql-commands.html">Commandes SQL Embarquées</a></span> » <span class="breadcrumb-node">VAR</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ecpg-sql-type.html" title="TYPE">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="ecpg-sql-commands.html" title="36.14. Commandes SQL Embarquées">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="ecpg-sql-whenever.html" title="WHENEVER">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">TYPE </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> WHENEVER</td></tr></table></div><div class="refentry" id="ECPG-SQL-VAR"><div class="titlepage"></div><div class="refnamediv"><h2>VAR</h2><p>VAR — définit une variable</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+---
+title: "VAR"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="ecpg.html"><span class="application">ECPG</span>  --  <acronym class="acronym">SQL</acronym> embarqué en C</a></span> » <span class="breadcrumb-link"><a href="ecpg-sql-commands.html">Commandes SQL Embarquées</a></span> » <span class="breadcrumb-node">VAR</span><div class="supported-versions">Supported Versions: <a href="../18/ecpg-sql-var.html">18</a> / <a href="../17/ecpg-sql-var.html">17</a> / <strong>16</strong> / <a href="../15/ecpg-sql-var.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ecpg-sql-type.html" title="TYPE">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="ecpg-sql-commands.html" title="36.14. Commandes SQL Embarquées">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="ecpg-sql-whenever.html" title="WHENEVER">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">TYPE </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> WHENEVER</td></tr></table></div><a id="ECPG-SQL-VAR"></a><div class="titlepage"></div></div>
+
+## VAR
+
+<div class="pgContent"><p>VAR — définit une variable</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">
 VAR <em class="replaceable"><code>nomvar</code></em> IS <em class="replaceable"><code>ctype</code></em>
-   </pre></div><div class="refsect1" id="id-1.7.5.20.18.3"><h2>Description</h2><p>
+   </pre></div>
+
+## Description { id="id-1.7.5.20.18.3" }
+
+<div class="pgContent"><p>
     La commande <code class="command">VAR</code> assigne un nouveau type de données C
     à une variable hôte. La variable hôte doit être précédemment déclarée
     dans une section de déclaration.
-   </p></div><div class="refsect1" id="id-1.7.5.20.18.4"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt id="ECPG-SQL-VAR-VARNAME"><span class="term"><em class="replaceable"><code>nomvar</code></em></span> <a href="#ECPG-SQL-VAR-VARNAME" class="id_link">#</a></dt><dd><p>
+   </p></div>
+
+## Paramètres { id="id-1.7.5.20.18.4" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt id="ECPG-SQL-VAR-VARNAME"><span class="term"><em class="replaceable"><code>nomvar</code></em></span> <a href="#ECPG-SQL-VAR-VARNAME" class="id_link">#</a></dt><dd><p>
        Un nom de variable C.
       </p></dd><dt id="ECPG-SQL-VAR-CTYPE"><span class="term"><em class="replaceable"><code>ctype</code></em></span> <a href="#ECPG-SQL-VAR-CTYPE" class="id_link">#</a></dt><dd><p>
        Une spécification de type C.
-      </p></dd></dl></div></div><div class="refsect1" id="id-1.7.5.20.18.5"><h2>Exemples</h2><pre class="programlisting">
+      </p></dd></dl></div></div>
+
+## Exemples { id="id-1.7.5.20.18.5" }
+
+<div class="pgContent"><pre class="programlisting">
 Exec sql begin declare section;
 short a;
 exec sql end declare section;
 EXEC SQL VAR a IS int;
-   </pre></div><div class="refsect1" id="id-1.7.5.20.18.6"><h2>Compatibilité</h2><p>
+   </pre></div>
+
+## Compatibilité { id="id-1.7.5.20.18.6" }
+
+<div class="pgContent"><p>
     La commande <code class="command">VAR</code> est une extension PostgreSQL.
-   </p></div></div></div></body></html>
+   </p></div>

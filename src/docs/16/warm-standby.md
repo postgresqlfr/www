@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>27.2. Serveurs secondaires par transfert de journaux</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="different-replication-solutions.html" title="27.1. Comparaison de différentes solutions" /><link rel="next" href="warm-standby-failover.html" title="27.3. Bascule (Failover)" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="high-availability.html">Haute disponibilité, répartition de charge et réplication</a></span> » <span class="breadcrumb-node">Serveurs secondaires par transfert de journaux</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="different-replication-solutions.html" title="27.1. Comparaison de différentes solutions">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="high-availability.html" title="Chapitre 27. Haute disponibilité, répartition de charge et réplication">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="warm-standby-failover.html" title="27.3. Bascule (Failover)">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">27.1. Comparaison de différentes solutions </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 27.3. Bascule (<span class="foreignphrase"><em class="foreignphrase">Failover</em></span>)</td></tr></table></div><div class="sect1" id="WARM-STANDBY"><div class="titlepage"><div><div><h2 class="title" style="clear: both">27.2. Serveurs secondaires par transfert de journaux <a href="#WARM-STANDBY" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="warm-standby.html#STANDBY-PLANNING">27.2.1. Préparatifs</a></span></dt><dt><span class="sect2"><a href="warm-standby.html#STANDBY-SERVER-OPERATION">27.2.2. Fonctionnement du serveur secondaire</a></span></dt><dt><span class="sect2"><a href="warm-standby.html#PREPARING-PRIMARY-FOR-STANDBY">27.2.3. Préparer le primaire pour les serveurs secondaires</a></span></dt><dt><span class="sect2"><a href="warm-standby.html#STANDBY-SERVER-SETUP">27.2.4. Paramétrer un serveur secondaire</a></span></dt><dt><span class="sect2"><a href="warm-standby.html#STREAMING-REPLICATION">27.2.5. Réplication en flux</a></span></dt><dt><span class="sect2"><a href="warm-standby.html#STREAMING-REPLICATION-SLOTS">27.2.6. Slots de réplication</a></span></dt><dt><span class="sect2"><a href="warm-standby.html#CASCADING-REPLICATION">27.2.7. Réplication en cascade</a></span></dt><dt><span class="sect2"><a href="warm-standby.html#SYNCHRONOUS-REPLICATION">27.2.8. Réplication synchrone</a></span></dt><dt><span class="sect2"><a href="warm-standby.html#CONTINUOUS-ARCHIVING-IN-STANDBY">27.2.9. Archivage continu côté secondaire</a></span></dt></dl></div><p>
+---
+title: "27.2. Serveurs secondaires par transfert de journaux"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="high-availability.html">Haute disponibilité, répartition de charge et réplication</a></span> » <span class="breadcrumb-node">Serveurs secondaires par transfert de journaux</span><div class="supported-versions">Supported Versions: <a href="../18/warm-standby.html">18</a> / <a href="../17/warm-standby.html">17</a> / <strong>16</strong> / <a href="../15/warm-standby.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="different-replication-solutions.html" title="27.1. Comparaison de différentes solutions">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="high-availability.html" title="Chapitre 27. Haute disponibilité, répartition de charge et réplication">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="warm-standby-failover.html" title="27.3. Bascule (Failover)">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">27.1. Comparaison de différentes solutions </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 27.3. Bascule (<span class="foreignphrase"><em class="foreignphrase">Failover</em></span>)</td></tr></table></div></div>
+
+## 27\.2\. Serveurs secondaires par transfert de journaux { id="WARM-STANDBY" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="warm-standby.html#STANDBY-PLANNING">27.2.1. Préparatifs</a></span></dt><dt><span class="sect2"><a href="warm-standby.html#STANDBY-SERVER-OPERATION">27.2.2. Fonctionnement du serveur secondaire</a></span></dt><dt><span class="sect2"><a href="warm-standby.html#PREPARING-PRIMARY-FOR-STANDBY">27.2.3. Préparer le primaire pour les serveurs secondaires</a></span></dt><dt><span class="sect2"><a href="warm-standby.html#STANDBY-SERVER-SETUP">27.2.4. Paramétrer un serveur secondaire</a></span></dt><dt><span class="sect2"><a href="warm-standby.html#STREAMING-REPLICATION">27.2.5. Réplication en flux</a></span></dt><dt><span class="sect2"><a href="warm-standby.html#STREAMING-REPLICATION-SLOTS">27.2.6. Slots de réplication</a></span></dt><dt><span class="sect2"><a href="warm-standby.html#CASCADING-REPLICATION">27.2.7. Réplication en cascade</a></span></dt><dt><span class="sect2"><a href="warm-standby.html#SYNCHRONOUS-REPLICATION">27.2.8. Réplication synchrone</a></span></dt><dt><span class="sect2"><a href="warm-standby.html#CONTINUOUS-ARCHIVING-IN-STANDBY">27.2.9. Archivage continu côté secondaire</a></span></dt></dl></div><p>
    L'archivage en continu peut être utilisé pour créer une configuration
    de cluster en <em class="firstterm">haute disponibilité</em> (HA) avec un ou
    plusieurs <em class="firstterm">serveurs secondaires</em> prêts à prendre la main
@@ -51,7 +58,11 @@
    Un serveur secondaire peut aussi être utilisé pour des requêtes en lecture seule, dans
    quel cas il est appelé un serveur Hot Standby. Voir <a class="xref" href="hot-standby.html" title="27.4. Hot Standby">Section 27.4</a> pour
    plus d'information.
-  </p><a id="id-1.6.14.17.7" class="indexterm"></a><a id="id-1.6.14.17.8" class="indexterm"></a><a id="id-1.6.14.17.9" class="indexterm"></a><a id="id-1.6.14.17.10" class="indexterm"></a><a id="id-1.6.14.17.11" class="indexterm"></a><a id="id-1.6.14.17.12" class="indexterm"></a><div class="sect2" id="STANDBY-PLANNING"><div class="titlepage"><div><div><h3 class="title">27.2.1. Préparatifs <a href="#STANDBY-PLANNING" class="id_link">#</a></h3></div></div></div><p>
+  </p><a id="id-1.6.14.17.7" class="indexterm"></a><a id="id-1.6.14.17.8" class="indexterm"></a><a id="id-1.6.14.17.9" class="indexterm"></a><a id="id-1.6.14.17.10" class="indexterm"></a><a id="id-1.6.14.17.11" class="indexterm"></a><a id="id-1.6.14.17.12" class="indexterm"></a></div>
+
+### 27\.2\.1\. Préparatifs { id="STANDBY-PLANNING" }
+
+<div class="pgContent"><p>
     Il est habituellement préférable de créer les serveurs primaire et secondaires
     de façon à ce qu'ils soient aussi similaires que possible, au moins du
     point de vue du serveur de bases de données. En particulier, les chemins
@@ -79,7 +90,11 @@
     plus sûre est de mettre à jour les serveurs secondaires d'abord  --  une nouvelle
     version mineure est davantage susceptible de lire les enregistrements WAL d'une
     ancienne version mineure que l'inverse.
-   </p></div><div class="sect2" id="STANDBY-SERVER-OPERATION"><div class="titlepage"><div><div><h3 class="title">27.2.2. Fonctionnement du serveur secondaire <a href="#STANDBY-SERVER-OPERATION" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 27\.2\.2\. Fonctionnement du serveur secondaire { id="STANDBY-SERVER-OPERATION" }
+
+<div class="pgContent"><p>
     Un serveur entre en mode standby si un fichier <span id="FILE-STANDBY-SIGNAL"></span>
     <code class="filename">standby.signal</code>
     <a id="id-1.6.14.17.14.2.3" class="indexterm"></a>
@@ -119,7 +134,11 @@
     tout WAL immédiatement disponible dans l'archive ou le
     <code class="filename">pg_wal</code> sera restauré, mais aucune tentative ne sera
     faite pour se connecter au primaire.
-   </p></div><div class="sect2" id="PREPARING-PRIMARY-FOR-STANDBY"><div class="titlepage"><div><div><h3 class="title">27.2.3. Préparer le primaire pour les serveurs secondaires <a href="#PREPARING-PRIMARY-FOR-STANDBY" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 27\.2\.3\. Préparer le primaire pour les serveurs secondaires { id="PREPARING-PRIMARY-FOR-STANDBY" }
+
+<div class="pgContent"><p>
     Mettez en place un archivage en continu sur le primaire vers un répertoire
     d'archivage accessible depuis le secondaire, comme décrit
     dans <a class="xref" href="continuous-archiving.html" title="26.3. Archivage continu et récupération d'un instantané (PITR)">Section 26.3</a>. La destination d'archivage devrait être
@@ -139,7 +158,11 @@
    </p><p>
     Effectuez une sauvegarde de base comme décrit dans <a class="xref" href="continuous-archiving.html#BACKUP-BASE-BACKUP" title="26.3.2. Réaliser une sauvegarde de base">Section 26.3.2</a>
     pour initialiser le serveur secondaire.
-   </p></div><div class="sect2" id="STANDBY-SERVER-SETUP"><div class="titlepage"><div><div><h3 class="title">27.2.4. Paramétrer un serveur secondaire <a href="#STANDBY-SERVER-SETUP" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 27\.2\.4\. Paramétrer un serveur secondaire { id="STANDBY-SERVER-SETUP" }
+
+<div class="pgContent"><p>
     Pour paramétrer le serveur secondaire, restaurez la sauvegarde de base
     effectué sur le serveur primaire (voir <a class="xref" href="continuous-archiving.html#BACKUP-PITR-RECOVERY" title="26.3.4. Restauration à partir d'un archivage continu">Section 26.3.4</a>). Créez un fichier
     <a class="link" href="warm-standby.html#FILE-STANDBY-SIGNAL"><code class="filename">standby.signal</code></a>
@@ -192,7 +215,11 @@ archive_cleanup_command = 'pg_archivecleanup /path/to/archive %r'
     utilisez la réplication en flux, assurez vous d'avoir positionné
     <code class="varname">max_wal_senders</code> suffisamment haut sur le primaire pour leur permettre
     de se connecter simultanément.
-   </p></div><div class="sect2" id="STREAMING-REPLICATION"><div class="titlepage"><div><div><h3 class="title">27.2.5. Réplication en flux <a href="#STREAMING-REPLICATION" class="id_link">#</a></h3></div></div></div><a id="id-1.6.14.17.17.2" class="indexterm"></a><p>
+   </p></div>
+
+### 27\.2\.5\. Réplication en flux { id="STREAMING-REPLICATION" }
+
+<div class="pgContent"><a id="id-1.6.14.17.17.2" class="indexterm"></a><p>
     La réplication en flux permet à un serveur secondaire de rester plus
     à jour qu'il n'est possible avec l'envoi de journaux par fichiers. Le
     standby se connecte au primaire, qui envoie au standby les enregistrements
@@ -243,7 +270,11 @@ archive_cleanup_command = 'pg_archivecleanup /path/to/archive %r'
     est établie avec succès, vous verrez un processus
     <code class="literal">walreceiver</code> sur le secondaire, et un processus
     <code class="literal">walsender</code> correspondant sur le primaire.
-   </p><div class="sect3" id="STREAMING-REPLICATION-AUTHENTICATION"><div class="titlepage"><div><div><h4 class="title">27.2.5.1. Authentification <a href="#STREAMING-REPLICATION-AUTHENTICATION" class="id_link">#</a></h4></div></div></div><p>
+   </p></div>
+
+#### 27\.2\.5\.1\. Authentification { id="STREAMING-REPLICATION-AUTHENTICATION" }
+
+<div class="pgContent"><p>
      Il est très important que les droits d'accès pour la réplication
      soient paramétrés pour que seuls les utilisateurs de confiance puissent
      lire le flux WAL, parce qu'il est facile d'en extraire des informations
@@ -289,7 +320,11 @@ host    replication     foo             192.168.1.100/32        md5
 # et port 5432 en tant qu'utilisateur "foo" dont le mot de passe est "foopass"
 primary_conninfo = 'host=192.168.1.50 port=5432 user=foo password=foopass'
      </pre><p>
-    </p></div><div class="sect3" id="STREAMING-REPLICATION-MONITORING"><div class="titlepage"><div><div><h4 class="title">27.2.5.2. Supervision <a href="#STREAMING-REPLICATION-MONITORING" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 27\.2\.5\.2\. Supervision { id="STREAMING-REPLICATION-MONITORING" }
+
+<div class="pgContent"><p>
      Un important indicateur de santé de la réplication en flux est le nombre
      d'enregistrements générés sur le primaire, mais pas encore appliqués sur
      le secondaire. Vous pouvez calculer ce retard en comparant le point d'avancement
@@ -318,7 +353,11 @@ primary_conninfo = 'host=192.168.1.50 port=5432 user=foo password=foopass'
      importante entre <code class="function">pg_last_wal_replay_lsn</code> et la
      colonne <code class="literal">flushed_lsn</code> de la vue indique que les WAL
      sont reçus plus rapidement qu'ils ne sont rejoués.
-    </p></div></div><div class="sect2" id="STREAMING-REPLICATION-SLOTS"><div class="titlepage"><div><div><h3 class="title">27.2.6. Slots de réplication <a href="#STREAMING-REPLICATION-SLOTS" class="id_link">#</a></h3></div></div></div><a id="id-1.6.14.17.18.2" class="indexterm"></a><p>
+    </p></div>
+
+### 27\.2\.6\. Slots de réplication { id="STREAMING-REPLICATION-SLOTS" }
+
+<div class="pgContent"><a id="id-1.6.14.17.18.2" class="indexterm"></a><p>
     Les slots de réplication fournissent une manière automatisée de s'assurer
     que le primaire ne supprime pas les journaux de transactions avant qu'ils
     n'aient été reçus par tous les serveurs secondaires, et que le serveur
@@ -341,7 +380,11 @@ primary_conninfo = 'host=192.168.1.50 port=5432 user=foo password=foopass'
     par vacuum des lignes pertinentes, mais ne fournit aucune protection lorsque
     le secondaire n'est pas connecté. Les slots de réplications éliminent ces
     inconvénients.
-   </p><div class="sect3" id="STREAMING-REPLICATION-SLOTS-MANIPULATION"><div class="titlepage"><div><div><h4 class="title">27.2.6.1. Requêter et manipuler des slots de réplication <a href="#STREAMING-REPLICATION-SLOTS-MANIPULATION" class="id_link">#</a></h4></div></div></div><p>
+   </p></div>
+
+#### 27\.2\.6\.1\. Requêter et manipuler des slots de réplication { id="STREAMING-REPLICATION-SLOTS-MANIPULATION" }
+
+<div class="pgContent"><p>
      Chaque slot de réplication à un nom, qui peut contenir des lettres en
      minuscule, des nombres ou un tiret bas.
     </p><p>
@@ -351,7 +394,11 @@ primary_conninfo = 'host=192.168.1.50 port=5432 user=foo password=foopass'
      Les slots de réplication peuvent être créés et supprimés soit via le
      protocole de réplication en flux (voir <a class="xref" href="protocol-replication.html" title="55.4. Protocole de réplication en flux">Section 55.4</a>)
      soit via des fonctions SQL (voir <a class="xref" href="functions-admin.html#FUNCTIONS-REPLICATION" title="9.27.6. Fonctions de gestion de la réplication">Section 9.27.6</a>).
-    </p></div><div class="sect3" id="STREAMING-REPLICATION-SLOTS-CONFIG"><div class="titlepage"><div><div><h4 class="title">27.2.6.2. Exemple de configuration <a href="#STREAMING-REPLICATION-SLOTS-CONFIG" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 27\.2\.6\.2\. Exemple de configuration { id="STREAMING-REPLICATION-SLOTS-CONFIG" }
+
+<div class="pgContent"><p>
      Il est possible de créer un slot de réplication ainsi :
      </p><pre class="programlisting">
 postgres=# SELECT * FROM pg_create_physical_replication_slot('node_a_slot');
@@ -371,7 +418,11 @@ postgres=# SELECT slot_name, slot_type, active FROM pg_replication_slots;
 primary_conninfo = 'host=192.168.1.50 port=5432 user=foo password=foopass'
 primary_slot_name = 'node_a_slot'
      </pre><p>
-    </p></div></div><div class="sect2" id="CASCADING-REPLICATION"><div class="titlepage"><div><div><h3 class="title">27.2.7. Réplication en cascade <a href="#CASCADING-REPLICATION" class="id_link">#</a></h3></div></div></div><a id="id-1.6.14.17.19.2" class="indexterm"></a><p>
+    </p></div>
+
+### 27\.2\.7\. Réplication en cascade { id="CASCADING-REPLICATION" }
+
+<div class="pgContent"><a id="id-1.6.14.17.19.2" class="indexterm"></a><p>
     La fonctionnalité de réplication en cascade permet à un serveur
     secondaire d'accepter les connexions de réplication et d'envoyer un flux
     d'enregistrements de journaux de transactions à d'autres secondaires,
@@ -419,7 +470,11 @@ primary_slot_name = 'node_a_slot'
     Vous aurez aussi besoin de configurer la variable
     <code class="varname">primary_conninfo</code> dans le secondaire downstream pour qu'elle
     pointe vers le secondaire en cascade.
-   </p></div><div class="sect2" id="SYNCHRONOUS-REPLICATION"><div class="titlepage"><div><div><h3 class="title">27.2.8. Réplication synchrone <a href="#SYNCHRONOUS-REPLICATION" class="id_link">#</a></h3></div></div></div><a id="id-1.6.14.17.20.2" class="indexterm"></a><p>
+   </p></div>
+
+### 27\.2\.8\. Réplication synchrone { id="SYNCHRONOUS-REPLICATION" }
+
+<div class="pgContent"><a id="id-1.6.14.17.20.2" class="indexterm"></a><p>
     La réplication en flux mise en œuvre par <span class="productname">PostgreSQL</span> est asynchrone
     par défaut. Si le serveur primaire est hors-service, les transactions produites alors
     peuvent ne pas avoir été répliquées sur le serveur secondaire, impliquant une perte
@@ -463,7 +518,11 @@ primary_slot_name = 'node_a_slot'
     réplication physique et logique, cela inclut le support des outils tels
     que <code class="command">pg_receivewal</code> et <code class="command">pg_recvlogical</code>
     ainsi que les systèmes de réplication et outils personnalisés tiers.
-   </p><div class="sect3" id="SYNCHRONOUS-REPLICATION-CONFIG"><div class="titlepage"><div><div><h4 class="title">27.2.8.1. Configuration de base <a href="#SYNCHRONOUS-REPLICATION-CONFIG" class="id_link">#</a></h4></div></div></div><p>
+   </p></div>
+
+#### 27\.2\.8\.1\. Configuration de base { id="SYNCHRONOUS-REPLICATION-CONFIG" }
+
+<div class="pgContent"><p>
      Une fois la réplication en flux configurée, la configuration de la réplication synchrone
      ne demande qu'une unique étape de configuration supplémentaire :
      la variable <a class="xref" href="runtime-config-replication.html#GUC-SYNCHRONOUS-STANDBY-NAMES">synchronous_standby_names</a> doit être définie à
@@ -523,7 +582,11 @@ primary_slot_name = 'node_a_slot'
      le cas de la réplication asynchrone, le serveur n'effectuera pas un
      arrêt complet avant que chaque enregistrement WAL ne soit transféré aux serveurs
      secondaires connectés.
-    </p></div><div class="sect3" id="SYNCHRONOUS-REPLICATION-MULTIPLE-STANDBYS"><div class="titlepage"><div><div><h4 class="title">27.2.8.2. Multiple secondaires synchrones <a href="#SYNCHRONOUS-REPLICATION-MULTIPLE-STANDBYS" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 27\.2\.8\.2\. Multiple secondaires synchrones { id="SYNCHRONOUS-REPLICATION-MULTIPLE-STANDBYS" }
+
+<div class="pgContent"><p>
      La réplication synchrone supporte un ou plusieurs serveurs secondaires
      synchrones. Les transactions attendront que tous les serveurs secondaires
      considérés synchrones confirment la réception de leurs données. Le nombre
@@ -582,7 +645,11 @@ synchronous_standby_names = 'FIRST 2 (s1, s2, s3)'
     </p><p>
      L'état de synchronicité des serveurs secondaires peut être consulté
      avec la vue <code class="structname">pg_stat_replication</code>.
-    </p></div><div class="sect3" id="SYNCHRONOUS-REPLICATION-PERFORMANCE"><div class="titlepage"><div><div><h4 class="title">27.2.8.3. S'organiser pour obtenir de bonnes performances <a href="#SYNCHRONOUS-REPLICATION-PERFORMANCE" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 27\.2\.8\.3\. S'organiser pour obtenir de bonnes performances { id="SYNCHRONOUS-REPLICATION-PERFORMANCE" }
+
+<div class="pgContent"><p>
      La réplication synchrone nécessite souvent d'organiser avec une grande attention
      les serveurs secondaires pour apporter un bon niveau de performances aux applications. Les phases d'attente d'écriture
      n'utilisent pas les ressources systèmes, mais les verrous transactionnels restent
@@ -608,7 +675,11 @@ synchronous_standby_names = 'FIRST 2 (s1, s2, s3)'
     </p><p>
      Il est conseillé de disposer d'une bande passante réseau supérieure
      à la quantité de données WAL générées.
-    </p></div><div class="sect3" id="SYNCHRONOUS-REPLICATION-HA"><div class="titlepage"><div><div><h4 class="title">27.2.8.4. S'organiser pour la haute disponibilité <a href="#SYNCHRONOUS-REPLICATION-HA" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 27\.2\.8\.4\. S'organiser pour la haute disponibilité { id="SYNCHRONOUS-REPLICATION-HA" }
+
+<div class="pgContent"><p>
      <code class="varname">synchronous_standby_names</code> indique le nombre et les noms
      des serveurs secondaires synchrones pour lesquels les validations de
      transactions effectuées lorsque <code class="varname">synchronous_commit</code> est
@@ -671,7 +742,11 @@ synchronous_standby_names = 'FIRST 2 (s1, s2, s3)'
      pg_backup_stop() soient exécutées dans un contexte où
      la variable <code class="varname">synchronous_commit</code> vaut <code class="literal">off</code> car, dans le cas contraire, ces
      requêtes attendront indéfiniment l'apparition de ce serveur secondaire.
-    </p></div></div><div class="sect2" id="CONTINUOUS-ARCHIVING-IN-STANDBY"><div class="titlepage"><div><div><h3 class="title">27.2.9. Archivage continu côté secondaire <a href="#CONTINUOUS-ARCHIVING-IN-STANDBY" class="id_link">#</a></h3></div></div></div><a id="id-1.6.14.17.21.2" class="indexterm"></a><p>
+    </p></div>
+
+### 27\.2\.9\. Archivage continu côté secondaire { id="CONTINUOUS-ARCHIVING-IN-STANDBY" }
+
+<div class="pgContent"><a id="id-1.6.14.17.21.2" class="indexterm"></a><p>
     Lorsque l'archivage continu est utilisé sur un secondaire, il existe deux
     scénarios possibles : soit les archives sont partagées entre le serveur
     primaire et le serveur secondaire, soit le secondaire peut avoir ses propres
@@ -701,4 +776,4 @@ synchronous_standby_names = 'FIRST 2 (s1, s2, s3)'
     archivés. Ce n'est pas le cas dans le cadre de la réplication en flux.
     Lorsqu'un serveur n'est pas en mode recovery, il n'y a aucune différence entre les
     modes <code class="literal">on</code> et <code class="literal">always</code>.
-   </p></div></div></div></body></html>
+   </p></div>

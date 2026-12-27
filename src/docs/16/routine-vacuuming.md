@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>25.1. Nettoyages réguliers</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="maintenance.html" title="Chapitre 25. Planifier les tâches de maintenance" /><link rel="next" href="routine-reindex.html" title="25.2. Ré-indexation régulière" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="maintenance.html">Planifier les tâches de maintenance</a></span> » <span class="breadcrumb-node">Nettoyages réguliers</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="maintenance.html" title="Chapitre 25. Planifier les tâches de maintenance">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="maintenance.html" title="Chapitre 25. Planifier les tâches de maintenance">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="routine-reindex.html" title="25.2. Ré-indexation régulière">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 25. Planifier les tâches de maintenance </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 25.2. Ré-indexation régulière</td></tr></table></div><div class="sect1" id="ROUTINE-VACUUMING"><div class="titlepage"><div><div><h2 class="title" style="clear: both">25.1. Nettoyages réguliers <a href="#ROUTINE-VACUUMING" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="routine-vacuuming.html#VACUUM-BASICS">25.1.1. Bases du VACUUM</a></span></dt><dt><span class="sect2"><a href="routine-vacuuming.html#VACUUM-FOR-SPACE-RECOVERY">25.1.2. Récupérer l'espace disque</a></span></dt><dt><span class="sect2"><a href="routine-vacuuming.html#VACUUM-FOR-STATISTICS">25.1.3. Maintenir les statistiques de l'optimiseur</a></span></dt><dt><span class="sect2"><a href="routine-vacuuming.html#VACUUM-FOR-VISIBILITY-MAP">25.1.4. Mettre à jour la carte de visibilité</a></span></dt><dt><span class="sect2"><a href="routine-vacuuming.html#VACUUM-FOR-WRAPAROUND">25.1.5. Éviter les cycles des identifiants de transactions</a></span></dt><dt><span class="sect2"><a href="routine-vacuuming.html#AUTOVACUUM">25.1.6. Le démon auto-vacuum</a></span></dt></dl></div><a id="id-1.6.12.10.2" class="indexterm"></a><p>
+---
+title: "25.1. Nettoyages réguliers"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="maintenance.html">Planifier les tâches de maintenance</a></span> » <span class="breadcrumb-node">Nettoyages réguliers</span><div class="supported-versions">Supported Versions: <a href="../18/routine-vacuuming.html">18</a> / <a href="../17/routine-vacuuming.html">17</a> / <strong>16</strong> / <a href="../15/routine-vacuuming.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="maintenance.html" title="Chapitre 25. Planifier les tâches de maintenance">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="maintenance.html" title="Chapitre 25. Planifier les tâches de maintenance">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="routine-reindex.html" title="25.2. Ré-indexation régulière">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 25. Planifier les tâches de maintenance </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 25.2. Ré-indexation régulière</td></tr></table></div></div>
+
+## 25\.1\. Nettoyages réguliers { id="ROUTINE-VACUUMING" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="routine-vacuuming.html#VACUUM-BASICS">25.1.1. Bases du VACUUM</a></span></dt><dt><span class="sect2"><a href="routine-vacuuming.html#VACUUM-FOR-SPACE-RECOVERY">25.1.2. Récupérer l'espace disque</a></span></dt><dt><span class="sect2"><a href="routine-vacuuming.html#VACUUM-FOR-STATISTICS">25.1.3. Maintenir les statistiques de l'optimiseur</a></span></dt><dt><span class="sect2"><a href="routine-vacuuming.html#VACUUM-FOR-VISIBILITY-MAP">25.1.4. Mettre à jour la carte de visibilité</a></span></dt><dt><span class="sect2"><a href="routine-vacuuming.html#VACUUM-FOR-WRAPAROUND">25.1.5. Éviter les cycles des identifiants de transactions</a></span></dt><dt><span class="sect2"><a href="routine-vacuuming.html#AUTOVACUUM">25.1.6. Le démon auto-vacuum</a></span></dt></dl></div><a id="id-1.6.12.10.2" class="indexterm"></a><p>
    Les bases de données de <span class="productname">PostgreSQL</span> nécessitent
    des opérations de maintenance périodiques, connues sous le nom de
    <em class="firstterm">VACUUM</em>. Pour de nombreuses installations, il est
@@ -16,7 +23,11 @@
    suivantes. Les administrateurs qui se basent sur l'autovacuum peuvent
    toujours lire ces sections pour les aider à comprendre et à ajuster
    l'autovacuum.
-  </p><div class="sect2" id="VACUUM-BASICS"><div class="titlepage"><div><div><h3 class="title">25.1.1. Bases du VACUUM <a href="#VACUUM-BASICS" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 25\.1\.1\. Bases du VACUUM { id="VACUUM-BASICS" }
+
+<div class="pgContent"><p>
     La commande <a class="link" href="sql-vacuum.html" title="VACUUM"><code class="command">VACUUM</code></a> de
     <span class="productname">PostgreSQL</span> doit traiter chaque table
     régulièrement pour plusieurs raisons :
@@ -57,7 +68,11 @@
     actives. Des paramètres de configuration peuvent être ajustés pour
     réduire l'impact d'un nettoyage en arrière plan sur les
     performances  --  voir <a class="xref" href="runtime-config-resource.html#RUNTIME-CONFIG-RESOURCE-VACUUM-COST" title="20.4.4. Report du VACUUM en fonction de son coût">Section 20.4.4</a>.
-   </p></div><div class="sect2" id="VACUUM-FOR-SPACE-RECOVERY"><div class="titlepage"><div><div><h3 class="title">25.1.2. Récupérer l'espace disque <a href="#VACUUM-FOR-SPACE-RECOVERY" class="id_link">#</a></h3></div></div></div><a id="id-1.6.12.10.5.2" class="indexterm"></a><p>
+   </p></div>
+
+### 25\.1\.2\. Récupérer l'espace disque { id="VACUUM-FOR-SPACE-RECOVERY" }
+
+<div class="pgContent"><a id="id-1.6.12.10.5.2" class="indexterm"></a><p>
     Avec <span class="productname">PostgreSQL</span>, les versions périmées des
     lignes ne sont pas immédiatement supprimées après une commande
     <code class="command">UPDATE</code> ou <code class="command">DELETE</code>. Cette approche
@@ -148,7 +163,11 @@
      <code class="command">VACUUM FULL</code> pour réclamer l'espace disque maintenant
      inutilisé. L'inconvénient est la violation des sémantiques MVCC
      strictes.
-    </p></div></div><div class="sect2" id="VACUUM-FOR-STATISTICS"><div class="titlepage"><div><div><h3 class="title">25.1.3. Maintenir les statistiques de l'optimiseur <a href="#VACUUM-FOR-STATISTICS" class="id_link">#</a></h3></div></div></div><a id="id-1.6.12.10.6.2" class="indexterm"></a><a id="id-1.6.12.10.6.3" class="indexterm"></a><p>
+    </p></div></div>
+
+### 25\.1\.3\. Maintenir les statistiques de l'optimiseur { id="VACUUM-FOR-STATISTICS" }
+
+<div class="pgContent"><a id="id-1.6.12.10.6.2" class="indexterm"></a><a id="id-1.6.12.10.6.3" class="indexterm"></a><p>
     L'optimiseur de requêtes de <span class="productname">PostgreSQL</span> s'appuie
     sur des informations statistiques produites à partir du contenu des
     tables dans l'optique de produire des plans d'exécutions efficaces pour
@@ -234,7 +253,11 @@
      planifiées, il sera nécessaire d'exécuter périodiquement un
      <code class="command">ANALYZE</code> manuels sur ces tables pour garder des
      statistiques à jour.
-    </p></div></div><div class="sect2" id="VACUUM-FOR-VISIBILITY-MAP"><div class="titlepage"><div><div><h3 class="title">25.1.4. Mettre à jour la carte de visibilité <a href="#VACUUM-FOR-VISIBILITY-MAP" class="id_link">#</a></h3></div></div></div><p>
+    </p></div></div>
+
+### 25\.1\.4\. Mettre à jour la carte de visibilité { id="VACUUM-FOR-VISIBILITY-MAP" }
+
+<div class="pgContent"><p>
     La commande VACUUM maintient le contenu de la <a class="link" href="storage-vm.html" title="73.4. Carte de visibilité">carte de visibilité</a> de chaque table, pour
     conserver la trace de chaque bloc contenant seulement des lignes connues
     pour être visibles par toutes les transactions actives (ainsi que les
@@ -257,7 +280,11 @@
     visibilité peut éviter des accès disques. La carte de visibilité est bien
     plus petite que la table, donc elle peut facilement être mise en cache
     même quand la table est très grosse.
-   </p></div><div class="sect2" id="VACUUM-FOR-WRAPAROUND"><div class="titlepage"><div><div><h3 class="title">25.1.5. Éviter les cycles des identifiants de transactions <a href="#VACUUM-FOR-WRAPAROUND" class="id_link">#</a></h3></div></div></div><a id="id-1.6.12.10.8.2" class="indexterm"></a><a id="id-1.6.12.10.8.3" class="indexterm"></a><p>
+   </p></div>
+
+### 25\.1\.5\. Éviter les cycles des identifiants de transactions { id="VACUUM-FOR-WRAPAROUND" }
+
+<div class="pgContent"><a id="id-1.6.12.10.8.2" class="indexterm"></a><a id="id-1.6.12.10.8.3" class="indexterm"></a><p>
     Le mécanisme de contrôle de concurrence multiversion
     (<a class="link" href="mvcc-intro.html" title="13.1. Introduction">MVCC</a>) de
     <span class="productname">PostgreSQL</span> s'appuie sur la possibilité de
@@ -568,7 +595,11 @@ HINT:  Stop the postmaster and vacuum that database in single-user mode.
      marge de sécurité de trois millions de transactions existe pour permettre à
      l'administrateur de le faire. Voir la page de référence <a class="xref" href="app-postgres.html" title="postgres"><span class="refentrytitle"><span class="application">postgres</span></span></a> pour des détails sur l'utilisation du mode
      utilisateur-simple.
-    </p></div><div class="sect3" id="VACUUM-FOR-MULTIXACT-WRAPAROUND"><div class="titlepage"><div><div><h4 class="title">25.1.5.1. Multixacts et cycle <a href="#VACUUM-FOR-MULTIXACT-WRAPAROUND" class="id_link">#</a></h4></div></div></div><a id="id-1.6.12.10.8.19.2" class="indexterm"></a><a id="id-1.6.12.10.8.19.3" class="indexterm"></a><p>
+    </p></div></div>
+
+#### 25\.1\.5\.1\. Multixacts et cycle { id="VACUUM-FOR-MULTIXACT-WRAPAROUND" }
+
+<div class="pgContent"><a id="id-1.6.12.10.8.19.2" class="indexterm"></a><a id="id-1.6.12.10.8.19.3" class="indexterm"></a><p>
      Les <em class="firstterm">identifiants multixact</em> sont utilisés pour
      supporter le verrouillage de lignes par des transactions multiples.
      Comme l'espace est limité dans un en-tête de ligne pour y stocker des
@@ -652,7 +683,11 @@ HINT:  Stop the postmaster and vacuum that database in single-user mode.
        </li><li class="listitem">L'épuisement d'identifiants de transactions bloquera toutes les
         transactions en écriture, tout spécifiquement celles qui imliquent des
         verrous de ligne nécessitant un identifiant MultiXact.</li></ol></div><p>
-    </p></div></div><div class="sect2" id="AUTOVACUUM"><div class="titlepage"><div><div><h3 class="title">25.1.6. Le démon auto-vacuum <a href="#AUTOVACUUM" class="id_link">#</a></h3></div></div></div><a id="id-1.6.12.10.9.2" class="indexterm"></a><p>
+    </p></div>
+
+### 25\.1\.6\. Le démon auto\-vacuum { id="AUTOVACUUM" }
+
+<div class="pgContent"><a id="id-1.6.12.10.9.2" class="indexterm"></a><p>
     <span class="productname">PostgreSQL </span> dispose d'une fonctionnalité
     optionnelle mais hautement recommandée appelée
     <em class="firstterm">autovacuum</em>, dont le but est d'automatiser
@@ -795,4 +830,4 @@ limite insertion vacuum = limite insertion base vacuum + facteur échelle insert
      conflit avec un verrou <code class="literal">SHARE UPDATE EXCLUSIVE</code>
      (par exemple ANALYZE) peut gêner fortement le traitement réalisé par
      l'autovacuum.
-    </p></div></div></div></div></body></html>
+    </p></div></div>

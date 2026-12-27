@@ -1,0 +1,293 @@
+---
+title: "24.1. Support des locales"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 15.19</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="charset.html">Localisation</a></span> » <span class="breadcrumb-node">Support des locales</span><div class="supported-versions">Supported Versions: <a href="../18/locale.html">18</a> / <a href="../17/locale.html">17</a> / <a href="../16/locale.html">16</a> / <strong>15</strong></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="charset.html" title="Chapitre 24. Localisation">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="charset.html" title="Chapitre 24. Localisation">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="collation.html" title="24.2. Support des collations">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 24. Localisation </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 15.19">Sommaire</a></td><td width="40%" align="right" valign="top"> 24.2. Support des collations</td></tr></table></div></div>
+
+## 24\.1\. Support des locales { id="LOCALE" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="locale.html#id-1.6.11.3.4">24.1.1. Aperçu</a></span></dt><dt><span class="sect2"><a href="locale.html#id-1.6.11.3.5">24.1.2. Comportement</a></span></dt><dt><span class="sect2"><a href="locale.html#id-1.6.11.3.6">24.1.3. Sélectionner les locales</a></span></dt><dt><span class="sect2"><a href="locale.html#id-1.6.11.3.7">24.1.4. Fournisseurs de locale</a></span></dt><dt><span class="sect2"><a href="locale.html#id-1.6.11.3.8">24.1.5. Problèmes</a></span></dt></dl></div><a id="id-1.6.11.3.2" class="indexterm"></a><p>
+   Le support des <em class="firstterm">locales</em> fait référence à une application
+   respectant les préférences culturelles portant sur les alphabets,
+   le tri, le format des nombres, etc. <span class="productname">PostgreSQL</span> utilise
+   les outils C et <acronym class="acronym">POSIX</acronym> du standard
+   ISO fournis par le système d'exploitation du serveur. Pour plus d'informations,
+   consulter la documentation du système.
+  </p></div>
+
+### 24\.1\.1\. Aperçu { id="id-1.6.11.3.4" }
+
+<div class="pgContent"><p>
+    Le support des locales est configuré automatiquement lorsqu'une instance de
+    base de données est créée avec <code class="command">initdb</code>.
+    <code class="command">initdb</code> initialise l'instance avec la valeur de
+    locale de son environnement d'exécution par défaut. Si le système est
+    déjà paramétré pour utiliser la locale souhaitée pour le cluster, il n'y
+    a donc rien d'autre à faire. Si l'on désire une locale différente, ou
+    si celle du serveur n'est pas connue avec certitude, il
+    est possible d'indiquer à <code class="command">initdb</code> la locale
+    à l'aide de l'option <code class="option">--locale</code>.
+    Par exemple :
+    </p><pre class="screen">initdb --locale=sv_SE</pre><p>
+   </p><p>
+    Cet exemple pour les systèmes Unix positionne la locale au suédois
+    (<code class="literal">sv</code>), tel que parlé en
+    Suède (<code class="literal">SE</code>). Parmi les autres possibilités, on peut
+    inclure <code class="literal">en_US</code> (l'anglais américain) ou
+    <code class="literal">fr_CA</code> (français canadien). Si plusieurs ensembles de
+    caractères peuvent être utilisés pour une locale, alors les spécifications
+    peuvent prendre la forme <em class="replaceable"><code>langage_territoire.codeset</code></em>.
+    Par exemple, <code class="literal">fr_BE.UTF-8</code> représente la langue française,
+    telle qu'elle est parlée en Belgique (BE), avec un encodage
+    <acronym class="acronym">UTF-8</acronym>.
+   </p><p>
+    Les locales
+    disponibles et leurs noms dépendent de l'éditeur du système d'exploitation
+    et de ce qui est installé. Sur la plupart des systèmes Unix, la commande
+    <code class="literal">locale -a</code> fournit la liste des locales disponibles.
+    Windows utilise des noms de locale plus verbeux, comme
+    <code class="literal">German_Germany</code> ou <code class="literal">Swedish_Sweden.1252</code>,
+    mais le principe est le même.
+   </p><p>
+    Il est parfois utile de mélanger les règles de plusieurs
+    locales, par exemple d'utiliser les règles de tri anglais avec des messages en
+    espagnol. Pour cela, des sous-catégories de locales existent
+    qui ne contrôlent que certains aspects des règles de localisation :
+
+    </p><div class="informaltable"><table class="informaltable" border="1"><colgroup><col /><col /></colgroup><tbody><tr><td><code class="envar">LC_COLLATE</code></td><td>Ordre de tri des chaînes de caractères</td></tr><tr><td><code class="envar">LC_CTYPE</code></td><td>Classification de caractères (Qu'est-ce qu'une lettre ?
+         Et la majuscule équivalente ?)</td></tr><tr><td><code class="envar">LC_MESSAGES</code></td><td>Langue des messages</td></tr><tr><td><code class="envar">LC_MONETARY</code></td><td>Formatage des valeurs monétaires</td></tr><tr><td><code class="envar">LC_NUMERIC</code></td><td>Formatage des nombres</td></tr><tr><td><code class="envar">LC_TIME</code></td><td>Formatage des dates et heures</td></tr></tbody></table></div><p>
+
+    Les noms des catégories se traduisent en ceux des options
+    d'<code class="command">initdb</code> pour surcharger
+    le choix de locale d'une catégorie donnée. Par exemple, pour utiliser
+    la locale français canadien, mais avec des règles américaines de
+    formatage monétaire, utilisez
+    <code class="literal">initdb --locale=fr_CA --lc-monetary=en_US</code>.
+   </p><p>
+    Si vous voulez un système qui se comporte comme s'il n'avait aucun
+    support des locales, utilisez les locales spéciales <code class="literal">C</code>,
+    ou l'équivalent <code class="literal">POSIX</code>.
+   </p><p>
+    Certaines catégories de locales doivent être fixées à la
+    création de la base de données. Elles peuvent différer
+    entre bases de données, mais, une fois la base
+    créée, elles ne peuvent plus être modifiées.
+    <code class="literal">LC_COLLATE</code> et <code class="literal">LC_CTYPE</code> sont
+    ces catégories. Elles affectent l'ordre de tri des index, et doivent donc
+    rester inchangées, les index sur les colonnes de texte risquant d'être
+    corrompus dans le cas contraire.
+    (Mais vous pouvez lever ces restrictions grâce aux collations, comme
+    discuté dans <a class="xref" href="collation.html" title="24.2. Support des collations">Section 24.2</a>.)
+    Les valeurs par défaut de ces catégories
+    sont déterminées à l'exécution d'<code class="command">initdb</code>,
+    et utilisées à la création de nouvelles bases de données, sauf
+    indication contraire dans la commande <code class="command">CREATE
+    DATABASE</code>.
+   </p><p>
+    Les autres catégories de locale peuvent être modifiées à n'importe quel
+    moment en configurant les variables d'environnement de même nom (voir
+    <a class="xref" href="runtime-config-client.html#RUNTIME-CONFIG-CLIENT-FORMAT" title="20.11.3. Locale et formatage">Section 20.11.3</a> pour de plus amples
+    détails). Les valeurs choisies par
+    <code class="command">initdb</code> sont en fait juste écrites dans le fichier de
+    configuration <code class="filename">postgresql.conf</code> pour servir de
+    valeurs par défaut au démarrage du serveur. Si elles sont supprimées
+    du fichier <code class="filename">postgresql.conf</code>, le serveur
+    hérite des paramètres de son environnement d'exécution.
+   </p><p>
+    Notez que les locales du serveur sont déterminées par les
+    variables d'environnement vues par le serveur, pas par celles de
+    l'environnement d'un quelconque client. Il est donc important de
+    configurer les bons paramètres de locales avant le démarrage du serveur.
+    En conséquence, si les locales du client et du serveur
+    diffèrent, les messages peuvent apparaître dans des langues différentes
+    en fonction de leur provenance.
+   </p><div class="note"><h3 class="title">Note</h3><p>
+     Hériter la locale de l'environnement d'exécution signifie, sur la
+     plupart des systèmes d'exploitation, la chose suivante :
+     pour une catégorie de locales donnée (disons la collation)
+     les variables d'environnement suivantes sont consultées dans cet ordre
+     jusqu'à en trouver une qui est définie :
+     <code class="envar">LC_ALL</code>,
+     <code class="envar">LC_COLLATE</code> (ou la variable correspondant à la catégorie)
+     et <code class="envar">LANG</code>. Si aucune de ces variables n'est définie,
+     la locale devient par défaut <code class="literal">C</code>.
+    </p><p>
+     Certaines bibliothèques de localisation regardent aussi la variable
+     d'environnement <code class="envar">LANGUAGE</code>, laquelle surcharge tout autre
+     paramètre pour fixer la langue des messages. En cas de doute,
+     lire la documentation du système d'exploitation,
+     en particulier la partie concernant <span class="application">gettext</span>.
+    </p></div><p>
+    Pour permettre la traduction des messages dans la langue préférée de
+    l'utilisateur, <acronym class="acronym">NLS</acronym> doit avoir été activé à la
+    compilation (<code class="literal">configure --enable-nls</code>). Le reste
+    de l'outillage des locales est automatiquement inclus.
+   </p></div>
+
+### 24\.1\.2\. Comportement { id="id-1.6.11.3.5" }
+
+<div class="pgContent"><p>
+    Le paramétrage de la locale influence les fonctionnalités SQL
+    suivantes :
+
+    </p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
+       l'ordre de tri dans les requêtes utilisant <code class="literal">ORDER BY</code>
+       ou les opérateurs de comparaison standards sur des données de type
+       texte ;
+       <a id="id-1.6.11.3.5.2.1.1.1.2" class="indexterm"></a>
+      </p></li><li class="listitem"><p>
+       les fonctions <code class="function">upper</code>, <code class="function">lower</code> et <code class="function">initcap</code>
+       <a id="id-1.6.11.3.5.2.1.2.1.4" class="indexterm"></a>
+       <a id="id-1.6.11.3.5.2.1.2.1.5" class="indexterm"></a> ;
+      </p></li><li class="listitem"><p>
+       les opérateurs de correspondance de motifs (<code class="literal">LIKE</code>, <code class="literal">SIMILAR TO</code>
+       et les expressions rationnelles de type POSIX) les locales affectent
+       les opérateurs insensibles à la classe, et le classement des caractères par les expressions
+       rationnelles portant sur des caractères ;
+       <a id="id-1.6.11.3.5.2.1.3.1.3" class="indexterm"></a>
+       <a id="id-1.6.11.3.5.2.1.3.1.4" class="indexterm"></a>
+      </p></li><li class="listitem"><p>
+       la famille des fonctions <code class="function">to_char</code>.
+       <a id="id-1.6.11.3.5.2.1.4.1.2" class="indexterm"></a> ;
+      </p></li><li class="listitem"><p>
+       l'utilisation d'index avec des clauses <code class="literal">LIKE</code>.
+      </p></li></ul></div><p>
+   </p><p>
+    L'inconvénient du support dans <span class="productname">PostgreSQL</span>
+    des locales (autres que <code class="literal">C</code> ou <code class="literal">POSIX</code>)
+    est l'impact sur les performances. Il ralentit la gestion
+    des caractères, et empêche l'utilisation des index ordinaires lors d'un
+    <code class="literal">LIKE</code>. Pour cette raison, il est préférable de
+    n'utiliser les locales qu'en cas de réel besoin.
+   </p><p>
+    Toutefois, il existe plusieurs classes d'opérateurs personnalisées
+    pour permettre à <span class="productname">PostgreSQL</span> d'utiliser
+    des index avec les clauses <code class="literal">LIKE</code> et une locale
+    autre que <code class="literal">C</code>. Ces classes permettent
+    la création d'un index réalisant une stricte comparaison caractère par
+    caractère, en ignorant les règles de comparaison des locales ; se référer à
+    la <a class="xref" href="indexes-opclass.html" title="11.10. Classes et familles d'opérateurs">Section 11.10</a> pour plus d'informations. Une autre
+    possibilité est de créer des index en utilisant la collation
+    <code class="literal">C</code>, comme discuté dans
+    <a class="xref" href="collation.html" title="24.2. Support des collations">Section 24.2</a>.
+   </p></div>
+
+### 24\.1\.3\. Sélectionner les locales { id="id-1.6.11.3.6" }
+
+<div class="pgContent"><p>
+    Les locales peuvent être sélectionnées dans différentes configurations
+    suivant les besoins. L'aperçu ci-dessus montrait comment les locales sont
+    spécifiées en utilisant <code class="command">initdb</code> pour configurer les
+    valeurs par défaut pour l'instance complète. La liste suivante montre où les
+    locales peuvent être sélectionnées. Chaque élément fournit les valeurs par
+    défaut pour les éléments suivants, et chaque élément inférieur permet de
+    surcharger les valeurs par défaut sur une granularité plus fine.
+   </p><div class="orderedlist"><ol class="orderedlist" type="1"><li class="listitem"><p>
+      Comme expliqué ci-dessus, l'environnement du système d'exploitation
+      fournit les valeurs par défaut pour les locales d'une instance tout juste
+      initialisée. Dans de nombreux cas, c'est suffisant : si le système
+      d'exploitation est configuré pour le langage/territoire désiré, alors
+      <span class="productname">PostgreSQL</span> se comportera par défaut suivant
+      cette locale.
+     </p></li><li class="listitem"><p>
+      Comme affiché ci-dessus, les options en ligne de commande
+      d'<code class="command">initdb</code> indiquent les paramétrages de la locale pour
+      une instance tout juste initialisée. Utilisez-les si le système
+      d'exploitation n'a pas la configuration de locale que vous souhaitez pour
+      votre système de bases de données.
+     </p></li><li class="listitem"><p>
+      Une locale peut être sélectionnée séparément pour chaque base de données.
+      La commande SQL <code class="command">CREATE DATABASE</code> et son équivalent en
+      ligne de commande, <code class="command">createdb</code>, ont des options pour cela.
+      Utilisez-la par exemple si une instance contient des bases avec plusieurs
+      propriétaires ayant des besoins différents.
+     </p></li><li class="listitem"><p>
+      Les configurations de locale peuvent être faites pour les colonnes
+      individuelles des tables. Il faut passer par un objet SQL appelé une
+      <em class="firstterm">collation</em>, qui est expliqué dans
+      <a class="xref" href="collation.html" title="24.2. Support des collations">Section 24.2</a>. Utilisez-la par exemple pour trier des
+      données dans différentes langues ou pour personnaliser l'ordre de tri
+      d'une table particulière.
+     </p></li><li class="listitem"><p>
+      Enfin, les locales peuvent être sélectionnées pour une requête
+      individuelle. De nouveau, cela utilise des objets SQL de collation. Cela
+      permet de modifier l'ordre de tri en se basant sur un choix au moment de
+      l'exécution ou pour une expérimentation.
+     </p></li></ol></div></div>
+
+### 24\.1\.4\. Fournisseurs de locale { id="id-1.6.11.3.7" }
+
+<div class="pgContent"><p>
+    <span class="productname">PostgreSQL</span> accepte plusieurs
+    <em class="firstterm">fournisseurs de locale</em>. Elle indique la bibliothèque
+    qui fournit les données de locale. Un nom de fournisseur standard est
+    <code class="literal">libc</code>, qui utilise les locales fournies par la
+    bibliothèque C du système d'exploitation. Ce sont les locales utilisées par
+    la plupart des outils fournis par le système d'exploitation. Un autre
+    fournisseur est <code class="literal">icu</code>, qui utilise la bibliothèque externe
+    ICU<a id="id-1.6.11.3.7.2.5" class="indexterm"></a>. Les locales ICU peuvent
+    seulement être utilisées si le support d'ICU a été configuré lors de la
+    construction de PostgreSQL.
+   </p><p>
+    Les commandes et outils qui sélectionnent les paramètres de la locale, comme
+    décrit ci-dessus, ont tous une option pour sélectionner le fournisseur de la
+    locale. Les exemples montrés ci-dessus utilisent le fournisseur
+    <code class="literal">libc</code>, qui est le fournisseur par défaut. Voici un exemple
+    pour initialiser une instance de bases en utilisant le fournisseur
+    ICU :
+</p><pre class="programlisting">
+initdb --locale-provider=icu --icu-locale=en
+</pre><p>
+    Voir la description des commandes et programmes respectifs pour les détails.
+    Notez que vous pouvez mélanger les fournisseurs de locale sur différentes
+    granularités, par exemple utiliser <code class="literal">libc</code> par défaut pour
+    l'instance, mais avoir une base qui utilise le fournisseur
+    <code class="literal">icu</code>, puis avoir les objets de collation utilisant un des
+    fournisseurs dans ces bases.
+   </p><p>
+    Le fournisseur de locale à utiliser dépend des besoins individuels. Pour des
+    utilisations basiques, chaque fournisseur donnera des résultats adéquats.
+    Pour le fournisseur libc, il dépend de ce qu'offre le système
+    d'exploitation ; certains systèmes d'exploitation sont meilleurs que
+    d'autres. Pour des utilisations avancées, ICU offre plus de variants de
+    locale et plus d'options de personnalisation.
+   </p></div>
+
+### 24\.1\.5\. Problèmes { id="id-1.6.11.3.8" }
+
+<div class="pgContent"><p>
+    Si le support des locales ne fonctionne pas au regard des explications ci-dessus,
+    vérifiez que le support au niveau du système d'exploitation est
+    correctement configuré. Pour vérifier les locales installées sur
+    le système, on peut utiliser la commande <code class="literal">locale -a</code>,
+    si elle est fournie avec le système d'exploitation.
+   </p><p>
+    Il faut vérifier que <span class="productname">PostgreSQL</span> utilise
+    effectivement la locale que vous pensez. Les paramètres <code class="envar">LC_COLLATE</code>
+    et <code class="envar">LC_CTYPE</code> sont déterminés lors de la création de la base
+    de données, et ne peuvent pas être modifiés, sauf en créant une nouvelle
+    base de données.
+    D'autres paramètres de locale, y compris <code class="envar">LC_MESSAGES</code> et
+    <code class="envar">LC_MONETARY</code>, sont déterminés initialement par
+    l'environnement dans lequel le serveur est lancé, mais peuvent être
+    modifiés pendant l'exécution. Pour vérifier
+    la locale active, utilisez la commande <code class="command">SHOW</code>.
+   </p><p>
+    Le répertoire <code class="filename">src/test/locale</code> de la distribution
+    source contient une série de tests pour le support des locales dans
+    <span class="productname">PostgreSQL</span>.
+   </p><p>
+    Certaines applications clientes, qui gèrent les erreurs en provenance du
+    serveur en analysant le texte des messages associés, auront
+    évidemment des problèmes lorsque ces messages du serveur seront
+    dans une autre langue. Les auteurs de telles applications sont
+    invités à utiliser plutôt le mécanisme de code d'erreur.
+   </p><p>
+    Le maintien de catalogues de traduction des messages nécessite les
+    efforts permanents de beaucoup de volontaires souhaitant voir
+    <span class="productname">PostgreSQL</span> parler correctement leur langue
+    préférée. Si certains messages dans une langue ne sont pas disponibles, ou
+    pas complètement traduits, toute aide est la bienvenue. Pour apporter
+    votre aide à ce projet, consultez le <a class="xref" href="nls.html" title="Chapitre 57. Support natif des langues">Chapitre 57</a>, ou écrivez à
+    la liste de diffusion des développeurs.
+   </p></div>

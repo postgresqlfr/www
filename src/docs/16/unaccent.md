@@ -1,9 +1,15 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>F.48. unaccent -- un dictionnaire de recherche plein texte qui supprime les accents</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="tsm-system-time.html" title="F.47. tsm_system_time -- méthode d'échantillonnage SYSTEM_TIME pour TABLESAMPLE" /><link rel="next" href="uuid-ossp.html" title="F.49. uuid-ossp -- un générateur d'UUID" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">unaccent  --  un dictionnaire de recherche plein texte qui supprime
-  les accents</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="tsm-system-time.html" title="F.47. tsm_system_time  -- &#10;  méthode d'échantillonnage SYSTEM_TIME pour&#10;  TABLESAMPLE">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="uuid-ossp.html" title="F.49. uuid-ossp  --  un générateur d'UUID">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.47. tsm_system_time  -- 
+---
+title: "F.48. unaccent -- un dictionnaire de recherche plein texte qui supprime les accents"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">unaccent  --  un dictionnaire de recherche plein texte qui supprime
+  les accents</span><div class="supported-versions">Supported Versions: <a href="../18/unaccent.html">18</a> / <a href="../17/unaccent.html">17</a> / <strong>16</strong> / <a href="../15/unaccent.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="tsm-system-time.html" title="F.47. tsm_system_time  -- &#10;  méthode d'échantillonnage SYSTEM_TIME pour&#10;  TABLESAMPLE">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="uuid-ossp.html" title="F.49. uuid-ossp  --  un générateur d'UUID">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.47. tsm_system_time  -- 
   méthode d'échantillonnage <code class="literal">SYSTEM_TIME</code> pour
-  <code class="literal">TABLESAMPLE</code> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.49. uuid-ossp  --  un générateur d'UUID</td></tr></table></div><div class="sect1" id="UNACCENT"><div class="titlepage"><div><div><h2 class="title" style="clear: both">F.48. unaccent  --  un dictionnaire de recherche plein texte qui supprime
-  les accents <a href="#UNACCENT" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="unaccent.html#UNACCENT-CONFIGURATION">F.48.1. Configuration</a></span></dt><dt><span class="sect2"><a href="unaccent.html#UNACCENT-USAGE">F.48.2. Utilisation</a></span></dt><dt><span class="sect2"><a href="unaccent.html#UNACCENT-FUNCTIONS">F.48.3. Fonctions</a></span></dt></dl></div><a id="id-1.11.7.59.2" class="indexterm"></a><p>
+  <code class="literal">TABLESAMPLE</code> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.49. uuid-ossp  --  un générateur d'UUID</td></tr></table></div></div>
+
+## F\.48\. unaccent \-\- un dictionnaire de recherche plein texte qui supprime les accents { id="UNACCENT" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="unaccent.html#UNACCENT-CONFIGURATION">F.48.1. Configuration</a></span></dt><dt><span class="sect2"><a href="unaccent.html#UNACCENT-USAGE">F.48.2. Utilisation</a></span></dt><dt><span class="sect2"><a href="unaccent.html#UNACCENT-FUNCTIONS">F.48.3. Fonctions</a></span></dt></dl></div><a id="id-1.11.7.59.2" class="indexterm"></a><p>
   <code class="filename">unaccent</code> est un dictionnaire de recherche plein texte
   qui supprime les
   accents d'un lexème. C'est un dictionnaire de filtre, ce qui signifie que sa
@@ -19,7 +25,11 @@
   peut être installé par des utilisateurs simples (sans attribut
   <code class="literal">SUPERUSER</code>) et qui ont l'attribut
   <code class="literal">CREATE</code> sur la base de données courante.
- </p><div class="sect2" id="UNACCENT-CONFIGURATION"><div class="titlepage"><div><div><h3 class="title">F.48.1. Configuration <a href="#UNACCENT-CONFIGURATION" class="id_link">#</a></h3></div></div></div><p>
+ </p></div>
+
+### F\.48\.1\. Configuration { id="UNACCENT-CONFIGURATION" }
+
+<div class="pgContent"><p>
    Le dictionnaire <code class="literal">unaccent</code> accepte les options
    suivantes :
   </p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
@@ -71,7 +81,11 @@
    de règles traduit les caractères avec accent vers le même caractère
    sans accent. Il étend aussi les ligatures en une série équivalente de
    caractères simples (par exemple, Æ devient AE).
-  </p></div><div class="sect2" id="UNACCENT-USAGE"><div class="titlepage"><div><div><h3 class="title">F.48.2. Utilisation <a href="#UNACCENT-USAGE" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### F\.48\.2\. Utilisation { id="UNACCENT-USAGE" }
+
+<div class="pgContent"><p>
    Installer l'extension <code class="literal">unaccent</code> crée
    un modèle de recherche de texte appelé <code class="literal">unaccent</code> et un
    dictionnaire basé sur ce modèle, appelé lui-aussi
@@ -123,7 +137,11 @@ ma_base=# select ts_headline('fr','Hôtel de la Mer',to_tsquery('fr','Hotels'));
 (1 row)
 
      </pre><p>
-    </p></div><div class="sect2" id="UNACCENT-FUNCTIONS"><div class="titlepage"><div><div><h3 class="title">F.48.3. Fonctions <a href="#UNACCENT-FUNCTIONS" class="id_link">#</a></h3></div></div></div><p>
+    </p></div>
+
+### F\.48\.3\. Fonctions { id="UNACCENT-FUNCTIONS" }
+
+<div class="pgContent"><p>
      La fonction <code class="function">unaccent()</code> supprime les accents d'une
      chaîne de caractères donnée. Elle utilise un dictionnaire de type
      <code class="filename">unaccent</code> mais elle peut être utilisé en dehors du
@@ -140,4 +158,4 @@ unaccent([<span class="optional"><em class="replaceable"><code>dictionary</code>
 SELECT unaccent('unaccent','Hôtel');
 SELECT unaccent('Hôtel');
      </pre><p>
-    </p></div></div></div></body></html>
+    </p></div>

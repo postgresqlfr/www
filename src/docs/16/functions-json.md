@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>9.16. Fonctions et opérateurs JSON</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="functions-xml.html" title="9.15. Fonctions XML" /><link rel="next" href="functions-sequence.html" title="9.17. Fonctions de manipulation de séquence" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="functions.html">Fonctions et opérateurs</a></span> » <span class="breadcrumb-node">Fonctions et opérateurs JSON</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="functions-xml.html" title="9.15. Fonctions XML">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="functions.html" title="Chapitre 9. Fonctions et opérateurs">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="functions-sequence.html" title="9.17. Fonctions de manipulation de séquence">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">9.15. Fonctions XML </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 9.17. Fonctions de manipulation de séquence</td></tr></table></div><div class="sect1" id="FUNCTIONS-JSON"><div class="titlepage"><div><div><h2 class="title" style="clear: both">9.16. Fonctions et opérateurs JSON <a href="#FUNCTIONS-JSON" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="functions-json.html#FUNCTIONS-JSON-PROCESSING">9.16.1. Traiter et créer des données JSON</a></span></dt><dt><span class="sect2"><a href="functions-json.html#FUNCTIONS-SQLJSON-PATH">9.16.2. Le langage de chemin SQL/JSON</a></span></dt></dl></div><a id="id-1.5.8.22.2" class="indexterm"></a><a id="id-1.5.8.22.3" class="indexterm"></a><p>
+---
+title: "9.16. Fonctions et opérateurs JSON"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="functions.html">Fonctions et opérateurs</a></span> » <span class="breadcrumb-node">Fonctions et opérateurs JSON</span><div class="supported-versions">Supported Versions: <a href="../18/functions-json.html">18</a> / <a href="../17/functions-json.html">17</a> / <strong>16</strong> / <a href="../15/functions-json.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="functions-xml.html" title="9.15. Fonctions XML">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="functions.html" title="Chapitre 9. Fonctions et opérateurs">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="functions-sequence.html" title="9.17. Fonctions de manipulation de séquence">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">9.15. Fonctions XML </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 9.17. Fonctions de manipulation de séquence</td></tr></table></div></div>
+
+## 9\.16\. Fonctions et opérateurs JSON { id="FUNCTIONS-JSON" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="functions-json.html#FUNCTIONS-JSON-PROCESSING">9.16.1. Traiter et créer des données JSON</a></span></dt><dt><span class="sect2"><a href="functions-json.html#FUNCTIONS-SQLJSON-PATH">9.16.2. Le langage de chemin SQL/JSON</a></span></dt></dl></div><a id="id-1.5.8.22.2" class="indexterm"></a><a id="id-1.5.8.22.3" class="indexterm"></a><p>
    Cette section décrit :
 
    </p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
@@ -35,7 +42,11 @@
   </p><p>
    Pour en savoir plus sur le standard SQL/JSON, voir <a class="xref" href="biblio.html#SQLTR-19075-6" title="SQL Technical Report">[sqltr-19075-6]</a>. Pour des détails sur les types JSON supportés
    dans <span class="productname">PostgreSQL</span>, voir <a class="xref" href="datatype-json.html" title="8.14. Types JSON">Section 8.14</a>.
-  </p><div class="sect2" id="FUNCTIONS-JSON-PROCESSING"><div class="titlepage"><div><div><h3 class="title">9.16.1. Traiter et créer des données JSON <a href="#FUNCTIONS-JSON-PROCESSING" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 9\.16\.1\. Traiter et créer des données JSON { id="FUNCTIONS-JSON-PROCESSING" }
+
+<div class="pgContent"><p>
    <a class="xref" href="functions-json.html#FUNCTIONS-JSON-OP-TABLE" title="Tableau 9.45. Opérateurs json et jsonb">Tableau 9.45</a> affiche les opérateurs
    disponibles pour les types de données JSON (voir <a class="xref" href="datatype-json.html" title="8.14. Types JSON">Section 8.14</a>). De plus, les opérateurs de comparaison
    habituels indiqués dans <a class="xref" href="functions-comparison.html#FUNCTIONS-COMPARISON-OP-TABLE" title="Tableau 9.1. Opérateurs de comparaison">Tableau 9.1</a>
@@ -1256,7 +1267,11 @@ array w/o UK? | t
       <p>
        <code class="literal">json_typeof(NULL::json) IS NULL</code>
        → <code class="returnvalue">t</code>
-      </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="FUNCTIONS-SQLJSON-PATH"><div class="titlepage"><div><div><h3 class="title">9.16.2. Le langage de chemin SQL/JSON <a href="#FUNCTIONS-SQLJSON-PATH" class="id_link">#</a></h3></div></div></div><a id="id-1.5.8.22.9.2" class="indexterm"></a><p>
+      </p></td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### 9\.16\.2\. Le langage de chemin SQL/JSON { id="FUNCTIONS-SQLJSON-PATH" }
+
+<div class="pgContent"><a id="id-1.5.8.22.9.2" class="indexterm"></a><p>
   Les expressions de chemin SQL/JSON indiquent les éléments à récupérer à
   partir de données JSON, similaires aux expressions XPath utilisées pour
   l'accès SQL au XML. Dans <span class="productname">PostgreSQL</span>, les
@@ -1425,7 +1440,11 @@ $.track.segments[*].HR &lt; 70
     Il existe des différences mineures dans l'interprétation des motifs
     d'expression rationnelle utilisés dans les filtres
     <code class="literal">like_regex</code>, comme décrit dans <a class="xref" href="functions-json.html#JSONPATH-REGULAR-EXPRESSIONS" title="9.16.2.3. Expressions rationnelles SQL/JSON">Section 9.16.2.3</a>.
-   </p></li></ul></div><div class="sect3" id="STRICT-AND-LAX-MODES"><div class="titlepage"><div><div><h4 class="title">9.16.2.1. Modes strict et permissif <a href="#STRICT-AND-LAX-MODES" class="id_link">#</a></h4></div></div></div><p>
+   </p></li></ul></div></div>
+
+#### 9\.16\.2\.1\. Modes strict et permissif { id="STRICT-AND-LAX-MODES" }
+
+<div class="pgContent"><p>
    Quand vous requêtez des données JSON, l'expression de chemin pourrait ne
    pas correspondre à la structure de données JSON actuelle. Une tentative
    d'accéder à un membre inexistant d'un objet ou d'un élément d'un tableau
@@ -1493,7 +1512,11 @@ lax $.**.HR
 </p><pre class="programlisting">
 strict $.**.HR
 </pre><p>
-   </p></div><div class="sect3" id="FUNCTIONS-SQLJSON-PATH-OPERATORS"><div class="titlepage"><div><div><h4 class="title">9.16.2.2. Opérateurs et méthodes de chemin SQL/JSON <a href="#FUNCTIONS-SQLJSON-PATH-OPERATORS" class="id_link">#</a></h4></div></div></div><p>
+   </p></div>
+
+#### 9\.16\.2\.2\. Opérateurs et méthodes de chemin SQL/JSON { id="FUNCTIONS-SQLJSON-PATH-OPERATORS" }
+
+<div class="pgContent"><p>
    <a class="xref" href="functions-json.html#FUNCTIONS-SQLJSON-OP-TABLE" title="Tableau 9.50. Opérateurs et méthodes jsonpath">Tableau 9.50</a> montre les opérateurs et
    méthodes disponibles pour <code class="type">jsonpath</code>. Notez que, bien que les
    opérateurs et méthodes unaires puissent être appliqués à de nombreuses
@@ -1915,7 +1938,11 @@ strict $.**.HR
        <p>
         <code class="literal">jsonb_path_query_array('{"value": 41}', 'strict $ ? (exists (@.name)) .name')</code>
         → <code class="returnvalue">[]</code>
-       </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect3" id="JSONPATH-REGULAR-EXPRESSIONS"><div class="titlepage"><div><div><h4 class="title">9.16.2.3. Expressions rationnelles SQL/JSON <a href="#JSONPATH-REGULAR-EXPRESSIONS" class="id_link">#</a></h4></div></div></div><a id="id-1.5.8.22.9.24.2" class="indexterm"></a><p>
+       </p></td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+#### 9\.16\.2\.3\. Expressions rationnelles SQL/JSON { id="JSONPATH-REGULAR-EXPRESSIONS" }
+
+<div class="pgContent"><a id="id-1.5.8.22.9.24.2" class="indexterm"></a><p>
    Les expressions de chemin SQL/JSON permettent la correspondance de texte
    selon une expression rationnelle avec le filtre
    <code class="literal">like_regex</code>. Par exemple, la requête de chemin SQL/JSON
@@ -1954,4 +1981,4 @@ $[*] ? (@ like_regex "^[aeiou]" flag "i")
    </p><pre class="programlisting">
 $.* ? (@ like_regex "^\\d+$")
    </pre><p>
-  </p></div></div></div></div></body></html>
+  </p></div>

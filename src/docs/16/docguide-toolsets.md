@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>J.2. Ensemble d'outils</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="docguide-docbook.html" title="J.1. DocBook" /><link rel="next" href="docguide-build.html" title="J.3. Construire la documentation avec Make" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="docguide.html">Documentation</a></span> » <span class="breadcrumb-node">Ensemble d'outils</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="docguide-docbook.html" title="J.1. DocBook">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="docguide.html" title="Annexe J. Documentation">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="docguide-build.html" title="J.3. Construire la documentation avec Make">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">J.1. DocBook </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> J.3. Construire la documentation avec Make</td></tr></table></div><div class="sect1" id="DOCGUIDE-TOOLSETS"><div class="titlepage"><div><div><h2 class="title" style="clear: both">J.2. Ensemble d'outils <a href="#DOCGUIDE-TOOLSETS" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="docguide-toolsets.html#DOCGUIDE-TOOLSETS-INST-FEDORA-ET-AL">J.2.1. Installation sur Fedora, RHEL et dérivés</a></span></dt><dt><span class="sect2"><a href="docguide-toolsets.html#DOCGUIDE-TOOLSETS-INST-FREEBSD">J.2.2. Installation sur FreeBSD</a></span></dt><dt><span class="sect2"><a href="docguide-toolsets.html#DOCGUIDE-TOOLSETS-INST-DEBIAN">J.2.3. Paquetages Debian</a></span></dt><dt><span class="sect2"><a href="docguide-toolsets.html#DOCGUIDE-TOOLSETS-INST-MACOS">J.2.4. macOS</a></span></dt><dt><span class="sect2"><a href="docguide-toolsets.html#DOCGUIDE-TOOLSETS-CONFIGURE">J.2.5. Détection par <code class="command">configure</code></a></span></dt></dl></div><p>
+---
+title: "J.2. Ensemble d'outils"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="docguide.html">Documentation</a></span> » <span class="breadcrumb-node">Ensemble d'outils</span><div class="supported-versions">Supported Versions: <a href="../18/docguide-toolsets.html">18</a> / <a href="../17/docguide-toolsets.html">17</a> / <strong>16</strong> / <a href="../15/docguide-toolsets.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="docguide-docbook.html" title="J.1. DocBook">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="docguide.html" title="Annexe J. Documentation">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="docguide-build.html" title="J.3. Construire la documentation avec Make">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">J.1. DocBook </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> J.3. Construire la documentation avec Make</td></tr></table></div></div>
+
+## J\.2\. Ensemble d'outils { id="DOCGUIDE-TOOLSETS" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="docguide-toolsets.html#DOCGUIDE-TOOLSETS-INST-FEDORA-ET-AL">J.2.1. Installation sur Fedora, RHEL et dérivés</a></span></dt><dt><span class="sect2"><a href="docguide-toolsets.html#DOCGUIDE-TOOLSETS-INST-FREEBSD">J.2.2. Installation sur FreeBSD</a></span></dt><dt><span class="sect2"><a href="docguide-toolsets.html#DOCGUIDE-TOOLSETS-INST-DEBIAN">J.2.3. Paquetages Debian</a></span></dt><dt><span class="sect2"><a href="docguide-toolsets.html#DOCGUIDE-TOOLSETS-INST-MACOS">J.2.4. macOS</a></span></dt><dt><span class="sect2"><a href="docguide-toolsets.html#DOCGUIDE-TOOLSETS-CONFIGURE">J.2.5. Détection par <code class="command">configure</code></a></span></dt></dl></div><p>
    Les outils qui suivent sont utilisés pour produire la documentation.
    Certains sont optionnels (comme mentionné).
 
@@ -40,12 +47,20 @@
    changement du statut d'un paquetage peut être rapporté auprès de
    la liste de discussion de la
    documentation, afin d'inclure ces informations ici-même.
-  </p><div class="sect2" id="DOCGUIDE-TOOLSETS-INST-FEDORA-ET-AL"><div class="titlepage"><div><div><h3 class="title">J.2.1. Installation sur Fedora, RHEL et dérivés <a href="#DOCGUIDE-TOOLSETS-INST-FEDORA-ET-AL" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### J\.2\.1\. Installation sur Fedora, RHEL et dérivés { id="DOCGUIDE-TOOLSETS-INST-FEDORA-ET-AL" }
+
+<div class="pgContent"><p>
     Pour installer les packages requis, lancez :
     </p><pre class="programlisting">
 yum install docbook-dtds docbook-style-xsl libxslt fop
     </pre><p>
-   </p></div><div class="sect2" id="DOCGUIDE-TOOLSETS-INST-FREEBSD"><div class="titlepage"><div><div><h3 class="title">J.2.2. Installation sur FreeBSD <a href="#DOCGUIDE-TOOLSETS-INST-FREEBSD" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### J\.2\.2\. Installation sur FreeBSD { id="DOCGUIDE-TOOLSETS-INST-FREEBSD" }
+
+<div class="pgContent"><p>
     Pour installer les paquets requis avec <code class="command">pkg</code>, utiliser :
     </p><pre class="programlisting">
 pkg install docbook-xml docbook-xsl libxslt fop
@@ -55,13 +70,21 @@ pkg install docbook-xml docbook-xsl libxslt fop
     <code class="filename">doc</code> vous aurez besoin d'utiliser
     <code class="command">gmake</code>, car le makefile fourni n'est pas correct pour le
     <code class="command">make</code> de FreeBSD.
-   </p></div><div class="sect2" id="DOCGUIDE-TOOLSETS-INST-DEBIAN"><div class="titlepage"><div><div><h3 class="title">J.2.3. Paquetages Debian <a href="#DOCGUIDE-TOOLSETS-INST-DEBIAN" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### J\.2\.3\. Paquetages Debian { id="DOCGUIDE-TOOLSETS-INST-DEBIAN" }
+
+<div class="pgContent"><p>
     Un ensemble complet de paquetages d'outils de documentation est
     disponible pour <span class="productname">Debian GNU/Linux</span>.
     Pour l'installer, il suffit de taper :
     </p><pre class="programlisting">apt-get install docbook-xml docbook-xsl libxml2-utils xsltproc fop
     </pre><p>
-   </p></div><div class="sect2" id="DOCGUIDE-TOOLSETS-INST-MACOS"><div class="titlepage"><div><div><h3 class="title">J.2.4. macOS <a href="#DOCGUIDE-TOOLSETS-INST-MACOS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### J\.2\.4\. macOS { id="DOCGUIDE-TOOLSETS-INST-MACOS" }
+
+<div class="pgContent"><p>
     Si vous utilisez MacPorts, les commandes suivantes vous aideront à la
     configuration du système :
 </p><pre class="programlisting">
@@ -93,7 +116,11 @@ postgres.sgml:21: warning: failed to load external entity "http://www.oasis-open
     celles fournies par MacPorts ou Homebrew, vous aurez toujours besoin
     d'installer les DTD et feuilles de style DocBook, et de configurer un
     fichier catalogue qui pointe vers eux.
-   </p></div><div class="sect2" id="DOCGUIDE-TOOLSETS-CONFIGURE"><div class="titlepage"><div><div><h3 class="title">J.2.5. Détection par <code class="command">configure</code> <a href="#DOCGUIDE-TOOLSETS-CONFIGURE" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### J\.2\.5\. Détection par <code class="command">configure</code> { id="DOCGUIDE-TOOLSETS-CONFIGURE" }
+
+<div class="pgContent"><p>
     Avant de pouvoir construire la documentation, le script
     <code class="filename">configure</code> doit être lancé, comme cela se fait pour la
     construction des programmes <span class="productname">PostgreSQL</span>
@@ -120,4 +147,4 @@ checking for dbtoepub... dbtoepub</code></pre><p>
    décrit dans
    <a class="xref" href="install-meson.html" title="17.4. Compilation et installation avec Meson">Section 17.4</a>, et ensuite allez voir
    <a class="xref" href="docguide-build-meson.html" title="J.4. Construire la documentation avec Meson">Section J.4</a>.
-  </p></div></div></div></body></html>
+  </p></div>

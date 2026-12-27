@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>36.7. Utiliser les Zones de Descripteur</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="ecpg-pgtypes.html" title="36.6. Librairie pgtypes" /><link rel="next" href="ecpg-errors.html" title="36.8. Gestion des Erreurs" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="ecpg.html"><span class="application">ECPG</span>  --  <acronym class="acronym">SQL</acronym> embarqué en C</a></span> » <span class="breadcrumb-node">Utiliser les Zones de Descripteur</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ecpg-pgtypes.html" title="36.6. Librairie pgtypes">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="ecpg.html" title="Chapitre 36. ECPG  --  SQL embarqué en C">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="ecpg-errors.html" title="36.8. Gestion des Erreurs">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">36.6. Librairie pgtypes </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 36.8. Gestion des Erreurs</td></tr></table></div><div class="sect1" id="ECPG-DESCRIPTORS"><div class="titlepage"><div><div><h2 class="title" style="clear: both">36.7. Utiliser les Zones de Descripteur <a href="#ECPG-DESCRIPTORS" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="ecpg-descriptors.html#ECPG-NAMED-DESCRIPTORS">36.7.1. Zones de Descripteur SQL nommées</a></span></dt><dt><span class="sect2"><a href="ecpg-descriptors.html#ECPG-SQLDA-DESCRIPTORS">36.7.2. Zones de Descripteurs SQLDA</a></span></dt></dl></div><p>
+---
+title: "36.7. Utiliser les Zones de Descripteur"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="ecpg.html"><span class="application">ECPG</span>  --  <acronym class="acronym">SQL</acronym> embarqué en C</a></span> » <span class="breadcrumb-node">Utiliser les Zones de Descripteur</span><div class="supported-versions">Supported Versions: <a href="../18/ecpg-descriptors.html">18</a> / <a href="../17/ecpg-descriptors.html">17</a> / <strong>16</strong> / <a href="../15/ecpg-descriptors.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ecpg-pgtypes.html" title="36.6. Librairie pgtypes">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="ecpg.html" title="Chapitre 36. ECPG  --  SQL embarqué en C">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="ecpg-errors.html" title="36.8. Gestion des Erreurs">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">36.6. Librairie pgtypes </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 36.8. Gestion des Erreurs</td></tr></table></div></div>
+
+## 36\.7\. Utiliser les Zones de Descripteur { id="ECPG-DESCRIPTORS" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="ecpg-descriptors.html#ECPG-NAMED-DESCRIPTORS">36.7.1. Zones de Descripteur SQL nommées</a></span></dt><dt><span class="sect2"><a href="ecpg-descriptors.html#ECPG-SQLDA-DESCRIPTORS">36.7.2. Zones de Descripteurs SQLDA</a></span></dt></dl></div><p>
    Une zone de descripteur SQL (SQL Descriptor Area ou SQLDA)
    est une méthode plus sophistiquée pour traiter le
    résultat d'un ordre <code class="command">SELECT</code>, <code class="command">FETCH</code> ou
@@ -9,7 +16,11 @@
    dynamiques, où_la nature des colonnes résultat ne sont pas forcément
    connues à l'avance. PostgreSQL fournit deux façons d'utiliser des Zones
    de Descripteur: les Zones de Descripteur SQL nommée et les structures C SQLDA.
-  </p><div class="sect2" id="ECPG-NAMED-DESCRIPTORS"><div class="titlepage"><div><div><h3 class="title">36.7.1. Zones de Descripteur SQL nommées <a href="#ECPG-NAMED-DESCRIPTORS" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 36\.7\.1\. Zones de Descripteur SQL nommées { id="ECPG-NAMED-DESCRIPTORS" }
+
+<div class="pgContent"><p>
     Une zone descripteur SQL nommé est composée d'un entête, qui contient
     des données concernant l'ensemble du descripteur, et une ou plusieurs
     zones de descriptions d'objets, qui en fait décrivent chaque colonne
@@ -144,7 +155,11 @@ EXEC SQL FETCH 5 FROM mycursor INTO SQL DESCRIPTOR mydesc;
 EXEC SQL GET DESCRIPTOR mydesc VALUE 1 :id = DATA;
     </pre><p>
 
-   </p></div><div class="sect2" id="ECPG-SQLDA-DESCRIPTORS"><div class="titlepage"><div><div><h3 class="title">36.7.2. Zones de Descripteurs SQLDA <a href="#ECPG-SQLDA-DESCRIPTORS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 36\.7\.2\. Zones de Descripteurs SQLDA { id="ECPG-SQLDA-DESCRIPTORS" }
+
+<div class="pgContent"><p>
     Une zone de descripteur SQLDA est une structure C qui peut aussi être utilisé
     pour récupérer les résultats et les métadonnées d'une requête. Une structure
     stocke un enregistrement du jeu de résultat.
@@ -165,7 +180,11 @@ EXEC SQL DESCRIBE prepared_statement INTO mysqlda;
     </pre><p>
    </p><div class="procedure"><p>
      Le déroulement général d'un programme qui utilise des SQLDA est:
-    </p><ol class="procedure" type="1"><li class="step"><p>Préparer une requête, et déclarer un curseur pour l'utiliser.</p></li><li class="step"><p>Déclarer une SQLDA pour les lignes de résultat.</p></li><li class="step"><p>Déclarer une SQLDA pour les paramètres d'entrées, et les initialiser (allocation mémoire, positionnement des paramètres).</p></li><li class="step"><p>Ouvrir un curseur avec la SQLDA d'entrée.</p></li><li class="step"><p>Récupérer les enregistrements du curseur, et les stocker dans une SQLDA de sortie.</p></li><li class="step"><p>Lire les valeurs de la SQLDA de sortie vers les variables hôtes (avec conversion si nécessaire).</p></li><li class="step"><p>Fermer le curseur.</p></li><li class="step"><p>Libérer la zone mémoire allouée pour la SQLDA d'entrée.</p></li></ol></div><div class="sect3" id="ECPG-SQLDA-DESCRIPTORS-SQLDA"><div class="titlepage"><div><div><h4 class="title">36.7.2.1. Structure de données SQLDA <a href="#ECPG-SQLDA-DESCRIPTORS-SQLDA" class="id_link">#</a></h4></div></div></div><p>
+    </p><ol class="procedure" type="1"><li class="step"><p>Préparer une requête, et déclarer un curseur pour l'utiliser.</p></li><li class="step"><p>Déclarer une SQLDA pour les lignes de résultat.</p></li><li class="step"><p>Déclarer une SQLDA pour les paramètres d'entrées, et les initialiser (allocation mémoire, positionnement des paramètres).</p></li><li class="step"><p>Ouvrir un curseur avec la SQLDA d'entrée.</p></li><li class="step"><p>Récupérer les enregistrements du curseur, et les stocker dans une SQLDA de sortie.</p></li><li class="step"><p>Lire les valeurs de la SQLDA de sortie vers les variables hôtes (avec conversion si nécessaire).</p></li><li class="step"><p>Fermer le curseur.</p></li><li class="step"><p>Libérer la zone mémoire allouée pour la SQLDA d'entrée.</p></li></ol></div></div>
+
+#### 36\.7\.2\.1\. Structure de données SQLDA { id="ECPG-SQLDA-DESCRIPTORS-SQLDA" }
+
+<div class="pgContent"><p>
      Les SQLDA utilisent 3 types de structures de données:
      <code class="type">sqlda_t</code>, <code class="type">sqlvar_t</code>,
      et <code class="type">struct sqlname</code>.
@@ -174,7 +193,11 @@ EXEC SQL DESCRIBE prepared_statement INTO mysqlda;
       de DB2 Universal Database d'IBM, des informations techniques
       sur la SQLDA de DB2 peuvent donc aider à mieux comprendre celle de
       PostgreSQL.
-     </p></div><div class="sect4" id="ECPG-SQLDA-SQLDA"><div class="titlepage"><div><div><h5 class="title">36.7.2.1.1. Structure sqlda_t <a href="#ECPG-SQLDA-SQLDA" class="id_link">#</a></h5></div></div></div><p>
+     </p></div></div>
+
+##### 36\.7\.2\.1\.1\. Structure sqlda\_t { id="ECPG-SQLDA-SQLDA" }
+
+<div class="pgContent"><p>
       Le type de structure <code class="type">sqlda_t</code> est le type de la SQLDA
       proprement dit. Il contient un enregistrement. Et deux ou plus
       <code class="type">sqlda_t</code> peuvent être connectées par une liste
@@ -221,7 +244,11 @@ typedef struct sqlda_struct sqlda_t;
          </p></dd><dt id="ECPG-SQLDA-SQLDA-SQLVAR"><span class="term"><code class="literal">sqlvar</code></span> <a href="#ECPG-SQLDA-SQLDA-SQLVAR" class="id_link">#</a></dt><dd><p>
           C'est le tableau des colonnes du résultat.
          </p></dd></dl></div><p>
-     </p></div><div class="sect4" id="ECPG-SQLDA-SQLVAR"><div class="titlepage"><div><div><h5 class="title">36.7.2.1.2. Structure de sqlvar_t <a href="#ECPG-SQLDA-SQLVAR" class="id_link">#</a></h5></div></div></div><p>
+     </p></div>
+
+##### 36\.7\.2\.1\.2\. Structure de sqlvar\_t { id="ECPG-SQLDA-SQLVAR" }
+
+<div class="pgContent"><p>
       Le type structure <code class="type">sqlvar_t</code> contient la valeur
       d'une colonne et les métadonnées telles que son type et sa longueur.
       La définition du type est :
@@ -257,7 +284,11 @@ typedef struct sqlvar_struct sqlvar_t;
          </p></dd><dt id="ECPG-SQLDA-SQLVAR-SQLNAME"><span class="term"><code class="literal">sqlname</code></span> <a href="#ECPG-SQLDA-SQLVAR-SQLNAME" class="id_link">#</a></dt><dd><p>
           Le nom du champ.
          </p></dd></dl></div><p>
-     </p></div><div class="sect4" id="ECPG-SQLDA-SQLNAME"><div class="titlepage"><div><div><h5 class="title">36.7.2.1.3. Structure struct sqlname <a href="#ECPG-SQLDA-SQLNAME" class="id_link">#</a></h5></div></div></div><p>
+     </p></div>
+
+##### 36\.7\.2\.1\.3\. Structure struct sqlname { id="ECPG-SQLDA-SQLNAME" }
+
+<div class="pgContent"><p>
       Une structure <code class="type">struct sqlname</code> contient un nom de colonne.
       Il est utilisé comme membre de la structure <code class="type">sqlvar_t</code>.
       La définition de la structure est :
@@ -276,7 +307,11 @@ struct sqlname
          </p></dd><dt id="ECPG-SQLDA-SQLNAME-DATA"><span class="term"><code class="literal">data</code></span> <a href="#ECPG-SQLDA-SQLNAME-DATA" class="id_link">#</a></dt><dd><p>
           Contient le nom du champ proprement dit.
          </p></dd></dl></div><p>
-     </p></div></div><div class="sect3" id="ECPG-SQLDA-OUTPUT"><div class="titlepage"><div><div><h4 class="title">36.7.2.2. Récupérer un jeu de données au moyen d'une SQLDA <a href="#ECPG-SQLDA-OUTPUT" class="id_link">#</a></h4></div></div></div><div class="procedure"><p>
+     </p></div>
+
+#### 36\.7\.2\.2\. Récupérer un jeu de données au moyen d'une SQLDA { id="ECPG-SQLDA-OUTPUT" }
+
+<div class="pgContent"><div class="procedure"><p>
       Les étapes générales pour récupérer un jeu de données au moyen
       d'une SQLDA sont :
      </p><ol class="procedure" type="1"><li class="step"><p>Déclarer une structure <code class="type">sqlda_t</code> pour recevoir le jeu de données.</p></li><li class="step"><p>Exécuter des commandes <code class="command">FETCH</code>/<code class="command">EXECUTE</code>/<code class="command">DESCRIBE</code> pour traiter une requête en spécifiant la SQLDA déclarée.</p></li><li class="step"><p>Vérifier le nombre d'enregistrements dans le résultat en inspectant <code class="structfield">sqln</code>, un membre de la structure <code class="type">sqlda_t</code>.</p></li><li class="step"><p>Récupérer les valeurs de chaque colonne des membres <code class="literal">sqlvar[0]</code>, <code class="literal">sqlvar[1]</code>, etc., de la structure <code class="type">sqlda_t</code>.</p></li><li class="step"><p>Aller à l'enregistrement suivant (<code class="type">sqlda_t</code> structure) en suivant le pointeur <code class="structfield">desc_next</code>, un membre de la structure <code class="type">sqlda_t</code>.</p></li><li class="step"><p>Répéter l'étape ci-dessus au besoin.</p></li></ol></div><p>
@@ -340,7 +375,11 @@ switch (v.sqltype)
     ...
 }
 </pre><p>
-    </p></div><div class="sect3" id="ECPG-SQLDA-INPUT"><div class="titlepage"><div><div><h4 class="title">36.7.2.3. Passer des Paramètres de Requête en Utilisant une SQLDA <a href="#ECPG-SQLDA-INPUT" class="id_link">#</a></h4></div></div></div><div class="procedure"><p>
+    </p></div>
+
+#### 36\.7\.2\.3\. Passer des Paramètres de Requête en Utilisant une SQLDA { id="ECPG-SQLDA-INPUT" }
+
+<div class="pgContent"><div class="procedure"><p>
       La méthode générale pour utiliser une SQLDA pour passer des paramètres
       d'entrée à une requête préparée sont :
      </p><ol class="procedure" type="1"><li class="step"><p>Créer une requête préparée (prepared statement)</p></li><li class="step"><p>Déclarer une structure sqlda_t comme SQLDA d'entrée.</p></li><li class="step"><p>Allouer une zone mémorie (comme structure sqlda_t) pour la SQLDA d'entrée.</p></li><li class="step"><p>Positionner (copier) les valeurs d'entrée dans la mémoire allouée.</p></li><li class="step"><p>Ouvrir un curseur en spécifiant la SQLDA d'entrée.</p></li></ol></div><p>
@@ -401,7 +440,11 @@ EXEC SQL OPEN cur1 USING DESCRIPTOR sqlda2;
      </p><pre class="programlisting">
 free(sqlda2);
      </pre><p>
-    </p></div><div class="sect3" id="ECPG-SQLDA-EXAMPLE"><div class="titlepage"><div><div><h4 class="title">36.7.2.4. Une application de Démonstration Utilisant SQLDA <a href="#ECPG-SQLDA-EXAMPLE" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 36\.7\.2\.4\. Une application de Démonstration Utilisant SQLDA { id="ECPG-SQLDA-EXAMPLE" }
+
+<div class="pgContent"><p>
      Voici un programme de démonstration, qui montre comment récupérer
      des statistiques d'accès des bases, spécifiées par les paramètres
      d'entrée, dans les catalogues systèmes.
@@ -718,4 +761,4 @@ tup_fetched = 3253694 (type: 9)
 tup_inserted = 0 (type: 9)
 tup_updated = 0 (type: 9)
 tup_deleted = 0 (type: 9)
-     </pre></div></div><br class="example-break" /></div></div></div></div></body></html>
+     </pre></div></div><br class="example-break" /></div>

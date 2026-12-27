@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>J.6. Guide des styles</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="docguide-authoring.html" title="J.5. Écriture de la documentation" /><link rel="next" href="limits.html" title="Annexe K. Limites PostgreSQL" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="docguide.html">Documentation</a></span> » <span class="breadcrumb-node">Guide des styles</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="docguide-authoring.html" title="J.5. Écriture de la documentation">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="docguide.html" title="Annexe J. Documentation">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="limits.html" title="Annexe K. Limites PostgreSQL">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">J.5. Écriture de la documentation </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Annexe K. Limites <span class="productname">PostgreSQL</span></td></tr></table></div><div class="sect1" id="DOCGUIDE-STYLE"><div class="titlepage"><div><div><h2 class="title" style="clear: both">J.6. Guide des styles <a href="#DOCGUIDE-STYLE" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="docguide-style.html#DOCGUIDE-STYLE-REF-PAGES">J.6.1. Pages de références</a></span></dt></dl></div><div class="sect2" id="DOCGUIDE-STYLE-REF-PAGES"><div class="titlepage"><div><div><h3 class="title">J.6.1. Pages de références <a href="#DOCGUIDE-STYLE-REF-PAGES" class="id_link">#</a></h3></div></div></div><p>
+---
+title: "J.6. Guide des styles"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="docguide.html">Documentation</a></span> » <span class="breadcrumb-node">Guide des styles</span><div class="supported-versions">Supported Versions: <a href="../18/docguide-style.html">18</a> / <a href="../17/docguide-style.html">17</a> / <strong>16</strong> / <a href="../15/docguide-style.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="docguide-authoring.html" title="J.5. Écriture de la documentation">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="docguide.html" title="Annexe J. Documentation">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="limits.html" title="Annexe K. Limites PostgreSQL">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">J.5. Écriture de la documentation </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Annexe K. Limites <span class="productname">PostgreSQL</span></td></tr></table></div></div>
+
+## J\.6\. Guide des styles { id="DOCGUIDE-STYLE" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="docguide-style.html#DOCGUIDE-STYLE-REF-PAGES">J.6.1. Pages de références</a></span></dt></dl></div></div>
+
+### J\.6\.1\. Pages de références { id="DOCGUIDE-STYLE-REF-PAGES" }
+
+<div class="pgContent"><p>
        Les pages de références obéissent à des règles de standardisation.
        De cette façon, les utilisateurs retrouvent plus rapidement l'information
        souhaitée, et cela encourage également les rédacteurs à documenter tous
@@ -102,4 +113,4 @@
        ou avec quel autre système de gestion de base de données elle est
        compatible. La section <span class="quote">« <span class="quote">Voir aussi</span> »</span> des commandes SQL doit lister les
        commandes SQL avant de faire référence aux programmes.
-      </p></div></div></div></body></html>
+      </p></div>

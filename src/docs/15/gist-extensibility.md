@@ -1,0 +1,876 @@
+---
+title: "68.3. Extensibilité"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 15.19</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="gist.html">Index GiST</a></span> » <span class="breadcrumb-node">Extensibilité</span><div class="supported-versions">Supported Versions: <a href="../16/gist-extensibility.html">16</a> / <strong>15</strong></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="gist-builtin-opclasses.html" title="68.2. Classes d'opérateur internes">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="gist.html" title="Chapitre 68. Index GiST">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="gist-implementation.html" title="68.4. Implémentation">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">68.2. Classes d'opérateur internes </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 15.19">Sommaire</a></td><td width="40%" align="right" valign="top"> 68.4. Implémentation</td></tr></table></div></div>
+
+## 68\.3\. Extensibilité { id="GIST-EXTENSIBILITY" }
+
+<div class="pgContent"><p>
+   L'implantation d'une nouvelle méthode d'accès à un index
+   a toujours été un travail complexe. Il est, en effet, nécessaire de comprendre le
+   fonctionnement interne de la base de données, tel que le gestionnaire de
+   verrous ou le WAL.
+  </p><p>
+   L'interface <acronym class="acronym">GiST</acronym> dispose d'un haut niveau
+   d'abstraction, ce qui autorise le codeur de la méthode d'accès à
+   ne coder que la sémantique du type de données accédé. La
+   couche <acronym class="acronym">GiST</acronym> se charge elle-même de la gestion des accès concurrents,
+   des traces et de la recherche dans la structure en arbre.
+  </p><p>
+   Cette extensibilité n'est pas comparable à celle des
+   autres arbres de recherche standard en termes de données gérées. Par
+   exemple, <span class="productname">PostgreSQL</span> supporte les B-trees et les
+   index de hachage extensibles. Cela signifie qu'il est possible d'utiliser
+   <span class="productname">PostgreSQL</span> pour construire un B-tree ou un hachage
+   sur tout type de données. Mais, les B-trees ne supportent
+   que les prédicats d'échelle (<code class="literal">&lt;</code>,
+   <code class="literal">=</code>, <code class="literal">&gt;</code>), les index de hachage
+   que les requêtes d'égalité.
+  </p><p>
+   Donc, lors de l'indexation d'une collection d'images, par exemple, avec un B-tree
+   <span class="productname">PostgreSQL</span>, seules peuvent être lancées des requêtes de type
+   <span class="quote">« <span class="quote">est-ce que imagex est égale à imagey</span> »</span>,
+   <span class="quote">« <span class="quote">est-ce que imagex est plus petite que imagey</span> »</span> et <span class="quote">« <span class="quote">est-ce
+    que imagex est plus grande que imagey</span> »</span>. En fonction de la définition
+   donnée à <span class="quote">« <span class="quote">égale à</span> »</span>, <span class="quote">« <span class="quote">inférieure à</span> »</span> ou
+   <span class="quote">« <span class="quote">supérieure à</span> »</span>, cela peut avoir une utilité.
+   Néanmoins, l'utilisation d'un index basé sur <acronym class="acronym">GiST</acronym> permet
+   de créer de nombreuses possibilités de poser des questions spécifiques au domaine,
+   telles que <span class="quote">« <span class="quote">trouver toutes les images de chevaux</span> »</span> ou
+   <span class="quote">« <span class="quote">trouver toutes les images surexposées</span> »</span>.
+  </p><p>
+   Pour obtenir une méthode d'accès
+   <acronym class="acronym">GiST</acronym> fonctionnelle, il suffit de coder plusieurs méthodes
+   utilisateur définissant le comportement des clés dans
+   l'arbre. Ces méthodes doivent être suffisamment élaborées
+   pour supporter des requêtes avancées, mais pour toutes les requêtes standard
+   (B-trees, R-trees, etc.) elles sont relativement simples. En bref,
+   <acronym class="acronym">GiST</acronym> combine extensibilité, généralité,
+   ré-utilisation de code et interface claire.
+  </p><p>
+   Une classe d'opérateurs d'index <acronym class="acronym">GiST</acronym> doit fournir cinq
+   méthodes, et six supplémentaires optionnelles. La précision de l'index
+   est assurée par l'implantation des méthodes <code class="function">same</code>,
+   <code class="function">consistent</code> et <code class="function">union</code> alors que
+   l'efficacité (taille et rapidité) de l'index dépendra des méthodes
+   <code class="function">penalty</code> et <code class="function">picksplit</code>. Deux
+   fonctions optionnelles sont <code class="function">compress</code> et
+   <code class="function">decompress</code>, qui permettent à un index d'avoir des
+   données internes de l'arbre d'un type différent de ceux des données qu'il
+   indexe. Les feuilles doivent être du type des données indexées alors que
+   les autres nœuds peuvent être de n'importe quelle structure C (mais vous
+   devez toujours suivre les règles des types de données de
+   <span class="productname">PostgreSQL</span> dans ce cas, voir ce qui concerne
+   <code class="literal">varlena</code> pour les données de taille variable). Si le
+   type de données interne de l'arbre existe au niveau SQL, l'option
+   <code class="literal">STORAGE</code> de la commande <code class="command">CREATE OPERATOR
+   CLASS</code> peut être utilisée. La huitième méthode, optionnelle, est
+   <code class="function">distance</code>, qui est nécessaire si la classe d'opérateurs
+   souhaite supporter les parcours ordonnées (intéressant dans le cadre des
+   recherches du voisin-le-plus-proche,
+   <span class="foreignphrase"><em class="foreignphrase">nearest-neighbor</em></span>). La neuvième méthode,
+   optionnelle, nommée <code class="function">fetch</code>, est nécessaire si la
+   classe d'opérateurs souhaite supporter les parcours d'index seuls, sauf
+   quand la méthode <code class="function">compress</code> est omise. La dixième
+   méthode, optionnelle, est <code class="function">options</code> et est nécessaire
+   si l'opérateur de classe a des paramètres définis par l'utilisateur.
+   La onzième méthode, <code class="function">sortsupport</code>, est aussi optionnelle
+   et est utilisée pour accélérer la construction d'un index
+   <acronym class="acronym">GiST</acronym>.
+  </p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="function">consistent</code></span></dt><dd><p>
+      Étant donné une entrée d'index <code class="literal">p</code> et une valeur de
+      requête <code class="literal">q</code>, cette fonction détermine si l'entrée de
+      l'index est cohérente (<span class="quote">« <span class="quote">consistent</span> »</span> en anglais) avec la
+      requête ; c'est-à-dire, est-ce que le prédicat
+      <span class="quote">« <span class="quote"><em class="replaceable"><code>colonne_indexée</code></em>
+       <em class="replaceable"><code>opérateur_indexable</code></em> <code class="literal">q</code></span> »</span>
+      soit vrai pour toute ligne représentée par l'entrée de l'index ?
+      Pour une entrée de l'index de type feuille, c'est l'équivalent pour
+      tester la condition indexable, alors que pour un nœud interne de
+      l'arbre, ceci détermine s'il est nécessaire de parcourir le sous-arbre de
+      l'index représenté par le nœud. Quand le résultat est
+      <code class="literal">true</code>, un drapeau <code class="literal">recheck</code> doit
+      aussi être renvoyé. Ceci indique si le prédicat est vrai à coup sûr ou
+      seulement peut-être vrai. Si <code class="literal">recheck</code> =
+      <code class="literal">false</code>, alors l'index a testé exactement la condition
+      du prédicat, alors que si <code class="literal">recheck</code>
+      = <code class="literal">true</code>, la ligne est seulement un correspondance de
+      candidat. Dans ce cas, le système évaluera automatiquement
+      l'<em class="replaceable"><code>opérateur_indexable</code></em> avec la valeur actuelle
+      de la ligne pour voir s'il s'agit réellement d'une correspondance. Cette
+      convention permet à <acronym class="acronym">GiST</acronym> de supporter à la fois les
+      structures sans pertes et celles avec perte de l'index.
+     </p><p>
+      La déclaration <acronym class="acronym">SQL</acronym> de la fonction doit ressembler à
+      ceci :
+
+      </p><pre class="programlisting">
+CREATE OR REPLACE FUNCTION my_consistent(internal, data_type, smallint, oid, internal)
+RETURNS bool
+AS 'MODULE_PATHNAME'
+LANGUAGE C STRICT;
+      </pre><p>
+
+      Et le code correspondant dans le module C peut alors suivre ce
+      squelette :
+
+      </p><pre class="programlisting">
+PG_FUNCTION_INFO_V1(my_consistent);
+
+Datum
+my_consistent(PG_FUNCTION_ARGS)
+{
+    GISTENTRY  *entry = (GISTENTRY *) PG_GETARG_POINTER(0);
+    data_type  *query = PG_GETARG_DATA_TYPE_P(1);
+    StrategyNumber strategy = (StrategyNumber) PG_GETARG_UINT16(2);
+    /* Oid subtype = PG_GETARG_OID(3); */
+    bool       *recheck = (bool *) PG_GETARG_POINTER(4);
+    data_type  *key = DatumGetDataType(entry-&gt;key);
+    bool        retval;
+
+    /*
+     * determine return value as a function of strategy, key and query.
+     *
+     * Use GIST_LEAF(entry) to know where you're called in the index tree,
+     * which comes handy when supporting the = operator for example (you could
+     * check for non empty union() in non-leaf nodes and equality in leaf
+     * nodes).
+     */
+
+    *recheck = true;        /* or false if check is exact */
+
+    PG_RETURN_BOOL(retval);
+}
+      </pre><p>
+
+      Ici, <code class="varname">key</code> est un élément dans l'index et
+      <code class="varname">query</code> la valeur la recherchée dans l'index. Le
+      paramètre <code class="literal">StrategyNumber</code> indique l'opérateur
+      appliqué de votre classe d'opérateurs. Il correspond à un des nombres
+      d'opérateurs dans la commande <code class="command">CREATE OPERATOR CLASS</code>.
+     </p><p>
+      Suivant les opérateurs inclus dans la classe, le type de données de
+      <code class="varname">query</code> pourrait varier avec l'opérateur car il sera
+      du type de ce qui se trouver sur le côté droit de l'opérateur, qui
+      pourrait être différent du type de la donnée indexée apparaissant du
+      côté gauche. (Le squelette de code ci-dessus suppose qu'un seul type
+      est possible ; dans le cas contraire, récupérer la valeur de
+      l'argument <code class="varname">query</code> pourrait devoir dépendre de
+      l'opérateur.) Il est recommendé que la déclaration SQL de la fonction
+      <code class="function">consistent</code> utilise le type de la donnée indexée de
+      la classe d'opérateurs pour l'argument <code class="varname">query</code>, même si
+      le type réel pourrait être différent suivant l'opérateur.
+     </p></dd><dt><span class="term"><code class="function">union</code></span></dt><dd><p>
+      Cette méthode consolide l'information dans l'arbre. Suivant un ensemble
+      d'entrées, cette fonction génère une nouvelle entrée d'index qui
+      représente toutes les entrées données.
+     </p><p>
+      La déclaration <acronym class="acronym">SQL</acronym> de la fonction doit ressembler à
+      ceci :
+
+      </p><pre class="programlisting">
+CREATE OR REPLACE FUNCTION my_union(internal, internal)
+RETURNS storage_type
+AS 'MODULE_PATHNAME'
+LANGUAGE C STRICT;
+      </pre><p>
+
+      Et le code correspondant dans le module C peut alors suivre ce
+      squelette :
+
+      </p><pre class="programlisting">
+PG_FUNCTION_INFO_V1(my_union);
+
+Datum
+my_union(PG_FUNCTION_ARGS)
+{
+    GistEntryVector *entryvec = (GistEntryVector *) PG_GETARG_POINTER(0);
+    GISTENTRY  *ent = entryvec-&gt;vector;
+    data_type  *out,
+               *tmp,
+               *old;
+    int         numranges,
+                i = 0;
+
+    numranges = entryvec-&gt;n;
+    tmp = DatumGetDataType(ent[0].key);
+    out = tmp;
+
+    if (numranges == 1)
+    {
+        out = data_type_deep_copy(tmp);
+
+        PG_RETURN_DATA_TYPE_P(out);
+    }
+
+    for (i = 1; i &lt; numranges; i++)
+    {
+        old = out;
+        tmp = DatumGetDataType(ent[i].key);
+        out = my_union_implementation(out, tmp);
+    }
+
+    PG_RETURN_DATA_TYPE_P(out);
+}
+      </pre><p>
+     </p><p>
+      Comme vous pouvez le voir dans ce squelette, nous gérons un type de
+      données où <code class="literal">union(X, Y, Z) = union(union(X, Y), Z)</code>.
+      C'est assez simple pour supporter les types de données où ce n'est pas
+      le cas, en implantant un autre algorithme d'union dans cette méthode
+      de support <acronym class="acronym">GiST</acronym>.
+     </p><p>
+      Le résultat de la fonction <code class="function">union</code> doit être une
+      valeur du type de stockage de l'index, quelqu'il soit (il pourrait
+      être ou non différent du type de la colonne indexée). La fonction
+      <code class="function">union</code> doit renvoyer un pointeur vers la mémoire
+      nouvellement allouée avec <code class="function">palloc()</code>. Vous ne
+      pouvez pas seulement renvoyer la valeur en entrée directement,
+      même s'il n'y a pas de changement de type.
+     </p><p>
+      Comme indiqué ci-dessus, le premier argument <code class="type">internal</code> de
+      la fonction <code class="function">union</code> est en réalité un pointeur
+      <code class="structname">GistEntryVector</code>. Le deuxième argument est un
+      pointeur vers une variable entière qui peut être ignorée. (Il était
+      requis que la fonction <code class="function">union</code> enregistre la taille
+      de sa valeur résultat dans cette variable, mais ce n'est plus nécessaire.)
+     </p></dd><dt><span class="term"><code class="function">compress</code></span></dt><dd><p>
+      Convertit l'élément de données dans un format compatible avec
+      le stockage physique dans une page d'index. Si la méthode
+      <code class="function">compress</code> est omise, les éléments des données sont
+      enregistrés dans l'index sans modification.
+     </p><p>
+      La déclaration <acronym class="acronym">SQL</acronym> de la fonction doit ressembler à
+      ceci :
+
+      </p><pre class="programlisting">
+CREATE OR REPLACE FUNCTION my_compress(internal)
+RETURNS internal
+AS 'MODULE_PATHNAME'
+LANGUAGE C STRICT;
+      </pre><p>
+
+      Et le code correspondant dans le module C peut alors suivre ce
+      squelette :
+
+      </p><pre class="programlisting">
+PG_FUNCTION_INFO_V1(my_compress);
+
+Datum
+my_compress(PG_FUNCTION_ARGS)
+{
+    GISTENTRY  *entry = (GISTENTRY *) PG_GETARG_POINTER(0);
+    GISTENTRY  *retval;
+
+    if (entry-&gt;leafkey)
+    {
+        /* replace entry-&gt;key with a compressed version */
+        compressed_data_type *compressed_data = palloc(sizeof(compressed_data_type));
+
+        /* fill *compressed_data from entry-&gt;key ... */
+
+        retval = palloc(sizeof(GISTENTRY));
+        gistentryinit(*retval, PointerGetDatum(compressed_data),
+                      entry-&gt;rel, entry-&gt;page, entry-&gt;offset, FALSE);
+    }
+    else
+    {
+        /* typically we needn't do anything with non-leaf entries */
+        retval = entry;
+    }
+
+    PG_RETURN_POINTER(retval);
+}
+      </pre><p>
+     </p><p>
+      Vous devez adapter <em class="replaceable"><code>compressed_data_type</code></em> au type
+      spécifique que vous essayez d'obtenir pour compresser les nœuds
+      finaux.
+     </p></dd><dt><span class="term"><code class="function">decompress</code></span></dt><dd><p>
+      Convertit la représentation enregistrée d'un élément des données dans un
+      format manipulable par les autres méthodes GiST dans la classe
+      d'opérateur. Si la méthode <code class="function">decompress</code> est omise, il
+      est supposé que les autres méthodes GiST peuvent fonctionner directement
+      dans le format de la donnée. (<code class="function">decompress</code> n'est pas
+      nécessairement l'inverse de la méthode
+      <code class="function">compress</code> ; en particulier, si
+      <code class="function">compress</code> est à perte, alors il est impossible pour
+      <code class="function">decompress</code> de reconstruire exactement la donnée
+      originale. <code class="function">decompress</code> n'est pas nécessairement
+      équivalent à <code class="function">fetch</code>, car les autres méthodes GiST
+      pourraient ne pas nécessiter la reconstruction complète des données.)
+     </p><p>
+      La déclaration <acronym class="acronym">SQL</acronym> de la fonction doit ressembler à
+      ceci :
+
+      </p><pre class="programlisting">
+CREATE OR REPLACE FUNCTION my_decompress(internal)
+RETURNS internal
+AS 'MODULE_PATHNAME'
+LANGUAGE C STRICT;
+      </pre><p>
+
+      Et le code correspondant dans le module C peut alors suivre ce
+      squelette :
+
+      </p><pre class="programlisting">
+PG_FUNCTION_INFO_V1(my_decompress);
+
+Datum
+my_decompress(PG_FUNCTION_ARGS)
+{
+    PG_RETURN_POINTER(PG_GETARG_POINTER(0));
+}
+      </pre><p>
+
+      Le squelette ci-dessus est convenable dans le cas iù aucune
+      décompression n'est nécessaire. (Mais, bien sûr, omettre la méthode est
+      encore plus simple et même recommendé dans ce cas.)
+     </p></dd><dt><span class="term"><code class="function">penalty</code></span></dt><dd><p>
+      Renvoie une valeur indiquant le <span class="quote">« <span class="quote">coût</span> »</span> d'insertion
+      d'une nouvelle entrée dans une branche particulière de l'arbre. Les
+      éléments seront insérés dans l'ordre des pénalités moindres
+      (<code class="function">penalty</code>) de l'arbre. Les valeurs renvoyées
+      par <code class="function">penalty</code> doivent être positives ou nulles.
+      Si une valeur négative est renvoyée, elle sera traitée comme valant
+      zéro.
+     </p><p>
+      La déclaration <acronym class="acronym">SQL</acronym> de la fonction doit ressembler à
+      ceci :
+
+      </p><pre class="programlisting">
+CREATE OR REPLACE FUNCTION my_penalty(internal, internal, internal)
+RETURNS internal
+AS 'MODULE_PATHNAME'
+LANGUAGE C STRICT;  -- in some cases penalty functions need not be strict
+      </pre><p>
+
+      Et le code correspondant dans le module C peut alors suivre ce
+      squelette :
+
+      </p><pre class="programlisting">
+PG_FUNCTION_INFO_V1(my_penalty);
+
+Datum
+my_penalty(PG_FUNCTION_ARGS)
+{
+    GISTENTRY  *origentry = (GISTENTRY *) PG_GETARG_POINTER(0);
+    GISTENTRY  *newentry = (GISTENTRY *) PG_GETARG_POINTER(1);
+    float      *penalty = (float *) PG_GETARG_POINTER(2);
+    data_type  *orig = DatumGetDataType(origentry-&gt;key);
+    data_type  *new = DatumGetDataType(newentry-&gt;key);
+
+    *penalty = my_penalty_implementation(orig, new);
+    PG_RETURN_POINTER(penalty);
+}
+      </pre><p>
+
+      Pour des raisons historiques, la fonction <code class="function">penalty</code>
+      ne renvoie pas seulement un résultat de type <code class="type">float</code> ;
+      à la place, il enregistre la valeur à l'emplacement indiqué par le
+      troisième argument. La valeur de retour est ignorée, bien que, par
+      convention, l'adresse de l'argument est renvoyée.
+     </p><p>
+      La fonction <code class="function">penalty</code> est crucial pour de bonnes
+      performances de l'index. Elle sera utilisée lors de l'insertion pour
+      déterminer la branche à suivre pour savoir où ajouter la nouvelle entrée
+      dans l'arbre. Lors de l'exécution de la requête, plus l'arbre sera bien
+      balancé, plus l'exécution sera rapide.
+     </p></dd><dt><span class="term"><code class="function">picksplit</code></span></dt><dd><p>
+      Quand une division de page est nécessaire pour un index, cette fonction
+      décide des entrées de la page qui resteront sur l'ancienne page et de
+      celles qui seront déplacées sur la nouvelle page.
+     </p><p>
+      La déclaration <acronym class="acronym">SQL</acronym> de la fonction doit ressembler à
+      ceci :
+
+      </p><pre class="programlisting">
+CREATE OR REPLACE FUNCTION my_picksplit(internal, internal)
+RETURNS internal
+AS 'MODULE_PATHNAME'
+LANGUAGE C STRICT;
+      </pre><p>
+
+      Et le code correspondant dans le module C peut alors suivre ce
+      squelette :
+
+      </p><pre class="programlisting">
+PG_FUNCTION_INFO_V1(my_picksplit);
+
+Datum
+my_picksplit(PG_FUNCTION_ARGS)
+{
+    GistEntryVector *entryvec = (GistEntryVector *) PG_GETARG_POINTER(0);
+    GIST_SPLITVEC *v = (GIST_SPLITVEC *) PG_GETARG_POINTER(1);
+    OffsetNumber maxoff = entryvec-&gt;n - 1;
+    GISTENTRY  *ent = entryvec-&gt;vector;
+    GIST_SPLITVEC *v = (GIST_SPLITVEC *) PG_GETARG_POINTER(1);
+    int         i,
+                nbytes;
+    OffsetNumber *left,
+               *right;
+    data_type  *tmp_union;
+    data_type  *unionL;
+    data_type  *unionR;
+    GISTENTRY **raw_entryvec;
+
+    maxoff = entryvec-&gt;n - 1;
+    nbytes = (maxoff + 1) * sizeof(OffsetNumber);
+
+    v-&gt;spl_left = (OffsetNumber *) palloc(nbytes);
+    left = v-&gt;spl_left;
+    v-&gt;spl_nleft = 0;
+
+    v-&gt;spl_right = (OffsetNumber *) palloc(nbytes);
+    right = v-&gt;spl_right;
+    v-&gt;spl_nright = 0;
+
+    unionL = NULL;
+    unionR = NULL;
+
+    /* Initialize the raw entry vector. */
+    raw_entryvec = (GISTENTRY **) malloc(entryvec-&gt;n * sizeof(void *));
+    for (i = FirstOffsetNumber; i &lt;= maxoff; i = OffsetNumberNext(i))
+        raw_entryvec[i] = &amp;(entryvec-&gt;vector[i]);
+
+    for (i = FirstOffsetNumber; i &lt;= maxoff; i = OffsetNumberNext(i))
+    {
+        int         real_index = raw_entryvec[i] - entryvec-&gt;vector;
+
+        tmp_union = DatumGetDataType(entryvec-&gt;vector[real_index].key);
+        Assert(tmp_union != NULL);
+
+        /*
+         * Choose where to put the index entries and update unionL and unionR
+         * accordingly. Append the entries to either v-&gt;spl_left or
+         * v-&gt;spl_right, and care about the counters.
+         */
+
+        if (my_choice_is_left(unionL, curl, unionR, curr))
+        {
+            if (unionL == NULL)
+                unionL = tmp_union;
+            else
+                unionL = my_union_implementation(unionL, tmp_union);
+
+            *left = real_index;
+            ++left;
+            ++(v-&gt;spl_nleft);
+        }
+        else
+        {
+            /*
+             * Same on the right
+             */
+        }
+    }
+
+    v-&gt;spl_ldatum = DataTypeGetDatum(unionL);
+    v-&gt;spl_rdatum = DataTypeGetDatum(unionR);
+    PG_RETURN_POINTER(v);
+}
+      </pre><p>
+
+      Notez que le résultat de la fonction <code class="function">picksplit</code> est
+      fourni en modifiant la structure <code class="structname">v</code> en
+      référence. La valeur de retour réelle est ignorée, bien que la
+      convention est de passer l'adresse de <code class="structname">v</code>.
+     </p><p>
+      Comme <code class="function">penalty</code>, la fonction <code class="function">picksplit</code>
+      est cruciale pour de bonnes performances de l'index. Concevoir des
+      implantations convenables des fonctions <code class="function">penalty</code> et
+      <code class="function">picksplit</code> est le challenge d'un index
+      <acronym class="acronym">GiST</acronym> performant.
+     </p></dd><dt><span class="term"><code class="function">same</code></span></dt><dd><p>
+      Renvoie true si les deux entrées de l'index sont identiques, faux sinon.
+      (Un <span class="quote">« <span class="quote">enregistrement d'index</span> »</span> est une valeur du type de
+      stockage de l'index, pas nécessairement le type original de la colonne
+      indexée.)
+     </p><p>
+      La déclaration <acronym class="acronym">SQL</acronym> de la fonction ressemble à
+      ceci :
+
+      </p><pre class="programlisting">
+CREATE OR REPLACE FUNCTION my_same(storage_type, storage_type, internal)
+RETURNS internal
+AS 'MODULE_PATHNAME'
+LANGUAGE C STRICT;
+      </pre><p>
+
+      Et le code correspondant dans le module C peut alors suivre ce
+      squelette :
+
+      </p><pre class="programlisting">
+PG_FUNCTION_INFO_V1(my_same);
+
+Datum
+my_same(PG_FUNCTION_ARGS)
+{
+    prefix_range *v1 = PG_GETARG_PREFIX_RANGE_P(0);
+    prefix_range *v2 = PG_GETARG_PREFIX_RANGE_P(1);
+    bool       *result = (bool *) PG_GETARG_POINTER(2);
+
+    *result = my_eq(v1, v2);
+    PG_RETURN_POINTER(result);
+}
+      </pre><p>
+
+      Pour des raisons historiques, la fonction <code class="function">same</code> ne
+      renvoie pas seulement un résultat booléen ; à la place, il doit
+      enregistrer le drapeau à l'emplacement indiqué par le troisième argument.
+      La valeur de retour est ignoré, bien qu'il soit par convention de passer
+      l'adresse de cet argument.
+     </p></dd><dt><span class="term"><code class="function">distance</code></span></dt><dd><p>
+      À partir d'une entrée d'index <code class="literal">p</code> et une valeur
+      recherchée <code class="literal">q</code>, cette fonction détermine la
+      <span class="quote">« <span class="quote">distance</span> »</span> entre l'entrée de l'index et la valeur
+      recherchée. Cette fonction doit être fournie si la classe d'opérateurs
+      contient des opérateurs de tri. Une requête utilisant l'opérateur de
+      tri sera implémentée en renvoyant les entrées d'index dont les valeurs
+      de <span class="quote">« <span class="quote">distance</span> »</span> sont les plus petites, donc les résultats
+      doivent être cohérents avec la sémantique de l'opérateur. Pour une
+      entrée d'index de type feuille, le résultat représente seulement la
+      distance vers l'entrée d'index. Pour un nœud de l'arbre interne, le
+      résultat doit être la plus petite distance que toute entrée enfant
+      représente.
+     </p><p>
+      La déclaration <acronym class="acronym">SQL</acronym> de la fonction doit ressembler
+      à ceci :
+
+      </p><pre class="programlisting">
+CREATE OR REPLACE FUNCTION my_distance(internal, data_type, smallint, oid, internal)
+RETURNS float8
+AS 'MODULE_PATHNAME'
+LANGUAGE C STRICT;
+      </pre><p>
+
+      Et le code correspondant dans le module C peut correspondre à ce
+      squelette :
+
+      </p><pre class="programlisting">
+PG_FUNCTION_INFO_V1(my_distance);
+
+Datum
+my_distance(PG_FUNCTION_ARGS)
+{
+    GISTENTRY  *entry = (GISTENTRY *) PG_GETARG_POINTER(0);
+    data_type  *query = PG_GETARG_DATA_TYPE_P(1);
+    StrategyNumber strategy = (StrategyNumber) PG_GETARG_UINT16(2);
+    /* Oid subtype = PG_GETARG_OID(3); */
+    /* bool *recheck = (bool *) PG_GETARG_POINTER(4); */
+    data_type  *key = DatumGetDataType(entry-&gt;key);
+    double      retval;
+
+    /*
+     * determine return value as a function of strategy, key and query.
+     */
+
+    PG_RETURN_FLOAT8(retval);
+}
+      </pre><p>
+
+      Les arguments de la fonction <code class="function">distance</code> sont
+      identiques aux arguments de la fonction <code class="function">consistent</code>.
+     </p><p>
+      Quelques approximations sont autorisées pour déterminer la distance,
+      pour que le résultat ne soit jamais plus grand que la distance réelle
+      de l'entrée. De ce fait, par exemple, une distance dans une
+      <span class="foreignphrase"><em class="foreignphrase">bounding box</em></span> est généralement suffisante
+      dans les applications géométriques. Pour un nœud d'un arbre interne, la
+      distance renvoyée ne doit pas être plus grande que la distance vers
+      tous les nœuds cibles. Si la distance renvoyée n'est pas exacte, la
+      fonction doit configurer <code class="literal">*recheck</code> à true. (Ceci
+      n'est pas nécessaire pour les nœuds de l'arbre interne ; en ce qui
+      les concerne, le calcul est supposé toujours inexact.) Dans ce cas,
+      l'exécuteur calculera la distance précise après la récupération de la
+      ligne à partir de la pile, et réordonnera les lignes si nécessaires.
+     </p><p>
+      Si la fonction distance renvoie <code class="literal">*recheck = true</code> pour
+      tout nœud feuille, le type de retour de l'opération de tri original
+      doit être <code class="type">float8</code> ou <code class="type">float4</code>, et les valeurs
+      résultats de la fonction distance doivent être comparables à ceux de
+      l'opérateur original de tri, car l'exécuteur triera en utilisant les
+      résultats de la fonction de distance et les résultats recalculés de
+      l'opérateur de tri. Dans le cas contraire, les valeurs de résultats de
+      la fonction distance peuvent être toute valeur <code class="type">float8</code>
+      finie, tant est que l'ordre relatif des valeurs résultats correspond à
+      l'ordre renvoyé par l'opérateur de tri. (l'infinité, positif comme
+      négatif, est utilisé en interne pour gérer des cas comme les valeurs
+      NULL, donc il n'est pas recommandé que les fonctions
+      <code class="function">distance</code> renvoient ces valeurs.)
+     </p></dd><dt><span class="term"><code class="function">fetch</code></span></dt><dd><p>
+      Convertit la représentation compressée de l'index pour un élément de
+      données vers le type de données original pour les parcours d'index
+      seuls. Les données renvoyées doivent être une copie exacte, sans perte
+      de la valeur indexée à l'origine.
+     </p><p>
+      La déclaration <acronym class="acronym">SQL</acronym> de la fonction doit ressembler
+      à ceci :
+
+      </p><pre class="programlisting">
+CREATE OR REPLACE FUNCTION my_fetch(internal)
+RETURNS internal
+AS 'MODULE_PATHNAME'
+LANGUAGE C STRICT;
+      </pre><p>
+
+      L'argument est un pointeur vers une structure
+      <code class="structname">GISTENTRY</code>. En entrée, son champ <code class="structfield">key</code> contient
+      une donnée non NULL compressée. La valeur de retour est une autre
+      structure <code class="structname">GISTENTRY</code> dont le champ <code class="structfield">key</code>
+      contient la même donnée que l'original, mais non compressée. Si la
+      fonction de compression de la classe d'opérateurs ne fait rien pour les
+      enregistrements feuilles, la méthode <code class="function">fetch</code> peut renvoyer l'argument
+      tel quel. Ou, si la classe d'opérateurs n'a pas de fonction de
+      compression, la méthode <code class="function">fetch</code> peut aussi être
+      omise car elle ne ferait rien de toute façon.
+     </p><p>
+      Le code correspondant dans le module C doit alors suivre ce
+      squelette :
+
+      </p><pre class="programlisting">
+PG_FUNCTION_INFO_V1(my_fetch);
+
+Datum
+my_fetch(PG_FUNCTION_ARGS)
+{
+    GISTENTRY  *entry = (GISTENTRY *) PG_GETARG_POINTER(0);
+    input_data_type *in = DatumGetPointer(entry-&gt;key);
+    fetched_data_type *fetched_data;
+    GISTENTRY  *retval;
+
+    retval = palloc(sizeof(GISTENTRY));
+    fetched_data = palloc(sizeof(fetched_data_type));
+
+    /*
+     * Convertit 'fetched_data' en un Datum du type de données original.
+     */
+
+    /* remplit *retval à partir de fetched_data. */
+    gistentryinit(*retval, PointerGetDatum(converted_datum),
+                  entry-&gt;rel, entry-&gt;page, entry-&gt;offset, FALSE);
+
+    PG_RETURN_POINTER(retval);
+}
+      </pre><p>
+     </p><p>
+      Si la méthode de compression est à perte pour les entrées feuilles, la
+      classe d'opérateurs ne supporte pas les parcours d'index seuls, et ne
+      doit pas définir une fonction <code class="function">fetch</code>.
+     </p></dd><dt><span class="term"><code class="function">options</code></span></dt><dd><p>
+      Permet la définition des paramètres visibles par l'utilisateur et contrôlant
+      le comportement des classes d'opérateurs.
+     </p><p>
+      La déclaration <acronym class="acronym">SQL</acronym> de la fonction doit ressembler à ça :
+
+      </p><pre class="programlisting">
+CREATE OR REPLACE FUNCTION my_options(internal)
+RETURNS void
+AS 'MODULE_PATHNAME'
+LANGUAGE C STRICT;
+      </pre><p>
+     </p><p>
+      La fonction est passée sous forme de pointeur à une structure
+      <code class="structname">local_relopts</code>, qui doit être nécessairement alimentée
+      avec un ensemble d'options spécifiques de classe d'opérateurs. Les options peuvent
+      être accédées par d'autres fonctions support en utilisant les macros
+      <code class="literal">PG_HAS_OPCLASS_OPTIONS()</code> et
+      <code class="literal">PG_GET_OPCLASS_OPTIONS()</code>.
+     </p><p>
+      Un exemple d'implémentation de my_options() et de l'utilisation des paramètres
+      depuis une autre fonction support est donné ci-dessous :
+
+      </p><pre class="programlisting">
+typedef enum MyEnumType
+{
+    MY_ENUM_ON,
+    MY_ENUM_OFF,
+    MY_ENUM_AUTO
+} MyEnumType;
+
+typedef struct
+{
+    int32   vl_len_;    /* varlena header (do not touch directly!) */
+    int     int_param;  /* integer parameter */
+    double  real_param; /* real parameter */
+    MyEnumType enum_param; /* enum parameter */
+    int     str_param;  /* string parameter */
+} MyOptionsStruct;
+
+/* String representation of enum values */
+static relopt_enum_elt_def myEnumValues[] =
+{
+    {"on", MY_ENUM_ON},
+    {"off", MY_ENUM_OFF},
+    {"auto", MY_ENUM_AUTO},
+    {(const char *) NULL}   /* list terminator */
+};
+
+static char *str_param_default = "default";
+
+/*
+ * Sample validator: checks that string is not longer than 8 bytes.
+ */
+static void
+validate_my_string_relopt(const char *value)
+{
+    if (strlen(value) &gt; 8)
+        ereport(ERROR,
+                (errcode(ERRCODE_INVALID_PARAMETER_VALUE),
+                 errmsg("str_param must be at most 8 bytes")));
+}
+
+/*
+ * Sample filler: switches characters to lower case.
+ */
+static Size
+fill_my_string_relopt(const char *value, void *ptr)
+{
+    char   *tmp = str_tolower(value, strlen(value), DEFAULT_COLLATION_OID);
+    int     len = strlen(tmp);
+
+    if (ptr)
+        strcpy((char *) ptr, tmp);
+
+    pfree(tmp);
+    return len + 1;
+}
+
+PG_FUNCTION_INFO_V1(my_options);
+
+Datum
+my_options(PG_FUNCTION_ARGS)
+{
+    local_relopts *relopts = (local_relopts *) PG_GETARG_POINTER(0);
+
+    init_local_reloptions(relopts, sizeof(MyOptionsStruct));
+    add_local_int_reloption(relopts, "int_param", "integer parameter",
+                            100, 0, 1000000,
+                            offsetof(MyOptionsStruct, int_param));
+    add_local_real_reloption(relopts, "real_param", "real parameter",
+                             1.0, 0.0, 1000000.0,
+                             offsetof(MyOptionsStruct, real_param));
+    add_local_enum_reloption(relopts, "enum_param", "enum parameter",
+                             myEnumValues, MY_ENUM_ON,
+                             "Valid values are: \"on\", \"off\" et \"auto\".",
+                             offsetof(MyOptionsStruct, enum_param));
+    add_local_string_reloption(relopts, "str_param", "string parameter",
+                               str_param_default,
+                               &amp;validate_my_string_relopt,
+                               &amp;fill_my_string_relopt,
+                               offsetof(MyOptionsStruct, str_param));
+
+    PG_RETURN_VOID();
+}
+
+PG_FUNCTION_INFO_V1(my_compress);
+
+Datum
+my_compress(PG_FUNCTION_ARGS)
+{
+    int     int_param = 100;
+    double  real_param = 1.0;
+    MyEnumType enum_param = MY_ENUM_ON;
+    char   *str_param = str_param_default;
+
+    /*
+     * Normally, when opclass contains 'options' method, then options are always
+     * passed to support functions.  However, if you add 'options' method to
+     * existing opclass, previously defined indexes have no options, so the
+     * check is required.
+     */
+    if (PG_HAS_OPCLASS_OPTIONS())
+    {
+        MyOptionsStruct *options = (MyOptionsStruct *) PG_GET_OPCLASS_OPTIONS();
+
+        int_param = options-&gt;int_param;
+        real_param = options-&gt;real_param;
+        enum_param = options-&gt;enum_param;
+        str_param = GET_STRING_RELOPTION(options, str_param);
+    }
+
+    /* the rest implementation of support function */
+}
+
+      </pre><p>
+     </p><p>
+      Comme la représentation de la clé dans <acronym class="acronym">GiST</acronym> est
+      flexible, elle peut dépendre des paramètres définis par l'utilisateur.
+      Voir <code class="literal">gtsvector_options()</code> pour exemple.
+     </p></dd><dt><span class="term"><code class="function">sortsupport</code></span></dt><dd><p>
+      Renvoie une fonction de comparaison pour trier lesdonnées d'une façon
+      qui préserve l'emplacement. Elle est utilisée par les commandes
+      <code class="command">CREATE INDEX</code> et <code class="command">REINDEX</code>. La
+      qualité de l'index créé dépend decomment l'ordre de tri déterminé par
+      la fonction de comparaison préserve l'emplacement des entrées.
+     </p><p>
+      La méthode <code class="function">sortsupport</code> est optionnelle. Si elle
+      n'est pas fournie, <code class="command">CREATE INDEX</code> construit l'index en
+      insérant chaque ligne dans l'arbre en utilisant les fonctions
+      <code class="function">penalty</code> et <code class="function">picksplit</code>, qui
+      sont plus lentes.
+     </p><p>
+      La déclaration <acronym class="acronym">SQL</acronym> de la fonction doit ressembler à
+      ceci :
+
+</p><pre class="programlisting">
+CREATE OR REPLACE FUNCTION my_sortsupport(internal)
+RETURNS void
+AS 'MODULE_PATHNAME'
+LANGUAGE C STRICT;
+</pre><p>
+
+      L'argument est un pointeur vers une structure
+      <code class="structname">SortSupport</code>. Au minimum, la fonction doit
+      remplir son champ de comparaison. La fonction prends trois
+      arguments : deux Datums à comparer, et un pointeur vers la
+      structure <code class="structname">SortSupport</code>. Les Datums sont les
+      deux valeurs indexées dans le format où elles sont stockées dans
+      l'index ; c'est-à-dire dans le format renvoyé par la méthode
+      <code class="function">compress</code>. L'API complète est définie dans
+      <code class="filename">src/include/utils/sortsupport.h</code>.
+     </p><p>
+      Le code correspondant dans un module C pourrait suivre ce
+      squelette :
+
+</p><pre class="programlisting">
+PG_FUNCTION_INFO_V1(my_sortsupport);
+
+static int
+my_fastcmp(Datum x, Datum y, SortSupport ssup)
+{
+  /* établir l'ordre entre x et y en calculant une valeur de tri z */
+
+  int z1 = ComputeSpatialCode(x);
+  int z2 = ComputeSpatialCode(y);
+
+  return z1 == z2 ? 0 : z1 &gt; z2 ? 1 : -1;
+}
+
+Datum
+my_sortsupport(PG_FUNCTION_ARGS)
+{
+  SortSupport ssup = (SortSupport) PG_GETARG_POINTER(0);
+
+  ssup-&gt;comparator = my_fastcmp;
+  PG_RETURN_VOID();
+}
+</pre><p>
+      </p></dd></dl></div><p>
+   Toutes les méthodes de support GiST sont habituellement appelées dans
+   des contextes mémoires à durée limitée. En fait,
+   <code class="varname">CurrentMemoryContext</code> sera réinitialisé après le traitement
+   de chaque ligne. Il n'est donc pas très important de s'inquiéter de libérer
+   avec pfree tout ce que vous avez alloué avec palloc. Néanmoins, dans certains
+   cas, une méthode de support peut avoir besoin de cacher des données à utiliser
+   lors des prochains appels. Pour cela, allouez les données à durée de vie longue
+   dans <code class="literal">fcinfo-&gt;flinfo-&gt;fn_mcxt</code> et conservez un pointeur
+   vers ces données dans <code class="literal">fcinfo-&gt;flinfo-&gt;fn_extra</code>. Ce type
+   de données va survivre pendant toute la durée de l'opération sur l'index (par
+   exemple, un seul parcours d'index GiST, une construction d'index ou l'insertion
+   d'une ligne dans un index). Faites attention à libérer avec pfree la valeur
+   précédente lors du remplacement d'une valeur <code class="literal">fn_extra</code>.
+   Dans le cas contraire, une perte mémoire s'accumulera pendant la durée de
+   l'opération.
+  </p></div>

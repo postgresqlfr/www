@@ -1,12 +1,23 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>2. Bref historique de PostgreSQL</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="intro-whatis.html" title="1. Définition de PostgreSQL" /><link rel="next" href="notation.html" title="3. Conventions" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="preface.html">Préface</a></span> » <span class="breadcrumb-node">Bref historique de <span class="productname">PostgreSQL</span></span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="intro-whatis.html" title="1. Définition de PostgreSQL">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="preface.html" title="Préface">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="notation.html" title="3. Conventions">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">1. Définition de <span class="productname">PostgreSQL</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 3. Conventions</td></tr></table></div><div class="sect1" id="HISTORY"><div class="titlepage"><div><div><h2 class="title" style="clear: both">2. Bref historique de <span class="productname">PostgreSQL</span> <a href="#HISTORY" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="history.html#HISTORY-BERKELEY">2.1. Le projet <span class="productname">POSTGRES</span> à Berkeley</a></span></dt><dt><span class="sect2"><a href="history.html#HISTORY-POSTGRES95">2.2. <span class="productname">Postgres95</span></a></span></dt><dt><span class="sect2"><a href="history.html#HISTORY-POSTGRESQL">2.3. <span class="productname">PostgreSQL</span></a></span></dt></dl></div><a id="id-1.3.5.2" class="indexterm"></a><p>
+---
+title: "2. Bref historique de PostgreSQL"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="preface.html">Préface</a></span> » <span class="breadcrumb-node">Bref historique de <span class="productname">PostgreSQL</span></span><div class="supported-versions">Supported Versions: <a href="../18/history.html">18</a> / <a href="../17/history.html">17</a> / <strong>16</strong> / <a href="../15/history.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="intro-whatis.html" title="1. Définition de PostgreSQL">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="preface.html" title="Préface">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="notation.html" title="3. Conventions">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">1. Définition de <span class="productname">PostgreSQL</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 3. Conventions</td></tr></table></div></div>
+
+## 2\. Bref historique de <span class="productname">PostgreSQL</span> { id="HISTORY" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="history.html#HISTORY-BERKELEY">2.1. Le projet <span class="productname">POSTGRES</span> à Berkeley</a></span></dt><dt><span class="sect2"><a href="history.html#HISTORY-POSTGRES95">2.2. <span class="productname">Postgres95</span></a></span></dt><dt><span class="sect2"><a href="history.html#HISTORY-POSTGRESQL">2.3. <span class="productname">PostgreSQL</span></a></span></dt></dl></div><a id="id-1.3.5.2" class="indexterm"></a><p>
   Le système de bases de données relationnelles objet
   <span class="productname">PostgreSQL</span> est issu de
   <span class="productname">POSTGRES</span>, programme écrit à l'Université de
   Californie à Berkeley. Après plus d'une vingtaine d'années de développement,
   <span class="productname">PostgreSQL</span> annonce être devenu la base de données
   libre de référence.
- </p><div class="sect2" id="HISTORY-BERKELEY"><div class="titlepage"><div><div><h3 class="title">2.1. Le projet <span class="productname">POSTGRES</span> à Berkeley <a href="#HISTORY-BERKELEY" class="id_link">#</a></h3></div></div></div><p>
+ </p></div>
+
+### 2\.1\. Le projet <span class="productname">POSTGRES</span> à Berkeley { id="HISTORY-BERKELEY" }
+
+<div class="pgContent"><p>
    Le projet <span class="productname">POSTGRES</span>, mené par le professeur
    Michael Stonebraker, était sponsorisé par le <acronym class="acronym">DARPA</acronym>
    (acronyme de <span class="foreignphrase"><em class="foreignphrase">Defense Advanced Research Projects
@@ -51,7 +62,11 @@
    recherche en bases de données. Dans un souci de réduction du travail de
    support, le projet <span class="productname">POSTGRES</span> de Berkeley se
    termina officiellement avec la version 4.2.
-  </p></div><div class="sect2" id="HISTORY-POSTGRES95"><div class="titlepage"><div><div><h3 class="title">2.2. <span class="productname">Postgres95</span> <a href="#HISTORY-POSTGRES95" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 2\.2\. <span class="productname">Postgres95</span> { id="HISTORY-POSTGRES95" }
+
+<div class="pgContent"><p>
    En 1994, Andrew Yu et Jolly Chen ajoutèrent un interpréteur de langage SQL à
    <span class="productname">POSTGRES</span>. Sous le nouveau nom de
    <span class="productname">Postgres95</span>, le projet fut publié sur le Web comme
@@ -104,7 +119,11 @@
       un <span class="productname">GCC</span> sans correctif (l'alignement des
       doubles est corrigé).
      </p></li></ul></div><p>
-  </p></div><div class="sect2" id="HISTORY-POSTGRESQL"><div class="titlepage"><div><div><h3 class="title">2.3. <span class="productname">PostgreSQL</span> <a href="#HISTORY-POSTGRESQL" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 2\.3\. <span class="productname">PostgreSQL</span> { id="HISTORY-POSTGRESQL" }
+
+<div class="pgContent"><p>
    En 1996, le nom <span class="quote">« <span class="quote">Postgres95</span> »</span> commence à mal vieillir. Le nom
    choisi, <span class="productname">PostgreSQL</span>, souligne le lien entre
    <span class="productname">POSTGRES</span> et les versions suivantes qui intègrent
@@ -124,4 +143,4 @@
   </p><p>
    L'historique de <span class="productname">PostgreSQL</span> à partir de ce moment
    est disponible dans l'<a class="xref" href="release.html" title="Annexe E. Notes de version">Annexe E</a>.
-  </p></div></div></div></body></html>
+  </p></div>

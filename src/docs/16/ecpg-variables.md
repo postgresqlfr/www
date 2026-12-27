@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>36.4. Utiliser des Variables Hôtes</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="ecpg-commands.html" title="36.3. Exécuter des Commandes SQL" /><link rel="next" href="ecpg-dynamic.html" title="36.5. SQL Dynamique" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="ecpg.html"><span class="application">ECPG</span>  --  <acronym class="acronym">SQL</acronym> embarqué en C</a></span> » <span class="breadcrumb-node">Utiliser des Variables Hôtes</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ecpg-commands.html" title="36.3. Exécuter des Commandes SQL">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="ecpg.html" title="Chapitre 36. ECPG  --  SQL embarqué en C">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="ecpg-dynamic.html" title="36.5. SQL Dynamique">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">36.3. Exécuter des Commandes SQL </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 36.5. SQL Dynamique</td></tr></table></div><div class="sect1" id="ECPG-VARIABLES"><div class="titlepage"><div><div><h2 class="title" style="clear: both">36.4. Utiliser des Variables Hôtes <a href="#ECPG-VARIABLES" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="ecpg-variables.html#ECPG-VARIABLES-OVERVIEW">36.4.1. Aperçu</a></span></dt><dt><span class="sect2"><a href="ecpg-variables.html#ECPG-DECLARE-SECTIONS">36.4.2. Sections Declare</a></span></dt><dt><span class="sect2"><a href="ecpg-variables.html#ECPG-RETRIEVING">36.4.3. Récupérer des Résultats de Requêtes</a></span></dt><dt><span class="sect2"><a href="ecpg-variables.html#ECPG-VARIABLES-TYPE-MAPPING">36.4.4. Correspondance de Type</a></span></dt><dt><span class="sect2"><a href="ecpg-variables.html#ECPG-VARIABLES-NONPRIMITIVE-SQL">36.4.5. Manipuler des Types de Données SQL Non-Primitives</a></span></dt><dt><span class="sect2"><a href="ecpg-variables.html#ECPG-INDICATORS">36.4.6. Indicateurs</a></span></dt></dl></div><p>
+---
+title: "36.4. Utiliser des Variables Hôtes"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="ecpg.html"><span class="application">ECPG</span>  --  <acronym class="acronym">SQL</acronym> embarqué en C</a></span> » <span class="breadcrumb-node">Utiliser des Variables Hôtes</span><div class="supported-versions">Supported Versions: <a href="../18/ecpg-variables.html">18</a> / <a href="../17/ecpg-variables.html">17</a> / <strong>16</strong> / <a href="../15/ecpg-variables.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ecpg-commands.html" title="36.3. Exécuter des Commandes SQL">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="ecpg.html" title="Chapitre 36. ECPG  --  SQL embarqué en C">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="ecpg-dynamic.html" title="36.5. SQL Dynamique">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">36.3. Exécuter des Commandes SQL </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 36.5. SQL Dynamique</td></tr></table></div></div>
+
+## 36\.4\. Utiliser des Variables Hôtes { id="ECPG-VARIABLES" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="ecpg-variables.html#ECPG-VARIABLES-OVERVIEW">36.4.1. Aperçu</a></span></dt><dt><span class="sect2"><a href="ecpg-variables.html#ECPG-DECLARE-SECTIONS">36.4.2. Sections Declare</a></span></dt><dt><span class="sect2"><a href="ecpg-variables.html#ECPG-RETRIEVING">36.4.3. Récupérer des Résultats de Requêtes</a></span></dt><dt><span class="sect2"><a href="ecpg-variables.html#ECPG-VARIABLES-TYPE-MAPPING">36.4.4. Correspondance de Type</a></span></dt><dt><span class="sect2"><a href="ecpg-variables.html#ECPG-VARIABLES-NONPRIMITIVE-SQL">36.4.5. Manipuler des Types de Données SQL Non-Primitives</a></span></dt><dt><span class="sect2"><a href="ecpg-variables.html#ECPG-INDICATORS">36.4.6. Indicateurs</a></span></dt></dl></div><p>
    Dans <a class="xref" href="ecpg-commands.html" title="36.3. Exécuter des Commandes SQL">Section 36.3</a> vous avez vu comment exécuter
    des ordres SQL dans un programme SQL embarqué. Certains de ces ordres
    n'ont utilisé que des valeurs constantes et ne fournissaient pas
@@ -17,7 +24,11 @@
    Une autre façon d'échanger des valeurs entre les serveurs PostgreSQL
    et les applications ECPG est l'utilisation de descripteurs SQL, décrits
    dans <a class="xref" href="ecpg-descriptors.html" title="36.7. Utiliser les Zones de Descripteur">Section 36.7</a>.
-  </p><div class="sect2" id="ECPG-VARIABLES-OVERVIEW"><div class="titlepage"><div><div><h3 class="title">36.4.1. Aperçu <a href="#ECPG-VARIABLES-OVERVIEW" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 36\.4\.1\. Aperçu { id="ECPG-VARIABLES-OVERVIEW" }
+
+<div class="pgContent"><p>
     Passer des données entre le programme en C et les ordres SQL est
     particulièrement simple en SQL embarqué. Plutôt que d'avoir
     un programme qui donne des données dans un ordre SQL, ce qui
@@ -34,7 +45,11 @@ EXEC SQL INSERT INTO unetable VALUES (:v1, 'foo', :v2);
    </p><p>
     Cette façon d'insérer des variables C dans des ordres SQL fonctionne
     partout où une expression de valeur est attendue dans un ordre SQL.
-   </p></div><div class="sect2" id="ECPG-DECLARE-SECTIONS"><div class="titlepage"><div><div><h3 class="title">36.4.2. Sections Declare <a href="#ECPG-DECLARE-SECTIONS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 36\.4\.2\. Sections Declare { id="ECPG-DECLARE-SECTIONS" }
+
+<div class="pgContent"><p>
     Pour passer des données du programme à la base, par exemple comme
     paramètres d'une requête, ou pour passer des données de la base vers
     le programme, les variables C qui sont prévues pour contenir ces données
@@ -75,7 +90,11 @@ EXEC SQL int i = 4;
     La définition d'une structure ou d'un union doit aussi être présente
     dans une section <code class="literal">DECLARE</code>. Sinon, le préprocesseur ne
     peut pas traiter ces types, puisuq'il n'en connait pas la définition.
-   </p></div><div class="sect2" id="ECPG-RETRIEVING"><div class="titlepage"><div><div><h3 class="title">36.4.3. Récupérer des Résultats de Requêtes <a href="#ECPG-RETRIEVING" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 36\.4\.3\. Récupérer des Résultats de Requêtes { id="ECPG-RETRIEVING" }
+
+<div class="pgContent"><p>
     Maintenant, vous devriez être capable de passer des données générées
     par votre programme dans une commande SQL. Mais comment récupérer les
     résultats d'une requête ?
@@ -130,7 +149,11 @@ do
     </pre><p>
     Ici, la clause <code class="literal">INTO</code> apparaît après toutes les
     clauses normales.
-   </p></div><div class="sect2" id="ECPG-VARIABLES-TYPE-MAPPING"><div class="titlepage"><div><div><h3 class="title">36.4.4. Correspondance de Type <a href="#ECPG-VARIABLES-TYPE-MAPPING" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 36\.4\.4\. Correspondance de Type { id="ECPG-VARIABLES-TYPE-MAPPING" }
+
+<div class="pgContent"><p>
     Quand les applications ECPG échangent des valeurs entre le
     serveur PostgreSQL et l'application C, comme quand elles
     récupèrent des résultats de requête venant du serveur, ou
@@ -152,7 +175,11 @@ do
     voulez envoyer ou recevoir une valeur d'un type PostgreSQL donné,
     vous devriez déclarer une variable C du type C correspondant dans la
     section declare.
-   </p><div class="table" id="ECPG-DATATYPE-HOSTVARS-TABLE"><p class="title"><strong>Tableau 36.1. Correspondance Entre les Types PostgreSQL et les Types de Variables C</strong></p><div class="table-contents"><table class="table" summary="Correspondance Entre les Types PostgreSQL et les Types de Variables C" border="1"><colgroup><col /><col /></colgroup><thead><tr><th>type de données PostgreSQL</th><th>type de variable hôte</th></tr></thead><tbody><tr><td><code class="type">smallint</code></td><td><code class="type">short</code></td></tr><tr><td><code class="type">integer</code></td><td><code class="type">int</code></td></tr><tr><td><code class="type">bigint</code></td><td><code class="type">long long int</code></td></tr><tr><td><code class="type">decimal</code></td><td><code class="type">decimal</code><a href="#ftn.ECPG-DATATYPE-TABLE-FN1" class="footnote"><sup class="footnote" id="ECPG-DATATYPE-TABLE-FN1">[a]</sup></a></td></tr><tr><td><code class="type">numeric</code></td><td><code class="type">numeric</code><a href="#ftn.ECPG-DATATYPE-TABLE-FN2" class="footnote"><sup class="footnote" id="ECPG-DATATYPE-TABLE-FN2">[b]</sup></a></td></tr><tr><td><code class="type">real</code></td><td><code class="type">float</code></td></tr><tr><td><code class="type">double precision</code></td><td><code class="type">double</code></td></tr><tr><td><code class="type">smallserial</code></td><td><code class="type">short</code></td></tr><tr><td><code class="type">serial</code></td><td><code class="type">int</code></td></tr><tr><td><code class="type">bigserial</code></td><td><code class="type">long long int</code></td></tr><tr><td><code class="type">oid</code></td><td><code class="type">unsigned int</code></td></tr><tr><td><code class="type">character(<em class="replaceable"><code>n</code></em>)</code>, <code class="type">varchar(<em class="replaceable"><code>n</code></em>)</code>, <code class="type">text</code></td><td><code class="type">char[<em class="replaceable"><code>n</code></em>+1]</code>, <code class="type">VARCHAR[<em class="replaceable"><code>n</code></em>+1]</code></td></tr><tr><td><code class="type">name</code></td><td><code class="type">char[NAMEDATALEN]</code></td></tr><tr><td><code class="type">timestamp</code></td><td><code class="type">timestamp</code><a href="#ftn.ECPG-DATATYPE-TABLE-FN3" class="footnote"><sup class="footnote" id="ECPG-DATATYPE-TABLE-FN3">[c]</sup></a></td></tr><tr><td><code class="type">interval</code></td><td><code class="type">interval</code><a href="#ftn.ECPG-DATATYPE-TABLE-FN4" class="footnote"><sup class="footnote" id="ECPG-DATATYPE-TABLE-FN4">[d]</sup></a></td></tr><tr><td><code class="type">date</code></td><td><code class="type">date</code><a href="#ftn.ECPG-DATATYPE-TABLE-FN5" class="footnote"><sup class="footnote" id="ECPG-DATATYPE-TABLE-FN5">[e]</sup></a></td></tr><tr><td><code class="type">boolean</code></td><td><code class="type">bool</code><a href="#ftn.id-1.7.5.10.7.5.2.2.17.2.2" class="footnote"><sup class="footnote" id="id-1.7.5.10.7.5.2.2.17.2.2">[f]</sup></a></td></tr><tr><td><code class="type">bytea</code></td><td><code class="type">char *</code>, <code class="type">bytea[<em class="replaceable"><code>n</code></em>]</code></td></tr></tbody><tbody class="footnotes"><tr><td colspan="2"><div id="ftn.ECPG-DATATYPE-TABLE-FN1" class="footnote"><p><a href="#ECPG-DATATYPE-TABLE-FN1" class="para"><sup class="para">[a] </sup></a>Ce type ne peut être accédé qu'à travers des fonctions spéciales de librairie. Voyez <a class="xref" href="ecpg-variables.html#ECPG-SPECIAL-TYPES" title="36.4.4.2. Accéder à des Types de Données Spéciaux">Section 36.4.4.2</a>.</p></div><div id="ftn.ECPG-DATATYPE-TABLE-FN2" class="footnote"><p><a href="#ECPG-DATATYPE-TABLE-FN2" class="para"><sup class="para">[b] </sup></a>Ce type ne peut être accédé qu'à travers des fonctions spéciales de librairie. Voyez <a class="xref" href="ecpg-variables.html#ECPG-SPECIAL-TYPES" title="36.4.4.2. Accéder à des Types de Données Spéciaux">Section 36.4.4.2</a>.</p></div><div id="ftn.ECPG-DATATYPE-TABLE-FN3" class="footnote"><p><a href="#ECPG-DATATYPE-TABLE-FN3" class="para"><sup class="para">[c] </sup></a>Ce type ne peut être accédé qu'à travers des fonctions spéciales de librairie. Voyez <a class="xref" href="ecpg-variables.html#ECPG-SPECIAL-TYPES" title="36.4.4.2. Accéder à des Types de Données Spéciaux">Section 36.4.4.2</a>.</p></div><div id="ftn.ECPG-DATATYPE-TABLE-FN4" class="footnote"><p><a href="#ECPG-DATATYPE-TABLE-FN4" class="para"><sup class="para">[d] </sup></a>Ce type ne peut être accédé qu'à travers des fonctions spéciales de librairie. Voyez <a class="xref" href="ecpg-variables.html#ECPG-SPECIAL-TYPES" title="36.4.4.2. Accéder à des Types de Données Spéciaux">Section 36.4.4.2</a>.</p></div><div id="ftn.ECPG-DATATYPE-TABLE-FN5" class="footnote"><p><a href="#ECPG-DATATYPE-TABLE-FN5" class="para"><sup class="para">[e] </sup></a>Ce type ne peut être accédé qu'à travers des fonctions spéciales de librairie. Voyez <a class="xref" href="ecpg-variables.html#ECPG-SPECIAL-TYPES" title="36.4.4.2. Accéder à des Types de Données Spéciaux">Section 36.4.4.2</a>.</p></div><div id="ftn.id-1.7.5.10.7.5.2.2.17.2.2" class="footnote"><p><a href="#id-1.7.5.10.7.5.2.2.17.2.2" class="para"><sup class="para">[f] </sup></a>déclaré dans <code class="filename">ecpglib.h</code> si non natif</p></div></td></tr></tbody></table></div></div><br class="table-break" /><div class="sect3" id="ECPG-CHAR"><div class="titlepage"><div><div><h4 class="title">36.4.4.1. Manipuler des Chaînes de Caractères <a href="#ECPG-CHAR" class="id_link">#</a></h4></div></div></div><p>
+   </p><div class="table" id="ECPG-DATATYPE-HOSTVARS-TABLE"><p class="title"><strong>Tableau 36.1. Correspondance Entre les Types PostgreSQL et les Types de Variables C</strong></p><div class="table-contents"><table class="table" summary="Correspondance Entre les Types PostgreSQL et les Types de Variables C" border="1"><colgroup><col /><col /></colgroup><thead><tr><th>type de données PostgreSQL</th><th>type de variable hôte</th></tr></thead><tbody><tr><td><code class="type">smallint</code></td><td><code class="type">short</code></td></tr><tr><td><code class="type">integer</code></td><td><code class="type">int</code></td></tr><tr><td><code class="type">bigint</code></td><td><code class="type">long long int</code></td></tr><tr><td><code class="type">decimal</code></td><td><code class="type">decimal</code><a href="#ftn.ECPG-DATATYPE-TABLE-FN1" class="footnote"><sup class="footnote" id="ECPG-DATATYPE-TABLE-FN1">[a]</sup></a></td></tr><tr><td><code class="type">numeric</code></td><td><code class="type">numeric</code><a href="#ftn.ECPG-DATATYPE-TABLE-FN2" class="footnote"><sup class="footnote" id="ECPG-DATATYPE-TABLE-FN2">[b]</sup></a></td></tr><tr><td><code class="type">real</code></td><td><code class="type">float</code></td></tr><tr><td><code class="type">double precision</code></td><td><code class="type">double</code></td></tr><tr><td><code class="type">smallserial</code></td><td><code class="type">short</code></td></tr><tr><td><code class="type">serial</code></td><td><code class="type">int</code></td></tr><tr><td><code class="type">bigserial</code></td><td><code class="type">long long int</code></td></tr><tr><td><code class="type">oid</code></td><td><code class="type">unsigned int</code></td></tr><tr><td><code class="type">character(<em class="replaceable"><code>n</code></em>)</code>, <code class="type">varchar(<em class="replaceable"><code>n</code></em>)</code>, <code class="type">text</code></td><td><code class="type">char[<em class="replaceable"><code>n</code></em>+1]</code>, <code class="type">VARCHAR[<em class="replaceable"><code>n</code></em>+1]</code></td></tr><tr><td><code class="type">name</code></td><td><code class="type">char[NAMEDATALEN]</code></td></tr><tr><td><code class="type">timestamp</code></td><td><code class="type">timestamp</code><a href="#ftn.ECPG-DATATYPE-TABLE-FN3" class="footnote"><sup class="footnote" id="ECPG-DATATYPE-TABLE-FN3">[c]</sup></a></td></tr><tr><td><code class="type">interval</code></td><td><code class="type">interval</code><a href="#ftn.ECPG-DATATYPE-TABLE-FN4" class="footnote"><sup class="footnote" id="ECPG-DATATYPE-TABLE-FN4">[d]</sup></a></td></tr><tr><td><code class="type">date</code></td><td><code class="type">date</code><a href="#ftn.ECPG-DATATYPE-TABLE-FN5" class="footnote"><sup class="footnote" id="ECPG-DATATYPE-TABLE-FN5">[e]</sup></a></td></tr><tr><td><code class="type">boolean</code></td><td><code class="type">bool</code><a href="#ftn.id-1.7.5.10.7.5.2.2.17.2.2" class="footnote"><sup class="footnote" id="id-1.7.5.10.7.5.2.2.17.2.2">[f]</sup></a></td></tr><tr><td><code class="type">bytea</code></td><td><code class="type">char *</code>, <code class="type">bytea[<em class="replaceable"><code>n</code></em>]</code></td></tr></tbody><tbody class="footnotes"><tr><td colspan="2"><div id="ftn.ECPG-DATATYPE-TABLE-FN1" class="footnote"><p><a href="#ECPG-DATATYPE-TABLE-FN1" class="para"><sup class="para">[a] </sup></a>Ce type ne peut être accédé qu'à travers des fonctions spéciales de librairie. Voyez <a class="xref" href="ecpg-variables.html#ECPG-SPECIAL-TYPES" title="36.4.4.2. Accéder à des Types de Données Spéciaux">Section 36.4.4.2</a>.</p></div><div id="ftn.ECPG-DATATYPE-TABLE-FN2" class="footnote"><p><a href="#ECPG-DATATYPE-TABLE-FN2" class="para"><sup class="para">[b] </sup></a>Ce type ne peut être accédé qu'à travers des fonctions spéciales de librairie. Voyez <a class="xref" href="ecpg-variables.html#ECPG-SPECIAL-TYPES" title="36.4.4.2. Accéder à des Types de Données Spéciaux">Section 36.4.4.2</a>.</p></div><div id="ftn.ECPG-DATATYPE-TABLE-FN3" class="footnote"><p><a href="#ECPG-DATATYPE-TABLE-FN3" class="para"><sup class="para">[c] </sup></a>Ce type ne peut être accédé qu'à travers des fonctions spéciales de librairie. Voyez <a class="xref" href="ecpg-variables.html#ECPG-SPECIAL-TYPES" title="36.4.4.2. Accéder à des Types de Données Spéciaux">Section 36.4.4.2</a>.</p></div><div id="ftn.ECPG-DATATYPE-TABLE-FN4" class="footnote"><p><a href="#ECPG-DATATYPE-TABLE-FN4" class="para"><sup class="para">[d] </sup></a>Ce type ne peut être accédé qu'à travers des fonctions spéciales de librairie. Voyez <a class="xref" href="ecpg-variables.html#ECPG-SPECIAL-TYPES" title="36.4.4.2. Accéder à des Types de Données Spéciaux">Section 36.4.4.2</a>.</p></div><div id="ftn.ECPG-DATATYPE-TABLE-FN5" class="footnote"><p><a href="#ECPG-DATATYPE-TABLE-FN5" class="para"><sup class="para">[e] </sup></a>Ce type ne peut être accédé qu'à travers des fonctions spéciales de librairie. Voyez <a class="xref" href="ecpg-variables.html#ECPG-SPECIAL-TYPES" title="36.4.4.2. Accéder à des Types de Données Spéciaux">Section 36.4.4.2</a>.</p></div><div id="ftn.id-1.7.5.10.7.5.2.2.17.2.2" class="footnote"><p><a href="#id-1.7.5.10.7.5.2.2.17.2.2" class="para"><sup class="para">[f] </sup></a>déclaré dans <code class="filename">ecpglib.h</code> si non natif</p></div></td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+#### 36\.4\.4\.1\. Manipuler des Chaînes de Caractères { id="ECPG-CHAR" }
+
+<div class="pgContent"><p>
      Pour manipuler des types chaînes de caractères SQL, comme
      <code class="type">varchar</code> et <code class="type">text</code>, il y a deux façons de
      déclarer les variables hôtes.
@@ -196,7 +223,11 @@ struct varchar_var { int len; char arr[180]; } var;
      Les variables hôtes <code class="type">char</code> et <code class="type">VARCHAR</code> peuvent
      aussi contenir des valeurs d'autres types SQL, qui seront stockés
      dans leur forme chaîne.
-    </p></div><div class="sect3" id="ECPG-SPECIAL-TYPES"><div class="titlepage"><div><div><h4 class="title">36.4.4.2. Accéder à des Types de Données Spéciaux <a href="#ECPG-SPECIAL-TYPES" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 36\.4\.4\.2\. Accéder à des Types de Données Spéciaux { id="ECPG-SPECIAL-TYPES" }
+
+<div class="pgContent"><p>
      ECPG contient des types spéciaux qui vous aident  interagir facilement
      avec des types de données spéciaux du serveur PostgreSQL. En particulier,
      sont supportés les types <code class="type">numeric</code>, <code class="type">decimal</code>,
@@ -215,7 +246,11 @@ struct varchar_var { int len; char arr[180]; } var;
      Les sous-sections suivantes décrivent ces types de données spéciaux.
      Pour plus de détails à propos des fonctions de librairie pgtype, voyez
      <a class="xref" href="ecpg-pgtypes.html" title="36.6. Librairie pgtypes">Section 36.6</a>.
-    </p><div class="sect4" id="ECPG-SPECIAL-TYPES-TIMESTAMP-DATE"><div class="titlepage"><div><div><h5 class="title">36.4.4.2.1. timestamp, date <a href="#ECPG-SPECIAL-TYPES-TIMESTAMP-DATE" class="id_link">#</a></h5></div></div></div><p>
+    </p></div>
+
+##### 36\.4\.4\.2\.1\. timestamp, date { id="ECPG-SPECIAL-TYPES-TIMESTAMP-DATE" }
+
+<div class="pgContent"><p>
       Voici une méthode pour manipuler des variables <code class="type">timestamp</code>
       dans l'application hôte ECPG.
      </p><p>
@@ -253,7 +288,11 @@ ts = 2010-06-27 18:03:56.949343
       sa forme texte en utilisant la fonction <code class="function">PGTYPESdate_to_asc()</code>.
       Pour plus de détails sur les fonctions de la librairie pgtypes,
       voyez <a class="xref" href="ecpg-pgtypes.html" title="36.6. Librairie pgtypes">Section 36.6</a>.
-     </p></div><div class="sect4" id="ECPG-TYPE-INTERVAL"><div class="titlepage"><div><div><h5 class="title">36.4.4.2.2. interval <a href="#ECPG-TYPE-INTERVAL" class="id_link">#</a></h5></div></div></div><p>
+     </p></div>
+
+##### 36\.4\.4\.2\.2\. interval { id="ECPG-TYPE-INTERVAL" }
+
+<div class="pgContent"><p>
       La manipulation du type <code class="type">interval</code> est aussi similaire
       aux types <code class="type">timestamp</code> et <code class="type">date</code>. Il est nécessaire,
       par contre, d'allouer de la mémoire pour une valeur de type
@@ -286,7 +325,11 @@ EXEC SQL END DECLARE SECTION;
     return 0;
 }
       </pre><p>
-     </p></div><div class="sect4" id="ECPG-TYPE-NUMERIC-DECIMAL"><div class="titlepage"><div><div><h5 class="title">36.4.4.2.3. numeric, decimal <a href="#ECPG-TYPE-NUMERIC-DECIMAL" class="id_link">#</a></h5></div></div></div><p>
+     </p></div>
+
+##### 36\.4\.4\.2\.3\. numeric, decimal { id="ECPG-TYPE-NUMERIC-DECIMAL" }
+
+<div class="pgContent"><p>
       La manipulation des types <code class="type">numeric</code> et
       <code class="type">decimal</code> est similaire au type <code class="type">interval</code>:
       elle requiert de définir d'un pointeur, d'allouer de la mémoire
@@ -346,7 +389,11 @@ EXEC SQL END DECLARE SECTION;
     return 0;
 }
       </pre><p>
-     </p></div><div class="sect4" id="ECPG-SPECIAL-TYPES-BYTEA"><div class="titlepage"><div><div><h5 class="title">36.4.4.2.4. bytea <a href="#ECPG-SPECIAL-TYPES-BYTEA" class="id_link">#</a></h5></div></div></div><p>
+     </p></div>
+
+##### 36\.4\.4\.2\.4\. bytea { id="ECPG-SPECIAL-TYPES-BYTEA" }
+
+<div class="pgContent"><p>
       La gestion du type <code class="type">bytea</code> est aussi similaire au type
       <code class="type">VARCHAR</code>. La définition d'un tableau de type
       <code class="type">bytea</code> est convertie en une structure nommée pour chaque
@@ -366,10 +413,18 @@ struct bytea_var { int len; char arr[180]; } var;
        Une variable <code class="type">bytea</code> peut être utilisé uniquement quand
        <a class="xref" href="runtime-config-client.html#GUC-BYTEA-OUTPUT">bytea_output</a> est configuré à
        <code class="literal">hex</code>.
-      </p></div></div></div><div class="sect3" id="ECPG-VARIABLES-NONPRIMITIVE-C"><div class="titlepage"><div><div><h4 class="title">36.4.4.3. Variables Hôtes avec des Types Non-Primitifs <a href="#ECPG-VARIABLES-NONPRIMITIVE-C" class="id_link">#</a></h4></div></div></div><p>
+      </p></div></div>
+
+#### 36\.4\.4\.3\. Variables Hôtes avec des Types Non\-Primitifs { id="ECPG-VARIABLES-NONPRIMITIVE-C" }
+
+<div class="pgContent"><p>
      Vous pouvez aussi utiliser des tableaux, typedefs, structs et pointeurs
      comme variables hôtes.
-    </p><div class="sect4" id="ECPG-VARIABLES-ARRAYS"><div class="titlepage"><div><div><h5 class="title">36.4.4.3.1. Arrays <a href="#ECPG-VARIABLES-ARRAYS" class="id_link">#</a></h5></div></div></div><p>
+    </p></div>
+
+##### 36\.4\.4\.3\.1\. Arrays { id="ECPG-VARIABLES-ARRAYS" }
+
+<div class="pgContent"><p>
       Il y a deux cas d'utilisations pour des tableaux comme variables hôtes.
       Le premier est une façon de stocker des chaînes de texte dans des
       <code class="type">char[]</code> ou <code class="type">VARCHAR[]</code>, comme expliqué
@@ -425,7 +480,11 @@ oid=0, dbname=
 oid=0, dbname=
 oid=0, dbname=
       </pre><p>
-     </p></div><div class="sect4" id="ECPG-VARIABLES-STRUCT"><div class="titlepage"><div><div><h5 class="title">36.4.4.3.2. Structures <a href="#ECPG-VARIABLES-STRUCT" class="id_link">#</a></h5></div></div></div><p>
+     </p></div>
+
+##### 36\.4\.4\.3\.2\. Structures { id="ECPG-VARIABLES-STRUCT" }
+
+<div class="pgContent"><p>
       Une structure dont les noms des membres correspondent aux noms de
       colonnes du résultat d'une requête peut être utilisée pour récupérer
       plusieurs colonnes d'un coup. La structure permet de gérer plusieurs
@@ -517,7 +576,11 @@ EXEC SQL END DECLARE SECTION;
 
     EXEC SQL CLOSE cur1;
       </pre><p>
-     </p></div><div class="sect4" id="ECPG-VARIABLES-NONPRIMITIVE-C-TYPEDEFS"><div class="titlepage"><div><div><h5 class="title">36.4.4.3.3. Typedefs <a href="#ECPG-VARIABLES-NONPRIMITIVE-C-TYPEDEFS" class="id_link">#</a></h5></div></div></div><a id="id-1.7.5.10.7.8.5.2" class="indexterm"></a><p>
+     </p></div>
+
+##### 36\.4\.4\.3\.3\. Typedefs { id="ECPG-VARIABLES-NONPRIMITIVE-C-TYPEDEFS" }
+
+<div class="pgContent"><a id="id-1.7.5.10.7.8.5.2" class="indexterm"></a><p>
       Utilisez le mot clé <code class="literal">typedef</code> pour faire correspondre de
       nouveaux types aux types existants.
       </p><pre class="programlisting">
@@ -560,7 +623,11 @@ EXEC SQL START TRANSACTION;
        comportement devrait moins poser de problèmes quand une application
        ECPG existante est recompilée pour une nouvelle version de
        <span class="productname">PostgreSQL</span> avec de nouveaux mots-clés.
-      </p></div></div><div class="sect4" id="ECPG-VARIABLES-NONPRIMITIVE-C-POINTERS"><div class="titlepage"><div><div><h5 class="title">36.4.4.3.4. Pointeurs <a href="#ECPG-VARIABLES-NONPRIMITIVE-C-POINTERS" class="id_link">#</a></h5></div></div></div><p>
+      </p></div></div>
+
+##### 36\.4\.4\.3\.4\. Pointeurs { id="ECPG-VARIABLES-NONPRIMITIVE-C-POINTERS" }
+
+<div class="pgContent"><p>
       Vous pouvez déclarer des pointeurs vers les types les plus communs.
       Notez toutefois que vous ne pouvez pas utiliser des pointeurs comme
       variables cibles de requêtes sans auto-allocation. Voyez
@@ -573,13 +640,21 @@ EXEC SQL BEGIN DECLARE SECTION;
     char **charp;
 EXEC SQL END DECLARE SECTION;
       </pre><p>
-     </p></div></div></div><div class="sect2" id="ECPG-VARIABLES-NONPRIMITIVE-SQL"><div class="titlepage"><div><div><h3 class="title">36.4.5. Manipuler des Types de Données SQL Non-Primitives <a href="#ECPG-VARIABLES-NONPRIMITIVE-SQL" class="id_link">#</a></h3></div></div></div><p>
+     </p></div>
+
+### 36\.4\.5\. Manipuler des Types de Données SQL Non\-Primitives { id="ECPG-VARIABLES-NONPRIMITIVE-SQL" }
+
+<div class="pgContent"><p>
     Cette section contient des informations sur comment manipuler des
     types non-scalaires et des types de données définies au niveau SQL par
     l'utilisateur dans des applications ECPG. Notez que c'est distinct de
     la manipulation des variables hôtes des types non-primitifs, décrits
     dans la section précédente.
-   </p><div class="sect3" id="ECPG-VARIABLES-NONPRIMITIVE-SQL-ARRAYS"><div class="titlepage"><div><div><h4 class="title">36.4.5.1. Tableaux <a href="#ECPG-VARIABLES-NONPRIMITIVE-SQL-ARRAYS" class="id_link">#</a></h4></div></div></div><p>
+   </p></div>
+
+#### 36\.4\.5\.1\. Tableaux { id="ECPG-VARIABLES-NONPRIMITIVE-SQL-ARRAYS" }
+
+<div class="pgContent"><p>
      Les tableaux SQL multi-dimensionnels ne sont pas directement supportés
      dans ECPG. Les tableaux SQL à une dimension peuvent être placés dans des
      variables hôtes de type tableau C et vice-versa. Néanmoins, lors de la
@@ -687,7 +762,11 @@ while (1)
      cela implique que le tableau ne peut pas être accédé naturellement
      comme un tableau dans le programme hôte (sans traitement supplémentaire
      qui transforme la représentation texte).
-    </p></div><div class="sect3" id="ECPG-VARIABLES-NONPRIMITIVE-SQL-COMPOSITE"><div class="titlepage"><div><div><h4 class="title">36.4.5.2. Types Composite <a href="#ECPG-VARIABLES-NONPRIMITIVE-SQL-COMPOSITE" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 36\.4\.5\.2\. Types Composite { id="ECPG-VARIABLES-NONPRIMITIVE-SQL-COMPOSITE" }
+
+<div class="pgContent"><p>
      Les types composite ne sont pas directement supportés dans ECPG, mais un contournement simple
      est possible.
      Les contournements disponibles sont similaires à ceux décrits pour les tableaux
@@ -792,7 +871,11 @@ while (1)
      dans des variables hôtes de type <code class="type">char[]</code> ou
      <code class="type">VARCHAR[]</code>. Mais de cette façon, il n'est pas facilement
      possible d'accéder aux champs de la valeur dans le programme hôte.
-    </p></div><div class="sect3" id="ECPG-VARIABLES-NONPRIMITIVE-SQL-USER-DEFINED-BASE-TYPES"><div class="titlepage"><div><div><h4 class="title">36.4.5.3. Types de base définis par l'utilisateur <a href="#ECPG-VARIABLES-NONPRIMITIVE-SQL-USER-DEFINED-BASE-TYPES" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 36\.4\.5\.3\. Types de base définis par l'utilisateur { id="ECPG-VARIABLES-NONPRIMITIVE-SQL-USER-DEFINED-BASE-TYPES" }
+
+<div class="pgContent"><p>
      Les nouveaux types de base définis par l'utilisateur ne sont pas
      directement supportés par ECPG. Vous pouvez utiliser les représentations
      externes de type chaîne et les variables hôtes de type <code class="type">char[]</code>
@@ -868,7 +951,11 @@ EXEC SQL INSERT INTO test_complex VALUES (create_complex(:a, :b), create_complex
      </p><pre class="programlisting">
 EXEC SQL INSERT INTO test_complex VALUES ('(1,2)', '(3,4)');
      </pre><p>
-    </p></div></div><div class="sect2" id="ECPG-INDICATORS"><div class="titlepage"><div><div><h3 class="title">36.4.6. Indicateurs <a href="#ECPG-INDICATORS" class="id_link">#</a></h3></div></div></div><p>
+    </p></div>
+
+### 36\.4\.6\. Indicateurs { id="ECPG-INDICATORS" }
+
+<div class="pgContent"><p>
     Les exemples précédents ne gèrent pas les valeurs nulles. En fait,
     les exemples de récupération de données remonteront une erreur si
     ils récupèrent une valeur nulle de la base. Pour être capable de passer
@@ -906,4 +993,4 @@ EXEC SQL SELECT b INTO :val :val_ind FROM test1;
     des chaînes vides et pour les types integer comme la plus petite valeur
     possible pour le type (par exemple, <code class="symbol">INT_MIN</code> pour
     <code class="type">int</code>).
-   </p></div></div></div></body></html>
+   </p></div>

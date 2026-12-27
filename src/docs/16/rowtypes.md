@@ -1,12 +1,23 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>8.16. Types composites</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="arrays.html" title="8.15. Tableaux" /><link rel="next" href="rangetypes.html" title="8.17. Types intervalle de valeurs" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="datatype.html">Types de données</a></span> » <span class="breadcrumb-node">Types composites</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="arrays.html" title="8.15. Tableaux">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="datatype.html" title="Chapitre 8. Types de données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="rangetypes.html" title="8.17. Types intervalle de valeurs">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">8.15. Tableaux </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 8.17. Types intervalle de valeurs</td></tr></table></div><div class="sect1" id="ROWTYPES"><div class="titlepage"><div><div><h2 class="title" style="clear: both">8.16. Types composites <a href="#ROWTYPES" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="rowtypes.html#ROWTYPES-DECLARING">8.16.1. Déclaration de types composites</a></span></dt><dt><span class="sect2"><a href="rowtypes.html#ROWTYPES-CONSTRUCTING">8.16.2. Construire des valeurs composites</a></span></dt><dt><span class="sect2"><a href="rowtypes.html#ROWTYPES-ACCESSING">8.16.3. Accéder aux types composites</a></span></dt><dt><span class="sect2"><a href="rowtypes.html#ROWTYPES-MODIFYING">8.16.4. Modifier les types composites</a></span></dt><dt><span class="sect2"><a href="rowtypes.html#ROWTYPES-USAGE">8.16.5. Utiliser des types composites dans les requêtes</a></span></dt><dt><span class="sect2"><a href="rowtypes.html#ROWTYPES-IO-SYNTAX">8.16.6. Syntaxe en entrée et sortie d'un type composite</a></span></dt></dl></div><a id="id-1.5.7.24.2" class="indexterm"></a><a id="id-1.5.7.24.3" class="indexterm"></a><p>
+---
+title: "8.16. Types composites"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="datatype.html">Types de données</a></span> » <span class="breadcrumb-node">Types composites</span><div class="supported-versions">Supported Versions: <a href="../18/rowtypes.html">18</a> / <a href="../17/rowtypes.html">17</a> / <strong>16</strong> / <a href="../15/rowtypes.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="arrays.html" title="8.15. Tableaux">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="datatype.html" title="Chapitre 8. Types de données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="rangetypes.html" title="8.17. Types intervalle de valeurs">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">8.15. Tableaux </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 8.17. Types intervalle de valeurs</td></tr></table></div></div>
+
+## 8\.16\. Types composites { id="ROWTYPES" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="rowtypes.html#ROWTYPES-DECLARING">8.16.1. Déclaration de types composites</a></span></dt><dt><span class="sect2"><a href="rowtypes.html#ROWTYPES-CONSTRUCTING">8.16.2. Construire des valeurs composites</a></span></dt><dt><span class="sect2"><a href="rowtypes.html#ROWTYPES-ACCESSING">8.16.3. Accéder aux types composites</a></span></dt><dt><span class="sect2"><a href="rowtypes.html#ROWTYPES-MODIFYING">8.16.4. Modifier les types composites</a></span></dt><dt><span class="sect2"><a href="rowtypes.html#ROWTYPES-USAGE">8.16.5. Utiliser des types composites dans les requêtes</a></span></dt><dt><span class="sect2"><a href="rowtypes.html#ROWTYPES-IO-SYNTAX">8.16.6. Syntaxe en entrée et sortie d'un type composite</a></span></dt></dl></div><a id="id-1.5.7.24.2" class="indexterm"></a><a id="id-1.5.7.24.3" class="indexterm"></a><p>
   Un <em class="firstterm">type composite</em> représente la structure d'une ligne
   ou d'un enregistrement ; il est en essence une simple liste de noms de
   champs et de leurs types de données. <span class="productname">PostgreSQL</span>
   autorise l'utilisation de types composites identiques de plusieurs façons à
   l'utilisation des types simples. Par exemple, une colonne d'une table peut
   être déclarée comme étant de type composite.
- </p><div class="sect2" id="ROWTYPES-DECLARING"><div class="titlepage"><div><div><h3 class="title">8.16.1. Déclaration de types composites <a href="#ROWTYPES-DECLARING" class="id_link">#</a></h3></div></div></div><p>
+ </p></div>
+
+### 8\.16\.1\. Déclaration de types composites { id="ROWTYPES-DECLARING" }
+
+<div class="pgContent"><p>
    Voici deux exemples simples de définition de types composites :
    </p><pre class="programlisting">CREATE TYPE complexe AS (
     r       double precision,
@@ -60,7 +71,11 @@ SELECT prix_extension(element, 10) FROM disponible;</pre><p>
   créer un <a class="glossterm" href="glossary.html#GLOSSARY-DOMAIN"><em class="glossterm"><a class="glossterm" href="glossary.html#GLOSSARY-DOMAIN" title="Domain">domaine</a></em></a>
   sur le type composite, et appliquer les contraintes désirées
   en tant que contraintes <code class="literal">CHECK</code> du domaine.)
- </p></div><div class="sect2" id="ROWTYPES-CONSTRUCTING"><div class="titlepage"><div><div><h3 class="title">8.16.2. Construire des valeurs composites <a href="#ROWTYPES-CONSTRUCTING" class="id_link">#</a></h3></div></div></div><a id="id-1.5.7.24.6.2" class="indexterm"></a><p>
+ </p></div>
+
+### 8\.16\.2\. Construire des valeurs composites { id="ROWTYPES-CONSTRUCTING" }
+
+<div class="pgContent"><a id="id-1.5.7.24.6.2" class="indexterm"></a><p>
    Pour écrire une valeur composite comme une constante littérale, englobez
    les valeurs du champ dans des parenthèses et séparez-les par des virgules.
    Vous pouvez placer des guillemets doubles autour de chaque valeur de champ
@@ -101,7 +116,11 @@ ROW('', 42, NULL)</pre><p>
 ('', 42, NULL)</pre><p>
   La syntaxe de l'expression <code class="literal">ROW</code> est discutée avec plus de détails
   dans la <a class="xref" href="sql-expressions.html#SQL-SYNTAX-ROW-CONSTRUCTORS" title="4.2.13. Constructeurs de lignes">Section 4.2.13</a>.
- </p></div><div class="sect2" id="ROWTYPES-ACCESSING"><div class="titlepage"><div><div><h3 class="title">8.16.3. Accéder aux types composites <a href="#ROWTYPES-ACCESSING" class="id_link">#</a></h3></div></div></div><p>
+ </p></div>
+
+### 8\.16\.3\. Accéder aux types composites { id="ROWTYPES-ACCESSING" }
+
+<div class="pgContent"><p>
   Pour accéder à un champ d'une colonne composite, vous pouvez écrire un point
   et le nom du champ, un peu comme la sélection d'un champ à partir d'un nom
   de table. En fait, c'est tellement similaire que vous pouvez souvent utiliser
@@ -137,7 +156,11 @@ ROW('', 42, NULL)</pre><p>
  </p><p>
   Le nom du champ spécial <code class="literal">*</code> signifie <span class="quote">« <span class="quote">tous les
   champs</span> »</span>, comme expliqué dans <a class="xref" href="rowtypes.html#ROWTYPES-USAGE" title="8.16.5. Utiliser des types composites dans les requêtes">Section 8.16.5</a>.
- </p></div><div class="sect2" id="ROWTYPES-MODIFYING"><div class="titlepage"><div><div><h3 class="title">8.16.4. Modifier les types composites <a href="#ROWTYPES-MODIFYING" class="id_link">#</a></h3></div></div></div><p>
+ </p></div>
+
+### 8\.16\.4\. Modifier les types composites { id="ROWTYPES-MODIFYING" }
+
+<div class="pgContent"><p>
   Voici quelques exemples de la bonne syntaxe pour insérer et mettre à jour
   des colonnes composites. Tout d'abord, pour insérer ou modifier une colonne
   entière :
@@ -166,7 +189,11 @@ UPDATE matab SET col_complexe = ROW(1.1,2.2) WHERE ...;</pre><p>
 
   Si tous les sous-champs d'une colonne ne sont pas spécifiés, ils sont remplis
   avec une valeur NULL.
- </p></div><div class="sect2" id="ROWTYPES-USAGE"><div class="titlepage"><div><div><h3 class="title">8.16.5. Utiliser des types composites dans les requêtes <a href="#ROWTYPES-USAGE" class="id_link">#</a></h3></div></div></div><p>
+ </p></div>
+
+### 8\.16\.5\. Utiliser des types composites dans les requêtes { id="ROWTYPES-USAGE" }
+
+<div class="pgContent"><p>
    Il existe différentes règles spéciales de syntaxe et de différents
    comportements associés avec les types composites dans les requêtes. Ces
    règles fournissent des raccourcis utiles, mais peuvent être difficiles à
@@ -340,7 +367,11 @@ SELECT c.une_fonction FROM element_inventaire c;
     forcer l'interprétation en fonction pour les versions antérieures est de
     qualifier le nom de la fonction avec le nom du schéma, autrement dit
     <code class="literal"><em class="replaceable"><code>schéma</code></em>.<em class="replaceable"><code>fonction</code></em>(<em class="replaceable"><code>valeurcomposite</code></em>)</code>.
-   </p></div></div><div class="sect2" id="ROWTYPES-IO-SYNTAX"><div class="titlepage"><div><div><h3 class="title">8.16.6. Syntaxe en entrée et sortie d'un type composite <a href="#ROWTYPES-IO-SYNTAX" class="id_link">#</a></h3></div></div></div><p>
+   </p></div></div>
+
+### 8\.16\.6\. Syntaxe en entrée et sortie d'un type composite { id="ROWTYPES-IO-SYNTAX" }
+
+<div class="pgContent"><p>
    La représentation texte externe d'une valeur composite consiste en des
    éléments qui sont interprétés suivant les règles de conversion
    d'entrées/sorties pour les types de champs individuels, plus des décorations
@@ -403,4 +434,4 @@ SELECT c.une_fonction FROM element_inventaire c;
    composites dans des commandes SQL. Dans <code class="literal">ROW</code>, les valeurs
    individuelles d'un champ sont écrites de la même façon qu'elles l'auraient été
    en n'étant pas membres du composite.
-  </p></div></div></div></div></body></html>
+  </p></div></div>

@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>GRANT</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-fetch.html" title="FETCH" /><link rel="next" href="sql-importforeignschema.html" title="IMPORT FOREIGN SCHEMA" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">GRANT</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-fetch.html" title="FETCH">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-importforeignschema.html" title="IMPORT FOREIGN SCHEMA">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">FETCH </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> IMPORT FOREIGN SCHEMA</td></tr></table></div><div class="refentry" id="SQL-GRANT"><div class="titlepage"></div><a id="id-1.9.3.150.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle" id="SQL-GRANT-TITLE">GRANT</span></h2><p>GRANT — Définir les droits d'accès</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">GRANT { { SELECT | INSERT | UPDATE | DELETE | TRUNCATE | REFERENCES | TRIGGER }
+---
+title: "GRANT"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">GRANT</span><div class="supported-versions">Supported Versions: <a href="../18/sql-grant.html">18</a> / <a href="../17/sql-grant.html">17</a> / <strong>16</strong> / <a href="../15/sql-grant.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-fetch.html" title="FETCH">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-importforeignschema.html" title="IMPORT FOREIGN SCHEMA">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">FETCH </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> IMPORT FOREIGN SCHEMA</td></tr></table></div><a id="SQL-GRANT"></a><div class="titlepage"></div><a id="id-1.9.3.150.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle" id="SQL-GRANT-TITLE">GRANT</span>
+
+<div class="pgContent"><p>GRANT — Définir les droits d'accès</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">GRANT { { SELECT | INSERT | UPDATE | DELETE | TRUNCATE | REFERENCES | TRIGGER }
     [, ...] | ALL [ PRIVILEGES ] }
     ON { [ TABLE ] <em class="replaceable"><code>nom_table</code></em> [, ...]
          | ALL TABLES IN SCHEMA <em class="replaceable"><code>nom_schéma</code></em> [, ...] }
@@ -85,7 +96,11 @@ GRANT <em class="replaceable"><code>nom_role</code></em> [, ...] TO <em class="r
   | PUBLIC
   | CURRENT_ROLE
   | CURRENT_USER
-  | SESSION_USER</pre></div><div class="refsect1" id="SQL-GRANT-DESCRIPTION"><h2>Description</h2><p>
+  | SESSION_USER</pre></div>
+
+## Description { id="SQL-GRANT-DESCRIPTION" }
+
+<div class="pgContent"><p>
    La commande <code class="command">GRANT</code> a deux variantes basiques : la première
    donne des droits sur un objet de la base de données (table, colonne, vue,
    table distante, séquence, base de données, wrapper de données distantes, serveur distant,
@@ -93,7 +108,11 @@ GRANT <em class="replaceable"><code>nom_role</code></em> [, ...] TO <em class="r
    de configuration, schéma, tablespace ou type), la seconde gère les appartenances à un rôle. Ces variantes sont
    assez similaires mais somme toute assez différentes pour être
    décrites séparément.
-  </p><div class="refsect2" id="SQL-GRANT-DESCRIPTION-OBJECTS"><h3>GRANT sur les objets de la base de données</h3><p>
+  </p></div>
+
+### GRANT sur les objets de la base de données { id="SQL-GRANT-DESCRIPTION-OBJECTS" }
+
+<div class="pgContent"><p>
     Cette variante de la commande <code class="command">GRANT</code> donne des droits
     spécifiques sur un objet de la base de données a un ou plusieurs rôles.
     Ces droits sont ajoutés à ceux déjà possédés, s'il y en a.
@@ -157,7 +176,11 @@ GRANT <em class="replaceable"><code>nom_role</code></em> [, ...] TO <em class="r
    les fonctions de fenêtrage, mais pas les procédures, encore une fois tout
    comme la commande <code class="command">GRANT</code> spécifique à l'objet. Utilisez
    <code class="literal">ALL ROUTINES</code> pour inclure les procédures.
-   </p></div><div class="refsect2" id="SQL-GRANT-DESCRIPTION-ROLES"><h3>GRANT sur les rôles</h3><p>
+   </p></div>
+
+### GRANT sur les rôles { id="SQL-GRANT-DESCRIPTION-ROLES" }
+
+<div class="pgContent"><p>
     Cette variante de la commande <code class="command">GRANT</code> définit
     l'appartenance d'un (ou plusieurs) rôle(s) à un autre et la modification des
     options d'appartenance <code class="literal">SET</code>, <code class="literal">INHERIT</code> et
@@ -229,7 +252,11 @@ GRANT <em class="replaceable"><code>nom_role</code></em> [, ...] TO <em class="r
     Contrairement au cas avec les droits, l'appartenance à un rôle ne peut pas
     être donné à <code class="literal">PUBLIC</code>. Notez aussi que ce format de la
     commande n'autorise pas le mot <code class="literal">GROUP</code> dans <em class="replaceable"><code>spécification_rôle</code></em>.
-   </p></div></div><div class="refsect1" id="SQL-GRANT-NOTES"><h2>Notes</h2><p>
+   </p></div>
+
+## Notes { id="SQL-GRANT-NOTES" }
+
+<div class="pgContent"><p>
    La commande <a class="link" href="sql-revoke.html" title="REVOKE"><code class="command">REVOKE</code></a>
    est utilisée pour retirer les droits d'accès.
   </p><p>
@@ -299,7 +326,11 @@ GRANT <em class="replaceable"><code>nom_role</code></em> [, ...] TO <em class="r
    Voir <a class="xref" href="ddl-priv.html" title="5.7. Droits">Section 5.7</a> pour plus d'informations sur les types de
    droit spécifiques, ainsi que sur la façon d'inspecter les droits sur les
    objets.
-  </p></div><div class="refsect1" id="SQL-GRANT-EXAMPLES"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="SQL-GRANT-EXAMPLES" }
+
+<div class="pgContent"><p>
    Donner le droit d'insertion à tous les utilisateurs sur la table
    <code class="literal">films</code> :
 
@@ -321,7 +352,11 @@ GRANT <em class="replaceable"><code>nom_role</code></em> [, ...] TO <em class="r
 
   </p><pre class="programlisting">GRANT admins TO joe;
   </pre><p>
- </p></div><div class="refsect1" id="SQL-GRANT-COMPATIBILITY"><h2>Compatibilité</h2><p>
+ </p></div>
+
+## Compatibilité { id="SQL-GRANT-COMPATIBILITY" }
+
+<div class="pgContent"><p>
   Conformément au standard SQL, le mot clé <code class="literal">PRIVILEGES</code>
   est requis dans <code class="literal">ALL PRIVILEGES</code>. Le standard SQL
   n'autorise pas l'initialisation des droits sur plus d'un objet par commande.
@@ -362,4 +397,8 @@ GRANT <em class="replaceable"><code>nom_role</code></em> [, ...] TO <em class="r
  </p><p>
   Les droits sur les bases de données, tablespaces, schémas, langages et
   paramètres de configuration sont des extensions <span class="productname">PostgreSQL</span>.
- </p></div><div class="refsect1" id="id-1.9.3.150.9"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-revoke.html" title="REVOKE"><span class="refentrytitle">REVOKE</span></a>, <a class="xref" href="sql-alterdefaultprivileges.html" title="ALTER DEFAULT PRIVILEGES"><span class="refentrytitle">ALTER DEFAULT PRIVILEGES</span></a></span></div></div></div></body></html>
+ </p></div>
+
+## Voir aussi { id="id-1.9.3.150.9" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-revoke.html" title="REVOKE"><span class="refentrytitle">REVOKE</span></a>, <a class="xref" href="sql-alterdefaultprivileges.html" title="ALTER DEFAULT PRIVILEGES"><span class="refentrytitle">ALTER DEFAULT PRIVILEGES</span></a></span></div>

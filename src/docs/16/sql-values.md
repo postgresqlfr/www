@@ -1,11 +1,26 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>VALUES</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-vacuum.html" title="VACUUM" /><link rel="next" href="reference-client.html" title="Applications client de PostgreSQL" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">VALUES</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-vacuum.html" title="VACUUM">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="reference-client.html" title="Applications client de PostgreSQL">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">VACUUM </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Applications client de PostgreSQL</td></tr></table></div><div class="refentry" id="SQL-VALUES"><div class="titlepage"></div><a id="id-1.9.3.185.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">VALUES</span></h2><p>VALUES — calcule un ensemble de lignes</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+---
+title: "VALUES"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">VALUES</span><div class="supported-versions">Supported Versions: <a href="../18/sql-values.html">18</a> / <a href="../17/sql-values.html">17</a> / <strong>16</strong> / <a href="../15/sql-values.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-vacuum.html" title="VACUUM">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="reference-client.html" title="Applications client de PostgreSQL">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">VACUUM </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Applications client de PostgreSQL</td></tr></table></div><a id="SQL-VALUES"></a><div class="titlepage"></div><a id="id-1.9.3.185.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">VALUES</span>
+
+<div class="pgContent"><p>VALUES — calcule un ensemble de lignes</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">
 VALUES ( <em class="replaceable"><code>expression</code></em> [, ...] ) [, ...]
     [ ORDER BY <em class="replaceable"><code>expression_de_tri</code></em> [ ASC | DESC | USING <em class="replaceable"><code>operateur</code></em> ] [, ...] ]
     [ LIMIT { <em class="replaceable"><code>nombre</code></em> | ALL } ]
     [ OFFSET <em class="replaceable"><code>debut</code></em> ] [ ROW | ROWS ] ]
     [ FETCH { FIRST | NEXT } [ <em class="replaceable"><code>nombre</code></em> ] { ROW | ROWS } ONLY ]
-  </pre></div><div class="refsect1" id="id-1.9.3.185.5"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.185.5" }
+
+<div class="pgContent"><p>
    <code class="command">VALUES</code> calcule une valeur de ligne ou un ensemble de
    valeurs de lignes spécifiées par des expressions. C'est généralement
    utilisé pour générer une <span class="quote">« <span class="quote">table statique</span> »</span> à l'intérieur d'une
@@ -24,7 +39,11 @@ VALUES ( <em class="replaceable"><code>expression</code></em> [, ...] ) [, ...]
    <code class="literal">ORDER BY</code>, <code class="literal">LIMIT</code> (ou de façon
    équivalente <code class="literal">FETCH FIRST</code>) et
    <code class="literal">OFFSET</code> avec une commande <code class="command">VALUES</code>.
-  </p></div><div class="refsect1" id="id-1.9.3.185.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>expression</code></em></span></dt><dd><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.185.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>expression</code></em></span></dt><dd><p>
       Une constante ou une expression à calculer et à insérer à l'emplacement
       indiqué dans la table résultante (ensemble de lignes). Dans une liste
       <code class="command">VALUES</code> apparaissant en haut d'une commande
@@ -50,7 +69,11 @@ VALUES ( <em class="replaceable"><code>expression</code></em> [, ...] ) [, ...]
       Le nombre de lignes à échapper avant de commencer à renvoyer des lignes.
       Pour plus de détails,
       <a class="xref" href="sql-select.html#SQL-LIMIT" title="Clause LIMIT">Clause LIMIT</a> dans la documentation <a class="xref" href="sql-select.html" title="SELECT"><span class="refentrytitle">SELECT</span></a>.
-     </p></dd></dl></div></div><div class="refsect1" id="id-1.9.3.185.7"><h2>Notes</h2><p>
+     </p></dd></dl></div></div>
+
+## Notes { id="id-1.9.3.185.7" }
+
+<div class="pgContent"><p>
    Évitez les listes <code class="command">VALUES</code> comprenant un très grand nombre
    de lignes car vous pourriez rencontrer des problèmes comme un manque de
    mémoire et/ou des performances pauvres. Un <code class="command">VALUES</code>
@@ -59,7 +82,11 @@ VALUES ( <em class="replaceable"><code>expression</code></em> [, ...] ) [, ...]
    <code class="command">INSERT</code> et n'a donc pas besoin d'être deviné en parcourant
    la liste <code class="command">VALUES</code>), du coup il peut gérer des listes plus
    importantes que dans d'autres contextes.
-  </p></div><div class="refsect1" id="id-1.9.3.185.8"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="id-1.9.3.185.8" }
+
+<div class="pgContent"><p>
    Une simple commande <code class="command">VALUES</code> :
 
    </p><pre class="programlisting">
@@ -139,8 +166,16 @@ WHERE adresse_ip IN (VALUES('192.168.0.1'::inet), ('192.168.0.10'), ('192.168.1.
      valeurs</a> pour <code class="literal">IN</code> que d'écrire une requête
     <code class="command">VALUES</code> comme indiquée ci-dessus. La méthode des listes
     de valeurs simples requiert moins d'écriture et est souvent plus efficace.
-   </p></div></div><div class="refsect1" id="id-1.9.3.185.9"><h2>Compatibilité</h2><p>
+   </p></div></div>
+
+## Compatibilité { id="id-1.9.3.185.9" }
+
+<div class="pgContent"><p>
    <code class="command">VALUES</code> est conforme au standard SQL. Les clauses
    <code class="literal">LIMIT</code> et <code class="literal">OFFSET</code> sont des extensions
    <span class="productname">PostgreSQL</span> ; voir aussi <a class="xref" href="sql-select.html" title="SELECT"><span class="refentrytitle">SELECT</span></a>.
-  </p></div><div class="refsect1" id="id-1.9.3.185.10"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-insert.html" title="INSERT"><span class="refentrytitle">INSERT</span></a>, <a class="xref" href="sql-select.html" title="SELECT"><span class="refentrytitle">SELECT</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.185.10" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-insert.html" title="INSERT"><span class="refentrytitle">INSERT</span></a>, <a class="xref" href="sql-select.html" title="SELECT"><span class="refentrytitle">SELECT</span></a></span></div>

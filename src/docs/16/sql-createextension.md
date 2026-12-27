@@ -1,10 +1,25 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>CREATE EXTENSION</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-createeventtrigger.html" title="CREATE EVENT TRIGGER" /><link rel="next" href="sql-createforeigndatawrapper.html" title="CREATE FOREIGN DATA WRAPPER" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE EXTENSION</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createeventtrigger.html" title="CREATE EVENT TRIGGER">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createforeigndatawrapper.html" title="CREATE FOREIGN DATA WRAPPER">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE EVENT TRIGGER </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE FOREIGN DATA WRAPPER</td></tr></table></div><div class="refentry" id="SQL-CREATEEXTENSION"><div class="titlepage"></div><a id="id-1.9.3.64.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">CREATE EXTENSION</span></h2><p>CREATE EXTENSION — installe une nouvelle extension</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+---
+title: "CREATE EXTENSION"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE EXTENSION</span><div class="supported-versions">Supported Versions: <a href="../18/sql-createextension.html">18</a> / <a href="../17/sql-createextension.html">17</a> / <strong>16</strong> / <a href="../15/sql-createextension.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createeventtrigger.html" title="CREATE EVENT TRIGGER">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createforeigndatawrapper.html" title="CREATE FOREIGN DATA WRAPPER">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE EVENT TRIGGER </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE FOREIGN DATA WRAPPER</td></tr></table></div><a id="SQL-CREATEEXTENSION"></a><div class="titlepage"></div><a id="id-1.9.3.64.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">CREATE EXTENSION</span>
+
+<div class="pgContent"><p>CREATE EXTENSION — installe une nouvelle extension</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">
 CREATE EXTENSION [ IF NOT EXISTS ] <em class="replaceable"><code>nom_extension</code></em>
     [ WITH ] [ SCHEMA <em class="replaceable"><code>nom_schema</code></em> ]
              [ VERSION <em class="replaceable"><code>version</code></em> ]
              [ CASCADE ]
-  </pre></div><div class="refsect1" id="id-1.9.3.64.5"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.64.5" }
+
+<div class="pgContent"><p>
    <code class="command">CREATE EXTENSION</code> charge une nouvelle extension dans la
    base de donnée courante. Il ne doit pas y avoir d'extension déjà chargée
    portant le même nom.
@@ -35,7 +50,11 @@ CREATE EXTENSION [ IF NOT EXISTS ] <em class="replaceable"><code>nom_extension</
    devient alors le propriétaire de l'extension (une vérification ultérieure
    des droits permettra de le confirmer) et le propriétaire de chacun
    des objets créé par le script de l'extension.
-  </p></div><div class="refsect1" id="id-1.9.3.64.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">IF NOT EXISTS</code></span></dt><dd><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.64.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">IF NOT EXISTS</code></span></dt><dd><p>
       Permet de ne pas retourner d'erreur si une extension de même nom existe déjà.
       Un simple message d'avertissement est alors rapporté. À noter que l'extension
       existante n'a potentiellement aucun lien avec l'extension qui aurait pu être créée.
@@ -76,7 +95,11 @@ CREATE EXTENSION [ IF NOT EXISTS ] <em class="replaceable"><code>nom_extension</
       installées de cette façon. Les autres options de l'instruction ne sont pas appliquées
       aux extensions créées automatiquement. En particulier, leurs versions par défaut
       sont toujours sélectionnées.
-     </p></dd></dl></div></div><div class="refsect1" id="id-1.9.3.64.7"><h2>Notes</h2><p>
+     </p></dd></dl></div></div>
+
+## Notes { id="id-1.9.3.64.7" }
+
+<div class="pgContent"><p>
    Avant d'utiliser la commande <code class="command">CREATE EXTENSION</code> pour charger
    une extension dans une base de données, il est nécessaire d'installer les fichiers qui l'accompagnent.
    Les informations de <a class="link" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Modules supplémentaires fournis</a>
@@ -113,7 +136,11 @@ CREATE EXTENSION [ IF NOT EXISTS ] <em class="replaceable"><code>nom_extension</
    </p></div><p>
    Pour obtenir des informations sur l'écriture de nouvelles extensions, consultez
    <a class="xref" href="extend-extensions.html" title="38.17. Empaqueter des objets dans une extension">Section 38.17</a>.
-  </p></div><div class="refsect1" id="id-1.9.3.64.8"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="id-1.9.3.64.8" }
+
+<div class="pgContent"><p>
    Installer l'extension <a class="link" href="hstore.html" title="F.18. hstore -- type de données clé/valeur hstore">hstore</a> dans la base de
    données courante, en plaçant ses objets dans le schéma
    <code class="literal">addons</code> :
@@ -125,7 +152,15 @@ CREATE EXTENSION hstore SCHEMA addons;
 SET search_path = addons;
 CREATE EXTENSION hstore;
    </pre><p>
-  </p></div><div class="refsect1" id="id-1.9.3.64.9"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="id-1.9.3.64.9" }
+
+<div class="pgContent"><p>
    La commande <code class="command">CREATE EXTENSION</code> est spécifique à
    <span class="productname">PostgreSQL</span>.
-  </p></div><div class="refsect1" id="id-1.9.3.64.10"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-alterextension.html" title="ALTER EXTENSION"><span class="refentrytitle">ALTER EXTENSION</span></a>, <a class="xref" href="sql-dropextension.html" title="DROP EXTENSION"><span class="refentrytitle">DROP EXTENSION</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.64.10" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-alterextension.html" title="ALTER EXTENSION"><span class="refentrytitle">ALTER EXTENSION</span></a>, <a class="xref" href="sql-dropextension.html" title="DROP EXTENSION"><span class="refentrytitle">DROP EXTENSION</span></a></span></div>

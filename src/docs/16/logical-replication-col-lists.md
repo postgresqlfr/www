@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>31.4. Listes de colonnes</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="logical-replication-row-filter.html" title="31.3. Filtres de lignes" /><link rel="next" href="logical-replication-conflicts.html" title="31.5. Conflits" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="logical-replication.html">Réplication logique</a></span> » <span class="breadcrumb-node">Listes de colonnes</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="logical-replication-row-filter.html" title="31.3. Filtres de lignes">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="logical-replication.html" title="Chapitre 31. Réplication logique">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="logical-replication-conflicts.html" title="31.5. Conflits">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">31.3. Filtres de lignes </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 31.5. Conflits</td></tr></table></div><div class="sect1" id="LOGICAL-REPLICATION-COL-LISTS"><div class="titlepage"><div><div><h2 class="title" style="clear: both">31.4. Listes de colonnes <a href="#LOGICAL-REPLICATION-COL-LISTS" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="logical-replication-col-lists.html#LOGICAL-REPLICATION-COL-LIST-EXAMPLES">31.4.1. Exemples</a></span></dt></dl></div><p>
+---
+title: "31.4. Listes de colonnes"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="logical-replication.html">Réplication logique</a></span> » <span class="breadcrumb-node">Listes de colonnes</span><div class="supported-versions">Supported Versions: <a href="../18/logical-replication-col-lists.html">18</a> / <a href="../17/logical-replication-col-lists.html">17</a> / <strong>16</strong> / <a href="../15/logical-replication-col-lists.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="logical-replication-row-filter.html" title="31.3. Filtres de lignes">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="logical-replication.html" title="Chapitre 31. Réplication logique">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="logical-replication-conflicts.html" title="31.5. Conflits">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">31.3. Filtres de lignes </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 31.5. Conflits</td></tr></table></div></div>
+
+## 31\.4\. Listes de colonnes { id="LOGICAL-REPLICATION-COL-LISTS" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="logical-replication-col-lists.html#LOGICAL-REPLICATION-COL-LIST-EXAMPLES">31.4.1. Exemples</a></span></dt></dl></div><p>
    Chaque publication peut indiquer en option aux abonnés les colonnes à
    répliquer pour chaque table. La table du côté abonné doit avoir au moins
    toutes les colonnes publiées. Si aucune liste de colonnes n'est indiquée,
@@ -61,7 +68,11 @@
     souscription, soit utiliser <code class="literal">ALTER SUBSCRIPTION ... DROP
     PUBLICATION</code> pour supprimer une des publications problématiques et
     l'ajouter de nouveau après.
-   </p></div><div class="sect2" id="LOGICAL-REPLICATION-COL-LIST-EXAMPLES"><div class="titlepage"><div><div><h3 class="title">31.4.1. Exemples <a href="#LOGICAL-REPLICATION-COL-LIST-EXAMPLES" class="id_link">#</a></h3></div></div></div><p>
+   </p></div></div>
+
+### 31\.4\.1\. Exemples { id="LOGICAL-REPLICATION-COL-LIST-EXAMPLES" }
+
+<div class="pgContent"><p>
     Créer une table <code class="literal">t1</code> à utiliser dans l'exemple suivant.
 </p><pre class="programlisting">
 test_pub=# CREATE TABLE t1(id int, a text, b text, c text, d text, e text, PRIMARY KEY(id));
@@ -143,4 +154,4 @@ test_sub=# SELECT * FROM t1 ORDER BY id;
   2 | b-2 | a-2 | d-2
   3 | b-3 | a-3 | d-3
 (3 rows)
-</pre></div></div></div></body></html>
+</pre></div>

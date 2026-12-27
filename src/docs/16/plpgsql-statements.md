@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>43.5. Instructions de base</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="plpgsql-expressions.html" title="43.4. Expressions" /><link rel="next" href="plpgsql-control-structures.html" title="43.6. Structures de contrôle" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="plpgsql.html"><span class="application">PL/pgSQL</span>  --  Langage de procédures <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Instructions de base</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="plpgsql-expressions.html" title="43.4. Expressions">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="plpgsql.html" title="Chapitre 43. PL/pgSQL  --  Langage de procédures SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="plpgsql-control-structures.html" title="43.6. Structures de contrôle">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">43.4. Expressions </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 43.6. Structures de contrôle</td></tr></table></div><div class="sect1" id="PLPGSQL-STATEMENTS"><div class="titlepage"><div><div><h2 class="title" style="clear: both">43.5. Instructions de base <a href="#PLPGSQL-STATEMENTS" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="plpgsql-statements.html#PLPGSQL-STATEMENTS-ASSIGNMENT">43.5.1. Affectation</a></span></dt><dt><span class="sect2"><a href="plpgsql-statements.html#PLPGSQL-STATEMENTS-GENERAL-SQL">43.5.2. Exécuter des commandes SQL</a></span></dt><dt><span class="sect2"><a href="plpgsql-statements.html#PLPGSQL-STATEMENTS-SQL-ONEROW">43.5.3. Exécuter une commande avec une seule ligne de résultats</a></span></dt><dt><span class="sect2"><a href="plpgsql-statements.html#PLPGSQL-STATEMENTS-EXECUTING-DYN">43.5.4. Exécuter des commandes dynamiques</a></span></dt><dt><span class="sect2"><a href="plpgsql-statements.html#PLPGSQL-STATEMENTS-DIAGNOSTICS">43.5.5. Obtention du statut du résultat</a></span></dt><dt><span class="sect2"><a href="plpgsql-statements.html#PLPGSQL-STATEMENTS-NULL">43.5.6. Ne rien faire du tout</a></span></dt></dl></div><p>
+---
+title: "43.5. Instructions de base"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="plpgsql.html"><span class="application">PL/pgSQL</span>  --  Langage de procédures <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Instructions de base</span><div class="supported-versions">Supported Versions: <a href="../18/plpgsql-statements.html">18</a> / <a href="../17/plpgsql-statements.html">17</a> / <strong>16</strong> / <a href="../15/plpgsql-statements.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="plpgsql-expressions.html" title="43.4. Expressions">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="plpgsql.html" title="Chapitre 43. PL/pgSQL  --  Langage de procédures SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="plpgsql-control-structures.html" title="43.6. Structures de contrôle">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">43.4. Expressions </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 43.6. Structures de contrôle</td></tr></table></div></div>
+
+## 43\.5\. Instructions de base { id="PLPGSQL-STATEMENTS" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="plpgsql-statements.html#PLPGSQL-STATEMENTS-ASSIGNMENT">43.5.1. Affectation</a></span></dt><dt><span class="sect2"><a href="plpgsql-statements.html#PLPGSQL-STATEMENTS-GENERAL-SQL">43.5.2. Exécuter des commandes SQL</a></span></dt><dt><span class="sect2"><a href="plpgsql-statements.html#PLPGSQL-STATEMENTS-SQL-ONEROW">43.5.3. Exécuter une commande avec une seule ligne de résultats</a></span></dt><dt><span class="sect2"><a href="plpgsql-statements.html#PLPGSQL-STATEMENTS-EXECUTING-DYN">43.5.4. Exécuter des commandes dynamiques</a></span></dt><dt><span class="sect2"><a href="plpgsql-statements.html#PLPGSQL-STATEMENTS-DIAGNOSTICS">43.5.5. Obtention du statut du résultat</a></span></dt><dt><span class="sect2"><a href="plpgsql-statements.html#PLPGSQL-STATEMENTS-NULL">43.5.6. Ne rien faire du tout</a></span></dt></dl></div><p>
    Dans cette section ainsi que les suivantes, nous décrirons tous les types
    d'instructions explicitement compris par
    <span class="application">PL/pgSQL</span>.
@@ -7,7 +14,11 @@
    être une commande SQL et est envoyé au moteur principal de bases de données pour
    être exécutée comme décrit dans la <a class="xref" href="plpgsql-statements.html#PLPGSQL-STATEMENTS-GENERAL-SQL" title="43.5.2. Exécuter des commandes SQL">Section 43.5.2</a>.
 
-  </p><div class="sect2" id="PLPGSQL-STATEMENTS-ASSIGNMENT"><div class="titlepage"><div><div><h3 class="title">43.5.1. Affectation <a href="#PLPGSQL-STATEMENTS-ASSIGNMENT" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 43\.5\.1\. Affectation { id="PLPGSQL-STATEMENTS-ASSIGNMENT" }
+
+<div class="pgContent"><p>
     L'affectation d'une valeur à une variable <span class="application">PL/pgSQL</span>
     s'écrit ainsi :
     </p><pre class="synopsis"><em class="replaceable"><code>variable</code></em> { := | = } <em class="replaceable"><code>expression</code></em>;
@@ -41,7 +52,11 @@ my_array[j] := 20;
 my_array[1:3] := array[1,2,3];
 complex_array[n].realpart = 12.3;
     </pre><p>
-   </p></div><div class="sect2" id="PLPGSQL-STATEMENTS-GENERAL-SQL"><div class="titlepage"><div><div><h3 class="title">43.5.2. Exécuter des commandes SQL <a href="#PLPGSQL-STATEMENTS-GENERAL-SQL" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 43\.5\.2\. Exécuter des commandes SQL { id="PLPGSQL-STATEMENTS-GENERAL-SQL" }
+
+<div class="pgContent"><p>
     En général, toute commande SQL qui ne renvoie pas de lignes peut être
     exécutée à l'intérieur d'une fonction <span class="application">PL/pgSQL</span>
     en écrivant simplement la commande. Par exemple, vous pouvez créer et
@@ -134,7 +149,11 @@ INSERT INTO mytable VALUES (1,'one'), (2,'two');</pre><p>
     Un exemple :
     </p><pre class="programlisting">PERFORM creer_vuemat('cs_session_page_requests_mv', ma_requete);
     </pre><p>
-   </p></div><div class="sect2" id="PLPGSQL-STATEMENTS-SQL-ONEROW"><div class="titlepage"><div><div><h3 class="title">43.5.3. Exécuter une commande avec une seule ligne de résultats <a href="#PLPGSQL-STATEMENTS-SQL-ONEROW" class="id_link">#</a></h3></div></div></div><a id="id-1.8.8.7.5.2" class="indexterm"></a><a id="id-1.8.8.7.5.3" class="indexterm"></a><p>
+   </p></div>
+
+### 43\.5\.3\. Exécuter une commande avec une seule ligne de résultats { id="PLPGSQL-STATEMENTS-SQL-ONEROW" }
+
+<div class="pgContent"><a id="id-1.8.8.7.5.2" class="indexterm"></a><a id="id-1.8.8.7.5.3" class="indexterm"></a><p>
     Le résultat d'une commande SQL ne retourne qu'une seule ligne (mais avec une
     ou plusieurs colonnes) peut être affecté à une variable de type record, row ou
     à une liste de variables scalaires. Ceci se fait en écrivant la commande SQL
@@ -260,7 +279,11 @@ CONTEXT:  PL/pgSQL function get_userid(text) line 6 at SQL statement
      L'option <code class="literal">STRICT</code> correspond au comportement du
      <code class="command">SELECT INTO</code> d'Oracle PL/SQL et des instructions
      relatives.
-    </p></div></div><div class="sect2" id="PLPGSQL-STATEMENTS-EXECUTING-DYN"><div class="titlepage"><div><div><h3 class="title">43.5.4. Exécuter des commandes dynamiques <a href="#PLPGSQL-STATEMENTS-EXECUTING-DYN" class="id_link">#</a></h3></div></div></div><p>
+    </p></div></div>
+
+### 43\.5\.4\. Exécuter des commandes dynamiques { id="PLPGSQL-STATEMENTS-EXECUTING-DYN" }
+
+<div class="pgContent"><p>
     Créer dynamique des requêtes SQL est un besoin habituel dans les fonctions
     <span class="application">PL/pgSQL</span>, par exemple des requêtes
     qui impliquent différentes tables ou différents types de données à chaque
@@ -506,7 +529,11 @@ EXECUTE format('UPDATE tbl SET %I = $1 WHERE cle = $2', nom_colonne)
     Un exemple bien plus important d'une commande dynamique et
     d'<code class="command">EXECUTE</code> est disponible dans l'<a class="xref" href="plpgsql-porting.html#PLPGSQL-PORTING-EX2" title="Exemple 43.10. Portage d'une fonction qui crée une autre fonction de PL/SQL vers PL/pgSQL">Exemple 43.10</a>, qui construit et exécute une commande
     <code class="command">CREATE FUNCTION</code> pour définir une nouvelle fonction.
-   </p></div><div class="sect2" id="PLPGSQL-STATEMENTS-DIAGNOSTICS"><div class="titlepage"><div><div><h3 class="title">43.5.5. Obtention du statut du résultat <a href="#PLPGSQL-STATEMENTS-DIAGNOSTICS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 43\.5\.5\. Obtention du statut du résultat { id="PLPGSQL-STATEMENTS-DIAGNOSTICS" }
+
+<div class="pgContent"><p>
     Il y a plusieurs moyens pour déterminer l'effet d'une commande. La première méthode
     est d'utiliser <code class="command">GET DIAGNOSTICS</code> :
 
@@ -581,7 +608,11 @@ EXECUTE format('UPDATE tbl SET %I = $1 WHERE cle = $2', nom_colonne)
     <code class="literal">FOUND</code> est une variable locale à l'intérieur de chaque
     fonction <span class="application">PL/pgSQL</span> ; chaque changement qui
     y est fait n'affecte que la fonction en cours.
-   </p></div><div class="sect2" id="PLPGSQL-STATEMENTS-NULL"><div class="titlepage"><div><div><h3 class="title">43.5.6. Ne rien faire du tout <a href="#PLPGSQL-STATEMENTS-NULL" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 43\.5\.6\. Ne rien faire du tout { id="PLPGSQL-STATEMENTS-NULL" }
+
+<div class="pgContent"><p>
     Quelque fois, une instruction qui ne fait rien est utile. Par exemple,
     elle indique qu'une partie de la chaîne <code class="command">IF</code>/<code class="command">THEN</code>/<code class="command">ELSE</code> est délibérément
     vide. Pour cela, utilisez l'instruction :
@@ -608,4 +639,4 @@ EXECUTE format('UPDATE tbl SET %I = $1 WHERE cle = $2', nom_colonne)
 	 <span class="emphasis"><em>requises</em></span> dans les situations telles que celles-ci.
 	<span class="application">PL/pgSQL</span> vous permet d'écrire simplement
 	rien.
-   </p></div></div></div></div></body></html>
+   </p></div></div>

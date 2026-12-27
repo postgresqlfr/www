@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>9.18. Expressions conditionnelles</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="functions-sequence.html" title="9.17. Fonctions de manipulation de séquence" /><link rel="next" href="functions-array.html" title="9.19. Fonctions et opérateurs tableau" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="functions.html">Fonctions et opérateurs</a></span> » <span class="breadcrumb-node">Expressions conditionnelles</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="functions-sequence.html" title="9.17. Fonctions de manipulation de séquence">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="functions.html" title="Chapitre 9. Fonctions et opérateurs">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="functions-array.html" title="9.19. Fonctions et opérateurs tableau">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">9.17. Fonctions de manipulation de séquence </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 9.19. Fonctions et opérateurs tableau</td></tr></table></div><div class="sect1" id="FUNCTIONS-CONDITIONAL"><div class="titlepage"><div><div><h2 class="title" style="clear: both">9.18. Expressions conditionnelles <a href="#FUNCTIONS-CONDITIONAL" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="functions-conditional.html#FUNCTIONS-CASE">9.18.1. <code class="literal">CASE</code></a></span></dt><dt><span class="sect2"><a href="functions-conditional.html#FUNCTIONS-COALESCE-NVL-IFNULL">9.18.2. <code class="literal">COALESCE</code></a></span></dt><dt><span class="sect2"><a href="functions-conditional.html#FUNCTIONS-NULLIF">9.18.3. <code class="literal">NULLIF</code></a></span></dt><dt><span class="sect2"><a href="functions-conditional.html#FUNCTIONS-GREATEST-LEAST">9.18.4. <code class="literal">GREATEST</code> et <code class="literal">LEAST</code></a></span></dt></dl></div><a id="id-1.5.8.24.2" class="indexterm"></a><a id="id-1.5.8.24.3" class="indexterm"></a><p>
+---
+title: "9.18. Expressions conditionnelles"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="functions.html">Fonctions et opérateurs</a></span> » <span class="breadcrumb-node">Expressions conditionnelles</span><div class="supported-versions">Supported Versions: <a href="../18/functions-conditional.html">18</a> / <a href="../17/functions-conditional.html">17</a> / <strong>16</strong> / <a href="../15/functions-conditional.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="functions-sequence.html" title="9.17. Fonctions de manipulation de séquence">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="functions.html" title="Chapitre 9. Fonctions et opérateurs">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="functions-array.html" title="9.19. Fonctions et opérateurs tableau">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">9.17. Fonctions de manipulation de séquence </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 9.19. Fonctions et opérateurs tableau</td></tr></table></div></div>
+
+## 9\.18\. Expressions conditionnelles { id="FUNCTIONS-CONDITIONAL" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="functions-conditional.html#FUNCTIONS-CASE">9.18.1. <code class="literal">CASE</code></a></span></dt><dt><span class="sect2"><a href="functions-conditional.html#FUNCTIONS-COALESCE-NVL-IFNULL">9.18.2. <code class="literal">COALESCE</code></a></span></dt><dt><span class="sect2"><a href="functions-conditional.html#FUNCTIONS-NULLIF">9.18.3. <code class="literal">NULLIF</code></a></span></dt><dt><span class="sect2"><a href="functions-conditional.html#FUNCTIONS-GREATEST-LEAST">9.18.4. <code class="literal">GREATEST</code> et <code class="literal">LEAST</code></a></span></dt></dl></div><a id="id-1.5.8.24.2" class="indexterm"></a><a id="id-1.5.8.24.3" class="indexterm"></a><p>
  Cette section décrit les expressions conditionnelles compatibles
  <acronym class="acronym">SQL</acronym> disponibles dans
  <span class="productname">PostgreSQL</span>.
@@ -12,7 +19,11 @@
   <code class="token">LEAST</code> sont syntaxiquement similaires aux fonctions, ce ne
   sont pas des fonctions ordinaires et, de ce fait, ne peuvent pas être
   utilisées avec des arguments de tableau <code class="token">VARIADIC</code>.
- </p></div><div class="sect2" id="FUNCTIONS-CASE"><div class="titlepage"><div><div><h3 class="title">9.18.1. <code class="literal">CASE</code> <a href="#FUNCTIONS-CASE" class="id_link">#</a></h3></div></div></div><p>
+ </p></div></div>
+
+### 9\.18\.1\. <code class="literal">CASE</code> { id="FUNCTIONS-CASE" }
+
+<div class="pgContent"><p>
   L'expression <acronym class="acronym">SQL</acronym> <code class="token">CASE</code> est une expression
   conditionnelle générique, similaire à des instructions if/else dans les
   autres langages de programmation :
@@ -118,7 +129,11 @@ SELECT ... WHERE CASE WHEN x &lt;&gt; 0 THEN y/x &gt; 1.5 ELSE false END;
    par zéro lors de l'optimisation de la requête, même si elle est dans une
    partie du <code class="token">CASE</code> qui n'aurait pas été exécutée au moment de
    l'exécution.
-  </p></div></div><div class="sect2" id="FUNCTIONS-COALESCE-NVL-IFNULL"><div class="titlepage"><div><div><h3 class="title">9.18.2. <code class="literal">COALESCE</code> <a href="#FUNCTIONS-COALESCE-NVL-IFNULL" class="id_link">#</a></h3></div></div></div><a id="id-1.5.8.24.8.2" class="indexterm"></a><a id="id-1.5.8.24.8.3" class="indexterm"></a><a id="id-1.5.8.24.8.4" class="indexterm"></a><pre class="synopsis">
+  </p></div></div>
+
+### 9\.18\.2\. <code class="literal">COALESCE</code> { id="FUNCTIONS-COALESCE-NVL-IFNULL" }
+
+<div class="pgContent"><a id="id-1.5.8.24.8.2" class="indexterm"></a><a id="id-1.5.8.24.8.3" class="indexterm"></a><a id="id-1.5.8.24.8.4" class="indexterm"></a><pre class="synopsis">
 <code class="function">COALESCE</code>(<em class="replaceable"><code>value</code></em> [<span class="optional">, ...</span>])
  </pre><p>
   La fonction <code class="function">COALESCE</code> renvoie le premier de ses
@@ -143,7 +158,11 @@ SELECT COALESCE(description, short_description, '(none)') ...
   possibilités similaires à <code class="function">NVL</code> et
   <code class="function">IFNULL</code>, qui sont utilisées dans d'autres systèmes de
   bases de données.
- </p></div><div class="sect2" id="FUNCTIONS-NULLIF"><div class="titlepage"><div><div><h3 class="title">9.18.3. <code class="literal">NULLIF</code> <a href="#FUNCTIONS-NULLIF" class="id_link">#</a></h3></div></div></div><a id="id-1.5.8.24.9.2" class="indexterm"></a><pre class="synopsis">
+ </p></div>
+
+### 9\.18\.3\. <code class="literal">NULLIF</code> { id="FUNCTIONS-NULLIF" }
+
+<div class="pgContent"><a id="id-1.5.8.24.9.2" class="indexterm"></a><pre class="synopsis">
 <code class="function">NULLIF</code>(<em class="replaceable"><code>value1</code></em>, <em class="replaceable"><code>value2</code></em>)
  </pre><p>
   La fonction <code class="function">NULLIF</code> renvoie une valeur NULL si
@@ -173,7 +192,11 @@ SELECT NULLIF(value, '(none)') ...
   n'y a pas d'opérateur <code class="type">integer</code> <code class="literal">=</code>
   <code class="type">numeric</code>, seulement un <code class="type">numeric</code>
   <code class="literal">=</code> <code class="type">numeric</code>.
- </p></div><div class="sect2" id="FUNCTIONS-GREATEST-LEAST"><div class="titlepage"><div><div><h3 class="title">9.18.4. <code class="literal">GREATEST</code> et <code class="literal">LEAST</code> <a href="#FUNCTIONS-GREATEST-LEAST" class="id_link">#</a></h3></div></div></div><a id="id-1.5.8.24.10.2" class="indexterm"></a><a id="id-1.5.8.24.10.3" class="indexterm"></a><pre class="synopsis">
+ </p></div>
+
+### 9\.18\.4\. <code class="literal">GREATEST</code> et <code class="literal">LEAST</code> { id="FUNCTIONS-GREATEST-LEAST" }
+
+<div class="pgContent"><a id="id-1.5.8.24.10.2" class="indexterm"></a><a id="id-1.5.8.24.10.3" class="indexterm"></a><pre class="synopsis">
 <code class="function">GREATEST</code>(<em class="replaceable"><code>value</code></em> [<span class="optional">, ...</span>])
  </pre><pre class="synopsis">
 <code class="function">LEAST</code>(<em class="replaceable"><code>value</code></em> [<span class="optional">, ...</span>])
@@ -186,4 +209,4 @@ SELECT NULLIF(value, '(none)') ...
   Les valeurs NULL sont ignorées dans la liste d'arguments. Le résultat sera
   NULL seulement si tous les expressions s'évaluent à NULL. (Ceci dévie du standard SQL. D'après le standard, la valeur de retour est NULL si un argument est NULL.
   Certaines autres bases se comportent ainsi.)
- </p></div></div></div></body></html>
+ </p></div>

@@ -1,15 +1,46 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>SET CONNECTION</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="ecpg-sql-set-autocommit.html" title="SET AUTOCOMMIT" /><link rel="next" href="ecpg-sql-set-descriptor.html" title="SET DESCRIPTOR" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="ecpg.html"><span class="application">ECPG</span>  --  <acronym class="acronym">SQL</acronym> embarqué en C</a></span> » <span class="breadcrumb-link"><a href="ecpg-sql-commands.html">Commandes SQL Embarquées</a></span> » <span class="breadcrumb-node">SET CONNECTION</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ecpg-sql-set-autocommit.html" title="SET AUTOCOMMIT">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="ecpg-sql-commands.html" title="36.14. Commandes SQL Embarquées">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="ecpg-sql-set-descriptor.html" title="SET DESCRIPTOR">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">SET AUTOCOMMIT </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> SET DESCRIPTOR</td></tr></table></div><div class="refentry" id="ECPG-SQL-SET-CONNECTION"><div class="titlepage"></div><div class="refnamediv"><h2>SET CONNECTION</h2><p>SET CONNECTION — sélectionne une connexion de base</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+---
+title: "SET CONNECTION"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="ecpg.html"><span class="application">ECPG</span>  --  <acronym class="acronym">SQL</acronym> embarqué en C</a></span> » <span class="breadcrumb-link"><a href="ecpg-sql-commands.html">Commandes SQL Embarquées</a></span> » <span class="breadcrumb-node">SET CONNECTION</span><div class="supported-versions">Supported Versions: <a href="../18/ecpg-sql-set-connection.html">18</a> / <a href="../17/ecpg-sql-set-connection.html">17</a> / <strong>16</strong> / <a href="../15/ecpg-sql-set-connection.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ecpg-sql-set-autocommit.html" title="SET AUTOCOMMIT">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="ecpg-sql-commands.html" title="36.14. Commandes SQL Embarquées">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="ecpg-sql-set-descriptor.html" title="SET DESCRIPTOR">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">SET AUTOCOMMIT </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> SET DESCRIPTOR</td></tr></table></div><a id="ECPG-SQL-SET-CONNECTION"></a><div class="titlepage"></div></div>
+
+## SET CONNECTION
+
+<div class="pgContent"><p>SET CONNECTION — sélectionne une connexion de base</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">
 SET CONNECTION [ TO | = ] <em class="replaceable"><code>nom_connexion</code></em>
-   </pre></div><div class="refsect1" id="id-1.7.5.20.15.3"><h2>Description</h2><p>
+   </pre></div>
+
+## Description { id="id-1.7.5.20.15.3" }
+
+<div class="pgContent"><p>
     <code class="command">SET CONNECTION</code> configure la connexion à la base de
     données <span class="quote">« <span class="quote">actuelle</span> »</span>, qui est celle que toutes les commandes
     utilisent, sauf en cas de surcharge.
-   </p></div><div class="refsect1" id="id-1.7.5.20.15.4"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt id="ECPG-SQL-SET-CONNECTION-CONNECTION-NAME"><span class="term"><em class="replaceable"><code>nom_connexion</code></em></span> <a href="#ECPG-SQL-SET-CONNECTION-CONNECTION-NAME" class="id_link">#</a></dt><dd><p>
+   </p></div>
+
+## Paramètres { id="id-1.7.5.20.15.4" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt id="ECPG-SQL-SET-CONNECTION-CONNECTION-NAME"><span class="term"><em class="replaceable"><code>nom_connexion</code></em></span> <a href="#ECPG-SQL-SET-CONNECTION-CONNECTION-NAME" class="id_link">#</a></dt><dd><p>
        Un nom de connexion établi par la commande <code class="command">CONNECT</code>.
-      </p></dd></dl></div></div><div class="refsect1" id="id-1.7.5.20.15.5"><h2>Exemples</h2><pre class="programlisting">
+      </p></dd></dl></div></div>
+
+## Exemples { id="id-1.7.5.20.15.5" }
+
+<div class="pgContent"><pre class="programlisting">
 EXEC SQL SET CONNECTION TO con2;
 EXEC SQL SET CONNECTION = con1;
-   </pre></div><div class="refsect1" id="id-1.7.5.20.15.6"><h2>Compatibility</h2><p>
+   </pre></div>
+
+## Compatibility { id="id-1.7.5.20.15.6" }
+
+<div class="pgContent"><p>
     <code class="command">SET CONNECTION</code> est indiqué dans le standard SQL.
-   </p></div><div class="refsect1" id="id-1.7.5.20.15.7"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="ecpg-sql-connect.html" title="CONNECT">CONNECT</a>, <a class="xref" href="ecpg-sql-disconnect.html" title="DISCONNECT">DISCONNECT</a></span></div></div></div></body></html>
+   </p></div>
+
+## Voir aussi { id="id-1.7.5.20.15.7" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="ecpg-sql-connect.html" title="CONNECT">CONNECT</a>, <a class="xref" href="ecpg-sql-disconnect.html" title="DISCONNECT">DISCONNECT</a></span></div>

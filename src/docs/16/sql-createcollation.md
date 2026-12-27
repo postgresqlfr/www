@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>CREATE COLLATION</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-createcast.html" title="CREATE CAST" /><link rel="next" href="sql-createconversion.html" title="CREATE CONVERSION" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE COLLATION</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createcast.html" title="CREATE CAST">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createconversion.html" title="CREATE CONVERSION">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE CAST </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE CONVERSION</td></tr></table></div><div class="refentry" id="SQL-CREATECOLLATION"><div class="titlepage"></div><a id="id-1.9.3.59.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">CREATE COLLATION</span></h2><p>CREATE COLLATION — définit une nouvelle collation</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+---
+title: "CREATE COLLATION"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE COLLATION</span><div class="supported-versions">Supported Versions: <a href="../18/sql-createcollation.html">18</a> / <a href="../17/sql-createcollation.html">17</a> / <strong>16</strong> / <a href="../15/sql-createcollation.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createcast.html" title="CREATE CAST">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createconversion.html" title="CREATE CONVERSION">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE CAST </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE CONVERSION</td></tr></table></div><a id="SQL-CREATECOLLATION"></a><div class="titlepage"></div><a id="id-1.9.3.59.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">CREATE COLLATION</span>
+
+<div class="pgContent"><p>CREATE COLLATION — définit une nouvelle collation</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">
 CREATE COLLATION [ IF NOT EXISTS ] <em class="replaceable"><code>nom</code></em> (
     [ LOCALE = <em class="replaceable"><code>locale</code></em>, ]
     [ LC_COLLATE = <em class="replaceable"><code>lc_collate</code></em>, ]
@@ -10,14 +21,22 @@ CREATE COLLATION [ IF NOT EXISTS ] <em class="replaceable"><code>nom</code></em>
     [ VERSION = <em class="replaceable"><code>version</code></em> ]
 )
 CREATE COLLATION [ IF NOT EXISTS ] <em class="replaceable"><code>nom</code></em> FROM <em class="replaceable"><code>collation_existante</code></em>
-  </pre></div><div class="refsect1" id="SQL-CREATECOLLATION-DESCRIPTION"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="SQL-CREATECOLLATION-DESCRIPTION" }
+
+<div class="pgContent"><p>
    <code class="command">CREATE COLLATION</code> définit une nouvelle collation utilisant
    la configuration de locale du système d'exploitation spécifiée
    ou par copie d'une collation existante.
   </p><p>
    Pour pouvoir créer une collation, vous devez posséder
    le privilège <code class="literal">CREATE</code> sur le schéma de destination.
-  </p></div><div class="refsect1" id="id-1.9.3.59.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">IF NOT EXISTS</code></span></dt><dd><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.59.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">IF NOT EXISTS</code></span></dt><dd><p>
       Ne renvoie pas d'erreur si une collation du même nom existe déjà.  Une
       note est affichée dans ce cas.  Veuillez noter qu'il n'y a aucune
       garantie que la collation existante ait quelque rapport que ce soit avec
@@ -83,7 +102,11 @@ CREATE COLLATION [ IF NOT EXISTS ] <em class="replaceable"><code>nom</code></em>
       Le nom d'une collation existante à copier. La nouvelle collation
       aura les mêmes propriétés que celle copiée, mais ce sera un objet
       indépendant.
-     </p></dd></dl></div></div><div class="refsect1" id="SQL-CREATECOLLATION-NOTES"><h2>Notes</h2><p>
+     </p></dd></dl></div></div>
+
+## Notes { id="SQL-CREATECOLLATION-NOTES" }
+
+<div class="pgContent"><p>
    <code class="command">CREATE COLLATION</code> acquiert un verrou <code class="literal">SHARE ROW
     EXCLUSIVE</code>, qui est exclusif avec lui-même, sur le catalogue
    système <code class="structname">pg_collation</code>, de sorte qu'une seule
@@ -98,7 +121,11 @@ CREATE COLLATION [ IF NOT EXISTS ] <em class="replaceable"><code>nom</code></em>
    Lors de l'utilisation du fournisseur de collation <code class="literal">libc</code>,
    la locale doit être applicable à l'encodage actuel de la base de données.
    Voir <a class="xref" href="sql-createdatabase.html" title="CREATE DATABASE"><span class="refentrytitle">CREATE DATABASE</span></a> pour les règles précises.
-  </p></div><div class="refsect1" id="SQL-CREATECOLLATION-EXAMPLES"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="SQL-CREATECOLLATION-EXAMPLES" }
+
+<div class="pgContent"><p>
    Créer une collation à partir de la locale système
    <code class="literal">fr_FR.utf8</code>
    (en supposant que l'encodage de la base courante est <code class="literal">UTF8</code>):
@@ -126,9 +153,17 @@ CREATE COLLATION german FROM "de_DE";
    </pre><p>
    Ceci peut être pratique pour pouvoir utiliser dans des applications des noms de collation
    indépendants du système d'exploitation.
-  </p></div><div class="refsect1" id="SQL-CREATECOLLATION-COMPAT"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="SQL-CREATECOLLATION-COMPAT" }
+
+<div class="pgContent"><p>
    Dans le standard SQL se trouve un ordre <code class="command">CREATE COLLATION</code>, mais
    il est limité à la copie d'une collation existante. La syntaxe de création d'une
    nouvelle collation est une extension
    <span class="productname">PostgreSQL</span>.
-  </p></div><div class="refsect1" id="SQL-CREATECOLLATION-SEEALSO"><h2>Voir également</h2><span class="simplelist"><a class="xref" href="sql-altercollation.html" title="ALTER COLLATION"><span class="refentrytitle">ALTER COLLATION</span></a>, <a class="xref" href="sql-dropcollation.html" title="DROP COLLATION"><span class="refentrytitle">DROP COLLATION</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir également { id="SQL-CREATECOLLATION-SEEALSO" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-altercollation.html" title="ALTER COLLATION"><span class="refentrytitle">ALTER COLLATION</span></a>, <a class="xref" href="sql-dropcollation.html" title="DROP COLLATION"><span class="refentrytitle">DROP COLLATION</span></a></span></div>

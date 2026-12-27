@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>CREATE SEQUENCE</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-createschema.html" title="CREATE SCHEMA" /><link rel="next" href="sql-createserver.html" title="CREATE SERVER" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE SEQUENCE</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createschema.html" title="CREATE SCHEMA">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createserver.html" title="CREATE SERVER">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE SCHEMA </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE SERVER</td></tr></table></div><div class="refentry" id="SQL-CREATESEQUENCE"><div class="titlepage"></div><a id="id-1.9.3.81.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">CREATE SEQUENCE</span></h2><p>CREATE SEQUENCE — Définir un nouveau générateur de séquence</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">CREATE [ { TEMPORARY | TEMP } | UNLOGGED ] SEQUENCE [ IF NOT EXISTS ] <em class="replaceable"><code>name</code></em>
+---
+title: "CREATE SEQUENCE"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE SEQUENCE</span><div class="supported-versions">Supported Versions: <a href="../18/sql-createsequence.html">18</a> / <a href="../17/sql-createsequence.html">17</a> / <strong>16</strong> / <a href="../15/sql-createsequence.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createschema.html" title="CREATE SCHEMA">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createserver.html" title="CREATE SERVER">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE SCHEMA </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE SERVER</td></tr></table></div><a id="SQL-CREATESEQUENCE"></a><div class="titlepage"></div><a id="id-1.9.3.81.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">CREATE SEQUENCE</span>
+
+<div class="pgContent"><p>CREATE SEQUENCE — Définir un nouveau générateur de séquence</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">CREATE [ { TEMPORARY | TEMP } | UNLOGGED ] SEQUENCE [ IF NOT EXISTS ] <em class="replaceable"><code>name</code></em>
     [ AS <em class="replaceable"><code>type_donnee</code></em> ]
     [ INCREMENT [ BY ] <em class="replaceable"><code>increment</code></em> ]
     [ MINVALUE <em class="replaceable"><code>valeurmin</code></em> | NO MINVALUE ]
@@ -8,7 +19,11 @@
     [ CACHE <em class="replaceable"><code>cache</code></em> ]
     [ [ NO ] CYCLE ]
     [ OWNED BY { <em class="replaceable"><code>nom_table</code></em>.<em class="replaceable"><code>nom_colonne</code></em> | NONE } ]
-  </pre></div><div class="refsect1" id="id-1.9.3.81.5"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.81.5" }
+
+<div class="pgContent"><p>
    <code class="command">CREATE SEQUENCE</code> crée un nouveau générateur de
    séquence de nombres. Cela implique la création et l'initialisation d'une nouvelle table
    à une seule ligne nommée <em class="replaceable"><code>nom</code></em>. Le générateur appartient à
@@ -37,7 +52,11 @@
    dernière valeur allouée par une session. (Cette valeur peut être rendue obsolète à
    l'affichage par des appels effectifs de <code class="function">nextval</code> dans des sessions
    concurrentes.)
-  </p></div><div class="refsect1" id="id-1.9.3.81.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">TEMPORARY</code> ou <code class="literal">TEMP</code></span></dt><dd><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.81.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">TEMPORARY</code> ou <code class="literal">TEMP</code></span></dt><dd><p>
       Si ce paramètre est spécifié, l'objet séquence n'est créé que pour la session en cours
       et est automatiquement supprimé lors de la sortie de session. Les
       séquences permanentes portant le même nom ne sont pas visibles
@@ -132,7 +151,11 @@
       schéma que la séquence.
       <code class="literal">OWNED BY NONE</code>, valeur par défaut, indique qu'il n'y a
       pas d'association.
-     </p></dd></dl></div></div><div class="refsect1" id="id-1.9.3.81.7"><h2>Notes</h2><p>
+     </p></dd></dl></div></div>
+
+## Notes { id="id-1.9.3.81.7" }
+
+<div class="pgContent"><p>
    <code class="command">DROP SEQUENCE</code> est utilisé pour supprimer une séquence.
   </p><p>
    Les séquences sont fondées sur l'arithmétique <code class="type">bigint</code>, leur échelle
@@ -181,7 +204,11 @@
    D'autre part, <code class="function">setval</code> exécuté sur une telle
    séquence n'est pas pris en compte par les autres sessions avant qu'elle n'aient
    utilisé toutes les valeurs préallouées et cachées.
-  </p></div><div class="refsect1" id="id-1.9.3.81.8"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="id-1.9.3.81.8" }
+
+<div class="pgContent"><p>
    Créer une séquence ascendante appelée <code class="literal">serie</code>, démarrant à
    101 :
    </p><pre class="programlisting">CREATE SEQUENCE serie START 101;
@@ -215,7 +242,11 @@ COPY distributeurs FROM 'fichier_entrees';
 SELECT setval('serie', max(id)) FROM distributeurs;
 END;
    </pre><p>
-  </p></div><div class="refsect1" id="id-1.9.3.81.9"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="id-1.9.3.81.9" }
+
+<div class="pgContent"><p>
    <code class="command">CREATE SEQUENCE</code> est conforme au standard
    <acronym class="acronym">SQL</acronym>, exception faites des remarques suivantes :
    </p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
@@ -226,4 +257,8 @@ END;
       La clause <code class="literal">OWNED BY</code> est une extension
       <span class="productname">PostgreSQL</span>.
      </p></li></ul></div><p>
-  </p></div><div class="refsect1" id="id-1.9.3.81.10"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-altersequence.html" title="ALTER SEQUENCE"><span class="refentrytitle">ALTER SEQUENCE</span></a>, <a class="xref" href="sql-dropsequence.html" title="DROP SEQUENCE"><span class="refentrytitle">DROP SEQUENCE</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.81.10" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-altersequence.html" title="ALTER SEQUENCE"><span class="refentrytitle">ALTER SEQUENCE</span></a>, <a class="xref" href="sql-dropsequence.html" title="DROP SEQUENCE"><span class="refentrytitle">DROP SEQUENCE</span></a></span></div>

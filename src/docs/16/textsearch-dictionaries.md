@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>12.6. Dictionnaires</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="textsearch-parsers.html" title="12.5. Analyseurs" /><link rel="next" href="textsearch-configuration.html" title="12.7. Exemple de configuration" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="textsearch.html">Recherche plein texte</a></span> » <span class="breadcrumb-node">Dictionnaires</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="textsearch-parsers.html" title="12.5. Analyseurs">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="textsearch.html" title="Chapitre 12. Recherche plein texte">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="textsearch-configuration.html" title="12.7. Exemple de configuration">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">12.5. Analyseurs </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 12.7. Exemple de configuration</td></tr></table></div><div class="sect1" id="TEXTSEARCH-DICTIONARIES"><div class="titlepage"><div><div><h2 class="title" style="clear: both">12.6. Dictionnaires <a href="#TEXTSEARCH-DICTIONARIES" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="textsearch-dictionaries.html#TEXTSEARCH-STOPWORDS">12.6.1. Termes courants</a></span></dt><dt><span class="sect2"><a href="textsearch-dictionaries.html#TEXTSEARCH-SIMPLE-DICTIONARY">12.6.2. Dictionnaire simple</a></span></dt><dt><span class="sect2"><a href="textsearch-dictionaries.html#TEXTSEARCH-SYNONYM-DICTIONARY">12.6.3. Dictionnaire des synonymes</a></span></dt><dt><span class="sect2"><a href="textsearch-dictionaries.html#TEXTSEARCH-THESAURUS">12.6.4. Dictionnaire thésaurus</a></span></dt><dt><span class="sect2"><a href="textsearch-dictionaries.html#TEXTSEARCH-ISPELL-DICTIONARY">12.6.5. Dictionnaire <span class="application">Ispell</span></a></span></dt><dt><span class="sect2"><a href="textsearch-dictionaries.html#TEXTSEARCH-SNOWBALL-DICTIONARY">12.6.6. Dictionnaire <span class="application">Snowball</span></a></span></dt></dl></div><p>
+---
+title: "12.6. Dictionnaires"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="textsearch.html">Recherche plein texte</a></span> » <span class="breadcrumb-node">Dictionnaires</span><div class="supported-versions">Supported Versions: <a href="../18/textsearch-dictionaries.html">18</a> / <a href="../17/textsearch-dictionaries.html">17</a> / <strong>16</strong> / <a href="../15/textsearch-dictionaries.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="textsearch-parsers.html" title="12.5. Analyseurs">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="textsearch.html" title="Chapitre 12. Recherche plein texte">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="textsearch-configuration.html" title="12.7. Exemple de configuration">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">12.5. Analyseurs </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 12.7. Exemple de configuration</td></tr></table></div></div>
+
+## 12\.6\. Dictionnaires { id="TEXTSEARCH-DICTIONARIES" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="textsearch-dictionaries.html#TEXTSEARCH-STOPWORDS">12.6.1. Termes courants</a></span></dt><dt><span class="sect2"><a href="textsearch-dictionaries.html#TEXTSEARCH-SIMPLE-DICTIONARY">12.6.2. Dictionnaire simple</a></span></dt><dt><span class="sect2"><a href="textsearch-dictionaries.html#TEXTSEARCH-SYNONYM-DICTIONARY">12.6.3. Dictionnaire des synonymes</a></span></dt><dt><span class="sect2"><a href="textsearch-dictionaries.html#TEXTSEARCH-THESAURUS">12.6.4. Dictionnaire thésaurus</a></span></dt><dt><span class="sect2"><a href="textsearch-dictionaries.html#TEXTSEARCH-ISPELL-DICTIONARY">12.6.5. Dictionnaire <span class="application">Ispell</span></a></span></dt><dt><span class="sect2"><a href="textsearch-dictionaries.html#TEXTSEARCH-SNOWBALL-DICTIONARY">12.6.6. Dictionnaire <span class="application">Snowball</span></a></span></dt></dl></div><p>
    Les dictionnaires sont utilisés pour éliminer des mots qui ne devraient pas
    être considérés dans une recherche (<em class="firstterm">termes courants</em>),
    et pour <em class="firstterm">normaliser</em> des mots pour que des formes
@@ -102,7 +109,11 @@ ALTER TEXT SEARCH CONFIGURATION astro_en
    simplifier la tâche aux dictionnaires suivants. Par exemple, un dictionnaire
    filtrant peut être utilisé pour supprimer les accents des lettres accentuées.
    C'est ce que fait le module <a class="xref" href="unaccent.html" title="F.48. unaccent -- un dictionnaire de recherche plein texte qui supprime les accents">unaccent</a>.
-  </p><div class="sect2" id="TEXTSEARCH-STOPWORDS"><div class="titlepage"><div><div><h3 class="title">12.6.1. Termes courants <a href="#TEXTSEARCH-STOPWORDS" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 12\.6\.1\. Termes courants { id="TEXTSEARCH-STOPWORDS" }
+
+<div class="pgContent"><p>
     Les termes courants sont des mots très courants, apparaissant dans
     pratiquement chaque document et n'ont donc pas de valeur discriminatoire.
     Du coup, ils peuvent être ignorés dans le contexte de la recherche plein
@@ -141,7 +152,11 @@ SELECT ts_rank_cd (to_tsvector('english', 'list stop words'), to_tsquery('list &
     stemmers <code class="literal">Snowball</code> vérifient d'abord leur liste de termes
     courants. La raison de leur comportement différent est qu'ils tentent de
     réduire le bruit.
-   </p></div><div class="sect2" id="TEXTSEARCH-SIMPLE-DICTIONARY"><div class="titlepage"><div><div><h3 class="title">12.6.2. Dictionnaire simple <a href="#TEXTSEARCH-SIMPLE-DICTIONARY" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 12\.6\.2\. Dictionnaire simple { id="TEXTSEARCH-SIMPLE-DICTIONARY" }
+
+<div class="pgContent"><p>
     Le modèle du dictionnaire <code class="literal">simple</code> opère en convertissant
     le jeton en entrée en minuscules puis en vérifiant s'il fait partie de la
     liste des mots courants qu'il a sur fichier. S'il est trouvé dans ce
@@ -226,7 +241,11 @@ SELECT ts_lexize('public.simple_dict', 'The');
      <code class="command">ALTER TEXT SEARCH DICTIONARY</code> sur le dictionnaire. Cela
      peut être une mise à jour <span class="quote">« <span class="quote">à vide</span> »</span>, donc sans réellement
      modifier des valeurs.
-    </p></div></div><div class="sect2" id="TEXTSEARCH-SYNONYM-DICTIONARY"><div class="titlepage"><div><div><h3 class="title">12.6.3. Dictionnaire des synonymes <a href="#TEXTSEARCH-SYNONYM-DICTIONARY" class="id_link">#</a></h3></div></div></div><p>
+    </p></div></div>
+
+### 12\.6\.3\. Dictionnaire des synonymes { id="TEXTSEARCH-SYNONYM-DICTIONARY" }
+
+<div class="pgContent"><p>
     Ce modèle de dictionnaire est utilisé pour créer des dictionnaires qui
     remplacent un mot par un synonyme. Les phrases ne sont pas supportées
     (utilisez le modèle thésaurus pour cela, <a class="xref" href="textsearch-dictionaries.html#TEXTSEARCH-THESAURUS" title="12.6.4. Dictionnaire thésaurus">Section 12.6.4</a>).
@@ -327,7 +346,11 @@ mydb=# SELECT 'indexes are very useful'::tsvector @@ to_tsquery('tst', 'indices'
  t
 (1 row)
     </pre><p>
-   </p></div><div class="sect2" id="TEXTSEARCH-THESAURUS"><div class="titlepage"><div><div><h3 class="title">12.6.4. Dictionnaire thésaurus <a href="#TEXTSEARCH-THESAURUS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 12\.6\.4\. Dictionnaire thésaurus { id="TEXTSEARCH-THESAURUS" }
+
+<div class="pgContent"><p>
     Un dictionnaire thésaurus (parfois abrégé en <acronym class="acronym">TZ</acronym>) est
     un ensemble de mots qui incluent des informations sur les relations des
     mots et des phrases, par exemple des termes plus lointains
@@ -395,7 +418,11 @@ d'autre(s) mot(s) : d'autre(s) mot(s) indexé(s)
      un réindexage. Pour la plupart des autres types de dictionnaires, de petites
      modifications comme l'ajout ou la suppression de termes courants ne demandent
      pas un réindexage.
-    </p></div><div class="sect3" id="TEXTSEARCH-THESAURUS-CONFIG"><div class="titlepage"><div><div><h4 class="title">12.6.4.1. Configuration du thésaurus <a href="#TEXTSEARCH-THESAURUS-CONFIG" class="id_link">#</a></h4></div></div></div><p>
+    </p></div></div>
+
+#### 12\.6\.4\.1\. Configuration du thésaurus { id="TEXTSEARCH-THESAURUS-CONFIG" }
+
+<div class="pgContent"><p>
      Pour définir un nouveau dictionnaire thésaurus, utilisez le modèle
      <code class="literal">thesaurus</code>. Par exemple :
 
@@ -431,7 +458,11 @@ CREATE TEXT SEARCH DICTIONARY thesaurus_simple (
 ALTER TEXT SEARCH CONFIGURATION russian
     ALTER MAPPING FOR asciiword, asciihword, hword_asciipart WITH thesaurus_simple;
      </pre><p>
-    </p></div><div class="sect3" id="TEXTSEARCH-THESAURUS-EXAMPLES"><div class="titlepage"><div><div><h4 class="title">12.6.4.2. Exemple de thésaurus <a href="#TEXTSEARCH-THESAURUS-EXAMPLES" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 12\.6\.4\.2\. Exemple de thésaurus { id="TEXTSEARCH-THESAURUS-EXAMPLES" }
+
+<div class="pgContent"><p>
      Considérez un thésaurus d'astronomie <code class="literal">thesaurus_astro</code>,
      contenant quelques combinaisons de mots d'astronomie :
 
@@ -500,7 +531,11 @@ SELECT plainto_tsquery('supernova star');
 -----------------------------
  'sn' &amp; 'supernova' &amp; 'star'
      </pre><p>
-    </p></div></div><div class="sect2" id="TEXTSEARCH-ISPELL-DICTIONARY"><div class="titlepage"><div><div><h3 class="title">12.6.5. Dictionnaire <span class="application">Ispell</span> <a href="#TEXTSEARCH-ISPELL-DICTIONARY" class="id_link">#</a></h3></div></div></div><p>
+    </p></div>
+
+### 12\.6\.5\. Dictionnaire <span class="application">Ispell</span> { id="TEXTSEARCH-ISPELL-DICTIONARY" }
+
+<div class="pgContent"><p>
     Le modèle de dictionnaire <span class="application">Ispell</span> ajoute le
     support
     des <em class="firstterm">dictionnaires morphologiques</em> qui peuvent
@@ -661,7 +696,11 @@ largehearted
      <span class="application">Hunspell</span> a un support sophistiqué des mots
      composés. Actuellement, <span class="productname">PostgreSQL</span> implémente
      seulement les opérations basiques de Hunspell pour les mots composés.
-    </p></div></div><div class="sect2" id="TEXTSEARCH-SNOWBALL-DICTIONARY"><div class="titlepage"><div><div><h3 class="title">12.6.6. Dictionnaire <span class="application">Snowball</span> <a href="#TEXTSEARCH-SNOWBALL-DICTIONARY" class="id_link">#</a></h3></div></div></div><p>
+    </p></div></div>
+
+### 12\.6\.6\. Dictionnaire <span class="application">Snowball</span> { id="TEXTSEARCH-SNOWBALL-DICTIONARY" }
+
+<div class="pgContent"><p>
     Le modèle de dictionnaire <span class="application">Snowball</span> est basé sur
     le projet de Martin Porter, inventeur du populaire algorithme stemming de
     Porter pour l'anglais. Snowball propose maintenant des algorithmes stemming
@@ -690,4 +729,4 @@ CREATE TEXT SEARCH DICTIONARY english_stem (
     soit ou non capable de simplifier le mot, donc il doit être placé en fin de
     la liste des dictionnaires. Il est inutile de l'avoir avant tout autre
     dictionnaire, car un jeton ne passera jamais au prochain dictionnaire.
-   </p></div></div></div></body></html>
+   </p></div>

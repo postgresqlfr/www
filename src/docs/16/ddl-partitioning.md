@@ -1,9 +1,20 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>5.11. Partitionnement de tables</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="ddl-inherit.html" title="5.10. L'héritage" /><link rel="next" href="ddl-foreign-data.html" title="5.12. Données distantes" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="ddl.html">Définition des données</a></span> » <span class="breadcrumb-node">Partitionnement de tables</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ddl-inherit.html" title="5.10. L'héritage">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="ddl.html" title="Chapitre 5. Définition des données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="ddl-foreign-data.html" title="5.12. Données distantes">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">5.10. L'héritage </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 5.12. Données distantes</td></tr></table></div><div class="sect1" id="DDL-PARTITIONING"><div class="titlepage"><div><div><h2 class="title" style="clear: both">5.11. Partitionnement de tables <a href="#DDL-PARTITIONING" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="ddl-partitioning.html#DDL-PARTITIONING-OVERVIEW">5.11.1. Aperçu</a></span></dt><dt><span class="sect2"><a href="ddl-partitioning.html#DDL-PARTITIONING-DECLARATIVE">5.11.2. Partitionnement déclaratif</a></span></dt><dt><span class="sect2"><a href="ddl-partitioning.html#DDL-PARTITIONING-USING-INHERITANCE">5.11.3. Partitionnement utilisant l'héritage</a></span></dt><dt><span class="sect2"><a href="ddl-partitioning.html#DDL-PARTITION-PRUNING">5.11.4. Élagage de partition</a></span></dt><dt><span class="sect2"><a href="ddl-partitioning.html#DDL-PARTITIONING-CONSTRAINT-EXCLUSION">5.11.5. Partitionnement et contrainte d'exclusion</a></span></dt><dt><span class="sect2"><a href="ddl-partitioning.html#DDL-PARTITIONING-DECLARATIVE-BEST-PRACTICES">5.11.6. Bonnes pratiques avec le partitionnement déclaratif</a></span></dt></dl></div><a id="id-1.5.4.13.2" class="indexterm"></a><a id="id-1.5.4.13.3" class="indexterm"></a><a id="id-1.5.4.13.4" class="indexterm"></a><p>
+---
+title: "5.11. Partitionnement de tables"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="ddl.html">Définition des données</a></span> » <span class="breadcrumb-node">Partitionnement de tables</span><div class="supported-versions">Supported Versions: <a href="../18/ddl-partitioning.html">18</a> / <a href="../17/ddl-partitioning.html">17</a> / <strong>16</strong> / <a href="../15/ddl-partitioning.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ddl-inherit.html" title="5.10. L'héritage">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="ddl.html" title="Chapitre 5. Définition des données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="ddl-foreign-data.html" title="5.12. Données distantes">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">5.10. L'héritage </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 5.12. Données distantes</td></tr></table></div></div>
+
+## 5\.11\. Partitionnement de tables { id="DDL-PARTITIONING" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="ddl-partitioning.html#DDL-PARTITIONING-OVERVIEW">5.11.1. Aperçu</a></span></dt><dt><span class="sect2"><a href="ddl-partitioning.html#DDL-PARTITIONING-DECLARATIVE">5.11.2. Partitionnement déclaratif</a></span></dt><dt><span class="sect2"><a href="ddl-partitioning.html#DDL-PARTITIONING-USING-INHERITANCE">5.11.3. Partitionnement utilisant l'héritage</a></span></dt><dt><span class="sect2"><a href="ddl-partitioning.html#DDL-PARTITION-PRUNING">5.11.4. Élagage de partition</a></span></dt><dt><span class="sect2"><a href="ddl-partitioning.html#DDL-PARTITIONING-CONSTRAINT-EXCLUSION">5.11.5. Partitionnement et contrainte d'exclusion</a></span></dt><dt><span class="sect2"><a href="ddl-partitioning.html#DDL-PARTITIONING-DECLARATIVE-BEST-PRACTICES">5.11.6. Bonnes pratiques avec le partitionnement déclaratif</a></span></dt></dl></div><a id="id-1.5.4.13.2" class="indexterm"></a><a id="id-1.5.4.13.3" class="indexterm"></a><a id="id-1.5.4.13.4" class="indexterm"></a><p>
    <span class="productname">PostgreSQL</span> offre un support basique du
    partitionnement de table. Cette section explique pourquoi et comment
    implanter le partitionnement lors de la conception de la base de données.
-  </p><div class="sect2" id="DDL-PARTITIONING-OVERVIEW"><div class="titlepage"><div><div><h3 class="title">5.11.1. Aperçu <a href="#DDL-PARTITIONING-OVERVIEW" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 5\.11\.1\. Aperçu { id="DDL-PARTITIONING-OVERVIEW" }
+
+<div class="pgContent"><p>
     Le partitionnement fait référence à la division d'une table logique
     volumineuse en plusieurs parties physiques plus petites. Le
     partitionnement comporte de nombreux avantages :
@@ -76,7 +87,11 @@
     peuvent être utilisées à la place. De telles méthodes offrent de la
     flexibilité, mais n'ont pas certains des bénéfices de performance du
     partitionnement déclaratif natif.
-   </p></div><div class="sect2" id="DDL-PARTITIONING-DECLARATIVE"><div class="titlepage"><div><div><h3 class="title">5.11.2. Partitionnement déclaratif <a href="#DDL-PARTITIONING-DECLARATIVE" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 5\.11\.2\. Partitionnement déclaratif { id="DDL-PARTITIONING-DECLARATIVE" }
+
+<div class="pgContent"><p>
     <span class="productname">PostgreSQL</span> donne un moyen de déclarer qu'une
     table est divisée en partitions. La table qui est divisée est appelée
     <em class="firstterm">table partitionnée</em>. La déclaration inclut la
@@ -119,7 +134,11 @@
     la table distante satisfasse la clé de partitionnement. Il existe aussi
     d'autres restrictions. Voir <a class="xref" href="sql-createforeigntable.html" title="CREATE FOREIGN TABLE"><span class="refentrytitle">CREATE FOREIGN TABLE</span></a> pour
     plus d'informations.
-   </p><div class="sect3" id="DDL-PARTITIONING-DECLARATIVE-EXAMPLE"><div class="titlepage"><div><div><h4 class="title">5.11.2.1. Exemple <a href="#DDL-PARTITIONING-DECLARATIVE-EXAMPLE" class="id_link">#</a></h4></div></div></div><p>
+   </p></div>
+
+#### 5\.11\.2\.1\. Exemple { id="DDL-PARTITIONING-DECLARATIVE-EXAMPLE" }
+
+<div class="pgContent"><p>
      Imaginons que nous soyons en train de construire une base de données pour
      une grande société de crème glacée. La société mesure les pics de
      températures chaque jour, ainsi que les ventes de crème glacée dans
@@ -250,7 +269,11 @@ CREATE TABLE measurement_y2008m01 PARTITION OF measurement
      Dans l'exemple ci-dessus, nous créerions une nouvelle partition chaque mois,
      il serait donc avisé d'écrire un script qui génère le DDL nécessaire
      automatiquement.
-    </p></div><div class="sect3" id="DDL-PARTITIONING-DECLARATIVE-MAINTENANCE"><div class="titlepage"><div><div><h4 class="title">5.11.2.2. Maintenance des partitions <a href="#DDL-PARTITIONING-DECLARATIVE-MAINTENANCE" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 5\.11\.2\.2\. Maintenance des partitions { id="DDL-PARTITIONING-DECLARATIVE-MAINTENANCE" }
+
+<div class="pgContent"><p>
      Normalement, l'ensemble des partitions établies lors de la définition
      initiale de la table n'a pas vocation à demeurer statique. Il est
      courant de vouloir supprimer les partitions contenant d'anciennes
@@ -394,7 +417,11 @@ ALTER TABLE measurement_y2006m02 ADD UNIQUE (city_id, logdate);
 ALTER INDEX measurement_city_id_logdate_key
     ATTACH PARTITION measurement_y2006m02_city_id_logdate_key;
 ...</pre><p>
-    </p></div><div class="sect3" id="DDL-PARTITIONING-DECLARATIVE-LIMITATIONS"><div class="titlepage"><div><div><h4 class="title">5.11.2.3. Limitations <a href="#DDL-PARTITIONING-DECLARATIVE-LIMITATIONS" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 5\.11\.2\.3\. Limitations { id="DDL-PARTITIONING-DECLARATIVE-LIMITATIONS" }
+
+<div class="pgContent"><p>
      Les limitations suivantes s'appliquent aux tables partitionnées :
 
      </p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
@@ -479,7 +506,11 @@ ALTER INDEX measurement_city_id_logdate_key
         <code class="literal">ONLY</code> sur une table partitionnée renverra
         systématiquement une erreur.
        </p></li></ul></div><p>
-    </p></div></div><div class="sect2" id="DDL-PARTITIONING-USING-INHERITANCE"><div class="titlepage"><div><div><h3 class="title">5.11.3. Partitionnement utilisant l'héritage <a href="#DDL-PARTITIONING-USING-INHERITANCE" class="id_link">#</a></h3></div></div></div><p>
+    </p></div>
+
+### 5\.11\.3\. Partitionnement utilisant l'héritage { id="DDL-PARTITIONING-USING-INHERITANCE" }
+
+<div class="pgContent"><p>
     Bien que le partitionnement déclaratif natif soit adapté pour la plupart
     des cas d'usage courant, il reste certains cas où une approche plus
     flexible peut être utile. Le partitionnement peut être implémenté en
@@ -501,7 +532,11 @@ ALTER INDEX measurement_city_id_logdate_key
        n'est pas en mesure d'élaguer efficacement les tables filles, la
        performance de la requête peut être faible).
       </p></li></ul></div><p>
-   </p><div class="sect3" id="DDL-PARTITIONING-INHERITANCE-EXAMPLE"><div class="titlepage"><div><div><h4 class="title">5.11.3.1. Exemple <a href="#DDL-PARTITIONING-INHERITANCE-EXAMPLE" class="id_link">#</a></h4></div></div></div><p>
+   </p></div>
+
+#### 5\.11\.3\.1\. Exemple { id="DDL-PARTITIONING-INHERITANCE-EXAMPLE" }
+
+<div class="pgContent"><p>
      Cet exemple construit une structure de partitionnement équivalente à
      l'exemple de partitionnement déclaratif ci-dessus. Procédez aux étapes
      suivantes :
@@ -697,7 +732,11 @@ DO INSTEAD
      nécessiter une quantité de DDL non négligeable. Dans l'exemple
      ci-dessus, nous créerions une nouvelle table fille chaque mois, il
      serait donc sage d'écrire un script qui génère le DDL automatiquement.
-    </p></div><div class="sect3" id="DDL-PARTITIONING-INHERITANCE-MAINTENANCE"><div class="titlepage"><div><div><h4 class="title">5.11.3.2. Maintenance du partitionnement par héritage <a href="#DDL-PARTITIONING-INHERITANCE-MAINTENANCE" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 5\.11\.3\.2\. Maintenance du partitionnement par héritage { id="DDL-PARTITIONING-INHERITANCE-MAINTENANCE" }
+
+<div class="pgContent"><p>
      Pour supprimer les anciennes données rapidement, il suffit de supprimer
      la table fille qui n'est plus nécessaire :
 
@@ -728,7 +767,11 @@ ALTER TABLE measurement_a2008m02 ADD CONSTRAINT y2008m02
 \copy measurement_a2008m02 from 'measurement_a2008m02'
 -- quelques travaux de préparation des données
 ALTER TABLE measurement_a2008m02 INHERIT measurement;</pre><p>
-    </p></div><div class="sect3" id="DDL-PARTITIONING-INHERITANCE-CAVEATS"><div class="titlepage"><div><div><h4 class="title">5.11.3.3. Restrictions <a href="#DDL-PARTITIONING-INHERITANCE-CAVEATS" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 5\.11\.3\.3\. Restrictions { id="DDL-PARTITIONING-INHERITANCE-CAVEATS" }
+
+<div class="pgContent"><p>
      Les restrictions suivantes s'appliquent au partitionnement par
      héritage :
 
@@ -773,7 +816,11 @@ ALTER TABLE measurement_a2008m02 INHERIT measurement;</pre><p>
         redirection de ligne effectuée en interne par le partitionnement
         déclaratif.
        </p></li></ul></div><p>
-    </p></div></div><div class="sect2" id="DDL-PARTITION-PRUNING"><div class="titlepage"><div><div><h3 class="title">5.11.4. Élagage de partition <a href="#DDL-PARTITION-PRUNING" class="id_link">#</a></h3></div></div></div><a id="id-1.5.4.13.9.2" class="indexterm"></a><p>
+    </p></div>
+
+### 5\.11\.4\. Élagage de partition { id="DDL-PARTITION-PRUNING" }
+
+<div class="pgContent"><a id="id-1.5.4.13.9.2" class="indexterm"></a><p>
     L'<em class="firstterm">élagage des partitions</em>
     (<code class="literal">Partition pruning</code>) est une technique d'optimisation
     des requêtes qui vise à améliorer les performances des tables à
@@ -884,7 +931,11 @@ EXPLAIN SELECT count(*) FROM measurement WHERE date_trace &gt;= DATE '2008-01-01
       </p></li></ul></div><p>
    </p><p>
     L'élagage des partitions peut être désactivé à l'aide du paramètre <a class="xref" href="runtime-config-query.html#GUC-ENABLE-PARTITION-PRUNING">enable_partition_pruning</a>.
-   </p></div><div class="sect2" id="DDL-PARTITIONING-CONSTRAINT-EXCLUSION"><div class="titlepage"><div><div><h3 class="title">5.11.5. Partitionnement et contrainte d'exclusion <a href="#DDL-PARTITIONING-CONSTRAINT-EXCLUSION" class="id_link">#</a></h3></div></div></div><a id="id-1.5.4.13.10.2" class="indexterm"></a><p>
+   </p></div>
+
+### 5\.11\.5\. Partitionnement et contrainte d'exclusion { id="DDL-PARTITIONING-CONSTRAINT-EXCLUSION" }
+
+<div class="pgContent"><a id="id-1.5.4.13.10.2" class="indexterm"></a><p>
     Une <em class="firstterm">contrainte d'exclusion</em> est une technique
     d'optimisation de requêtes similaire à l'élagage de partitions. Bien
     qu'elle soit principalement utilisée pour les tables partitionnées avec
@@ -951,7 +1002,11 @@ EXPLAIN SELECT count(*) FROM measurement WHERE date_trace &gt;= DATE '2008-01-01
        héritage fonctionnera bien jusqu'à, peut-être, une centaine de tables
        enfant ; n'essayez pas d'en utiliser plusieurs milliers.
       </p></li></ul></div><p>
-   </p></div><div class="sect2" id="DDL-PARTITIONING-DECLARATIVE-BEST-PRACTICES"><div class="titlepage"><div><div><h3 class="title">5.11.6. Bonnes pratiques avec le partitionnement déclaratif <a href="#DDL-PARTITIONING-DECLARATIVE-BEST-PRACTICES" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 5\.11\.6\. Bonnes pratiques avec le partitionnement déclaratif { id="DDL-PARTITIONING-DECLARATIVE-BEST-PRACTICES" }
+
+<div class="pgContent"><p>
     Il faut choisir avec soin le partitionnement d'une table car les
     performances à la planification et à l'exécution peuvent pâtir d'une
     mauvaise conception.
@@ -1023,4 +1078,4 @@ EXPLAIN SELECT count(*) FROM measurement WHERE date_trace &gt;= DATE '2008-01-01
     souhaitables pour optimiser la stratégie de partitionnement. Ne supposez
     jamais que plus de partitions valent mieux que moins de partitions et
     vice-versa.
-   </p></div></div></div></body></html>
+   </p></div>

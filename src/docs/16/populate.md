@@ -1,11 +1,22 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>14.4. Remplir une base de données</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="explicit-joins.html" title="14.3. Contrôler le planificateur avec des clauses JOIN explicites" /><link rel="next" href="non-durability.html" title="14.5. Configuration avec une perte acceptée" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="performance-tips.html">Conseils sur les performances</a></span> » <span class="breadcrumb-node">Remplir une base de données</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="explicit-joins.html" title="14.3. Contrôler le planificateur avec des clauses JOIN&#10;   explicites">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="performance-tips.html" title="Chapitre 14. Conseils sur les performances">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="non-durability.html" title="14.5. Configuration avec une perte acceptée">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">14.3. Contrôler le planificateur avec des clauses <code class="literal">JOIN</code>
-   explicites </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 14.5. Configuration avec une perte acceptée</td></tr></table></div><div class="sect1" id="POPULATE"><div class="titlepage"><div><div><h2 class="title" style="clear: both">14.4. Remplir une base de données <a href="#POPULATE" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="populate.html#DISABLE-AUTOCOMMIT">14.4.1. Désactivez la validation automatique (autocommit)</a></span></dt><dt><span class="sect2"><a href="populate.html#POPULATE-COPY-FROM">14.4.2. Utilisez <code class="command">COPY</code></a></span></dt><dt><span class="sect2"><a href="populate.html#POPULATE-RM-INDEXES">14.4.3. Supprimez les index</a></span></dt><dt><span class="sect2"><a href="populate.html#POPULATE-RM-FKEYS">14.4.4. Suppression des contraintes de clés étrangères</a></span></dt><dt><span class="sect2"><a href="populate.html#POPULATE-WORK-MEM">14.4.5. Augmentez <code class="varname">maintenance_work_mem</code></a></span></dt><dt><span class="sect2"><a href="populate.html#POPULATE-MAX-WAL-SIZE">14.4.6. Augmenter <code class="varname">max_wal_size</code></a></span></dt><dt><span class="sect2"><a href="populate.html#POPULATE-PITR">14.4.7. Désactiver l'archivage des journaux de transactions et la
+---
+title: "14.4. Remplir une base de données"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="performance-tips.html">Conseils sur les performances</a></span> » <span class="breadcrumb-node">Remplir une base de données</span><div class="supported-versions">Supported Versions: <a href="../18/populate.html">18</a> / <a href="../17/populate.html">17</a> / <strong>16</strong> / <a href="../15/populate.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="explicit-joins.html" title="14.3. Contrôler le planificateur avec des clauses JOIN&#10;   explicites">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="performance-tips.html" title="Chapitre 14. Conseils sur les performances">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="non-durability.html" title="14.5. Configuration avec une perte acceptée">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">14.3. Contrôler le planificateur avec des clauses <code class="literal">JOIN</code>
+   explicites </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 14.5. Configuration avec une perte acceptée</td></tr></table></div></div>
+
+## 14\.4\. Remplir une base de données { id="POPULATE" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="populate.html#DISABLE-AUTOCOMMIT">14.4.1. Désactivez la validation automatique (autocommit)</a></span></dt><dt><span class="sect2"><a href="populate.html#POPULATE-COPY-FROM">14.4.2. Utilisez <code class="command">COPY</code></a></span></dt><dt><span class="sect2"><a href="populate.html#POPULATE-RM-INDEXES">14.4.3. Supprimez les index</a></span></dt><dt><span class="sect2"><a href="populate.html#POPULATE-RM-FKEYS">14.4.4. Suppression des contraintes de clés étrangères</a></span></dt><dt><span class="sect2"><a href="populate.html#POPULATE-WORK-MEM">14.4.5. Augmentez <code class="varname">maintenance_work_mem</code></a></span></dt><dt><span class="sect2"><a href="populate.html#POPULATE-MAX-WAL-SIZE">14.4.6. Augmenter <code class="varname">max_wal_size</code></a></span></dt><dt><span class="sect2"><a href="populate.html#POPULATE-PITR">14.4.7. Désactiver l'archivage des journaux de transactions et la
      réplication en flux</a></span></dt><dt><span class="sect2"><a href="populate.html#POPULATE-ANALYZE">14.4.8. Lancez <code class="command">ANALYZE</code> après</a></span></dt><dt><span class="sect2"><a href="populate.html#POPULATE-PG-DUMP">14.4.9. Quelques notes sur <span class="application">pg_dump</span></a></span></dt></dl></div><p>
    Vous pourriez avoir besoin d'insérer un grand nombre de données pour
    remplir une base de données tout au début. Cette section contient quelques
    suggestions pour réaliser cela de la façon la plus efficace.
-  </p><div class="sect2" id="DISABLE-AUTOCOMMIT"><div class="titlepage"><div><div><h3 class="title">14.4.1. Désactivez la validation automatique (autocommit) <a href="#DISABLE-AUTOCOMMIT" class="id_link">#</a></h3></div></div></div><a id="id-1.5.13.7.3.2" class="indexterm"></a><p>
+  </p></div>
+
+### 14\.4\.1\. Désactivez la validation automatique (autocommit) { id="DISABLE-AUTOCOMMIT" }
+
+<div class="pgContent"><a id="id-1.5.13.7.3.2" class="indexterm"></a><p>
     Lors d'<code class="command">INSERT</code> multiples, désactivez la validation
     automatique et faites une seule validation à la fin (en SQL, ceci
     signifie de lancer <code class="command">BEGIN</code> au début et
@@ -18,7 +29,11 @@
     insertions dans une seule transaction est que si l'insertion d'une ligne
     échoue alors les lignes insérées jusqu'à maintenant seront annulées. Vous
     ne serez donc pas bloqué avec des données partiellement chargées.
-   </p></div><div class="sect2" id="POPULATE-COPY-FROM"><div class="titlepage"><div><div><h3 class="title">14.4.2. Utilisez <code class="command">COPY</code> <a href="#POPULATE-COPY-FROM" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 14\.4\.2\. Utilisez <code class="command">COPY</code> { id="POPULATE-COPY-FROM" }
+
+<div class="pgContent"><p>
     Utilisez l'instruction <a class="link" href="sql-copy.html" title="COPY"><code class="command">COPY</code></a> pour charger toutes les
     lignes en une seule commande, plutôt que d'utiliser une série de
     commandes <code class="command">INSERT</code>. La commande <code class="command">COPY</code>
@@ -52,7 +67,11 @@
     façon. Néanmoins, cette considération ne s'applique que quand <a class="xref" href="runtime-config-wal.html#GUC-WAL-LEVEL">wal_level</a> vaut <code class="literal">minimal</code> car toutes les
     commandes doivent écrire dans les journaux de transactions dans les autres
     cas.
-   </p></div><div class="sect2" id="POPULATE-RM-INDEXES"><div class="titlepage"><div><div><h3 class="title">14.4.3. Supprimez les index <a href="#POPULATE-RM-INDEXES" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 14\.4\.3\. Supprimez les index { id="POPULATE-RM-INDEXES" }
+
+<div class="pgContent"><p>
     Si vous chargez une table tout juste créée, la méthode la plus rapide est
     de créer la table, de charger en lot les données de cette table en
     utilisant <code class="command">COPY</code>, puis de créer tous les index
@@ -67,7 +86,11 @@
     seront manquants. Vous devez aussi y penser à deux fois avant de
     supprimer des index uniques, car la vérification d'erreur apportée par la
     contrainte unique sera perdue tout le temps où l'index est manquant.
-   </p></div><div class="sect2" id="POPULATE-RM-FKEYS"><div class="titlepage"><div><div><h3 class="title">14.4.4. Suppression des contraintes de clés étrangères <a href="#POPULATE-RM-FKEYS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 14\.4\.4\. Suppression des contraintes de clés étrangères { id="POPULATE-RM-FKEYS" }
+
+<div class="pgContent"><p>
     Comme avec les index, une contrainte de clé étrangère peut être vérifiée
     <span class="quote">« <span class="quote">en gros volume</span> »</span> plus efficacement que ligne par ligne.
     Donc, il pourrait être utile de supprimer les contraintes de clés
@@ -89,7 +112,11 @@
     données. Si la suppression temporaire de la contrainte n'est pas
     acceptable, le seul recours possible est de découper les opérations de
     chargement en de plus petites transactions.
-   </p></div><div class="sect2" id="POPULATE-WORK-MEM"><div class="titlepage"><div><div><h3 class="title">14.4.5. Augmentez <code class="varname">maintenance_work_mem</code> <a href="#POPULATE-WORK-MEM" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 14\.4\.5\. Augmentez <code class="varname">maintenance\_work\_mem</code> { id="POPULATE-WORK-MEM" }
+
+<div class="pgContent"><p>
     Augmenter temporairement la variable <a class="xref" href="runtime-config-resource.html#GUC-MAINTENANCE-WORK-MEM">maintenance_work_mem</a> lors du chargement de grosses
     quantités de données peut amener une amélioration des performances. Ceci
     aidera à l'accélération des commandes <code class="command">CREATE INDEX</code> et
@@ -97,7 +124,11 @@
     grand-chose pour la commande <code class="command">COPY</code>. Donc, ce conseil
     est seulement utile quand vous utilisez une des deux ou les deux
     techniques ci-dessus.
-   </p></div><div class="sect2" id="POPULATE-MAX-WAL-SIZE"><div class="titlepage"><div><div><h3 class="title">14.4.6. Augmenter <code class="varname">max_wal_size</code> <a href="#POPULATE-MAX-WAL-SIZE" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 14\.4\.6\. Augmenter <code class="varname">max\_wal\_size</code> { id="POPULATE-MAX-WAL-SIZE" }
+
+<div class="pgContent"><p>
     Augmenter temporairement la variable de configuration <a class="xref" href="runtime-config-wal.html#GUC-MAX-WAL-SIZE">max_wal_size</a> peut aussi aider à un chargement rapide de
     grosses quantités de données. Ceci est dû au fait que charger une grosse
     quantité de données dans <span class="productname">PostgreSQL</span> causera la
@@ -108,8 +139,11 @@
     <code class="varname">max_wal_size</code> temporairement lors du chargement des
     données, le nombre de checkpoints requis peut être significativement
     diminué.
-   </p></div><div class="sect2" id="POPULATE-PITR"><div class="titlepage"><div><div><h3 class="title">14.4.7. Désactiver l'archivage des journaux de transactions et la
-     réplication en flux <a href="#POPULATE-PITR" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 14\.4\.7\. Désactiver l'archivage des journaux de transactions et la réplication en flux { id="POPULATE-PITR" }
+
+<div class="pgContent"><p>
     Lors du chargement de grosse quantité de données dans une instance qui
     utilise l'archivage des journaux de transactions ou la réplication en
     flux, il pourrait être plus rapide de prendre une nouvelle sauvegarde de
@@ -132,7 +166,11 @@
     <code class="literal">minimal</code>. (Elles peuvent garantir la sûreté des données
     de façon moins coûteuse en exécutant un <code class="function">fsync</code> à la
     fin plutôt qu'en écrivant les journaux de transactions.)
-   </p></div><div class="sect2" id="POPULATE-ANALYZE"><div class="titlepage"><div><div><h3 class="title">14.4.8. Lancez <code class="command">ANALYZE</code> après <a href="#POPULATE-ANALYZE" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 14\.4\.8\. Lancez <code class="command">ANALYZE</code> après { id="POPULATE-ANALYZE" }
+
+<div class="pgContent"><p>
     Quand vous avez changé significativement la distribution des données à
     l'intérieur d'une table, exécuter <a class="link" href="sql-analyze.html" title="ANALYZE"><code class="command">ANALYZE</code></a> est fortement
     recommandé. Ceci inclut le chargement de grosses quantités de données
@@ -147,7 +185,11 @@
     pourrait exécuter <code class="command">ANALYZE</code> automatiquement ; voir
     <a class="xref" href="routine-vacuuming.html#VACUUM-FOR-STATISTICS" title="25.1.3. Maintenir les statistiques de l'optimiseur">Section 25.1.3</a> et <a class="xref" href="routine-vacuuming.html#AUTOVACUUM" title="25.1.6. Le démon auto-vacuum">Section 25.1.6</a>
     pour plus d'informations.
-   </p></div><div class="sect2" id="POPULATE-PG-DUMP"><div class="titlepage"><div><div><h3 class="title">14.4.9. Quelques notes sur <span class="application">pg_dump</span> <a href="#POPULATE-PG-DUMP" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 14\.4\.9\. Quelques notes sur <span class="application">pg\_dump</span> { id="POPULATE-PG-DUMP" }
+
+<div class="pgContent"><p>
     Les scripts de sauvegarde générés par <span class="application">pg_dump</span>
     appliquent automatiquement plusieurs des indications ci-dessus, mais pas
     toutes. Pour recharger une sauvegarde <span class="application">pg_dump</span>
@@ -222,10 +264,10 @@
     lors d'une nouvelle création manuelle des index et des clés étrangères.
     Et n'oubliez pas <code class="command">ANALYZE</code> une fois que vous avez
     terminé ; voir <a class="xref" href="routine-vacuuming.html#VACUUM-FOR-STATISTICS" title="25.1.3. Maintenir les statistiques de l'optimiseur">Section 25.1.3</a> et <a class="xref" href="routine-vacuuming.html#AUTOVACUUM" title="25.1.6. Le démon auto-vacuum">Section 25.1.6</a> pour plus d'informations.
-   </p></div><div class="footnotes"><br /><hr style="width:100; text-align:left;margin-left: 0" /><div id="ftn.id-1.5.13.7.11.4.2" class="footnote"><p><a href="#id-1.5.13.7.11.4.2" class="para"><sup class="para">[14] </sup></a>
+   </p><div class="footnotes"><br /><hr style="width:100; text-align:left;margin-left: 0" /><div id="ftn.id-1.5.13.7.11.4.2" class="footnote"><p><a href="#id-1.5.13.7.11.4.2" class="para"><sup class="para">[14] </sup></a>
        Vous pouvez obtenir l'effet de désactivation des clés étrangères en
        utilisant l'option <code class="option">--disable-triggers</code>  --  mais
        réalisez que cela élimine, plutôt que repousse, la validation des clés
        étrangères et qu'il est du coup possible d'insérer des données
        mauvaises si vous l'utilisez.
-      </p></div></div></div></div></body></html>
+      </p></div></div></div>

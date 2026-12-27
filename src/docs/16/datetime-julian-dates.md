@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>B.7. Dates Julien</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="datetime-units-history.html" title="B.6. Histoire des unités" /><link rel="next" href="sql-keywords-appendix.html" title="Annexe C. Mots-clés SQL" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="datetime-appendix.html">Support de date/heure</a></span> » <span class="breadcrumb-node">Dates Julien</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="datetime-units-history.html" title="B.6. Histoire des unités">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="datetime-appendix.html" title="Annexe B. Support de date/heure">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-keywords-appendix.html" title="Annexe C. Mots-clés SQL">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">B.6. Histoire des unités </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Annexe C. Mots-clés <acronym class="acronym">SQL</acronym></td></tr></table></div><div class="sect1" id="DATETIME-JULIAN-DATES"><div class="titlepage"><div><div><h2 class="title" style="clear: both">B.7. Dates Julien <a href="#DATETIME-JULIAN-DATES" class="id_link">#</a></h2></div></div></div><a id="id-1.11.3.10.2" class="indexterm"></a><p>
+---
+title: "B.7. Dates Julien"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="datetime-appendix.html">Support de date/heure</a></span> » <span class="breadcrumb-node">Dates Julien</span><div class="supported-versions">Supported Versions: <a href="../18/datetime-julian-dates.html">18</a> / <a href="../17/datetime-julian-dates.html">17</a> / <strong>16</strong> / <a href="../15/datetime-julian-dates.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="datetime-units-history.html" title="B.6. Histoire des unités">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="datetime-appendix.html" title="Annexe B. Support de date/heure">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-keywords-appendix.html" title="Annexe C. Mots-clés SQL">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">B.6. Histoire des unités </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Annexe C. Mots-clés <acronym class="acronym">SQL</acronym></td></tr></table></div></div>
+
+## B\.7\. Dates Julien { id="DATETIME-JULIAN-DATES" }
+
+<div class="pgContent"><a id="id-1.11.3.10.2" class="indexterm"></a><p>
    Le système de <em class="firstterm">dates Julien</em> est une méthode pour
    numéroter les jours. Il n'a pas de relation avec le calendrier Julien,
    malgré la similarité du nom.
@@ -45,4 +52,4 @@
  2459389
 (1 row)
 </pre><p>
-  </p></div></div></body></html>
+  </p></div>

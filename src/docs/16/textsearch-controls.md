@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>12.3. Contrôler la recherche plein texte</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="textsearch-tables.html" title="12.2. Tables et index" /><link rel="next" href="textsearch-features.html" title="12.4. Fonctionnalités supplémentaires" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="textsearch.html">Recherche plein texte</a></span> » <span class="breadcrumb-node">Contrôler la recherche plein texte</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="textsearch-tables.html" title="12.2. Tables et index">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="textsearch.html" title="Chapitre 12. Recherche plein texte">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="textsearch-features.html" title="12.4. Fonctionnalités supplémentaires">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">12.2. Tables et index </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 12.4. Fonctionnalités supplémentaires</td></tr></table></div><div class="sect1" id="TEXTSEARCH-CONTROLS"><div class="titlepage"><div><div><h2 class="title" style="clear: both">12.3. Contrôler la recherche plein texte <a href="#TEXTSEARCH-CONTROLS" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="textsearch-controls.html#TEXTSEARCH-PARSING-DOCUMENTS">12.3.1. Analyser des documents</a></span></dt><dt><span class="sect2"><a href="textsearch-controls.html#TEXTSEARCH-PARSING-QUERIES">12.3.2. Analyser des requêtes</a></span></dt><dt><span class="sect2"><a href="textsearch-controls.html#TEXTSEARCH-RANKING">12.3.3. Ajouter un score aux résultats d'une recherche</a></span></dt><dt><span class="sect2"><a href="textsearch-controls.html#TEXTSEARCH-HEADLINE">12.3.4. Surligner les résultats</a></span></dt></dl></div><p>
+---
+title: "12.3. Contrôler la recherche plein texte"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="textsearch.html">Recherche plein texte</a></span> » <span class="breadcrumb-node">Contrôler la recherche plein texte</span><div class="supported-versions">Supported Versions: <a href="../18/textsearch-controls.html">18</a> / <a href="../17/textsearch-controls.html">17</a> / <strong>16</strong> / <a href="../15/textsearch-controls.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="textsearch-tables.html" title="12.2. Tables et index">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="textsearch.html" title="Chapitre 12. Recherche plein texte">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="textsearch-features.html" title="12.4. Fonctionnalités supplémentaires">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">12.2. Tables et index </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 12.4. Fonctionnalités supplémentaires</td></tr></table></div></div>
+
+## 12\.3\. Contrôler la recherche plein texte { id="TEXTSEARCH-CONTROLS" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="textsearch-controls.html#TEXTSEARCH-PARSING-DOCUMENTS">12.3.1. Analyser des documents</a></span></dt><dt><span class="sect2"><a href="textsearch-controls.html#TEXTSEARCH-PARSING-QUERIES">12.3.2. Analyser des requêtes</a></span></dt><dt><span class="sect2"><a href="textsearch-controls.html#TEXTSEARCH-RANKING">12.3.3. Ajouter un score aux résultats d'une recherche</a></span></dt><dt><span class="sect2"><a href="textsearch-controls.html#TEXTSEARCH-HEADLINE">12.3.4. Surligner les résultats</a></span></dt></dl></div><p>
    Pour implémenter la recherche plein texte, une fonction doit permettre la
    création d'un <code class="type">tsvector</code> à partir d'un document et la création
    d'un <code class="type">tsquery</code> à partir de la requête d'un utilisateur. De plus,
@@ -8,7 +15,11 @@
    adéquation à la recherche. Il est aussi important de pouvoir afficher
    joliment les résultats. <span class="productname">PostgreSQL</span> fournit un
    support pour toutes ces fonctions.
-  </p><div class="sect2" id="TEXTSEARCH-PARSING-DOCUMENTS"><div class="titlepage"><div><div><h3 class="title">12.3.1. Analyser des documents <a href="#TEXTSEARCH-PARSING-DOCUMENTS" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 12\.3\.1\. Analyser des documents { id="TEXTSEARCH-PARSING-DOCUMENTS" }
+
+<div class="pgContent"><p>
     <span class="productname">PostgreSQL</span> fournit la fonction
     <code class="function">to_tsvector</code> pour convertir un document vers le type de
     données <code class="type">tsvector</code>.
@@ -87,7 +98,11 @@ UPDATE tt SET ti =
     assemblé les valeurs <code class="type">tsvector</code> en utilisant l'opérateur de
     concaténation des <code class="type">tsvector</code>, <code class="literal">||</code>.  (La <a class="xref" href="textsearch-features.html#TEXTSEARCH-MANIPULATE-TSVECTOR" title="12.4.1. Manipuler des documents">Section 12.4.1</a> donne des détails sur ces
     opérations.)
-   </p></div><div class="sect2" id="TEXTSEARCH-PARSING-QUERIES"><div class="titlepage"><div><div><h3 class="title">12.3.2. Analyser des requêtes <a href="#TEXTSEARCH-PARSING-QUERIES" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 12\.3\.2\. Analyser des requêtes { id="TEXTSEARCH-PARSING-QUERIES" }
+
+<div class="pgContent"><p>
     <span class="productname">PostgreSQL</span> fournit les fonctions
     <code class="function">to_tsquery</code>, <code class="function">plainto_tsquery</code>,
     <code class="function">phraseto_tsquery</code> et <code class="function">websearch_to_tsquery</code> pour
@@ -298,7 +313,11 @@ SELECT websearch_to_tsquery('english', '""" )( dummy \\ query &lt;-&gt;');
  'dummi' &amp; 'queri'
 (1 row)
     </pre><p>
-   </p></div><div class="sect2" id="TEXTSEARCH-RANKING"><div class="titlepage"><div><div><h3 class="title">12.3.3. Ajouter un score aux résultats d'une recherche <a href="#TEXTSEARCH-RANKING" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 12\.3\.3\. Ajouter un score aux résultats d'une recherche { id="TEXTSEARCH-RANKING" }
+
+<div class="pgContent"><p>
     Les tentatives de score pour mesurer l'adéquation des documents se font
     par rapport à une certaine requête. Donc, quand il y a beaucoup de
     correspondances, les meilleurs doivent être montrés en premier.
@@ -459,7 +478,11 @@ LIMIT 10;
     qui est très consommateur en entrées/sorties et du coup lent. Malheureusement,
     c'est presque impossible à éviter, car les requêtes intéressantes ont un
     grand nombre de correspondances.
-   </p></div><div class="sect2" id="TEXTSEARCH-HEADLINE"><div class="titlepage"><div><div><h3 class="title">12.3.4. Surligner les résultats <a href="#TEXTSEARCH-HEADLINE" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 12\.3\.4\. Surligner les résultats { id="TEXTSEARCH-HEADLINE" }
+
+<div class="pgContent"><p>
     Pour présenter les résultats d'une recherche, il est préférable d'afficher
     une partie de chaque document et en quoi cette partie concerne la requête.
     Habituellement, les moteurs de recherche affichent des fragments du document
@@ -587,4 +610,4 @@ occurrences to display in the result.',
     <code class="function">ts_headline</code> utilise le document original, pas un résumé
     <code class="type">tsvector</code>, donc elle peut être lente et doit être utilisée
     avec parcimonie et attention.
-   </p></div></div></div></body></html>
+   </p></div>

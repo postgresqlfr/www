@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>35.3. Interfaces client</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="lo-implementation.html" title="35.2. Fonctionnalités de l'implantation" /><link rel="next" href="lo-funcs.html" title="35.4. Fonctions du côté serveur" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="largeobjects.html">Large Objects</a></span> » <span class="breadcrumb-node">Interfaces client</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="lo-implementation.html" title="35.2. Fonctionnalités de l'implantation">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="largeobjects.html" title="Chapitre 35. Large Objects">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="lo-funcs.html" title="35.4. Fonctions du côté serveur">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">35.2. Fonctionnalités de l'implantation </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 35.4. Fonctions du côté serveur</td></tr></table></div><div class="sect1" id="LO-INTERFACES"><div class="titlepage"><div><div><h2 class="title" style="clear: both">35.3. Interfaces client <a href="#LO-INTERFACES" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="lo-interfaces.html#LO-CREATE">35.3.1. Créer un « Large Object »</a></span></dt><dt><span class="sect2"><a href="lo-interfaces.html#LO-IMPORT">35.3.2. Importer un « Large Object »</a></span></dt><dt><span class="sect2"><a href="lo-interfaces.html#LO-EXPORT">35.3.3. Exporter un « Large Object »</a></span></dt><dt><span class="sect2"><a href="lo-interfaces.html#LO-OPEN">35.3.4. Ouvrir un « Large Object » existant</a></span></dt><dt><span class="sect2"><a href="lo-interfaces.html#LO-WRITE">35.3.5. Écrire des données dans un « Large Object »</a></span></dt><dt><span class="sect2"><a href="lo-interfaces.html#LO-READ">35.3.6. Lire des données à partir d'un « Large Object »</a></span></dt><dt><span class="sect2"><a href="lo-interfaces.html#LO-SEEK">35.3.7. Recherche dans un « Large Object »</a></span></dt><dt><span class="sect2"><a href="lo-interfaces.html#LO-TELL">35.3.8. Obtenir la position de recherche d'un « Large Object »</a></span></dt><dt><span class="sect2"><a href="lo-interfaces.html#LO-TRUNCATE">35.3.9. Tronquer un « Large Object »</a></span></dt><dt><span class="sect2"><a href="lo-interfaces.html#LO-CLOSE">35.3.10. Fermer un descripteur de « Large Object »</a></span></dt><dt><span class="sect2"><a href="lo-interfaces.html#LO-UNLINK">35.3.11. Supprimer un objet large</a></span></dt></dl></div><p>
+---
+title: "35.3. Interfaces client"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="largeobjects.html">Large Objects</a></span> » <span class="breadcrumb-node">Interfaces client</span><div class="supported-versions">Supported Versions: <a href="../18/lo-interfaces.html">18</a> / <a href="../17/lo-interfaces.html">17</a> / <strong>16</strong> / <a href="../15/lo-interfaces.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="lo-implementation.html" title="35.2. Fonctionnalités de l'implantation">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="largeobjects.html" title="Chapitre 35. Large Objects">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="lo-funcs.html" title="35.4. Fonctions du côté serveur">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">35.2. Fonctionnalités de l'implantation </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 35.4. Fonctions du côté serveur</td></tr></table></div></div>
+
+## 35\.3\. Interfaces client { id="LO-INTERFACES" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="lo-interfaces.html#LO-CREATE">35.3.1. Créer un « Large Object »</a></span></dt><dt><span class="sect2"><a href="lo-interfaces.html#LO-IMPORT">35.3.2. Importer un « Large Object »</a></span></dt><dt><span class="sect2"><a href="lo-interfaces.html#LO-EXPORT">35.3.3. Exporter un « Large Object »</a></span></dt><dt><span class="sect2"><a href="lo-interfaces.html#LO-OPEN">35.3.4. Ouvrir un « Large Object » existant</a></span></dt><dt><span class="sect2"><a href="lo-interfaces.html#LO-WRITE">35.3.5. Écrire des données dans un « Large Object »</a></span></dt><dt><span class="sect2"><a href="lo-interfaces.html#LO-READ">35.3.6. Lire des données à partir d'un « Large Object »</a></span></dt><dt><span class="sect2"><a href="lo-interfaces.html#LO-SEEK">35.3.7. Recherche dans un « Large Object »</a></span></dt><dt><span class="sect2"><a href="lo-interfaces.html#LO-TELL">35.3.8. Obtenir la position de recherche d'un « Large Object »</a></span></dt><dt><span class="sect2"><a href="lo-interfaces.html#LO-TRUNCATE">35.3.9. Tronquer un « Large Object »</a></span></dt><dt><span class="sect2"><a href="lo-interfaces.html#LO-CLOSE">35.3.10. Fermer un descripteur de « Large Object »</a></span></dt><dt><span class="sect2"><a href="lo-interfaces.html#LO-UNLINK">35.3.11. Supprimer un objet large</a></span></dt></dl></div><p>
    Cette section décrit les possibilités de la bibliothèque d'interface client
    <span class="application">libpq</span> de <span class="productname">PostgreSQL</span>
    permettant d'accéder aux « Large Objects ». L'interface des « Large
@@ -27,7 +34,11 @@
   </p><p>
    Les applications clientes ne peuvent pas utiliser ces fonctions quand une
    connexion libpq est en mode pipeline.
-  </p><div class="sect2" id="LO-CREATE"><div class="titlepage"><div><div><h3 class="title">35.3.1. Créer un « Large Object » <a href="#LO-CREATE" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 35\.3\.1\. Créer un « Large Object » { id="LO-CREATE" }
+
+<div class="pgContent"><p>
     <a id="id-1.7.4.8.7.2.1" class="indexterm"></a>
     La fonction </p><pre class="synopsis">Oid lo_create(PGconn *conn, Oid lobjId); </pre><p>
     crée un nouveau « Large Object ».  L'OID affecté peut être indiqué
@@ -66,7 +77,11 @@
    </p><p>
     Un exemple :
     </p><pre class="programlisting">inv_oid = lo_creat(conn, INV_READ|INV_WRITE);</pre><p>
-   </p></div><div class="sect2" id="LO-IMPORT"><div class="titlepage"><div><div><h3 class="title">35.3.2. Importer un « Large Object » <a href="#LO-IMPORT" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 35\.3\.2\. Importer un « Large Object » { id="LO-IMPORT" }
+
+<div class="pgContent"><p>
     <a id="id-1.7.4.8.8.2.1" class="indexterm"></a>
     Pour importer un fichier du système d'exploitation en tant que « Large
     Object », appelez
@@ -100,7 +115,11 @@
     8.1 ; si cette fonction est exécutée sur un serveur en 8.0, voire
     une version précédente, elle échouera et renverra
     <code class="symbol">InvalidOid</code>.
-   </p></div><div class="sect2" id="LO-EXPORT"><div class="titlepage"><div><div><h3 class="title">35.3.3. Exporter un « Large Object » <a href="#LO-EXPORT" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 35\.3\.3\. Exporter un « Large Object » { id="LO-EXPORT" }
+
+<div class="pgContent"><p>
     <a id="id-1.7.4.8.9.2.1" class="indexterm"></a>
     Pour exporter un « Large Object » en tant que fichier du système
     d'exploitation, appelez
@@ -112,7 +131,11 @@
     spécifie le nom du fichier. Notez que le fichier est écrit par la
     bibliothèque d'interface du client, pas par le serveur. Renvoie 1 en cas
     de succès, -1 en cas d'échec.
-   </p></div><div class="sect2" id="LO-OPEN"><div class="titlepage"><div><div><h3 class="title">35.3.4. Ouvrir un « Large Object » existant <a href="#LO-OPEN" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 35\.3\.4\. Ouvrir un « Large Object » existant { id="LO-OPEN" }
+
+<div class="pgContent"><p>
     <a id="id-1.7.4.8.10.2.1" class="indexterm"></a>
     Pour ouvrir un « Large Object » existant pour lire ou écrire,
     appelez
@@ -163,7 +186,11 @@
     Un exemple :
     </p><pre class="programlisting">inv_fd = lo_open(conn, inv_oid, INV_READ|INV_WRITE);
     </pre><p>
-   </p></div><div class="sect2" id="LO-WRITE"><div class="titlepage"><div><div><h3 class="title">35.3.5. Écrire des données dans un « Large Object » <a href="#LO-WRITE" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 35\.3\.5\. Écrire des données dans un « Large Object » { id="LO-WRITE" }
+
+<div class="pgContent"><p>
     <a id="id-1.7.4.8.11.2.1" class="indexterm"></a>
     La fonction
     </p><pre class="synopsis">int lo_write(PGconn *conn, int fd, const char *buf, size_t len);
@@ -182,7 +209,11 @@
     que <code class="literal">INT_MAX</code>. En pratique, il est préférable de
     transférer les données en plusieurs parties d'au plus quelques
     méga-octets.
-   </p></div><div class="sect2" id="LO-READ"><div class="titlepage"><div><div><h3 class="title">35.3.6. Lire des données à partir d'un « Large Object » <a href="#LO-READ" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 35\.3\.6\. Lire des données à partir d'un « Large Object » { id="LO-READ" }
+
+<div class="pgContent"><p>
     <a id="id-1.7.4.8.12.2.1" class="indexterm"></a>
     La fonction
     </p><pre class="synopsis">int lo_read(PGconn *conn, int fd, char *buf, size_t len);
@@ -201,7 +232,11 @@
     que <code class="literal">INT_MAX</code>. En pratique, il est préférable de
     transférer les données en plusieurs parties d'au plus quelques
     méga-octets.
-   </p></div><div class="sect2" id="LO-SEEK"><div class="titlepage"><div><div><h3 class="title">35.3.7. Recherche dans un « Large Object » <a href="#LO-SEEK" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 35\.3\.7\. Recherche dans un « Large Object » { id="LO-SEEK" }
+
+<div class="pgContent"><p>
     <a id="id-1.7.4.8.13.2.1" class="indexterm"></a>
     Pour modifier l'emplacement courant de lecture ou écriture associé au
     descripteur d'un « Large Object », on utilise
@@ -231,7 +266,11 @@
     <code class="function">lo_lseek64</code> apparaît avec
     <span class="productname">PostgreSQL</span> 9.3. Si cette fonction est exécutée
     sur un serveur de version antérieure, elle échouera et renverra -1.
-   </p></div><div class="sect2" id="LO-TELL"><div class="titlepage"><div><div><h3 class="title">35.3.8. Obtenir la position de recherche d'un « Large Object » <a href="#LO-TELL" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 35\.3\.8\. Obtenir la position de recherche d'un « Large Object » { id="LO-TELL" }
+
+<div class="pgContent"><p>
     <a id="id-1.7.4.8.14.2.1" class="indexterm"></a>
     Pour obtenir la position actuelle de lecture ou écriture d'un descripteur
     de « Large Object », appelez
@@ -253,7 +292,11 @@
     <code class="function">lo_tell64</code> est disponible depuis la version 9.3 de
     <span class="productname">PostgreSQL</span>. Si cette fonction est utilisée sur
     une ancienne version, elle échouera et renverra -1.
-   </p></div><div class="sect2" id="LO-TRUNCATE"><div class="titlepage"><div><div><h3 class="title">35.3.9. Tronquer un « Large Object » <a href="#LO-TRUNCATE" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 35\.3\.9\. Tronquer un « Large Object » { id="LO-TRUNCATE" }
+
+<div class="pgContent"><p>
     <a id="id-1.7.4.8.15.2.1" class="indexterm"></a>
     Pour tronquer un « Large Object » avec une longueur donnée, on
     utilise
@@ -294,7 +337,11 @@ int lo_truncate64(PGconn *conn, int fd, pg_int64 len);
     <code class="function">lo_truncate64</code> est disponible depuis la version 9.3 de
     <span class="productname">PostgreSQL</span>. Si cette fonction est utilisée sur
     une ancienne version, elle échouera et renverra -1.
-   </p></div><div class="sect2" id="LO-CLOSE"><div class="titlepage"><div><div><h3 class="title">35.3.10. Fermer un descripteur de « Large Object » <a href="#LO-CLOSE" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 35\.3\.10\. Fermer un descripteur de « Large Object » { id="LO-CLOSE" }
+
+<div class="pgContent"><p>
     <a id="id-1.7.4.8.16.2.1" class="indexterm"></a>
     Un descripteur de « Large Object » peut être fermé en appelant
     </p><pre class="synopsis">int lo_close(PGconn *conn, int fd);
@@ -305,7 +352,11 @@ int lo_truncate64(PGconn *conn, int fd, pg_int64 len);
    </p><p>
     Tous les descripteurs de « Large Objects » restant ouverts à la
     fin d'une transaction seront automatiquement fermés.
-   </p></div><div class="sect2" id="LO-UNLINK"><div class="titlepage"><div><div><h3 class="title">35.3.11. Supprimer un objet large <a href="#LO-UNLINK" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 35\.3\.11\. Supprimer un objet large { id="LO-UNLINK" }
+
+<div class="pgContent"><p>
     <a id="id-1.7.4.8.17.2.1" class="indexterm"></a>
     Pour supprimer un « Large Object » de la base de données, on
     utilise
@@ -313,4 +364,4 @@ int lo_truncate64(PGconn *conn, int fd, pg_int64 len);
     </pre><p>
     L'argument <em class="parameter"><code>lobjId</code></em> spécifie l'OID du « Large
     Object » à supprimer. En cas d'erreur, le code de retour est -1.
-   </p></div></div></div></body></html>
+   </p></div>

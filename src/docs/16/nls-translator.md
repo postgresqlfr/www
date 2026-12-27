@@ -1,12 +1,23 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>57.1. Pour le traducteur</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="nls.html" title="Chapitre 57. Support natif des langues" /><link rel="next" href="nls-programmer.html" title="57.2. Pour le développeur" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="nls.html">Support natif des langues</a></span> » <span class="breadcrumb-node">Pour le traducteur</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="nls.html" title="Chapitre 57. Support natif des langues">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="nls.html" title="Chapitre 57. Support natif des langues">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="nls-programmer.html" title="57.2. Pour le développeur">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 57. Support natif des langues </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 57.2. Pour le développeur</td></tr></table></div><div class="sect1" id="NLS-TRANSLATOR"><div class="titlepage"><div><div><h2 class="title" style="clear: both">57.1. Pour le traducteur <a href="#NLS-TRANSLATOR" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="nls-translator.html#NLS-TRANSLATOR-REQUIREMENTS">57.1.1. Prérequis</a></span></dt><dt><span class="sect2"><a href="nls-translator.html#NLS-TRANSLATOR-CONCEPTS">57.1.2. Concepts</a></span></dt><dt><span class="sect2"><a href="nls-translator.html#NLS-TRANSLATOR-MESSAGE-CATALOGS">57.1.3. Créer et maintenir des catalogues de messages</a></span></dt><dt><span class="sect2"><a href="nls-translator.html#NLS-TRANSLATOR-EDITING-PO">57.1.4. Éditer les fichiers PO</a></span></dt></dl></div><p>
+---
+title: "57.1. Pour le traducteur"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="nls.html">Support natif des langues</a></span> » <span class="breadcrumb-node">Pour le traducteur</span><div class="supported-versions">Supported Versions: <a href="../18/nls-translator.html">18</a> / <a href="../17/nls-translator.html">17</a> / <strong>16</strong> / <a href="../15/nls-translator.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="nls.html" title="Chapitre 57. Support natif des langues">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="nls.html" title="Chapitre 57. Support natif des langues">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="nls-programmer.html" title="57.2. Pour le développeur">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 57. Support natif des langues </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 57.2. Pour le développeur</td></tr></table></div></div>
+
+## 57\.1\. Pour le traducteur { id="NLS-TRANSLATOR" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="nls-translator.html#NLS-TRANSLATOR-REQUIREMENTS">57.1.1. Prérequis</a></span></dt><dt><span class="sect2"><a href="nls-translator.html#NLS-TRANSLATOR-CONCEPTS">57.1.2. Concepts</a></span></dt><dt><span class="sect2"><a href="nls-translator.html#NLS-TRANSLATOR-MESSAGE-CATALOGS">57.1.3. Créer et maintenir des catalogues de messages</a></span></dt><dt><span class="sect2"><a href="nls-translator.html#NLS-TRANSLATOR-EDITING-PO">57.1.4. Éditer les fichiers PO</a></span></dt></dl></div><p>
    Les programmes <span class="productname">PostgreSQL</span> (serveur et client) peuvent afficher
    leur message dans la langue préférée de l'utilisateur  --  si les messages ont été traduits.
    Créer et maintenir les ensembles de messages traduits nécessite l'aide de
    personnes parlant leur propre langue et souhaitant contribuer à
    <span class="productname">PostgreSQL</span>. Il n'est nul besoin d'être un développeur
    pour cela. Cette section explique comment apporter son aide.
-  </p><div class="sect2" id="NLS-TRANSLATOR-REQUIREMENTS"><div class="titlepage"><div><div><h3 class="title">57.1.1. Prérequis <a href="#NLS-TRANSLATOR-REQUIREMENTS" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 57\.1\.1\. Prérequis { id="NLS-TRANSLATOR-REQUIREMENTS" }
+
+<div class="pgContent"><p>
     Les compétences dans sa langue d'un traducteur ne seront pas jugées  --  cette
     section concerne uniquement les outils logiciels. Théoriquement, seul un
     éditeur de texte est nécessaire. Mais ceci n'est vrai que dans le cas très
@@ -30,7 +41,11 @@
     Toute implémentation locale de gettext devrait être disponible avec sa
     propre documentation. Une partie en est certainement dupliquée dans ce qui suit
     mais des détails complémentaires y sont certainement disponibles.
-   </p></div><div class="sect2" id="NLS-TRANSLATOR-CONCEPTS"><div class="titlepage"><div><div><h3 class="title">57.1.2. Concepts <a href="#NLS-TRANSLATOR-CONCEPTS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 57\.1\.2\. Concepts { id="NLS-TRANSLATOR-CONCEPTS" }
+
+<div class="pgContent"><p>
     Les couples de messages originaux (anglais) et de leurs (possibles)
     traductions sont conservés dans les <em class="firstterm">catalogues de
      messages</em>, un pour chaque programme (bien que des programmes liés
@@ -98,7 +113,11 @@ msgstr "encore une de traduite"
     existe des outils qui vérifient que le message est une chaîne au format
     printf et valident le drapeau c-format en conséquence.
     
-   </p></div><div class="sect2" id="NLS-TRANSLATOR-MESSAGE-CATALOGS"><div class="titlepage"><div><div><h3 class="title">57.1.3. Créer et maintenir des catalogues de messages <a href="#NLS-TRANSLATOR-MESSAGE-CATALOGS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 57\.1\.3\. Créer et maintenir des catalogues de messages { id="NLS-TRANSLATOR-MESSAGE-CATALOGS" }
+
+<div class="pgContent"><p>
     OK, alors comment faire pour créer un catalogue de messages
     <span class="quote">« <span class="quote">vide</span> »</span> ? Tout d'abord, se placer dans le répertoire contenant
     le programme dont on souhaite traduire les messages. S'il existe un
@@ -149,7 +168,11 @@ msgstr "encore une de traduite"
     Si l'algorithme de fusion a une incertitude sur un message particulier,
     il le marquera <span class="quote">« <span class="quote">fuzzy</span> »</span> comme expliqué ci-dessus. Le nouveau
     fichier PO est sauvegardé avec l'extension <code class="filename">.po.new</code>.
-   </p></div><div class="sect2" id="NLS-TRANSLATOR-EDITING-PO"><div class="titlepage"><div><div><h3 class="title">57.1.4. Éditer les fichiers PO <a href="#NLS-TRANSLATOR-EDITING-PO" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 57\.1\.4\. Éditer les fichiers PO { id="NLS-TRANSLATOR-EDITING-PO" }
+
+<div class="pgContent"><p>
     Les fichiers PO sont éditables avec un éditeur de texte standard.
     Il existe aussi plusieurs éditeurs spécialisés pour les fichiers PO. Ils
     aident ce travail en apportant quelques fonctionnalités spécifiques pour
@@ -211,4 +234,4 @@ msgstr "encore une de traduite"
        Il est possible qu'un anglophone puisse aussi ne pas le comprendre ou le
        trouver ambigu. Il est alors préférable d'améliorer le message.
       </p></li></ul></div><p>
-   </p></div></div></div></body></html>
+   </p></div>

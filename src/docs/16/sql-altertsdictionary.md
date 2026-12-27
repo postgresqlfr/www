@@ -1,12 +1,27 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>ALTER TEXT SEARCH DICTIONARY</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-altertsconfig.html" title="ALTER TEXT SEARCH CONFIGURATION" /><link rel="next" href="sql-altertsparser.html" title="ALTER TEXT SEARCH PARSER" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">ALTER TEXT SEARCH DICTIONARY</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-altertsconfig.html" title="ALTER TEXT SEARCH CONFIGURATION">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-altertsparser.html" title="ALTER TEXT SEARCH PARSER">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">ALTER TEXT SEARCH CONFIGURATION </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> ALTER TEXT SEARCH PARSER</td></tr></table></div><div class="refentry" id="SQL-ALTERTSDICTIONARY"><div class="titlepage"></div><a id="id-1.9.3.38.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">ALTER TEXT SEARCH DICTIONARY</span></h2><p>ALTER TEXT SEARCH DICTIONARY — modifier la définition d'un dictionnaire de recherche plein texte</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+---
+title: "ALTER TEXT SEARCH DICTIONARY"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">ALTER TEXT SEARCH DICTIONARY</span><div class="supported-versions">Supported Versions: <a href="../18/sql-altertsdictionary.html">18</a> / <a href="../17/sql-altertsdictionary.html">17</a> / <strong>16</strong> / <a href="../15/sql-altertsdictionary.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-altertsconfig.html" title="ALTER TEXT SEARCH CONFIGURATION">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-altertsparser.html" title="ALTER TEXT SEARCH PARSER">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">ALTER TEXT SEARCH CONFIGURATION </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> ALTER TEXT SEARCH PARSER</td></tr></table></div><a id="SQL-ALTERTSDICTIONARY"></a><div class="titlepage"></div><a id="id-1.9.3.38.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">ALTER TEXT SEARCH DICTIONARY</span>
+
+<div class="pgContent"><p>ALTER TEXT SEARCH DICTIONARY — modifier la définition d'un dictionnaire de recherche plein texte</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">
 ALTER TEXT SEARCH DICTIONARY <em class="replaceable"><code>nom</code></em> (
     <em class="replaceable"><code>option</code></em> [ = <em class="replaceable"><code>valeur</code></em> ] [, ... ]
 )
 ALTER TEXT SEARCH DICTIONARY <em class="replaceable"><code>nom</code></em> RENAME TO <em class="replaceable"><code>nouveau_nom</code></em>
 ALTER TEXT SEARCH DICTIONARY <em class="replaceable"><code>nom</code></em> OWNER TO { <em class="replaceable"><code>nouveau_propriétaire</code></em> | CURRENT_ROLE | CURRENT_USER | SESSION_USER }
 ALTER TEXT SEARCH DICTIONARY <em class="replaceable"><code>nom</code></em> SET SCHEMA <em class="replaceable"><code>nouveau_schéma</code></em>
-  </pre></div><div class="refsect1" id="id-1.9.3.38.5"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.38.5" }
+
+<div class="pgContent"><p>
    <code class="command">ALTER TEXT SEARCH DICTIONARY</code> modifie la définition d'un
    dictionnaire de recherche plein texte. Vous pouvez modifier les options
    spécifiques au modèle d'un dictionnaire. Vous pouvez aussi modifier le nom du
@@ -14,7 +29,11 @@ ALTER TEXT SEARCH DICTIONARY <em class="replaceable"><code>nom</code></em> SET S
   </p><p>
    Vous devez être superutilisateur pour utiliser <code class="command">ALTER TEXT SEARCH
    DICTIONARY</code>.
-  </p></div><div class="refsect1" id="id-1.9.3.38.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.38.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
       Le nom du dictionnaire de recherche plein texte (pouvant être qualifié du
       schéma).
      </p></dd><dt><span class="term"><em class="replaceable"><code>option</code></em></span></dt><dd><p>
@@ -34,7 +53,11 @@ ALTER TEXT SEARCH DICTIONARY <em class="replaceable"><code>nom</code></em> SET S
      </p></dd></dl></div><p>
    Les options spécifiques au modèle peuvent apparaître dans n'importe quel
    ordre.
-  </p></div><div class="refsect1" id="id-1.9.3.38.7"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="id-1.9.3.38.7" }
+
+<div class="pgContent"><p>
    La commande exemple suivante modifie la liste des mots d'arrêt par un
    dictionnaire basé sur Snowball. Les autres paramètres restent inchangés.
   </p><pre class="programlisting">
@@ -58,7 +81,15 @@ ALTER TEXT SEARCH DICTIONARY mon_dico ( dummy );
    <code class="command">ALTER</code> forcera les sessions existantes à relire les
    fichiers de configuration, ce qu'elles ne feraient jamais si elles les
    avaient déjà lus.
-  </p></div><div class="refsect1" id="id-1.9.3.38.8"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="id-1.9.3.38.8" }
+
+<div class="pgContent"><p>
    Il n'existe pas d'instruction <code class="command">ALTER TEXT SEARCH DICTIONARY</code>
    dans le standard SQL.
-  </p></div><div class="refsect1" id="id-1.9.3.38.9"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-createtsdictionary.html" title="CREATE TEXT SEARCH DICTIONARY"><span class="refentrytitle">CREATE TEXT SEARCH DICTIONARY</span></a>, <a class="xref" href="sql-droptsdictionary.html" title="DROP TEXT SEARCH DICTIONARY"><span class="refentrytitle">DROP TEXT SEARCH DICTIONARY</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.38.9" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-createtsdictionary.html" title="CREATE TEXT SEARCH DICTIONARY"><span class="refentrytitle">CREATE TEXT SEARCH DICTIONARY</span></a>, <a class="xref" href="sql-droptsdictionary.html" title="DROP TEXT SEARCH DICTIONARY"><span class="refentrytitle">DROP TEXT SEARCH DICTIONARY</span></a></span></div>

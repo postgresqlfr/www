@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>19.2. Créer un groupe de base de données</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="postgres-user.html" title="19.1. Compte utilisateur PostgreSQL" /><link rel="next" href="server-start.html" title="19.3. Lancer le serveur de bases de données" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="runtime.html">Configuration du serveur et mise en place</a></span> » <span class="breadcrumb-node">Créer un groupe de base de données</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="postgres-user.html" title="19.1. Compte utilisateur PostgreSQL">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="runtime.html" title="Chapitre 19. Configuration du serveur et mise en place">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="server-start.html" title="19.3. Lancer le serveur de bases de données">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">19.1. Compte utilisateur <span class="productname">PostgreSQL</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 19.3. Lancer le serveur de bases de données</td></tr></table></div><div class="sect1" id="CREATING-CLUSTER"><div class="titlepage"><div><div><h2 class="title" style="clear: both">19.2. Créer un groupe de base de données <a href="#CREATING-CLUSTER" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="creating-cluster.html#CREATING-CLUSTER-MOUNT-POINTS">19.2.1. Utilisation de systèmes de fichiers secondaires</a></span></dt><dt><span class="sect2"><a href="creating-cluster.html#CREATING-CLUSTER-FILESYSTEM">19.2.2. Systèmes de fichiers</a></span></dt></dl></div><a id="id-1.6.6.5.2" class="indexterm"></a><a id="id-1.6.6.5.3" class="indexterm"></a><p>
+---
+title: "19.2. Créer un groupe de base de données"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="runtime.html">Configuration du serveur et mise en place</a></span> » <span class="breadcrumb-node">Créer un groupe de base de données</span><div class="supported-versions">Supported Versions: <a href="../18/creating-cluster.html">18</a> / <a href="../17/creating-cluster.html">17</a> / <strong>16</strong> / <a href="../15/creating-cluster.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="postgres-user.html" title="19.1. Compte utilisateur PostgreSQL">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="runtime.html" title="Chapitre 19. Configuration du serveur et mise en place">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="server-start.html" title="19.3. Lancer le serveur de bases de données">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">19.1. Compte utilisateur <span class="productname">PostgreSQL</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 19.3. Lancer le serveur de bases de données</td></tr></table></div></div>
+
+## 19\.2\. Créer un groupe de base de données { id="CREATING-CLUSTER" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="creating-cluster.html#CREATING-CLUSTER-MOUNT-POINTS">19.2.1. Utilisation de systèmes de fichiers secondaires</a></span></dt><dt><span class="sect2"><a href="creating-cluster.html#CREATING-CLUSTER-FILESYSTEM">19.2.2. Systèmes de fichiers</a></span></dt></dl></div><a id="id-1.6.6.5.2" class="indexterm"></a><a id="id-1.6.6.5.3" class="indexterm"></a><p>
    Avant de faire quoi que ce soit, vous devez initialiser un emplacement de
    stockage pour la base de données. Nous appelons ceci un <em class="firstterm">groupe de
    bases de données</em> (le standard <acronym class="acronym">SQL</acronym> utilise le
@@ -143,7 +150,11 @@ root# <strong class="userinput"><code>chown postgres /usr/local/pgsql</code></st
    pour une restauration d'une sauvegarde PITR mais aussi pour de la
    réplication binaire en flux ou pour un système d'exploitation différent, ou
    une mise à jour du système d'exploitation.
-  </p><div class="sect2" id="CREATING-CLUSTER-MOUNT-POINTS"><div class="titlepage"><div><div><h3 class="title">19.2.1. Utilisation de systèmes de fichiers secondaires <a href="#CREATING-CLUSTER-MOUNT-POINTS" class="id_link">#</a></h3></div></div></div><a id="id-1.6.6.5.18.2" class="indexterm"></a><p>
+  </p></div>
+
+### 19\.2\.1\. Utilisation de systèmes de fichiers secondaires { id="CREATING-CLUSTER-MOUNT-POINTS" }
+
+<div class="pgContent"><a id="id-1.6.6.5.18.2" class="indexterm"></a><p>
     Beaucoup d'installations créent leur instance dans des systèmes de fichiers
     (volumes) autres que le volume racine de la machine. Si c'est votre choix,
     il est déconseillé d'utiliser le répertoire
@@ -155,7 +166,11 @@ root# <strong class="userinput"><code>chown postgres /usr/local/pgsql</code></st
     tout particulièrement lors d'opérations comme
     <span class="application">pg_upgrade</span>, et garantit aussi des échecs
     propres si le volume secondaire n'est pas disponible.
-   </p></div><div class="sect2" id="CREATING-CLUSTER-FILESYSTEM"><div class="titlepage"><div><div><h3 class="title">19.2.2. Systèmes de fichiers <a href="#CREATING-CLUSTER-FILESYSTEM" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 19\.2\.2\. Systèmes de fichiers { id="CREATING-CLUSTER-FILESYSTEM" }
+
+<div class="pgContent"><p>
     De manière générale, tout système de fichiers avec une sémantique POSIX
     est utilisable avec PostgreSQL. Les utilisateurs peuvent en choisir
     de différents pour diverses raisons, comme le support du fournisseur,
@@ -163,7 +178,11 @@ root# <strong class="userinput"><code>chown postgres /usr/local/pgsql</code></st
     toutes choses égales par ailleurs, on ne doit pas espérer de grosses
     différences de performances ou de comportement en changeant juste de système
     de fichiers ni en faisant de petites modifications de sa configuration.
-   </p><div class="sect3" id="CREATING-CLUSTER-NFS"><div class="titlepage"><div><div><h4 class="title">19.2.2.1. NFS <a href="#CREATING-CLUSTER-NFS" class="id_link">#</a></h4></div></div></div><a id="id-1.6.6.5.19.3.2" class="indexterm"></a><p>
+   </p></div>
+
+#### 19\.2\.2\.1\. NFS { id="CREATING-CLUSTER-NFS" }
+
+<div class="pgContent"><a id="id-1.6.6.5.19.3.2" class="indexterm"></a><p>
      Il est possible d'utiliser un système de fichier <acronym class="acronym">NFS</acronym>
      pour le répertoire des données de <span class="productname">PostgreSQL</span>.
      <span class="productname">PostgreSQL</span> ne fait rien de spécial sur un
@@ -209,4 +228,4 @@ root# <strong class="userinput"><code>chown postgres /usr/local/pgsql</code></st
      Cette approche peut éviter au DBA de gérer les particularités du NFS,
      mais la complexité de la gestion du stockage distant est bien sûr
      repoussée à un autre niveau.
-    </p></div></div></div></div></body></html>
+    </p></div>

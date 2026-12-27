@@ -1,0 +1,369 @@
+---
+title: "18.1. Construire avec Visual C++ ou le Microsoft Windows SDK"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 15.19</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="install-windows.html">Installation à partir du code source sur
+  <span class="productname">Windows</span></a></span> » <span class="breadcrumb-node">Construire avec <span class="productname">Visual C++</span> ou le
+   <span class="productname">Microsoft Windows SDK</span></span><div class="supported-versions">Supported Versions: <a href="../16/install-windows-full.html">16</a> / <strong>15</strong></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="install-windows.html" title="Chapitre 18. Installation à partir du code source sur&#10;  Windows">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="install-windows.html" title="Chapitre 18. Installation à partir du code source sur&#10;  Windows">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="runtime.html" title="Chapitre 19. Configuration du serveur et mise en place">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 18. Installation à partir du code source sur
+  <span class="productname">Windows</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 15.19">Sommaire</a></td><td width="40%" align="right" valign="top"> Chapitre 19. Configuration du serveur et mise en place</td></tr></table></div></div>
+
+## 18\.1\. Construire avec <span class="productname">Visual C\+\+</span> ou le <span class="productname">Microsoft Windows SDK</span> { id="INSTALL-WINDOWS-FULL" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="install-windows-full.html#id-1.6.5.8.8">18.1.1. Prérequis</a></span></dt><dt><span class="sect2"><a href="install-windows-full.html#id-1.6.5.8.9">18.1.2. Considérations spéciales pour Windows 64 bits</a></span></dt><dt><span class="sect2"><a href="install-windows-full.html#id-1.6.5.8.10">18.1.3. Construction</a></span></dt><dt><span class="sect2"><a href="install-windows-full.html#id-1.6.5.8.11">18.1.4. Nettoyage et installation</a></span></dt><dt><span class="sect2"><a href="install-windows-full.html#id-1.6.5.8.12">18.1.5. Exécuter les tests de régression</a></span></dt></dl></div><p>
+   PostgreSQL peut être compilés avec la suite de compilation Visual
+   C++ de Microsoft. Les compilateurs peuvent être soit <span class="productname">Visual
+    Studio</span>, soit <span class="productname">Visual Studio Express</span>
+   soit certaines versions du <span class="productname">Microsoft Windows
+    SDK</span>. Si vous n'avez pas déjà un environnement
+   <span class="productname">Visual Studio</span> en place, le plus simple est
+   d'utiliser les compilateurs de <span class="productname">Visual Studio 2026</span>
+   ou ceux du <span class="productname">Windows SDK 10</span>,
+   tous les deux disponibles en téléchargement libre sur le site de Microsoft.
+  </p><p>
+   Compiler en 32 bits et 64 bits est possible avec la suite Microsoft
+   Compiler. Compiler en 32 bits est possible à l'aide de
+   <span class="productname">Visual Studio 2013</span> jusqu'à
+   <span class="productname">Visual Studio 2026</span>, ainsi qu'avec les versions
+   autonomes Windows SDK, de la version 8.1a à
+   la version 10. Les compilations 64 bits sont supportées avec
+   <span class="productname">Microsoft Windows SDK</span>, versions 8.1a à
+   version 10, ou <span class="productname">Visual Studio 2013</span> et ses versions
+   ultérieures. La compilation est supportée à partir de <span class="productname">Windows
+    7</span> et <span class="productname">Windows Server 2008 R2 SP1</span>,
+   en compilant avec <span class="productname">Visual Studio 2013</span> jusqu'à
+   <span class="productname">Visual Studio 2026</span>.
+   
+  </p><p>
+   Les outils pour compiler avec <span class="productname">Visual C++</span> ou
+   <span class="productname">Platform SDK</span> sont dans le répertoire
+   <code class="filename">src\tools\msvc</code>. Lors de la compilation, assurez-vous
+   qu'il n'y a pas d'outils de <span class="productname">MinGW</span> ou
+   <span class="productname">Cygwin</span> présents dans votre <code class="literal">PATH</code>
+   système. Assurez-vous aussi que vous avez tous les outils Visual C++
+   requis disponibles dans le <code class="literal">PATH</code>.
+   Dans <span class="productname">Visual Studio</span>, lancez le
+   <span class="application">Visual Studio Command Prompt</span>. Pour compiler
+   une version 64 bits, vous devez utiliser la version 64 bits, et inversement.
+   À partir de <span class="productname">Visual Studio 2017</span>,
+   ceci peut se faire à partir de la ligne de
+   commande en utilisant <code class="command">VsDevCmd.bat</code> (voir
+   <code class="command">-help</code> pour les options disponibles et leur valeurs par
+   défaut). <code class="command">vsvars32.bat</code> est disponible dans
+   <span class="productname">Visual Studio 2015</span> et les versions antérieures
+   dans le même but. À partir du <span class="application">Visual Studio Command
+    Prompt</span>, vous pouvez modifier l'architecture CPU ciblée, le
+   type de compilation, et le système d'exploitation cible grâce à la
+   commande <code class="command">vcvarsall.bat</code>. Par exemple,
+   <code class="command">vcvarsall.bat x64 10.0.10240.0</code> ciblera Windows 10
+   en 64 bits. Voir <code class="command">-help</code> pour les
+   autres options de <code class="command">vcvarsall.bat</code>. Toutes les commandes
+   doivent être exécutées à partir du répertoire
+   <code class="filename">src\tools\msvc</code>.
+  </p><p>
+   Avant de compiler, vous pouvez créer le fichier
+   <code class="filename">config.pl</code> pour y modifier toutes les options de
+   configuration nécessaires, ainsi que les chemins utilisés par les
+   bibliothèques tierces. La configuration complète est déterminée
+   tout d'abord en lisant et en analysant le fichier
+   <code class="filename">config_default.pl</code>, puis en appliquant les
+   modifications provenant du fichier <code class="filename">config.pl</code>. Par
+   exemple, pour indiquer l'emplacement de votre installation de
+   <span class="productname">Python</span>, placez la ligne suivante dans
+   <code class="filename">config.pl</code> :
+   </p><pre class="programlisting">
+   $config-&gt;{python} = 'c:\python310';
+   </pre><p>
+   Vous n'avez besoin de spécifier que les paramètres différents
+   de ceux définis dans <code class="filename">config_default.pl</code>.
+  </p><p>
+   Si vous avez besoin de configurer d'autres variables d'environnement, créez
+   un fichier <code class="filename">buildenv.pl</code>, et placez-y les
+   commandes souhaitées. Par exemple, pour ajouter le chemin vers bison s'il
+   ne se trouve pas dans le <code class="literal">PATH</code>, créez un fichier contenant :
+   </p><pre class="programlisting">
+   $ENV{PATH}=$ENV{PATH} . ';c:\chemin\vers\bison\bin';
+   </pre><p>
+  </p><p>
+   Pour passer d'autres arguments en ligne de commande à la commande
+   de compilation de Visual Studio (msbuild or vcbuild) :
+   </p><pre class="programlisting">
+$ENV{MSBFLAGS}="/m";
+   </pre><p>
+  </p></div>
+
+### 18\.1\.1\. Prérequis { id="id-1.6.5.8.8" }
+
+<div class="pgContent"><p>
+    Les outils suivants sont requis pour compiler
+    <span class="productname">PostgreSQL</span>. Utilisez le fichier
+    <code class="filename">config.pl</code> pour indiquer les chemins
+    des bibliothèques.
+
+    </p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><span class="productname">Microsoft Windows SDK</span></span></dt><dd><p>
+        Si votre environnement de compilation ne contient pas une version
+        supportée du <span class="productname">Microsoft Windows SDK</span>, il est
+        recommandé de mettre à jour vers la dernière version supportée
+        (actuellement la 10), téléchargeable sur le <a class="ulink" href="https://www.microsoft.com/download/" target="_top">site de Microsoft</a>.
+       </p><p>
+        Vous devez toujours inclure la partie <span class="application">Windows Headers and
+         Libraries</span> du SDK. Si vous installez un
+        <span class="productname">Windows SDK</span> incluant les
+        <span class="application">Visual C++ Compilers</span>, vous n'avez pas besoin de
+        <span class="productname">Visual Studio</span>. Notez que la version 8.0a du
+        Windows SDK ne contient plus d'environnement complet de compilation en
+        ligne de commande.
+       </p></dd><dt><span class="term"><span class="productname">Strawberry Perl</span></span></dt><dd><p>
+        Strawberry Perl est requis pour exécuter les scripts de compilation.
+        La commande Perl de MinGW et de Cygwin ne fonctionnera pas. Strawberry Perl
+        doit aussi être présent dans le <code class="literal">PATH</code>. Ses binaires
+        sont téléchargeables à partir du <a class="ulink" href="https://strawberryperl.com" target="_top">site officiel</a>.
+       </p></dd></dl></div><p>
+   </p><p>
+    Les produits suivants ne sont pas nécessaires pour démarrer, mais sont
+    nécessaires pour construire la distribution complète. Utilisez le fichier
+    <code class="filename">config.pl</code> pour indiquer les chemins
+    des bibliothèques.
+
+    </p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><span class="productname">Magicsplat TCL</span></span></dt><dd><p>
+        Nécessaire pour construire <span class="application">PL/Tcl</span>. Les
+        binaires peuvent être téléchargés à partir du <a class="ulink" href="https://www.magicsplat.com/tcl-installer/index.html" target="_top">site
+        officiel</a>.
+       </p></dd><dt><span class="term"><span class="productname">Bison</span> et
+       <span class="productname">Flex</span></span></dt><dd><p>
+        <span class="productname">Bison</span> et <span class="productname">Flex</span>
+        sont nécessaires pour compiler à partir de Git, mais pas pour
+        compiler à partir d'une version distribuée. Seul
+        <span class="productname">Bison</span> 1.875, ou les versions 2.2 et
+        ultérieures fonctionneront. <span class="productname">Flex</span> doit être
+        en version 2.5.31 ou supérieure.
+       </p><p>
+        <span class="productname">Bison</span> et <span class="productname">Flex</span>
+        sont inclus dans la suite d'outils <span class="productname">msys</span>,
+        disponible à partir de son <a class="ulink" href="http://www.mingw.org/wiki/MSYS" target="_top">site officiel</a>, comme
+        partie de la suite de compilation <span class="productname">MinGW</span>.
+       </p><p>
+        Le répertoire contenant
+        <code class="filename">flex.exe</code> et <code class="filename">bison.exe</code>
+        devra être ajouté à la
+        variable d'environnement <code class="literal">PATH</code> dans <code class="filename">buildenv.pl</code>
+        s'il n'y est pas déjà. Dans le cas de MinGW, le répertoire est le
+        sous-répertoire <code class="filename">\msys\1.0\bin</code> de votre répertoire
+        d'installation de MinGW.
+       </p><div class="note"><h3 class="title">Note</h3><p>
+         La distribution Bison de GnuWin32 a apparemment un bug menant à un
+         dysfonctionnement de Bison s'il est installé dans un répertoire
+         dont le nom contient des espaces, tel que l'emplacement par défaut
+         dans les installations en anglais : <code class="filename">C:\Program
+          Files\GnuWin32</code>. Installez-le donc plutôt dans
+         <code class="filename">C:\GnuWin32</code>, ou utilisez le chemin court NTFS de
+         GnuWin32 dans votre variable d'environnement PATH (par exemple
+         <code class="filename">C:\PROGRA~1\GnuWin32</code>).
+        </p></div></dd><dt><span class="term"><span class="productname">Diff</span></span></dt><dd><p>
+        Diff est nécessaire pour exécuter les tests de régression, et peut
+        être téléchargé à partir de la <a class="ulink" href="http://gnuwin32.sourceforge.net" target="_top">page du projet gnuwin32 sur
+         Sourceforge</a>.
+       </p></dd><dt><span class="term"><span class="productname">Gettext</span></span></dt><dd><p>
+        Gettext est requis pour construire le support des langues (NLS), et
+        peut être téléchargé à partir de la <a class="ulink" href="http://gnuwin32.sourceforge.net" target="_top">page du projet gnuwin32 sur
+         Sourceforge</a>. Notez que les binaires, dépendances et
+        fichiers d'en-tête sont tous nécessaires.
+       </p></dd><dt><span class="term"><span class="productname">MIT Kerberos</span></span></dt><dd><p>
+        Requis pour le support de l'authentification GSSAPI. MIT Kerberos est
+        téléchargeable sur le <a class="ulink" href="https://web.mit.edu/Kerberos/dist/index.html" target="_top">site du MIT</a>.
+       </p></dd><dt><span class="term"><span class="productname">libxml2</span> et
+       <span class="productname">libxslt</span></span></dt><dd><p>
+        Nécessaire pour le support du XML. Les binaires sont disponibles sur
+        <a class="ulink" href="https://zlatkovic.com/pub/libxml" target="_top">
+         zlatkovic.com</a> et les sources sur le <a class="ulink" href="http://xmlsoft.org" target="_top">xmlsoft.org</a>. Notez que libxml2
+        nécessite iconv, disponible sur le même site.
+       </p></dd><dt><span class="term"><span class="productname">LZ4</span></span></dt><dd><p>
+       Nécessaire pour la méthode de compression <span class="productname">LZ4</span>.
+       Binaires et sources peuvent être téléchargés depuis
+       <a class="ulink" href="https://github.com/lz4/lz4/releases" target="_top">https://github.com/lz4/lz4/releases</a>.
+      </p></dd><dt><span class="term"><span class="productname">Zstandard</span></span></dt><dd><p>
+       Requis pour la méthode de compression <span class="productname">Zstandard</span>.
+       Binaires et sources peuvent être téléchargés depuis
+       <a class="ulink" href="https://github.com/facebook/zstd/releases" target="_top">https://github.com/facebook/zstd/releases</a>.
+      </p></dd><dt><span class="term"><span class="productname">OpenSSL</span></span></dt><dd><p>
+        Nécessaire pour le support de SSL. Les binaires peuvent être téléchargés à
+        partir de <a class="ulink" href="https://slproweb.com/products/Win32OpenSSL.html" target="_top">slproweb.com</a>,
+        ou les sources à partir de <a class="ulink" href="https://www.openssl.org" target="_top">openssl.org</a>.
+       </p></dd><dt><span class="term"><span class="productname">ossp-uuid</span></span></dt><dd><p>
+        Nécessaire pour le support d'UUID-OSSP (seulement en contrib). Les sources
+        peuvent être récupérées sur <a class="ulink" href="http://www.ossp.org/pkg/lib/uuid/" target="_top">ossp.org</a>.
+       </p></dd><dt><span class="term"><span class="productname">Python</span></span></dt><dd><p>
+        Nécessaire pour la compilation de <span class="application">PL/Python</span>.
+        Les binaires sont téléchargeables sur <a class="ulink" href="https://www.python.org" target="_top">python.org</a>.
+       </p></dd><dt><span class="term"><span class="productname">zlib</span></span></dt><dd><p>
+        Nécessaire pour le support de la compression dans
+        <span class="application">pg_dump</span> et
+        <span class="application">pg_restore</span>. Les binaires sont disponibles sur
+        le <a class="ulink" href="https://www.zlib.net" target="_top">site officiel</a>.
+       </p></dd></dl></div><p>
+   </p></div>
+
+### 18\.1\.2\. Considérations spéciales pour Windows 64 bits { id="id-1.6.5.8.9" }
+
+<div class="pgContent"><p>
+    PostgreSQL ne peut être compilé pour l'architecture x64 que sur un Windows 64
+    bits. Il n'y a pas de support pour les processeurs Itanium.
+   </p><p>
+    Le mélange de versions 32 bits et de versions 64 bits dans le même répertoire
+    de compilation n'est pas supporté. Le système de compilation détecte
+    automatiquement si l'environnement est 32 bits ou 64 bits, et compile
+    PostgreSQL en accord. Pour cette raison, il est important de démarrer
+    la  bonne invite de commande avant de lancer la compilation.
+   </p><p>
+    Pour utiliser une bibliothèque tierce côté serveur, comme
+    <span class="productname">Python</span> ou <span class="productname">OpenSSL</span>,
+    cette bibliothèque <span class="emphasis"><em>doit</em></span> aussi être en 64 bits. Il n'y
+    a pas de support pour le chargement d'une bibliothèque 32 bits sur un
+    serveur 64 bits. Plusieurs bibliothèques de tierce partie que PostgreSQL
+    supporte ne sont disponibles qu'en version 32 bits, auquel cas elles ne
+    peuvent pas être utilisées avec un serveur PostgreSQL 64 bits.
+   </p></div>
+
+### 18\.1\.3\. Construction { id="id-1.6.5.8.10" }
+
+<div class="pgContent"><p>
+    Pour compiler tout PostgreSQL dans la configuration publiée (par défaut), exécutez
+    la commande :
+    </p><pre class="screen"><strong class="userinput"><code>build</code></strong></pre><p>
+    Pour construire tout PostgreSQL dans la configuration de débogage,
+    exécutez :
+    </p><pre class="screen"><strong class="userinput"><code>build DEBUG</code></strong></pre><p>
+    Pour construire un seul projet, par exemple psql, exécutez l'une des deux
+    commandes ci-dessous, suivant que vous souhaitez la configuration par
+    défaut ou celle de débogage :
+    </p><pre class="screen">
+     <strong class="userinput"><code>build psql</code></strong>
+     <strong class="userinput"><code>build DEBUG psql</code></strong>
+    </pre><p>
+    Pour modifier la configuration de compilation par défaut, placez ce qui
+    suit dans le fichier <code class="filename">buildenv.pl</code> :
+    </p><pre class="programlisting">
+$ENV{CONFIG}="Debug";
+    </pre><p>
+   </p><p>
+    Il est aussi possible de compiler à partir de l'interface graphique de Visual
+    Studio. Dans ce cas, vous devez exécuter :
+    </p><pre class="screen"><strong class="userinput"><code>perl mkvcbuild.pl</code></strong></pre><p>
+    à partir de l'invite, puis ouvrir le fichier
+    <code class="filename">pgsql.sln</code> généré (dans le répertoire racine des
+    sources) dans Visual Studio.
+   </p></div>
+
+### 18\.1\.4\. Nettoyage et installation { id="id-1.6.5.8.11" }
+
+<div class="pgContent"><p>
+    La plupart du temps, la récupération automatique des dépendances dans
+    Visual Studio prendra en charge les fichiers modifiés. Mais, s'il y a eu
+    trop de modifications, il peut y avoir besoin de nettoyer
+    l'installation. Pour cela, exécutez simplement la commande
+    <code class="filename">clean.bat</code>, qui nettoiera automatiquement tous les fichiers
+    générés. Vous pouvez aussi l'exécuter avec le paramètre
+    <em class="parameter"><code>dist</code></em>, auquel cas elle se comporte comme
+    <strong class="userinput"><code>make distclean</code></strong>, et supprime aussi les fichiers flex/bison.
+   </p><p>
+    Par défaut, tous les fichiers sont écrits dans un sous-répertoire de
+    <code class="filename">debug</code> ou <code class="filename">release</code>. Pour installer
+    ces fichiers en utilisant les emplacements standards, et pour générer aussi
+    les fichiers nécessaire à l'installation et l'utilisation de la base de données,
+    exécutez la commande :
+    </p><pre class="screen"><strong class="userinput"><code>install c:\destination\directory</code></strong></pre><p>
+   </p><p>
+    Si vous voulez seulement installer les applications clientes et les
+    bibliothèques, vous pouvez utiliser ces commandes :
+    </p><pre class="screen"><strong class="userinput"><code>install c:\destination\directory client</code></strong></pre><p>
+   </p></div>
+
+### 18\.1\.5\. Exécuter les tests de régression { id="id-1.6.5.8.12" }
+
+<div class="pgContent"><p>
+    Pour exécuter les tests de régression, assurez-vous que vous avez terminé
+    la construction de toutes les parties requises. Ensuite, assurez-vous que
+    les DLL nécessaires au chargement de toutes les parties du système (comme
+    les DLL Perl et Python pour les langages de procédure) sont présentes dans
+    le chemin système. Dans le cas contraire, configurez-les dans le fichier
+    <code class="filename">buildenv.pl</code>. Pour lancer les tests, exécutez une des
+    commandes suivantes à partir du répertoire
+    <code class="filename">src\tools\msvc</code> :
+    </p><pre class="screen">
+     <strong class="userinput"><code>vcregress check</code></strong>
+     <strong class="userinput"><code>vcregress installcheck</code></strong>
+     <strong class="userinput"><code>vcregress plcheck</code></strong>
+     <strong class="userinput"><code>vcregress contribcheck</code></strong>
+     <strong class="userinput"><code>vcregress modulescheck</code></strong>
+     <strong class="userinput"><code>vcregress ecpgcheck</code></strong>
+     <strong class="userinput"><code>vcregress isolationcheck</code></strong>
+     <strong class="userinput"><code>vcregress bincheck</code></strong>
+     <strong class="userinput"><code>vcregress recoverycheck</code></strong>
+     <strong class="userinput"><code>vcregress taptest</code></strong>
+    </pre><p>
+    Pour modifier la planification utilisée (en parallèle par défaut),
+    ajoutez-la à la ligne de commande, comme :
+    </p><pre class="screen"><strong class="userinput"><code>vcregress check serial</code></strong></pre><p>
+
+    <code class="command">vcregress taptest</code> peut être utilisé pour exécuter les
+    tests TAP d'un répertoire cible comme :
+
+    </p><pre class="screen"><strong class="userinput"><code>vcregress taptest src\bin\initdb\</code></strong></pre><p>
+
+    Pour plus d'informations sur les tests de régression, voir <a class="xref" href="regress.html" title="Chapitre 33. Tests de régression">Chapitre 33</a>.
+   </p><p>
+    Les tests de régression des programmes clients, avec
+    <code class="command">vcregress bincheck</code>, sur les tests de restauration,
+    avec <code class="command">vcregress recoverycheck</code> ou sur les tests TAP
+    avec <code class="command">vcregress taptest</code>,
+    nécessitent l'installation d'un module Perl supplémentaire :
+    </p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><span class="productname">IPC::Run</span></span></dt><dd><p>
+        Au moment où ces lignes sont écrites, <code class="literal">IPC::Run</code>
+        n'est pas inclus dans l'installation de ActiveState Perl,
+        ni dans la bibliothèque ActiveState Perl Package Manager (PPM). Pour
+        l'installer, téléchargez l'archive source
+        <code class="filename">IPC-Run-&lt;version&gt;.tar.gz</code> à partir du <a class="ulink" href="https://metacpan.org/release/IPC-Run" target="_top">CPAN</a>, et
+        décompressez-la. Modifiez le fichier <code class="filename">buildenv.pl</code> en
+        ajoutant une variable PERL5LIB pointant vers le sous-répertoire
+        <code class="filename">lib</code> des fichiers extraits de l'archive. Par
+        exemple :
+</p><pre class="programlisting">$ENV{PERL5LIB}=$ENV{PERL5LIB} . ';c:\IPC-Run-0.94\lib';</pre><p>
+     </p></dd></dl></div><p>
+  </p><p>
+   Les tests TAP lancés par <code class="command">vcregress</code>) supportent les
+   variables d'environnement <code class="varname">PROVE_TESTS</code>, étendues
+   automatiquement selon le modèle donné, et <code class="varname">PROVE_FLAGS</code>.
+   Elles peuvent être mises en place dans un terminal Windows,
+   avant de lancer <code class="command">vcregress</code> :
+</p><pre class="programlisting">
+set PROVE_FLAGS=--timer --jobs 2
+set PROVE_TESTS=t/020*.pl t/010*.pl
+</pre><p>
+   Il est possible de placer ces paramètres dans
+   <code class="filename">buildenv.pl</code> :
+</p><pre class="programlisting">
+$ENV{PROVE_FLAGS}='--timer --jobs 2'
+$ENV{PROVE_TESTS}='t/020*.pl t/010*.pl'
+</pre><p>
+  </p><p>
+   Certains des tests TAP dépendent d'un ensemble de commandes externes qui
+   pourraient, en option, déclencher des tests de trigger en relation.  Chacune
+   de ces variables peuvent être initialisées ou désinitialisées dans le fichier
+   <code class="filename">buildenv.pl</code> :
+   </p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="varname">GZIP_PROGRAM</code></span></dt><dd><p>
+      Chemin vers une commande <span class="application">gzip</span>. La valeur par
+      défaut est <code class="literal">gzip</code>, qui cherchera une commande de ce nom
+      dans le <code class="varname">PATH</code> configuré.
+     </p></dd><dt><span class="term"><code class="varname">LZ4</code></span></dt><dd><p>
+      Chemin vers une commande <span class="application">lz4</span>. La valeur par
+      défaut est <code class="literal">lz4</code>, qui cherchera une commande de ce nom
+      dans le <code class="varname">PATH</code> configuré.
+     </p></dd><dt><span class="term"><code class="varname">TAR</code></span></dt><dd><p>
+      Chemin vers une commande <span class="application">tar</span>. La valeur par
+      défaut est <code class="literal">tar</code>, qui cherchera une commande de ce nom
+      dans le <code class="varname">PATH</code> configuré.
+     </p></dd><dt><span class="term"><code class="varname">ZSTD</code></span></dt><dd><p>
+      Chemin vers une commande <span class="application">zstd</span>. La valeur par
+      défaut est <code class="literal">zstd</code>, qui cherchera une commande de ce nom
+      dans <code class="envar">PATH</code> configuré.
+     </p></dd></dl></div><p>
+  </p></div>

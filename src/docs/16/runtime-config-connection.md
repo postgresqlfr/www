@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>20.3. Connexions et authentification</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="runtime-config-file-locations.html" title="20.2. Emplacement des fichiers" /><link rel="next" href="runtime-config-resource.html" title="20.4. Consommation des ressources" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="runtime-config.html">Configuration du serveur</a></span> » <span class="breadcrumb-node">Connexions et authentification</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="runtime-config-file-locations.html" title="20.2. Emplacement des fichiers">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="runtime-config.html" title="Chapitre 20. Configuration du serveur">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="runtime-config-resource.html" title="20.4. Consommation des ressources">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">20.2. Emplacement des fichiers </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 20.4. Consommation des ressources</td></tr></table></div><div class="sect1" id="RUNTIME-CONFIG-CONNECTION"><div class="titlepage"><div><div><h2 class="title" style="clear: both">20.3. Connexions et authentification <a href="#RUNTIME-CONFIG-CONNECTION" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="runtime-config-connection.html#RUNTIME-CONFIG-CONNECTION-SETTINGS">20.3.1. Paramètres de connexion</a></span></dt><dt><span class="sect2"><a href="runtime-config-connection.html#RUNTIME-CONFIG-TCP-SETTINGS">20.3.2. TCP Settings</a></span></dt><dt><span class="sect2"><a href="runtime-config-connection.html#RUNTIME-CONFIG-CONNECTION-AUTHENTICATION">20.3.3. Authentification</a></span></dt><dt><span class="sect2"><a href="runtime-config-connection.html#RUNTIME-CONFIG-CONNECTION-SSL">20.3.4. SSL</a></span></dt></dl></div><div class="sect2" id="RUNTIME-CONFIG-CONNECTION-SETTINGS"><div class="titlepage"><div><div><h3 class="title">20.3.1. Paramètres de connexion <a href="#RUNTIME-CONFIG-CONNECTION-SETTINGS" class="id_link">#</a></h3></div></div></div><div class="variablelist"><dl class="variablelist"><dt id="GUC-LISTEN-ADDRESSES"><span class="term"><code class="varname">listen_addresses</code> (<code class="type">string</code>)</span> <a href="#GUC-LISTEN-ADDRESSES" class="id_link">#</a></dt><dd><a id="id-1.6.7.6.2.2.1.2.1" class="indexterm"></a><p>
+---
+title: "20.3. Connexions et authentification"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="runtime-config.html">Configuration du serveur</a></span> » <span class="breadcrumb-node">Connexions et authentification</span><div class="supported-versions">Supported Versions: <a href="../18/runtime-config-connection.html">18</a> / <a href="../17/runtime-config-connection.html">17</a> / <strong>16</strong> / <a href="../15/runtime-config-connection.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="runtime-config-file-locations.html" title="20.2. Emplacement des fichiers">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="runtime-config.html" title="Chapitre 20. Configuration du serveur">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="runtime-config-resource.html" title="20.4. Consommation des ressources">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">20.2. Emplacement des fichiers </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 20.4. Consommation des ressources</td></tr></table></div></div>
+
+## 20\.3\. Connexions et authentification { id="RUNTIME-CONFIG-CONNECTION" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="runtime-config-connection.html#RUNTIME-CONFIG-CONNECTION-SETTINGS">20.3.1. Paramètres de connexion</a></span></dt><dt><span class="sect2"><a href="runtime-config-connection.html#RUNTIME-CONFIG-TCP-SETTINGS">20.3.2. TCP Settings</a></span></dt><dt><span class="sect2"><a href="runtime-config-connection.html#RUNTIME-CONFIG-CONNECTION-AUTHENTICATION">20.3.3. Authentification</a></span></dt><dt><span class="sect2"><a href="runtime-config-connection.html#RUNTIME-CONFIG-CONNECTION-SSL">20.3.4. SSL</a></span></dt></dl></div></div>
+
+### 20\.3\.1\. Paramètres de connexion { id="RUNTIME-CONFIG-CONNECTION-SETTINGS" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt id="GUC-LISTEN-ADDRESSES"><span class="term"><code class="varname">listen_addresses</code> (<code class="type">string</code>)</span> <a href="#GUC-LISTEN-ADDRESSES" class="id_link">#</a></dt><dd><a id="id-1.6.7.6.2.2.1.2.1" class="indexterm"></a><p>
      Indique les adresses TCP/IP sur lesquelles le serveur écoute
      les connexions en provenance d'applications clientes. La valeur prend la forme
      d'une liste de noms d'hôte ou d'adresses IP numériques séparés
@@ -176,7 +187,11 @@
      ignoré si le serveur n'est pas compilé avec le support
      <span class="productname">Bonjour</span>.
      Ce paramètre ne peut être configuré qu'au lancement du serveur.
-    </p></dd></dl></div></div><div class="sect2" id="RUNTIME-CONFIG-TCP-SETTINGS"><div class="titlepage"><div><div><h3 class="title">20.3.2. TCP Settings <a href="#RUNTIME-CONFIG-TCP-SETTINGS" class="id_link">#</a></h3></div></div></div><div class="variablelist"><dl class="variablelist"><dt id="GUC-TCP-KEEPALIVES-IDLE"><span class="term"><code class="varname">tcp_keepalives_idle</code> (<code class="type">integer</code>)</span> <a href="#GUC-TCP-KEEPALIVES-IDLE" class="id_link">#</a></dt><dd><a id="id-1.6.7.6.3.2.1.2.1" class="indexterm"></a><p>
+    </p></dd></dl></div></div>
+
+### 20\.3\.2\. TCP Settings { id="RUNTIME-CONFIG-TCP-SETTINGS" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt id="GUC-TCP-KEEPALIVES-IDLE"><span class="term"><code class="varname">tcp_keepalives_idle</code> (<code class="type">integer</code>)</span> <a href="#GUC-TCP-KEEPALIVES-IDLE" class="id_link">#</a></dt><dd><a id="id-1.6.7.6.3.2.1.2.1" class="indexterm"></a><p>
      Indique la durée sans activité réseau après laquelle le système
      d'exploitation devra envoyer un message TCP au client. Si la valeur de ce
      paramètre est indiquée sans unité, la valeur est supposée être en
@@ -252,7 +267,11 @@
      réseau, il peut être nécessaire d'ajuster le paramètre de keepalive TCP
      au niveau du système d'exploitation ou les paramètres  <a class="xref" href="runtime-config-connection.html#GUC-TCP-KEEPALIVES-IDLE">tcp_keepalives_idle</a>, <a class="xref" href="runtime-config-connection.html#GUC-TCP-KEEPALIVES-INTERVAL">tcp_keepalives_interval</a> et <a class="xref" href="runtime-config-connection.html#GUC-TCP-KEEPALIVES-COUNT">tcp_keepalives_count</a> de
      <span class="productname">PostgreSQL</span>.
-    </p></dd></dl></div></div><div class="sect2" id="RUNTIME-CONFIG-CONNECTION-AUTHENTICATION"><div class="titlepage"><div><div><h3 class="title">20.3.3. Authentification <a href="#RUNTIME-CONFIG-CONNECTION-AUTHENTICATION" class="id_link">#</a></h3></div></div></div><div class="variablelist"><dl class="variablelist"><dt id="GUC-AUTHENTICATION-TIMEOUT"><span class="term"><code class="varname">authentication_timeout</code> (<code class="type">integer</code>)</span> <a href="#GUC-AUTHENTICATION-TIMEOUT" class="id_link">#</a></dt><dd><a id="id-1.6.7.6.4.2.1.2.1" class="indexterm"></a><a id="id-1.6.7.6.4.2.1.2.2" class="indexterm"></a><a id="id-1.6.7.6.4.2.1.2.3" class="indexterm"></a><p>
+    </p></dd></dl></div></div>
+
+### 20\.3\.3\. Authentification { id="RUNTIME-CONFIG-CONNECTION-AUTHENTICATION" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt id="GUC-AUTHENTICATION-TIMEOUT"><span class="term"><code class="varname">authentication_timeout</code> (<code class="type">integer</code>)</span> <a href="#GUC-AUTHENTICATION-TIMEOUT" class="id_link">#</a></dt><dd><a id="id-1.6.7.6.4.2.1.2.1" class="indexterm"></a><a id="id-1.6.7.6.4.2.1.2.2" class="indexterm"></a><a id="id-1.6.7.6.4.2.1.2.3" class="indexterm"></a><p>
      Temps maximum pour terminer l'authentification du client, en
      secondes. Si un client n'a pas terminé le protocole d'authentification
      dans ce délai, le serveur ferme la connexion. Cela protège le serveur
@@ -363,7 +382,11 @@
       Cette option est considérée comme une mesure provisoire jusqu'à ce
       qu'une solution complète soit trouvée. À ce moment, cette option sera
       supprimée.
-     </p></div></dd></dl></div></div><div class="sect2" id="RUNTIME-CONFIG-CONNECTION-SSL"><div class="titlepage"><div><div><h3 class="title">20.3.4. SSL <a href="#RUNTIME-CONFIG-CONNECTION-SSL" class="id_link">#</a></h3></div></div></div><p>
+     </p></div></dd></dl></div></div>
+
+### 20\.3\.4\. SSL { id="RUNTIME-CONFIG-CONNECTION-SSL" }
+
+<div class="pgContent"><p>
   Voir <a class="xref" href="ssl-tcp.html" title="19.9. Connexions TCP/IP sécurisées avec SSL">Section 19.9</a> pour plus d'informations sur la mise en œuvre
   de <acronym class="acronym">SSL</acronym>. Les paramètres de configuration pour le contrôle du
   chiffrement de transfert utilisant les protocoles <acronym class="acronym">TLS</acronym> sont
@@ -593,4 +616,4 @@
     </p><p>
      Ce paramètre ne peut être renseigné que dans le fichier
      <code class="filename">postgresql.conf</code> ou sur la ligne de commande.
-    </p></dd></dl></div></div></div></div></body></html>
+    </p></dd></dl></div></div>

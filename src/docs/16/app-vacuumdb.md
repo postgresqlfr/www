@@ -1,6 +1,17 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>vacuumdb</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="app-reindexdb.html" title="reindexdb" /><link rel="next" href="reference-server.html" title="Applications relatives au serveur PostgreSQL" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="reference-client.html">Applications client de PostgreSQL</a></span> » <span class="breadcrumb-node"><span class="application">vacuumdb</span></span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="app-reindexdb.html" title="reindexdb">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="reference-client.html" title="Applications client de PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="reference-server.html" title="Applications relatives au serveur PostgreSQL">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top"><span class="application">reindexdb</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Applications relatives au serveur PostgreSQL</td></tr></table></div><div class="refentry" id="APP-VACUUMDB"><div class="titlepage"></div><a id="id-1.9.4.22.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle"><span class="application">vacuumdb</span></span></h2><p>vacuumdb — récupère l'espace inutilisé et, optionnellement, analyse une
-   base de données <span class="productname">PostgreSQL</span></p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p id="id-1.9.4.22.4.1"><code class="command">vacuumdb</code> [<em class="replaceable"><code>option_de_connexion</code></em>...] [<em class="replaceable"><code>option</code></em>...]  
+---
+title: "vacuumdb"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="reference-client.html">Applications client de PostgreSQL</a></span> » <span class="breadcrumb-node"><span class="application">vacuumdb</span></span><div class="supported-versions">Supported Versions: <a href="../18/app-vacuumdb.html">18</a> / <a href="../17/app-vacuumdb.html">17</a> / <strong>16</strong> / <a href="../15/app-vacuumdb.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="app-reindexdb.html" title="reindexdb">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="reference-client.html" title="Applications client de PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="reference-server.html" title="Applications relatives au serveur PostgreSQL">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top"><span class="application">reindexdb</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Applications relatives au serveur PostgreSQL</td></tr></table></div><a id="APP-VACUUMDB"></a><div class="titlepage"></div><a id="id-1.9.4.22.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle"><span class="application">vacuumdb</span></span>
+
+<div class="pgContent"><p>vacuumdb — récupère l'espace inutilisé et, optionnellement, analyse une
+   base de données <span class="productname">PostgreSQL</span></p></div>
+
+## Synopsis
+
+<div class="pgContent"><div class="cmdsynopsis"><p id="id-1.9.4.22.4.1"><code class="command">vacuumdb</code> [<em class="replaceable"><code>option_de_connexion</code></em>...] [<em class="replaceable"><code>option</code></em>...]  
     [
        <code class="option">-t</code>  |   <code class="option">--table</code>  
      <em class="replaceable"><code>table</code></em>
@@ -20,7 +31,11 @@
         ]
          
     ]
-   ...  [<em class="replaceable"><code>dbname</code></em>]</p></div><div class="cmdsynopsis"><p id="id-1.9.4.22.4.3"><code class="command">vacuumdb</code> [<em class="replaceable"><code>options_de_connexion</code></em>...] [<em class="replaceable"><code>option</code></em>...]   <code class="option">-a</code>  |   <code class="option">--all</code>  </p></div></div><div class="refsect1" id="id-1.9.4.22.5"><h2>Description</h2><p>
+   ...  [<em class="replaceable"><code>dbname</code></em>]</p></div><div class="cmdsynopsis"><p id="id-1.9.4.22.4.3"><code class="command">vacuumdb</code> [<em class="replaceable"><code>options_de_connexion</code></em>...] [<em class="replaceable"><code>option</code></em>...]   <code class="option">-a</code>  |   <code class="option">--all</code>  </p></div></div>
+
+## Description { id="id-1.9.4.22.5" }
+
+<div class="pgContent"><p>
    <span class="application">vacuumdb</span> est un outil de nettoyage d'une base de
    données. <span class="application">vacuumdb</span> peut également engendrer des
    statistiques internes utilisées par l'optimiseur de requêtes de
@@ -31,7 +46,11 @@
    de différence réelle entre exécuter
    des VACUUM et des ANALYZE sur les bases de données via cet outil et via
    d'autres méthodes pour accéder au serveur.
-  </p></div><div class="refsect1" id="id-1.9.4.22.6"><h2>Options</h2><p>
+  </p></div>
+
+## Options { id="id-1.9.4.22.6" }
+
+<div class="pgContent"><p>
    <span class="application">vacuumdb</span> accepte les arguments suivants sur la
    ligne de commande :
 
@@ -215,7 +234,11 @@
        les paramètres de la chaîne de connexion autres que le nom de la base
        lui-même seront réutilisés lors de la connexion aux autres bases.
       </p></dd></dl></div><p>
-  </p></div><div class="refsect1" id="id-1.9.4.22.7"><h2>Environnement</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="envar">PGDATABASE</code><br /></span><span class="term"><code class="envar">PGHOST</code><br /></span><span class="term"><code class="envar">PGPORT</code><br /></span><span class="term"><code class="envar">PGUSER</code></span></dt><dd><p>
+  </p></div>
+
+## Environnement { id="id-1.9.4.22.7" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="envar">PGDATABASE</code><br /></span><span class="term"><code class="envar">PGHOST</code><br /></span><span class="term"><code class="envar">PGPORT</code><br /></span><span class="term"><code class="envar">PGUSER</code></span></dt><dd><p>
       Paramètres de connexion par défaut.
      </p></dd><dt><span class="term"><code class="envar">PG_COLOR</code></span></dt><dd><p>
       Indique s'il faut utiliser des couleurs dans les messages de diagnostic.
@@ -226,20 +249,32 @@
    <span class="productname">PostgreSQL</span>, utilise aussi les variables
    d'environnement supportées par la bibliothèque
    <span class="application">libpq</span> (voir <a class="xref" href="libpq-envars.html" title="34.15. Variables d'environnement">Section 34.15</a>).
-  </p></div><div class="refsect1" id="id-1.9.4.22.8"><h2>Diagnostics</h2><p>
+  </p></div>
+
+## Diagnostics { id="id-1.9.4.22.8" }
+
+<div class="pgContent"><p>
    En cas de difficultés, il peut être utile de consulter <a class="xref" href="sql-vacuum.html" title="VACUUM"><span class="refentrytitle" id="SQL-VACUUM-TITLE">VACUUM</span></a> et <a class="xref" href="app-psql.html" title="psql"><span class="refentrytitle" id="APP-PSQL-TITLE"><span class="application">psql</span></span></a>, sections présentant
    les problèmes éventuels et les messages d'erreur.
   </p><p>
    Le serveur de base de données doit fonctionner sur le serveur cible. Les
    paramètres de connexion éventuels et les variables d'environnement utilisés
    par la bibliothèque cliente <span class="application">libpq</span> s'appliquent.
-  </p></div><div class="refsect1" id="id-1.9.4.22.9"><h2>Notes</h2><p>
+  </p></div>
+
+## Notes { id="id-1.9.4.22.9" }
+
+<div class="pgContent"><p>
    <span class="application">vacuumdb</span> peut avoir besoin de se connecter
    plusieurs fois au serveur <span class="productname">PostgreSQL</span>. Afin
    d'éviter de saisir le mot de passe à chaque fois, on peut utiliser un
    fichier <code class="filename">~/.pgpass</code>. Voir <a class="xref" href="libpq-pgpass.html" title="34.16. Fichier de mots de passe">Section 34.16</a>
    pour plus d'informations.
-  </p></div><div class="refsect1" id="id-1.9.4.22.10"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="id-1.9.4.22.10" }
+
+<div class="pgContent"><p>
    Pour nettoyer la base de données <code class="literal">test</code> :
    </p><pre class="screen"><code class="prompt">$ </code><strong class="userinput"><code>vacuumdb test</code></strong>
    </pre><p>
@@ -260,4 +295,8 @@
    <code class="literal">xyzzy</code> :
 </p><pre class="screen">
 <code class="prompt">$ </code><strong class="userinput"><code>vacuumdb --schema='foo' --schema='bar' xyzzy</code></strong>
-</pre></div><div class="refsect1" id="id-1.9.4.22.11"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-vacuum.html" title="VACUUM"><span class="refentrytitle" id="SQL-VACUUM-TITLE">VACUUM</span></a></span></div></div></div></body></html>
+</pre></div>
+
+## Voir aussi { id="id-1.9.4.22.11" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-vacuum.html" title="VACUUM"><span class="refentrytitle" id="SQL-VACUUM-TITLE">VACUUM</span></a></span></div>

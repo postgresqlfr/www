@@ -1,8 +1,23 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>CREATE VIEW</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-createusermapping.html" title="CREATE USER MAPPING" /><link rel="next" href="sql-deallocate.html" title="DEALLOCATE" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE VIEW</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createusermapping.html" title="CREATE USER MAPPING">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-deallocate.html" title="DEALLOCATE">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE USER MAPPING </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> DEALLOCATE</td></tr></table></div><div class="refentry" id="SQL-CREATEVIEW"><div class="titlepage"></div><a id="id-1.9.3.97.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">CREATE VIEW</span></h2><p>CREATE VIEW — Définir une vue</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">CREATE [ OR REPLACE ] [ TEMP | TEMPORARY ] [ RECURSIVE ] VIEW <em class="replaceable"><code>nom</code></em> [ ( <em class="replaceable"><code>nom_colonne</code></em> [, ...] ) ]
+---
+title: "CREATE VIEW"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE VIEW</span><div class="supported-versions">Supported Versions: <a href="../18/sql-createview.html">18</a> / <a href="../17/sql-createview.html">17</a> / <strong>16</strong> / <a href="../15/sql-createview.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createusermapping.html" title="CREATE USER MAPPING">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-deallocate.html" title="DEALLOCATE">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE USER MAPPING </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> DEALLOCATE</td></tr></table></div><a id="SQL-CREATEVIEW"></a><div class="titlepage"></div><a id="id-1.9.3.97.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">CREATE VIEW</span>
+
+<div class="pgContent"><p>CREATE VIEW — Définir une vue</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">CREATE [ OR REPLACE ] [ TEMP | TEMPORARY ] [ RECURSIVE ] VIEW <em class="replaceable"><code>nom</code></em> [ ( <em class="replaceable"><code>nom_colonne</code></em> [, ...] ) ]
     [ WITH ( <em class="replaceable"><code>nom_option_vue</code></em> [= <em class="replaceable"><code>valeur_option_vue</code></em>] [, ... ] ) ]
     AS <em class="replaceable"><code>requête</code></em>
-    [ WITH [ CASCADED | LOCAL ] CHECK OPTION ]</pre></div><div class="refsect1" id="id-1.9.3.97.5"><h2>Description</h2><p>
+    [ WITH [ CASCADED | LOCAL ] CHECK OPTION ]</pre></div>
+
+## Description { id="id-1.9.3.97.5" }
+
+<div class="pgContent"><p>
    <code class="command">CREATE VIEW</code> définit une vue d'après une requête. La
    vue n'est pas matérialisée physiquement. Au lieu de cela, la requête
    est lancée chaque fois qu'une vue est utilisée dans une requête.
@@ -23,7 +38,11 @@
    de fournir de schéma pour les vues temporaires. Le
    nom de la vue doit être différent du nom de toute autre relation (table, séquence,
    index, vue, vue matérialisée ou table distante) du même schéma.
-  </p></div><div class="refsect1" id="id-1.9.3.97.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">TEMPORARY</code> ou <code class="literal">TEMP</code></span></dt><dd><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.97.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">TEMPORARY</code> ou <code class="literal">TEMP</code></span></dt><dd><p>
       La vue est temporaire. Les vues temporaires sont automatiquement supprimées
 	  en fin de session. Les relations permanentes qui portent le même nom ne sont plus
       visibles pour la session tant que la vue temporaire existe, sauf
@@ -121,7 +140,11 @@ CREATE VIEW [ <em class="replaceable"><code>schéma</code></em> . ] <em class="r
   seront ignorées dans la requête réécrite, ainsi que toutes les
   vérifications provenant de vues automatiquement modifiables définies au
   niveau haut d'une relation avec la règle <code class="literal">INSTEAD</code>.
- </p></dd></dl></div></div><div class="refsect1" id="id-1.9.3.97.7"><h2>Notes</h2><p>
+ </p></dd></dl></div></div>
+
+## Notes { id="id-1.9.3.97.7" }
+
+<div class="pgContent"><p>
 L'instruction <a class="link" href="sql-dropview.html" title="DROP VIEW"><code class="command">DROP VIEW</code></a>
 est utilisée pour supprimer les vues.
 </p><p>
@@ -204,7 +227,11 @@ quelque chose comme :
     propriétaire de la vue pour la remplacer (ceci incluant aussi les membres du
     rôle propriétaire).
 
-   </p><div class="refsect2" id="SQL-CREATEVIEW-UPDATABLE-VIEWS"><h3>Vues modifiables</h3><a id="id-1.9.3.97.7.11.2" class="indexterm"></a><p>
+   </p></div>
+
+### Vues modifiables { id="SQL-CREATEVIEW-UPDATABLE-VIEWS" }
+
+<div class="pgContent"><a id="id-1.9.3.97.7.11.2" class="indexterm"></a><p>
 Les vues simples sont automatiquement modifiables : le système autorise
 l'utilisation des commandes <code class="command">INSERT</code>,
 <code class="command">UPDATE</code> et <code class="command">DELETE</code> sur les vues comme
@@ -289,7 +316,11 @@ n'a pas besoin de droits sur les relations sous-jacentes (voir
 <code class="literal">security_invoker</code> de la vue est configurée à <code class="literal">true</code>,
 l'utilisateur réalisant la mise à jour, plutôt que celui qui a créé la vue, doit avoir
 les droits adéquats sur les relations de base sous-jacentes.
-</p></div></div><div class="refsect1" id="id-1.9.3.97.8"><h2>Exemples</h2><p>
+</p></div>
+
+## Exemples { id="id-1.9.3.97.8" }
+
+<div class="pgContent"><p>
 Créer une vue composée des comédies :
 
 </p><pre class="programlisting">CREATE VIEW comedies AS
@@ -361,7 +392,11 @@ Notez que, bien que le nom de la vue récursive est qualifié du schéma dans
 cette commande <code class="command">CREATE</code>, sa propre référence interne n'est
 pas qualifiée du schéma. Ceci est dû au fait que le nom, implicitement
 créé, de la CTE ne peut pas être qualifié d'un schéma.
-</p></div><div class="refsect1" id="id-1.9.3.97.9"><h2>Compatibilité</h2><p>
+</p></div>
+
+## Compatibilité { id="id-1.9.3.97.9" }
+
+<div class="pgContent"><p>
 Le standard SQL spécifie quelques possibilités supplémentaires pour
 l'instruction <code class="command">CREATE VIEW</code> :
 </p><pre class="synopsis">CREATE VIEW <em class="replaceable"><code>nom</code></em> [ ( <em class="replaceable"><code>nom_colonne</code></em> [, ...] ) ]
@@ -374,4 +409,8 @@ l'instruction <code class="command">CREATE VIEW</code> :
 La clause <code class="literal">WITH ( ... )</code> est aussi une extension, comme le
 sont les vues avec barrière de sécurité et les vues <span class="foreignphrase"><em class="foreignphrase">
 security invoker</em></span>.
-</p></div><div class="refsect1" id="id-1.9.3.97.10"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-alterview.html" title="ALTER VIEW"><span class="refentrytitle">ALTER VIEW</span></a>, <a class="xref" href="sql-dropview.html" title="DROP VIEW"><span class="refentrytitle">DROP VIEW</span></a>, <a class="xref" href="sql-creatematerializedview.html" title="CREATE MATERIALIZED VIEW"><span class="refentrytitle">CREATE MATERIALIZED VIEW</span></a></span></div></div></div></body></html>
+</p></div>
+
+## Voir aussi { id="id-1.9.3.97.10" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-alterview.html" title="ALTER VIEW"><span class="refentrytitle">ALTER VIEW</span></a>, <a class="xref" href="sql-dropview.html" title="DROP VIEW"><span class="refentrytitle">DROP VIEW</span></a>, <a class="xref" href="sql-creatematerializedview.html" title="CREATE MATERIALIZED VIEW"><span class="refentrytitle">CREATE MATERIALIZED VIEW</span></a></span></div>

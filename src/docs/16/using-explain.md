@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>14.1. Utiliser EXPLAIN</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="performance-tips.html" title="Chapitre 14. Conseils sur les performances" /><link rel="next" href="planner-stats.html" title="14.2. Statistiques utilisées par le planificateur" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="performance-tips.html">Conseils sur les performances</a></span> » <span class="breadcrumb-node">Utiliser <code class="command">EXPLAIN</code></span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="performance-tips.html" title="Chapitre 14. Conseils sur les performances">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="performance-tips.html" title="Chapitre 14. Conseils sur les performances">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="planner-stats.html" title="14.2. Statistiques utilisées par le planificateur">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 14. Conseils sur les performances </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 14.2. Statistiques utilisées par le planificateur</td></tr></table></div><div class="sect1" id="USING-EXPLAIN"><div class="titlepage"><div><div><h2 class="title" style="clear: both">14.1. Utiliser <code class="command">EXPLAIN</code> <a href="#USING-EXPLAIN" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="using-explain.html#USING-EXPLAIN-BASICS">14.1.1. Concepts d'<code class="command">EXPLAIN</code></a></span></dt><dt><span class="sect2"><a href="using-explain.html#USING-EXPLAIN-ANALYZE">14.1.2. <code class="command">EXPLAIN ANALYZE</code></a></span></dt><dt><span class="sect2"><a href="using-explain.html#USING-EXPLAIN-CAVEATS">14.1.3. Avertissements</a></span></dt></dl></div><a id="id-1.5.13.4.2" class="indexterm"></a><a id="id-1.5.13.4.3" class="indexterm"></a><p>
+---
+title: "14.1. Utiliser EXPLAIN"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="performance-tips.html">Conseils sur les performances</a></span> » <span class="breadcrumb-node">Utiliser <code class="command">EXPLAIN</code></span><div class="supported-versions">Supported Versions: <a href="../18/using-explain.html">18</a> / <a href="../17/using-explain.html">17</a> / <strong>16</strong> / <a href="../15/using-explain.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="performance-tips.html" title="Chapitre 14. Conseils sur les performances">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="performance-tips.html" title="Chapitre 14. Conseils sur les performances">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="planner-stats.html" title="14.2. Statistiques utilisées par le planificateur">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 14. Conseils sur les performances </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 14.2. Statistiques utilisées par le planificateur</td></tr></table></div></div>
+
+## 14\.1\. Utiliser <code class="command">EXPLAIN</code> { id="USING-EXPLAIN" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="using-explain.html#USING-EXPLAIN-BASICS">14.1.1. Concepts d'<code class="command">EXPLAIN</code></a></span></dt><dt><span class="sect2"><a href="using-explain.html#USING-EXPLAIN-ANALYZE">14.1.2. <code class="command">EXPLAIN ANALYZE</code></a></span></dt><dt><span class="sect2"><a href="using-explain.html#USING-EXPLAIN-CAVEATS">14.1.3. Avertissements</a></span></dt></dl></div><a id="id-1.5.13.4.2" class="indexterm"></a><a id="id-1.5.13.4.3" class="indexterm"></a><p>
    <span class="productname">PostgreSQL</span> réalise un <em class="firstterm">plan de
    requête</em> pour chaque requête qu'il reçoit. Choisir le bon plan
    correspondant à la structure de la requête et aux propriétés des données
@@ -26,7 +33,11 @@
    d'<code class="command">EXPLAIN</code> avec un programme pour une analyse
    ultérieure, vous devriez utiliser un des formats de sortie au format
    machine (XML, JSON ou YAML) à la place.
-  </p><div class="sect2" id="USING-EXPLAIN-BASICS"><div class="titlepage"><div><div><h3 class="title">14.1.1. Concepts d'<code class="command">EXPLAIN</code> <a href="#USING-EXPLAIN-BASICS" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 14\.1\.1\. Concepts d'<code class="command">EXPLAIN</code> { id="USING-EXPLAIN-BASICS" }
+
+<div class="pgContent"><p>
     La structure d'un plan de requête est un arbre de <em class="firstterm">nœuds
     de plan</em>. Les nœuds de bas niveau sont les nœuds
     de parcours : ils renvoient les lignes brutes d'une table. Il existe
@@ -514,7 +525,11 @@ FROM tenk1 t1, onek t2
     sûr, la question suivante est de savoir s'il a raison sur ce point. Nous
     pourrions vérifier cela en utilisant <code class="command">EXPLAIN ANALYZE</code>,
     comme expliqué ci-dessous.
-   </p></div><div class="sect2" id="USING-EXPLAIN-ANALYZE"><div class="titlepage"><div><div><h3 class="title">14.1.2. <code class="command">EXPLAIN ANALYZE</code> <a href="#USING-EXPLAIN-ANALYZE" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 14\.1\.2\. <code class="command">EXPLAIN ANALYZE</code> { id="USING-EXPLAIN-ANALYZE" }
+
+<div class="pgContent"><p>
     Il est possible de vérifier l'exactitude des estimations du planificateur
     en utilisant l'option <code class="literal">ANALYZE</code> de
     <code class="command">EXPLAIN</code>. Avec cette option, <code class="command">EXPLAIN</code>
@@ -735,7 +750,11 @@ ROLLBACK;</pre><p>
     affiché séparément. Notez que les triggers de contrainte ne seront pas
     exécutés avant la fin de la transaction et par conséquent ne seront pas
     affichés du tout par <code class="command">EXPLAIN ANALYZE</code>.
-   </p></div><div class="sect2" id="USING-EXPLAIN-CAVEATS"><div class="titlepage"><div><div><h3 class="title">14.1.3. Avertissements <a href="#USING-EXPLAIN-CAVEATS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 14\.1\.3\. Avertissements { id="USING-EXPLAIN-CAVEATS" }
+
+<div class="pgContent"><p>
     Il existe deux raisons importantes pour lesquelles les temps d'exécution
     mesurés par <code class="command">EXPLAIN ANALYZE</code> peuvent dévier de
     l'exécution normale de la même requête. Tout d'abord, comme aucune ligne
@@ -818,4 +837,4 @@ ROLLBACK;</pre><p>
     cela arrive, ces nœuds sont omis de la sortie de la commande
     <code class="command">EXPLAIN</code> et une annotation <code class="literal">Subplans Removed:
     <em class="replaceable"><code>N</code></em></code> apparaît à la place.
-   </p></div></div></div></body></html>
+   </p></div>

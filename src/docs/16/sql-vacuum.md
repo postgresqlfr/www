@@ -1,6 +1,17 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>VACUUM</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-update.html" title="UPDATE" /><link rel="next" href="sql-values.html" title="VALUES" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">VACUUM</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-update.html" title="UPDATE">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-values.html" title="VALUES">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">UPDATE </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> VALUES</td></tr></table></div><div class="refentry" id="SQL-VACUUM"><div class="titlepage"></div><a id="id-1.9.3.184.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle" id="SQL-VACUUM-TITLE">VACUUM</span></h2><p>VACUUM — récupère l'espace inutilisé et, optionnellement, analyse une
-   base</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+---
+title: "VACUUM"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">VACUUM</span><div class="supported-versions">Supported Versions: <a href="../18/sql-vacuum.html">18</a> / <a href="../17/sql-vacuum.html">17</a> / <strong>16</strong> / <a href="../15/sql-vacuum.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-update.html" title="UPDATE">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-values.html" title="VALUES">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">UPDATE </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> VALUES</td></tr></table></div><a id="SQL-VACUUM"></a><div class="titlepage"></div><a id="id-1.9.3.184.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle" id="SQL-VACUUM-TITLE">VACUUM</span>
+
+<div class="pgContent"><p>VACUUM — récupère l'espace inutilisé et, optionnellement, analyse une
+   base</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">
 VACUUM [ ( <em class="replaceable"><code>option</code></em> [, ...] ) ] [ <em class="replaceable"><code>table_et_colonnes</code></em> [, ...] ]
 VACUUM [ FULL ] [ FREEZE ] [ VERBOSE ] [ ANALYZE ] [ <em class="replaceable"><code>table_et_colonnes</code></em> [, ...] ]
 
@@ -24,7 +35,11 @@ VACUUM [ FULL ] [ FREEZE ] [ VERBOSE ] [ ANALYZE ] [ <em class="replaceable"><co
 <span class="phrase">et <em class="replaceable"><code>table_et_colonnes</code></em> est :</span>
 
     <em class="replaceable"><code>nom_table</code></em> [ ( <em class="replaceable"><code>nom_colonne</code></em> [, ...] ) ]
-  </pre></div><div class="refsect1" id="id-1.9.3.184.5"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.184.5" }
+
+<div class="pgContent"><p>
    <code class="command">VACUUM</code> récupère l'espace de stockage occupé par des
    lignes mortes.
    Lors des opérations normales de <span class="productname">PostgreSQL</span>,
@@ -68,7 +83,11 @@ VACUUM [ FULL ] [ FREEZE ] [ VERBOSE ] [ ANALYZE ] [ <em class="replaceable"><co
    parenthèse a été ajoutée dès la version 9.0 de
    <span class="productname">PostgreSQL</span> ; la syntaxe sans parenthèse est
    maintenant considérée comme obsolète.
-  </p></div><div class="refsect1" id="id-1.9.3.184.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">FULL</code></span></dt><dd><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.184.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">FULL</code></span></dt><dd><p>
       Choisit un vacuum <span class="quote">« <span class="quote">full</span> »</span>, qui récupère plus d'espace,
       mais est beaucoup plus long et prend un verrou exclusif sur la table.
       Cette méthode requiert aussi un espace disque supplémentaire car il
@@ -263,12 +282,20 @@ VACUUM [ FULL ] [ FREEZE ] [ VERBOSE ] [ ANALYZE ] [ <em class="replaceable"><co
       Le nom d'une colonne spécifique à analyser. Par défaut, toutes les
       colonnes. Si une liste de colonnes est spécifiée,
       <code class="literal">ANALYZE</code> en est déduit.
-     </p></dd></dl></div></div><div class="refsect1" id="id-1.9.3.184.7"><h2>Sorties</h2><p>
+     </p></dd></dl></div></div>
+
+## Sorties { id="id-1.9.3.184.7" }
+
+<div class="pgContent"><p>
    Lorsque <code class="literal">VERBOSE</code> est précisé, <code class="command">VACUUM</code> indique sa
    progression par des messages indiquant la table en cours
    de traitement. Différentes statistiques sur les tables sont aussi
    affichées.
-  </p></div><div class="refsect1" id="id-1.9.3.184.8"><h2>Notes</h2><p>
+  </p></div>
+
+## Notes { id="id-1.9.3.184.8" }
+
+<div class="pgContent"><p>
    Pour exécuter un VACUUM sur une table, vous devez habituellement être le
    propriétaire de la table ou un superutilisateur. Néanmoins, les
    propriétaires de la base de données sont autorisés à exécuter VACUUM sur
@@ -322,11 +349,23 @@ VACUUM [ FULL ] [ FREEZE ] [ VERBOSE ] [ ANALYZE ] [ <em class="replaceable"><co
    <code class="structname">pg_stat_progress_cluster</code>. Voir
    <a class="xref" href="progress-reporting.html#VACUUM-PROGRESS-REPORTING" title="28.4.5. Rapporter la progression du VACUUM">Section 28.4.5</a> et
    <a class="xref" href="progress-reporting.html#CLUSTER-PROGRESS-REPORTING" title="28.4.2. Rapporter la progression de CLUSTER">Section 28.4.2</a> pour les détails.
-  </p></div><div class="refsect1" id="id-1.9.3.184.9"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="id-1.9.3.184.9" }
+
+<div class="pgContent"><p>
    Pour nettoyer une seule table <code class="literal">onek</code>, l'analyser pour
    l'optimiseur et afficher un rapport détaillé de l'activité du VACUUM :
 
    </p><pre class="programlisting">VACUUM (VERBOSE, ANALYZE) onek;</pre><p>
-  </p></div><div class="refsect1" id="id-1.9.3.184.10"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="id-1.9.3.184.10" }
+
+<div class="pgContent"><p>
    Il n'y a pas de commande <code class="command">VACUUM</code> dans le standard SQL.
-  </p></div><div class="refsect1" id="id-1.9.3.184.11"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="app-vacuumdb.html" title="vacuumdb"><span class="refentrytitle"><span class="application">vacuumdb</span></span></a>, <a class="xref" href="runtime-config-resource.html#RUNTIME-CONFIG-RESOURCE-VACUUM-COST" title="20.4.4. Report du VACUUM en fonction de son coût">Section 20.4.4</a>, <a class="xref" href="routine-vacuuming.html#AUTOVACUUM" title="25.1.6. Le démon auto-vacuum">Section 25.1.6</a>, <a class="xref" href="progress-reporting.html#VACUUM-PROGRESS-REPORTING" title="28.4.5. Rapporter la progression du VACUUM">Section 28.4.5</a>, <a class="xref" href="progress-reporting.html#CLUSTER-PROGRESS-REPORTING" title="28.4.2. Rapporter la progression de CLUSTER">Section 28.4.2</a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.184.11" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="app-vacuumdb.html" title="vacuumdb"><span class="refentrytitle"><span class="application">vacuumdb</span></span></a>, <a class="xref" href="runtime-config-resource.html#RUNTIME-CONFIG-RESOURCE-VACUUM-COST" title="20.4.4. Report du VACUUM en fonction de son coût">Section 20.4.4</a>, <a class="xref" href="routine-vacuuming.html#AUTOVACUUM" title="25.1.6. Le démon auto-vacuum">Section 25.1.6</a>, <a class="xref" href="progress-reporting.html#VACUUM-PROGRESS-REPORTING" title="28.4.5. Rapporter la progression du VACUUM">Section 28.4.5</a>, <a class="xref" href="progress-reporting.html#CLUSTER-PROGRESS-REPORTING" title="28.4.2. Rapporter la progression de CLUSTER">Section 28.4.2</a></span></div>

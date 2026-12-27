@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>44.1. Aperçu</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="pltcl.html" title="Chapitre 44. PL/Tcl -- Langage de procédures Tcl" /><link rel="next" href="pltcl-functions.html" title="44.2. Fonctions et arguments PL/Tcl" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="pltcl.html">PL/Tcl  --  Langage de procédures Tcl</a></span> » <span class="breadcrumb-node">Aperçu</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="pltcl.html" title="Chapitre 44. PL/Tcl  --  Langage de procédures Tcl">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="pltcl.html" title="Chapitre 44. PL/Tcl  --  Langage de procédures Tcl">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="pltcl-functions.html" title="44.2. Fonctions et arguments PL/Tcl">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 44. PL/Tcl  --  Langage de procédures Tcl </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 44.2. Fonctions et arguments PL/Tcl</td></tr></table></div><div class="sect1" id="PLTCL-OVERVIEW"><div class="titlepage"><div><div><h2 class="title" style="clear: both">44.1. Aperçu <a href="#PLTCL-OVERVIEW" class="id_link">#</a></h2></div></div></div><p>
+---
+title: "44.1. Aperçu"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="pltcl.html">PL/Tcl  --  Langage de procédures Tcl</a></span> » <span class="breadcrumb-node">Aperçu</span><div class="supported-versions">Supported Versions: <a href="../18/pltcl-overview.html">18</a> / <a href="../17/pltcl-overview.html">17</a> / <strong>16</strong> / <a href="../15/pltcl-overview.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="pltcl.html" title="Chapitre 44. PL/Tcl  --  Langage de procédures Tcl">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="pltcl.html" title="Chapitre 44. PL/Tcl  --  Langage de procédures Tcl">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="pltcl-functions.html" title="44.2. Fonctions et arguments PL/Tcl">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 44. PL/Tcl  --  Langage de procédures Tcl </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 44.2. Fonctions et arguments PL/Tcl</td></tr></table></div></div>
+
+## 44\.1\. Aperçu { id="PLTCL-OVERVIEW" }
+
+<div class="pgContent"><p>
    PL/Tcl offre un grand nombre de fonctionnalités qu'un codeur de
    fonctions dispose avec le langage C, avec quelques restrictions
    et couplé à de puissantes bibliothèques de traitement de chaînes de caractères
@@ -43,4 +50,4 @@
    utilisez la commande <code class="command">CREATE EXTENSION</code>, par exemple
    <code class="literal">CREATE EXTENSION pltcl</code> ou
    <code class="literal">CREATE EXTENSION pltclu</code>.
-  </p></div></div></body></html>
+  </p></div>

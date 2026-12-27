@@ -1,9 +1,20 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>36.3. Exécuter des Commandes SQL</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="ecpg-connect.html" title="36.2. Gérer les Connexions à la Base de Données" /><link rel="next" href="ecpg-variables.html" title="36.4. Utiliser des Variables Hôtes" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="ecpg.html"><span class="application">ECPG</span>  --  <acronym class="acronym">SQL</acronym> embarqué en C</a></span> » <span class="breadcrumb-node">Exécuter des Commandes SQL</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ecpg-connect.html" title="36.2. Gérer les Connexions à la Base de Données">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="ecpg.html" title="Chapitre 36. ECPG  --  SQL embarqué en C">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="ecpg-variables.html" title="36.4. Utiliser des Variables Hôtes">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">36.2. Gérer les Connexions à la Base de Données </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 36.4. Utiliser des Variables Hôtes</td></tr></table></div><div class="sect1" id="ECPG-COMMANDS"><div class="titlepage"><div><div><h2 class="title" style="clear: both">36.3. Exécuter des Commandes SQL <a href="#ECPG-COMMANDS" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="ecpg-commands.html#ECPG-EXECUTING">36.3.1. Exécuter des Ordres SQL</a></span></dt><dt><span class="sect2"><a href="ecpg-commands.html#ECPG-CURSORS">36.3.2. Utiliser des Curseurs</a></span></dt><dt><span class="sect2"><a href="ecpg-commands.html#ECPG-TRANSACTIONS">36.3.3. Gérer les Transactions</a></span></dt><dt><span class="sect2"><a href="ecpg-commands.html#ECPG-PREPARED">36.3.4. Requêtes préparées</a></span></dt></dl></div><p>
+---
+title: "36.3. Exécuter des Commandes SQL"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="ecpg.html"><span class="application">ECPG</span>  --  <acronym class="acronym">SQL</acronym> embarqué en C</a></span> » <span class="breadcrumb-node">Exécuter des Commandes SQL</span><div class="supported-versions">Supported Versions: <a href="../18/ecpg-commands.html">18</a> / <a href="../17/ecpg-commands.html">17</a> / <strong>16</strong> / <a href="../15/ecpg-commands.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ecpg-connect.html" title="36.2. Gérer les Connexions à la Base de Données">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="ecpg.html" title="Chapitre 36. ECPG  --  SQL embarqué en C">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="ecpg-variables.html" title="36.4. Utiliser des Variables Hôtes">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">36.2. Gérer les Connexions à la Base de Données </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 36.4. Utiliser des Variables Hôtes</td></tr></table></div></div>
+
+## 36\.3\. Exécuter des Commandes SQL { id="ECPG-COMMANDS" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="ecpg-commands.html#ECPG-EXECUTING">36.3.1. Exécuter des Ordres SQL</a></span></dt><dt><span class="sect2"><a href="ecpg-commands.html#ECPG-CURSORS">36.3.2. Utiliser des Curseurs</a></span></dt><dt><span class="sect2"><a href="ecpg-commands.html#ECPG-TRANSACTIONS">36.3.3. Gérer les Transactions</a></span></dt><dt><span class="sect2"><a href="ecpg-commands.html#ECPG-PREPARED">36.3.4. Requêtes préparées</a></span></dt></dl></div><p>
    Toute commande SQL peut être exécutée à l'intérieur d'une application
    SQL embarquée.
    Voici quelques exemples montrant comment le faire.
-  </p><div class="sect2" id="ECPG-EXECUTING"><div class="titlepage"><div><div><h3 class="title">36.3.1. Exécuter des Ordres SQL <a href="#ECPG-EXECUTING" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 36\.3\.1\. Exécuter des Ordres SQL { id="ECPG-EXECUTING" }
+
+<div class="pgContent"><p>
     Créer une table :
     </p><pre class="programlisting">
 EXEC SQL CREATE TABLE truc (nombre integer, ascii char(16));
@@ -54,7 +65,11 @@ EXEC SQL SHOW search_path INTO :var;
     <em class="firstterm">variables hôtes</em>, c'est-à-dire qu'ils font
     référence à des variables dans le programme C. Elles sont expliquées
     dans <a class="xref" href="ecpg-variables.html" title="36.4. Utiliser des Variables Hôtes">Section 36.4</a>.
-   </p></div><div class="sect2" id="ECPG-CURSORS"><div class="titlepage"><div><div><h3 class="title">36.3.2. Utiliser des Curseurs <a href="#ECPG-CURSORS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 36\.3\.2\. Utiliser des Curseurs { id="ECPG-CURSORS" }
+
+<div class="pgContent"><p>
     Pour récupérer un résultat contenant plusieurs enregistrements, une
     application doit déclarer un curseur et récupérer chaque enregistrement
     de ce curseur. Les étapes pour déclarer un curseur sont les suivantes:
@@ -81,7 +96,11 @@ EXEC SQL COMMIT;
      dans le processus serveur (en utilisant la commande
      <code class="command">DECLARE</code>) au moment où la commande
      <code class="command">OPEN</code> est exécutée.
-    </p></div></div><div class="sect2" id="ECPG-TRANSACTIONS"><div class="titlepage"><div><div><h3 class="title">36.3.3. Gérer les Transactions <a href="#ECPG-TRANSACTIONS" class="id_link">#</a></h3></div></div></div><p>
+    </p></div></div>
+
+### 36\.3\.3\. Gérer les Transactions { id="ECPG-TRANSACTIONS" }
+
+<div class="pgContent"><p>
     Dans le mode par défaut, les ordres SQL ne sont validés que quand
     <code class="command">EXEC SQL COMMIT</code> est envoyée. L'interface SQL
     embarquée supporte aussi l'auto-commit des transactions (de façon
@@ -110,7 +129,11 @@ EXEC SQL COMMIT;
        </p></dd><dt id="ECPG-TRANSACTIONS-EXEC-SQL-AUTOCOMMIT-OFF"><span class="term"><code class="literal">EXEC SQL SET AUTOCOMMIT TO OFF</code></span> <a href="#ECPG-TRANSACTIONS-EXEC-SQL-AUTOCOMMIT-OFF" class="id_link">#</a></dt><dd><p>
         Désactiver le mode auto-commit. C'est la valeur par défaut.
        </p></dd></dl></div><p>
-   </p></div><div class="sect2" id="ECPG-PREPARED"><div class="titlepage"><div><div><h3 class="title">36.3.4. Requêtes préparées <a href="#ECPG-PREPARED" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 36\.3\.4\. Requêtes préparées { id="ECPG-PREPARED" }
+
+<div class="pgContent"><p>
     Quand les valeurs à passer à un ordre SQL ne sont pas connues au
     moment de la compilation, ou que le même ordre SQL va être utilisé
     de nombreuses fois, les requêtes préparées peuvent être utiles.
@@ -161,4 +184,4 @@ EXEC SQL DEALLOCATE PREPARE <em class="replaceable"><code>nom</code></em>;
     voyez <a class="xref" href="ecpg-sql-prepare.html" title="PREPARE">PREPARE</a>. Voyez aussi
     <a class="xref" href="ecpg-dynamic.html" title="36.5. SQL Dynamique">Section 36.5</a> pour plus de détails à propos
     de l'utilisation des substituts et des paramètres d'entrée.
-   </p></div></div></div></body></html>
+   </p></div>

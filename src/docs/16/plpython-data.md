@@ -1,8 +1,19 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>46.2. Valeur des données avec PL/Python</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="plpython-funcs.html" title="46.1. Fonctions PL/Python" /><link rel="next" href="plpython-sharing.html" title="46.3. Partage de données" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="plpython.html">PL/Python  --  Langage de procédures Python</a></span> » <span class="breadcrumb-node">Valeur des données avec PL/Python</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="plpython-funcs.html" title="46.1. Fonctions PL/Python">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="plpython.html" title="Chapitre 46. PL/Python  --  Langage de procédures Python">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="plpython-sharing.html" title="46.3. Partage de données">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">46.1. Fonctions PL/Python </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 46.3. Partage de données</td></tr></table></div><div class="sect1" id="PLPYTHON-DATA"><div class="titlepage"><div><div><h2 class="title" style="clear: both">46.2. Valeur des données avec PL/Python <a href="#PLPYTHON-DATA" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="plpython-data.html#PLPYTHON-DATA-TYPE-MAPPING">46.2.1. Type de données</a></span></dt><dt><span class="sect2"><a href="plpython-data.html#PLPYTHON-DATA-NULL">46.2.2. Null, None</a></span></dt><dt><span class="sect2"><a href="plpython-data.html#PLPYTHON-ARRAYS">46.2.3. Tableaux, Listes</a></span></dt><dt><span class="sect2"><a href="plpython-data.html#PLPYTHON-DATA-COMPOSITE-TYPES">46.2.4. Types composites</a></span></dt><dt><span class="sect2"><a href="plpython-data.html#PLPYTHON-DATA-SET-RETURNING-FUNCS">46.2.5. Fonctions renvoyant des ensembles</a></span></dt></dl></div><p>De manière générale, le but de PL/Python est de fournir une relation
+---
+title: "46.2. Valeur des données avec PL/Python"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="plpython.html">PL/Python  --  Langage de procédures Python</a></span> » <span class="breadcrumb-node">Valeur des données avec PL/Python</span><div class="supported-versions">Supported Versions: <a href="../18/plpython-data.html">18</a> / <a href="../17/plpython-data.html">17</a> / <strong>16</strong> / <a href="../15/plpython-data.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="plpython-funcs.html" title="46.1. Fonctions PL/Python">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="plpython.html" title="Chapitre 46. PL/Python  --  Langage de procédures Python">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="plpython-sharing.html" title="46.3. Partage de données">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">46.1. Fonctions PL/Python </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 46.3. Partage de données</td></tr></table></div></div>
+
+## 46\.2\. Valeur des données avec PL/Python { id="PLPYTHON-DATA" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="plpython-data.html#PLPYTHON-DATA-TYPE-MAPPING">46.2.1. Type de données</a></span></dt><dt><span class="sect2"><a href="plpython-data.html#PLPYTHON-DATA-NULL">46.2.2. Null, None</a></span></dt><dt><span class="sect2"><a href="plpython-data.html#PLPYTHON-ARRAYS">46.2.3. Tableaux, Listes</a></span></dt><dt><span class="sect2"><a href="plpython-data.html#PLPYTHON-DATA-COMPOSITE-TYPES">46.2.4. Types composites</a></span></dt><dt><span class="sect2"><a href="plpython-data.html#PLPYTHON-DATA-SET-RETURNING-FUNCS">46.2.5. Fonctions renvoyant des ensembles</a></span></dt></dl></div><p>De manière générale, le but de PL/Python est de fournir une relation
    <span class="quote">« <span class="quote">naturelle</span> »</span> entre PostgreSQL et le monde Python. Ces règles
    relationelles sont décrites ci-dessous.
-  </p><div class="sect2" id="PLPYTHON-DATA-TYPE-MAPPING"><div class="titlepage"><div><div><h3 class="title">46.2.1. Type de données <a href="#PLPYTHON-DATA-TYPE-MAPPING" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 46\.2\.1\. Type de données { id="PLPYTHON-DATA-TYPE-MAPPING" }
+
+<div class="pgContent"><p>
     Quand une procédure stockée PL/python est appelée, les paramètres de la
     fonction sont convertis de leur type de données PostgreSQL vers un type
     correspondant en Python :
@@ -66,7 +77,11 @@
     Notez que les erreurs logiques entre le type de retour déclaré dans
     PostgreSQL et le type de l'objet Python renvoyé ne sont pas détectées. La
     valeur sera convertie dans tous les cas.
-   </p></div><div class="sect2" id="PLPYTHON-DATA-NULL"><div class="titlepage"><div><div><h3 class="title">46.2.2. Null, None <a href="#PLPYTHON-DATA-NULL" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 46\.2\.2\. Null, None { id="PLPYTHON-DATA-NULL" }
+
+<div class="pgContent"><p>
     Si une valeur SQL NULL<a id="id-1.8.11.10.4.2.1" class="indexterm"></a> est passée à une fonction,
     la valeur de l'argument apparaîtra comme <code class="symbol">None</code> au niveau de
     Python. Par exemple, la définition de la fonction <code class="function">pymax</code>
@@ -93,7 +108,11 @@ $$ LANGUAGE plpython3u;
     Comme montré ci-dessus, pour renvoyer une valeur SQL NULL à partir d'une
     fonction PL/Python, renvoyez la valeur <code class="symbol">None</code>. Ceci peut
     se faire que la fonction soit stricte ou non.
-   </p></div><div class="sect2" id="PLPYTHON-ARRAYS"><div class="titlepage"><div><div><h3 class="title">46.2.3. Tableaux, Listes <a href="#PLPYTHON-ARRAYS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 46\.2\.3\. Tableaux, Listes { id="PLPYTHON-ARRAYS" }
+
+<div class="pgContent"><p>
     Les valeurs de type tableaux SQL sont passées via PL/Python comme des listes
     Python. Pour renvoyer une valeur de type tableau SQL par une fonction
     PL/Python, renvoyez une liste Python :
@@ -156,7 +175,11 @@ SELECT return_str_arr();
  {h,e,l,l,o}
 (1 row)
     </pre><p>
-   </p></div><div class="sect2" id="PLPYTHON-DATA-COMPOSITE-TYPES"><div class="titlepage"><div><div><h3 class="title">46.2.4. Types composites <a href="#PLPYTHON-DATA-COMPOSITE-TYPES" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 46\.2\.4\. Types composites { id="PLPYTHON-DATA-COMPOSITE-TYPES" }
+
+<div class="pgContent"><p>
     Les arguments de type composite sont passés à la fonction via une
     correspondance Python. Les noms d'élément de la correspondance sont les noms
     d'attribut du type composite. Si un attribut a une valeur NULL dans la ligne
@@ -273,7 +296,11 @@ $$ LANGUAGE plpython3u;
 
 CALL python_triple(5, 10);
     </pre><p>
-   </p></div><div class="sect2" id="PLPYTHON-DATA-SET-RETURNING-FUNCS"><div class="titlepage"><div><div><h3 class="title">46.2.5. Fonctions renvoyant des ensembles <a href="#PLPYTHON-DATA-SET-RETURNING-FUNCS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 46\.2\.5\. Fonctions renvoyant des ensembles { id="PLPYTHON-DATA-SET-RETURNING-FUNCS" }
+
+<div class="pgContent"><p>
     Une fonction <span class="application">PL/Python</span> peut aussi renvoyer des
     ensembles scalaires ou des types composites. Il existe plusieurs façon de
     faire ceci parce que l'objet renvoyé est transformé en interne en itérateur.
@@ -338,4 +365,4 @@ $$ LANGUAGE plpython3u;
 
 SELECT * FROM multiout_simple_setof(3);
     </pre><p>
-   </p></div></div></div></body></html>
+   </p></div>

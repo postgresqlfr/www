@@ -1,13 +1,24 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>7.3. Listes de sélection</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="queries-table-expressions.html" title="7.2. Expressions de table" /><link rel="next" href="queries-union.html" title="7.4. Combiner des requêtes (UNION, INTERSECT, EXCEPT)" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="queries.html">Requêtes</a></span> » <span class="breadcrumb-node">Listes de sélection</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="queries-table-expressions.html" title="7.2. Expressions de table">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="queries.html" title="Chapitre 7. Requêtes">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="queries-union.html" title="7.4. Combiner des requêtes (UNION,&#10;   INTERSECT, EXCEPT)">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">7.2. Expressions de table </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 7.4. Combiner des requêtes (<code class="literal">UNION</code>,
-   <code class="literal">INTERSECT</code>, <code class="literal">EXCEPT</code>)</td></tr></table></div><div class="sect1" id="QUERIES-SELECT-LISTS"><div class="titlepage"><div><div><h2 class="title" style="clear: both">7.3. Listes de sélection <a href="#QUERIES-SELECT-LISTS" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="queries-select-lists.html#QUERIES-SELECT-LIST-ITEMS">7.3.1. Éléments de la liste de sélection</a></span></dt><dt><span class="sect2"><a href="queries-select-lists.html#QUERIES-COLUMN-LABELS">7.3.2. Labels de colonnes</a></span></dt><dt><span class="sect2"><a href="queries-select-lists.html#QUERIES-DISTINCT">7.3.3. <code class="literal">DISTINCT</code></a></span></dt></dl></div><a id="id-1.5.6.7.2" class="indexterm"></a><p>
+---
+title: "7.3. Listes de sélection"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="queries.html">Requêtes</a></span> » <span class="breadcrumb-node">Listes de sélection</span><div class="supported-versions">Supported Versions: <a href="../18/queries-select-lists.html">18</a> / <a href="../17/queries-select-lists.html">17</a> / <strong>16</strong> / <a href="../15/queries-select-lists.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="queries-table-expressions.html" title="7.2. Expressions de table">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="queries.html" title="Chapitre 7. Requêtes">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="queries-union.html" title="7.4. Combiner des requêtes (UNION,&#10;   INTERSECT, EXCEPT)">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">7.2. Expressions de table </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 7.4. Combiner des requêtes (<code class="literal">UNION</code>,
+   <code class="literal">INTERSECT</code>, <code class="literal">EXCEPT</code>)</td></tr></table></div></div>
+
+## 7\.3\. Listes de sélection { id="QUERIES-SELECT-LISTS" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="queries-select-lists.html#QUERIES-SELECT-LIST-ITEMS">7.3.1. Éléments de la liste de sélection</a></span></dt><dt><span class="sect2"><a href="queries-select-lists.html#QUERIES-COLUMN-LABELS">7.3.2. Labels de colonnes</a></span></dt><dt><span class="sect2"><a href="queries-select-lists.html#QUERIES-DISTINCT">7.3.3. <code class="literal">DISTINCT</code></a></span></dt></dl></div><a id="id-1.5.6.7.2" class="indexterm"></a><p>
     Comme montré dans la section précédente, l'expression de table pour la
     commande <code class="command">SELECT</code> construit une table virtuelle intermédiaire
     en combinant les tables, vues, en éliminant les lignes, en groupant, etc. Cette
     table est finalement passée à la réalisation de la <em class="firstterm">liste de
      sélection</em>. Cette liste détermine les <span class="emphasis"><em>colonnes</em></span>
     de la table intermédiaire à afficher.
-   </p><div class="sect2" id="QUERIES-SELECT-LIST-ITEMS"><div class="titlepage"><div><div><h3 class="title">7.3.1. Éléments de la liste de sélection <a href="#QUERIES-SELECT-LIST-ITEMS" class="id_link">#</a></h3></div></div></div><a id="id-1.5.6.7.4.2" class="indexterm"></a><p>
+   </p></div>
+
+### 7\.3\.1\. Éléments de la liste de sélection { id="QUERIES-SELECT-LIST-ITEMS" }
+
+<div class="pgContent"><a id="id-1.5.6.7.4.2" class="indexterm"></a><p>
      La forme la plus simple de liste de sélection est <code class="literal">*</code>.
      C'est un raccourci pour indiquer toutes les colonnes que l'expression de
      table produit. Sinon, une liste de sélection est une liste d'expressions
@@ -39,7 +50,11 @@ aussi être donné, comme dans :
     référencer les colonnes dans l'expression de la table de la clause
     <code class="literal">FROM</code> ; elles pourraient être des expressions arithmétiques
     constantes, par exemple.
-   </p></div><div class="sect2" id="QUERIES-COLUMN-LABELS"><div class="titlepage"><div><div><h3 class="title">7.3.2. Labels de colonnes <a href="#QUERIES-COLUMN-LABELS" class="id_link">#</a></h3></div></div></div><a id="id-1.5.6.7.5.2" class="indexterm"></a><p>
+   </p></div>
+
+### 7\.3\.2\. Labels de colonnes { id="QUERIES-COLUMN-LABELS" }
+
+<div class="pgContent"><a id="id-1.5.6.7.5.2" class="indexterm"></a><p>
     Les entrées de la liste de sélection peuvent se voir affecter des noms
     pour la suite de l'exécution, peut-être pour référence dans une clause
     <code class="literal">ORDER BY</code> ou pour affichage par l'application cliente.
@@ -77,7 +92,11 @@ SELECT a "from", b + c AS sum FROM ...
       clause <code class="literal">FROM</code> (voir la <a class="xref" href="queries-table-expressions.html#QUERIES-TABLE-ALIASES" title="7.2.1.2. Alias de table et de colonne">Section 7.2.1.2</a>).
       Il est possible de renommer deux fois la même colonne, mais le nom affecté
       dans la liste de sélection est celui qui sera passé.
-     </p></div></div><div class="sect2" id="QUERIES-DISTINCT"><div class="titlepage"><div><div><h3 class="title">7.3.3. <code class="literal">DISTINCT</code> <a href="#QUERIES-DISTINCT" class="id_link">#</a></h3></div></div></div><a id="id-1.5.6.7.6.2" class="indexterm"></a><a id="id-1.5.6.7.6.3" class="indexterm"></a><a id="id-1.5.6.7.6.4" class="indexterm"></a><p>
+     </p></div></div>
+
+### 7\.3\.3\. <code class="literal">DISTINCT</code> { id="QUERIES-DISTINCT" }
+
+<div class="pgContent"><a id="id-1.5.6.7.6.2" class="indexterm"></a><a id="id-1.5.6.7.6.3" class="indexterm"></a><a id="id-1.5.6.7.6.4" class="indexterm"></a><p>
      Après le traitement de la liste de sélection, la table résultante pourrait
      être optionnellement sujette à l'élimination des lignes dupliquées. Le mot-clé
      <code class="literal">DISTINCT</code> est écrit directement après
@@ -109,4 +128,4 @@ SELECT a "from", b + c AS sum FROM ...
     de <code class="literal">GROUP BY</code> et de sous-requêtes dans <code class="literal">FROM</code>, la
     construction peut être évitée, mais elle représente souvent l'alternative la
     plus agréable.
-   </p></div></div></div></body></html>
+   </p></div>

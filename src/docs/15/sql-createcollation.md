@@ -1,0 +1,152 @@
+---
+title: "CREATE COLLATION"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 15.19</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE COLLATION</span><div class="supported-versions">Supported Versions: <a href="../18/sql-createcollation.html">18</a> / <a href="../17/sql-createcollation.html">17</a> / <a href="../16/sql-createcollation.html">16</a> / <strong>15</strong></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createcast.html" title="CREATE CAST">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createconversion.html" title="CREATE CONVERSION">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE CAST </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 15.19">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE CONVERSION</td></tr></table></div><a id="SQL-CREATECOLLATION"></a><div class="titlepage"></div><a id="id-1.9.3.59.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">CREATE COLLATION</span>
+
+<div class="pgContent"><p>CREATE COLLATION — définit une nouvelle collation</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">
+CREATE COLLATION [ IF NOT EXISTS ] <em class="replaceable"><code>nom</code></em> (
+    [ LOCALE = <em class="replaceable"><code>locale</code></em>, ]
+    [ LC_COLLATE = <em class="replaceable"><code>lc_collate</code></em>, ]
+    [ LC_CTYPE = <em class="replaceable"><code>lc_ctype</code></em>, ]
+    [ PROVIDER = <em class="replaceable"><code>provider</code></em>, ]
+    [ DETERMINISTIC = <em class="replaceable"><code>boolean</code></em>, ]
+    [ VERSION = <em class="replaceable"><code>version</code></em> ]
+)
+CREATE COLLATION [ IF NOT EXISTS ] <em class="replaceable"><code>nom</code></em> FROM <em class="replaceable"><code>collation_existante</code></em>
+  </pre></div>
+
+## Description { id="SQL-CREATECOLLATION-DESCRIPTION" }
+
+<div class="pgContent"><p>
+   <code class="command">CREATE COLLATION</code> définit une nouvelle collation utilisant
+   la configuration de locale du système d'exploitation spécifiée
+   ou par copie d'une collation existante.
+  </p><p>
+   Pour pouvoir créer une collation, vous devez posséder
+   le privilège <code class="literal">CREATE</code> sur le schéma de destination.
+  </p></div>
+
+## Paramètres { id="id-1.9.3.59.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">IF NOT EXISTS</code></span></dt><dd><p>
+      Ne renvoie pas d'erreur si une collation du même nom existe déjà.  Une
+      note est affichée dans ce cas.  Veuillez noter qu'il n'y a aucune
+      garantie que la collation existante ait quelque rapport que ce soit avec
+      la collation qui aurait été créée.
+     </p></dd><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
+      Le nom de la collation. Le nom de la collation peut être
+      qualifié par le schéma. Si ce n'est pas le cas, la collation est définie
+      dans le schéma courant. Le nom de la collation doit être unique au sein
+      de ce schéma. (Le catalogue système peut contenir des collations de même nom
+      pour d'autres encodages, mais ces dernières sont ignorées si l'encodage
+      de la base de données ne correspond pas).
+     </p></dd><dt><span class="term"><em class="replaceable"><code>locale</code></em></span></dt><dd><p>
+      Ceci est un raccourci pour positionner d'un même coup
+      <code class="symbol">LC_COLLATE</code>
+      et <code class="symbol">LC_CTYPE</code>. Si vous spécifiez cela, vous
+      ne pouvez plus spécifier aucun de ces deux paramètres-ci.
+     </p></dd><dt><span class="term"><em class="replaceable"><code>lc_collate</code></em></span></dt><dd><p>
+      Utilise la locale système spécifiée comme catégorie de locale de
+      <code class="symbol">LC_COLLATE</code>.
+     </p></dd><dt><span class="term"><em class="replaceable"><code>lc_ctype</code></em></span></dt><dd><p>
+      Utilise la locale système spécifiée comme catégorie de locale de
+      <code class="symbol">LC_CTYPE</code>.
+     </p></dd><dt><span class="term"><em class="replaceable"><code>provider</code></em></span></dt><dd><p>
+      Spécifie le fournisseur à utiliser pour les services de locale associés
+      à cette collation.  Les valeurs possibles sont :
+      <code class="literal">icu</code>, <a id="id-1.9.3.59.6.2.6.2.1.2" class="indexterm"></a>, <code class="literal">libc</code>.
+      <code class="literal">libc</code> est la valeur par défaut.
+      Le choix disponible dépend du système d'exploitation ainsi que des
+      options de compilation.
+     </p></dd><dt><span class="term"><code class="literal">DETERMINISTIC</code></span></dt><dd><p>
+      Indique si la collation doit utiliser des comparaisons déterministes.
+      La valeur par défaut est vraie. Une comparaison déterministe considère
+      que les chaînes de caractères qui ne sont pas équivalentes à l'octet
+      près ne sont pas égales, même si la comparaison logique a pour
+      résultat qu'elles sont égales. PostgreSQL départage les égalités
+      en utilisant une comparaison à l'octet.
+      Une comparaison non déterministe peut faire que la collation est,
+      par exemple, insensible à la casse ou aux accents. Pour cela, vous
+      devez choisir une option <code class="literal">LOCALE</code> appropriée
+      <span class="emphasis"><em>et</em></span> indiquer ici que la collation est non déterministe.
+     </p><p>
+      Les collations non déterministes sont supportées uniquement par
+      le fournisseur ICU.
+     </p></dd><dt><span class="term"><em class="replaceable"><code>version</code></em></span></dt><dd><p>
+      Spécifie le texte de la version à stocker avec la collation.
+      Normalement, ce paramètre devrait être omis, ce qui fera que la version
+      sera calculée en fonction de la version courante de la collation telle
+      que fournie par le système d'exploitation.  Cette option est prévue pour
+      être utilisée par <code class="command">pg_upgrade</code> pour copier la version
+      depuis une installation existante.
+     </p><p>
+      Voir aussi <a class="xref" href="sql-altercollation.html" title="ALTER COLLATION"><span class="refentrytitle">ALTER COLLATION</span></a> pour savoir comment
+      gérer les incompatibilités de version de collations.
+     </p></dd><dt><span class="term"><em class="replaceable"><code>collation_existante</code></em></span></dt><dd><p>
+      Le nom d'une collation existante à copier. La nouvelle collation
+      aura les mêmes propriétés que celle copiée, mais ce sera un objet
+      indépendant.
+     </p></dd></dl></div></div>
+
+## Notes { id="SQL-CREATECOLLATION-NOTES" }
+
+<div class="pgContent"><p>
+   <code class="command">CREATE COLLATION</code> acquiert un verrou <code class="literal">SHARE ROW
+    EXCLUSIVE</code>, qui est exclusif avec lui-même, sur le catalogue
+   système <code class="structname">pg_collation</code>, de sorte qu'une seule
+   commande <code class="command">CREATE COLLATION</code> peut s'exécuter à la fois.
+  </p><p>
+   Utilisez <code class="command">DROP COLLATION</code> pour supprimer une collation
+   définie par l'utilisateur.
+  </p><p>
+   Voir <a class="xref" href="collation.html#COLLATION-CREATE" title="24.2.2.3. Créer de nouveaux objets de collation">Section 24.2.2.3</a> pour plus d'informations sur la
+   création de collations.
+  </p><p>
+   Lors de l'utilisation du fournisseur de collation <code class="literal">libc</code>,
+   la locale doit être applicable à l'encodage actuel de la base de données.
+   Voir <a class="xref" href="sql-createdatabase.html" title="CREATE DATABASE"><span class="refentrytitle">CREATE DATABASE</span></a> pour les règles précises.
+  </p></div>
+
+## Exemples { id="SQL-CREATECOLLATION-EXAMPLES" }
+
+<div class="pgContent"><p>
+   Créer une collation à partir de la locale système
+   <code class="literal">fr_FR.utf8</code>
+   (en supposant que l'encodage de la base courante est <code class="literal">UTF8</code>):
+   </p><pre class="programlisting">
+CREATE COLLATION french (locale = 'fr_FR.utf8');
+   </pre><p>
+  </p><p>
+   Pour créer une collation en utilisant le fournisseur ICU utilisant l'ordre
+   de tri du carnet de téléphone allemand :
+   </p><pre class="programlisting">
+CREATE COLLATION german_phonebook (provider = icu, locale = 'de-u-co-phonebk');
+   </pre><p>
+  </p><p>
+   Créer une collation à partir d'une collation existante :
+   </p><pre class="programlisting">
+CREATE COLLATION german FROM "de_DE";
+   </pre><p>
+   Ceci peut être pratique pour pouvoir utiliser dans des applications des noms de collation
+   indépendants du système d'exploitation.
+  </p></div>
+
+## Compatibilité { id="SQL-CREATECOLLATION-COMPAT" }
+
+<div class="pgContent"><p>
+   Dans le standard SQL se trouve un ordre <code class="command">CREATE COLLATION</code>, mais
+   il est limité à la copie d'une collation existante. La syntaxe de création d'une
+   nouvelle collation est une extension
+   <span class="productname">PostgreSQL</span>.
+  </p></div>
+
+## Voir également { id="SQL-CREATECOLLATION-SEEALSO" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-altercollation.html" title="ALTER COLLATION"><span class="refentrytitle">ALTER COLLATION</span></a>, <a class="xref" href="sql-dropcollation.html" title="DROP COLLATION"><span class="refentrytitle">DROP COLLATION</span></a></span></div>

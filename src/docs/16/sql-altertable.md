@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>ALTER TABLE</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-altersystem.html" title="ALTER SYSTEM" /><link rel="next" href="sql-altertablespace.html" title="ALTER TABLESPACE" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">ALTER TABLE</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-altersystem.html" title="ALTER SYSTEM">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-altertablespace.html" title="ALTER TABLESPACE">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">ALTER SYSTEM </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> ALTER TABLESPACE</td></tr></table></div><div class="refentry" id="SQL-ALTERTABLE"><div class="titlepage"></div><a id="id-1.9.3.35.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">ALTER TABLE</span></h2><p>ALTER TABLE — Modifier la définition d'une table</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">ALTER TABLE [ IF EXISTS ] [ ONLY ] <em class="replaceable"><code>nom</code></em> [ * ]
+---
+title: "ALTER TABLE"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">ALTER TABLE</span><div class="supported-versions">Supported Versions: <a href="../18/sql-altertable.html">18</a> / <a href="../17/sql-altertable.html">17</a> / <strong>16</strong> / <a href="../15/sql-altertable.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-altersystem.html" title="ALTER SYSTEM">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-altertablespace.html" title="ALTER TABLESPACE">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">ALTER SYSTEM </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> ALTER TABLESPACE</td></tr></table></div><a id="SQL-ALTERTABLE"></a><div class="titlepage"></div><a id="id-1.9.3.35.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">ALTER TABLE</span>
+
+<div class="pgContent"><p>ALTER TABLE — Modifier la définition d'une table</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">ALTER TABLE [ IF EXISTS ] [ ONLY ] <em class="replaceable"><code>nom</code></em> [ * ]
     <em class="replaceable"><code>action</code></em> [, ... ]
 ALTER TABLE [ IF EXISTS ] [ ONLY ] <em class="replaceable"><code>nom</code></em> [ * ]
     RENAME [ COLUMN ] <em class="replaceable"><code>nom_colonne</code></em> TO <em class="replaceable"><code>nouveau_nom_colonne</code></em>
@@ -127,7 +138,11 @@ contrainte <code class="literal">FOREIGN
 KEY</code>/<code class="literal">REFERENCES</code> vaut :</span>
 
 { NO ACTION | RESTRICT | CASCADE | SET NULL [ ( <em class="replaceable"><code>nom_colonne</code></em> [, ... ] ) ] | SET DEFAULT [ ( <em class="replaceable"><code>nom_colonne</code></em> [, ... ] ) ] }
-  </pre></div><div class="refsect1" id="id-1.9.3.35.5"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.35.5" }
+
+<div class="pgContent"><p>
 
    <code class="command">ALTER TABLE</code> modifie la définition d'une table existante.
    Il existe plusieurs variantes décrites après. Il est à noter que le niveau de
@@ -749,7 +764,11 @@ KEY</code>/<code class="literal">REFERENCES</code> vaut :</span>
    n'importe quelle table.) Pour ajouter une colonne ou modifier un type de
    colonne ou utiliser la clause <code class="literal">OF</code>, vous devez avoir le
    droit <code class="literal">USAGE</code> sur le type de la donnée.
-  </p></div><div class="refsect1" id="id-1.9.3.35.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt id="SQL-ALTERTABLE-PARMS-IF-EXISTS"><span class="term"><code class="literal">IF EXISTS</code></span> <a href="#SQL-ALTERTABLE-PARMS-IF-EXISTS" class="id_link">#</a></dt><dd><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.35.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt id="SQL-ALTERTABLE-PARMS-IF-EXISTS"><span class="term"><code class="literal">IF EXISTS</code></span> <a href="#SQL-ALTERTABLE-PARMS-IF-EXISTS" class="id_link">#</a></dt><dd><p>
       Ne renvoie pas une erreur si la table n'existe pas. Un message
       d'avertissement est renvoyé dans ce cas.
      </p></dd><dt id="SQL-ALTERTABLE-PARMS-NAME"><span class="term"><em class="replaceable"><code>nom</code></em></span> <a href="#SQL-ALTERTABLE-PARMS-NAME" class="id_link">#</a></dt><dd><p>
@@ -818,7 +837,11 @@ KEY</code>/<code class="literal">REFERENCES</code> vaut :</span>
       La spécification de limite de partition pour une nouvelle partition. Se
       référer à <a class="xref" href="sql-createtable.html" title="CREATE TABLE"><span class="refentrytitle">CREATE TABLE</span></a> pour plus de détails sur la
       syntaxe.
-     </p></dd></dl></div></div><div class="refsect1" id="SQL-ALTERTABLE-NOTES"><h2>Notes</h2><p>
+     </p></dd></dl></div></div>
+
+## Notes { id="SQL-ALTERTABLE-NOTES" }
+
+<div class="pgContent"><p>
    Le mot clé <code class="literal">COLUMN</code> n'est pas nécessaire. Il peut être omis.
   </p><p>
    Quand une colonne est ajoutée avec <code class="literal">ADD COLUMN</code> et qu'un
@@ -965,7 +988,11 @@ KEY</code>/<code class="literal">REFERENCES</code> vaut :</span>
    Voir la commande <a class="xref" href="sql-createtable.html" title="CREATE TABLE"><span class="refentrytitle">CREATE TABLE</span></a> pour avoir une description
    plus complète des paramètres valides.  <a class="xref" href="ddl.html" title="Chapitre 5. Définition des données">Chapitre 5</a> fournit de plus
    amples informations sur l'héritage.
-  </p></div><div class="refsect1" id="id-1.9.3.35.8"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="id-1.9.3.35.8" }
+
+<div class="pgContent"><p>
    Ajouter une colonne de type <code class="type">varchar</code> à une table :
    </p><pre class="programlisting">ALTER TABLE distributeurs ADD COLUMN adresse varchar(30);
    </pre><p>
@@ -1128,7 +1155,11 @@ ALTER TABLE cities
    </p><pre class="programlisting">
 ALTER TABLE measurement
     DETACH PARTITION measurement_y2015m12;
-   </pre></div><div class="refsect1" id="id-1.9.3.35.9"><h2>Compatibilité</h2><p>
+   </pre></div>
+
+## Compatibilité { id="id-1.9.3.35.9" }
+
+<div class="pgContent"><p>
    Les formes <code class="literal">ADD</code> (sans <code class="literal">USING INDEX</code>),
    <code class="literal">DROP [COLUMN]</code>, <code class="literal">DROP IDENTITY</code>,
    <code class="literal">valeur_redémarrage</code>, <code class="literal">SET DEFAULT</code>,
@@ -1142,4 +1173,8 @@ ALTER TABLE measurement
    <code class="command">ALTER TABLE DROP COLUMN</code> peut être utilisé pour supprimer
    la seule colonne d'une table, laissant une table dépourvue de colonne. C'est
    une extension au SQL, qui n'autorise pas les tables sans colonne.
-  </p></div><div class="refsect1" id="id-1.9.3.35.10"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-createtable.html" title="CREATE TABLE"><span class="refentrytitle">CREATE TABLE</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.35.10" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-createtable.html" title="CREATE TABLE"><span class="refentrytitle">CREATE TABLE</span></a></span></div>

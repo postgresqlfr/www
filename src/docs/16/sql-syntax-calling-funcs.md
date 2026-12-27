@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>4.3. Fonctions appelantes</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-expressions.html" title="4.2. Expressions de valeurs" /><link rel="next" href="ddl.html" title="Chapitre 5. Définition des données" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="sql-syntax.html">Syntaxe SQL</a></span> » <span class="breadcrumb-node">Fonctions appelantes</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-expressions.html" title="4.2. Expressions de valeurs">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-syntax.html" title="Chapitre 4. Syntaxe SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="ddl.html" title="Chapitre 5. Définition des données">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">4.2. Expressions de valeurs </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Chapitre 5. Définition des données</td></tr></table></div><div class="sect1" id="SQL-SYNTAX-CALLING-FUNCS"><div class="titlepage"><div><div><h2 class="title" style="clear: both">4.3. Fonctions appelantes <a href="#SQL-SYNTAX-CALLING-FUNCS" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="sql-syntax-calling-funcs.html#SQL-SYNTAX-CALLING-FUNCS-POSITIONAL">4.3.1. En utilisant la notation par position</a></span></dt><dt><span class="sect2"><a href="sql-syntax-calling-funcs.html#SQL-SYNTAX-CALLING-FUNCS-NAMED">4.3.2. En utilisant la notation par nom</a></span></dt><dt><span class="sect2"><a href="sql-syntax-calling-funcs.html#SQL-SYNTAX-CALLING-FUNCS-MIXED">4.3.3. En utilisant la notation mixée</a></span></dt></dl></div><a id="id-1.5.3.7.2" class="indexterm"></a><p>
+---
+title: "4.3. Fonctions appelantes"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="sql-syntax.html">Syntaxe SQL</a></span> » <span class="breadcrumb-node">Fonctions appelantes</span><div class="supported-versions">Supported Versions: <a href="../18/sql-syntax-calling-funcs.html">18</a> / <a href="../17/sql-syntax-calling-funcs.html">17</a> / <strong>16</strong> / <a href="../15/sql-syntax-calling-funcs.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-expressions.html" title="4.2. Expressions de valeurs">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-syntax.html" title="Chapitre 4. Syntaxe SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="ddl.html" title="Chapitre 5. Définition des données">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">4.2. Expressions de valeurs </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Chapitre 5. Définition des données</td></tr></table></div></div>
+
+## 4\.3\. Fonctions appelantes { id="SQL-SYNTAX-CALLING-FUNCS" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="sql-syntax-calling-funcs.html#SQL-SYNTAX-CALLING-FUNCS-POSITIONAL">4.3.1. En utilisant la notation par position</a></span></dt><dt><span class="sect2"><a href="sql-syntax-calling-funcs.html#SQL-SYNTAX-CALLING-FUNCS-NAMED">4.3.2. En utilisant la notation par nom</a></span></dt><dt><span class="sect2"><a href="sql-syntax-calling-funcs.html#SQL-SYNTAX-CALLING-FUNCS-MIXED">4.3.3. En utilisant la notation mixée</a></span></dt></dl></div><a id="id-1.5.3.7.2" class="indexterm"></a><p>
    <span class="productname">PostgreSQL</span> permet aux fonctions qui ont des
    paramètres nommés d'être appelées en utilisant soit la notation par
    <em class="firstterm">position</em> soit la notation par
@@ -46,7 +53,11 @@ LANGUAGE SQL IMMUTABLE STRICT;
    minuscule suivant la valeur du paramètre <code class="literal">majuscule</code>. Les
    détails restants ne sont pas importants ici (voir le <a class="xref" href="extend.html" title="Chapitre 38. Étendre SQL">Chapitre 38</a>
    pour plus d'informations).
-  </p><div class="sect2" id="SQL-SYNTAX-CALLING-FUNCS-POSITIONAL"><div class="titlepage"><div><div><h3 class="title">4.3.1. En utilisant la notation par position <a href="#SQL-SYNTAX-CALLING-FUNCS-POSITIONAL" class="id_link">#</a></h3></div></div></div><a id="id-1.5.3.7.7.2" class="indexterm"></a><p>
+  </p></div>
+
+### 4\.3\.1\. En utilisant la notation par position { id="SQL-SYNTAX-CALLING-FUNCS-POSITIONAL" }
+
+<div class="pgContent"><a id="id-1.5.3.7.7.2" class="indexterm"></a><p>
     La notation par position est le mécanisme traditionnel pour passer des
     arguments aux fonctions avec <span class="productname">PostgreSQL</span>. En
     voici un exemple :
@@ -72,7 +83,11 @@ SELECT assemble_min_ou_maj('Hello', 'World');
     résultat une sortie en minuscule. Dans la notation par position, les
     arguments peuvent être omis de la droite à la gauche à partir du moment
     où ils ont des valeurs par défaut.
-   </p></div><div class="sect2" id="SQL-SYNTAX-CALLING-FUNCS-NAMED"><div class="titlepage"><div><div><h3 class="title">4.3.2. En utilisant la notation par nom <a href="#SQL-SYNTAX-CALLING-FUNCS-NAMED" class="id_link">#</a></h3></div></div></div><a id="id-1.5.3.7.8.2" class="indexterm"></a><p>
+   </p></div>
+
+### 4\.3\.2\. En utilisant la notation par nom { id="SQL-SYNTAX-CALLING-FUNCS-NAMED" }
+
+<div class="pgContent"><a id="id-1.5.3.7.8.2" class="indexterm"></a><p>
     Dans la notation par nom, chaque nom d'argument est précisé en utilisant
     <code class="literal">=&gt;</code> pour le séparer de l'expression de la valeur de
     l'argument. Par exemple :
@@ -111,7 +126,11 @@ SELECT assemble_min_ou_maj(a := 'Hello', uppercase := true, b := 'World');
  HELLO WORLD
 (1 row)
     </pre><p>
-   </p></div><div class="sect2" id="SQL-SYNTAX-CALLING-FUNCS-MIXED"><div class="titlepage"><div><div><h3 class="title">4.3.3. En utilisant la notation mixée <a href="#SQL-SYNTAX-CALLING-FUNCS-MIXED" class="id_link">#</a></h3></div></div></div><a id="id-1.5.3.7.9.2" class="indexterm"></a><p>
+   </p></div>
+
+### 4\.3\.3\. En utilisant la notation mixée { id="SQL-SYNTAX-CALLING-FUNCS-MIXED" }
+
+<div class="pgContent"><a id="id-1.5.3.7.9.2" class="indexterm"></a><p>
     La notation mixée combine les notations par position et par nom. Néanmoins,
     comme cela a déjà été expliqué, les arguments par nom ne peuvent pas
     précéder les arguments par position. Par exemple :
@@ -133,4 +152,4 @@ SELECT assemble_min_ou_maj('Hello', 'World', majuscule =&gt; true);
      Les notations par appel nommé ou mixe ne peuvent pas être utilisées lors de
      l'appel d'une fonction d'agrégat (mais elles fonctionnent quand une
      fonction d'agrégat est utilisée en tant que fonction de fenêtrage).
-    </p></div></div></div></div></body></html>
+    </p></div></div>

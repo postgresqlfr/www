@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>43.12. Astuces pour développer en PL/pgSQL</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="plpgsql-implementation.html" title="43.11. Les dessous de PL/pgSQL" /><link rel="next" href="plpgsql-porting.html" title="43.13. Portage d'Oracle PL/SQL" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="plpgsql.html"><span class="application">PL/pgSQL</span>  --  Langage de procédures <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Astuces pour développer en <span class="application">PL/pgSQL</span></span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="plpgsql-implementation.html" title="43.11. Les dessous de PL/pgSQL">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="plpgsql.html" title="Chapitre 43. PL/pgSQL  --  Langage de procédures SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="plpgsql-porting.html" title="43.13. Portage d'Oracle PL/SQL">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">43.11. Les dessous de <span class="application">PL/pgSQL</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 43.13. Portage d'<span class="productname">Oracle</span> PL/SQL</td></tr></table></div><div class="sect1" id="PLPGSQL-DEVELOPMENT-TIPS"><div class="titlepage"><div><div><h2 class="title" style="clear: both">43.12. Astuces pour développer en <span class="application">PL/pgSQL</span> <a href="#PLPGSQL-DEVELOPMENT-TIPS" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="plpgsql-development-tips.html#PLPGSQL-QUOTE-TIPS">43.12.1. Utilisation des guillemets simples (quotes)</a></span></dt><dt><span class="sect2"><a href="plpgsql-development-tips.html#PLPGSQL-EXTRA-CHECKS">43.12.2. Vérifications supplémentaires à la compilation et à l'exécution</a></span></dt></dl></div><p>
+---
+title: "43.12. Astuces pour développer en PL/pgSQL"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="plpgsql.html"><span class="application">PL/pgSQL</span>  --  Langage de procédures <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Astuces pour développer en <span class="application">PL/pgSQL</span></span><div class="supported-versions">Supported Versions: <a href="../18/plpgsql-development-tips.html">18</a> / <a href="../17/plpgsql-development-tips.html">17</a> / <strong>16</strong> / <a href="../15/plpgsql-development-tips.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="plpgsql-implementation.html" title="43.11. Les dessous de PL/pgSQL">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="plpgsql.html" title="Chapitre 43. PL/pgSQL  --  Langage de procédures SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="plpgsql-porting.html" title="43.13. Portage d'Oracle PL/SQL">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">43.11. Les dessous de <span class="application">PL/pgSQL</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 43.13. Portage d'<span class="productname">Oracle</span> PL/SQL</td></tr></table></div></div>
+
+## 43\.12\. Astuces pour développer en <span class="application">PL/pgSQL</span> { id="PLPGSQL-DEVELOPMENT-TIPS" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="plpgsql-development-tips.html#PLPGSQL-QUOTE-TIPS">43.12.1. Utilisation des guillemets simples (quotes)</a></span></dt><dt><span class="sect2"><a href="plpgsql-development-tips.html#PLPGSQL-EXTRA-CHECKS">43.12.2. Vérifications supplémentaires à la compilation et à l'exécution</a></span></dt></dl></div><p>
   Un bon moyen de développer en <span class="application">PL/pgSQL</span> est d'utiliser
   l'éditeur de texte de votre choix pour créer vos fonctions, et d'utiliser
   <span class="application">psql</span> dans une autre fenêtre pour charger et tester
@@ -24,7 +31,11 @@ $$ LANGUAGE plpgsql;
   <span class="application">pgAdmin</span>, bien que d'autres existent. Ces outils fournissent
   souvent des fonctionnalités pratiques telles que la détection des guillemets ouverts
   et facilitent la re-création et le débogage des fonctions.
- </p><div class="sect2" id="PLPGSQL-QUOTE-TIPS"><div class="titlepage"><div><div><h3 class="title">43.12.1. Utilisation des guillemets simples (quotes) <a href="#PLPGSQL-QUOTE-TIPS" class="id_link">#</a></h3></div></div></div><p>
+ </p></div>
+
+### 43\.12\.1\. Utilisation des guillemets simples (quotes) { id="PLPGSQL-QUOTE-TIPS" }
+
+<div class="pgContent"><p>
    Le code d'une fonction <span class="application">PL/pgSQL</span> est spécifié dans la commande
    <code class="command">CREATE FUNCTION</code> comme une chaîne de caractères.
    Si vous écrivez la chaîne littérale de la façon ordinaire en l'entourant
@@ -126,7 +137,11 @@ then return '$$  || referrer_keys.referrer_type
       où nous supposons que nous avons seulement besoin de placer des marques
       de guillemets simples dans <code class="literal">une_sortie</code> parce que les
       guillemets seront recalculés avant utilisation.
-     </p></dd></dl></div></div><div class="sect2" id="PLPGSQL-EXTRA-CHECKS"><div class="titlepage"><div><div><h3 class="title">43.12.2. Vérifications supplémentaires à la compilation et à l'exécution <a href="#PLPGSQL-EXTRA-CHECKS" class="id_link">#</a></h3></div></div></div><p>
+     </p></dd></dl></div></div>
+
+### 43\.12\.2\. Vérifications supplémentaires à la compilation et à l'exécution { id="PLPGSQL-EXTRA-CHECKS" }
+
+<div class="pgContent"><p>
    Pour aider l'utilisateur à trouver les problèmes simples mais fréquents
    avant qu'ils ne posent de vrais problèmes, <span class="application">PL/PgSQL</span>
    fournit des <em class="replaceable"><code>vérifications</code></em> supplémentaires.
@@ -225,4 +240,4 @@ HINT:  Make sure the query returns the exact list of columns.
 
 (1 row)
    </pre><p>
-  </p></div></div></div></body></html>
+  </p></div>

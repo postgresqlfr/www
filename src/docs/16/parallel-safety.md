@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>15.4. Sécurité de la parallélisation</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="parallel-plans.html" title="15.3. Plans parallélisés" /><link rel="next" href="admin.html" title="Partie III. Administration du serveur" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="parallel-query.html">Requêtes parallélisées</a></span> » <span class="breadcrumb-node">Sécurité de la parallélisation</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="parallel-plans.html" title="15.3. Plans parallélisés">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="parallel-query.html" title="Chapitre 15. Requêtes parallélisées">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="admin.html" title="Partie III. Administration du serveur">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">15.3. Plans parallélisés </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Partie III. Administration du serveur</td></tr></table></div><div class="sect1" id="PARALLEL-SAFETY"><div class="titlepage"><div><div><h2 class="title" style="clear: both">15.4. Sécurité de la parallélisation <a href="#PARALLEL-SAFETY" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="parallel-safety.html#PARALLEL-LABELING">15.4.1. Marquage de parallélisation pour les fonctions et agrégats</a></span></dt></dl></div><p>
+---
+title: "15.4. Sécurité de la parallélisation"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="parallel-query.html">Requêtes parallélisées</a></span> » <span class="breadcrumb-node">Sécurité de la parallélisation</span><div class="supported-versions">Supported Versions: <a href="../18/parallel-safety.html">18</a> / <a href="../17/parallel-safety.html">17</a> / <strong>16</strong> / <a href="../15/parallel-safety.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="parallel-plans.html" title="15.3. Plans parallélisés">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="parallel-query.html" title="Chapitre 15. Requêtes parallélisées">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="admin.html" title="Partie III. Administration du serveur">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">15.3. Plans parallélisés </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Partie III. Administration du serveur</td></tr></table></div></div>
+
+## 15\.4\. Sécurité de la parallélisation { id="PARALLEL-SAFETY" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="parallel-safety.html#PARALLEL-LABELING">15.4.1. Marquage de parallélisation pour les fonctions et agrégats</a></span></dt></dl></div><p>
    Le planificateur classifie les opérations impliquées dans une requête
    comme étant à <em class="firstterm">parallélisation sûre</em>,
    <em class="firstterm">parallélisation restreinte</em>, ou
@@ -33,7 +40,11 @@
      attaché.
     </p></li><li class="listitem"><p>
      Nœuds du plan qui référencent un <code class="literal">SubPlan</code> corrélé.
-    </p></li></ul></div><div class="sect2" id="PARALLEL-LABELING"><div class="titlepage"><div><div><h3 class="title">15.4.1. Marquage de parallélisation pour les fonctions et agrégats <a href="#PARALLEL-LABELING" class="id_link">#</a></h3></div></div></div><p>
+    </p></li></ul></div></div>
+
+### 15\.4\.1\. Marquage de parallélisation pour les fonctions et agrégats { id="PARALLEL-LABELING" }
+
+<div class="pgContent"><p>
     Le planificateur ne peut pas déterminer automatiquement si une fonction ou
     un agrégat définis par un utilisateur est à parallélisation sûre,
     restreinte ou non sûre, car cela nécessiterait de pouvoir prédire
@@ -99,4 +110,4 @@
     clause <code class="literal">WHERE</code> afin qu'elle se déroule au-dessus du
     nœud <code class="literal">Gather</code>. Néanmoins, le planificateur ne le
     fait pas.
-   </p></div></div></div></body></html>
+   </p></div>

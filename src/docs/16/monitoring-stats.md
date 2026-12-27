@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>28.2. Le système de statistiques cumulatives</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="monitoring-ps.html" title="28.1. Outils Unix standard" /><link rel="next" href="monitoring-locks.html" title="28.3. Visualiser les verrous" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="monitoring.html">Superviser l'activité de la base de données</a></span> » <span class="breadcrumb-node">Le système de statistiques cumulatives</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="monitoring-ps.html" title="28.1. Outils Unix standard">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="monitoring.html" title="Chapitre 28. Superviser l'activité de la base de données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="monitoring-locks.html" title="28.3. Visualiser les verrous">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">28.1. Outils Unix standard </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 28.3. Visualiser les verrous</td></tr></table></div><div class="sect1" id="MONITORING-STATS"><div class="titlepage"><div><div><h2 class="title" style="clear: both">28.2. Le système de statistiques cumulatives <a href="#MONITORING-STATS" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-STATS-SETUP">28.2.1. Configuration de la récupération de statistiques</a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-STATS-VIEWS">28.2.2. Visualiser les statistiques</a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-ACTIVITY-VIEW">28.2.3. <code class="structname">pg_stat_activity</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-REPLICATION-VIEW">28.2.4. <code class="structname">pg_stat_replication</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-REPLICATION-SLOTS-VIEW">28.2.5. <code class="structname">pg_stat_replication_slots</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-WAL-RECEIVER-VIEW">28.2.6. <code class="structname">pg_stat_wal_receiver</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-RECOVERY-PREFETCH">28.2.7. <code class="structname">pg_stat_recovery_prefetch</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-SUBSCRIPTION">28.2.8. <code class="structname">pg_stat_subscription</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-SUBSCRIPTION-STATS">28.2.9. <code class="structname">pg_stat_subscription_stats</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-SSL-VIEW">28.2.10. <code class="structname">pg_stat_ssl</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-GSSAPI-VIEW">28.2.11. <code class="structname">pg_stat_gssapi</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-ARCHIVER-VIEW">28.2.12. <code class="structname">pg_stat_archiver</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-IO-VIEW">28.2.13. <code class="structname">pg_stat_io</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-BGWRITER-VIEW">28.2.14. <code class="structname">pg_stat_bgwriter</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-WAL-VIEW">28.2.15. <code class="structname">pg_stat_wal</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-DATABASE-VIEW">28.2.16. <code class="structname">pg_stat_database</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-DATABASE-CONFLICTS-VIEW">28.2.17. <code class="structname">pg_stat_database_conflicts</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-ALL-TABLES-VIEW">28.2.18. <code class="structname">pg_stat_all_tables</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-ALL-INDEXES-VIEW">28.2.19. <code class="structname">pg_stat_all_indexes</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STATIO-ALL-TABLES-VIEW">28.2.20. <code class="structname">pg_statio_all_tables</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STATIO-ALL-INDEXES-VIEW">28.2.21. <code class="structname">pg_statio_all_indexes</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STATIO-ALL-SEQUENCES-VIEW">28.2.22. <code class="structname">pg_statio_all_sequences</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-USER-FUNCTIONS-VIEW">28.2.23. <code class="structname">pg_stat_user_functions</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-SLRU-VIEW">28.2.24. <code class="structname">pg_stat_slru</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-STATS-FUNCTIONS">28.2.25. Fonctions statistiques</a></span></dt></dl></div><a id="id-1.6.15.7.2" class="indexterm"></a><p>
+---
+title: "28.2. Le système de statistiques cumulatives"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="monitoring.html">Superviser l'activité de la base de données</a></span> » <span class="breadcrumb-node">Le système de statistiques cumulatives</span><div class="supported-versions">Supported Versions: <a href="../18/monitoring-stats.html">18</a> / <a href="../17/monitoring-stats.html">17</a> / <strong>16</strong> / <a href="../15/monitoring-stats.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="monitoring-ps.html" title="28.1. Outils Unix standard">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="monitoring.html" title="Chapitre 28. Superviser l'activité de la base de données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="monitoring-locks.html" title="28.3. Visualiser les verrous">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">28.1. Outils Unix standard </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 28.3. Visualiser les verrous</td></tr></table></div></div>
+
+## 28\.2\. Le système de statistiques cumulatives { id="MONITORING-STATS" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-STATS-SETUP">28.2.1. Configuration de la récupération de statistiques</a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-STATS-VIEWS">28.2.2. Visualiser les statistiques</a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-ACTIVITY-VIEW">28.2.3. <code class="structname">pg_stat_activity</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-REPLICATION-VIEW">28.2.4. <code class="structname">pg_stat_replication</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-REPLICATION-SLOTS-VIEW">28.2.5. <code class="structname">pg_stat_replication_slots</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-WAL-RECEIVER-VIEW">28.2.6. <code class="structname">pg_stat_wal_receiver</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-RECOVERY-PREFETCH">28.2.7. <code class="structname">pg_stat_recovery_prefetch</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-SUBSCRIPTION">28.2.8. <code class="structname">pg_stat_subscription</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-SUBSCRIPTION-STATS">28.2.9. <code class="structname">pg_stat_subscription_stats</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-SSL-VIEW">28.2.10. <code class="structname">pg_stat_ssl</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-GSSAPI-VIEW">28.2.11. <code class="structname">pg_stat_gssapi</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-ARCHIVER-VIEW">28.2.12. <code class="structname">pg_stat_archiver</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-IO-VIEW">28.2.13. <code class="structname">pg_stat_io</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-BGWRITER-VIEW">28.2.14. <code class="structname">pg_stat_bgwriter</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-WAL-VIEW">28.2.15. <code class="structname">pg_stat_wal</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-DATABASE-VIEW">28.2.16. <code class="structname">pg_stat_database</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-DATABASE-CONFLICTS-VIEW">28.2.17. <code class="structname">pg_stat_database_conflicts</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-ALL-TABLES-VIEW">28.2.18. <code class="structname">pg_stat_all_tables</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-ALL-INDEXES-VIEW">28.2.19. <code class="structname">pg_stat_all_indexes</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STATIO-ALL-TABLES-VIEW">28.2.20. <code class="structname">pg_statio_all_tables</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STATIO-ALL-INDEXES-VIEW">28.2.21. <code class="structname">pg_statio_all_indexes</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STATIO-ALL-SEQUENCES-VIEW">28.2.22. <code class="structname">pg_statio_all_sequences</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-USER-FUNCTIONS-VIEW">28.2.23. <code class="structname">pg_stat_user_functions</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-PG-STAT-SLRU-VIEW">28.2.24. <code class="structname">pg_stat_slru</code></a></span></dt><dt><span class="sect2"><a href="monitoring-stats.html#MONITORING-STATS-FUNCTIONS">28.2.25. Fonctions statistiques</a></span></dt></dl></div><a id="id-1.6.15.7.2" class="indexterm"></a><p>
    Le <em class="firstterm">système de statistiques cumulatives</em> de
    <span class="productname">PostgreSQL</span> récupère et fournit des informations
    sur l'activité du serveur. Actuellement, l'accès aux tables et index est
@@ -15,7 +22,11 @@
    d'exécution par d'autres processus serveur et les autres
    connexions qui existent dans le système. Cette fonctionnalité est indépendante
    du système de statistiques cumulatives.
-  </p><div class="sect2" id="MONITORING-STATS-SETUP"><div class="titlepage"><div><div><h3 class="title">28.2.1. Configuration de la récupération de statistiques <a href="#MONITORING-STATS-SETUP" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 28\.2\.1\. Configuration de la récupération de statistiques { id="MONITORING-STATS-SETUP" }
+
+<div class="pgContent"><p>
     Comme la récupération de statistiques ajoute un temps supplémentaire à
     l'exécution de la requête, le système peut être configuré pour récupérer ou
     non des informations. Ceci est contrôlé par les paramètres de configuration
@@ -58,7 +69,11 @@
     démarrage après un arrêt sale (autrement dit, après un arrêt immédiat, un
     crash du serveur, un démarrage suite à la restauration d'une sauvegarde de
     base), tous les compteurs statistiques sont réinitialisés.
-   </p></div><div class="sect2" id="MONITORING-STATS-VIEWS"><div class="titlepage"><div><div><h3 class="title">28.2.2. Visualiser les statistiques <a href="#MONITORING-STATS-VIEWS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 28\.2\.2\. Visualiser les statistiques { id="MONITORING-STATS-VIEWS" }
+
+<div class="pgContent"><p>
     Plusieurs vues prédéfinies, listées à <a class="xref" href="monitoring-stats.html#MONITORING-STATS-DYNAMIC-VIEWS-TABLE" title="Tableau 28.1. Vues statistiques dynamiques">Tableau 28.1</a>, sont disponibles pour
     montrer l'état courant du système. Il existe aussi plusieurs autres
     vues, listées à <a class="xref" href="monitoring-stats.html#MONITORING-STATS-VIEWS-TABLE" title="Tableau 28.2. Vues sur les statistiques récupérées">Tableau 28.2</a>,
@@ -284,7 +299,11 @@
     <span class="productname">PostgreSQL</span> avec des outils systèmes pour avoir
     un vision plus complète des performances des entrées/sorties disque de la
     base de données.
-   </p></div><div class="sect2" id="MONITORING-PG-STAT-ACTIVITY-VIEW"><div class="titlepage"><div><div><h3 class="title">28.2.3. <code class="structname">pg_stat_activity</code> <a href="#MONITORING-PG-STAT-ACTIVITY-VIEW" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.7.2" class="indexterm"></a><p>
+   </p></div>
+
+### 28\.2\.3\. <code class="structname">pg\_stat\_activity</code> { id="MONITORING-PG-STAT-ACTIVITY-VIEW" }
+
+<div class="pgContent"><a id="id-1.6.15.7.7.2" class="indexterm"></a><p>
     La vue <code class="structname">pg_stat_activity</code> aura une ligne par
     processus serveur, montrant des informations liées à l'activité courante de
     ce processus.
@@ -730,7 +749,11 @@ SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE wait_event i
  6644 | LWLock          | ProcArray
 (2 rows)
     </pre><p>
-   </p></div><div class="sect2" id="MONITORING-PG-STAT-REPLICATION-VIEW"><div class="titlepage"><div><div><h3 class="title">28.2.4. <code class="structname">pg_stat_replication</code> <a href="#MONITORING-PG-STAT-REPLICATION-VIEW" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.8.2" class="indexterm"></a><p>
+   </p></div>
+
+### 28\.2\.4\. <code class="structname">pg\_stat\_replication</code> { id="MONITORING-PG-STAT-REPLICATION-VIEW" }
+
+<div class="pgContent"><a id="id-1.6.15.7.8.2" class="indexterm"></a><p>
     La vue <code class="structname">pg_stat_replication</code> contiendra une
     ligne par processus d'envoi de WAL, montrant des statistiques sur
     la réplication avec le serveur standby connecté au processus. Seuls
@@ -946,7 +969,11 @@ SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE wait_event i
      devraient choisir s'ils souhaitent représenter ces colonnes comme des
      données manquantes, des données à zéro, ou continuer à afficher la
      dernière valeur connue.
-    </p></div></div><div class="sect2" id="MONITORING-PG-STAT-REPLICATION-SLOTS-VIEW"><div class="titlepage"><div><div><h3 class="title">28.2.5. <code class="structname">pg_stat_replication_slots</code> <a href="#MONITORING-PG-STAT-REPLICATION-SLOTS-VIEW" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.9.2" class="indexterm"></a><p>
+    </p></div></div>
+
+### 28\.2\.5\. <code class="structname">pg\_stat\_replication\_slots</code> { id="MONITORING-PG-STAT-REPLICATION-SLOTS-VIEW" }
+
+<div class="pgContent"><a id="id-1.6.15.7.9.2" class="indexterm"></a><p>
    La vue <code class="structname">pg_stat_replication_slots</code> contiendra
    une ligne par slot de réplication logique, montrant les statistiques de son utilisation.
   </p><div class="table" id="PG-STAT-REPLICATION-SLOTS-VIEW"><p class="title"><strong>Tableau 28.15. <code class="structname">pg_stat_replication_slots</code> View</strong></p><div class="table-contents"><table class="table" summary="pg_stat_replication_slots View" border="1"><colgroup><col /></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
@@ -1036,7 +1063,11 @@ SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE wait_event i
        </p>
        <p>
         Date où ces statistiques ont été remises à zéro.
-       </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="MONITORING-PG-STAT-WAL-RECEIVER-VIEW"><div class="titlepage"><div><div><h3 class="title">28.2.6. <code class="structname">pg_stat_wal_receiver</code> <a href="#MONITORING-PG-STAT-WAL-RECEIVER-VIEW" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.10.2" class="indexterm"></a><p>
+       </p></td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### 28\.2\.6\. <code class="structname">pg\_stat\_wal\_receiver</code> { id="MONITORING-PG-STAT-WAL-RECEIVER-VIEW" }
+
+<div class="pgContent"><a id="id-1.6.15.7.10.2" class="indexterm"></a><p>
     La vue <code class="structname">pg_stat_wal_receiver</code> contiendra seulement
     une ligne, affichant les statistiques du walreceiver du serveur de
     connexion.
@@ -1139,7 +1170,11 @@ SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE wait_event i
         <p>
          Chaîne de connexion utilisée par ce wal receiver, les informations sensibles
          au niveau sécurité sont cachés.
-        </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="MONITORING-PG-STAT-RECOVERY-PREFETCH"><div class="titlepage"><div><div><h3 class="title">28.2.7. <code class="structname">pg_stat_recovery_prefetch</code> <a href="#MONITORING-PG-STAT-RECOVERY-PREFETCH" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.11.2" class="indexterm"></a><p>
+        </p></td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### 28\.2\.7\. <code class="structname">pg\_stat\_recovery\_prefetch</code> { id="MONITORING-PG-STAT-RECOVERY-PREFETCH" }
+
+<div class="pgContent"><a id="id-1.6.15.7.11.2" class="indexterm"></a><p>
     The <code class="structname">pg_stat_recovery_prefetch</code> view will contain
     only one row.  The columns <code class="structfield">wal_distance</code>,
     <code class="structfield">block_distance</code> and
@@ -1221,7 +1256,11 @@ SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE wait_event i
         <p>
          How many prefetches have been initiated but are not yet known to have completed
         </p>
-       </td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="MONITORING-PG-STAT-SUBSCRIPTION"><div class="titlepage"><div><div><h3 class="title">28.2.8. <code class="structname">pg_stat_subscription</code> <a href="#MONITORING-PG-STAT-SUBSCRIPTION" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.12.2" class="indexterm"></a><p>
+       </td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### 28\.2\.8\. <code class="structname">pg\_stat\_subscription</code> { id="MONITORING-PG-STAT-SUBSCRIPTION" }
+
+<div class="pgContent"><a id="id-1.6.15.7.12.2" class="indexterm"></a><p>
     La vue <code class="structname">pg_stat_subscription</code> contiendra une ligne
     par souscription du worker principal (avec le PID NULL si le processus
     worker n'est pas en cours d'exécution), et des lignes supplémentaires pour
@@ -1289,7 +1328,11 @@ SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE wait_event i
         <p>
          Horodatage du dernier emplacement de journal de transactions
          rapporté par le walsender original
-        </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="MONITORING-PG-STAT-SUBSCRIPTION-STATS"><div class="titlepage"><div><div><h3 class="title">28.2.9. <code class="structname">pg_stat_subscription_stats</code> <a href="#MONITORING-PG-STAT-SUBSCRIPTION-STATS" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.13.2" class="indexterm"></a><p>
+        </p></td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### 28\.2\.9\. <code class="structname">pg\_stat\_subscription\_stats</code> { id="MONITORING-PG-STAT-SUBSCRIPTION-STATS" }
+
+<div class="pgContent"><a id="id-1.6.15.7.13.2" class="indexterm"></a><p>
     The <code class="structname">pg_stat_subscription_stats</code> view will contain
     one row per subscription.
    </p><div class="table" id="PG-STAT-SUBSCRIPTION-STATS"><p class="title"><strong>Tableau 28.19. <code class="structname">pg_stat_subscription_stats</code> View</strong></p><div class="table-contents"><table class="table" summary="pg_stat_subscription_stats View" border="1"><colgroup><col /></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
@@ -1323,7 +1366,11 @@ SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE wait_event i
        </p>
        <p>
         Time at which these statistics were last reset
-       </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="MONITORING-PG-STAT-SSL-VIEW"><div class="titlepage"><div><div><h3 class="title">28.2.10. <code class="structname">pg_stat_ssl</code> <a href="#MONITORING-PG-STAT-SSL-VIEW" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.14.2" class="indexterm"></a><p>
+       </p></td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### 28\.2\.10\. <code class="structname">pg\_stat\_ssl</code> { id="MONITORING-PG-STAT-SSL-VIEW" }
+
+<div class="pgContent"><a id="id-1.6.15.7.14.2" class="indexterm"></a><p>
     La vue <code class="structname">pg_stat_ssl</code> contiendra une
     ligne par backend ou processus d'envoi de WAL, montrant
     des statistiques sur l'usage de SSL dans cette connexion. Elle
@@ -1390,7 +1437,11 @@ SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE wait_event i
          client n'a été fourni ou si le SSL n'est pas utilisé dans cette
          connexion. Ce champ est tronqué comme
          <code class="structfield">client_dn</code>.
-        </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="MONITORING-PG-STAT-GSSAPI-VIEW"><div class="titlepage"><div><div><h3 class="title">28.2.11. <code class="structname">pg_stat_gssapi</code> <a href="#MONITORING-PG-STAT-GSSAPI-VIEW" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.15.2" class="indexterm"></a><p>
+        </p></td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### 28\.2\.11\. <code class="structname">pg\_stat\_gssapi</code> { id="MONITORING-PG-STAT-GSSAPI-VIEW" }
+
+<div class="pgContent"><a id="id-1.6.15.7.15.2" class="indexterm"></a><p>
     La vue <code class="structname">pg_stat_gssapi</code> contient une ligne par
     processus serveur, affichant des informations sur l'utilisation de GSSAPI
     pour cette connexion. Elle peut être jointe à
@@ -1433,7 +1484,11 @@ SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE wait_event i
        <p>
         Vrai si les informations d'identification GSSAPI ont été déléguées sur
         cette connexion.
-       </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="MONITORING-PG-STAT-ARCHIVER-VIEW"><div class="titlepage"><div><div><h3 class="title">28.2.12. <code class="structname">pg_stat_archiver</code> <a href="#MONITORING-PG-STAT-ARCHIVER-VIEW" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.16.2" class="indexterm"></a><p>
+       </p></td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### 28\.2\.12\. <code class="structname">pg\_stat\_archiver</code> { id="MONITORING-PG-STAT-ARCHIVER-VIEW" }
+
+<div class="pgContent"><a id="id-1.6.15.7.16.2" class="indexterm"></a><p>
     La vue <code class="structname">pg_stat_archiver</code> aura toujours une seule
     ligne contenant les données du processus d'archivage de l'instance.
    </p><div class="table" id="PG-STAT-ARCHIVER-VIEW"><p class="title"><strong>Tableau 28.22. Vue <code class="structname">pg_stat_archiver</code></strong></p><div class="table-contents"><table class="table" summary="Vue pg_stat_archiver" border="1"><colgroup><col /></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
@@ -1484,7 +1539,11 @@ SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE wait_event i
     assume that all files older than
     <code class="structfield">last_archived_wal</code> have also been successfully
     archived.
-   </p></div><div class="sect2" id="MONITORING-PG-STAT-IO-VIEW"><div class="titlepage"><div><div><h3 class="title">28.2.13. <code class="structname">pg_stat_io</code> <a href="#MONITORING-PG-STAT-IO-VIEW" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.17.2" class="indexterm"></a><p>
+   </p></div>
+
+### 28\.2\.13\. <code class="structname">pg\_stat\_io</code> { id="MONITORING-PG-STAT-IO-VIEW" }
+
+<div class="pgContent"><a id="id-1.6.15.7.17.2" class="indexterm"></a><p>
    La vue <code class="structname">pg_stat_io</code> contient une ligne pour chaque
    combinaisons de type de processusn objet cible d'entrées/sorties disques,
    et contexte d'entrées/sorties disques, affichant des statistiques sur
@@ -1740,7 +1799,11 @@ SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE wait_event i
     colonnes avec celles opérations d'entrée/sorties disqe correspondantes
     au cas où <code class="varname">track_io_timing</code> n'était pas activé en
     permanence depuis la dernière réinitialisation des statistiques.
-   </p></div></div><div class="sect2" id="MONITORING-PG-STAT-BGWRITER-VIEW"><div class="titlepage"><div><div><h3 class="title">28.2.14. <code class="structname">pg_stat_bgwriter</code> <a href="#MONITORING-PG-STAT-BGWRITER-VIEW" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.18.2" class="indexterm"></a><p>
+   </p></div></div>
+
+### 28\.2\.14\. <code class="structname">pg\_stat\_bgwriter</code> { id="MONITORING-PG-STAT-BGWRITER-VIEW" }
+
+<div class="pgContent"><a id="id-1.6.15.7.18.2" class="indexterm"></a><p>
     La vue <code class="structname">pg_stat_bgwriter</code> aura toujours une ligne
     unique, contenant les données globales de l'instance.
    </p><div class="table" id="PG-STAT-BGWRITER-VIEW"><p class="title"><strong>Tableau 28.24. Vue <code class="structname">pg_stat_bgwriter</code></strong></p><div class="table-contents"><table class="table" summary="Vue pg_stat_bgwriter" border="1"><colgroup><col /></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
@@ -1810,7 +1873,11 @@ SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE wait_event i
         </p>
         <p>
          Dernière fois que ces statistiques ont été réinitialisées
-        </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="MONITORING-PG-STAT-WAL-VIEW"><div class="titlepage"><div><div><h3 class="title">28.2.15. <code class="structname">pg_stat_wal</code> <a href="#MONITORING-PG-STAT-WAL-VIEW" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.19.2" class="indexterm"></a><p>
+        </p></td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### 28\.2\.15\. <code class="structname">pg\_stat\_wal</code> { id="MONITORING-PG-STAT-WAL-VIEW" }
+
+<div class="pgContent"><a id="id-1.6.15.7.19.2" class="indexterm"></a><p>
    La vue <code class="structname">pg_stat_wal</code> a toujours une ligne,
    contenant les données sur l'activité des journaux de transaction de
    l'instance.
@@ -1892,7 +1959,11 @@ SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE wait_event i
       </p>
       <p>
        Date où ces statistiques ont été remises à zéro
-      </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="MONITORING-PG-STAT-DATABASE-VIEW"><div class="titlepage"><div><div><h3 class="title">28.2.16. <code class="structname">pg_stat_database</code> <a href="#MONITORING-PG-STAT-DATABASE-VIEW" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.20.2" class="indexterm"></a><p>
+      </p></td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### 28\.2\.16\. <code class="structname">pg\_stat\_database</code> { id="MONITORING-PG-STAT-DATABASE-VIEW" }
+
+<div class="pgContent"><a id="id-1.6.15.7.20.2" class="indexterm"></a><p>
     La vue <code class="structname">pg_stat_database</code> ne contiendra qu'une ligne
     pour chaque base de données dans l'instance, plus une pour les objets
     partagés, montrant ses statistiques globales.
@@ -2083,7 +2154,11 @@ SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE wait_event i
         </p>
         <p>
          Dernière fois que ces statistiques ont été réinitialisées
-        </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="MONITORING-PG-STAT-DATABASE-CONFLICTS-VIEW"><div class="titlepage"><div><div><h3 class="title">28.2.17. <code class="structname">pg_stat_database_conflicts</code> <a href="#MONITORING-PG-STAT-DATABASE-CONFLICTS-VIEW" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.21.2" class="indexterm"></a><div class="warning"><h3 class="title">Avertissement</h3><p>
+        </p></td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### 28\.2\.17\. <code class="structname">pg\_stat\_database\_conflicts</code> { id="MONITORING-PG-STAT-DATABASE-CONFLICTS-VIEW" }
+
+<div class="pgContent"><a id="id-1.6.15.7.21.2" class="indexterm"></a><div class="warning"><h3 class="title">Avertissement</h3><p>
      Utiliser <code class="function">pg_stat_reset()</code> réinitialise aussi les
      compteurs que l'autovacuum utilise pour déterminer quand déclencher une
      opération VACUUM ou une opération ANALYZE. Réinitialiser ces compteurs peut
@@ -2154,7 +2229,11 @@ SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE wait_event i
         ont été annulées parce que le snapshot était trop ancien ou parce que
         le paramètre <a class="xref" href="runtime-config-wal.html#GUC-WAL-LEVEL">wal_level</a> était trop bas sur le
         primaire
-       </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="MONITORING-PG-STAT-ALL-TABLES-VIEW"><div class="titlepage"><div><div><h3 class="title">28.2.18. <code class="structname">pg_stat_all_tables</code> <a href="#MONITORING-PG-STAT-ALL-TABLES-VIEW" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.22.2" class="indexterm"></a><p>
+       </p></td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### 28\.2\.18\. <code class="structname">pg\_stat\_all\_tables</code> { id="MONITORING-PG-STAT-ALL-TABLES-VIEW" }
+
+<div class="pgContent"><a id="id-1.6.15.7.22.2" class="indexterm"></a><p>
     La vue <code class="structname">pg_stat_all_tables</code> contiendra une ligne
     par table dans la base de données courante (incluant les tables TOAST),
     montrant les statistiques d'accès pour cette table spécifiquement. Les vues
@@ -2320,7 +2399,11 @@ SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE wait_event i
         <p>
          Nombre de fois que le démon autovacuum a exécuté une
          opération ANALYZE sur cette table
-        </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="MONITORING-PG-STAT-ALL-INDEXES-VIEW"><div class="titlepage"><div><div><h3 class="title">28.2.19. <code class="structname">pg_stat_all_indexes</code> <a href="#MONITORING-PG-STAT-ALL-INDEXES-VIEW" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.23.2" class="indexterm"></a><p>
+        </p></td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### 28\.2\.19\. <code class="structname">pg\_stat\_all\_indexes</code> { id="MONITORING-PG-STAT-ALL-INDEXES-VIEW" }
+
+<div class="pgContent"><a id="id-1.6.15.7.23.2" class="indexterm"></a><p>
     La vue <code class="structname">pg_stat_all_indexes</code> contiendra une
     ligne pour chaque index dans la base de données courante, montrant les
     statistiques d'accès sur cet index spécifiquement. Les vues
@@ -2405,7 +2488,11 @@ SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE wait_event i
      moindre si des lignes mortes ou pas encore validées sont rapportées en utilisant
      l'index, ou si des lectures de lignes de la table sont évitées grâce à un
      parcours d'index seul.
-    </p></div></div><div class="sect2" id="MONITORING-PG-STATIO-ALL-TABLES-VIEW"><div class="titlepage"><div><div><h3 class="title">28.2.20. <code class="structname">pg_statio_all_tables</code> <a href="#MONITORING-PG-STATIO-ALL-TABLES-VIEW" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.24.2" class="indexterm"></a><p>
+    </p></div></div>
+
+### 28\.2\.20\. <code class="structname">pg\_statio\_all\_tables</code> { id="MONITORING-PG-STATIO-ALL-TABLES-VIEW" }
+
+<div class="pgContent"><a id="id-1.6.15.7.24.2" class="indexterm"></a><p>
     La vue <code class="structname">pg_statio_all_tables</code> contiendra
     une ligne pour chaque table dans la base de données courante (en
     incluant les tables TOAST), montrant les statistiques d'entrées/sorties
@@ -2474,7 +2561,11 @@ SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE wait_event i
         </p>
         <p>
          Nombre de tampons récupérés sur les index de la partie TOAST de cette table (si présente)
-        </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="MONITORING-PG-STATIO-ALL-INDEXES-VIEW"><div class="titlepage"><div><div><h3 class="title">28.2.21. <code class="structname">pg_statio_all_indexes</code> <a href="#MONITORING-PG-STATIO-ALL-INDEXES-VIEW" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.25.2" class="indexterm"></a><p>
+        </p></td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### 28\.2\.21\. <code class="structname">pg\_statio\_all\_indexes</code> { id="MONITORING-PG-STATIO-ALL-INDEXES-VIEW" }
+
+<div class="pgContent"><a id="id-1.6.15.7.25.2" class="indexterm"></a><p>
     La vue <code class="structname">pg_statio_all_indexes</code> contiendra
     une ligne pour chaque index dans la base de données courante,
     montrant les statistiques d'entrées/sorties sur chaque index
@@ -2523,7 +2614,11 @@ SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE wait_event i
         </p>
         <p>
          Nombre de tampons récupérés sur cet index
-        </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="MONITORING-PG-STATIO-ALL-SEQUENCES-VIEW"><div class="titlepage"><div><div><h3 class="title">28.2.22. <code class="structname">pg_statio_all_sequences</code> <a href="#MONITORING-PG-STATIO-ALL-SEQUENCES-VIEW" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.26.2" class="indexterm"></a><p>
+        </p></td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### 28\.2\.22\. <code class="structname">pg\_statio\_all\_sequences</code> { id="MONITORING-PG-STATIO-ALL-SEQUENCES-VIEW" }
+
+<div class="pgContent"><a id="id-1.6.15.7.26.2" class="indexterm"></a><p>
     La vue <code class="structname">pg_statio_all_sequences</code> contiendra
     une ligne pour chaque séquence dans la base de données courante,
     montrant les statistiques d'entrées/sorties pour chaque séquence spécifiquement.
@@ -2557,7 +2652,11 @@ SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE wait_event i
         </p>
         <p>
          Nombre de tampons récupérés pour cette séquence
-        </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="MONITORING-PG-STAT-USER-FUNCTIONS-VIEW"><div class="titlepage"><div><div><h3 class="title">28.2.23. <code class="structname">pg_stat_user_functions</code> <a href="#MONITORING-PG-STAT-USER-FUNCTIONS-VIEW" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.27.2" class="indexterm"></a><p>
+        </p></td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### 28\.2\.23\. <code class="structname">pg\_stat\_user\_functions</code> { id="MONITORING-PG-STAT-USER-FUNCTIONS-VIEW" }
+
+<div class="pgContent"><a id="id-1.6.15.7.27.2" class="indexterm"></a><p>
     La vue <code class="structname">pg_stat_user_functions</code> contiendra une
     ligne pour chaque fonction suivie, montrant les statistiques d'exécution
     de cette fonction. Le paramètre <a class="xref" href="runtime-config-statistics.html#GUC-TRACK-FUNCTIONS">track_functions</a>
@@ -2599,7 +2698,11 @@ SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE wait_event i
         <p>
          Temps total passé dans cette fonction seule, sans inclure
          les autres fonctions appelées par elle, en millisecondes
-        </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="MONITORING-PG-STAT-SLRU-VIEW"><div class="titlepage"><div><div><h3 class="title">28.2.24. <code class="structname">pg_stat_slru</code> <a href="#MONITORING-PG-STAT-SLRU-VIEW" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.7.28.2" class="indexterm"></a><a id="id-1.6.15.7.28.3" class="indexterm"></a><p>
+        </p></td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### 28\.2\.24\. <code class="structname">pg\_stat\_slru</code> { id="MONITORING-PG-STAT-SLRU-VIEW" }
+
+<div class="pgContent"><a id="id-1.6.15.7.28.2" class="indexterm"></a><a id="id-1.6.15.7.28.3" class="indexterm"></a><p>
     <span class="productname">PostgreSQL</span> accède à certaines informations
     stockées sur disque via des caches <em class="firstterm">SLRU</em>
     (<span class="foreignphrase"><em class="foreignphrase">simple least-recently-used</em></span>). La vue
@@ -2658,7 +2761,11 @@ SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE wait_event i
         </p>
         <p>
          Horodatage de la dernière réinitialisation de ces statistiques
-        </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="MONITORING-STATS-FUNCTIONS"><div class="titlepage"><div><div><h3 class="title">28.2.25. Fonctions statistiques <a href="#MONITORING-STATS-FUNCTIONS" class="id_link">#</a></h3></div></div></div><p>
+        </p></td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### 28\.2\.25\. Fonctions statistiques { id="MONITORING-STATS-FUNCTIONS" }
+
+<div class="pgContent"><p>
     Une autre façon de regarder les statistiques peut être mise en place
     en écrivant des requêtes utilisant les mêmes fonctions d'accès sous-
     jacentes utilisées par les vues standards montrées au-dessus.  Pour
@@ -2982,4 +3089,4 @@ FROM pg_stat_get_backend_idset() AS backendid;
         </p>
         <p>
          Heure à laquelle la transaction courante a été démarrée
-        </p></td></tr></tbody></table></div></div><br class="table-break" /></div></div></div></body></html>
+        </p></td></tr></tbody></table></div></div><br class="table-break" /></div>

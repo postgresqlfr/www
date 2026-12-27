@@ -1,5 +1,20 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>postgres</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="pgwaldump.html" title="pg_waldump" /><link rel="next" href="internals.html" title="Partie VII. Internes" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="reference-server.html">Applications relatives au serveur PostgreSQL</a></span> » <span class="breadcrumb-node"><span class="application">postgres</span></span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="pgwaldump.html" title="pg_waldump">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="reference-server.html" title="Applications relatives au serveur PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="internals.html" title="Partie VII. Internes">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top"><span class="application">pg_waldump</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Partie VII. Internes</td></tr></table></div><div class="refentry" id="APP-POSTGRES"><div class="titlepage"></div><a id="id-1.9.5.14.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle"><span class="application">postgres</span></span></h2><p>postgres — Serveur de bases de données <span class="productname">PostgreSQL</span></p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p id="id-1.9.5.14.4.1"><code class="command">postgres</code> [<em class="replaceable"><code>option</code></em>...]</p></div></div><div class="refsect1" id="id-1.9.5.14.5"><h2>Description</h2><p>
+---
+title: "postgres"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="reference-server.html">Applications relatives au serveur PostgreSQL</a></span> » <span class="breadcrumb-node"><span class="application">postgres</span></span><div class="supported-versions">Supported Versions: <a href="../18/app-postgres.html">18</a> / <a href="../17/app-postgres.html">17</a> / <strong>16</strong> / <a href="../15/app-postgres.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="pgwaldump.html" title="pg_waldump">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="reference-server.html" title="Applications relatives au serveur PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="internals.html" title="Partie VII. Internes">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top"><span class="application">pg_waldump</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Partie VII. Internes</td></tr></table></div><a id="APP-POSTGRES"></a><div class="titlepage"></div><a id="id-1.9.5.14.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle"><span class="application">postgres</span></span>
+
+<div class="pgContent"><p>postgres — Serveur de bases de données <span class="productname">PostgreSQL</span></p></div>
+
+## Synopsis
+
+<div class="pgContent"><div class="cmdsynopsis"><p id="id-1.9.5.14.4.1"><code class="command">postgres</code> [<em class="replaceable"><code>option</code></em>...]</p></div></div>
+
+## Description { id="id-1.9.5.14.5" }
+
+<div class="pgContent"><p>
    <code class="command">postgres</code> est le serveur de bases de données
    <span class="productname">PostgreSQL</span>. Pour qu'une application cliente puisse
    accéder à une base de données, elle se connecte (soit via le réseau soit
@@ -44,7 +59,11 @@
    d'exister, donc le mode mono-utilisateur peut être utilisé pour récupérer
    manuellement après certains types de dommages accidentels dans les catalogues
    systèmes.
-  </p></div><div class="refsect1" id="APP-POSTGRES-OPTIONS"><h2>Options</h2><p>
+  </p></div>
+
+## Options { id="APP-POSTGRES-OPTIONS" }
+
+<div class="pgContent"><p>
    <code class="command">postgres</code> accepte les arguments suivants en ligne de
    commande. Pour une discussion détaillée des options, consultez <a class="xref" href="runtime-config.html" title="Chapitre 20. Configuration du serveur">Chapitre 20</a>. Vous pouvez éviter de saisir la plupart
    de ces options en les initialisant dans le fichier de configuration.
@@ -55,7 +74,11 @@
    configurée, alors les clients basés sur <span class="application">libpq</span>
    passeront cette chaîne au serveur qui les interprétera comme les options
    en ligne de commande de <code class="command">postgres</code>.
-  </p><div class="refsect2" id="id-1.9.5.14.6.3"><h3>Général</h3><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="option">-B <em class="replaceable"><code>ntampons</code></em></code></span></dt><dd><p>
+  </p></div>
+
+### Général { id="id-1.9.5.14.6.3" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="option">-B <em class="replaceable"><code>ntampons</code></em></code></span></dt><dd><p>
        Configure le nombre de tampons partagés utilisés par les processus
        serveur. La valeur par défaut de ce paramètre est choisi automatiquement
        par <span class="application">initdb</span>. Indiquer cette option est
@@ -181,7 +204,11 @@
       </p></dd><dt><span class="term"><code class="option">-?</code><br /></span><span class="term"><code class="option">--help</code></span></dt><dd><p>
        Affiche l'aide des arguments en ligne de commande sur
        <span class="application">postgres</span>, puis quitte.
-      </p></dd></dl></div></div><div class="refsect2" id="id-1.9.5.14.6.4"><h3>Options semi-internes</h3><p>
+      </p></dd></dl></div></div>
+
+### Options semi\-internes { id="id-1.9.5.14.6.4" }
+
+<div class="pgContent"><p>
     Les options décrites ici sont utilisées principalement dans un but
     de débogage et pouvant quelque fois aider à la récupération de bases de
     données très endommagées/ Il n'y a aucune raison pour les utiliser dans
@@ -232,7 +259,11 @@
        serveur est lancé, une fois la procédure d'authentification terminée.
        Ceci a pour but de permettre au développeur d'attacher un débogueur au
        processus serveur.
-      </p></dd></dl></div></div><div class="refsect2" id="id-1.9.5.14.6.5"><h3>Options en mode mono-utilisateur</h3><a id="id-1.9.5.14.6.5.2" class="indexterm"></a><p>
+      </p></dd></dl></div></div>
+
+### Options en mode mono\-utilisateur { id="id-1.9.5.14.6.5" }
+
+<div class="pgContent"><a id="id-1.9.5.14.6.5.2" class="indexterm"></a><p>
     Les options suivantes s'appliquent uniquement en mode mono-utilisateur
     (voir <a class="xref" href="app-postgres.html#APP-POSTGRES-SINGLE-USER" title="Mode simple utilisateur">Mode simple utilisateur</a> ci-dessous).
    </p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="option">--single</code></span></dt><dd><p>
@@ -251,7 +282,11 @@
        Envoie toute la sortie des traces du serveur dans <em class="replaceable"><code>fichier</code></em>. Cette option est seulement
        honorée quand elle est fournie en tant qu'option de ligne de
        commande.
-      </p></dd></dl></div></div></div><div class="refsect1" id="id-1.9.5.14.7"><h2>Environnement</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="envar">PGCLIENTENCODING</code></span></dt><dd><p>
+      </p></dd></dl></div></div>
+
+## Environnement { id="id-1.9.5.14.7" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="envar">PGCLIENTENCODING</code></span></dt><dd><p>
       Jeu de caractères utilisé par défaut par tous les clients. (Les clients
       peuvent surcharger ce paramètre individuellement.) Cette valeur est aussi
       configurable dans le fichier de configuration.
@@ -262,7 +297,11 @@
       (Cette variable d'environnement est obsolète.)
      </p></dd><dt><span class="term"><code class="envar">PGPORT</code></span></dt><dd><p>
       Numéro de port par défaut (à configurer de préférence dans le fichier de configuration)
-     </p></dd></dl></div></div><div class="refsect1" id="id-1.9.5.14.8"><h2>Diagnostics</h2><p>
+     </p></dd></dl></div></div>
+
+## Diagnostics { id="id-1.9.5.14.8" }
+
+<div class="pgContent"><p>
    Un message d'erreur mentionnant <code class="literal">semget</code> ou
    <code class="literal">shmget</code> indique probablement que vous devez configurer
    votre noyau pour fournir la mémoire partagée et les sémaphores adéquates.
@@ -296,7 +335,11 @@
    versions d'Unix considèrent les numéros de port sous 1024 comme
    de <span class="quote">« <span class="quote">confiance</span> »</span> et permettent seulement leur accès par le
    superutilisateur Unix.
-  </p></div><div class="refsect1" id="id-1.9.5.14.9"><h2>Notes</h2><p>
+  </p></div>
+
+## Notes { id="id-1.9.5.14.9" }
+
+<div class="pgContent"><p>
    L'outil <a class="xref" href="app-pg-ctl.html" title="pg_ctl"><span class="refentrytitle"><span class="application">pg_ctl</span></span></a> est utilisable pour lancer et
    arrêter le serveur <code class="command">postgres</code> de façon sûre et confortable.
   </p><p>
@@ -335,13 +378,21 @@
    principal interprétera ceci comme un arrêt brutal et forcera tous les
    autres processus serveur à quitter dans le cas d'une procédure standard
    de récupération après arrêt brutal.
-  </p></div><div class="refsect1" id="APP-POSTGRES-BUGS"><h2>Bogues</h2><p>
+  </p></div>
+
+## Bogues { id="APP-POSTGRES-BUGS" }
+
+<div class="pgContent"><p>
    Les options <code class="option">--</code> ne fonctionneront pas sous <span class="systemitem">FreeBSD</span> et <span class="systemitem">OpenBSD</span>.
    Utilisez <code class="option">-c</code> à la place. C'est un bogue dans les systèmes
    d'exploitation affectés ; une prochaine version de
    <span class="productname">PostgreSQL</span> fournira un contournement si ce n'est
    pas corrigé.
-  </p></div><div class="refsect1" id="APP-POSTGRES-SINGLE-USER"><h2>Mode simple utilisateur</h2><p>
+  </p></div>
+
+## Mode simple utilisateur { id="APP-POSTGRES-SINGLE-USER" }
+
+<div class="pgContent"><p>
    Pour démarrer un serveur en mode mono-utilisateur, utilisez une commande
    comme
    </p><pre class="screen"><strong class="userinput"><code>postgres --single -D /usr/local/pgsql/data <em class="replaceable"><code>autres-options</code></em> ma_base</code></strong>
@@ -383,7 +434,11 @@
    avancées sur l'édition de lignes (par exemple, pas d'historique des commandes).
    De plus, le mode mono-utilisateur ne lance pas de processus en tâche de
    fond, comme par exemple les checkpoints automatiques ou la réplication.
-  </p></div><div class="refsect1" id="APP-POSTGRES-EXAMPLES"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="APP-POSTGRES-EXAMPLES" }
+
+<div class="pgContent"><p>
    Pour lancer <code class="command">postgres</code> en tâche de fond avec les valeurs
    par défaut, saisissez :
 
@@ -418,7 +473,11 @@
    à court terme, il est probablement mieux de modifier le paramétrage dans
    <code class="filename">postgresql.conf</code> que de se baser sur une option en ligne
    de commande.
-  </p></div><div class="refsect1" id="id-1.9.5.14.13"><h2>Voir aussi</h2><p>
+  </p></div>
+
+## Voir aussi { id="id-1.9.5.14.13" }
+
+<div class="pgContent"><p>
    <a class="xref" href="app-initdb.html" title="initdb"><span class="refentrytitle"><span class="application">initdb</span></span></a>,
    <a class="xref" href="app-pg-ctl.html" title="pg_ctl"><span class="refentrytitle"><span class="application">pg_ctl</span></span></a>
-  </p></div></div></div></body></html>
+  </p></div>

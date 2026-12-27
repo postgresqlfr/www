@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>19.3. Lancer le serveur de bases de données</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="creating-cluster.html" title="19.2. Créer un groupe de base de données" /><link rel="next" href="kernel-resources.html" title="19.4. Gérer les ressources du noyau" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="runtime.html">Configuration du serveur et mise en place</a></span> » <span class="breadcrumb-node">Lancer le serveur de bases de données</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="creating-cluster.html" title="19.2. Créer un groupe de base de données">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="runtime.html" title="Chapitre 19. Configuration du serveur et mise en place">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="kernel-resources.html" title="19.4. Gérer les ressources du noyau">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">19.2. Créer un groupe de base de données </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 19.4. Gérer les ressources du noyau</td></tr></table></div><div class="sect1" id="SERVER-START"><div class="titlepage"><div><div><h2 class="title" style="clear: both">19.3. Lancer le serveur de bases de données <a href="#SERVER-START" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="server-start.html#SERVER-START-FAILURES">19.3.1. Échecs de lancement</a></span></dt><dt><span class="sect2"><a href="server-start.html#CLIENT-CONNECTION-PROBLEMS">19.3.2. Problèmes de connexion du client</a></span></dt></dl></div><p>
+---
+title: "19.3. Lancer le serveur de bases de données"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="runtime.html">Configuration du serveur et mise en place</a></span> » <span class="breadcrumb-node">Lancer le serveur de bases de données</span><div class="supported-versions">Supported Versions: <a href="../18/server-start.html">18</a> / <a href="../17/server-start.html">17</a> / <strong>16</strong> / <a href="../15/server-start.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="creating-cluster.html" title="19.2. Créer un groupe de base de données">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="runtime.html" title="Chapitre 19. Configuration du serveur et mise en place">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="kernel-resources.html" title="19.4. Gérer les ressources du noyau">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">19.2. Créer un groupe de base de données </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 19.4. Gérer les ressources du noyau</td></tr></table></div></div>
+
+## 19\.3\. Lancer le serveur de bases de données { id="SERVER-START" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="server-start.html#SERVER-START-FAILURES">19.3.1. Échecs de lancement</a></span></dt><dt><span class="sect2"><a href="server-start.html#CLIENT-CONNECTION-PROBLEMS">19.3.2. Problèmes de connexion du client</a></span></dt></dl></div><p>
    Avant qu'une personne ait accès à la base de données, vous devez démarrer
    le serveur de bases de données. Le programme serveur est appelé
 <code class="command">postgres</code><a id="id-1.6.6.6.2.2" class="indexterm"></a>.
@@ -146,7 +153,11 @@ WantedBy=multi-user.target
     pour empêcher plusieurs instances du serveur d'être exécutées dans le même
     répertoire de données et peut aussi être utilisé pour arrêter le processus
     le serveur.
-   </p><div class="sect2" id="SERVER-START-FAILURES"><div class="titlepage"><div><div><h3 class="title">19.3.1. Échecs de lancement <a href="#SERVER-START-FAILURES" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 19\.3\.1\. Échecs de lancement { id="SERVER-START-FAILURES" }
+
+<div class="pgContent"><p>
      Il existe de nombreuses raisons habituelles pour lesquelles le serveur
      échouerait au lancement. Vérifiez le journal des traces du serveur ou
      lancez-le manuellement (sans redirection des sorties standard et d'erreur)
@@ -196,7 +207,11 @@ DETAIL:  Failed system call was semget(5440126, 17, 03600).</pre><p>
      mais vous voudrez éventuellement augmenter la limite du noyau.
     </p><p>
      Des détails sur la configuration des capacités <acronym class="acronym">IPC</acronym> <span class="systemitem">System V</span> sont donnés dans la <a class="xref" href="kernel-resources.html#SYSVIPC" title="19.4.1. Mémoire partagée et sémaphore">Section 19.4.1</a>.
-    </p></div><div class="sect2" id="CLIENT-CONNECTION-PROBLEMS"><div class="titlepage"><div><div><h3 class="title">19.3.2. Problèmes de connexion du client <a href="#CLIENT-CONNECTION-PROBLEMS" class="id_link">#</a></h3></div></div></div><p>
+    </p></div>
+
+### 19\.3\.2\. Problèmes de connexion du client { id="CLIENT-CONNECTION-PROBLEMS" }
+
+<div class="pgContent"><p>
      Bien que les conditions d'erreurs possibles du côté client sont assez
      variées et dépendantes de l'application, certaines pourraient être en
      relation directe avec la façon dont le serveur a été lancé. Les conditions
@@ -235,4 +250,4 @@ DETAIL:  Failed system call was semget(5440126, 17, 03600).</pre><p>
      out</code> pourraient indiquer des problèmes plus fondamentaux
      comme un manque de connexion réseau, ou un pare-feu bloquant la
      connexion.
-    </p></div></div></div></body></html>
+    </p></div>

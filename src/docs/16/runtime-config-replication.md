@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>20.6. Réplication</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="runtime-config-wal.html" title="20.5. Write Ahead Log" /><link rel="next" href="runtime-config-query.html" title="20.7. Planification des requêtes" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="runtime-config.html">Configuration du serveur</a></span> » <span class="breadcrumb-node">Réplication</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="runtime-config-wal.html" title="20.5. Write Ahead Log">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="runtime-config.html" title="Chapitre 20. Configuration du serveur">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="runtime-config-query.html" title="20.7. Planification des requêtes">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">20.5. Write Ahead Log </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 20.7. Planification des requêtes</td></tr></table></div><div class="sect1" id="RUNTIME-CONFIG-REPLICATION"><div class="titlepage"><div><div><h2 class="title" style="clear: both">20.6. Réplication <a href="#RUNTIME-CONFIG-REPLICATION" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="runtime-config-replication.html#RUNTIME-CONFIG-REPLICATION-SENDER">20.6.1. Serveurs d'envoi</a></span></dt><dt><span class="sect2"><a href="runtime-config-replication.html#RUNTIME-CONFIG-REPLICATION-PRIMARY">20.6.2. Serveur primaire</a></span></dt><dt><span class="sect2"><a href="runtime-config-replication.html#RUNTIME-CONFIG-REPLICATION-STANDBY">20.6.3. Serveurs secondaire/standby</a></span></dt><dt><span class="sect2"><a href="runtime-config-replication.html#RUNTIME-CONFIG-REPLICATION-SUBSCRIBER">20.6.4. Souscripteurs</a></span></dt></dl></div><p>
+---
+title: "20.6. Réplication"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="runtime-config.html">Configuration du serveur</a></span> » <span class="breadcrumb-node">Réplication</span><div class="supported-versions">Supported Versions: <a href="../18/runtime-config-replication.html">18</a> / <a href="../17/runtime-config-replication.html">17</a> / <strong>16</strong> / <a href="../15/runtime-config-replication.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="runtime-config-wal.html" title="20.5. Write Ahead Log">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="runtime-config.html" title="Chapitre 20. Configuration du serveur">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="runtime-config-query.html" title="20.7. Planification des requêtes">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">20.5. Write Ahead Log </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 20.7. Planification des requêtes</td></tr></table></div></div>
+
+## 20\.6\. Réplication { id="RUNTIME-CONFIG-REPLICATION" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="runtime-config-replication.html#RUNTIME-CONFIG-REPLICATION-SENDER">20.6.1. Serveurs d'envoi</a></span></dt><dt><span class="sect2"><a href="runtime-config-replication.html#RUNTIME-CONFIG-REPLICATION-PRIMARY">20.6.2. Serveur primaire</a></span></dt><dt><span class="sect2"><a href="runtime-config-replication.html#RUNTIME-CONFIG-REPLICATION-STANDBY">20.6.3. Serveurs secondaire/standby</a></span></dt><dt><span class="sect2"><a href="runtime-config-replication.html#RUNTIME-CONFIG-REPLICATION-SUBSCRIBER">20.6.4. Souscripteurs</a></span></dt></dl></div><p>
   Ces paramètres contrôlent le comportement de la fonctionnalité interne
   de <em class="firstterm">réplication en flux</em> (voir
   <a class="xref" href="warm-standby.html#STREAMING-REPLICATION" title="27.2.5. Réplication en flux">Section 27.2.5</a>), et le mécanisme intégré
@@ -24,7 +31,11 @@
   Les sections suivantes font référence aux publieurs comme émetteurs. Plus
   de détails concernant les paramètres de configuration de la réplication logique
   sur la page dédiée <a class="xref" href="logical-replication-config.html" title="31.10. Paramètres de configuration">Section 31.10</a>.
- </p><div class="sect2" id="RUNTIME-CONFIG-REPLICATION-SENDER"><div class="titlepage"><div><div><h3 class="title">20.6.1. Serveurs d'envoi <a href="#RUNTIME-CONFIG-REPLICATION-SENDER" class="id_link">#</a></h3></div></div></div><p>
+ </p></div>
+
+### 20\.6\.1\. Serveurs d'envoi { id="RUNTIME-CONFIG-REPLICATION-SENDER" }
+
+<div class="pgContent"><p>
   Ces paramètres peuvent être configurés sur les serveur qui
   va envoyer les données de réplication à un ou plusieurs serveurs.
   Le primaire est toujours un serveur en envoi. Donc ces paramètres doivent
@@ -173,7 +184,11 @@ HI If it is safe for all REPLICATION users to use this library as an output plug
      Enregistre la date et l'heure des transactions validées. Ce
      paramètre peut seulement être configuré au démarrage du serveur.
      La valeur par défaut est <code class="literal">off</code>.
-    </p></dd></dl></div></div><div class="sect2" id="RUNTIME-CONFIG-REPLICATION-PRIMARY"><div class="titlepage"><div><div><h3 class="title">20.6.2. Serveur primaire <a href="#RUNTIME-CONFIG-REPLICATION-PRIMARY" class="id_link">#</a></h3></div></div></div><p>
+    </p></dd></dl></div></div>
+
+### 20\.6\.2\. Serveur primaire { id="RUNTIME-CONFIG-REPLICATION-PRIMARY" }
+
+<div class="pgContent"><p>
   Ces paramètres peuvent être configurés sur le serveur primaire
   pour envoyer des données de réplication à un ou plusieurs serveurs en
   standby. Notez qu'en plus de ces paramètres,
@@ -293,7 +308,11 @@ ANY <em class="replaceable"><code>nb_sync</code></em> ( <em class="replaceable">
      Ce paramètre peut seulement être configuré dans le fichier
      <code class="filename">postgresql.conf</code> ou sur la ligne de commande
      du serveur.
-    </p></dd></dl></div></div><div class="sect2" id="RUNTIME-CONFIG-REPLICATION-STANDBY"><div class="titlepage"><div><div><h3 class="title">20.6.3. Serveurs secondaire/standby <a href="#RUNTIME-CONFIG-REPLICATION-STANDBY" class="id_link">#</a></h3></div></div></div><p>
+    </p></dd></dl></div></div>
+
+### 20\.6\.3\. Serveurs secondaire/standby { id="RUNTIME-CONFIG-REPLICATION-STANDBY" }
+
+<div class="pgContent"><p>
   Ces paramètres contrôlent le comportement d'un <a class="link" href="warm-standby.html#STANDBY-SERVER-OPERATION" title="27.2.2. Fonctionnement du serveur secondaire">serveur en attente</a> pour
   qu'il puisse recevoir les données de réplication. Leur configuration
   sur le serveur primaire n'a aucune importance.
@@ -546,7 +565,11 @@ ANY <em class="replaceable"><code>nb_sync</code></em> ( <em class="replaceable">
      Ce paramètre peut seulement être configuré dans le fichier
      <code class="filename">postgresql.conf</code> ou sur la ligne de commande du
      serveur.
-    </p></dd></dl></div></div><div class="sect2" id="RUNTIME-CONFIG-REPLICATION-SUBSCRIBER"><div class="titlepage"><div><div><h3 class="title">20.6.4. Souscripteurs <a href="#RUNTIME-CONFIG-REPLICATION-SUBSCRIBER" class="id_link">#</a></h3></div></div></div><p>
+    </p></dd></dl></div></div>
+
+### 20\.6\.4\. Souscripteurs { id="RUNTIME-CONFIG-REPLICATION-SUBSCRIBER" }
+
+<div class="pgContent"><p>
   Ces réglages contrôlent le comportement d'un souscripteur de réplication
   logique.  Leurs valeurs sur le serveur publiant les données est sans
   importance.
@@ -610,4 +633,4 @@ ANY <em class="replaceable"><code>nb_sync</code></em> ( <em class="replaceable">
      La valeur par défaut est 2. Ce paramètre peut seulement être configuré
      dans le fichier <code class="filename">postgresql.conf</code> ou sur la ligne
      de commande du serveur.
-    </p></dd></dl></div></div></div></div></body></html>
+    </p></dd></dl></div></div>

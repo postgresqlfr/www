@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>22.5. Rôles prédéfinis</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="role-removal.html" title="22.4. Supprimer des rôles" /><link rel="next" href="perm-functions.html" title="22.6. Sécurité des fonctions" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="user-manag.html">Rôles de la base de données</a></span> » <span class="breadcrumb-node">Rôles prédéfinis</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="role-removal.html" title="22.4. Supprimer des rôles">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="user-manag.html" title="Chapitre 22. Rôles de la base de données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="perm-functions.html" title="22.6. Sécurité des fonctions">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">22.4. Supprimer des rôles </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 22.6. Sécurité des fonctions</td></tr></table></div><div class="sect1" id="PREDEFINED-ROLES"><div class="titlepage"><div><div><h2 class="title" style="clear: both">22.5. Rôles prédéfinis <a href="#PREDEFINED-ROLES" class="id_link">#</a></h2></div></div></div><a id="id-1.6.9.9.2" class="indexterm"></a><p>
+---
+title: "22.5. Rôles prédéfinis"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="user-manag.html">Rôles de la base de données</a></span> » <span class="breadcrumb-node">Rôles prédéfinis</span><div class="supported-versions">Supported Versions: <a href="../18/predefined-roles.html">18</a> / <a href="../17/predefined-roles.html">17</a> / <strong>16</strong> / <a href="../15/predefined-roles.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="role-removal.html" title="22.4. Supprimer des rôles">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="user-manag.html" title="Chapitre 22. Rôles de la base de données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="perm-functions.html" title="22.6. Sécurité des fonctions">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">22.4. Supprimer des rôles </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 22.6. Sécurité des fonctions</td></tr></table></div></div>
+
+## 22\.5\. Rôles prédéfinis { id="PREDEFINED-ROLES" }
+
+<div class="pgContent"><a id="id-1.6.9.9.2" class="indexterm"></a><p>
    <span class="productname">PostgreSQL</span> fournit un ensemble de rôles prédéfinis
    qui permettent d'accéder à certaines fonctionnalités et informations
    privilégiées, couramment nécessaires. Les administrateurs (y compris les
@@ -100,4 +107,4 @@
    </p><pre class="programlisting">
 GRANT pg_signal_backend TO admin_user;
    </pre><p>
-  </p></div></div></body></html>
+  </p></div>

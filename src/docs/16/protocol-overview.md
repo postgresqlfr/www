@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>55.1. Aperçu</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="protocol.html" title="Chapitre 55. Protocole Frontend/Backend" /><link rel="next" href="protocol-flow.html" title="55.2. Flot de messages" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="protocol.html">Protocole Frontend/Backend</a></span> » <span class="breadcrumb-node">Aperçu</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="protocol.html" title="Chapitre 55. Protocole Frontend/Backend">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="protocol.html" title="Chapitre 55. Protocole Frontend/Backend">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="protocol-flow.html" title="55.2. Flot de messages">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 55. Protocole Frontend/Backend </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 55.2. Flot de messages</td></tr></table></div><div class="sect1" id="PROTOCOL-OVERVIEW"><div class="titlepage"><div><div><h2 class="title" style="clear: both">55.1. Aperçu <a href="#PROTOCOL-OVERVIEW" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="protocol-overview.html#PROTOCOL-MESSAGE-CONCEPTS">55.1.1. Aperçu des messages</a></span></dt><dt><span class="sect2"><a href="protocol-overview.html#PROTOCOL-QUERY-CONCEPTS">55.1.2. Aperçu des requêtes étendues</a></span></dt><dt><span class="sect2"><a href="protocol-overview.html#PROTOCOL-FORMAT-CODES">55.1.3. Formats et codes de format</a></span></dt></dl></div><p>
+---
+title: "55.1. Aperçu"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="protocol.html">Protocole Frontend/Backend</a></span> » <span class="breadcrumb-node">Aperçu</span><div class="supported-versions">Supported Versions: <a href="../18/protocol-overview.html">18</a> / <a href="../17/protocol-overview.html">17</a> / <strong>16</strong> / <a href="../15/protocol-overview.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="protocol.html" title="Chapitre 55. Protocole Frontend/Backend">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="protocol.html" title="Chapitre 55. Protocole Frontend/Backend">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="protocol-flow.html" title="55.2. Flot de messages">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 55. Protocole Frontend/Backend </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 55.2. Flot de messages</td></tr></table></div></div>
+
+## 55\.1\. Aperçu { id="PROTOCOL-OVERVIEW" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="protocol-overview.html#PROTOCOL-MESSAGE-CONCEPTS">55.1.1. Aperçu des messages</a></span></dt><dt><span class="sect2"><a href="protocol-overview.html#PROTOCOL-QUERY-CONCEPTS">55.1.2. Aperçu des requêtes étendues</a></span></dt><dt><span class="sect2"><a href="protocol-overview.html#PROTOCOL-FORMAT-CODES">55.1.3. Formats et codes de format</a></span></dt></dl></div><p>
    Le protocole a différentes phases pour le démarrage et les opérations
    normales. Dans la phase de démarrage, le client ouvre une connexion au
    serveur et s'authentifie à la satisfaction du serveur. (Cela pourrait ne
@@ -33,7 +40,11 @@
   </p><p>
    Les opérations normales ont des sous-protocoles supplémentaires pour les
    opérations spéciales comme <code class="command">COPY</code>.
-  </p><div class="sect2" id="PROTOCOL-MESSAGE-CONCEPTS"><div class="titlepage"><div><div><h3 class="title">55.1.1. Aperçu des messages <a href="#PROTOCOL-MESSAGE-CONCEPTS" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 55\.1\.1\. Aperçu des messages { id="PROTOCOL-MESSAGE-CONCEPTS" }
+
+<div class="pgContent"><p>
    Toute la communication se fait via un flux de message. Le premier octet d'un
    message identifie le type de message, et les quatre prochains octets
    précisent la longueur du message (cette longueur s'inclut elle-même, mais
@@ -57,7 +68,11 @@
    survient lors d'un envoi ou de la réception d'un message, la seule réaction
    sensible est d'abandonner la connexion parce qu'il y a très peu d'espoir de
    récupérer la synchronisation entre messages.
-  </p></div><div class="sect2" id="PROTOCOL-QUERY-CONCEPTS"><div class="titlepage"><div><div><h3 class="title">55.1.2. Aperçu des requêtes étendues <a href="#PROTOCOL-QUERY-CONCEPTS" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 55\.1\.2\. Aperçu des requêtes étendues { id="PROTOCOL-QUERY-CONCEPTS" }
+
+<div class="pgContent"><p>
     Dans le protocole de requête étendue, l'exécution de commandes SQL est
     divisée en plusieurs étapes. L'état conservé entre les étapes est représenté
     par deux types d'objets : les <em class="firstterm">requêtes préparées</em>
@@ -92,7 +107,11 @@
     nommés, les opérations les concernant sont optimisées dans le cas d'une
     requête exécutée une seule fois, puis annulée, alors que les opérations sur
     des objets nommés sont optimisées dans un contexte d'utilisation multiple.
-   </p></div><div class="sect2" id="PROTOCOL-FORMAT-CODES"><div class="titlepage"><div><div><h3 class="title">55.1.3. Formats et codes de format <a href="#PROTOCOL-FORMAT-CODES" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 55\.1\.3\. Formats et codes de format { id="PROTOCOL-FORMAT-CODES" }
+
+<div class="pgContent"><p>
     Les données d'un type de données particulier pourraient être transmises dans
     un <em class="firstterm">format</em> parmi plusieurs. Depuis
     <span class="productname">PostgreSQL</span> 7.4, les seuls formats acceptés sont
@@ -119,4 +138,4 @@
     types de données complexes pourraient changer au fur et à mesure des
     versions du serveur ; le format texte est généralement le choix le plus
     portable.
-   </p></div></div></div></body></html>
+   </p></div>

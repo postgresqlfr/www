@@ -1,9 +1,20 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>ALTER TYPE</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-altertrigger.html" title="ALTER TRIGGER" /><link rel="next" href="sql-alteruser.html" title="ALTER USER" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">ALTER TYPE</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-altertrigger.html" title="ALTER TRIGGER">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-alteruser.html" title="ALTER USER">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">ALTER TRIGGER </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> ALTER USER</td></tr></table></div><div class="refentry" id="SQL-ALTERTYPE"><div class="titlepage"></div><a id="id-1.9.3.42.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">ALTER TYPE</span></h2><p>
+---
+title: "ALTER TYPE"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">ALTER TYPE</span><div class="supported-versions">Supported Versions: <a href="../18/sql-altertype.html">18</a> / <a href="../17/sql-altertype.html">17</a> / <strong>16</strong> / <a href="../15/sql-altertype.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-altertrigger.html" title="ALTER TRIGGER">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-alteruser.html" title="ALTER USER">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">ALTER TRIGGER </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> ALTER USER</td></tr></table></div><a id="SQL-ALTERTYPE"></a><div class="titlepage"></div><a id="id-1.9.3.42.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">ALTER TYPE</span>
+
+<div class="pgContent"><p>
    ALTER TYPE
    — 
    Modifier la définition d'un type
-  </p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+  </p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">
 ALTER TYPE <em class="replaceable"><code>nom</code></em> OWNER TO { <em class="replaceable"><code>nouveau_propriétaire</code></em> | CURRENT_ROLE | CURRENT_USER | SESSION_USER }
 ALTER TYPE <em class="replaceable"><code>nom</code></em> RENAME TO <em class="replaceable"><code>nouveau_nom</code></em>
 ALTER TYPE <em class="replaceable"><code>nom</code></em> SET SCHEMA <em class="replaceable"><code>nouveau_schéma</code></em>
@@ -19,7 +30,11 @@ ALTER TYPE <em class="replaceable"><code>name</code></em> SET ( <em class="repla
     ADD ATTRIBUTE <em class="replaceable"><code>nom_attribut</code></em> <em class="replaceable"><code>type_de_donnée</code></em> [ COLLATE <em class="replaceable"><code>collationnement</code></em> ] [ CASCADE | RESTRICT ]
     DROP ATTRIBUTE [ IF EXISTS ] <em class="replaceable"><code>nom_attribut</code></em> [ CASCADE | RESTRICT ]
     ALTER ATTRIBUTE <em class="replaceable"><code>nom_attribut</code></em> [ SET DATA ] TYPE <em class="replaceable"><code>type_de_donnée</code></em> [ COLLATE <em class="replaceable"><code>collationnement</code></em> ] [ CASCADE | RESTRICT ]
-  </pre></div><div class="refsect1" id="id-1.9.3.42.5"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.42.5" }
+
+<div class="pgContent"><p>
    <code class="command">ALTER TYPE</code> modifie la définition d'un type existant. Les
    variantes suivantes existent :
 
@@ -143,7 +158,11 @@ ALTER TYPE <em class="replaceable"><code>name</code></em> SET ( <em class="repla
    Pour ajouter un attribut ou pour modifier le type d'un attribut, vous devez
    aussi avoir le droit <code class="literal">USAGE</code> sur le type de données de la
    colonne.
-  </p></div><div class="refsect1" id="id-1.9.3.42.6"><h2>Paramètres</h2><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.42.6" }
+
+<div class="pgContent"><p>
    </p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
        Le nom du type à modifier (éventuellement qualifié du nom du schéma).
       </p></dd><dt><span class="term"><em class="replaceable"><code>nouveau_nom</code></em></span></dt><dd><p>
@@ -181,7 +200,11 @@ ALTER TYPE <em class="replaceable"><code>name</code></em> SET ( <em class="repla
        Refuse les opérations si le type étant modifié est le type d'une table
        typée. C'est le comportement par défaut.
       </p></dd></dl></div><p>
-  </p></div><div class="refsect1" id="id-1.9.3.42.7"><h2>Notes</h2><p>
+  </p></div>
+
+## Notes { id="id-1.9.3.42.7" }
+
+<div class="pgContent"><p>
    Si <code class="command">ALTER TYPE ... ADD VALUE</code> (la forme qui ajoute une
    nouvelle valeur à un type énuméré) est exécuté à l'intérieur d'un bloc
    transactionnel, la nouvelle valeur ne peut être utilisée qu'à partir d'après
@@ -199,7 +222,11 @@ ALTER TYPE <em class="replaceable"><code>name</code></em> SET ( <em class="repla
    significatif ; mais s'il s'avère important, il est toujours possible de
    retrouver les performances optimales par une suppression / recréation du type
    énuméré, ou encore par sauvegarde et rechargement de la base.
-  </p></div><div class="refsect1" id="id-1.9.3.42.8"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="id-1.9.3.42.8" }
+
+<div class="pgContent"><p>
    Pour renommer un type de données :
    </p><pre class="programlisting">
 ALTER TYPE courrier_electronique RENAME TO courriel;
@@ -238,8 +265,16 @@ ALTER TYPE mytype SET (
     RECEIVE = mytyperecv
 );
    </pre><p>
-  </p></div><div class="refsect1" id="id-1.9.3.42.9"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="id-1.9.3.42.9" }
+
+<div class="pgContent"><p>
    Les variantes permettant d'ajouter et supprimer un attribut font partie du
    standard <acronym class="acronym">SQL</acronym> ; les autres variantes sont des
    extensions spécifiques à <span class="productname">PostgreSQL</span>.
-  </p></div><div class="refsect1" id="SQL-ALTERTYPE-SEE-ALSO"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-createtype.html" title="CREATE TYPE"><span class="refentrytitle">CREATE TYPE</span></a>, <a class="xref" href="sql-droptype.html" title="DROP TYPE"><span class="refentrytitle">DROP TYPE</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="SQL-ALTERTYPE-SEE-ALSO" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-createtype.html" title="CREATE TYPE"><span class="refentrytitle">CREATE TYPE</span></a>, <a class="xref" href="sql-droptype.html" title="DROP TYPE"><span class="refentrytitle">DROP TYPE</span></a></span></div>

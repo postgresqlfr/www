@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>20.7. Planification des requêtes</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="runtime-config-replication.html" title="20.6. Réplication" /><link rel="next" href="runtime-config-logging.html" title="20.8. Remonter et tracer les erreurs" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="runtime-config.html">Configuration du serveur</a></span> » <span class="breadcrumb-node">Planification des requêtes</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="runtime-config-replication.html" title="20.6. Réplication">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="runtime-config.html" title="Chapitre 20. Configuration du serveur">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="runtime-config-logging.html" title="20.8. Remonter et tracer les erreurs">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">20.6. Réplication </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 20.8. Remonter et tracer les erreurs</td></tr></table></div><div class="sect1" id="RUNTIME-CONFIG-QUERY"><div class="titlepage"><div><div><h2 class="title" style="clear: both">20.7. Planification des requêtes <a href="#RUNTIME-CONFIG-QUERY" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="runtime-config-query.html#RUNTIME-CONFIG-QUERY-ENABLE">20.7.1. Configuration de la méthode du planificateur</a></span></dt><dt><span class="sect2"><a href="runtime-config-query.html#RUNTIME-CONFIG-QUERY-CONSTANTS">20.7.2. Constantes de coût du planificateur</a></span></dt><dt><span class="sect2"><a href="runtime-config-query.html#RUNTIME-CONFIG-QUERY-GEQO">20.7.3. Optimiseur génétique de requêtes</a></span></dt><dt><span class="sect2"><a href="runtime-config-query.html#RUNTIME-CONFIG-QUERY-OTHER">20.7.4. Autres options du planificateur</a></span></dt></dl></div><div class="sect2" id="RUNTIME-CONFIG-QUERY-ENABLE"><div class="titlepage"><div><div><h3 class="title">20.7.1. Configuration de la méthode du planificateur <a href="#RUNTIME-CONFIG-QUERY-ENABLE" class="id_link">#</a></h3></div></div></div><p>
+---
+title: "20.7. Planification des requêtes"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="runtime-config.html">Configuration du serveur</a></span> » <span class="breadcrumb-node">Planification des requêtes</span><div class="supported-versions">Supported Versions: <a href="../18/runtime-config-query.html">18</a> / <a href="../17/runtime-config-query.html">17</a> / <strong>16</strong> / <a href="../15/runtime-config-query.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="runtime-config-replication.html" title="20.6. Réplication">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="runtime-config.html" title="Chapitre 20. Configuration du serveur">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="runtime-config-logging.html" title="20.8. Remonter et tracer les erreurs">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">20.6. Réplication </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 20.8. Remonter et tracer les erreurs</td></tr></table></div></div>
+
+## 20\.7\. Planification des requêtes { id="RUNTIME-CONFIG-QUERY" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="runtime-config-query.html#RUNTIME-CONFIG-QUERY-ENABLE">20.7.1. Configuration de la méthode du planificateur</a></span></dt><dt><span class="sect2"><a href="runtime-config-query.html#RUNTIME-CONFIG-QUERY-CONSTANTS">20.7.2. Constantes de coût du planificateur</a></span></dt><dt><span class="sect2"><a href="runtime-config-query.html#RUNTIME-CONFIG-QUERY-GEQO">20.7.3. Optimiseur génétique de requêtes</a></span></dt><dt><span class="sect2"><a href="runtime-config-query.html#RUNTIME-CONFIG-QUERY-OTHER">20.7.4. Autres options du planificateur</a></span></dt></dl></div></div>
+
+### 20\.7\.1\. Configuration de la méthode du planificateur { id="RUNTIME-CONFIG-QUERY-ENABLE" }
+
+<div class="pgContent"><p>
   Ces paramètres de configuration fournissent une méthode brutale pour
   influencer les plans de requête choisis par l'optimiseur de requêtes.
   Si le plan choisi par défaut par l'optimiseur pour une requête
@@ -167,7 +178,11 @@
     </p></dd><dt id="GUC-ENABLE-TIDSCAN"><span class="term"><code class="varname">enable_tidscan</code> (<code class="type">boolean</code>)</span> <a href="#GUC-ENABLE-TIDSCAN" class="id_link">#</a></dt><dd><a id="id-1.6.7.10.2.3.21.2.1" class="indexterm"></a><p>
      Active ou désactive l'utilisation des parcours de <acronym class="acronym">TID</acronym> par
      le planificateur. Activé par défaut (<code class="literal">on</code>).
-    </p></dd></dl></div></div><div class="sect2" id="RUNTIME-CONFIG-QUERY-CONSTANTS"><div class="titlepage"><div><div><h3 class="title">20.7.2. Constantes de coût du planificateur <a href="#RUNTIME-CONFIG-QUERY-CONSTANTS" class="id_link">#</a></h3></div></div></div><p>
+    </p></dd></dl></div></div>
+
+### 20\.7\.2\. Constantes de coût du planificateur { id="RUNTIME-CONFIG-QUERY-CONSTANTS" }
+
+<div class="pgContent"><p>
   Les variables de <em class="firstterm">coût</em> décrites dans cette section
   sont mesurées sur une échelle arbitraire. Seules leurs valeurs relatives
   ont un intérêt. De ce fait, augmenter ou diminuer leurs valeurs d'un même facteur
@@ -335,7 +350,11 @@
      <code class="varname">jit_inline_above_cost</code>. Le configurer à
      <code class="literal">-1</code> désactive ces optimisations. Le défaut est
      <code class="literal">500000</code>.
-    </p></dd></dl></div></div><div class="sect2" id="RUNTIME-CONFIG-QUERY-GEQO"><div class="titlepage"><div><div><h3 class="title">20.7.3. Optimiseur génétique de requêtes <a href="#RUNTIME-CONFIG-QUERY-GEQO" class="id_link">#</a></h3></div></div></div><p>
+    </p></dd></dl></div></div>
+
+### 20\.7\.3\. Optimiseur génétique de requêtes { id="RUNTIME-CONFIG-QUERY-GEQO" }
+
+<div class="pgContent"><p>
   L'optimiseur génétique de requête (GEQO) est un algorithme qui fait la
   planification d'une requête en utilisant une recherche heuristique. Cela
   réduit le temps de planification pour les requêtes complexes (celles qui
@@ -399,7 +418,11 @@
      (valeur par défaut) à un. Varier la valeur modifie l'ensemble des
      chemins de jointure explorés et peut résulter en des chemins meilleurs
      ou pires.
-    </p></dd></dl></div></div><div class="sect2" id="RUNTIME-CONFIG-QUERY-OTHER"><div class="titlepage"><div><div><h3 class="title">20.7.4. Autres options du planificateur <a href="#RUNTIME-CONFIG-QUERY-OTHER" class="id_link">#</a></h3></div></div></div><div class="variablelist"><dl class="variablelist"><dt id="GUC-DEFAULT-STATISTICS-TARGET"><span class="term"><code class="varname">default_statistics_target</code> (<code class="type">integer</code>)</span> <a href="#GUC-DEFAULT-STATISTICS-TARGET" class="id_link">#</a></dt><dd><a id="id-1.6.7.10.5.2.1.2.1" class="indexterm"></a><p>
+    </p></dd></dl></div></div>
+
+### 20\.7\.4\. Autres options du planificateur { id="RUNTIME-CONFIG-QUERY-OTHER" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt id="GUC-DEFAULT-STATISTICS-TARGET"><span class="term"><code class="varname">default_statistics_target</code> (<code class="type">integer</code>)</span> <a href="#GUC-DEFAULT-STATISTICS-TARGET" class="id_link">#</a></dt><dd><a id="id-1.6.7.10.5.2.1.2.1" class="indexterm"></a><p>
      Initialise la cible de statistiques par défaut pour les colonnes de
      table pour lesquelles aucune cible de colonne spécifique n'a été configurée via
      <code class="command">ALTER TABLE SET STATISTICS</code>. Des valeurs élevées
@@ -534,4 +557,4 @@ SELECT * FROM parent WHERE clef = 2400;</pre><p>
         <code class="literal">force_generic_plan</code>. Ce paramètre est considéré
         quand un plan en cache va être exécuté, et non pas quand il va être
         préparé. Pour plus d'informations, voir <a class="xref" href="sql-prepare.html" title="PREPARE"><span class="refentrytitle">PREPARE</span></a>.
-       </p></dd></dl></div></div></div></div></body></html>
+       </p></dd></dl></div></div>

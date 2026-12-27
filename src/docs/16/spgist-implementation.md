@@ -1,8 +1,19 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>69.4. Implémentation</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="spgist-extensibility.html" title="69.3. Extensibilité" /><link rel="next" href="spgist-examples.html" title="69.5. Exemples" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="spgist.html">Index SP-GiST</a></span> » <span class="breadcrumb-node">Implémentation</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="spgist-extensibility.html" title="69.3. Extensibilité">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="spgist.html" title="Chapitre 69. Index SP-GiST">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="spgist-examples.html" title="69.5. Exemples">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">69.3. Extensibilité </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 69.5. Exemples</td></tr></table></div><div class="sect1" id="SPGIST-IMPLEMENTATION"><div class="titlepage"><div><div><h2 class="title" style="clear: both">69.4. Implémentation <a href="#SPGIST-IMPLEMENTATION" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="spgist-implementation.html#SPGIST-LIMITS">69.4.1. Limites de SP-GiST</a></span></dt><dt><span class="sect2"><a href="spgist-implementation.html#SPGIST-NULL-LABELS">69.4.2. SP-GiST sans label de nœud</a></span></dt><dt><span class="sect2"><a href="spgist-implementation.html#SPGIST-ALL-THE-SAME">69.4.3. Lignes intermédiaires <span class="quote">« <span class="quote">All-the-same</span> »</span></a></span></dt></dl></div><p>
+---
+title: "69.4. Implémentation"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="spgist.html">Index SP-GiST</a></span> » <span class="breadcrumb-node">Implémentation</span><div class="supported-versions">Supported Versions: <strong>16</strong> / <a href="../15/spgist-implementation.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="spgist-extensibility.html" title="69.3. Extensibilité">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="spgist.html" title="Chapitre 69. Index SP-GiST">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="spgist-examples.html" title="69.5. Exemples">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">69.3. Extensibilité </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 69.5. Exemples</td></tr></table></div></div>
+
+## 69\.4\. Implémentation { id="SPGIST-IMPLEMENTATION" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="spgist-implementation.html#SPGIST-LIMITS">69.4.1. Limites de SP-GiST</a></span></dt><dt><span class="sect2"><a href="spgist-implementation.html#SPGIST-NULL-LABELS">69.4.2. SP-GiST sans label de nœud</a></span></dt><dt><span class="sect2"><a href="spgist-implementation.html#SPGIST-ALL-THE-SAME">69.4.3. Lignes intermédiaires <span class="quote">« <span class="quote">All-the-same</span> »</span></a></span></dt></dl></div><p>
    Cette section traite des détails d'implémentation et d'autres astuces qui sont
    utiles à connaître pour implémenter des opérateurs de classe <acronym class="acronym">SP-GiST</acronym>.
-  </p><div class="sect2" id="SPGIST-LIMITS"><div class="titlepage"><div><div><h3 class="title">69.4.1. Limites de SP-GiST <a href="#SPGIST-LIMITS" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 69\.4\.1\. Limites de SP\-GiST { id="SPGIST-LIMITS" }
+
+<div class="pgContent"><p>
     Les lignes de feuille individuelles et les lignes intermédiaires doivent tenir dans une
     unique page d'index (8 ko par défaut). Cependant, lorsque des données de taille variable
     sont indexées, les longues valeurs ne sont uniquement supportées que par les arbres suffixés,
@@ -46,7 +57,11 @@
     infinies, le noyau de <acronym class="acronym">SP-GiST</acronym> lèvera une erreur si la
     donnée de la feuille ne devient pas plus petite dans les dix cycles
     d'appel à la méthode <code class="function">choose</code>.
-   </p></div><div class="sect2" id="SPGIST-NULL-LABELS"><div class="titlepage"><div><div><h3 class="title">69.4.2. SP-GiST sans label de nœud <a href="#SPGIST-NULL-LABELS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 69\.4\.2\. SP\-GiST sans label de nœud { id="SPGIST-NULL-LABELS" }
+
+<div class="pgContent"><p>
     Certains algorithmes d'arbres utilisent un ensemble de nœuds figé pour chaque ligne intermédiaire ;
     par exemple, l'arbre quad-tree impose exactement quatre nœuds correspondant aux quatre coins autour du
     centroïde de la ligne intermédiaire. Dans ce cas, le code travaille généralement avec les nœuds
@@ -63,7 +78,11 @@
     Lorsqu'une ligne intermédaire sans label est concerné, la fonction <code class="function">choose</code>
     ne peut pas retourner <code class="literal">spgAddNode</code> car l'ensemble
     des nœuds est supposé être fixé dans de tels cas.
-   </p></div><div class="sect2" id="SPGIST-ALL-THE-SAME"><div class="titlepage"><div><div><h3 class="title">69.4.3. Lignes intermédiaires <span class="quote">« <span class="quote">All-the-same</span> »</span> <a href="#SPGIST-ALL-THE-SAME" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 69\.4\.3\. Lignes intermédiaires <span class="quote">« <span class="quote">All\-the\-same</span> »</span> { id="SPGIST-ALL-THE-SAME" }
+
+<div class="pgContent"><p>
     Le cœur de <acronym class="acronym">SP-GiST</acronym> peut surcharger les résultats de
     la fonction <code class="function">picksplit</code> de l'opérateur de classe lorsque
     <code class="function">picksplit</code> ne réussit pas à diviser la valeur de la feuille fournie en
@@ -90,4 +109,4 @@
     Cela peut éventuellement nécessiter du code spécifique, suivant le support
     réalisé par la fonction <code class="function">inner_consistent</code> concernant
     la signification des nœuds.
-   </p></div></div></div></body></html>
+   </p></div>

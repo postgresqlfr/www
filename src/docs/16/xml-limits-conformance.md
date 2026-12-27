@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>D.3. Limitations XML et conformité à SQL/XML</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="unsupported-features-sql-standard.html" title="D.2. Fonctionnalités non supportées" /><link rel="next" href="release.html" title="Annexe E. Notes de version" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="features.html">Conformité SQL</a></span> » <span class="breadcrumb-node">Limitations XML et conformité à SQL/XML</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="unsupported-features-sql-standard.html" title="D.2. Fonctionnalités non supportées">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="features.html" title="Annexe D. Conformité SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="release.html" title="Annexe E. Notes de version">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">D.2. Fonctionnalités non supportées </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Annexe E. Notes de version</td></tr></table></div><div class="sect1" id="XML-LIMITS-CONFORMANCE"><div class="titlepage"><div><div><h2 class="title" style="clear: both">D.3. Limitations XML et conformité à SQL/XML <a href="#XML-LIMITS-CONFORMANCE" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="xml-limits-conformance.html#FUNCTIONS-XML-LIMITS-XPATH1">D.3.1. Les requêtes sont limitées à XPath 1.0</a></span></dt><dt><span class="sect2"><a href="xml-limits-conformance.html#FUNCTIONS-XML-LIMITS-POSTGRESQL">D.3.2. 
+---
+title: "D.3. Limitations XML et conformité à SQL/XML"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="features.html">Conformité SQL</a></span> » <span class="breadcrumb-node">Limitations XML et conformité à SQL/XML</span><div class="supported-versions">Supported Versions: <a href="../18/xml-limits-conformance.html">18</a> / <a href="../17/xml-limits-conformance.html">17</a> / <strong>16</strong> / <a href="../15/xml-limits-conformance.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="unsupported-features-sql-standard.html" title="D.2. Fonctionnalités non supportées">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="features.html" title="Annexe D. Conformité SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="release.html" title="Annexe E. Notes de version">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">D.2. Fonctionnalités non supportées </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Annexe E. Notes de version</td></tr></table></div></div>
+
+## D\.3\. Limitations XML et conformité à SQL/XML { id="XML-LIMITS-CONFORMANCE" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="xml-limits-conformance.html#FUNCTIONS-XML-LIMITS-XPATH1">D.3.1. Les requêtes sont limitées à XPath 1.0</a></span></dt><dt><span class="sect2"><a href="xml-limits-conformance.html#FUNCTIONS-XML-LIMITS-POSTGRESQL">D.3.2. 
     Limites accidentelles de l'implémentation
    </a></span></dt></dl></div><a id="id-1.11.5.14.2" class="indexterm"></a><p>
    Des révisions significatives aux spécifications liées à XML dans ISO/IEC
@@ -25,7 +32,11 @@
   </p><p>
    Cette section présente certaines des différences de résultat que vous
    pourriez rencontrer.
-  </p><div class="sect2" id="FUNCTIONS-XML-LIMITS-XPATH1"><div class="titlepage"><div><div><h3 class="title">D.3.1. Les requêtes sont limitées à XPath 1.0 <a href="#FUNCTIONS-XML-LIMITS-XPATH1" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### D\.3\.1\. Les requêtes sont limitées à XPath 1\.0 { id="FUNCTIONS-XML-LIMITS-XPATH1" }
+
+<div class="pgContent"><p>
     Les fonctions spécifiques à <span class="productname">PostgreSQL</span>
     <code class="function">xpath()</code> et <code class="function">xpath_exists()</code>
     requêtent des documents XML en utilisant le langage XPath.
@@ -50,7 +61,11 @@
     que la restriction de XPath pour la version 1.0 à la fois pour le standard
     et pour les fonctions
     <span class="productname">PostgreSQL</span> spécifiques.
-   </p><div class="sect3" id="FUNCTIONS-XML-LIMITS-XPATH1-XQUERY-RESTRICTION"><div class="titlepage"><div><div><h4 class="title">D.3.1.1. Restriction de XQuery à XPath <a href="#FUNCTIONS-XML-LIMITS-XPATH1-XQUERY-RESTRICTION" class="id_link">#</a></h4></div></div></div><p>
+   </p></div>
+
+#### D\.3\.1\.1\. Restriction de XQuery à XPath { id="FUNCTIONS-XML-LIMITS-XPATH1-XQUERY-RESTRICTION" }
+
+<div class="pgContent"><p>
      Les fonctionnalités de XQuery allant au delà de XPath incluent :
 
      </p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
@@ -71,7 +86,11 @@
      style fonctionnel, des fonctions anonymes et
      <code class="function">parse-xml</code> pour créer un nœud depuis une chaîne),
      mais ces fonctionnalités ne sont pas disponibles avant XPath 3.0.
-    </p></div><div class="sect3" id="XML-XPATH-1-SPECIFICS"><div class="titlepage"><div><div><h4 class="title">D.3.1.2. Restriction de XPath pour la version 1.0 <a href="#XML-XPATH-1-SPECIFICS" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### D\.3\.1\.2\. Restriction de XPath pour la version 1\.0 { id="XML-XPATH-1-SPECIFICS" }
+
+<div class="pgContent"><p>
      Pour les développeurs familiers avec XQuery et XPath 2.0 ou plus, XPath
      1.0 présente un certain nombre de différences :
 
@@ -147,7 +166,11 @@
      appliqués dans ce mode offrent un compte rendu plus complet (mais
      toujours pas exhaustif) des différences. Le mode de compatibilité ne peut
      pas rendre les langages supérieurs exactement équivalents à XPath 1.0.
-    </p></div><div class="sect3" id="FUNCTIONS-XML-LIMITS-CASTS"><div class="titlepage"><div><div><h4 class="title">D.3.1.3. Correspondances entre types de données et valeurs SQL et XML <a href="#FUNCTIONS-XML-LIMITS-CASTS" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### D\.3\.1\.3\. Correspondances entre types de données et valeurs SQL et XML { id="FUNCTIONS-XML-LIMITS-CASTS" }
+
+<div class="pgContent"><p>
      Avec SQL:2006 et ultérieur, les deux sens de conversion entre les types
      de données standard SQL et les types XML Schema sont précisément
      spécifiés. Cependant, les règles sont exprimées en utilisant les types et
@@ -171,15 +194,20 @@
      explicitement des fonctions de formatage de type de données (telles que
      celles dans <a class="xref" href="functions-formatting.html" title="9.8. Fonctions de formatage de type de données">Section 9.8</a>) pour produire les
      correspondances standard.
-    </p></div></div><div class="sect2" id="FUNCTIONS-XML-LIMITS-POSTGRESQL"><div class="titlepage"><div><div><h3 class="title">D.3.2. 
-    Limites accidentelles de l'implémentation
-    <a href="#FUNCTIONS-XML-LIMITS-POSTGRESQL" class="id_link">#</a></h3></div></div></div><p>
+    </p></div>
+
+### D\.3\.2\. Limites accidentelles de l'implémentation { id="FUNCTIONS-XML-LIMITS-POSTGRESQL" }
+
+<div class="pgContent"><p>
     Cette section concerne les limites qui ne sont pas inhérentes à la
     bibliothèque
     <span class="application">libxml2</span>, mais qui s'appliquent à
     l'implémentation actuelle dans <span class="productname">PostgreSQL</span>.
-   </p><div class="sect3" id="FUNCTIONS-XML-LIMITS-POSTGRESQL-BY-VALUE-ONLY"><div class="titlepage"><div><div><h4 class="title">D.3.2.1. Seul le mécanisme de passage <code class="literal">BY VALUE</code> est
-     supporté <a href="#FUNCTIONS-XML-LIMITS-POSTGRESQL-BY-VALUE-ONLY" class="id_link">#</a></h4></div></div></div><p>
+   </p></div>
+
+#### D\.3\.2\.1\. Seul le mécanisme de passage <code class="literal">BY VALUE</code> est supporté { id="FUNCTIONS-XML-LIMITS-POSTGRESQL-BY-VALUE-ONLY" }
+
+<div class="pgContent"><p>
      Le standard SQL définit deux <em class="firstterm">mécanismes de passage</em>
      qui s'appliquent quand un argument XML est passé de SQL à une fonction
      XML ou en recevant un résultat : <code class="literal">BY REF</code>, pour lequel
@@ -206,12 +234,20 @@ SELECT XMLQUERY('$a is $b' PASSING BY VALUE <em class="replaceable"><code>x</cod
      <code class="type">xml</code> a une représentation sérialisée en chaîne de caractères,
      il n'y a donc pas d'identité de nœud à préserver, et le passage est dans
      les faits toujours <code class="literal">BY VALUE</code>.
-    </p></div><div class="sect3" id="FUNCTIONS-XML-LIMITS-POSTGRESQL-NAMED-PARAMETERS"><div class="titlepage"><div><div><h4 class="title">D.3.2.2. Impossibilité de passer des paramètres nommés aux requêtes <a href="#FUNCTIONS-XML-LIMITS-POSTGRESQL-NAMED-PARAMETERS" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### D\.3\.2\.2\. Impossibilité de passer des paramètres nommés aux requêtes { id="FUNCTIONS-XML-LIMITS-POSTGRESQL-NAMED-PARAMETERS" }
+
+<div class="pgContent"><p>
      Le support des fonctions basées sur XPath supportent de passer un
      paramètre afin d'être utilisé comme l'item du contexte de l'expression
      XPath, mais ne supporte pas de passer des valeurs supplémentaires pour
      être disponibles dans l'expression comme paramètre nommés.
-    </p></div><div class="sect3" id="FUNCTIONS-XML-LIMITS-POSTGRESQL-NO-XML-SEQUENCE"><div class="titlepage"><div><div><h4 class="title">D.3.2.3. Pas de type <code class="type">XML(SEQUENCE)</code> <a href="#FUNCTIONS-XML-LIMITS-POSTGRESQL-NO-XML-SEQUENCE" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### D\.3\.2\.3\. Pas de type <code class="type">XML(SEQUENCE)</code> { id="FUNCTIONS-XML-LIMITS-POSTGRESQL-NO-XML-SEQUENCE" }
+
+<div class="pgContent"><p>
      Le type de données<span class="productname">PostgreSQL</span> <code class="type">xml</code>
      ne peut contenir qu'une valeur dans une forme <code class="literal">DOCUMENT</code>
      ou <code class="literal">CONTENT</code>. Un item de contexte d'expression
@@ -221,4 +257,4 @@ SELECT XMLQUERY('$a is $b' PASSING BY VALUE <em class="replaceable"><code>x</cod
      est qu'un <code class="literal">DOCUMENT</code> formé comme il faut est la seule
      forme de valeur XML que <span class="productname">PostgreSQL</span> peut
      fournir à un item de contexte XPath.
-    </p></div></div></div></div></body></html>
+    </p></div>

@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>31.3. Filtres de lignes</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="logical-replication-subscription.html" title="31.2. Abonnement" /><link rel="next" href="logical-replication-col-lists.html" title="31.4. Listes de colonnes" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="logical-replication.html">Réplication logique</a></span> » <span class="breadcrumb-node">Filtres de lignes</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="logical-replication-subscription.html" title="31.2. Abonnement">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="logical-replication.html" title="Chapitre 31. Réplication logique">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="logical-replication-col-lists.html" title="31.4. Listes de colonnes">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">31.2. Abonnement </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 31.4. Listes de colonnes</td></tr></table></div><div class="sect1" id="LOGICAL-REPLICATION-ROW-FILTER"><div class="titlepage"><div><div><h2 class="title" style="clear: both">31.3. Filtres de lignes <a href="#LOGICAL-REPLICATION-ROW-FILTER" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="logical-replication-row-filter.html#LOGICAL-REPLICATION-ROW-FILTER-RULES">31.3.1. Règles des filtres de lignes</a></span></dt><dt><span class="sect2"><a href="logical-replication-row-filter.html#LOGICAL-REPLICATION-ROW-FILTER-RESTRICTIONS">31.3.2. Restrictions de l'expression</a></span></dt><dt><span class="sect2"><a href="logical-replication-row-filter.html#LOGICAL-REPLICATION-ROW-FILTER-TRANSFORMATIONS">31.3.3. Transformations d'un UPDATE</a></span></dt><dt><span class="sect2"><a href="logical-replication-row-filter.html#LOGICAL-REPLICATION-ROW-FILTER-PARTITIONED-TABLE">31.3.4. Tables partitionnées</a></span></dt><dt><span class="sect2"><a href="logical-replication-row-filter.html#LOGICAL-REPLICATION-ROW-FILTER-INITIAL-DATA-SYNC">31.3.5. Synchronisation initiale des données</a></span></dt><dt><span class="sect2"><a href="logical-replication-row-filter.html#LOGICAL-REPLICATION-ROW-FILTER-COMBINING">31.3.6. Combiner plusieurs filtres de lignes</a></span></dt><dt><span class="sect2"><a href="logical-replication-row-filter.html#LOGICAL-REPLICATION-ROW-FILTER-EXAMPLES">31.3.7. Exemples</a></span></dt></dl></div><p>
+---
+title: "31.3. Filtres de lignes"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="logical-replication.html">Réplication logique</a></span> » <span class="breadcrumb-node">Filtres de lignes</span><div class="supported-versions">Supported Versions: <a href="../18/logical-replication-row-filter.html">18</a> / <a href="../17/logical-replication-row-filter.html">17</a> / <strong>16</strong> / <a href="../15/logical-replication-row-filter.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="logical-replication-subscription.html" title="31.2. Abonnement">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="logical-replication.html" title="Chapitre 31. Réplication logique">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="logical-replication-col-lists.html" title="31.4. Listes de colonnes">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">31.2. Abonnement </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 31.4. Listes de colonnes</td></tr></table></div></div>
+
+## 31\.3\. Filtres de lignes { id="LOGICAL-REPLICATION-ROW-FILTER" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="logical-replication-row-filter.html#LOGICAL-REPLICATION-ROW-FILTER-RULES">31.3.1. Règles des filtres de lignes</a></span></dt><dt><span class="sect2"><a href="logical-replication-row-filter.html#LOGICAL-REPLICATION-ROW-FILTER-RESTRICTIONS">31.3.2. Restrictions de l'expression</a></span></dt><dt><span class="sect2"><a href="logical-replication-row-filter.html#LOGICAL-REPLICATION-ROW-FILTER-TRANSFORMATIONS">31.3.3. Transformations d'un UPDATE</a></span></dt><dt><span class="sect2"><a href="logical-replication-row-filter.html#LOGICAL-REPLICATION-ROW-FILTER-PARTITIONED-TABLE">31.3.4. Tables partitionnées</a></span></dt><dt><span class="sect2"><a href="logical-replication-row-filter.html#LOGICAL-REPLICATION-ROW-FILTER-INITIAL-DATA-SYNC">31.3.5. Synchronisation initiale des données</a></span></dt><dt><span class="sect2"><a href="logical-replication-row-filter.html#LOGICAL-REPLICATION-ROW-FILTER-COMBINING">31.3.6. Combiner plusieurs filtres de lignes</a></span></dt><dt><span class="sect2"><a href="logical-replication-row-filter.html#LOGICAL-REPLICATION-ROW-FILTER-EXAMPLES">31.3.7. Exemples</a></span></dt></dl></div><p>
    Par défaut, toutes les données de toutes les tables publiées seront
    répliquées aux abonnés appropriés. Les données répliquées peuvent être
    réduites en utilisant un <em class="firstterm">filtre de lignes</em>. Un
@@ -11,7 +18,11 @@
    table. Utilisez une clause <code class="literal">WHERE</code> après le nom de la table
    pour chaque table publiée dont les données doivent être filtrées. La clause
    <code class="literal">WHERE</code> doit être entourée de parenthèses. Voir <a class="xref" href="sql-createpublication.html" title="CREATE PUBLICATION"><span class="refentrytitle">CREATE PUBLICATION</span></a> pour les détails.
-  </p><div class="sect2" id="LOGICAL-REPLICATION-ROW-FILTER-RULES"><div class="titlepage"><div><div><h3 class="title">31.3.1. Règles des filtres de lignes <a href="#LOGICAL-REPLICATION-ROW-FILTER-RULES" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 31\.3\.1\. Règles des filtres de lignes { id="LOGICAL-REPLICATION-ROW-FILTER-RULES" }
+
+<div class="pgContent"><p>
     Les filtres de lignes sont appliqués <span class="emphasis"><em>avant</em></span> de publier
     les changements. Si le filtre de ligne est évalué à <code class="literal">false</code>
     ou <code class="literal">NULL</code>, alors la ligne n'est pas répliquée. L'expression
@@ -20,7 +31,11 @@
     <a class="link" href="sql-createsubscription.html#SQL-CREATESUBSCRIPTION-CONNECTION"><code class="literal">CONNECTION</code></a>
     de l'instruction <a class="xref" href="sql-createsubscription.html" title="CREATE SUBSCRIPTION"><span class="refentrytitle">CREATE SUBSCRIPTION</span></a>). Les filtres de ligne n'ont pas deffet
     sur la commande <code class="command">TRUNCATE</code>.
-   </p></div><div class="sect2" id="LOGICAL-REPLICATION-ROW-FILTER-RESTRICTIONS"><div class="titlepage"><div><div><h3 class="title">31.3.2. Restrictions de l'expression <a href="#LOGICAL-REPLICATION-ROW-FILTER-RESTRICTIONS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 31\.3\.2\. Restrictions de l'expression { id="LOGICAL-REPLICATION-ROW-FILTER-RESTRICTIONS" }
+
+<div class="pgContent"><p>
     La clause <code class="literal">WHERE</code> autorise uniquement des expressions simples.
     Elle ne peut pas contenir de fonctions, opérateurs, types et collations
     définis par les utilisateurs, des références aux colonnes système ou à des
@@ -33,7 +48,11 @@
     publication publie uniquement des opérations <code class="command">INSERT</code>, la
     clause <code class="literal">WHERE</code> du filtre de ligne peut utiliser toute
     colonne.
-   </p></div><div class="sect2" id="LOGICAL-REPLICATION-ROW-FILTER-TRANSFORMATIONS"><div class="titlepage"><div><div><h3 class="title">31.3.3. Transformations d'un UPDATE <a href="#LOGICAL-REPLICATION-ROW-FILTER-TRANSFORMATIONS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 31\.3\.3\. Transformations d'un UPDATE { id="LOGICAL-REPLICATION-ROW-FILTER-TRANSFORMATIONS" }
+
+<div class="pgContent"><p>
     À chaque fois qu'un <code class="command">UPDATE</code> est traité, l'expression du
     filtre de lignes est évaluée pour l'ancienne et la nouvelle ligne (autrement
     dit, en utilisant les données avant et après la mise à jour). Si les deux
@@ -60,7 +79,11 @@
    </p><p>
     <a class="xref" href="logical-replication-row-filter.html#LOGICAL-REPLICATION-ROW-FILTER-TRANSFORMATIONS-SUMMARY" title="Tableau 31.1. Résumé des transformations d'un UPDATE">Tableau 31.1</a>
     résume les transformations appliquées.
-   </p><div class="table" id="LOGICAL-REPLICATION-ROW-FILTER-TRANSFORMATIONS-SUMMARY"><p class="title"><strong>Tableau 31.1. Résumé des transformations d'un <code class="command">UPDATE</code></strong></p><div class="table-contents"><table class="table" summary="Résumé des transformations d'un UPDATE" border="1"><colgroup><col /><col /><col /></colgroup><thead><tr><th>Ancienne ligne</th><th>Nouvelle ligne</th><th>Transformation</th></tr></thead><tbody><tr><td>pas de correspondance</td><td>pas de correspondance</td><td>ne réplique pas</td></tr><tr><td>pas de correspondance</td><td>correspondance</td><td><code class="literal">INSERT</code></td></tr><tr><td>correspondance</td><td>pas de correspondance</td><td><code class="literal">DELETE</code></td></tr><tr><td>correspondance</td><td>correspondance</td><td><code class="literal">UPDATE</code></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="LOGICAL-REPLICATION-ROW-FILTER-PARTITIONED-TABLE"><div class="titlepage"><div><div><h3 class="title">31.3.4. Tables partitionnées <a href="#LOGICAL-REPLICATION-ROW-FILTER-PARTITIONED-TABLE" class="id_link">#</a></h3></div></div></div><p>
+   </p><div class="table" id="LOGICAL-REPLICATION-ROW-FILTER-TRANSFORMATIONS-SUMMARY"><p class="title"><strong>Tableau 31.1. Résumé des transformations d'un <code class="command">UPDATE</code></strong></p><div class="table-contents"><table class="table" summary="Résumé des transformations d'un UPDATE" border="1"><colgroup><col /><col /><col /></colgroup><thead><tr><th>Ancienne ligne</th><th>Nouvelle ligne</th><th>Transformation</th></tr></thead><tbody><tr><td>pas de correspondance</td><td>pas de correspondance</td><td>ne réplique pas</td></tr><tr><td>pas de correspondance</td><td>correspondance</td><td><code class="literal">INSERT</code></td></tr><tr><td>correspondance</td><td>pas de correspondance</td><td><code class="literal">DELETE</code></td></tr><tr><td>correspondance</td><td>correspondance</td><td><code class="literal">UPDATE</code></td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### 31\.3\.4\. Tables partitionnées { id="LOGICAL-REPLICATION-ROW-FILTER-PARTITIONED-TABLE" }
+
+<div class="pgContent"><p>
     Si la publication contient une table partitionnée, le paramètre de
     publication <a class="link" href="sql-createpublication.html#SQL-CREATEPUBLICATION-WITH-PUBLISH-VIA-PARTITION-ROOT"><code class="literal">publish_via_partition_root</code></a>
     détermine le filtre de lignes à utiliser. Si
@@ -69,7 +92,11 @@
     utilisé. Si <code class="literal">publish_via_partition_root</code> vaut
     <code class="literal">false</code> (ce qui est le cas par défaut), le filtre de lignes
     de chaque <span class="emphasis"><em>partition</em></span> est utilisé.
-   </p></div><div class="sect2" id="LOGICAL-REPLICATION-ROW-FILTER-INITIAL-DATA-SYNC"><div class="titlepage"><div><div><h3 class="title">31.3.5. Synchronisation initiale des données <a href="#LOGICAL-REPLICATION-ROW-FILTER-INITIAL-DATA-SYNC" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 31\.3\.5\. Synchronisation initiale des données { id="LOGICAL-REPLICATION-ROW-FILTER-INITIAL-DATA-SYNC" }
+
+<div class="pgContent"><p>
     Si la souscription requiert une copie des données pré-existantes de la table
     et qu'une publication contient des clauses <code class="literal">WHERE</code>, seules
     les données qui satisfont les expressions des filtres de ligne sont copiées
@@ -93,7 +120,11 @@
      pré-existantes n'utilise pas les filtres de ligne même s'ils sont définis
      dans la publication. Ceci est dû au fait que les anciennes versions peuvent
      seulement copier les données de la table entière.
-    </p></div></div><div class="sect2" id="LOGICAL-REPLICATION-ROW-FILTER-COMBINING"><div class="titlepage"><div><div><h3 class="title">31.3.6. Combiner plusieurs filtres de lignes <a href="#LOGICAL-REPLICATION-ROW-FILTER-COMBINING" class="id_link">#</a></h3></div></div></div><p>
+    </p></div></div>
+
+### 31\.3\.6\. Combiner plusieurs filtres de lignes { id="LOGICAL-REPLICATION-ROW-FILTER-COMBINING" }
+
+<div class="pgContent"><p>
     Si la souscription a plusieurs publications pour lesquelles la même table a
     été publiée avec des filtres de lignes différents (pour la même opération
     <a class="link" href="sql-createpublication.html#SQL-CREATEPUBLICATION-WITH-PUBLISH"><code class="literal">publish</code></a>,
@@ -111,7 +142,11 @@
        Une des publications a été créée en utilisant <a class="link" href="sql-createpublication.html#SQL-CREATEPUBLICATION-FOR-TABLES-IN-SCHEMA"><code class="literal">FOR TABLES
        IN SCHEMA</code></a> et la table appartient au schéma référencé.
        Cette clause n'autorise pas les filtres de lignes.
-      </p></li></ul></div></div><div class="sect2" id="LOGICAL-REPLICATION-ROW-FILTER-EXAMPLES"><div class="titlepage"><div><div><h3 class="title">31.3.7. Exemples <a href="#LOGICAL-REPLICATION-ROW-FILTER-EXAMPLES" class="id_link">#</a></h3></div></div></div><p>
+      </p></li></ul></div></div>
+
+### 31\.3\.7\. Exemples { id="LOGICAL-REPLICATION-ROW-FILTER-EXAMPLES" }
+
+<div class="pgContent"><p>
     Créer quelques tables à utiliser dans les exemples suivants.
 </p><pre class="programlisting">
 test_pub=# CREATE TABLE t1(a int, b int, c text, PRIMARY KEY(a,c));
@@ -463,4 +498,4 @@ test_sub=# SELECT * FROM child ORDER BY a;
  6
  7
 (3 rows)
-</pre></div></div></div></body></html>
+</pre></div>

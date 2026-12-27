@@ -1,0 +1,638 @@
+---
+title: "20.6. Réplication"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 15.19</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="runtime-config.html">Configuration du serveur</a></span> » <span class="breadcrumb-node">Réplication</span><div class="supported-versions">Supported Versions: <a href="../18/runtime-config-replication.html">18</a> / <a href="../17/runtime-config-replication.html">17</a> / <a href="../16/runtime-config-replication.html">16</a> / <strong>15</strong></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="runtime-config-wal.html" title="20.5. Write Ahead Log">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="runtime-config.html" title="Chapitre 20. Configuration du serveur">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="runtime-config-query.html" title="20.7. Planification des requêtes">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">20.5. Write Ahead Log </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 15.19">Sommaire</a></td><td width="40%" align="right" valign="top"> 20.7. Planification des requêtes</td></tr></table></div></div>
+
+## 20\.6\. Réplication { id="RUNTIME-CONFIG-REPLICATION" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="runtime-config-replication.html#RUNTIME-CONFIG-REPLICATION-SENDER">20.6.1. Serveurs d'envoi</a></span></dt><dt><span class="sect2"><a href="runtime-config-replication.html#RUNTIME-CONFIG-REPLICATION-PRIMARY">20.6.2. Serveur primaire</a></span></dt><dt><span class="sect2"><a href="runtime-config-replication.html#RUNTIME-CONFIG-REPLICATION-STANDBY">20.6.3. Serveurs secondaire/standby</a></span></dt><dt><span class="sect2"><a href="runtime-config-replication.html#RUNTIME-CONFIG-REPLICATION-SUBSCRIBER">20.6.4. Souscripteurs</a></span></dt></dl></div><p>
+ Ces paramètres contrôlent le comportement de la fonctionnalité interne
+ de <em class="firstterm">réplication en flux</em> (voir
+ <a class="xref" href="warm-standby.html#STREAMING-REPLICATION" title="27.2.5. Réplication en flux">Section 27.2.5</a>).  Les serveurs seront soit
+ primaire soit secondaire. Les primaires peuvent envoyer des données alors
+ que les secondaires sont toujours des récepteurs des données de réplication.
+ Quand la réplication en cascade est utilisée (voir <a class="xref" href="warm-standby.html#CASCADING-REPLICATION" title="27.2.7. Réplication en cascade">Section 27.2.7</a>), les secondaires peuvent aussi
+ envoyer des données en plus de les réceptionner. Les paramètres sont
+ principalement pour les serveurs d'envoi et en standby, bien que
+ certains n'ont un intérêt que pour le serveur primaire. Les
+ paramètres peuvent varier dans l'instance sans problèmes si cela est
+ requis.
+</p></div>
+
+### 20\.6\.1\. Serveurs d'envoi { id="RUNTIME-CONFIG-REPLICATION-SENDER" }
+
+<div class="pgContent"><p>
+  Ces paramètres peuvent être configurés sur les serveur qui
+  va envoyer les données de réplication à un ou plusieurs serveurs.
+  Le primaire est toujours un serveur en envoi. Donc ces paramètres doivent
+  être configurés sur le primaire. Le rôle et la signification de ces
+  paramètres ne changent pas après qu'un serveur standby soit devenu le
+  serveur primaire.
+ </p><div class="variablelist"><dl class="variablelist"><dt id="GUC-MAX-WAL-SENDERS"><span class="term"><code class="varname">max_wal_senders</code> (<code class="type">integer</code>)</span></dt><dd><a id="id-1.6.7.9.3.3.1.2.1" class="indexterm"></a><p>
+     Indique le nombre maximum de serveurs standby (autrement dit, le nombre
+     maximum de processus walsender en cours d'exécution). La valeur par
+     défaut est <code class="literal">10</code>. La valeur <code class="literal">0</code> signifie
+     que la réplication est désactivée. Une déconnexion abrute d'un client de
+     réplication pourrait avoir pour effet un slot de connexion orpheline
+     jusqu'au dépassement d'un délai, donc ce paramètre peut être configuré
+     un peu au-dessus du nombre maximum de clients attendus pour que les
+     clients déconnectés puissent immédiatement se reconnecter. Ce paramètre
+     n'est configurable qu'au démarrage du serveur.
+     <code class="varname">wal_level</code> doit être configuré au minimum à
+     <code class="literal">replica</code> pour permettre des connexions des serveurs
+     secondaires.
+    </p><p>
+      Lors de l'exécution d'un serveur standby, vous devez configurer ce
+      paramètre à la même valeur ou à une valeur supérieure à celle se
+      trouvant sur le serveur d'envoi. Dans le cas contraire, les requêtes ne
+      seront pas autorisées sur le serveur standby.
+     </p></dd><dt id="GUC-MAX-REPLICATION-SLOTS"><span class="term"><code class="varname">max_replication_slots</code> (<code class="type">integer</code>)
+    <a id="id-1.6.7.9.3.3.2.1.3" class="indexterm"></a>
+   </span></dt><dd><p>
+     Indique le nombre maximum de slots de réplication (voir <a class="xref" href="warm-standby.html#STREAMING-REPLICATION-SLOTS" title="27.2.6. Slots de réplication">Section 27.2.6</a>) que le serveur peut accepter.
+     La valeur par défaut est 10. Ce paramètre est seulement configurable
+     au lancement du serveur.
+     Descendre ce paramètre à une valeur inférieure au nombre de slots de
+     réplication existants empêchera le serveur de démarrer.
+     <code class="varname">wal_level</code> doit aussi être positionné à
+     <code class="literal">replica</code> ou au-delà pour permettre l'utilisation des
+     slots de réplication.
+    </p><p>
+     Du côté du souscripteur, indique le nombre d'origines de réplication
+     (voir <a class="xref" href="replication-origins.html" title="Chapitre 50. Tracer la progression de la réplication">Chapitre 50</a>) pouvant être tracées
+     simultanément, limitant directement le nombre de souscriptions de
+     réplication logique pouvant être créées sur le serveur. Le configurer à
+     une valeur plus basse que le nombre actuel d'origines de réplication
+     tracées (telle qu'indiquée dans <a class="link" href="view-pg-replication-origin-status.html" title="54.18. pg_replication_origin_status">pg_replication_origin_status</a>,
+     et non pas <a class="link" href="catalog-pg-replication-origin.html" title="53.44. pg_replication_origin">pg_replication_origin</a>)
+     empêchera le démarrage du serveur.
+    </p></dd><dt id="GUC-OUTPUT-PLUGIN-LIBRARIES"><span class="term"><code class="varname">output_plugin_libraries</code> (<code class="type">string</code>)
+   <a id="id-1.6.7.9.3.3.3.1.3" class="indexterm"></a>
+   </span></dt><dd><p>
+     Liste les bibliothèques partagées installées dans <a class="xref" href="runtime-config-client.html#GUC-DYNAMIC-LIBRARY-PATH">dynamic_library_path</a> qui sont acceptées pour une
+     utilisation comme plugins de sortie de réplication logique par des clients
+     de réplication. Toute demande de <a class="link" href="logicaldecoding-example.html" title="49.1. Exemples de décodage logique">décodage logique</a> ou de <a class="link" href="protocol-replication.html" title="55.4. Protocole de réplication en flux">replication</a> pour d'autres
+     bibliothèques sera refusée. Tous les utilisateurs sont sujets à cette
+     restriction. La valeur par défaut est <code class="literal">'pgoutput,
+     test_decoding'</code>, qui sont les deux plugins de sortie logique
+     inclus dans la distribution standard de
+     <span class="productname">PostgreSQL</span>.
+    </p><p>
+     Le format est une liste de noms de bibliothèques, séparés par des virgules,
+     où chaque nom est interprété comme par la commande
+     <a class="link" href="sql-load.html" title="LOAD"><code class="command">LOAD</code></a> (mais les
+     clients de décodage logique doivent indiquer un nom de plugin qui
+     correspond <span class="emphasis"><em>exactement</em></span> à une entrée dans la liste, sans
+     variations dans la casse ou la structure du chemin). Les espaces blancs
+     entre les entrées sont ignorés ; entourer un nom de bibliothèque avec
+     des guillemets doubles si vous avez besoin d'inclure des espaces blancs ou
+     des virugules dans le nom.
+    </p><p>
+     Il est de la responsabilité de l'administrateur du serveur de s'assurer
+     que les bibliothèques ajoutées à cette liste ne donnent pas de droits
+     supplémentaires à des utilisateurs standards quand elles sont chargées
+     dans le serveur.
+    </p><div class="note"><h3 class="title">Note</h3><p>
+      Lors de la mise à jour du serveur à partir d'une version qui n'a pas le
+      paramètre <code class="literal">output_plugin_libraries</code>, la requête suivante
+      peut aider à construire la liste des plugins requis par tous les slots de
+      réplication logiques persistents :
+</p><pre class="programlisting">
+SE DISTINCT plugin FROM pg_replication_slots WHERE plugin IS NOT NULL;
+</pre><p>
+      Vérifier la liste précautionneusement avant d'ajuster
+      <code class="literal">output_plugin_libraries</code>.
+     </p><p>
+      La requête ci-dessus affiche seulement les plugins qui ont été ajoutés
+      avec succès aux slots de réplication dans le passé. Les requêtes
+      nouvellement refusées apparaitront dans les traces avec un message
+      similaire à :
+</p><pre class="programlisting">
+ER  library "..." may not be used as an output plugin
+DE:  The configuration parameter "output_plugin_libraries" (currently 'pgoutput, test_decoding') does not name this library as a trusted output plugin.
+HI If it is safe for all REPLICATION users to use this library as an output plugin, add it to "output_plugin_libraries" and reload the server configuration.
+</pre><p>
+     </p></div></dd><dt id="GUC-WAL-KEEP-SIZE"><span class="term"><code class="varname">wal_keep_size</code> (<code class="type">integer</code>)</span></dt><dd><a id="id-1.6.7.9.3.3.4.2.1" class="indexterm"></a><p>
+     Indique la taille minimale de journaux de transactions passés à conserver dans
+     le répertoire <code class="filename">pg_wal</code>, au cas où un serveur en
+     attente a besoin de les récupérer pour la réplication en flux.
+     Si un serveur en attente connecté
+     au primaire se laisse distancer par le serveur en envoi pour plus de
+     <code class="varname">wal_keep_size</code> méga-octets, le serveur en envoi pourrait
+     supprimer un journal de transactions toujours utile au serveur en
+     attente, auquel cas la connexion de réplication serait fermée.
+     Les connexions en aval seront également vouées à l'échec.
+     (Néanmoins, le serveur en attente peut continuer la restauration en
+     récupérant le segment des archives si l'archivage des journaux de
+     transactions est utilisé.)
+    </p><p>
+     Cette option ne configure que la volumétrie minimale de fichiers à
+     conserver dans <code class="filename">pg_wal</code> ; le système pourrait
+     avoir besoin de conserver plus de fichiers pour l'archivage ou pour
+     restaurer à partir d'un CHECKPOINT. Si <code class="varname">wal_keep_size</code>
+     vaut zéro (ce qui est la valeur par défaut), le système ne conserve aucun
+     fichier supplémentaire pour les serveurs en attente et le nombre des
+     anciens journaux disponibles pour les serveurs en attente est seulement
+     basé sur l'emplacement du dernier CHECKPOINT ainsi que sur l'état de
+     l'archivage des journaux de transactions. Si cette valeur est configurée
+     sans unité, elle est prise comme des méga-octets. Ce paramètre peut
+     seulement être configuré dans le fichier
+     <code class="filename">postgresql.conf</code> ou sur la ligne de commande du
+     serveur.
+    </p></dd><dt id="GUC-MAX-SLOT-WAL-KEEP-SIZE"><span class="term"><code class="varname">max_slot_wal_keep_size</code> (<code class="type">integer</code>)
+   <a id="id-1.6.7.9.3.3.5.1.3" class="indexterm"></a>
+   </span></dt><dd><p>
+    Indique la taille maximale des journaux de transaction que les <a class="link" href="warm-standby.html#STREAMING-REPLICATION-SLOTS" title="27.2.6. Slots de réplication">slots de réplication</a> sont
+    autorisés à conserver dans le répertoire <code class="filename">pg_wal</code> lors
+    d'un checkpoint. Si <code class="varname">max_slot_wal_keep_size</code> vaut -1
+    (valeur par défaut), les slots de réplication contiennent une quantité
+    illimitée de fichiers de journaux de transactions. Si la valeur du
+    restart_lsn d'un slot de réplication est en retard de plus de ce nombre de
+    mégaoctets depuis le LSN actuel, le standby utilisant le slot pourrait ne
+    plus pouvoir continuer la réplication du fait de la suppression des fichiers
+    WAL requis. Vous pouvez avoir la disponibilité des journaux de transactions
+    pour les slots de réplication dans la vue <a class="link" href="view-pg-replication-slots.html" title="54.19. pg_replication_slots">pg_replication_slots</a>.  Si cette
+    valeur est indiquée sans unité, elle est prise pour des mégaoctets.  Ce
+    paramètre peut seulement être configuré dans le fichier
+    <code class="filename">postgresql.conf</code> ou sur la ligne de commande du serveur.
+   </p></dd><dt id="GUC-WAL-SENDER-TIMEOUT"><span class="term"><code class="varname">wal_sender_timeout</code> (<code class="type">integer</code>)</span></dt><dd><a id="id-1.6.7.9.3.3.6.2.1" class="indexterm"></a><p>
+     Termine les connexions de réplication qui sont inactives pour plus
+     longtemps que cette durée. Ceci est utile pour que le serveur d'envoi
+     détecte le crash d'un standby ou une perte réseau. Si cette valeur est
+     spécifiée sans unité, elle est comprise comme un nombre de millisecondes.
+     La valeur par défaut est de 60 secondes. À zéro, le mécanisme est
+     désactivé.
+    </p><p>
+     Avec un cluster distribué sur plusieurs lieux géographiques, utiliser
+     plusieurs valeurs par lieu fournit plus de flexibilité dans la gestion
+     du cluster. Une valeur plus petite est utile pour une détection plus
+     rapide des problèmes avec un standby ayant un réseau à basse latence.
+     Une valeur plus haute aide à mieux juger la santé d'un standby si ce
+     dernier est situé sur un lieu distant, avec une connexion réseau à
+     haute latence.
+    </p></dd><dt id="GUC-TRACK-COMMIT-TIMESTAMP"><span class="term"><code class="varname">track_commit_timestamp</code> (<code class="type">boolean</code>)
+    <a id="id-1.6.7.9.3.3.7.1.3" class="indexterm"></a>
+   </span></dt><dd><p>
+     Enregistre la date et l'heure des transactions validées. Ce
+     paramètre peut seulement être configuré au démarrage du serveur.
+     La valeur par défaut est <code class="literal">off</code>.
+    </p></dd></dl></div></div>
+
+### 20\.6\.2\. Serveur primaire { id="RUNTIME-CONFIG-REPLICATION-PRIMARY" }
+
+<div class="pgContent"><p>
+  Ces paramètres peuvent être configurés sur le serveur primaire
+  pour envoyer des données de réplication à un ou plusieurs serveurs en
+  standby. Notez qu'en plus de ces paramètres,
+  <a class="xref" href="runtime-config-wal.html#GUC-WAL-LEVEL">wal_level</a> doit être configuré correctement sur
+  le serveur primaire et que l'archivage des journaux de transactions
+  peut aussi être activé (voir <a class="xref" href="runtime-config-wal.html#RUNTIME-CONFIG-WAL-ARCHIVING" title="20.5.3. Archivage">Section 20.5.3</a>).
+  Les valeurs de ces paramètres ne sont pas pris en compte sur les serveurs
+  en standby. Il peut être intéressant de les mettre en place malgré tout en
+  préparation de la possibilité qu'un secondaire devienne le primaire.
+ </p><div class="variablelist"><dl class="variablelist"><dt id="GUC-SYNCHRONOUS-STANDBY-NAMES"><span class="term"><code class="varname">synchronous_standby_names</code> (<code class="type">string</code>)</span></dt><dd><a id="id-1.6.7.9.4.3.1.2.1" class="indexterm"></a><p>
+     Précise une liste de noms de serveurs en standby acceptant une <em class="firstterm">réplication
+      synchrone</em>, comme décrite dans <a class="xref" href="warm-standby.html#SYNCHRONOUS-REPLICATION" title="27.2.8. Réplication synchrone">Section 27.2.8</a>. À tout moment, il y aura au
+     moins un serveur standby synchrone actif ; les
+     transactions en attente de validation seront autorisées à
+     continuer après que les serveurs standbys synchrones auront confirmé la réception
+     des données. Les standbys synchrones sont les serveurs standbys
+     nommés dans cette liste, qui sont à la fois connectés et qui récupèrent
+     les données en temps réel (comme indiqué par l'état
+     <code class="literal">streaming</code> dans la vue
+     <a class="link" href="monitoring-stats.html#MONITORING-PG-STAT-REPLICATION-VIEW" title="28.2.4. pg_stat_replication">
+     <code class="structname">pg_stat_replication</code></a>).
+     Indiquer plus d'un serveur standby synchrone permet une meilleure haute-
+     disponibilité et une meilleure protection contre les pertes de données.
+    </p><p>
+     Le nom d'un serveur standby est indiqué dans ce cas au niveau du
+     paramètre <code class="varname">application_name</code> du standby, tel qu'il est
+     configuré dans l'information de connexion du standby. Dans le cas d'un
+     standby en réplication physique, ceci doit être configuré dans le
+     paramètre <code class="varname">primary_conninfo</code>. La valeur par défaut est
+     la configuration de <a class="xref" href="runtime-config-logging.html#GUC-CLUSTER-NAME">cluster_name</a> si configuré, et
+     sinon <code class="literal">walreceiver</code>. Pour la réplication logique, cela
+     peut se configurer dans l'information de connexion de la souscription, et
+     vaut par défaut le nom de la souscription. Pour les autres consommateurs
+     de flux de réplication, veuillez consulter leur documentation.
+    </p><p>
+     Ce paramètre indique une liste de serveurs standbys en utilisant une des
+     deux syntaxes suivantes :
+</p><pre class="synopsis">
+[FIRST] <em class="replaceable"><code>nb_sync</code></em> ( <em class="replaceable"><code>nom_standby</code></em> [, ...] )
+ANY <em class="replaceable"><code>nb_sync</code></em> ( <em class="replaceable"><code>nom_standby</code></em> [, ...] )
+<em class="replaceable"><code>nom_standby</code></em> [, ...]
+     </pre><p>
+     où <em class="replaceable"><code>num_sync</code></em> est le nombre de
+     standbys synchrones dont les transactions doivent attendre des réponses,
+     et <em class="replaceable"><code>nom_standby</code></em> est le nom
+     d'un serveur secondaire (standby).
+     <code class="literal">FIRST</code> et <code class="literal">ANY</code> spécifie la méthode
+     pour choisir les serveurs secondaires synchrones dans la liste des
+     serveurs.
+    </p><p>
+     Le mot-clé <code class="literal">FIRST</code>, utilisé avec
+     <em class="replaceable"><code>num_sync</code></em>, spécifie une
+     réplication synchrone basée sur la priorité, si bien que chaque validation
+     de transaction attendra jusqu'à ce que les enregistrements des WAL soient
+     répliqués de manière synchrone sur <em class="replaceable"><code>num_sync</code></em> serveurs secondaires, choisis
+     en fonction de leur priorités.  Par exemple, utiliser la valeur
+     <code class="literal">FIRST 3 (s1, s2, s3, s4)</code> forcera chaque commit à
+     attendre la réponse de trois serveurs secondaires de plus haute priorité
+     choisis parmis les serveurs secondaires <code class="literal">s1</code>,
+     <code class="literal">s2</code>, <code class="literal">s3</code> et <code class="literal">s4</code>.
+     Les noms de serveurs secondaires qui apparaissent avant dans la liste
+     reçoivent des priorités plus importantes et seront pris en considération
+     pour être synchrones. Les autres serveurs secondaires apparaissant plus
+     loin dans cette liste représentent les serveurs secondaire potentiellement
+     synchrones. Si l'un des serveurs secondaires actuellement synchrones se
+     déconnecte pour quelque raison que ce soit, il sera remplacé par le
+     serveur secondaire de priorité la plus proche.  Le mot clé
+     <code class="literal">FIRST</code> est facultatif.
+    </p><p>
+     Le mot-clé <code class="literal">ANY</code>, utilisé avec
+     <em class="replaceable"><code>num_sync</code></em>, spécifie une
+     réplication synchrone basée sur un quorum, si bien que chaque validation
+     de transaction attendra jusqu'à ce que les enregistrements des WAL soient
+     répliqués de manière synchrone sur <span class="emphasis"><em>au moins</em></span>
+     <em class="replaceable"><code>num_sync</code></em> des serveurs
+     secondaires listés.  Par exemple, utiliser la valeur
+     <code class="literal">ANY 3 (s1, s2, s3, s4)</code> ne bloquera chaque commit que le
+     temps qu'au moins trois des serveurs de la liste <code class="literal">s1</code>,
+     <code class="literal">s2</code>, <code class="literal">s3</code> and <code class="literal">s4</code>
+     aient répondu, quels qu'ils soient.
+    </p><p>
+     <code class="literal">FIRST</code> et <code class="literal">ANY</code> sont insensibles à la
+     casse.  Si ces mots-clés sont utilisés comme nom d'un serveur secondaire,
+     le paramètre <em class="replaceable"><code>standby_name</code></em>
+     doit être entouré de guillemets doubles.
+    </p><p>
+     La troisième syntaxe était utilisée avant
+     <span class="productname">PostgreSQL</span> version 9.6 est toujours
+     supportée. Cela revient à la nouvelle syntaxe avec
+     <code class="literal">FIRST</code> et <em class="replaceable"><code>num_sync</code></em> égal à 1.  Par exemple,
+     <code class="literal">FIRST 1 (s1, s2)</code> et <code class="literal">s1, s2</code> ont la
+     même signification : soit <code class="literal">s1</code> soit <code class="literal">s2</code>
+     est choisit comme serveur secondaire synchrone.
+    </p><p>
+     L'entrée spéciale <code class="literal">*</code> correspond à tout nom de standby.
+    </p><p>
+     Il n'existe pas de mécanisme pour forcer l'unicité des noms de standby.
+     Dans le cas de noms en double, un des standbys concernés sera considéré
+     d'une priorité plus haute mais il n'est pas possible de prévoir lequel.
+    </p><div class="note"><h3 class="title">Note</h3><p>
+      Chaque <em class="replaceable"><code>nom_standby</code></em> doit
+      avoir la forme d'un identifiant SQL valide, sauf si <code class="literal">*</code>
+      est utilisé. Vous pouvez utiliser des guillemets doubles si nécessaire
+      mais notez que les <em class="replaceable"><code>nom_standby</code></em> sont comparés au nom
+      d'application des standbys sans faire attention à la casse, qu'ils aient
+      des guillemets doubles ou non.
+     </p></div><p>
+     Si aucun nom de serveur en standby synchrone n'est indiqué ici, alors
+     la réplication synchrone n'est pas activée et la validation
+     des transactions n'attendra jamais la réplication. Ceci est la
+     configuration par défaut. Même si la réplication synchrone est
+     activée, les transactions individuelles peuvent être configurées
+     pour ne pas avoir à attendre la réplication en configurant le
+     paramètre <a class="xref" href="runtime-config-wal.html#GUC-SYNCHRONOUS-COMMIT">synchronous_commit</a> à
+     <code class="literal">local</code> ou <code class="literal">off</code>.
+    </p><p>
+     Ce paramètre peut seulement être configuré dans le fichier
+     <code class="filename">postgresql.conf</code> ou sur la ligne de commande
+     du serveur.
+    </p></dd><dt id="GUC-VACUUM-DEFER-CLEANUP-AGE"><span class="term"><code class="varname">vacuum_defer_cleanup_age</code> (<code class="type">integer</code>)</span></dt><dd><a id="id-1.6.7.9.4.3.2.2.1" class="indexterm"></a><p>
+     Indique le nombre de transactions pour lesquelles <code class="command">VACUUM</code>
+     et les <a class="link" href="storage-hot.html" title="73.7. Heap-Only Tuples (HOT)">mises à jour <acronym class="acronym">HOT</acronym></a>
+     vont différer le nettoyage des
+     versions de lignes mortes. La valeur par défaut est de 0 transactions.
+     Cela signifie que les versions de lignes mortes peuvent être supprimées
+     dès que possible, autrement dit dès qu'elles ne sont plus visibles par
+     les transactions ouvertes. Vous pouvez configurer ce paramètre à une valeur
+     supérieure à 0 sur un serveur primaire qui dispose de serveurs en Hot
+     Standby comme décrit dans <a class="xref" href="hot-standby.html" title="27.4. Hot Standby">Section 27.4</a>. Ceci donne plus
+     de temps aux requêtes des serveur en standby pour qu'elles se terminent
+     sans engendrer de conflits dû à un nettoyage rapide des lignes. Néanmoins,
+     comme la valeur correspond à un nombre de transactions en écriture
+     survenant sur le serveur primaire, il est difficile de prédire le temps
+     additionnel que cela donne aux requêtes exécutées sur le serveur en standby.
+     Ce paramètre peut seulement être configuré dans le fichier
+     <code class="filename">postgresql.conf</code> ou sur la ligne de commande
+     du serveur.
+    </p><p>
+     Vous pouvez aussi configurer <code class="varname">hot_standby_feedback</code>
+     sur les serveurs standby à la place de ce paramètre.
+    </p><p>
+     Ceci n'empêche pas le nettoyage des lignes mortes qui ont atteint l'âge
+     spécifié par <code class="varname">old_snapshot_threshold</code>.
+    </p></dd></dl></div></div>
+
+### 20\.6\.3\. Serveurs secondaire/standby { id="RUNTIME-CONFIG-REPLICATION-STANDBY" }
+
+<div class="pgContent"><p>
+  Ces paramètres contrôlent le comportement d'un <a class="link" href="warm-standby.html#STANDBY-SERVER-OPERATION" title="27.2.2. Fonctionnement du serveur secondaire">serveur en attente</a> pour
+  qu'il puisse recevoir les données de réplication. Leur configuration
+  sur le serveur primaire n'a aucune importance.
+ </p><div class="variablelist"><dl class="variablelist"><dt id="GUC-PRIMARY-CONNINFO"><span class="term"><code class="varname">primary_conninfo</code> (<code class="type">string</code>)
+    <a id="id-1.6.7.9.5.3.1.1.3" class="indexterm"></a>
+   </span></dt><dd><p>
+     Indique une chaîne de connexion à utiliser pour la connexion du serveur
+     standby vers le serveur primaire. Cette chaîne doit être dans le format
+     décrit dans <a class="xref" href="libpq-connect.html#LIBPQ-CONNSTRING" title="34.1.1. Chaînes de connexion">Section 34.1.1</a>. Si une option n'est pas
+     spécifiée dans cette chaîne, alors la variable d'environnement
+     correspondante (voir <a class="xref" href="libpq-envars.html" title="34.15. Variables d'environnement">Section 34.15</a>) est vérifiée. Si la
+     variable d'environnement n'est pas configurée, la valeur par défaut est
+     utilisée.
+    </p><p>
+     La chaîne de connexion doit indiquer le nom d'hôte (ou l'adresse) du
+     serveur d'envoi, ainsi que le numéro de port s'il ne s'agit pas du même
+     numéro de port que la valeur par défaut du serveur standby. De plus,
+     indiquez un nom d'utilisateur correspondant à un rôle suffisamment
+     privilégié du serveur d'envoi (voir <a class="xref" href="warm-standby.html#STREAMING-REPLICATION-AUTHENTICATION" title="27.2.5.1. Authentification">Section 27.2.5.1</a>). Un mot de passe doit
+     aussi être fourni si le serveur d'envoi réclame une authentification par
+     mot de passe. Il peut être indiqué dans la chaîne
+     <code class="varname">primary_conninfo</code> ou dans un fichier
+     <code class="filename">~/.pgpass</code> sur le serveur standby (utiliser
+     <code class="literal">replication</code> comme nom de base). N'indiquez pas de nom
+     de base dans la chaîne <code class="varname">primary_conninfo</code>.
+    </p><p>
+     Ce paramètre peut seulement être configuré dans le fichier
+     <code class="filename">postgresql.conf</code> ou sur la ligne de commande du
+     serveur. Si ce paramètre est modifié alors que le processus walreceiver
+     est en cours d'exécution, le processus reçoit une demandé d'arrêt et sera
+     redémarré avec la nouvelle configuration (sauf si
+     <code class="varname">primary_conninfo</code> est une chaîne vide). Il n'a pas
+     d'effet si le serveur n'est pas en mode standby.
+    </p></dd><dt id="GUC-PRIMARY-SLOT-NAME"><span class="term"><code class="varname">primary_slot_name</code> (<code class="type">string</code>)
+    <a id="id-1.6.7.9.5.3.2.1.3" class="indexterm"></a>
+   </span></dt><dd><p>
+     Indique en option un slot de réplication existant à utiliser lors de la
+     connexion au serveur d'envoi via la réplication en flux pour contrôler la
+     suppression des journaux du serveur d'envoi (voir <a class="xref" href="warm-standby.html#STREAMING-REPLICATION-SLOTS" title="27.2.6. Slots de réplication">Section 27.2.6</a>). Ce paramètre peut seulement
+     être configuré dans le fichier <code class="filename">postgresql.conf</code> ou
+     sur la ligne de commande du serveur. Si ce paramètre est modifié alors
+     que le processus walreceiver est en cours d'exécution, le processus
+     reçoit une demandé d'arrêt et sera redémarré avec la nouvelle
+     configuration (sauf si <code class="varname">primary_conninfo</code> est une chaîne
+     vide). Il n'a pas d'effet si <code class="varname">primary_conninfo</code> n'est
+     pas configuré ou si le serveur n'est pas en mode standby.
+    </p></dd><dt id="GUC-PROMOTE-TRIGGER-FILE"><span class="term"><code class="varname">promote_trigger_file</code> (<code class="type">string</code>)
+    <a id="id-1.6.7.9.5.3.3.1.3" class="indexterm"></a>
+   </span></dt><dd><p>
+     Indique un fichier trigger dont la présence termine la restauration sur
+     le serveur secondaire. Même si cette valeur n'est pas configurée, vous
+     pouvez toujours promouvoir le standby en utilisant <code class="command">pg_ctl
+      promote</code> ou en appelant <code class="function">pg_promote()</code>. Ce
+     paramètre peut seulement être configuré dans le fichier
+     <code class="filename">postgresql.conf</code> ou sur la ligne de commande du
+     serveur.
+    </p></dd><dt id="GUC-HOT-STANDBY"><span class="term"><code class="varname">hot_standby</code> (<code class="type">boolean</code>)</span></dt><dd><a id="id-1.6.7.9.5.3.4.2.1" class="indexterm"></a><p>
+     Indique si vous pouvez vous connecter et exécuter des requêtes lors de
+     la restauration, comme indiqué dans <a class="xref" href="hot-standby.html" title="27.4. Hot Standby">Section 27.4</a>.
+     Activé par défaut. Ce paramètre peut seulement être configuré au
+     lancement du serveur. Il a un effet seulement lors de la restauration
+     des archives ou en mode serveur en attente.
+    </p></dd><dt id="GUC-MAX-STANDBY-ARCHIVE-DELAY"><span class="term"><code class="varname">max_standby_archive_delay</code> (<code class="type">integer</code>)</span></dt><dd><a id="id-1.6.7.9.5.3.5.2.1" class="indexterm"></a><p>
+     Quand le Hot Standby est activé, ce paramètre détermine le temps
+     maximum d'attente que le serveur secondaire doit observer avant d'annuler
+     les requêtes en lecture qui entreraient en conflit avec des
+     enregistrements des journaux de transactions à appliquer, comme c'est
+     décrit dans <a class="xref" href="hot-standby.html#HOT-STANDBY-CONFLICT" title="27.4.2. Gestion des conflits avec les requêtes">Section 27.4.2</a>.
+     <code class="varname">max_standby_archive_delay</code> est utilisé quand les
+     données de journaux de transactions sont lues à partir des archives
+     de journaux de transactions (et du coup accuse un certain retard par
+     rapport au serveur primaire). Si cette valeur est indiquée sans unité, elle
+     est comprise comme un nombre de millisecondes. La valeur par défaut est de 30 secondes.
+     L'unité est la milliseconde si cette dernière n'est pas spécifiée.
+     Une valeur de -1 autorise le serveur en attente à attendre indéfiniment
+     la fin d'exécution des requêtes en conflit. Ce paramètre peut seulement
+     être configuré dans le fichier <code class="filename">postgresql.conf</code>
+     ou sur la ligne de commande du serveur.
+    </p><p>
+     Notez que <code class="varname">max_standby_archive_delay</code> ne correspond
+     pas au temps d'exécution maximum d'une requête avant son
+     annulation ; il s'agit plutôt du temps maximum autorisé pour
+     enregistrer les données d'un journal de transactions. Donc, si une
+     requête a occasionné un délai significatif au début du traitement d'un
+     journal de transactions, les requêtes suivantes auront un délai
+     beaucoup moins important.
+    </p></dd><dt id="GUC-MAX-STANDBY-STREAMING-DELAY"><span class="term"><code class="varname">max_standby_streaming_delay</code> (<code class="type">integer</code>)</span></dt><dd><a id="id-1.6.7.9.5.3.6.2.1" class="indexterm"></a><p>
+     Quand Hot Standby est activé, ce paramètre détermine le délai maximum
+     d'attente que le serveur secondaire doit observer avant d'annuler les
+     requêtes en lecture qui entreraient en conflit avec les enregistrements
+     de transactions à appliquer, comme c'est décrit dans <a class="xref" href="hot-standby.html#HOT-STANDBY-CONFLICT" title="27.4.2. Gestion des conflits avec les requêtes">Section 27.4.2</a>.
+     <code class="varname">max_standby_streaming_delay</code> est utilisé quand les
+     données des journaux de données sont reçues via la connexion de la
+     réplication en flux. Si cette valeur est indiquée sans unité, elle
+     est comprise comme un nombre de millisecondes. La valeur par défaut est de 30 secondes.
+     L'unité est la milliseconde si cette dernière n'est pas spécifiée.
+     Une valeur de -1 autorise le serveur en attente à attendre indéfiniment
+     la fin d'exécution des requêtes en conflit. Ce paramètre peut seulement
+     être configuré dans le fichier <code class="filename">postgresql.conf</code>
+     ou sur la ligne de commande du serveur.
+    </p><p>
+     Notez que <code class="varname">max_standby_streaming_delay</code> ne correspond
+     pas au temps d'exécution maximum d'une requête avant son
+     annulation ; il s'agit plutôt du temps maximum autorisé pour
+     enregistrer les données d'un journal de transactions une fois qu'elles
+     ont été récupérées du serveur primaire. Donc, si une requête a
+     occasionné un délai significatif au début du traitement d'un journal
+     de transactions, les requêtes suivantes auront un délai beaucoup moins
+     important.
+    </p></dd><dt id="GUC-WAL-RECEIVER-CREATE-TEMP-SLOT"><span class="term"><code class="varname">wal_receiver_create_temp_slot</code> (<code class="type">boolean</code>)
+    <a id="id-1.6.7.9.5.3.7.1.3" class="indexterm"></a>
+   </span></dt><dd><p>
+     Indique si le processus walreceiver doit créer un slot de réplication
+     temporaire sur l'instance distante lorsqu'aucun slot de réplication
+     permanent n'a été configuré (en utilisant <a class="xref" href="runtime-config-replication.html#GUC-PRIMARY-SLOT-NAME">primary_slot_name</a>). La valeur par défaut est off. Ce
+     paramètre peut seulement être configuré dans le fichier
+     <code class="filename">postgresql.conf</code> ou sur la ligne de commande du
+     serveur. Si ce paramètre est modifié alors que le processus walreceiver
+     est en cours d'exécution, alors ce processus reçoit un signal pour
+     s'arrêter et utilisera le nouveau paramètre à son redémarrage.
+    </p></dd><dt id="GUC-WAL-RECEIVER-STATUS-INTERVAL"><span class="term"><code class="varname">wal_receiver_status_interval</code> (<code class="type">integer</code>)</span></dt><dd><a id="id-1.6.7.9.5.3.8.2.1" class="indexterm"></a><p>
+     Indique la fréquence minimale pour que le processus de réception
+     (walreceiver) sur le serveur de standby envoie des informations sur la
+     progression de la réplication au serveur en envoi, où elles sont
+     disponibles en utilisant la vue <a class="link" href="monitoring-stats.html#MONITORING-PG-STAT-REPLICATION-VIEW" title="28.2.4. pg_stat_replication">
+     <code class="structname">pg_stat_replication</code></a>. Le serveur en
+     standby renvoie la dernière position écrite dans le journal de
+     transactions, la dernière position vidée sur disque du journal de
+     transactions, et la dernière position rejouée. La valeur de ce paramètre
+     est la durée maximale entre les rapports. Les mises à jour sont envoyées
+     à chaque fois que les positions d'écriture ou de vidage ont changées et
+     aussi fréquemment que l'indique ce paramètre s'il est configuré à une
+     valeur autre que zéro. Il existe aussi des cas ou les mises à jour sont
+     envoyées en ignorant ce paramètre. Par exemple, lorsque le traitement du
+     WAL courant se termine ou lorsque <code class="varname">synchronous_commit</code>
+     est configuré à <code class="literal">remote_apply</code>. Du coup, la position de
+     rejeu pourrait avoir un certain retard par rapport à la vraie position.
+     Si cette valeur est indiquée sans unité, elle est considérée en
+     secondes. La valeur par défaut est de 10 secondes. Ce paramètre peut
+     seulement être configuré dans le fichier
+     <code class="filename">postgresql.conf</code> ou sur la ligne de commande du
+     serveur.
+    </p></dd><dt id="GUC-HOT-STANDBY-FEEDBACK"><span class="term"><code class="varname">hot_standby_feedback</code> (<code class="type">boolean</code>)</span></dt><dd><a id="id-1.6.7.9.5.3.9.2.1" class="indexterm"></a><p>
+     Spécifie si un serveur en Hot Standby enverra des informations
+     au serveur en envoi sur les requêtes en cours d'exécution sur
+     le serveur en standby. Ce paramètre peut être utilisé pour
+     éliminer les annulations de requêtes nécessaires au nettoyage des
+     enregistrements. Par contre, il peut causer une fragmentation
+     plus importante sur le serveur principal pour certaines charges.
+     Les messages d'informations ne seront pas envoyés plus fréquemment
+     qu'une fois par <code class="varname">wal_receiver_status_interval</code>.
+     La valeur par défaut est <code class="literal">off</code>. Ce paramètre
+     peut seulement être configuré dans le fichier
+     <code class="filename">postgresql.conf</code> ou sur la ligne de commande
+     du serveur.
+    </p><p>
+     Si la réplication en cascade est utilisée, les informations sont passées
+     à l'émetteur jusqu'à arriver au serveur primaire. Les serveurs en
+     standby ne font aucun usage des informations qu'ils reçoivent, en dehors
+     de les envoyer à leur émetteur des données de réplication.
+    </p><p>
+     Ce paramètre ne surcharge pas le comportement de
+     <code class="varname">old_snapshot_threshold</code> sur le primaire ; une
+     image de la base sur le standby qui dépasse la limite d'âge du primaire
+     peut devenir invalide, résultant en une annulation des transactions sur
+     le standby. Ceci a pour explication que
+     <code class="varname">old_snapshot_threshold</code> a pour but de fournir une
+     limite absolue sur la durée où des lignes mortes peuvent contribuer à la
+     fragmentation, qui, dans le cas contraire, pourrait être transgressé à
+     cause de la configuration du standby.
+    </p></dd><dt id="GUC-WAL-RECEIVER-TIMEOUT"><span class="term"><code class="varname">wal_receiver_timeout</code> (<code class="type">integer</code>)</span></dt><dd><a id="id-1.6.7.9.5.3.10.2.1" class="indexterm"></a><p>
+     Termine les connexions de réplication qui sont inactives pour plus
+     longtemps que cette durée. Ceci est utile pour que le serveur de
+     réception détecte le crash d'un serveur primaire ou une perte réseau. Si
+     cette valeur est spécifiée sans unité, elle est comprise comme un nombre
+     de millisecondes. La valeur par défaut est de 60 secondes. À zéro, le
+     mécanisme est désactivé. Ce paramètre peut seulement être configuré dans
+     le fichier <code class="filename">postgresql.conf</code> ou en ligne de commande.
+    </p></dd><dt id="GUC-WAL-RETRIEVE-RETRY-INTERVAL"><span class="term"><code class="varname">wal_retrieve_retry_interval</code> (<code class="type">integer</code>)
+    <a id="id-1.6.7.9.5.3.11.1.3" class="indexterm"></a>
+   </span></dt><dd><p>
+     Indique combien de temps le serveur standby doit attendre lorsque les
+     données des WAL ne sont pas disponibles auprès des sources habituelles
+     (réplication en continu, localement à partir de
+     <code class="filename">pg_wal</code> ou de l'archivage des WAL) avant d'essayer à
+     nouveau de récupérer les WAL. Si cette valeur est spécifiée sans unité,
+     elle est comprise comme un nombre de millisecondes. La valeur par défaut
+     est de 5 secondes. Ce paramètre peut seulement être configuré dans le
+     fichier <code class="filename">postgresql.conf</code> ou sur la ligne de commande
+     du serveur.
+    </p><p>
+     Ce paramètre est utile dans les configurations où un nœud en
+     cours de restauration a besoin de contrôler le temps à attendre
+     pour la disponibilité de nouveaux WAL. Par exemple, en mode
+     restauration à partir des archives, il est possible d'avoir une
+     restauration plus réactive dans la détection d'un nouveau fichier
+     WAL en réduisant la valeur de ce paramètre. Sur un système avec
+     une génération faible de WAL, l'augmenter réduit le nombre de
+     requêtes nécessaires pour accèder aux WAL archivés, quelque
+     chose utile par exemple dans les environnements cloud où le nombre
+     de fois où l'infrastructure est accédée est pris en compte.
+    </p></dd><dt id="GUC-RECOVERY-MIN-APPLY-DELAY"><span class="term"><code class="varname">recovery_min_apply_delay</code> (<code class="type">integer</code>)
+    <a id="id-1.6.7.9.5.3.12.1.3" class="indexterm"></a>
+   </span></dt><dd><p>
+     Par défaut, un serveur standby restaure les enregistrements des WAL du
+     serveur d'envoi dès que possible. Il peut être utile d'avoir une copie
+     qui appliquer les données de réplication avec un délai spécifié pour
+     prévenir en cas de perte de données. Ce paramètre vous permet de
+     repousser l'application de la restauration sur une période de temps
+     fixée. Par exemple, si vous configurez ce paramètre à
+     <code class="literal">5min</code>, le standby ne rejouera chaque validation de
+     transaction seulement quand l'heure système sur le standby est au moins
+     cinq minutes après l'heure de validation rapportée par le primaire. Si
+     cette valeur est spécifiée sans unité, elle est comprise comme un nombre
+     de millisecondes. La valeur par défaut est zéro, pour ne pas ajouter de
+     délai.
+    </p><p>
+     Il est possible que le délai de réplication entre les serveurs dépasse la
+     valeur de ce paramètre, auquel cas aucun délai n'est ajouté. Notez que le
+     délai est calculé entre l'horodatage du WAL écrit sur le primaire et
+     l'heure système actuel sur le secondaire. Les délais dans le transfert, à
+     cause d'un retard réseau ou de configuration de réplication en cascade,
+     pourraient réduire le temps d'attente de façon importante. Si les
+     horloges systèmes du primaire et du secondaire ne sont pas synchronisées,
+     ceci pourrait amener la restauration à appliquer des enregistrements plus
+     rapidement que souhaité. Ceci n'est pas un problème important parce que
+     la configuration intéressante de ce paramètre est bien plus importante
+     que les déviations habituelles d'horloge entre serveurs.
+    </p><p>
+     Le délai n'est appliqué que sur les enregistrements WAL des validations
+     de transaction. Les autres enregistrements sont rejoués aussi rapidement
+     que possible, ce qui n'est pas un problème vu que les règles de
+     visibilité avec MVCC nous assurent que les effets ne sont pas visibles
+     tant que l'enregistrement de validation correspondant n'est pas appliqué.
+    </p><p>
+     Le délai survient une fois que la base de données en restauration a
+     atteint un point de cohérence, et jusqu'à ce que le standby soit promu.
+     Après cela, le standby arrêtera toute restauration et sans délai.
+    </p><p>
+     Les enregistrements des journaux de transactions sont conservés sur le
+     serveur secondaire jusqu'à ce qu'ils soient prêts à être appliqués.  De ce
+     fait, des délais plus importants peuvent résulter en une accumulation plus
+     importante de journaux de transactions, augmentant ainsi les besoins en
+     espace disque du répertoire <code class="filename">pg_wal</code> sur le secondaire.
+    </p><p>
+     Ce paramètre vise les déploiements de réplication par flux. Néanmoins,
+     la configuration de ce paramètre sera honorée dans tous les cas,
+     sauf dans le cas de la restauration après un crash.
+     <code class="varname">hot_standby_feedback</code> se verra imposé le délai, ce qui
+     peut amener de la fragmentation sur le serveur primaire. N'activez les
+     deux qu'avec précaution.
+
+     </p><div class="warning"><h3 class="title">Avertissement</h3><p>
+       La réplication synchrone est affectée par ce paramétrage quand
+       <code class="varname">synchronous_commit</code> est configuré à
+       <code class="literal">remote_apply</code> ; chaque <code class="literal">COMMIT</code>
+       aura besoin d'attendre son application.
+      </p></div><p>
+    </p><p>
+     Ce paramètre peut seulement être configuré dans le fichier
+     <code class="filename">postgresql.conf</code> ou sur la ligne de commande du
+     serveur.
+    </p></dd></dl></div></div>
+
+### 20\.6\.4\. Souscripteurs { id="RUNTIME-CONFIG-REPLICATION-SUBSCRIBER" }
+
+<div class="pgContent"><p>
+  Ces réglages contrôlent le comportement d'un souscripteur de réplication
+  logique.  Leurs valeurs sur le serveur publiant les données est sans
+  importance.
+ </p><p>
+  Veuillez noter que les paramètres de configuration
+  <code class="varname">wal_receiver_timeout</code>,
+  <code class="varname">wal_receiver_status_interval</code> et
+  <code class="varname">wal_retrieve_retry_interval</code> affectent également les
+  workers de réplication logique.
+ </p><div class="variablelist"><dl class="variablelist"><dt id="GUC-MAX-LOGICAL-REPLICATION-WORKERS"><span class="term"><code class="varname">max_logical_replication_workers</code> (<code class="type">integer</code>)
+    <a id="id-1.6.7.9.6.4.1.1.3" class="indexterm"></a>
+   </span></dt><dd><p>
+     Spécifie le nombre maximal de workers de réplication logique.  Cela
+     inclue à la fois les workers ainsi que les workers de synchronisation
+     de table.
+    </p><p>
+     Les workers de réplication logique sont pris de la réserve définie par
+     <code class="varname">max_worker_processes</code>.
+    </p><p>
+     La valeur par défaut est 4. Ce paramètre peut seulement être configuré au
+     démarrage du serveur.
+    </p></dd><dt id="GUC-MAX-SYNC-WORKERS-PER-SUBSCRIPTION"><span class="term"><code class="varname">max_sync_workers_per_subscription</code> (<code class="type">integer</code>)
+    <a id="id-1.6.7.9.6.4.2.1.3" class="indexterm"></a>
+   </span></dt><dd><p>
+     Le nombre maximal de workers de synchronisation par souscription.  Ce
+     paramètre contrôle la quantité de parallélisme pour la copie initiale
+     de données durant l'initialisation de la souscription ou quand de
+     nouvelles tables sont ajoutées.
+    </p><p>
+     Pour le moment, il ne peut y avoir qu'un seul worker de synchronisation
+     par table.
+    </p><p>
+     Les workers de synchronisation sont pris de la réserve définie par
+     <code class="varname">max_logical_replication_workers</code>.
+    </p><p>
+     La valeur par défaut est 2. Ce paramètre peut seulement être configuré
+     dans le fichier <code class="filename">postgresql.conf</code> ou sur la ligne
+     de commande du serveur.
+    </p></dd></dl></div></div>

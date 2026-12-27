@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>F.11. cube -- un type de données cube multidimensionnel</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="citext.html" title="F.10. citext -- un type chaîne de caractères insensible à la casse" /><link rel="next" href="dblink.html" title="F.12. dblink -- se connecter à d'autres bases de données PostgreSQL" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">cube  --  un type de données cube multidimensionnel</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="citext.html" title="F.10. citext  --  un type chaîne de caractères insensible à la casse">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="dblink.html" title="F.12. dblink  --  se connecter à d'autres bases de données PostgreSQL">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.10. citext  --  un type chaîne de caractères insensible à la casse </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.12. dblink  --  se connecter à d'autres bases de données PostgreSQL</td></tr></table></div><div class="sect1" id="CUBE"><div class="titlepage"><div><div><h2 class="title" style="clear: both">F.11. cube  --  un type de données cube multidimensionnel <a href="#CUBE" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="cube.html#CUBE-SYNTAX">F.11.1. Syntaxe</a></span></dt><dt><span class="sect2"><a href="cube.html#CUBE-PRECISION">F.11.2. Précision</a></span></dt><dt><span class="sect2"><a href="cube.html#CUBE-USAGE">F.11.3. Utilisation</a></span></dt><dt><span class="sect2"><a href="cube.html#CUBE-DEFAULTS">F.11.4. Par défaut</a></span></dt><dt><span class="sect2"><a href="cube.html#CUBE-NOTES">F.11.5. Notes</a></span></dt><dt><span class="sect2"><a href="cube.html#CUBE-CREDITS">F.11.6. Crédits</a></span></dt></dl></div><a id="id-1.11.7.22.2" class="indexterm"></a><p>
+---
+title: "F.11. cube -- un type de données cube multidimensionnel"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">cube  --  un type de données cube multidimensionnel</span><div class="supported-versions">Supported Versions: <a href="../18/cube.html">18</a> / <a href="../17/cube.html">17</a> / <strong>16</strong> / <a href="../15/cube.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="citext.html" title="F.10. citext  --  un type chaîne de caractères insensible à la casse">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="dblink.html" title="F.12. dblink  --  se connecter à d'autres bases de données PostgreSQL">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.10. citext  --  un type chaîne de caractères insensible à la casse </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.12. dblink  --  se connecter à d'autres bases de données PostgreSQL</td></tr></table></div></div>
+
+## F\.11\. cube \-\- un type de données cube multidimensionnel { id="CUBE" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="cube.html#CUBE-SYNTAX">F.11.1. Syntaxe</a></span></dt><dt><span class="sect2"><a href="cube.html#CUBE-PRECISION">F.11.2. Précision</a></span></dt><dt><span class="sect2"><a href="cube.html#CUBE-USAGE">F.11.3. Utilisation</a></span></dt><dt><span class="sect2"><a href="cube.html#CUBE-DEFAULTS">F.11.4. Par défaut</a></span></dt><dt><span class="sect2"><a href="cube.html#CUBE-NOTES">F.11.5. Notes</a></span></dt><dt><span class="sect2"><a href="cube.html#CUBE-CREDITS">F.11.6. Crédits</a></span></dt></dl></div><a id="id-1.11.7.22.2" class="indexterm"></a><p>
   Ce module code le type de données <code class="type">cube</code> pour
   représenter des cubes à plusieurs dimensions.
  </p><p>
@@ -7,7 +14,11 @@
   peut être installé par des utilisateurs simples (sans attribut
   <code class="literal">SUPERUSER</code>) et qui ont l'attribut <code class="literal">CREATE</code>
   sur la base de données courante.
- </p><div class="sect2" id="CUBE-SYNTAX"><div class="titlepage"><div><div><h3 class="title">F.11.1. Syntaxe <a href="#CUBE-SYNTAX" class="id_link">#</a></h3></div></div></div><p>
+ </p></div>
+
+### F\.11\.1\. Syntaxe { id="CUBE-SYNTAX" }
+
+<div class="pgContent"><p>
    <a class="xref" href="cube.html#CUBE-REPR-TABLE" title="Tableau F.2. Représentations externes d'un cube">Tableau F.2</a> affiche les représentations externes
    valides pour le type <code class="type">cube</code>. <em class="replaceable"><code>x</code></em>,
    <em class="replaceable"><code>y</code></em>, etc. dénotent des nombres flottants.
@@ -31,11 +42,19 @@
    <code class="literal">[(<em class="replaceable"><code>x</code></em>),(<em class="replaceable"><code>y</code></em>)]</code>
    est donc identique à
    <code class="literal">[ ( <em class="replaceable"><code>x</code></em> ), ( <em class="replaceable"><code>y</code></em> ) ]</code>.
-  </p></div><div class="sect2" id="CUBE-PRECISION"><div class="titlepage"><div><div><h3 class="title">F.11.2. Précision <a href="#CUBE-PRECISION" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### F\.11\.2\. Précision { id="CUBE-PRECISION" }
+
+<div class="pgContent"><p>
    Les valeurs sont enregistrées en interne sous la forme de nombres en
    virgule flottante. Cela signifie que les nombres avec plus de 16 chiffres
    significatifs sont tronqués.
-  </p></div><div class="sect2" id="CUBE-USAGE"><div class="titlepage"><div><div><h3 class="title">F.11.3. Utilisation <a href="#CUBE-USAGE" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### F\.11\.3\. Utilisation { id="CUBE-USAGE" }
+
+<div class="pgContent"><p>
    <a class="xref" href="cube.html#CUBE-OPERATORS-TABLE" title="Tableau F.3. Opérateurs pour cube">Tableau F.3</a> affiche les opérateurs spécialisés
    fournis par le type <code class="type">cube</code>.
   </p><div class="table" id="CUBE-OPERATORS-TABLE"><p class="title"><strong>Tableau F.3. Opérateurs pour cube</strong></p><div class="table-contents"><table class="table" summary="Opérateurs pour cube" border="1"><colgroup><col /></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
@@ -337,7 +356,11 @@ SELECT c FROM test ORDER BY c ~&gt; 3 DESC LIMIT 5;
        <p>
         <code class="literal">cube_enlarge('(1,2),(3,4)', 0.5, 3)</code>
         → <code class="returnvalue">(0.5, 1.5, -0.5),(3.5, 4.5, 0.5)</code>
-       </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="CUBE-DEFAULTS"><div class="titlepage"><div><div><h3 class="title">F.11.4. Par défaut <a href="#CUBE-DEFAULTS" class="id_link">#</a></h3></div></div></div><p>
+       </p></td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### F\.11\.4\. Par défaut { id="CUBE-DEFAULTS" }
+
+<div class="pgContent"><p>
    Cette union :
   </p><pre class="programlisting">
 select cube_union('(0,5,2),(2,3,1)', '0');
@@ -372,13 +395,21 @@ cube_contains
 --------------
 t
 (1 row)
-  </pre></div><div class="sect2" id="CUBE-NOTES"><div class="titlepage"><div><div><h3 class="title">F.11.5. Notes <a href="#CUBE-NOTES" class="id_link">#</a></h3></div></div></div><p>
+  </pre></div>
+
+### F\.11\.5\. Notes { id="CUBE-NOTES" }
+
+<div class="pgContent"><p>
    Pour des exemples d'utilisation, voir les tests de régression
    <code class="filename">sql/cube.sql</code>.
   </p><p>
    Pour éviter toute mauvaise utilisation, le nombre de dimensions des cubes
    est limité à 100. Cela se configure dans <code class="filename">cubedata.h</code>.
-  </p></div><div class="sect2" id="CUBE-CREDITS"><div class="titlepage"><div><div><h3 class="title">F.11.6. Crédits <a href="#CUBE-CREDITS" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### F\.11\.6\. Crédits { id="CUBE-CREDITS" }
+
+<div class="pgContent"><p>
    Auteur d'origine : Gene Selkov, Jr. <code class="email">&lt;<a class="email" href="mailto:selkovjr@mcs.anl.gov">selkovjr@mcs.anl.gov</a>&gt;</code>,
    Mathematics and Computer Science Division, Argonne National Laboratory.
   </p><p>
@@ -402,4 +433,4 @@ t
    l'ajout de <code class="literal">cube(float8[], float8[])</code> et le nettoyage du code pour
    utiliser le protocole d'appel V1 à la place de la forme V0 maintenant
    obsolète.
-  </p></div></div></div></body></html>
+  </p></div>

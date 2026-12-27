@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>56.1. Formatage</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="source.html" title="Chapitre 56. Conventions de codage pour PostgreSQL" /><link rel="next" href="error-message-reporting.html" title="56.2. Reporter les erreurs dans le serveur" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="source.html">Conventions de codage pour PostgreSQL</a></span> » <span class="breadcrumb-node">Formatage</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="source.html" title="Chapitre 56. Conventions de codage pour PostgreSQL">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="source.html" title="Chapitre 56. Conventions de codage pour PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="error-message-reporting.html" title="56.2. Reporter les erreurs dans le serveur">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 56. Conventions de codage pour PostgreSQL </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 56.2. Reporter les erreurs dans le serveur</td></tr></table></div><div class="sect1" id="SOURCE-FORMAT"><div class="titlepage"><div><div><h2 class="title" style="clear: both">56.1. Formatage <a href="#SOURCE-FORMAT" class="id_link">#</a></h2></div></div></div><p>
+---
+title: "56.1. Formatage"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="source.html">Conventions de codage pour PostgreSQL</a></span> » <span class="breadcrumb-node">Formatage</span><div class="supported-versions">Supported Versions: <a href="../18/source-format.html">18</a> / <a href="../17/source-format.html">17</a> / <strong>16</strong> / <a href="../15/source-format.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="source.html" title="Chapitre 56. Conventions de codage pour PostgreSQL">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="source.html" title="Chapitre 56. Conventions de codage pour PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="error-message-reporting.html" title="56.2. Reporter les erreurs dans le serveur">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 56. Conventions de codage pour PostgreSQL </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 56.2. Reporter les erreurs dans le serveur</td></tr></table></div></div>
+
+## 56\.1\. Formatage { id="SOURCE-FORMAT" }
+
+<div class="pgContent"><p>
    Le formatage du code source utilise un espacement de quatre colonnes
    pour les tabulations, avec préservation de celles-ci
    (c'est-à-dire que les tabulations ne sont pas converties en
@@ -66,4 +73,4 @@
 less -x4
    </pre><p>
    pour qu'ils affichent correctement les tabulations.
-  </p></div></div></body></html>
+  </p></div>

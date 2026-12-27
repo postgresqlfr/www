@@ -1,8 +1,23 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>pg_restore</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="app-pgrecvlogical.html" title="pg_recvlogical" /><link rel="next" href="app-pgverifybackup.html" title="pg_verifybackup" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="reference-client.html">Applications client de PostgreSQL</a></span> » <span class="breadcrumb-node"><span class="application">pg_restore</span></span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="app-pgrecvlogical.html" title="pg_recvlogical">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="reference-client.html" title="Applications client de PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="app-pgverifybackup.html" title="pg_verifybackup">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top"><span class="application">pg_recvlogical</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> <span class="application">pg_verifybackup</span></td></tr></table></div><div class="refentry" id="APP-PGRESTORE"><div class="titlepage"></div><a id="id-1.9.4.18.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle"><span class="application">pg_restore</span></span></h2><p>pg_restore — 
+---
+title: "pg_restore"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="reference-client.html">Applications client de PostgreSQL</a></span> » <span class="breadcrumb-node"><span class="application">pg_restore</span></span><div class="supported-versions">Supported Versions: <a href="../18/app-pgrestore.html">18</a> / <a href="../17/app-pgrestore.html">17</a> / <strong>16</strong> / <a href="../15/app-pgrestore.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="app-pgrecvlogical.html" title="pg_recvlogical">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="reference-client.html" title="Applications client de PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="app-pgverifybackup.html" title="pg_verifybackup">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top"><span class="application">pg_recvlogical</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> <span class="application">pg_verifybackup</span></td></tr></table></div><a id="APP-PGRESTORE"></a><div class="titlepage"></div><a id="id-1.9.4.18.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle"><span class="application">pg\_restore</span></span>
+
+<div class="pgContent"><p>pg_restore — 
    restaure une base de données <span class="productname">PostgreSQL</span> à partir
    d'un fichier d'archive créé par <span class="application">pg_dump</span>
-  </p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p id="id-1.9.4.18.4.1"><code class="command">pg_restore</code> [<em class="replaceable"><code>option_connexion</code></em>...] [<em class="replaceable"><code>option</code></em>...] [<em class="replaceable"><code>nom_fichier</code></em>]</p></div></div><div class="refsect1" id="APP-PGRESTORE-DESCRIPTION"><h2>Description</h2><p>
+  </p></div>
+
+## Synopsis
+
+<div class="pgContent"><div class="cmdsynopsis"><p id="id-1.9.4.18.4.1"><code class="command">pg_restore</code> [<em class="replaceable"><code>option_connexion</code></em>...] [<em class="replaceable"><code>option</code></em>...] [<em class="replaceable"><code>nom_fichier</code></em>]</p></div></div>
+
+## Description { id="APP-PGRESTORE-DESCRIPTION" }
+
+<div class="pgContent"><p>
    <span class="application">pg_restore</span> est un outil pour restaurer une base
    de données <span class="productname">PostgreSQL</span> à partir d'une archive
    créée par <a class="xref" href="app-pgdump.html" title="pg_dump"><span class="refentrytitle"><span class="application">pg_dump</span></span></a> dans un des formats non textuel. Il
@@ -39,7 +54,11 @@
     <code class="option">--file</code> de <span class="application">pg_restore</span>. Notez que
     le client exécutant la sauvegarde et la restauration n'a pas besoin de
     faire confiance aux superutilisateurs source et destination.
-   </p></div></div><div class="refsect1" id="APP-PGRESTORE-OPTIONS"><h2>Options</h2><p>
+   </p></div></div>
+
+## Options { id="APP-PGRESTORE-OPTIONS" }
+
+<div class="pgContent"><p>
    <span class="application">pg_restore</span> accepte les arguments suivants en
    ligne de commande.
 
@@ -415,7 +434,11 @@
        utilisent cette option pour permettre aux restaurations de se faire
        sans violer cette règle.
       </p></dd></dl></div><p>
-  </p></div><div class="refsect1" id="id-1.9.4.18.7"><h2>Environnement</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="envar">PGHOST</code><br /></span><span class="term"><code class="envar">PGOPTIONS</code><br /></span><span class="term"><code class="envar">PGPORT</code><br /></span><span class="term"><code class="envar">PGUSER</code></span></dt><dd><p>
+  </p></div>
+
+## Environnement { id="id-1.9.4.18.7" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="envar">PGHOST</code><br /></span><span class="term"><code class="envar">PGOPTIONS</code><br /></span><span class="term"><code class="envar">PGPORT</code><br /></span><span class="term"><code class="envar">PGUSER</code></span></dt><dd><p>
       Paramètres de connexion par défaut
      </p></dd><dt><span class="term"><code class="envar">PG_COLOR</code></span></dt><dd><p>
       Indique s'il faut utiliser les couleurs dans les messages de diagnostic.
@@ -428,7 +451,11 @@
    <span class="application">libpq</span> (voir <a class="xref" href="libpq-envars.html" title="34.15. Variables d'environnement">Section 34.15</a>).
    Néanmoins, il ne lit pas la variable <code class="envar">PGDATABASE</code> quand le nom
    d'une base n'est pas fournie.
-  </p></div><div class="refsect1" id="APP-PGRESTORE-DIAGNOSTICS"><h2>Diagnostics</h2><p>
+  </p></div>
+
+## Diagnostics { id="APP-PGRESTORE-DIAGNOSTICS" }
+
+<div class="pgContent"><p>
    Quand une connexion directe à la base de données est spécifiée avec
    l'option <code class="option">-d</code>, <span class="application">pg_restore</span> exécute
    en interne des instructions <acronym class="acronym">SQL</acronym>. Si vous avez des
@@ -438,7 +465,11 @@
    De plus, tout paramètre de connexion par défaut et toute variable
    d'environnement utilisé par la bibliothèque
    <span class="application">libpq</span> s'appliqueront.
-  </p></div><div class="refsect1" id="APP-PGRESTORE-NOTES"><h2>Notes</h2><p>
+  </p></div>
+
+## Notes { id="APP-PGRESTORE-NOTES" }
+
+<div class="pgContent"><p>
    Si votre installation dispose d'ajouts locaux à la base de données
    <code class="literal">template1</code>, faites attention à charger la sortie de
    <span class="application">pg_restore</span> dans une base de données réellement
@@ -476,7 +507,11 @@
    <code class="command">ANALYZE</code> sur chaque table restaurée de façon à ce que
    l'optimiseur dispose de statistiques utiles. Voir <a class="xref" href="routine-vacuuming.html#VACUUM-FOR-STATISTICS" title="25.1.3. Maintenir les statistiques de l'optimiseur">Section 25.1.3</a> et <a class="xref" href="routine-vacuuming.html#AUTOVACUUM" title="25.1.6. Le démon auto-vacuum">Section 25.1.6</a> pour
    plus d'informations.
-  </p></div><div class="refsect1" id="APP-PGRESTORE-EXAMPLES"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="APP-PGRESTORE-EXAMPLES" }
+
+<div class="pgContent"><p>
    Supposons que nous avons sauvegardé une base nommée
    <code class="literal">ma_base</code> dans un fichier de sauvegarde au format
    personnalisé :
@@ -555,4 +590,8 @@
    restaure que les éléments 10 et 6 dans cet ordre :
    </p><pre class="screen"><code class="prompt">$</code> <strong class="userinput"><code>pg_restore -L mabase.liste mabase.fichier</code></strong>
    </pre><p>
-  </p></div><div class="refsect1" id="id-1.9.4.18.11"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="app-pgdump.html" title="pg_dump"><span class="refentrytitle"><span class="application">pg_dump</span></span></a>, <a class="xref" href="app-pg-dumpall.html" title="pg_dumpall"><span class="refentrytitle"><span class="application">pg_dumpall</span></span></a>, <a class="xref" href="app-psql.html" title="psql"><span class="refentrytitle" id="APP-PSQL-TITLE"><span class="application">psql</span></span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.4.18.11" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="app-pgdump.html" title="pg_dump"><span class="refentrytitle"><span class="application">pg_dump</span></span></a>, <a class="xref" href="app-pg-dumpall.html" title="pg_dumpall"><span class="refentrytitle"><span class="application">pg_dumpall</span></span></a>, <a class="xref" href="app-psql.html" title="psql"><span class="refentrytitle" id="APP-PSQL-TITLE"><span class="application">psql</span></span></a></span></div>

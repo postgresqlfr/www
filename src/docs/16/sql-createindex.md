@@ -1,12 +1,27 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>CREATE INDEX</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-creategroup.html" title="CREATE GROUP" /><link rel="next" href="sql-createlanguage.html" title="CREATE LANGUAGE" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE INDEX</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-creategroup.html" title="CREATE GROUP">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createlanguage.html" title="CREATE LANGUAGE">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE GROUP </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE LANGUAGE</td></tr></table></div><div class="refentry" id="SQL-CREATEINDEX"><div class="titlepage"></div><a id="id-1.9.3.69.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">CREATE INDEX</span></h2><p>CREATE INDEX — Définir un nouvel index</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">CREATE [ UNIQUE ] INDEX [ CONCURRENTLY ] [ [ IF NOT EXISTS ] <em class="replaceable"><code>nom</code></em> ] ON [ ONLY ] <em class="replaceable"><code>nom_table</code></em> [ USING <em class="replaceable"><code>méthode</code></em> ]
+---
+title: "CREATE INDEX"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE INDEX</span><div class="supported-versions">Supported Versions: <a href="../18/sql-createindex.html">18</a> / <a href="../17/sql-createindex.html">17</a> / <strong>16</strong> / <a href="../15/sql-createindex.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-creategroup.html" title="CREATE GROUP">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createlanguage.html" title="CREATE LANGUAGE">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE GROUP </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE LANGUAGE</td></tr></table></div><a id="SQL-CREATEINDEX"></a><div class="titlepage"></div><a id="id-1.9.3.69.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">CREATE INDEX</span>
+
+<div class="pgContent"><p>CREATE INDEX — Définir un nouvel index</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">CREATE [ UNIQUE ] INDEX [ CONCURRENTLY ] [ [ IF NOT EXISTS ] <em class="replaceable"><code>nom</code></em> ] ON [ ONLY ] <em class="replaceable"><code>nom_table</code></em> [ USING <em class="replaceable"><code>méthode</code></em> ]
     ( { <em class="replaceable"><code>nom_colonne</code></em> | ( <em class="replaceable"><code>expression</code></em> ) } [ COLLATE <em class="replaceable"><code>collation</code></em> ] [ <em class="replaceable"><code>classeop</code></em> [ ( <em class="replaceable"><code>parametre_classeop</code></em> = <em class="replaceable"><code>valeur</code></em> [, ... ] ) ] ] [ ASC | DESC ] [ NULLS { FIRST | LAST } ] [, ...] )
     [ INCLUDE ( <em class="replaceable"><code>nom_colonne</code></em> [, ...] ) ]
     [ NULLS [ NOT ] DISTINCT ]
     [ WITH ( <em class="replaceable"><code>parametre_stockage</code></em> = <em class="replaceable"><code>valeur</code></em> [, ... ] ) ]
     [ TABLESPACE <em class="replaceable"><code>nom_espacelogique</code></em> ]
     [ WHERE <em class="replaceable"><code>prédicat</code></em> ]
-  </pre></div><div class="refsect1" id="id-1.9.3.69.5"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.69.5" }
+
+<div class="pgContent"><p>
    <code class="command">CREATE INDEX</code> construit un index sur le (ou les)
    colonne(s) spécifiée(s) de la relation spécifiée, qui peut être une table ou
    une vue matérialisée. Les index
@@ -57,7 +72,11 @@
    défini. Pour utiliser une fonction utilisateur dans une
    expression d'index ou dans une clause <code class="literal">WHERE</code>, cette fonction
    doit être marquée immutable lors de sa création.
-  </p></div><div class="refsect1" id="id-1.9.3.69.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">UNIQUE</code></span></dt><dd><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.69.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">UNIQUE</code></span></dt><dd><p>
       Le système vérifie la présence de valeurs dupliquées dans la table à la
       création de l'index (si des données existent déjà) et à chaque fois
       qu'une donnée est ajoutée. Les tentatives d'insertion ou de mises à jour
@@ -188,7 +207,11 @@
       est utilisé.
      </p></dd><dt><span class="term"><em class="replaceable"><code>prédicat</code></em></span></dt><dd><p>
       L'expression de la contrainte pour un index partiel.
-     </p></dd></dl></div><div class="refsect2" id="SQL-CREATEINDEX-STORAGE-PARAMETERS"><h3>Paramètres de stockage des index</h3><p>
+     </p></dd></dl></div></div>
+
+### Paramètres de stockage des index { id="SQL-CREATEINDEX-STORAGE-PARAMETERS" }
+
+<div class="pgContent"><p>
     La clause <code class="literal">WITH</code> optionnelle spécifie des
     <em class="firstterm">paramètres de stockage</em> pour l'index. Chaque méthode
     d'indexage peut avoir son propre ensemble de paramètres de stockage. Les
@@ -318,7 +341,11 @@
        est au départ désactivée mais elle est activée une fois que la taille de
        l'index atteint <a class="xref" href="runtime-config-query.html#GUC-EFFECTIVE-CACHE-SIZE">effective_cache_size</a>. La valeur
        par défaut est <code class="literal">AUTO</code>.
-      </p></dd></dl></div></div><div class="refsect2" id="SQL-CREATEINDEX-CONCURRENTLY"><h3>Construire des index en parallèle</h3><a id="id-1.9.3.69.6.4.2" class="indexterm"></a><p>
+      </p></dd></dl></div></div>
+
+### Construire des index en parallèle { id="SQL-CREATEINDEX-CONCURRENTLY" }
+
+<div class="pgContent"><a id="id-1.9.3.69.6.4.2" class="indexterm"></a><p>
     Créer un index peut interférer avec les opérations normales d'une base de
     données. Habituellement, <span class="productname">PostgreSQL</span> verrouille
     la table à indexer pour la protéger des écritures et construit l'index
@@ -417,7 +444,11 @@
     partitionné sans CONCURRENTLY pour réduire le temps où les écritures
     seront bloquées sur la table partitionnée. Dans ce cas, construire l'index
     partitionné est une opération sur les méta-données uniquement.
-   </p></div></div><div class="refsect1" id="id-1.9.3.69.7"><h2>Notes</h2><p>
+   </p></div>
+
+## Notes { id="id-1.9.3.69.7" }
+
+<div class="pgContent"><p>
    <a class="xref" href="indexes.html" title="Chapitre 11. Index">Chapitre 11</a> présente des informations sur le moment où les
    index peuvent être utilisés, quand ils ne le sont pas et dans quelles situations
    particulières ils peuvent être utiles.
@@ -561,7 +592,11 @@
    Chaque processus exécutant un <code class="command">CREATE INDEX</code> indiquera sa
    progression dans la vue
    <code class="structname">pg_stat_progress_create_index</code>. Voir <a class="xref" href="progress-reporting.html#CREATE-INDEX-PROGRESS-REPORTING" title="28.4.4. Rapporter la progression du CREATE INDEX">Section 28.4.4</a> pour les détails.
-  </p></div><div class="refsect1" id="id-1.9.3.69.8"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="id-1.9.3.69.8" }
+
+<div class="pgContent"><p>
    Créer un index B-tree sur la colonne <code class="literal">titre</code> dans la
    table <code class="literal">films</code> :
    </p><pre class="programlisting">CREATE UNIQUE INDEX title_idx ON films (title);
@@ -626,8 +661,16 @@ SELECT * FROM points
    Pour créer un index sans verrouiller les écritures dans la table :
    </p><pre class="programlisting">CREATE INDEX CONCURRENTLY index_quentite_ventes ON table_ventes (quantité);
    </pre><p>
-  </p></div><div class="refsect1" id="id-1.9.3.69.9"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="id-1.9.3.69.9" }
+
+<div class="pgContent"><p>
    <code class="command">CREATE INDEX</code> est une extension du langage
    <span class="productname">PostgreSQL</span>. Les index n'existent pas dans le
    standard SQL.
-  </p></div><div class="refsect1" id="id-1.9.3.69.10"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-alterindex.html" title="ALTER INDEX"><span class="refentrytitle">ALTER INDEX</span></a>, <a class="xref" href="sql-dropindex.html" title="DROP INDEX"><span class="refentrytitle">DROP INDEX</span></a>, <a class="xref" href="sql-reindex.html" title="REINDEX"><span class="refentrytitle">REINDEX</span></a>, <a class="xref" href="progress-reporting.html#CREATE-INDEX-PROGRESS-REPORTING" title="28.4.4. Rapporter la progression du CREATE INDEX">Section 28.4.4</a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.69.10" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-alterindex.html" title="ALTER INDEX"><span class="refentrytitle">ALTER INDEX</span></a>, <a class="xref" href="sql-dropindex.html" title="DROP INDEX"><span class="refentrytitle">DROP INDEX</span></a>, <a class="xref" href="sql-reindex.html" title="REINDEX"><span class="refentrytitle">REINDEX</span></a>, <a class="xref" href="progress-reporting.html#CREATE-INDEX-PROGRESS-REPORTING" title="28.4.4. Rapporter la progression du CREATE INDEX">Section 28.4.4</a></span></div>

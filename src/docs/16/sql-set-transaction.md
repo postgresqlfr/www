@@ -1,6 +1,17 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>SET TRANSACTION</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-set-session-authorization.html" title="SET SESSION AUTHORIZATION" /><link rel="next" href="sql-show.html" title="SHOW" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">SET TRANSACTION</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-set-session-authorization.html" title="SET SESSION AUTHORIZATION">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-show.html" title="SHOW">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">SET SESSION AUTHORIZATION </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> SHOW</td></tr></table></div><div class="refentry" id="SQL-SET-TRANSACTION"><div class="titlepage"></div><a id="id-1.9.3.178.1" class="indexterm"></a><a id="id-1.9.3.178.2" class="indexterm"></a><a id="id-1.9.3.178.3" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">SET TRANSACTION</span></h2><p>SET TRANSACTION — initialise les caractéristiques de la transaction
-   actuelle</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">SET TRANSACTION <em class="replaceable"><code>mode_transaction</code></em> [, ...]
+---
+title: "SET TRANSACTION"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">SET TRANSACTION</span><div class="supported-versions">Supported Versions: <a href="../18/sql-set-transaction.html">18</a> / <a href="../17/sql-set-transaction.html">17</a> / <strong>16</strong> / <a href="../15/sql-set-transaction.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-set-session-authorization.html" title="SET SESSION AUTHORIZATION">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-show.html" title="SHOW">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">SET SESSION AUTHORIZATION </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> SHOW</td></tr></table></div><a id="SQL-SET-TRANSACTION"></a><div class="titlepage"></div><a id="id-1.9.3.178.1" class="indexterm"></a><a id="id-1.9.3.178.2" class="indexterm"></a><a id="id-1.9.3.178.3" class="indexterm"></a></div>
+
+## <span class="refentrytitle">SET TRANSACTION</span>
+
+<div class="pgContent"><p>SET TRANSACTION — initialise les caractéristiques de la transaction
+   actuelle</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">SET TRANSACTION <em class="replaceable"><code>mode_transaction</code></em> [, ...]
 SET TRANSACTION SNAPSHOT <em class="replaceable"><code>id_snapshot</code></em>
 SET SESSION CHARACTERISTICS AS TRANSACTION <em class="replaceable"><code>mode_transaction</code></em> [, ...]
 
@@ -10,7 +21,11 @@ partie de :</span>
     ISOLATION LEVEL { SERIALIZABLE | REPEATABLE READ | READ COMMITTED | READ UNCOMMITTED }
     READ WRITE | READ ONLY
     [ NOT ] DEFERRABLE
-  </pre></div><div class="refsect1" id="id-1.9.3.178.7"><h2>Description</h2><a id="id-1.9.3.178.7.2" class="indexterm"></a><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.178.7" }
+
+<div class="pgContent"><a id="id-1.9.3.178.7.2" class="indexterm"></a><p>
    La commande <code class="command">SET TRANSACTION</code> initialise les
    caractéristiques de la transaction courante. Elle est sans effet sur les
    transactions suivantes. <code class="command">SET SESSION CHARACTERISTICS</code>
@@ -109,7 +124,11 @@ partie de :</span>
    snapshot doit aussi utiliser ce niveau d'isolation. De plus, une transaction
    sérialisable en lecture/écriture ne peut pas importer un snapshot à partir
    d'une transaction en lecture seule.
-  </p></div><div class="refsect1" id="id-1.9.3.178.8"><h2>Notes</h2><p>
+  </p></div>
+
+## Notes { id="id-1.9.3.178.8" }
+
+<div class="pgContent"><p>
    Si <code class="command">SET TRANSACTION</code> est exécuté sans
    <code class="command">START TRANSACTION</code> ou <code class="command">BEGIN</code> préalable,
    il n'a aucun effet et un avertissement est renvoyé.
@@ -135,7 +154,11 @@ partie de :</span>
    correspondante, avec les mêmes restrictions quand cela peut se faire.
    Néanmoins, ces paramètres ne peuvent pas être configurés dans le fichier
    de configuration ou dans tout autre source que du SQL direct.
-  </p></div><div class="refsect1" id="id-1.9.3.178.9"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="id-1.9.3.178.9" }
+
+<div class="pgContent"><p>
    Pour commencer une nouvelle transaction avec le même snapshot qu'une
    autre transaction en cours d'exécution, commencez par exporter le
    snapshot de la transaction existante. Cela renvoie un identifiant de
@@ -157,7 +180,11 @@ SELECT pg_export_snapshot();
    </p><pre class="programlisting">
 BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ;
 SET TRANSACTION SNAPSHOT '00000003-0000001B-1';
-   </pre></div><div class="refsect1" id="R1-SQL-SET-TRANSACTION-3"><h2>Compatibilité</h2><p>
+   </pre></div>
+
+## Compatibilité { id="R1-SQL-SET-TRANSACTION-3" }
+
+<div class="pgContent"><p>
    Ces commandes sont définies dans le standard <acronym class="acronym">SQL</acronym>,
    sauf en ce qui concerne le mode de transaction
    <code class="literal">DEFERRABLE</code> et la forme <code class="command">SET TRANSACTION
@@ -177,4 +204,4 @@ SET TRANSACTION SNAPSHOT '00000003-0000001B-1';
    Le standard SQL requiert des virgules entre des <em class="replaceable"><code>transaction_modes</code></em> successifs mais, pour
    des raisons historiques, <span class="productname">PostgreSQL</span> autorise
    de ne pas mettre de virgules.
-  </p></div></div></div></body></html>
+  </p></div>

@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>59.2. Routines callback des wrappers de données distantes</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="fdw-functions.html" title="59.1. Fonctions d'un wrapper de données distantes" /><link rel="next" href="fdw-helpers.html" title="59.3. Fonctions d'aide pour les wrapper de données distantes" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="fdwhandler.html">Écrire un wrapper de données distantes</a></span> » <span class="breadcrumb-node">Routines callback des wrappers de données distantes</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="fdw-functions.html" title="59.1. Fonctions d'un wrapper de données distantes">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="fdwhandler.html" title="Chapitre 59. Écrire un wrapper de données distantes">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="fdw-helpers.html" title="59.3. Fonctions d'aide pour les wrapper de données distantes">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">59.1. Fonctions d'un wrapper de données distantes </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 59.3. Fonctions d'aide pour les wrapper de données distantes</td></tr></table></div><div class="sect1" id="FDW-CALLBACKS"><div class="titlepage"><div><div><h2 class="title" style="clear: both">59.2. Routines callback des wrappers de données distantes <a href="#FDW-CALLBACKS" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="fdw-callbacks.html#FDW-CALLBACKS-SCAN">59.2.1. Routines des FDW pour parcourir les tables distantes</a></span></dt><dt><span class="sect2"><a href="fdw-callbacks.html#FDW-CALLBACKS-UPPER-PLANNING">59.2.2. Routines FDW pour optimiser le traitement après parcours/jointure</a></span></dt><dt><span class="sect2"><a href="fdw-callbacks.html#FDW-CALLBACKS-JOIN-SCAN">59.2.3. Routines des FDW pour le parcours des jointures distantes</a></span></dt><dt><span class="sect2"><a href="fdw-callbacks.html#FDW-CALLBACKS-UPDATE">59.2.4. Routines FDW pour la mise à jour des tables distantes</a></span></dt><dt><span class="sect2"><a href="fdw-callbacks.html#FDW-CALLBACKS-TRUNCATE">59.2.5. Routines FDW pour <code class="command">TRUNCATE</code></a></span></dt><dt><span class="sect2"><a href="fdw-callbacks.html#FDW-CALLBACKS-ROW-LOCKING">59.2.6. Routines FDW pour le verrouillage des lignes</a></span></dt><dt><span class="sect2"><a href="fdw-callbacks.html#FDW-CALLBACKS-EXPLAIN">59.2.7. Routines FDW pour <code class="command">EXPLAIN</code></a></span></dt><dt><span class="sect2"><a href="fdw-callbacks.html#FDW-CALLBACKS-ANALYZE">59.2.8. Routines FDW pour <code class="command">ANALYZE</code></a></span></dt><dt><span class="sect2"><a href="fdw-callbacks.html#FDW-CALLBACKS-IMPORT">59.2.9. Routines FDW pour <code class="command">IMPORT FOREIGN SCHEMA</code></a></span></dt><dt><span class="sect2"><a href="fdw-callbacks.html#FDW-CALLBACKS-PARALLEL">59.2.10. Routines FDW pour une exécution parallélisée</a></span></dt><dt><span class="sect2"><a href="fdw-callbacks.html#FDW-CALLBACKS-ASYNC">59.2.11. Routines FDW pour les exécutions asynchrones</a></span></dt><dt><span class="sect2"><a href="fdw-callbacks.html#FDW-CALLBACKS-REPARAMETERIZE-PATHS">59.2.12. Routines FDW pour la reparamétrisation des chemins</a></span></dt></dl></div><p>
+---
+title: "59.2. Routines callback des wrappers de données distantes"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="fdwhandler.html">Écrire un wrapper de données distantes</a></span> » <span class="breadcrumb-node">Routines callback des wrappers de données distantes</span><div class="supported-versions">Supported Versions: <a href="../18/fdw-callbacks.html">18</a> / <a href="../17/fdw-callbacks.html">17</a> / <strong>16</strong> / <a href="../15/fdw-callbacks.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="fdw-functions.html" title="59.1. Fonctions d'un wrapper de données distantes">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="fdwhandler.html" title="Chapitre 59. Écrire un wrapper de données distantes">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="fdw-helpers.html" title="59.3. Fonctions d'aide pour les wrapper de données distantes">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">59.1. Fonctions d'un wrapper de données distantes </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 59.3. Fonctions d'aide pour les wrapper de données distantes</td></tr></table></div></div>
+
+## 59\.2\. Routines callback des wrappers de données distantes { id="FDW-CALLBACKS" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="fdw-callbacks.html#FDW-CALLBACKS-SCAN">59.2.1. Routines des FDW pour parcourir les tables distantes</a></span></dt><dt><span class="sect2"><a href="fdw-callbacks.html#FDW-CALLBACKS-UPPER-PLANNING">59.2.2. Routines FDW pour optimiser le traitement après parcours/jointure</a></span></dt><dt><span class="sect2"><a href="fdw-callbacks.html#FDW-CALLBACKS-JOIN-SCAN">59.2.3. Routines des FDW pour le parcours des jointures distantes</a></span></dt><dt><span class="sect2"><a href="fdw-callbacks.html#FDW-CALLBACKS-UPDATE">59.2.4. Routines FDW pour la mise à jour des tables distantes</a></span></dt><dt><span class="sect2"><a href="fdw-callbacks.html#FDW-CALLBACKS-TRUNCATE">59.2.5. Routines FDW pour <code class="command">TRUNCATE</code></a></span></dt><dt><span class="sect2"><a href="fdw-callbacks.html#FDW-CALLBACKS-ROW-LOCKING">59.2.6. Routines FDW pour le verrouillage des lignes</a></span></dt><dt><span class="sect2"><a href="fdw-callbacks.html#FDW-CALLBACKS-EXPLAIN">59.2.7. Routines FDW pour <code class="command">EXPLAIN</code></a></span></dt><dt><span class="sect2"><a href="fdw-callbacks.html#FDW-CALLBACKS-ANALYZE">59.2.8. Routines FDW pour <code class="command">ANALYZE</code></a></span></dt><dt><span class="sect2"><a href="fdw-callbacks.html#FDW-CALLBACKS-IMPORT">59.2.9. Routines FDW pour <code class="command">IMPORT FOREIGN SCHEMA</code></a></span></dt><dt><span class="sect2"><a href="fdw-callbacks.html#FDW-CALLBACKS-PARALLEL">59.2.10. Routines FDW pour une exécution parallélisée</a></span></dt><dt><span class="sect2"><a href="fdw-callbacks.html#FDW-CALLBACKS-ASYNC">59.2.11. Routines FDW pour les exécutions asynchrones</a></span></dt><dt><span class="sect2"><a href="fdw-callbacks.html#FDW-CALLBACKS-REPARAMETERIZE-PATHS">59.2.12. Routines FDW pour la reparamétrisation des chemins</a></span></dt></dl></div><p>
    La fonction de gestion d'une FDW renvoie une structure
    <code class="structname">FdwRoutine</code> allouée avec palloc. Elle
    contient des pointeurs vers les fonctions de callback décrites
@@ -9,7 +16,11 @@
    Le type de structure <code class="structname">FdwRoutine</code> est déclaré dans
    <code class="filename">src/include/foreign/fdwapi.h</code>, où vous trouverez plus de
    détails.
-  </p><div class="sect2" id="FDW-CALLBACKS-SCAN"><div class="titlepage"><div><div><h3 class="title">59.2.1. Routines des FDW pour parcourir les tables distantes <a href="#FDW-CALLBACKS-SCAN" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 59\.2\.1\. Routines des FDW pour parcourir les tables distantes { id="FDW-CALLBACKS-SCAN" }
+
+<div class="pgContent"><p>
     </p><pre class="programlisting">
 void
 GetForeignRelSize (PlannerInfo *root,
@@ -105,7 +116,11 @@ GetForeignPlan (PlannerInfo *root,
     construire le nœud <code class="structname">ForeignScan</code>.
    </p><p>
     Voir <a class="xref" href="fdw-planning.html" title="59.4. Planification de la requête avec un wrapper de données distantes">Section 59.4</a> pour plus d'informations.
-   </p></div><div class="sect2" id="FDW-CALLBACKS-UPPER-PLANNING"><div class="titlepage"><div><div><h3 class="title">59.2.2. Routines FDW pour optimiser le traitement après parcours/jointure <a href="#FDW-CALLBACKS-UPPER-PLANNING" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 59\.2\.2\. Routines FDW pour optimiser le traitement après parcours/jointure { id="FDW-CALLBACKS-UPPER-PLANNING" }
+
+<div class="pgContent"><p>
     Si un FDW supporte l'exécution distante de jointure après parcours, comme
     une agrégation distante, il doit fournir cette fonction callback :
    </p><p>
@@ -239,7 +254,11 @@ EndForeignScan (ForeignScanState *node);
     pas nécessaire de relâcher la mémoire allouée via palloc. Par contre,
     les fichiers ouverts et les connexions aux serveurs distants doivent
     être nettoyés.
-   </p></div><div class="sect2" id="FDW-CALLBACKS-JOIN-SCAN"><div class="titlepage"><div><div><h3 class="title">59.2.3. Routines des FDW pour le parcours des jointures distantes <a href="#FDW-CALLBACKS-JOIN-SCAN" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 59\.2\.3\. Routines des FDW pour le parcours des jointures distantes { id="FDW-CALLBACKS-JOIN-SCAN" }
+
+<div class="pgContent"><p>
     Si un FDW permet d'effectuer des jointures distantes (autrement
     qu'en récupérant les données des deux tables et en faisant la
     jointure localement), il devrait fournir cette fonction callback :
@@ -304,7 +323,11 @@ GetForeignJoinPaths (PlannerInfo *root,
      mimique les anciennes sémantiques de <code class="structfield">fs_relids</code>.
     </p></div><p>
     Voir <a class="xref" href="fdw-planning.html" title="59.4. Planification de la requête avec un wrapper de données distantes">Section 59.4</a> pour des informations supplémentaires.
-   </p></div><div class="sect2" id="FDW-CALLBACKS-UPDATE"><div class="titlepage"><div><div><h3 class="title">59.2.4. Routines FDW pour la mise à jour des tables distantes <a href="#FDW-CALLBACKS-UPDATE" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 59\.2\.4\. Routines FDW pour la mise à jour des tables distantes { id="FDW-CALLBACKS-UPDATE" }
+
+<div class="pgContent"><p>
     Si un FDW supporte la modification des tables distantes, il doit fournir
     certaines ou toutes les fonctions callback suivant les besoins et les
     capacités du FDW :
@@ -897,7 +920,11 @@ EndDirectModify (ForeignScanState *node);
     Si le pointeur <code class="function">EndDirectModify</code> est configuré à
     <code class="literal">NULL</code>, aucune tentative ne sera réalisée pour exécuter
     une modification directe sur le serveur distant.
-   </p></div><div class="sect2" id="FDW-CALLBACKS-TRUNCATE"><div class="titlepage"><div><div><h3 class="title">59.2.5. Routines FDW pour <code class="command">TRUNCATE</code> <a href="#FDW-CALLBACKS-TRUNCATE" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 59\.2\.5\. Routines FDW pour <code class="command">TRUNCATE</code> { id="FDW-CALLBACKS-TRUNCATE" }
+
+<div class="pgContent"><p>
 </p><pre class="programlisting">
 void
 ExecForeignTruncate(List *rels,
@@ -935,7 +962,11 @@ ExecForeignTruncate(List *rels,
     Si le pointeur de <code class="function">ExecForeignTruncate</code> est mis à
     <code class="literal">NULL</code>, les tentatives de tronquer des tables distantes
     échoueront avec un message d'erreur.
-   </p></div><div class="sect2" id="FDW-CALLBACKS-ROW-LOCKING"><div class="titlepage"><div><div><h3 class="title">59.2.6. Routines FDW pour le verrouillage des lignes <a href="#FDW-CALLBACKS-ROW-LOCKING" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 59\.2\.6\. Routines FDW pour le verrouillage des lignes { id="FDW-CALLBACKS-ROW-LOCKING" }
+
+<div class="pgContent"><p>
     Si un FDW veut supporter le <em class="firstterm">verrouillage
      tardif de lignes</em> (comme décrit à <a class="xref" href="fdw-row-locking.html" title="59.5. Le verrouillage de ligne dans les wrappers de données distantes">Section 59.5</a>), il doit fournir les fonctions callbacks
     suivantes :
@@ -1069,7 +1100,11 @@ RecheckForeignScan (ForeignScanState *node, TupleTableSlot *slot);
     (si un tel chemin n'existe pas, elle renvoie NULL, ce qui fait que le FDW
     pourrait construire un chemin local lui-même ou pourrait choisir de ne pas
     créer de chemins d'accès pour cette jointure).
-   </p></div><div class="sect2" id="FDW-CALLBACKS-EXPLAIN"><div class="titlepage"><div><div><h3 class="title">59.2.7. Routines FDW pour <code class="command">EXPLAIN</code> <a href="#FDW-CALLBACKS-EXPLAIN" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 59\.2\.7\. Routines FDW pour <code class="command">EXPLAIN</code> { id="FDW-CALLBACKS-EXPLAIN" }
+
+<div class="pgContent"><p>
     </p><pre class="programlisting">
 void
 ExplainForeignScan (ForeignScanState *node,
@@ -1133,7 +1168,11 @@ ExplainDirectModify (ForeignScanState *node,
     Si le pointeur <code class="function">ExplainDirectModify</code> est configuré à
     <code class="literal">NULL</code>, aucune information supplémentaire n'est affichée
     pendant un <code class="command">EXPLAIN</code>.
-   </p></div><div class="sect2" id="FDW-CALLBACKS-ANALYZE"><div class="titlepage"><div><div><h3 class="title">59.2.8. Routines FDW pour <code class="command">ANALYZE</code> <a href="#FDW-CALLBACKS-ANALYZE" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 59\.2\.8\. Routines FDW pour <code class="command">ANALYZE</code> { id="FDW-CALLBACKS-ANALYZE" }
+
+<div class="pgContent"><p>
     </p><pre class="programlisting">
 bool
 AnalyzeForeignTable (Relation relation,
@@ -1176,7 +1215,11 @@ AcquireSampleRowsFunc(Relation relation,
     <em class="parameter"><code>totalrows</code></em> et <em class="parameter"><code>totaldeadrows</code></em>.
     (Configurez <em class="parameter"><code>totaldeadrows</code></em> à zéro si le wrapper de
     données distantes ne connaît pas le concept des lignes mortes.)
-   </p></div><div class="sect2" id="FDW-CALLBACKS-IMPORT"><div class="titlepage"><div><div><h3 class="title">59.2.9. Routines FDW pour <code class="command">IMPORT FOREIGN SCHEMA</code> <a href="#FDW-CALLBACKS-IMPORT" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 59\.2\.9\. Routines FDW pour <code class="command">IMPORT FOREIGN SCHEMA</code> { id="FDW-CALLBACKS-IMPORT" }
+
+<div class="pgContent"><p>
     </p><pre class="programlisting">
 List *
 ImportForeignSchema (ImportForeignSchemaStmt *stmt, Oid serverOid);
@@ -1228,7 +1271,11 @@ ImportForeignSchema (ImportForeignSchemaStmt *stmt, Oid serverOid);
     Si le FDW ne supporte pas l'import de définition de tables,
     le pointeur de fonction <code class="function">ImportForeignSchema</code>
     peut être positionné à <code class="literal">NULL</code>.
-   </p></div><div class="sect2" id="FDW-CALLBACKS-PARALLEL"><div class="titlepage"><div><div><h3 class="title">59.2.10. Routines FDW pour une exécution parallélisée <a href="#FDW-CALLBACKS-PARALLEL" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 59\.2\.10\. Routines FDW pour une exécution parallélisée { id="FDW-CALLBACKS-PARALLEL" }
+
+<div class="pgContent"><p>
     Un nœud <code class="structname">ForeignScan</code> peut, en option, supporter
     une exécution parallélisée. Un <code class="structname">ForeignScan</code>
     parallélisée sera exécutée par plusieurs processus et devra renvoyer
@@ -1319,7 +1366,11 @@ ShutdownForeignScan(ForeignScanState *node);
     requêtes parallèles est détruit juste après que ce callback soit appelé,
     les wrappers de données distantes qui désirent effectuer des actions avant
     que le segment DSM disparaissent devraient implémenter cette méthode.
-   </p></div><div class="sect2" id="FDW-CALLBACKS-ASYNC"><div class="titlepage"><div><div><h3 class="title">59.2.11. Routines FDW pour les exécutions asynchrones <a href="#FDW-CALLBACKS-ASYNC" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 59\.2\.11\. Routines FDW pour les exécutions asynchrones { id="FDW-CALLBACKS-ASYNC" }
+
+<div class="pgContent"><p>
     Un nœud <code class="structname">ForeignScan</code> peut, optionellement,
     supporter une exécution asynchrone tel que décrit dans
     <code class="filename">src/backend/executor/README</code>. Les fonctions suivantes
@@ -1401,7 +1452,11 @@ ForeignAsyncNotify(AsyncRequest *areq);
     Cette fonction devra affecter les paramètres de sortie dans
     <code class="literal">areq</code> de la même façon que
     <code class="function">ForeignAsyncRequest</code>.
-   </p></div><div class="sect2" id="FDW-CALLBACKS-REPARAMETERIZE-PATHS"><div class="titlepage"><div><div><h3 class="title">59.2.12. Routines FDW pour la reparamétrisation des chemins <a href="#FDW-CALLBACKS-REPARAMETERIZE-PATHS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 59\.2\.12\. Routines FDW pour la reparamétrisation des chemins { id="FDW-CALLBACKS-REPARAMETERIZE-PATHS" }
+
+<div class="pgContent"><p>
     </p><pre class="programlisting">
 List *
 ReparameterizeForeignPathByChild(PlannerInfo *root, List *fdw_private,
@@ -1417,4 +1472,4 @@ ReparameterizeForeignPathByChild(PlannerInfo *root, List *fdw_private,
     <code class="literal">reparameterize_path_by_child</code>,
     <code class="literal">adjust_appendrel_attrs</code> ou
     <code class="literal">adjust_appendrel_attrs_multilevel</code> selon son besoin.
-   </p></div></div></div></body></html>
+   </p></div>

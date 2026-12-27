@@ -1,7 +1,14 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>F.7. bloom -- méthode d'accès aux index pour des filtres bloom</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="basic-archive.html" title="F.6. basic_archive -- module d'exemple pour l'archivage des journaux de transactions" /><link rel="next" href="btree-gin.html" title="F.8. btree_gin -- classes d'opérateurs GIN avec un comportement de type B-tree" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">bloom  --  méthode d'accès aux index pour des filtres bloom</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="basic-archive.html" title="F.6. basic_archive  --  module d'exemple pour l'archivage des journaux&#10;  de transactions">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="btree-gin.html" title="F.8. btree_gin  --  classes d'opérateurs GIN avec un comportement de type&#10;  B-tree">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.6. basic_archive  --  module d'exemple pour l'archivage des journaux
+---
+title: "F.7. bloom -- méthode d'accès aux index pour des filtres bloom"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">bloom  --  méthode d'accès aux index pour des filtres bloom</span><div class="supported-versions">Supported Versions: <a href="../18/bloom.html">18</a> / <a href="../17/bloom.html">17</a> / <strong>16</strong> / <a href="../15/bloom.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="basic-archive.html" title="F.6. basic_archive  --  module d'exemple pour l'archivage des journaux&#10;  de transactions">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="btree-gin.html" title="F.8. btree_gin  --  classes d'opérateurs GIN avec un comportement de type&#10;  B-tree">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.6. basic_archive  --  module d'exemple pour l'archivage des journaux
   de transactions </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.8. btree_gin  --  classes d'opérateurs GIN avec un comportement de type
-  B-tree</td></tr></table></div><div class="sect1" id="BLOOM"><div class="titlepage"><div><div><h2 class="title" style="clear: both">F.7. bloom  --  méthode d'accès aux index pour des filtres bloom <a href="#BLOOM" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="bloom.html#BLOOM-PARAMETERS">F.7.1. Paramètres</a></span></dt><dt><span class="sect2"><a href="bloom.html#BLOOM-EXAMPLES">F.7.2. Exemples</a></span></dt><dt><span class="sect2"><a href="bloom.html#BLOOM-OPERATOR-CLASS-INTERFACE">F.7.3. Interface de la classe d'opérateurs</a></span></dt><dt><span class="sect2"><a href="bloom.html#BLOOM-LIMITATIONS">F.7.4. Limitations</a></span></dt><dt><span class="sect2"><a href="bloom.html#BLOOM-AUTHORS">F.7.5. Auteurs</a></span></dt></dl></div><a id="id-1.11.7.18.2" class="indexterm"></a><p>
+  B-tree</td></tr></table></div></div>
+
+## F\.7\. bloom \-\- méthode d'accès aux index pour des filtres bloom { id="BLOOM" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="bloom.html#BLOOM-PARAMETERS">F.7.1. Paramètres</a></span></dt><dt><span class="sect2"><a href="bloom.html#BLOOM-EXAMPLES">F.7.2. Exemples</a></span></dt><dt><span class="sect2"><a href="bloom.html#BLOOM-OPERATOR-CLASS-INTERFACE">F.7.3. Interface de la classe d'opérateurs</a></span></dt><dt><span class="sect2"><a href="bloom.html#BLOOM-LIMITATIONS">F.7.4. Limitations</a></span></dt><dt><span class="sect2"><a href="bloom.html#BLOOM-AUTHORS">F.7.5. Auteurs</a></span></dt></dl></div><a id="id-1.11.7.18.2" class="indexterm"></a><p>
   <code class="literal">bloom</code> fournit une méthode d'accès aux index basée sur les
   <a class="ulink" href="https://en.wikipedia.org/wiki/Bloom_filter" target="_top">filtres Bloom</a>.
  </p><p>
@@ -27,7 +34,11 @@
   gèrerait un seul index bloom. Notez que les index bloom ne supportent que les
   recherches par égalité, là où les index B-tree peuvent aussi
   réaliser des recherches d'inégalité et d'intervalles.
- </p><div class="sect2" id="BLOOM-PARAMETERS"><div class="titlepage"><div><div><h3 class="title">F.7.1. Paramètres <a href="#BLOOM-PARAMETERS" class="id_link">#</a></h3></div></div></div><p>
+ </p></div>
+
+### F\.7\.1\. Paramètres { id="BLOOM-PARAMETERS" }
+
+<div class="pgContent"><p>
    Un index <code class="literal">bloom</code> accepte les paramètres suivants dans
    sa clause <code class="literal">WITH</code> :
   </p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">length</code></span></dt><dd><p>
@@ -41,7 +52,11 @@
       La valeur par défaut est <code class="literal">2</code> bits et le maximum
       <code class="literal">4095</code>. Les paramètres pour les colonnes d'index non
       utilisées sont ignorés.
-     </p></dd></dl></div></div><div class="sect2" id="BLOOM-EXAMPLES"><div class="titlepage"><div><div><h3 class="title">F.7.2. Exemples <a href="#BLOOM-EXAMPLES" class="id_link">#</a></h3></div></div></div><p>
+     </p></dd></dl></div></div>
+
+### F\.7\.2\. Exemples { id="BLOOM-EXAMPLES" }
+
+<div class="pgContent"><p>
    Voici un exemple de création d'un index bloom :
   </p><pre class="programlisting">
 CREATE INDEX bloomidx ON tbloom USING bloom (i1,i2,i3)
@@ -164,7 +179,11 @@ CREATE INDEX
    nous payons une pénalité en taille d'index. Chacun des
    index btree mono-colonne occupe 88,5 Mo, soit un espace total de plus de
    531 Mo, autrement dit trois fois la place utilisée par l'index bloom.
-  </p></div><div class="sect2" id="BLOOM-OPERATOR-CLASS-INTERFACE"><div class="titlepage"><div><div><h3 class="title">F.7.3. Interface de la classe d'opérateurs <a href="#BLOOM-OPERATOR-CLASS-INTERFACE" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### F\.7\.3\. Interface de la classe d'opérateurs { id="BLOOM-OPERATOR-CLASS-INTERFACE" }
+
+<div class="pgContent"><p>
    Une classe d'opérateurs pour les index bloom ne requiert qu'une fonction de
    hachage pour le type de données indexé et un opérateur d'égalité pour la
    recherche. Cet exemple définit la classe d'opérateurs pour
@@ -174,7 +193,11 @@ CREATE OPERATOR CLASS text_ops
 DEFAULT FOR TYPE text USING bloom AS
     OPERATOR    1   =(text, text),
     FUNCTION    1   hashtext(text);
-  </pre></div><div class="sect2" id="BLOOM-LIMITATIONS"><div class="titlepage"><div><div><h3 class="title">F.7.4. Limitations <a href="#BLOOM-LIMITATIONS" class="id_link">#</a></h3></div></div></div><p>
+  </pre></div>
+
+### F\.7\.4\. Limitations { id="BLOOM-LIMITATIONS" }
+
+<div class="pgContent"><p>
 
    </p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
       Seules les classes d'opérateurs pour <code class="type">int4</code> et
@@ -196,7 +219,11 @@ DEFAULT FOR TYPE text USING bloom AS
       La méthode d'accès <code class="literal">bloom</code> ne supporte pas la
       recherche des valeurs <code class="literal">NULL</code>.
      </p></li></ul></div><p>
-  </p></div><div class="sect2" id="BLOOM-AUTHORS"><div class="titlepage"><div><div><h3 class="title">F.7.5. Auteurs <a href="#BLOOM-AUTHORS" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### F\.7\.5\. Auteurs { id="BLOOM-AUTHORS" }
+
+<div class="pgContent"><p>
    Teodor Sigaev <code class="email">&lt;<a class="email" href="mailto:teodor@postgrespro.ru">teodor@postgrespro.ru</a>&gt;</code>,
    Postgres Professional, Moscou, Russie
   </p><p>
@@ -205,4 +232,4 @@ DEFAULT FOR TYPE text USING bloom AS
   </p><p>
    Oleg Bartunov <code class="email">&lt;<a class="email" href="mailto:obartunov@postgrespro.ru">obartunov@postgrespro.ru</a>&gt;</code>,
    Postgres Professional, Moscou, Russie
-  </p></div></div></div></body></html>
+  </p></div>

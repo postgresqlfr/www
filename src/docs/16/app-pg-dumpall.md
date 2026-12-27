@@ -1,7 +1,22 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>pg_dumpall</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="app-pgdump.html" title="pg_dump" /><link rel="next" href="app-pg-isready.html" title="pg_isready" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="reference-client.html">Applications client de PostgreSQL</a></span> » <span class="breadcrumb-node"><span class="application">pg_dumpall</span></span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="app-pgdump.html" title="pg_dump">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="reference-client.html" title="Applications client de PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="app-pg-isready.html" title="pg_isready">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top"><span class="application">pg_dump</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> <span class="application">pg_isready</span></td></tr></table></div><div class="refentry" id="APP-PG-DUMPALL"><div class="titlepage"></div><a id="id-1.9.4.14.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle"><span class="application">pg_dumpall</span></span></h2><p>pg_dumpall — extraire une instance de bases de données
+---
+title: "pg_dumpall"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="reference-client.html">Applications client de PostgreSQL</a></span> » <span class="breadcrumb-node"><span class="application">pg_dumpall</span></span><div class="supported-versions">Supported Versions: <a href="../18/app-pg-dumpall.html">18</a> / <a href="../17/app-pg-dumpall.html">17</a> / <strong>16</strong> / <a href="../15/app-pg-dumpall.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="app-pgdump.html" title="pg_dump">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="reference-client.html" title="Applications client de PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="app-pg-isready.html" title="pg_isready">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top"><span class="application">pg_dump</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> <span class="application">pg_isready</span></td></tr></table></div><a id="APP-PG-DUMPALL"></a><div class="titlepage"></div><a id="id-1.9.4.14.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle"><span class="application">pg\_dumpall</span></span>
+
+<div class="pgContent"><p>pg_dumpall — extraire une instance de bases de données
    <span class="productname">PostgreSQL</span> dans un fichier de script
-  </p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p id="id-1.9.4.14.4.1"><code class="command">pg_dumpall</code> [<em class="replaceable"><code>option_connexion</code></em>...] [<em class="replaceable"><code>option</code></em>...]</p></div></div><div class="refsect1" id="APP-PG-DUMPALL-DESCRIPTION"><h2>Description</h2><p>
+  </p></div>
+
+## Synopsis
+
+<div class="pgContent"><div class="cmdsynopsis"><p id="id-1.9.4.14.4.1"><code class="command">pg_dumpall</code> [<em class="replaceable"><code>option_connexion</code></em>...] [<em class="replaceable"><code>option</code></em>...]</p></div></div>
+
+## Description { id="APP-PG-DUMPALL-DESCRIPTION" }
+
+<div class="pgContent"><p>
    <span class="application">pg_dumpall</span> est un outil d'extraction
    (<span class="quote">« <span class="quote">sauvegarde</span> »</span>) de toutes les bases de données
    <span class="productname">PostgreSQL</span> de l'instance vers un fichier script.
@@ -34,7 +49,11 @@
     requêtes SQL de restauration doivent être inspectées avant d'être exécutées.
     Notez que le client exécutant la sauvegarde et la restauration n'a pas
     besoin de faire confiance aux superutilisateurs source et destination.
-   </p></div></div><div class="refsect1" id="id-1.9.4.14.6"><h2>Options</h2><p>
+   </p></div></div>
+
+## Options { id="id-1.9.4.14.6" }
+
+<div class="pgContent"><p>
    Les options suivantes, en ligne de commande, contrôlent le contenu et le
    format de la sortie.
 
@@ -343,7 +362,11 @@
        l'utilisation de cette option permet que les extractions soient faites
        sans violer cette politique.
       </p></dd></dl></div><p>
-  </p></div><div class="refsect1" id="id-1.9.4.14.7"><h2>Environnement</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="envar">PGHOST</code><br /></span><span class="term"><code class="envar">PGOPTIONS</code><br /></span><span class="term"><code class="envar">PGPORT</code><br /></span><span class="term"><code class="envar">PGUSER</code></span></dt><dd><p>
+  </p></div>
+
+## Environnement { id="id-1.9.4.14.7" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="envar">PGHOST</code><br /></span><span class="term"><code class="envar">PGOPTIONS</code><br /></span><span class="term"><code class="envar">PGPORT</code><br /></span><span class="term"><code class="envar">PGUSER</code></span></dt><dd><p>
       Paramètres de connexion par défaut
      </p></dd><dt><span class="term"><code class="envar">PG_COLOR</code></span></dt><dd><p>
       Indique s'il faut utiliser la couleur pour les messages de diagnostic.
@@ -354,7 +377,11 @@
    <span class="productname">PostgreSQL</span>, utilise aussi les variables
    d'environnement supportées par la bibliothèque
    <span class="application">libpq</span> (voir <a class="xref" href="libpq-envars.html" title="34.15. Variables d'environnement">Section 34.15</a>).
-  </p></div><div class="refsect1" id="id-1.9.4.14.8"><h2>Notes</h2><p>
+  </p></div>
+
+## Notes { id="id-1.9.4.14.8" }
+
+<div class="pgContent"><p>
    Comme <span class="application">pg_dumpall</span> appelle
    <span class="application">pg_dump</span> en interne, certains messages de
    diagnostic se réfèrent en fait à <span class="application">pg_dump</span>.
@@ -398,7 +425,11 @@
    <span class="application">pg_dumpall</span> pourrait inclure des méta-commandes
    <span class="application">psql</span>, il pourrait être incompatible avec des
    outils clients autres que <span class="application">psql</span>.
-  </p></div><div class="refsect1" id="APP-PG-DUMPALL-EX"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="APP-PG-DUMPALL-EX" }
+
+<div class="pgContent"><p>
    Sauvegarder toutes les bases de données :
 
    </p><pre class="screen"><code class="prompt">$</code> <strong class="userinput"><code>pg_dumpall &gt; db.out</code></strong>
@@ -416,7 +447,11 @@
    <code class="literal">postgres</code> au début ; le script tentera de supprimer
    les autres bases immédiatement et ceci échouera pour la base où vous êtes
    connecté.
-  </p></div><div class="refsect1" id="id-1.9.4.14.10"><h2>Voir aussi</h2><p>
+  </p></div>
+
+## Voir aussi { id="id-1.9.4.14.10" }
+
+<div class="pgContent"><p>
    Vérifier <a class="xref" href="app-pgdump.html" title="pg_dump"><span class="refentrytitle"><span class="application">pg_dump</span></span></a> pour des détails sur les conditions
    d'erreur possibles.
-  </p></div></div></div></body></html>
+  </p></div>

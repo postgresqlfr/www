@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>EXPLAIN</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-execute.html" title="EXECUTE" /><link rel="next" href="sql-fetch.html" title="FETCH" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">EXPLAIN</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-execute.html" title="EXECUTE">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-fetch.html" title="FETCH">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">EXECUTE </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> FETCH</td></tr></table></div><div class="refentry" id="SQL-EXPLAIN"><div class="titlepage"></div><a id="id-1.9.3.148.1" class="indexterm"></a><a id="id-1.9.3.148.2" class="indexterm"></a><a id="id-1.9.3.148.3" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">EXPLAIN</span></h2><p>EXPLAIN — Afficher le plan d'exécution d'une instruction</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">EXPLAIN [ ( <em class="replaceable"><code>option</code></em> [, ...] ) ] <em class="replaceable"><code>instruction</code></em>
+---
+title: "EXPLAIN"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">EXPLAIN</span><div class="supported-versions">Supported Versions: <a href="../18/sql-explain.html">18</a> / <a href="../17/sql-explain.html">17</a> / <strong>16</strong> / <a href="../15/sql-explain.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-execute.html" title="EXECUTE">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-fetch.html" title="FETCH">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">EXECUTE </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> FETCH</td></tr></table></div><a id="SQL-EXPLAIN"></a><div class="titlepage"></div><a id="id-1.9.3.148.1" class="indexterm"></a><a id="id-1.9.3.148.2" class="indexterm"></a><a id="id-1.9.3.148.3" class="indexterm"></a></div>
+
+## <span class="refentrytitle">EXPLAIN</span>
+
+<div class="pgContent"><p>EXPLAIN — Afficher le plan d'exécution d'une instruction</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">EXPLAIN [ ( <em class="replaceable"><code>option</code></em> [, ...] ) ] <em class="replaceable"><code>instruction</code></em>
 EXPLAIN [ ANALYZE ] [ VERBOSE ] <em class="replaceable"><code>instruction</code></em>
 
 <span class="phrase">où <em class="replaceable"><code>option</code></em> est :</span>
@@ -15,7 +26,11 @@ EXPLAIN [ ANALYZE ] [ VERBOSE ] <em class="replaceable"><code>instruction</code>
     SUMMARY [ <em class="replaceable"><code>boolean</code></em> ]
     FORMAT { TEXT | XML | JSON | YAML }
 
-  </pre></div><div class="refsect1" id="id-1.9.3.148.7"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.148.7" }
+
+<div class="pgContent"><p>
    Cette commande affiche le plan d'exécution que l'optimiseur de
    <span class="productname">PostgreSQL</span> engendre pour l'instruction fournie.
    Le plan d'exécution décrit le parcours de la (des) table(s) utilisée(s)
@@ -67,7 +82,11 @@ ROLLBACK;
     <span class="productname">PostgreSQL</span> 9.0, la seule syntaxe supportée
     était celle sans parenthèses. Les nouvelles options ne seront supportées
     que par la nouvelle syntaxe, celle avec les parenthèses.
-   </p></div></div><div class="refsect1" id="id-1.9.3.148.8"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">ANALYZE</code></span></dt><dd><p>
+   </p></div></div>
+
+## Paramètres { id="id-1.9.3.148.8" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">ANALYZE</code></span></dt><dd><p>
       Exécute la commande et affiche les temps d'exécution réels et d'autres
       statistiques. Ce paramètre est par défaut à <code class="literal">FALSE</code>.
      </p></dd><dt><span class="term"><code class="literal">VERBOSE</code></span></dt><dd><p>
@@ -167,12 +186,20 @@ ROLLBACK;
       <code class="command">DECLARE</code>, <code class="command">CREATE TABLE AS</code> ou
       <code class="command">CREATE MATERIALIZED VIEW AS</code> dont le plan d'exécution
       est souhaité.
-     </p></dd></dl></div></div><div class="refsect1" id="id-1.9.3.148.9"><h2>Sorties</h2><p>
+     </p></dd></dl></div></div>
+
+## Sorties { id="id-1.9.3.148.9" }
+
+<div class="pgContent"><p>
    La sortie de la commande est une description textuelle du plan sélectionné
    pour la <em class="replaceable"><code>requête</code></em>, annotée en
    option des statistiques d'exécution. <a class="xref" href="using-explain.html" title="14.1. Utiliser EXPLAIN">Section 14.1</a> décrit
    les informations fournies.
-  </p></div><div class="refsect1" id="id-1.9.3.148.10"><h2>Notes</h2><p>
+  </p></div>
+
+## Notes { id="id-1.9.3.148.10" }
+
+<div class="pgContent"><p>
    Pour permettre au planificateur de requêtes de
    <span class="productname">PostgreSQL</span> de prendre des décisions en étant
    raisonnablement informé pour l'optimisation des requêtes, les données du
@@ -194,7 +221,11 @@ ROLLBACK;
    nécessitant en eux-même peu de durée d'exécution par exécution et sur les
    machines disposant d'appels systèmes relativement lents pour obtenir
    l'heure du jour.
-  </p></div><div class="refsect1" id="id-1.9.3.148.11"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="id-1.9.3.148.11" }
+
+<div class="pgContent"><p>
    Afficher le plan d'une requête simple sur une table d'une seule colonne de
    type <code class="type">integer</code> et 10000 lignes :
 
@@ -351,7 +382,15 @@ EXPLAIN (GENERIC_PLAN)
     WHERE id &gt; $1::integer AND id &lt; $2::integer
     GROUP BY foo;
 </pre><p>
-  </p></div><div class="refsect1" id="id-1.9.3.148.12"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="id-1.9.3.148.12" }
+
+<div class="pgContent"><p>
    L'instruction <code class="command">EXPLAIN</code> n'est pas définie dans le standard
    SQL.
-  </p></div><div class="refsect1" id="id-1.9.3.148.13"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-analyze.html" title="ANALYZE"><span class="refentrytitle" id="SQL-ANALYZE-TITLE">ANALYZE</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.148.13" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-analyze.html" title="ANALYZE"><span class="refentrytitle" id="SQL-ANALYZE-TITLE">ANALYZE</span></a></span></div>

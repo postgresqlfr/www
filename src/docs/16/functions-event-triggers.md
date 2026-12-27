@@ -1,10 +1,21 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>9.29. Fonctions de trigger d'événement</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="functions-trigger.html" title="9.28. Fonctions trigger" /><link rel="next" href="functions-statistics.html" title="9.30. Fonctions d'informations statistiques" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="functions.html">Fonctions et opérateurs</a></span> » <span class="breadcrumb-node">Fonctions de trigger d'événement</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="functions-trigger.html" title="9.28. Fonctions trigger">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="functions.html" title="Chapitre 9. Fonctions et opérateurs">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="functions-statistics.html" title="9.30. Fonctions d'informations statistiques">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">9.28. Fonctions trigger </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 9.30. Fonctions d'informations statistiques</td></tr></table></div><div class="sect1" id="FUNCTIONS-EVENT-TRIGGERS"><div class="titlepage"><div><div><h2 class="title" style="clear: both">9.29. Fonctions de trigger d'événement <a href="#FUNCTIONS-EVENT-TRIGGERS" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="functions-event-triggers.html#PG-EVENT-TRIGGER-DDL-COMMAND-END-FUNCTIONS">9.29.1. Capturer les modifications à la fin d'une commande</a></span></dt><dt><span class="sect2"><a href="functions-event-triggers.html#PG-EVENT-TRIGGER-SQL-DROP-FUNCTIONS">9.29.2. Traitement des objets supprimés par une commande DDL</a></span></dt><dt><span class="sect2"><a href="functions-event-triggers.html#PG-EVENT-TRIGGER-TABLE-REWRITE-FUNCTIONS">9.29.3. Gérer un événement de réécriture de table</a></span></dt></dl></div><p>
+---
+title: "9.29. Fonctions de trigger d'événement"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="functions.html">Fonctions et opérateurs</a></span> » <span class="breadcrumb-node">Fonctions de trigger d'événement</span><div class="supported-versions">Supported Versions: <a href="../18/functions-event-triggers.html">18</a> / <a href="../17/functions-event-triggers.html">17</a> / <strong>16</strong> / <a href="../15/functions-event-triggers.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="functions-trigger.html" title="9.28. Fonctions trigger">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="functions.html" title="Chapitre 9. Fonctions et opérateurs">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="functions-statistics.html" title="9.30. Fonctions d'informations statistiques">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">9.28. Fonctions trigger </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 9.30. Fonctions d'informations statistiques</td></tr></table></div></div>
+
+## 9\.29\. Fonctions de trigger d'événement { id="FUNCTIONS-EVENT-TRIGGERS" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="functions-event-triggers.html#PG-EVENT-TRIGGER-DDL-COMMAND-END-FUNCTIONS">9.29.1. Capturer les modifications à la fin d'une commande</a></span></dt><dt><span class="sect2"><a href="functions-event-triggers.html#PG-EVENT-TRIGGER-SQL-DROP-FUNCTIONS">9.29.2. Traitement des objets supprimés par une commande DDL</a></span></dt><dt><span class="sect2"><a href="functions-event-triggers.html#PG-EVENT-TRIGGER-TABLE-REWRITE-FUNCTIONS">9.29.3. Gérer un événement de réécriture de table</a></span></dt></dl></div><p>
 <span class="productname">PostgreSQL</span> fournit des fonctions d'aide pour
 récupérer des informations sur les triggers d'événement.
 </p><p>
 Pour plus d'informations sur les triggers d'événement, voir <a class="xref" href="event-triggers.html" title="Chapitre 40. Triggers sur événement">Chapitre 40</a>.
-</p><div class="sect2" id="PG-EVENT-TRIGGER-DDL-COMMAND-END-FUNCTIONS"><div class="titlepage"><div><div><h3 class="title">9.29.1. Capturer les modifications à la fin d'une commande <a href="#PG-EVENT-TRIGGER-DDL-COMMAND-END-FUNCTIONS" class="id_link">#</a></h3></div></div></div><a id="id-1.5.8.35.4.2" class="indexterm"></a><pre class="synopsis">
+</p></div>
+
+### 9\.29\.1\. Capturer les modifications à la fin d'une commande { id="PG-EVENT-TRIGGER-DDL-COMMAND-END-FUNCTIONS" }
+
+<div class="pgContent"><a id="id-1.5.8.35.4.2" class="indexterm"></a><pre class="synopsis">
 <code class="function">pg_event_trigger_ddl_commands</code> () → <code class="returnvalue">setof record</code>
 </pre><p>
  <code class="function">pg_event_trigger_ddl_commands</code> renvoie une liste de
@@ -31,7 +42,11 @@ Pour plus d'informations sur les triggers d'événement, voir <a class="xref" hr
       fonctions pour obtenir différentes pièces d'information sur la
       commande.
      </td></tr></tbody></table></div><p>
-</p></div><div class="sect2" id="PG-EVENT-TRIGGER-SQL-DROP-FUNCTIONS"><div class="titlepage"><div><div><h3 class="title">9.29.2. Traitement des objets supprimés par une commande DDL <a href="#PG-EVENT-TRIGGER-SQL-DROP-FUNCTIONS" class="id_link">#</a></h3></div></div></div><a id="id-1.5.8.35.5.2" class="indexterm"></a><pre class="synopsis">
+</p></div>
+
+### 9\.29\.2\. Traitement des objets supprimés par une commande DDL { id="PG-EVENT-TRIGGER-SQL-DROP-FUNCTIONS" }
+
+<div class="pgContent"><a id="id-1.5.8.35.5.2" class="indexterm"></a><pre class="synopsis">
 <code class="function">pg_event_trigger_dropped_objects</code> () → <code class="returnvalue">setof record</code>
 </pre><p>
  <code class="function">pg_event_trigger_dropped_objects</code> renvoie une liste de
@@ -91,7 +106,11 @@ CREATE EVENT TRIGGER test_event_trigger_for_drops
    ON sql_drop
    EXECUTE FUNCTION test_event_trigger_for_drops();
  </pre><p>
-</p></div><div class="sect2" id="PG-EVENT-TRIGGER-TABLE-REWRITE-FUNCTIONS"><div class="titlepage"><div><div><h3 class="title">9.29.3. Gérer un événement de réécriture de table <a href="#PG-EVENT-TRIGGER-TABLE-REWRITE-FUNCTIONS" class="id_link">#</a></h3></div></div></div><p>
+</p></div>
+
+### 9\.29\.3\. Gérer un événement de réécriture de table { id="PG-EVENT-TRIGGER-TABLE-REWRITE-FUNCTIONS" }
+
+<div class="pgContent"><p>
  Les fonctions listées dans <a class="xref" href="functions-event-triggers.html#FUNCTIONS-EVENT-TRIGGER-TABLE-REWRITE" title="Tableau 9.104. Fonctions d'informations sur la réécriture de table">Tableau 9.104</a> fournissent des
  informations sur une table pour laquelle l'événement
  <code class="literal">table_rewrite</code> a été justement appelé. Si appelée dans
@@ -139,4 +158,4 @@ CREATE EVENT TRIGGER test_table_rewrite_oid
                   ON table_rewrite
    EXECUTE FUNCTION test_event_trigger_table_rewrite_oid();
  </pre><p>
-</p></div></div></div></body></html>
+</p></div>

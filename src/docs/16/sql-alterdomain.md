@@ -1,9 +1,20 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>ALTER DOMAIN</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-alterdefaultprivileges.html" title="ALTER DEFAULT PRIVILEGES" /><link rel="next" href="sql-altereventtrigger.html" title="ALTER EVENT TRIGGER" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">ALTER DOMAIN</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-alterdefaultprivileges.html" title="ALTER DEFAULT PRIVILEGES">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-altereventtrigger.html" title="ALTER EVENT TRIGGER">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">ALTER DEFAULT PRIVILEGES </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> ALTER EVENT TRIGGER</td></tr></table></div><div class="refentry" id="SQL-ALTERDOMAIN"><div class="titlepage"></div><a id="id-1.9.3.9.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">ALTER DOMAIN</span></h2><p>
+---
+title: "ALTER DOMAIN"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">ALTER DOMAIN</span><div class="supported-versions">Supported Versions: <a href="../18/sql-alterdomain.html">18</a> / <a href="../17/sql-alterdomain.html">17</a> / <strong>16</strong> / <a href="../15/sql-alterdomain.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-alterdefaultprivileges.html" title="ALTER DEFAULT PRIVILEGES">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-altereventtrigger.html" title="ALTER EVENT TRIGGER">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">ALTER DEFAULT PRIVILEGES </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> ALTER EVENT TRIGGER</td></tr></table></div><a id="SQL-ALTERDOMAIN"></a><div class="titlepage"></div><a id="id-1.9.3.9.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">ALTER DOMAIN</span>
+
+<div class="pgContent"><p>
    ALTER DOMAIN
    — 
    Modifier la définition d'un domaine
-  </p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">ALTER DOMAIN <em class="replaceable"><code>nom</code></em>
+  </p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">ALTER DOMAIN <em class="replaceable"><code>nom</code></em>
     { SET DEFAULT <em class="replaceable"><code>expression</code></em> | DROP DEFAULT }
 ALTER DOMAIN <em class="replaceable"><code>nom</code></em>
     { SET | DROP } NOT NULL
@@ -27,7 +38,11 @@ vaut :</span>
 
 [ CONSTRAINT <em class="replaceable"><code>nom_contrainte</code></em> ]
 { NOT NULL | CHECK (<em class="replaceable"><code>expression</code></em>) }
-  </pre></div><div class="refsect1" id="id-1.9.3.9.5"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.9.5" }
+
+<div class="pgContent"><p>
    <code class="command">ALTER DOMAIN</code> modifie la définition d'un domaine.  Il
    existe plusieurs sous-formes :
   </p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">SET</code>/<code class="literal">DROP DEFAULT</code></span></dt><dd><p>
@@ -82,7 +97,11 @@ vaut :</span>
    que la modification du propriétaire n'agissent pas au-delà de ce qui est
    réalisable en supprimant et en re-créant le domaine. Toutefois, un
    superutilisateur peut modifier le propriétaire de n'importe quel domaine.
-  </p></div><div class="refsect1" id="id-1.9.3.9.6"><h2>Paramètres</h2><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.9.6" }
+
+<div class="pgContent"><p>
    </p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
        Le nom du domaine à modifier.
       </p></dd><dt><span class="term"><em class="replaceable"><code>contrainte_de_domaine</code></em></span></dt><dd><p>
@@ -107,7 +126,11 @@ vaut :</span>
       </p></dd><dt><span class="term"><em class="replaceable"><code>nouveau_schéma</code></em></span></dt><dd><p>
        Le nouveau schéma du domaine.
       </p></dd></dl></div><p>
-  </p></div><div class="refsect1" id="id-1.9.3.9.7"><h2>Notes</h2><p>
+  </p></div>
+
+## Notes { id="id-1.9.3.9.7" }
+
+<div class="pgContent"><p>
    Bien que <code class="command">ALTER DOMAIN ADD CONSTRAINT</code> essaie de vérifier
    que les données existantes satisfont la nouvelle contrainte, le test n'est
    pas absolu, parce que la commande ne peut pas <span class="quote">« <span class="quote">voir</span> »</span> les lignes
@@ -130,7 +153,11 @@ vaut :</span>
    intervalle) dans toute table de la base de données. Il se pourrait que cela
    soit amélioré pour vérifier la nouvelle contrainte sur ce type de colonnes
    intégrées.
-  </p></div><div class="refsect1" id="id-1.9.3.9.8"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="id-1.9.3.9.8" }
+
+<div class="pgContent"><p>
    Ajouter une contrainte <code class="literal">NOT NULL</code> à un domaine :
    </p><pre class="programlisting">ALTER DOMAIN codezip SET NOT NULL;</pre><p>
    Supprimer une contrainte <code class="literal">NOT NULL</code> d'un domaine :
@@ -149,7 +176,11 @@ ALTER DOMAIN codezip RENAME CONSTRAINT verif_zip TO zip_verif;
   </p><p>
    Déplacer le domaine dans un schéma différent :
    </p><pre class="programlisting">ALTER DOMAIN zipcode SET SCHEMA customers;</pre><p>
-  </p></div><div class="refsect1" id="SQL-ALTERDOMAIN-COMPATIBILITY"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="SQL-ALTERDOMAIN-COMPATIBILITY" }
+
+<div class="pgContent"><p>
    <code class="command">ALTER DOMAIN</code> se conforme au standard
    <acronym class="acronym">SQL</acronym>, à l'exception des variantes <code class="literal">OWNER</code>,
    <code class="literal">RENAME</code>, <code class="literal">SET SCHEMA</code> et <code class="literal">VALIDATE
@@ -157,4 +188,8 @@ ALTER DOMAIN codezip RENAME CONSTRAINT verif_zip TO zip_verif;
    <span class="productname">PostgreSQL</span>. L'option <code class="literal">NOT VALID</code>
    de la variante <code class="literal">ADD CONSTRAINT</code> est elle-aussi une extension
    de <span class="productname">PostgreSQL</span>.
-  </p></div><div class="refsect1" id="SQL-ALTERDOMAIN-SEE-ALSO"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-createdomain.html" title="CREATE DOMAIN"><span class="refentrytitle">CREATE DOMAIN</span></a>, <a class="xref" href="sql-dropdomain.html" title="DROP DOMAIN"><span class="refentrytitle">DROP DOMAIN</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="SQL-ALTERDOMAIN-SEE-ALSO" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-createdomain.html" title="CREATE DOMAIN"><span class="refentrytitle">CREATE DOMAIN</span></a>, <a class="xref" href="sql-dropdomain.html" title="DROP DOMAIN"><span class="refentrytitle">DROP DOMAIN</span></a></span></div>

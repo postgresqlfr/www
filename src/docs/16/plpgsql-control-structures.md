@@ -1,14 +1,29 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>43.6. Structures de contrôle</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="plpgsql-statements.html" title="43.5. Instructions de base" /><link rel="next" href="plpgsql-cursors.html" title="43.7. Curseurs" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="plpgsql.html"><span class="application">PL/pgSQL</span>  --  Langage de procédures <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Structures de contrôle</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="plpgsql-statements.html" title="43.5. Instructions de base">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="plpgsql.html" title="Chapitre 43. PL/pgSQL  --  Langage de procédures SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="plpgsql-cursors.html" title="43.7. Curseurs">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">43.5. Instructions de base </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 43.7. Curseurs</td></tr></table></div><div class="sect1" id="PLPGSQL-CONTROL-STRUCTURES"><div class="titlepage"><div><div><h2 class="title" style="clear: both">43.6. Structures de contrôle <a href="#PLPGSQL-CONTROL-STRUCTURES" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="plpgsql-control-structures.html#PLPGSQL-STATEMENTS-RETURNING">43.6.1. Retour d'une fonction</a></span></dt><dt><span class="sect2"><a href="plpgsql-control-structures.html#PLPGSQL-STATEMENTS-RETURNING-PROCEDURE">43.6.2. Retour d'une procédure</a></span></dt><dt><span class="sect2"><a href="plpgsql-control-structures.html#PLPGSQL-STATEMENTS-CALLING-PROCEDURE">43.6.3. Appeler une procédure</a></span></dt><dt><span class="sect2"><a href="plpgsql-control-structures.html#PLPGSQL-CONDITIONALS">43.6.4. Contrôles conditionnels</a></span></dt><dt><span class="sect2"><a href="plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS">43.6.5. Boucles simples</a></span></dt><dt><span class="sect2"><a href="plpgsql-control-structures.html#PLPGSQL-RECORDS-ITERATING">43.6.6. Boucler dans les résultats de requêtes</a></span></dt><dt><span class="sect2"><a href="plpgsql-control-structures.html#PLPGSQL-FOREACH-ARRAY">43.6.7. Boucler dans des tableaux</a></span></dt><dt><span class="sect2"><a href="plpgsql-control-structures.html#PLPGSQL-ERROR-TRAPPING">43.6.8. Récupérer les erreurs</a></span></dt><dt><span class="sect2"><a href="plpgsql-control-structures.html#PLPGSQL-CALL-STACK">43.6.9. Obtenir des informations sur l'emplacement d'exécution</a></span></dt></dl></div><p>
+---
+title: "43.6. Structures de contrôle"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="plpgsql.html"><span class="application">PL/pgSQL</span>  --  Langage de procédures <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Structures de contrôle</span><div class="supported-versions">Supported Versions: <a href="../18/plpgsql-control-structures.html">18</a> / <a href="../17/plpgsql-control-structures.html">17</a> / <strong>16</strong> / <a href="../15/plpgsql-control-structures.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="plpgsql-statements.html" title="43.5. Instructions de base">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="plpgsql.html" title="Chapitre 43. PL/pgSQL  --  Langage de procédures SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="plpgsql-cursors.html" title="43.7. Curseurs">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">43.5. Instructions de base </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 43.7. Curseurs</td></tr></table></div></div>
+
+## 43\.6\. Structures de contrôle { id="PLPGSQL-CONTROL-STRUCTURES" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="plpgsql-control-structures.html#PLPGSQL-STATEMENTS-RETURNING">43.6.1. Retour d'une fonction</a></span></dt><dt><span class="sect2"><a href="plpgsql-control-structures.html#PLPGSQL-STATEMENTS-RETURNING-PROCEDURE">43.6.2. Retour d'une procédure</a></span></dt><dt><span class="sect2"><a href="plpgsql-control-structures.html#PLPGSQL-STATEMENTS-CALLING-PROCEDURE">43.6.3. Appeler une procédure</a></span></dt><dt><span class="sect2"><a href="plpgsql-control-structures.html#PLPGSQL-CONDITIONALS">43.6.4. Contrôles conditionnels</a></span></dt><dt><span class="sect2"><a href="plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS">43.6.5. Boucles simples</a></span></dt><dt><span class="sect2"><a href="plpgsql-control-structures.html#PLPGSQL-RECORDS-ITERATING">43.6.6. Boucler dans les résultats de requêtes</a></span></dt><dt><span class="sect2"><a href="plpgsql-control-structures.html#PLPGSQL-FOREACH-ARRAY">43.6.7. Boucler dans des tableaux</a></span></dt><dt><span class="sect2"><a href="plpgsql-control-structures.html#PLPGSQL-ERROR-TRAPPING">43.6.8. Récupérer les erreurs</a></span></dt><dt><span class="sect2"><a href="plpgsql-control-structures.html#PLPGSQL-CALL-STACK">43.6.9. Obtenir des informations sur l'emplacement d'exécution</a></span></dt></dl></div><p>
     Les structures de contrôle sont probablement la partie la plus utile (et importante)
     de <span class="application">PL/pgSQL</span>. Grâce aux structures de contrôle de
     <span class="application">PL/pgSQL</span>, vous pouvez manipuler les données
     <span class="productname">PostgreSQL</span> de façon très flexible et puissante.
-   </p><div class="sect2" id="PLPGSQL-STATEMENTS-RETURNING"><div class="titlepage"><div><div><h3 class="title">43.6.1. Retour d'une fonction <a href="#PLPGSQL-STATEMENTS-RETURNING" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 43\.6\.1\. Retour d'une fonction { id="PLPGSQL-STATEMENTS-RETURNING" }
+
+<div class="pgContent"><p>
      Il y a deux commandes disponibles qui vous permettent de renvoyer des données
      d'une fonction : <code class="command">RETURN</code> et <code class="command">RETURN
      NEXT</code>.
-    </p><div class="sect3" id="PLPGSQL-STATEMENTS-RETURNING-RETURN"><div class="titlepage"><div><div><h4 class="title">43.6.1.1. <code class="command">RETURN</code> <a href="#PLPGSQL-STATEMENTS-RETURNING-RETURN" class="id_link">#</a></h4></div></div></div><pre class="synopsis">RETURN <em class="replaceable"><code>expression</code></em>;
+    </p></div>
+
+#### 43\.6\.1\.1\. <code class="command">RETURN</code> { id="PLPGSQL-STATEMENTS-RETURNING-RETURN" }
+
+<div class="pgContent"><pre class="synopsis">RETURN <em class="replaceable"><code>expression</code></em>;
     </pre><p>
      <code class="command">RETURN</code> accompagné d'une expression termine la fonction et
      renvoie le valeur de l'<em class="replaceable"><code>expression</code></em> à l'appelant.
@@ -50,7 +65,11 @@ RETURN scalar_var;
 RETURN composite_type_var;
 RETURN (1, 2, 'three'::text);  -- must cast columns to correct types
      </pre><p>
-    </p></div><div class="sect3" id="PLPGSQL-STATEMENTS-RETURNING-RETURN-NEXT"><div class="titlepage"><div><div><h4 class="title">43.6.1.2. <code class="command">RETURN NEXT</code> et <code class="command">RETURN QUERY</code> <a href="#PLPGSQL-STATEMENTS-RETURNING-RETURN-NEXT" class="id_link">#</a></h4></div></div></div><a id="id-1.8.8.8.3.4.2" class="indexterm"></a><a id="id-1.8.8.8.3.4.3" class="indexterm"></a><pre class="synopsis">
+    </p></div>
+
+#### 43\.6\.1\.2\. <code class="command">RETURN NEXT</code> et <code class="command">RETURN QUERY</code> { id="PLPGSQL-STATEMENTS-RETURNING-RETURN-NEXT" }
+
+<div class="pgContent"><a id="id-1.8.8.8.3.4.2" class="indexterm"></a><a id="id-1.8.8.8.3.4.3" class="indexterm"></a><pre class="synopsis">
 RETURN NEXT <em class="replaceable"><code>expression</code></em>;
 RETURN QUERY <em class="replaceable"><code>requete</code></em>;
 RETURN QUERY EXECUTE <em class="replaceable"><code>command-string</code></em> [<span class="optional"> USING <em class="replaceable"><code>expression</code></em> [<span class="optional">, ...</span>] </span>];
@@ -171,7 +190,11 @@ SELECT * FROM obtient_idvol_disponibles(CURRENT_DATE);
       ayant une mémoire suffisante pour enregistrer des ensembles de résultats
       plus importants en mémoire doivent envisager l'augmentation de ce
       paramètre.
-     </p></div></div></div><div class="sect2" id="PLPGSQL-STATEMENTS-RETURNING-PROCEDURE"><div class="titlepage"><div><div><h3 class="title">43.6.2. Retour d'une procédure <a href="#PLPGSQL-STATEMENTS-RETURNING-PROCEDURE" class="id_link">#</a></h3></div></div></div><p>
+     </p></div></div>
+
+### 43\.6\.2\. Retour d'une procédure { id="PLPGSQL-STATEMENTS-RETURNING-PROCEDURE" }
+
+<div class="pgContent"><p>
     Une procédure n'a pas de valeur de retour. De ce fait, une procédure peut
     se terminer sans instruction <code class="command">RETURN</code>. Si vous souhaitez
     utiliser l'instruction <code class="command">RETURN</code> pour quitter le code en
@@ -179,7 +202,11 @@ SELECT * FROM obtient_idvol_disponibles(CURRENT_DATE);
    </p><p>
     Si une procédure a des paramètres en sortie, les valeurs finales des paramètres
     en sortie seront renvoyées à l'appelant.
-   </p></div><div class="sect2" id="PLPGSQL-STATEMENTS-CALLING-PROCEDURE"><div class="titlepage"><div><div><h3 class="title">43.6.3. Appeler une procédure <a href="#PLPGSQL-STATEMENTS-CALLING-PROCEDURE" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 43\.6\.3\. Appeler une procédure { id="PLPGSQL-STATEMENTS-CALLING-PROCEDURE" }
+
+<div class="pgContent"><p>
     Une fonction, une procédure et un bloc <code class="command">DO</code> en
     <span class="application">PL/pgSQL</span> peut appeler une procédure en
     appelant <code class="command">CALL</code>. Les paramètres en sortie sont gérées
@@ -209,7 +236,11 @@ $$;
      La variable correspondant à un paramètre en sortie peut être une variable
      ou un champ simple d'une variable de type composite. Actuellement, cela
      ne peut pas être un élément d'un tableau.
-   </p></div><div class="sect2" id="PLPGSQL-CONDITIONALS"><div class="titlepage"><div><div><h3 class="title">43.6.4. Contrôles conditionnels <a href="#PLPGSQL-CONDITIONALS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 43\.6\.4\. Contrôles conditionnels { id="PLPGSQL-CONDITIONALS" }
+
+<div class="pgContent"><p>
     Les instructions <code class="command">IF</code> et <code class="command">CASE</code> vous permettent d'exécuter des commandes
     basées sur certaines conditions. <span class="application">PL/pgSQL</span> a trois formes de
     <code class="literal">IF</code> :
@@ -217,7 +248,11 @@ $$;
 
     et deux formes de <code class="command">CASE</code> :
     </p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p><code class="literal">CASE ... WHEN ... THEN ... ELSE ... END CASE</code></p></li><li class="listitem"><p><code class="literal">CASE WHEN ... THEN ... ELSE ... END CASE</code></p></li></ul></div><p>
-   </p><div class="sect3" id="PLPGSQL-CONDITIONALS-IF-THEN"><div class="titlepage"><div><div><h4 class="title">43.6.4.1. <code class="literal">IF-THEN</code> <a href="#PLPGSQL-CONDITIONALS-IF-THEN" class="id_link">#</a></h4></div></div></div><pre class="synopsis">IF <em class="replaceable"><code>expression-booleenne</code></em> THEN
+   </p></div>
+
+#### 43\.6\.4\.1\. <code class="literal">IF\-THEN</code> { id="PLPGSQL-CONDITIONALS-IF-THEN" }
+
+<div class="pgContent"><pre class="synopsis">IF <em class="replaceable"><code>expression-booleenne</code></em> THEN
     <em class="replaceable"><code>instructions</code></em>
 END IF;
     </pre><p>
@@ -231,7 +266,11 @@ END IF;
     UPDATE utilisateurs SET email = v_email WHERE id_utilisateur = v_id_utilisateur;
 END IF;
      </pre><p>
-    </p></div><div class="sect3" id="PLPGSQL-CONDITIONALS-IF-THEN-ELSE"><div class="titlepage"><div><div><h4 class="title">43.6.4.2. <code class="literal">IF-THEN-ELSE</code> <a href="#PLPGSQL-CONDITIONALS-IF-THEN-ELSE" class="id_link">#</a></h4></div></div></div><pre class="synopsis">IF <em class="replaceable"><code>expression-booleenne</code></em> THEN
+    </p></div>
+
+#### 43\.6\.4\.2\. <code class="literal">IF\-THEN\-ELSE</code> { id="PLPGSQL-CONDITIONALS-IF-THEN-ELSE" }
+
+<div class="pgContent"><pre class="synopsis">IF <em class="replaceable"><code>expression-booleenne</code></em> THEN
     <em class="replaceable"><code>instructions</code></em>
 ELSE
     <em class="replaceable"><code>instructions</code></em>
@@ -258,7 +297,11 @@ ELSE
     RETURN 'f';
 END IF;
      </pre><p>
-    </p></div><div class="sect3" id="PLPGSQL-CONDITIONALS-IF-THEN-ELSIF"><div class="titlepage"><div><div><h4 class="title">43.6.4.3. <code class="literal">IF-THEN-ELSIF</code> <a href="#PLPGSQL-CONDITIONALS-IF-THEN-ELSIF" class="id_link">#</a></h4></div></div></div><pre class="synopsis">IF <em class="replaceable"><code>expression-booleenne</code></em> THEN
+    </p></div>
+
+#### 43\.6\.4\.3\. <code class="literal">IF\-THEN\-ELSIF</code> { id="PLPGSQL-CONDITIONALS-IF-THEN-ELSIF" }
+
+<div class="pgContent"><pre class="synopsis">IF <em class="replaceable"><code>expression-booleenne</code></em> THEN
     <em class="replaceable"><code>instructions</code></em>
 [<span class="optional"> ELSIF <em class="replaceable"><code>expression-booleenne</code></em> THEN
     <em class="replaceable"><code>instructions</code></em>
@@ -317,7 +360,11 @@ END IF;
       IF</code> pour chaque <code class="literal">IF</code>, donc c'est un peu plus
      compliqué que d'utiliser <code class="literal">ELSIF</code> quand il y a beaucoup
      d'autres alternatives.
-    </p></div><div class="sect3" id="PLPGSQL-CONDITIONALS-SIMPLE-CASE"><div class="titlepage"><div><div><h4 class="title">43.6.4.4. <code class="literal">CASE</code> simple <a href="#PLPGSQL-CONDITIONALS-SIMPLE-CASE" class="id_link">#</a></h4></div></div></div><pre class="synopsis">
+    </p></div>
+
+#### 43\.6\.4\.4\. <code class="literal">CASE</code> simple { id="PLPGSQL-CONDITIONALS-SIMPLE-CASE" }
+
+<div class="pgContent"><pre class="synopsis">
 CASE <em class="replaceable"><code>expression_recherche</code></em>
     WHEN <em class="replaceable"><code>expression</code></em> [<span class="optional">, <em class="replaceable"><code>expression</code></em> [<span class="optional"> ... </span>]</span>] THEN
       <em class="replaceable"><code>instructions</code></em>
@@ -352,7 +399,11 @@ CASE x
         msg := 'autre valeur que un ou deux';
 END CASE;
      </pre><p>
-    </p></div><div class="sect3" id="PLPGSQL-CONDITIONALS-SEARCHED-CASE"><div class="titlepage"><div><div><h4 class="title">43.6.4.5. <code class="literal">CASE</code> recherché <a href="#PLPGSQL-CONDITIONALS-SEARCHED-CASE" class="id_link">#</a></h4></div></div></div><pre class="synopsis">
+    </p></div>
+
+#### 43\.6\.4\.5\. <code class="literal">CASE</code> recherché { id="PLPGSQL-CONDITIONALS-SEARCHED-CASE" }
+
+<div class="pgContent"><pre class="synopsis">
 CASE
     WHEN <em class="replaceable"><code>expression_booléenne</code></em> THEN
       <em class="replaceable"><code>instructions</code></em>
@@ -391,12 +442,20 @@ END CASE;
      <code class="literal">IF-THEN-ELSIF</code>, sauf pour la règle qui dit qu'atteindre
      une clause <code class="literal">ELSE</code> omise résulte dans une erreur plutôt
      que ne rien faire.
-    </p></div></div><div class="sect2" id="PLPGSQL-CONTROL-STRUCTURES-LOOPS"><div class="titlepage"><div><div><h3 class="title">43.6.5. Boucles simples <a href="#PLPGSQL-CONTROL-STRUCTURES-LOOPS" class="id_link">#</a></h3></div></div></div><a id="id-1.8.8.8.7.2" class="indexterm"></a><p>
+    </p></div>
+
+### 43\.6\.5\. Boucles simples { id="PLPGSQL-CONTROL-STRUCTURES-LOOPS" }
+
+<div class="pgContent"><a id="id-1.8.8.8.7.2" class="indexterm"></a><p>
     Grâce aux instructions <code class="literal">LOOP</code>, <code class="literal">EXIT</code>,
     <code class="literal">CONTINUE</code>, <code class="literal">WHILE</code>
     <code class="literal">FOR</code> et <code class="literal">FOREACH</code>, vous pouvez faire en sorte que vos fonctions
     <span class="application">PL/pgSQL</span> répètent une série de commandes.
-   </p><div class="sect3" id="PLPGSQL-CONTROL-STRUCTURES-LOOPS-LOOP"><div class="titlepage"><div><div><h4 class="title">43.6.5.1. <code class="literal">LOOP</code> <a href="#PLPGSQL-CONTROL-STRUCTURES-LOOPS-LOOP" class="id_link">#</a></h4></div></div></div><pre class="synopsis">[<span class="optional">&lt;&lt;<em class="replaceable"><code>label</code></em>&gt;&gt;</span>]
+   </p></div>
+
+#### 43\.6\.5\.1\. <code class="literal">LOOP</code> { id="PLPGSQL-CONTROL-STRUCTURES-LOOPS-LOOP" }
+
+<div class="pgContent"><pre class="synopsis">[<span class="optional">&lt;&lt;<em class="replaceable"><code>label</code></em>&gt;&gt;</span>]
 LOOP
     <em class="replaceable"><code>instructions</code></em>
 END LOOP [<span class="optional"> <em class="replaceable"><code>label</code></em> </span>];
@@ -407,7 +466,11 @@ END LOOP [<span class="optional"> <em class="replaceable"><code>label</code></em
      peut être utilisé par les instructions <code class="literal">EXIT</code> et
      <code class="literal">CONTINUE</code> dans le cas de boucles imbriquées pour définir la
      boucle impliquée.
-    </p></div><div class="sect3" id="PLPGSQL-CONTROL-STRUCTURES-LOOPS-EXIT"><div class="titlepage"><div><div><h4 class="title">43.6.5.2. <code class="literal">EXIT</code> <a href="#PLPGSQL-CONTROL-STRUCTURES-LOOPS-EXIT" class="id_link">#</a></h4></div></div></div><a id="id-1.8.8.8.7.5.2" class="indexterm"></a><pre class="synopsis">EXIT [<span class="optional"> <em class="replaceable"><code>label</code></em> </span>] [<span class="optional"> WHEN <em class="replaceable"><code>expression-booléenne</code></em> </span>];
+    </p></div>
+
+#### 43\.6\.5\.2\. <code class="literal">EXIT</code> { id="PLPGSQL-CONTROL-STRUCTURES-LOOPS-EXIT" }
+
+<div class="pgContent"><a id="id-1.8.8.8.7.5.2" class="indexterm"></a><pre class="synopsis">EXIT [<span class="optional"> <em class="replaceable"><code>label</code></em> </span>] [<span class="optional"> WHEN <em class="replaceable"><code>expression-booléenne</code></em> </span>];
     </pre><p>
      Si aucun <em class="replaceable"><code>label</code></em> n'est donné, la boucle la plus
      imbriquée se termine et l'instruction suivant <code class="literal">END LOOP</code> est
@@ -457,7 +520,11 @@ BEGIN
     -- les traitements ici seront ignorés quand stocks &gt; 100000
 END;
      </pre><p>
-    </p></div><div class="sect3" id="PLPGSQL-CONTROL-STRUCTURES-LOOPS-CONTINUE"><div class="titlepage"><div><div><h4 class="title">43.6.5.3. <code class="literal">CONTINUE</code> <a href="#PLPGSQL-CONTROL-STRUCTURES-LOOPS-CONTINUE" class="id_link">#</a></h4></div></div></div><a id="id-1.8.8.8.7.6.2" class="indexterm"></a><pre class="synopsis">CONTINUE [<span class="optional"> <em class="replaceable"><code>label</code></em> </span>] [<span class="optional"> WHEN <em class="replaceable"><code>expression-booléenne</code></em> </span>];
+    </p></div>
+
+#### 43\.6\.5\.3\. <code class="literal">CONTINUE</code> { id="PLPGSQL-CONTROL-STRUCTURES-LOOPS-CONTINUE" }
+
+<div class="pgContent"><a id="id-1.8.8.8.7.6.2" class="indexterm"></a><pre class="synopsis">CONTINUE [<span class="optional"> <em class="replaceable"><code>label</code></em> </span>] [<span class="optional"> WHEN <em class="replaceable"><code>expression-booléenne</code></em> </span>];
     </pre><p>
      Si aucun <em class="replaceable"><code>label</code></em> n'est donné, la prochaine
      itération de la boucle interne est commencée. C'est-à-dire que toutes
@@ -484,7 +551,11 @@ END;
     -- quelques traitements pour nombre IN [50 .. 100]
 END LOOP;
      </pre><p>
-    </p></div><div class="sect3" id="PLPGSQL-CONTROL-STRUCTURES-LOOPS-WHILE"><div class="titlepage"><div><div><h4 class="title">43.6.5.4. <code class="literal">WHILE</code> <a href="#PLPGSQL-CONTROL-STRUCTURES-LOOPS-WHILE" class="id_link">#</a></h4></div></div></div><a id="id-1.8.8.8.7.7.2" class="indexterm"></a><pre class="synopsis">[<span class="optional">&lt;&lt;<em class="replaceable"><code>label</code></em>&gt;&gt;</span>]
+    </p></div>
+
+#### 43\.6\.5\.4\. <code class="literal">WHILE</code> { id="PLPGSQL-CONTROL-STRUCTURES-LOOPS-WHILE" }
+
+<div class="pgContent"><a id="id-1.8.8.8.7.7.2" class="indexterm"></a><pre class="synopsis">[<span class="optional">&lt;&lt;<em class="replaceable"><code>label</code></em>&gt;&gt;</span>]
 WHILE <em class="replaceable"><code>expression-booléenne</code></em> LOOP
     <em class="replaceable"><code>instructions</code></em>
 END LOOP [<span class="optional"> <em class="replaceable"><code>label</code></em> </span>];
@@ -502,7 +573,11 @@ WHILE NOT termine LOOP
     -- quelques traitements ici
 END LOOP;
      </pre><p>
-    </p></div><div class="sect3" id="PLPGSQL-INTEGER-FOR"><div class="titlepage"><div><div><h4 class="title">43.6.5.5. <code class="literal">FOR</code> (variante avec entier) <a href="#PLPGSQL-INTEGER-FOR" class="id_link">#</a></h4></div></div></div><pre class="synopsis">[<span class="optional">&lt;&lt;<em class="replaceable"><code>label</code></em>&gt;&gt;</span>]
+    </p></div>
+
+#### 43\.6\.5\.5\. <code class="literal">FOR</code> (variante avec entier) { id="PLPGSQL-INTEGER-FOR" }
+
+<div class="pgContent"><pre class="synopsis">[<span class="optional">&lt;&lt;<em class="replaceable"><code>label</code></em>&gt;&gt;</span>]
 FOR <em class="replaceable"><code>nom</code></em> IN [<span class="optional"> REVERSE </span>] <em class="replaceable"><code>expression</code></em> .. <em class="replaceable"><code>expression</code></em> [<span class="optional"> BY <em class="replaceable"><code>expression</code></em> </span>] LOOP
     <em class="replaceable"><code>instruction</code></em>
 END LOOP [<span class="optional"> <em class="replaceable"><code>label</code></em> </span>];
@@ -543,7 +618,11 @@ END LOOP;
      <code class="literal">FOR</code>, alors la variable entière de boucle peut être
      référencée avec un nom qualifié en utilisant ce
      <em class="replaceable"><code>label</code></em>.
-    </p></div></div><div class="sect2" id="PLPGSQL-RECORDS-ITERATING"><div class="titlepage"><div><div><h3 class="title">43.6.6. Boucler dans les résultats de requêtes <a href="#PLPGSQL-RECORDS-ITERATING" class="id_link">#</a></h3></div></div></div><p>
+    </p></div>
+
+### 43\.6\.6\. Boucler dans les résultats de requêtes { id="PLPGSQL-RECORDS-ITERATING" }
+
+<div class="pgContent"><p>
     En utilisant un type de <code class="literal">FOR</code> différent, vous pouvez itérer au travers
     des résultats d'une requête et par là-même manipuler ces données. La
     syntaxe est la suivante :
@@ -623,7 +702,11 @@ END LOOP [<span class="optional"> <em class="replaceable"><code>label</code></em
     Une autre façon de spécifier la requête dont les résultats devront être
     itérés est de la déclarer comme un curseur. Ceci est décrit dans
     <a class="xref" href="plpgsql-cursors.html#PLPGSQL-CURSOR-FOR-LOOP" title="43.7.4. Boucler dans les résultats d'un curseur">Section 43.7.4</a>.
-   </p></div><div class="sect2" id="PLPGSQL-FOREACH-ARRAY"><div class="titlepage"><div><div><h3 class="title">43.6.7. Boucler dans des tableaux <a href="#PLPGSQL-FOREACH-ARRAY" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 43\.6\.7\. Boucler dans des tableaux { id="PLPGSQL-FOREACH-ARRAY" }
+
+<div class="pgContent"><p>
     La boucle <code class="literal">FOREACH</code> ressemble beaucoup à une
     boucle <code class="literal">FOR</code> mais, au lieu d'itérer sur les lignes
     renvoyées par une requêtes SQL, elle itère sur les éléments d'une
@@ -702,7 +785,11 @@ NOTICE:  ligne = {4,5,6}
 NOTICE:  ligne = {7,8,9}
 NOTICE:  ligne = {10,11,12}
     </pre><p>
-   </p></div><div class="sect2" id="PLPGSQL-ERROR-TRAPPING"><div class="titlepage"><div><div><h3 class="title">43.6.8. Récupérer les erreurs <a href="#PLPGSQL-ERROR-TRAPPING" class="id_link">#</a></h3></div></div></div><a id="id-1.8.8.8.10.2" class="indexterm"></a><p>
+   </p></div>
+
+### 43\.6\.8\. Récupérer les erreurs { id="PLPGSQL-ERROR-TRAPPING" }
+
+<div class="pgContent"><a id="id-1.8.8.8.10.2" class="indexterm"></a><p>
     Par défaut, toute erreur survenant dans une fonction
     <span class="application">PL/pgSQL</span> annule l'exécution de la fonction mais
     aussi de la transaction qui l'entoure. Vous pouvez récupérer les erreurs
@@ -837,7 +924,11 @@ SELECT fusionne_base(1, 'dennis');
      la table car il ré-essaiera l'opération quelque soit l'index qui a causé
      l'erreur. On pourrait avoir plus de sécurité en utilisant la fonctionnalité
      discuté ci-après pour vérifier que l'erreur récupérée était celle attendue.
-    </p></div></div><br class="example-break" /><div class="sect3" id="PLPGSQL-EXCEPTION-DIAGNOSTICS"><div class="titlepage"><div><div><h4 class="title">43.6.8.1. Obtenir des informations sur une erreur <a href="#PLPGSQL-EXCEPTION-DIAGNOSTICS" class="id_link">#</a></h4></div></div></div><p>
+    </p></div></div><br class="example-break" /></div>
+
+#### 43\.6\.8\.1\. Obtenir des informations sur une erreur { id="PLPGSQL-EXCEPTION-DIAGNOSTICS" }
+
+<div class="pgContent"><p>
      Les gestionnaires d'exception ont fréquemment besoin d'identifier l'erreur
      spécifique qui est survenue. Il existe deux façons d'obtenir l'information
      sur l'exception en cours dans <span class="application">PL/pgSQL</span> :
@@ -884,7 +975,11 @@ EXCEPTION WHEN OTHERS THEN
                           text_var3 = PG_EXCEPTION_HINT;
 END;
      </pre><p>
-    </p></div></div><div class="sect2" id="PLPGSQL-CALL-STACK"><div class="titlepage"><div><div><h3 class="title">43.6.9. Obtenir des informations sur l'emplacement d'exécution <a href="#PLPGSQL-CALL-STACK" class="id_link">#</a></h3></div></div></div><p>
+    </p></div>
+
+### 43\.6\.9\. Obtenir des informations sur l'emplacement d'exécution { id="PLPGSQL-CALL-STACK" }
+
+<div class="pgContent"><p>
     La commande <code class="command">GET DIAGNOSTICS</code>, précédemment décrite dans
     <a class="xref" href="plpgsql-statements.html#PLPGSQL-STATEMENTS-DIAGNOSTICS" title="43.5.5. Obtention du statut du résultat">Section 43.5.5</a>, récupère des informations
     sur l'état d'exécution courant (alors que la commande <code class="command">GET STACKED
@@ -937,4 +1032,4 @@ CONTEXT:  PL/pgSQL function fonction_externe() line 3 at RETURN
     <code class="literal">SCROLL</code> suppose que relire la sortie de la requête
     donnera des résultats cohérents, ce qu'une fonction volatile pourrait ne
     pas faire.
-   </p></div></div></div></body></html>
+   </p></div>

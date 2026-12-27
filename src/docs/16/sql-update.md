@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>UPDATE</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-unlisten.html" title="UNLISTEN" /><link rel="next" href="sql-vacuum.html" title="VACUUM" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">UPDATE</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-unlisten.html" title="UNLISTEN">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-vacuum.html" title="VACUUM">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">UNLISTEN </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> VACUUM</td></tr></table></div><div class="refentry" id="SQL-UPDATE"><div class="titlepage"></div><a id="id-1.9.3.183.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">UPDATE</span></h2><p>UPDATE — mettre à jour les lignes d'une table</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">[ WITH [ RECURSIVE ] <em class="replaceable"><code>requête_with</code></em> [, ...] ]
+---
+title: "UPDATE"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">UPDATE</span><div class="supported-versions">Supported Versions: <a href="../18/sql-update.html">18</a> / <a href="../17/sql-update.html">17</a> / <strong>16</strong> / <a href="../15/sql-update.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-unlisten.html" title="UNLISTEN">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-vacuum.html" title="VACUUM">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">UNLISTEN </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> VACUUM</td></tr></table></div><a id="SQL-UPDATE"></a><div class="titlepage"></div><a id="id-1.9.3.183.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">UPDATE</span>
+
+<div class="pgContent"><p>UPDATE — mettre à jour les lignes d'une table</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">[ WITH [ RECURSIVE ] <em class="replaceable"><code>requête_with</code></em> [, ...] ]
 UPDATE [ ONLY ] <em class="replaceable"><code>nom_table</code></em> [ * ] [ [ AS ] <em class="replaceable"><code>alias</code></em> ]
     SET { <em class="replaceable"><code>nom_colonne</code></em> = { <em class="replaceable"><code>expression</code></em> | DEFAULT } |
           ( <em class="replaceable"><code>nom_colonne</code></em> [, ...] ) = [ ROW ] ( { <em class="replaceable"><code>expression</code></em> | DEFAULT } [, ...] ) |
@@ -8,7 +19,11 @@ UPDATE [ ONLY ] <em class="replaceable"><code>nom_table</code></em> [ * ] [ [ AS
     [ FROM <em class="replaceable"><code>element_from</code></em> [, ...] ]
     [ WHERE <em class="replaceable"><code>condition</code></em> | WHERE CURRENT OF <em class="replaceable"><code>nom_curseur</code></em> ]
     [ RETURNING { * | <em class="replaceable"><code>expression_sortie</code></em> [ [ AS ] <em class="replaceable"><code>nom_sortie</code></em> ] } [, ...] ]
-  </pre></div><div class="refsect1" id="id-1.9.3.183.5"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.183.5" }
+
+<div class="pgContent"><p>
    <code class="command">UPDATE</code> modifie les valeurs des colonnes spécifiées pour
    toutes les lignes qui satisfont la condition. Seules les colonnes à
    modifier doivent être mentionnées dans la clause
@@ -34,7 +49,11 @@ UPDATE [ ONLY ] <em class="replaceable"><code>nom_table</code></em> [ * ] [ [ AS
    valeurs sont lues dans les
    <em class="replaceable"><code>expression</code></em>s ou
    <em class="replaceable"><code>condition</code></em>.
-  </p></div><div class="refsect1" id="id-1.9.3.183.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>requête_with</code></em></span></dt><dd><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.183.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>requête_with</code></em></span></dt><dd><p>
       La clause <code class="literal">WITH</code> vous permet de spécifier une ou
       plusieurs sous-requêtes qui peuvent être référencées par nom dans la
       requête<code class="command">UPDATE</code>. Voir <a class="xref" href="queries-with.html" title="7.8. Requêtes WITH (Common Table Expressions)">Section 7.8</a> et
@@ -109,7 +128,11 @@ UPDATE [ ONLY ] <em class="replaceable"><code>nom_table</code></em> [ * ] [ [ AS
       Indiquez <code class="literal">*</code> pour que toutes les colonnes soient renvoyées.
      </p></dd><dt><span class="term"><em class="replaceable"><code>nom_sortie</code></em></span></dt><dd><p>
       Un nom à utiliser pour une colonne renvoyée.
-     </p></dd></dl></div></div><div class="refsect1" id="id-1.9.3.183.7"><h2>Sorties</h2><p>
+     </p></dd></dl></div></div>
+
+## Sorties { id="id-1.9.3.183.7" }
+
+<div class="pgContent"><p>
    En cas de succès, une commande <code class="command">UPDATE</code> renvoie un message
    de la forme
    </p><pre class="screen">UPDATE <em class="replaceable"><code>total</code></em>
@@ -122,7 +145,11 @@ UPDATE [ ONLY ] <em class="replaceable"><code>nom_table</code></em> [ * ] [ [ AS
    mises à jour sont supprimées par un trigger <code class="literal">BEFORE UPDATE</code>.
    S'il vaut 0, aucune ligne n'a été mise à jour par cette requête
    (ce qui n'est pas considéré comme une erreur).
-  </p></div><div class="refsect1" id="id-1.9.3.183.8"><h2>Notes</h2><p>
+  </p></div>
+
+## Notes { id="id-1.9.3.183.8" }
+
+<div class="pgContent"><p>
    Lorsqu'une clause <code class="literal">FROM</code> est précisée, la table cible est jointe
    aux tables mentionnées dans <em class="replaceable"><code>element_from</code></em>, et chaque
    ligne en sortie de la jointure représente une opération de mise à jour pour
@@ -179,7 +206,11 @@ UPDATE [ ONLY ] <em class="replaceable"><code>nom_table</code></em> [ * ] [ [ AS
    des lignes mises à jour par la commande, comme la
    possibilité d'utiliser la clause <code class="literal">WITH</code> avec la commande
    <code class="command">UPDATE</code>.
-  </p></div><div class="refsect1" id="id-1.9.3.183.9"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="id-1.9.3.183.9" }
+
+<div class="pgContent"><p>
    Changer le mot <code class="literal">Drame</code> en <code class="literal">Dramatique</code> dans la colonne
    <code class="structfield">genre</code> de la table <code class="structname">films</code> :
 
@@ -271,7 +302,11 @@ COMMIT;
    </p><pre class="programlisting">
 UPDATE films SET genre = 'Dramatic' WHERE CURRENT OF c_films;
    </pre><p>
-  </p></div><div class="refsect1" id="id-1.9.3.183.10"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="id-1.9.3.183.10" }
+
+<div class="pgContent"><p>
    Cette commande est conforme au standard <acronym class="acronym">SQL</acronym>, à
    l'exception des clauses <code class="literal">FROM</code> et <code class="literal">RETURNING</code>
    qui sont des extensions <span class="productname">PostgreSQL</span>.
@@ -291,4 +326,4 @@ UPDATE films SET genre = 'Dramatic' WHERE CURRENT OF c_films;
    mise à jour pour une colonne individuelle peut être spécifiée en tant que
    <code class="literal">DEFAULT</code> dans le cas d'une liste d'expressions, mais pas à
    l'intérieur d'un sous-<code class="literal">SELECT</code>.
-  </p></div></div></div></body></html>
+  </p></div>

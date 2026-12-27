@@ -1,0 +1,34 @@
+---
+title: "Chapitre 60. Écrire un module de parcours personnalisé"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 18.6</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-node">Écrire un module de parcours personnalisé</span><div class="supported-versions">Supported Versions: <strong>18</strong> / <a href="../17/custom-scan.html">17</a> / <a href="../16/custom-scan.html">16</a> / <a href="../15/custom-scan.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="tablesample-support-functions.html" title="59.1. Fonctions de support d'une méthode d'échantillonnage">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="internals.html" title="Partie VII. Internes">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="custom-scan-path.html" title="60.1. Créer des parcours de chemin personnalisés">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">59.1. Fonctions de support d'une méthode d'échantillonnage </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 18.6">Sommaire</a></td><td width="40%" align="right" valign="top"> 60.1. Créer des parcours de chemin personnalisés</td></tr></table></div></div>
+
+## Chapitre 60\. Écrire un module de parcours personnalisé { id="CUSTOM-SCAN" }
+
+<div class="pgContent"><div class="toc"><p><strong>Table des matières</strong></p><dl class="toc"><dt><span class="sect1"><a href="custom-scan-path.html">60.1. Créer des parcours de chemin personnalisés</a></span></dt><dd><dl><dt><span class="sect2"><a href="custom-scan-path.html#CUSTOM-SCAN-PATH-CALLBACKS">60.1.1. Fonctions callbacks d'un parcours de chemin personnalisé</a></span></dt></dl></dd><dt><span class="sect1"><a href="custom-scan-plan.html">60.2. Créer des parcours de plans personnalisés</a></span></dt><dd><dl><dt><span class="sect2"><a href="custom-scan-plan.html#CUSTOM-SCAN-PLAN-CALLBACKS">60.2.1. Fonctions callbacks d'un plan de parcours personnalisé</a></span></dt></dl></dd><dt><span class="sect1"><a href="custom-scan-execution.html">60.3. Exécution de parcours personnalisés</a></span></dt><dd><dl><dt><span class="sect2"><a href="custom-scan-execution.html#CUSTOM-SCAN-EXECUTION-CALLBACKS">60.3.1. Fonction callbacks d'exécution d'un parcours personnalisé</a></span></dt></dl></dd></dl></div><a id="id-1.10.12.2" class="indexterm"></a><p>
+  <span class="productname">PostgreSQL</span> supporte un ensemble de
+  fonctionnalités expérimentales destinées à permettre à
+  des modules d'extension d'ajouter de nouveaux types de parcours au
+  système. Contrairement aux <a class="link" href="fdwhandler.html" title="Chapitre 58. Écrire un wrapper de données distantes">wrapper de
+   données distantes</a>, qui sont seulement en charge de savoir
+  comment parcourir leurs propres tables distantes, un module de parcours
+  personnalisé peut fournir une méthode alternative de parcours de
+  n'importe quelle relation du système. Typiquement, la motivation pour
+  écrire un module de parcours personnalisé serait d'utiliser des
+  optimisations non supportées par le système de base, telles que la
+  mise en cache ou certaines formes d'accélération matérielles. Ce
+  chapitre décrit les grandes lignes de l'écriture d'un nouveau module
+  de parcours personnalisé.
+ </p><p>
+  Développer un nouveau type de parcours personnalisé est un
+  processus en trois étapes. Premièrement, lors de la planification,
+  il est nécessaire de générer des chemins d'accès représentant un
+  parcours utilisant la stratégie proposée. Deuxièmement, si l'un de
+  ces chemins d'accès est sélectionné par le planificateur comme
+  la stratégie optimale pour parcourir une relation particulière,
+  le chemin d'accès doit être converti en plan. Finalement, il doit
+  être possible d'exécuter le plan et de générer le même résultat
+  qui aurait été généré pour tous les autres chemins d'accès visant
+  la même relation.
+ </p></div>

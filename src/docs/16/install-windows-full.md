@@ -1,9 +1,15 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>18.1. Construire avec Visual C++ ou le Microsoft Windows SDK</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="install-windows.html" title="Chapitre 18. Installation à partir du code source sur Windows" /><link rel="next" href="runtime.html" title="Chapitre 19. Configuration du serveur et mise en place" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="install-windows.html">Installation à partir du code source sur
+---
+title: "18.1. Construire avec Visual C++ ou le Microsoft Windows SDK"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="install-windows.html">Installation à partir du code source sur
   <span class="productname">Windows</span></a></span> » <span class="breadcrumb-node">Construire avec <span class="productname">Visual C++</span> ou le
-   <span class="productname">Microsoft Windows SDK</span></span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="install-windows.html" title="Chapitre 18. Installation à partir du code source sur&#10;  Windows">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="install-windows.html" title="Chapitre 18. Installation à partir du code source sur&#10;  Windows">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="runtime.html" title="Chapitre 19. Configuration du serveur et mise en place">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 18. Installation à partir du code source sur
-  <span class="productname">Windows</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Chapitre 19. Configuration du serveur et mise en place</td></tr></table></div><div class="sect1" id="INSTALL-WINDOWS-FULL"><div class="titlepage"><div><div><h2 class="title" style="clear: both">18.1. Construire avec <span class="productname">Visual C++</span> ou le
-   <span class="productname">Microsoft Windows SDK</span> <a href="#INSTALL-WINDOWS-FULL" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="install-windows-full.html#INSTALL-WINDOWS-FULL-REQUIREMENTS">18.1.1. Prérequis</a></span></dt><dt><span class="sect2"><a href="install-windows-full.html#INSTALL-WINDOWS-FULL-64-BIT">18.1.2. Considérations spéciales pour Windows 64 bits</a></span></dt><dt><span class="sect2"><a href="install-windows-full.html#INSTALL-WINDOWS-FULL-BUILD">18.1.3. Construction</a></span></dt><dt><span class="sect2"><a href="install-windows-full.html#INSTALL-WINDOWS-FULL-CLEAN-INST">18.1.4. Nettoyage et installation</a></span></dt><dt><span class="sect2"><a href="install-windows-full.html#INSTALL-WINDOWS-FULL-REG-TESTS">18.1.5. Exécuter les tests de régression</a></span></dt></dl></div><p>
+   <span class="productname">Microsoft Windows SDK</span></span><div class="supported-versions">Supported Versions: <strong>16</strong> / <a href="../15/install-windows-full.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="install-windows.html" title="Chapitre 18. Installation à partir du code source sur&#10;  Windows">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="install-windows.html" title="Chapitre 18. Installation à partir du code source sur&#10;  Windows">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="runtime.html" title="Chapitre 19. Configuration du serveur et mise en place">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 18. Installation à partir du code source sur
+  <span class="productname">Windows</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Chapitre 19. Configuration du serveur et mise en place</td></tr></table></div></div>
+
+## 18\.1\. Construire avec <span class="productname">Visual C\+\+</span> ou le <span class="productname">Microsoft Windows SDK</span> { id="INSTALL-WINDOWS-FULL" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="install-windows-full.html#INSTALL-WINDOWS-FULL-REQUIREMENTS">18.1.1. Prérequis</a></span></dt><dt><span class="sect2"><a href="install-windows-full.html#INSTALL-WINDOWS-FULL-64-BIT">18.1.2. Considérations spéciales pour Windows 64 bits</a></span></dt><dt><span class="sect2"><a href="install-windows-full.html#INSTALL-WINDOWS-FULL-BUILD">18.1.3. Construction</a></span></dt><dt><span class="sect2"><a href="install-windows-full.html#INSTALL-WINDOWS-FULL-CLEAN-INST">18.1.4. Nettoyage et installation</a></span></dt><dt><span class="sect2"><a href="install-windows-full.html#INSTALL-WINDOWS-FULL-REG-TESTS">18.1.5. Exécuter les tests de régression</a></span></dt></dl></div><p>
    PostgreSQL peut être compilés avec la suite de compilation Visual
    C++ de Microsoft. Les compilateurs peuvent être soit <span class="productname">Visual
     Studio</span>, soit <span class="productname">Visual Studio Express</span>
@@ -79,7 +85,11 @@
    </p><pre class="programlisting">
 $ENV{MSBFLAGS}="/m";
    </pre><p>
-  </p><div class="sect2" id="INSTALL-WINDOWS-FULL-REQUIREMENTS"><div class="titlepage"><div><div><h3 class="title">18.1.1. Prérequis <a href="#INSTALL-WINDOWS-FULL-REQUIREMENTS" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 18\.1\.1\. Prérequis { id="INSTALL-WINDOWS-FULL-REQUIREMENTS" }
+
+<div class="pgContent"><p>
     Les outils suivants sont requis pour compiler
     <span class="productname">PostgreSQL</span>. Utilisez le fichier
     <code class="filename">config.pl</code> pour indiquer les chemins
@@ -188,7 +198,11 @@ $ENV{MSBFLAGS}="/m";
         <span class="application">pg_restore</span>. Les binaires sont disponibles sur
         le <a class="ulink" href="https://www.zlib.net" target="_top">site officiel</a>.
        </p></dd></dl></div><p>
-   </p></div><div class="sect2" id="INSTALL-WINDOWS-FULL-64-BIT"><div class="titlepage"><div><div><h3 class="title">18.1.2. Considérations spéciales pour Windows 64 bits <a href="#INSTALL-WINDOWS-FULL-64-BIT" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 18\.1\.2\. Considérations spéciales pour Windows 64 bits { id="INSTALL-WINDOWS-FULL-64-BIT" }
+
+<div class="pgContent"><p>
     PostgreSQL ne peut être compilé pour l'architecture x64 que sur un Windows 64
     bits.
    </p><p>
@@ -205,7 +219,11 @@ $ENV{MSBFLAGS}="/m";
     serveur 64 bits. Plusieurs bibliothèques de tierce partie que PostgreSQL
     supporte ne sont disponibles qu'en version 32 bits, auquel cas elles ne
     peuvent pas être utilisées avec un serveur PostgreSQL 64 bits.
-   </p></div><div class="sect2" id="INSTALL-WINDOWS-FULL-BUILD"><div class="titlepage"><div><div><h3 class="title">18.1.3. Construction <a href="#INSTALL-WINDOWS-FULL-BUILD" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 18\.1\.3\. Construction { id="INSTALL-WINDOWS-FULL-BUILD" }
+
+<div class="pgContent"><p>
     Pour compiler tout PostgreSQL dans la configuration publiée (par défaut), exécutez
     la commande :
     </p><pre class="screen"><strong class="userinput"><code>build</code></strong></pre><p>
@@ -231,7 +249,11 @@ $ENV{CONFIG}="Debug";
     à partir de l'invite, puis ouvrir le fichier
     <code class="filename">pgsql.sln</code> généré (dans le répertoire racine des
     sources) dans Visual Studio.
-   </p></div><div class="sect2" id="INSTALL-WINDOWS-FULL-CLEAN-INST"><div class="titlepage"><div><div><h3 class="title">18.1.4. Nettoyage et installation <a href="#INSTALL-WINDOWS-FULL-CLEAN-INST" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 18\.1\.4\. Nettoyage et installation { id="INSTALL-WINDOWS-FULL-CLEAN-INST" }
+
+<div class="pgContent"><p>
     La plupart du temps, la récupération automatique des dépendances dans
     Visual Studio prendra en charge les fichiers modifiés. Mais, s'il y a eu
     trop de modifications, il peut y avoir besoin de nettoyer
@@ -251,7 +273,11 @@ $ENV{CONFIG}="Debug";
     Si vous voulez seulement installer les applications clientes et les
     bibliothèques, vous pouvez utiliser ces commandes :
     </p><pre class="screen"><strong class="userinput"><code>install c:\destination\directory client</code></strong></pre><p>
-   </p></div><div class="sect2" id="INSTALL-WINDOWS-FULL-REG-TESTS"><div class="titlepage"><div><div><h3 class="title">18.1.5. Exécuter les tests de régression <a href="#INSTALL-WINDOWS-FULL-REG-TESTS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 18\.1\.5\. Exécuter les tests de régression { id="INSTALL-WINDOWS-FULL-REG-TESTS" }
+
+<div class="pgContent"><p>
     Pour exécuter les tests de régression, assurez-vous que vous avez terminé
     la construction de toutes les parties requises. Ensuite, assurez-vous que
     les DLL nécessaires au chargement de toutes les parties du système (comme
@@ -346,4 +372,4 @@ $ENV{PROVE_TESTS}='t/020*.pl t/010*.pl'
       défaut est <code class="literal">zstd</code>, qui cherchera une commande de ce nom
       dans <code class="envar">PATH</code> configuré.
      </p></dd></dl></div><p>
-  </p></div></div></div></body></html>
+  </p></div>

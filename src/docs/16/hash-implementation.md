@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>72.2. Implémentation</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="hash-intro.html" title="72.1. Aperçu" /><link rel="next" href="storage.html" title="Chapitre 73. Stockage physique de la base de données" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="hash-index.html">Index Hash</a></span> » <span class="breadcrumb-node">Implémentation</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="hash-intro.html" title="72.1. Aperçu">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="hash-index.html" title="Chapitre 72. Index Hash">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="storage.html" title="Chapitre 73. Stockage physique de la base de données">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">72.1. Aperçu </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Chapitre 73. Stockage physique de la base de données</td></tr></table></div><div class="sect1" id="HASH-IMPLEMENTATION"><div class="titlepage"><div><div><h2 class="title" style="clear: both">72.2. Implémentation <a href="#HASH-IMPLEMENTATION" class="id_link">#</a></h2></div></div></div><p>
+---
+title: "72.2. Implémentation"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="hash-index.html">Index Hash</a></span> » <span class="breadcrumb-node">Implémentation</span><div class="supported-versions">Supported Versions: <strong>16</strong> / <a href="../15/hash-implementation.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="hash-intro.html" title="72.1. Aperçu">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="hash-index.html" title="Chapitre 72. Index Hash">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="storage.html" title="Chapitre 73. Stockage physique de la base de données">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">72.1. Aperçu </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Chapitre 73. Stockage physique de la base de données</td></tr></table></div></div>
+
+## 72\.2\. Implémentation { id="HASH-IMPLEMENTATION" }
+
+<div class="pgContent"><p>
   Il existe quatre types de blocs dans un index hash : le bloc de
   méta-données (bloc zéro), qui contient des informations de contrôle
   allouées statiquement ; les blocs des buckets principaux  les
@@ -38,4 +45,4 @@
   <code class="filename">src/backend/access/hash/README</code>. L'algorithme de
   division est garanti contre les crashs et peut être relancé s'il ne s'est
   pas terminé correctement.
- </p></div></div></body></html>
+ </p></div>

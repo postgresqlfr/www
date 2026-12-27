@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>36.15. Mode de Compatibilité Informix</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="ecpg-sql-whenever.html" title="WHENEVER" /><link rel="next" href="ecpg-oracle-compat.html" title="36.16. Mode de compatibilité Oracle" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="ecpg.html"><span class="application">ECPG</span>  --  <acronym class="acronym">SQL</acronym> embarqué en C</a></span> » <span class="breadcrumb-node">Mode de Compatibilité <span class="productname">Informix</span></span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ecpg-sql-whenever.html" title="WHENEVER">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="ecpg.html" title="Chapitre 36. ECPG  --  SQL embarqué en C">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="ecpg-oracle-compat.html" title="36.16. Mode de compatibilité Oracle">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">WHENEVER </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 36.16. Mode de compatibilité <span class="productname">Oracle</span></td></tr></table></div><div class="sect1" id="ECPG-INFORMIX-COMPAT"><div class="titlepage"><div><div><h2 class="title" style="clear: both">36.15. Mode de Compatibilité <span class="productname">Informix</span> <a href="#ECPG-INFORMIX-COMPAT" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="ecpg-informix-compat.html#ECPG-INFORMIX-TYPES">36.15.1. Types supplémentaires</a></span></dt><dt><span class="sect2"><a href="ecpg-informix-compat.html#ECPG-INFORMIX-STATEMENTS">36.15.2. Ordres SQL Embarqués Supplémentaires/Manquants</a></span></dt><dt><span class="sect2"><a href="ecpg-informix-compat.html#ECPG-INFORMIX-SQLDA">36.15.3. Zones de Descripteurs SQLDA Compatibles Informix</a></span></dt><dt><span class="sect2"><a href="ecpg-informix-compat.html#ECPG-INFORMIX-FUNCTIONS">36.15.4. Fonctions Additionnelles</a></span></dt><dt><span class="sect2"><a href="ecpg-informix-compat.html#ECPG-INFORMIX-CONSTANTS">36.15.5. Constantes Supplémentaires</a></span></dt></dl></div><p>
+---
+title: "36.15. Mode de Compatibilité Informix"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="ecpg.html"><span class="application">ECPG</span>  --  <acronym class="acronym">SQL</acronym> embarqué en C</a></span> » <span class="breadcrumb-node">Mode de Compatibilité <span class="productname">Informix</span></span><div class="supported-versions">Supported Versions: <a href="../18/ecpg-informix-compat.html">18</a> / <a href="../17/ecpg-informix-compat.html">17</a> / <strong>16</strong> / <a href="../15/ecpg-informix-compat.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ecpg-sql-whenever.html" title="WHENEVER">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="ecpg.html" title="Chapitre 36. ECPG  --  SQL embarqué en C">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="ecpg-oracle-compat.html" title="36.16. Mode de compatibilité Oracle">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">WHENEVER </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 36.16. Mode de compatibilité <span class="productname">Oracle</span></td></tr></table></div></div>
+
+## 36\.15\. Mode de Compatibilité <span class="productname">Informix</span> { id="ECPG-INFORMIX-COMPAT" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="ecpg-informix-compat.html#ECPG-INFORMIX-TYPES">36.15.1. Types supplémentaires</a></span></dt><dt><span class="sect2"><a href="ecpg-informix-compat.html#ECPG-INFORMIX-STATEMENTS">36.15.2. Ordres SQL Embarqués Supplémentaires/Manquants</a></span></dt><dt><span class="sect2"><a href="ecpg-informix-compat.html#ECPG-INFORMIX-SQLDA">36.15.3. Zones de Descripteurs SQLDA Compatibles Informix</a></span></dt><dt><span class="sect2"><a href="ecpg-informix-compat.html#ECPG-INFORMIX-FUNCTIONS">36.15.4. Fonctions Additionnelles</a></span></dt><dt><span class="sect2"><a href="ecpg-informix-compat.html#ECPG-INFORMIX-CONSTANTS">36.15.5. Constantes Supplémentaires</a></span></dt></dl></div><p>
   <code class="command">ecpg</code> peut être exécuté dans un mode appelé <em class="firstterm">mode de compatibilité
    Informix</em>. Si ce mode est actif, il essaie de se comporté comme s'il était le
   précompilateur <span class="productname">Informix</span> pour <span class="productname">Informix</span> E/SQL.
@@ -45,7 +52,11 @@ $COMMIT;
   ne savent pas traiter des ranges comme par exemple <code class="literal">YEAR TO
    MINUTE</code>, donc vous n'aurez pas de support pour cela dans
   ECPG non plus.
- </p><div class="sect2" id="ECPG-INFORMIX-TYPES"><div class="titlepage"><div><div><h3 class="title">36.15.1. Types supplémentaires <a href="#ECPG-INFORMIX-TYPES" class="id_link">#</a></h3></div></div></div><p>
+ </p></div>
+
+### 36\.15\.1\. Types supplémentaires { id="ECPG-INFORMIX-TYPES" }
+
+<div class="pgContent"><p>
    Le pseudo-type "string" spécifique à Informix pour stocker des
    chaînes de caractères ajustées à droite est maintenant
    supporté dans le mode Informix sans avoir besoin d'utiliser
@@ -59,7 +70,11 @@ EXEC SQL END DECLARE SECTION;
 
 EXEC SQL FETCH MYCUR INTO :userid;
    </pre><p>
-  </p></div><div class="sect2" id="ECPG-INFORMIX-STATEMENTS"><div class="titlepage"><div><div><h3 class="title">36.15.2. Ordres SQL Embarqués Supplémentaires/Manquants <a href="#ECPG-INFORMIX-STATEMENTS" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 36\.15\.2\. Ordres SQL Embarqués Supplémentaires/Manquants { id="ECPG-INFORMIX-STATEMENTS" }
+
+<div class="pgContent"><p>
    </p><div class="variablelist"><dl class="variablelist"><dt id="ECPG-INFORMIX-STATEMENTS-CLOSE-DATABASE"><span class="term"><code class="literal">CLOSE DATABASE</code></span> <a href="#ECPG-INFORMIX-STATEMENTS-CLOSE-DATABASE" class="id_link">#</a></dt><dd><p>
        Cet ordre ferme la connexion courante. En fait, c'est un synonyme
        du <code class="literal">DISCONNECT CURRENT</code> d'ECPG:
@@ -81,7 +96,11 @@ EXEC SQL CLOSE DATABASE;
       </p></dd><dt id="ECPG-INFORMIX-STATEMENTS-FREE-STATEMENT-NAME"><span class="term"><code class="literal">FREE nom_requete</code></span> <a href="#ECPG-INFORMIX-STATEMENTS-FREE-STATEMENT-NAME" class="id_link">#</a></dt><dd><p>
        <code class="literal">FREE nom_requete</code> est un synonyme de <code class="literal">DEALLOCATE PREPARE nom_requete</code>.
       </p></dd></dl></div><p>
-  </p></div><div class="sect2" id="ECPG-INFORMIX-SQLDA"><div class="titlepage"><div><div><h3 class="title">36.15.3. Zones de Descripteurs SQLDA Compatibles Informix <a href="#ECPG-INFORMIX-SQLDA" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 36\.15\.3\. Zones de Descripteurs SQLDA Compatibles Informix { id="ECPG-INFORMIX-SQLDA" }
+
+<div class="pgContent"><p>
    Le mode de compatibilité Informix supporte une structure différente
    de celle décrite dans <a class="xref" href="ecpg-descriptors.html#ECPG-SQLDA-DESCRIPTORS" title="36.7.2. Zones de Descripteurs SQLDA">Section 36.7.2</a>. Voyez
    ci-dessous:
@@ -234,7 +253,11 @@ EXEC SQL INCLUDE sqlda.h;
    Pour plus d'informations, voyez l'entête
    <code class="literal">sqlda.h</code> et le test de non-régression
    <code class="literal">src/interfaces/ecpg/test/compat_informix/sqlda.pgc</code>.
-  </p></div><div class="sect2" id="ECPG-INFORMIX-FUNCTIONS"><div class="titlepage"><div><div><h3 class="title">36.15.4. Fonctions Additionnelles <a href="#ECPG-INFORMIX-FUNCTIONS" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 36\.15\.4\. Fonctions Additionnelles { id="ECPG-INFORMIX-FUNCTIONS" }
+
+<div class="pgContent"><p>
    </p><div class="variablelist"><dl class="variablelist"><dt id="ECPG-INFORMIX-FUNCTIONS-DECADD"><span class="term"><code class="function">decadd</code></span> <a href="#ECPG-INFORMIX-FUNCTIONS-DECADD" class="id_link">#</a></dt><dd><p>
        Ajoute deux valeurs décimales.
        </p><pre class="synopsis">
@@ -887,7 +910,11 @@ risnull(CINTTYPE, (char *) &amp;i);
 
        </pre><p>
       </p></dd></dl></div><p>
-  </p></div><div class="sect2" id="ECPG-INFORMIX-CONSTANTS"><div class="titlepage"><div><div><h3 class="title">36.15.5. Constantes Supplémentaires <a href="#ECPG-INFORMIX-CONSTANTS" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 36\.15\.5\. Constantes Supplémentaires { id="ECPG-INFORMIX-CONSTANTS" }
+
+<div class="pgContent"><p>
    Notez que toutes les constantes ici décrivent des erreurs et qu'elles
    sont toutes définies pour représenter des valeurs négatives. Dans
    les descriptions des différentes constantes vous pouvez aussi trouver
@@ -968,4 +995,4 @@ risnull(CINTTYPE, (char *) &amp;i);
        En interne, elle est définie à -1264 (la définition
        <span class="productname">Informix</span>).
       </p></dd></dl></div><p>
-  </p></div></div></div></body></html>
+  </p></div>

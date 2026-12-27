@@ -1,0 +1,243 @@
+---
+title: "34.13. Applications C++"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 17.11</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="ecpg.html"><span class="application">ECPG</span>  --  <acronym class="acronym">SQL</acronym> embarqué en C</a></span> » <span class="breadcrumb-node">Applications <acronym class="acronym">C++</acronym></span><div class="supported-versions">Supported Versions: <a href="../18/ecpg-cpp.html">18</a> / <strong>17</strong> / <a href="../16/ecpg-cpp.html">16</a> / <a href="../15/ecpg-cpp.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ecpg-lo.html" title="34.12. Large Objects">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="ecpg.html" title="Chapitre 34. ECPG  --  SQL embarqué en C">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="ecpg-sql-commands.html" title="34.14. Commandes SQL Embarquées">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">34.12. Large Objects </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 17.11">Sommaire</a></td><td width="40%" align="right" valign="top"> 34.14. Commandes SQL Embarquées</td></tr></table></div></div>
+
+## 34\.13\. Applications <acronym class="acronym">C\+\+</acronym> { id="ECPG-CPP" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="ecpg-cpp.html#ECPG-CPP-SCOPE">34.13.1. Portée des Variable Hôtes</a></span></dt><dt><span class="sect2"><a href="ecpg-cpp.html#ECPG-CPP-AND-C">34.13.2. Développement d'application C++ avec un Module Externe en C</a></span></dt></dl></div><p>
+   ECPG a un support limité pour les applications C++. Cette
+   section décrit certains pièges.
+  </p><p>
+   Le préprocesseur <code class="command">ecpg</code> prend un fichier
+   d'entrée écrit en C (ou quelque chose qui ressemble à du C) et
+   des commandes SQL embarquées, et convertit les commandes SQL
+   embarquées dans des morceaux de langage, et finalement génère
+   un fichier <code class="filename">.c</code>. Les déclarations de fichiers
+   d'entête des fonctions de librairie utilisées par les morceaux
+   de langage C que génère <code class="command">ecpg</code> sont entourées de
+   blocs <code class="literal">extern "C" { ... }</code> quand ils sont
+   utilisés en C++, ils devraient donc fonctionner de façon transparente
+   en C++.
+  </p><p>
+   En général, toutefois, le préprocesseur <code class="command">ecpg</code>
+   ne comprend que le C; il ne gère pas la syntaxe spéciale et les
+   mots réservés du langage C++. Par conséquent, du code SQL embarqué
+   écrit dans du code d'une application C++ qui utilise des fonctionnalités
+   compliquées spécifiques au C++ pourrait ne pas être préprocessé
+   correctement ou pourrait ne pas fonctionner comme prévu.
+  </p><p>
+   Une façon sûre d'utiliser du code SQL embarqué dans une application
+   C++ est de cacher les appels à ECPG dans un module C, que le code
+   C++ de l'application appelle pour accéder à la base, et lier ce module
+   avec le reste du code C++. Voyez <a class="xref" href="ecpg-cpp.html#ECPG-CPP-AND-C" title="34.13.2. Développement d'application C++ avec un Module Externe en C">Section 34.13.2</a>
+   à ce sujet.
+  </p></div>
+
+### 34\.13\.1\. Portée des Variable Hôtes { id="ECPG-CPP-SCOPE" }
+
+<div class="pgContent"><p>
+    Le préprocesseur <code class="command">ecpg</code> comprend la porté des
+    variables C. Dans le langage C, c'est plutôt simple parce que la
+    portée des variables ne dépend que du bloc de code dans lequel
+    elle se trouve. En C++, par contre, les variables d'instance sont
+    référencées dans un bloc de code différent de la position de déclaration,
+    ce qui fait que le préprocesseur <code class="command">ecpg</code> ne comprendra
+    pas la portée des variables d'instance.
+   </p><p>
+    Par exemple, dans le cas suivant, le préprocesseur <code class="command">ecpg</code>
+    ne peut pas trouver de déclaration pour la variable <code class="literal">dbname</code>
+    dans la méthode <code class="literal">test</code>, une erreur va donc se produire.
+
+</p><pre class="programlisting">
+class TestCpp
+{
+    EXEC SQL BEGIN DECLARE SECTION;
+    char dbname[1024];
+    EXEC SQL END DECLARE SECTION;
+
+  public:
+    TestCpp();
+    void test();
+    ~TestCpp();
+};
+
+TestCpp::TestCpp()
+{
+    EXEC SQL CONNECT TO testdb1;
+    EXEC SQL SELECT pg_catalog.set_config('search_path', '', false); EXEC SQL COMMIT;
+}
+
+void Test::test()
+{
+    EXEC SQL SELECT current_database() INTO :dbname;
+    printf("current_database = %s\n", dbname);
+}
+
+TestCpp::~TestCpp()
+{
+    EXEC SQL DISCONNECT ALL;
+}
+   </pre><p>
+
+   Ce code génèrera une erreur comme celle qui suit :
+   </p><pre class="screen">
+<strong class="userinput"><code>ecpg test_cpp.pgc</code></strong>
+test_cpp.pgc:28: ERROR: variable "dbname" is not declared
+   </pre><p>
+  </p><p>
+   Pour éviter ce problème de portée, la méthode <code class="literal">test</code>
+   pourrait être modifiée pour utiliser une variable locale comme stockage
+   intermédiaire. Mais cette approche n'est qu'un mauvais contournement,
+   parce qu'elle rend le code peu élégant et réduit la performance.
+
+   </p><pre class="programlisting">
+void TestCpp::test()
+{
+    EXEC SQL BEGIN DECLARE SECTION;
+    char tmp[1024];
+    EXEC SQL END DECLARE SECTION;
+
+    EXEC SQL SELECT current_database() INTO :tmp;
+    strlcpy(dbname, tmp, sizeof(tmp));
+
+    printf("current_database = %s\n", dbname);
+}
+   </pre><p>
+  </p></div>
+
+### 34\.13\.2\. Développement d'application C\+\+ avec un Module Externe en C { id="ECPG-CPP-AND-C" }
+
+<div class="pgContent"><p>
+   Si vous comprenez ces limitations techniques du préprocesseur
+   <code class="command">ecpg</code> en C++, vous arriverez peut-être à la conclusion
+   que lier des objets C et C++ au moment du link pour permettre à des
+   applications C++ d'utiliser les fonctionnalités d'ECPG pourrait
+   être mieux que d'utiliser des commandes SQL embarquées dans du code
+   C++ directement. Cette section décrit un moyen de séparer des commandes
+   SQL embarquées du code d'une application C++ à travers un exemple simple.
+   Dans cet exemple, l'application est implémentée en C++, alors que
+   C et ECPG sont utilisés pour se connecter au serveur PostgreSQL.
+  </p><p>
+   Trois types de fichiers devront être créés: un fichier C
+   (<code class="filename">*.pgc</code>), un fichier d'entête, et un fichier C++ :
+
+   </p><div class="variablelist"><dl class="variablelist"><dt id="ECPG-CPP-AND-C-TEST-MOD-PGC"><span class="term"><code class="filename">test_mod.pgc</code></span> <a href="#ECPG-CPP-AND-C-TEST-MOD-PGC" class="id_link">#</a></dt><dd><p>
+       Un module de routines pour exécuter des commandes SQL embarquées en C.
+       Il sera converti en <code class="filename">test_mod.c</code> par le préprocesseur.
+
+       </p><pre class="programlisting">
+#include "test_mod.h"
+#include &lt;stdio.h&gt;
+
+void
+db_connect()
+{
+    EXEC SQL CONNECT TO testdb1;
+    EXEC SQL SELECT pg_catalog.set_config('search_path', '', false); EXEC SQL COMMIT;
+}
+
+void
+db_test()
+{
+    EXEC SQL BEGIN DECLARE SECTION;
+    char dbname[1024];
+    EXEC SQL END DECLARE SECTION;
+
+    EXEC SQL SELECT current_database() INTO :dbname;
+    printf("current_database = %s\n", dbname);
+}
+
+void
+db_disconnect()
+{
+    EXEC SQL DISCONNECT ALL;
+}
+       </pre><p>
+      </p></dd><dt id="ECPG-CPP-AND-C-TEST-MOD-H"><span class="term"><code class="filename">test_mod.h</code></span> <a href="#ECPG-CPP-AND-C-TEST-MOD-H" class="id_link">#</a></dt><dd><p>
+       Un fichier d'entête avec les déclarations des fonctions
+       du module C (<code class="filename">test_mod.pgc</code>). Il est inclus
+       par <code class="filename">test_cpp.cpp</code>. Ce fichier devra avoir un
+       bloc <code class="literal">extern "C"</code> autour des déclarations,
+       parce qu'il sera lié à partir d'un module C++.
+
+       </p><pre class="programlisting">
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void db_connect();
+void db_test();
+void db_disconnect();
+
+#ifdef __cplusplus
+}
+#endif
+       </pre><p>
+      </p></dd><dt id="ECPG-CPP-AND-C-TEST-CPP-CPP"><span class="term"><code class="filename">test_cpp.cpp</code></span> <a href="#ECPG-CPP-AND-C-TEST-CPP-CPP" class="id_link">#</a></dt><dd><p>
+       Le code principal de l'application, incluant
+       la routine <code class="function">main</code>, et dans cet exemple
+       une classe C++.
+
+       </p><pre class="programlisting">
+#include "test_mod.h"
+
+class TestCpp
+{
+  public:
+    TestCpp();
+    void test();
+    ~TestCpp();
+};
+
+TestCpp::TestCpp()
+{
+    db_connect();
+}
+
+void
+TestCpp::test()
+{
+    db_test();
+}
+
+TestCpp::~TestCpp()
+{
+    db_disconnect();
+}
+
+int
+main(void)
+{
+    TestCpp *t = new TestCpp();
+
+    t-&gt;test();
+    return 0;
+}
+       </pre><p>
+      </p></dd></dl></div><p>
+  </p><p>
+   Pour construire l'application, procédez comme suit. Convertissez
+   <code class="filename">test_mod.pgc</code> en <code class="filename">test_mod.c</code> en
+   lançant <code class="command">ecpg</code>, et générez
+   <code class="filename">test_mod.o</code> en compilant
+   <code class="filename">test_mod.c</code> avec le compilateur C:
+   </p><pre class="programlisting">
+ecpg -o test_mod.c test_mod.pgc
+cc -c test_mod.c -o test_mod.o
+   </pre><p>
+  </p><p>
+   Puis, générez <code class="filename">test_cpp.o</code> en compilant
+   <code class="filename">test_cpp.cpp</code> avec le compilateur C++:
+   </p><pre class="programlisting">
+c++ -c test_cpp.cpp -o test_cpp.o
+   </pre><p>
+  </p><p>
+   Finalement, liez ces objets, <code class="filename">test_cpp.o</code>
+   et <code class="filename">test_mod.o</code>, dans un exécutable, en utilisant
+   le compilateur C++:
+   </p><pre class="programlisting">
+c++ test_cpp.o test_mod.o -lecpg -o test_cpp
+   </pre><p>
+  </p></div>

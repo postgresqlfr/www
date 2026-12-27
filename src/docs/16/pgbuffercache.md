@@ -1,7 +1,13 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>F.27. pg_buffercache -- inspecter l'état du cache disque de PostgreSQL</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="passwordcheck.html" title="F.26. passwordcheck -- vérifier la solidité des mots de passe" /><link rel="next" href="pgcrypto.html" title="F.28. pgcrypto -- fonctions de chiffrement" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">pg_buffercache  --  inspecter l'état du cache disque de 
-  <span class="productname">PostgreSQL</span></span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="passwordcheck.html" title="F.26. passwordcheck  --  vérifier la solidité des mots de passe">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="pgcrypto.html" title="F.28. pgcrypto  --  fonctions de chiffrement">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.26. passwordcheck  --  vérifier la solidité des mots de passe </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.28. pgcrypto  --  fonctions de chiffrement</td></tr></table></div><div class="sect1" id="PGBUFFERCACHE"><div class="titlepage"><div><div><h2 class="title" style="clear: both">F.27. pg_buffercache  --  inspecter l'état du cache disque de 
-  <span class="productname">PostgreSQL</span> <a href="#PGBUFFERCACHE" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="pgbuffercache.html#PGBUFFERCACHE-PG-BUFFERCACHE">F.27.1. La vue <code class="structname">pg_buffercache</code></a></span></dt><dt><span class="sect2"><a href="pgbuffercache.html#PGBUFFERCACHE-SUMMARY">F.27.2. Fonction <code class="function">pg_buffercache_summary()</code></a></span></dt><dt><span class="sect2"><a href="pgbuffercache.html#PGBUFFERCACHE-USAGE-COUNTS">F.27.3. Fonction <code class="function">pg_buffercache_usage_counts()</code></a></span></dt><dt><span class="sect2"><a href="pgbuffercache.html#PGBUFFERCACHE-SAMPLE-OUTPUT">F.27.4. Affichage en sortie</a></span></dt><dt><span class="sect2"><a href="pgbuffercache.html#PGBUFFERCACHE-AUTHORS">F.27.5. Auteurs</a></span></dt></dl></div><a id="id-1.11.7.38.2" class="indexterm"></a><p>
+---
+title: "F.27. pg_buffercache -- inspecter l'état du cache disque de PostgreSQL"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">pg_buffercache  --  inspecter l'état du cache disque de 
+  <span class="productname">PostgreSQL</span></span><div class="supported-versions">Supported Versions: <a href="../18/pgbuffercache.html">18</a> / <a href="../17/pgbuffercache.html">17</a> / <strong>16</strong> / <a href="../15/pgbuffercache.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="passwordcheck.html" title="F.26. passwordcheck  --  vérifier la solidité des mots de passe">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="pgcrypto.html" title="F.28. pgcrypto  --  fonctions de chiffrement">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.26. passwordcheck  --  vérifier la solidité des mots de passe </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.28. pgcrypto  --  fonctions de chiffrement</td></tr></table></div></div>
+
+## F\.27\. pg\_buffercache \-\- inspecter l'état du cache disque de <span class="productname">PostgreSQL</span> { id="PGBUFFERCACHE" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="pgbuffercache.html#PGBUFFERCACHE-PG-BUFFERCACHE">F.27.1. La vue <code class="structname">pg_buffercache</code></a></span></dt><dt><span class="sect2"><a href="pgbuffercache.html#PGBUFFERCACHE-SUMMARY">F.27.2. Fonction <code class="function">pg_buffercache_summary()</code></a></span></dt><dt><span class="sect2"><a href="pgbuffercache.html#PGBUFFERCACHE-USAGE-COUNTS">F.27.3. Fonction <code class="function">pg_buffercache_usage_counts()</code></a></span></dt><dt><span class="sect2"><a href="pgbuffercache.html#PGBUFFERCACHE-SAMPLE-OUTPUT">F.27.4. Affichage en sortie</a></span></dt><dt><span class="sect2"><a href="pgbuffercache.html#PGBUFFERCACHE-AUTHORS">F.27.5. Auteurs</a></span></dt></dl></div><a id="id-1.11.7.38.2" class="indexterm"></a><p>
   Le module <code class="filename">pg_buffercache</code> fournit un moyen pour
   examiner ce qui se passe dans le cache partagé en temps réel.
  </p><a id="id-1.11.7.38.4" class="indexterm"></a><a id="id-1.11.7.38.5" class="indexterm"></a><p>
@@ -25,7 +31,11 @@
   Par défaut, l'utilisation est restreinte aux superutilisateurs et aux rôles
   disposant des attributs du rôle <code class="literal">pg_monitor</code>. L'accès peut
   être accordé à d'autres rôle en utilisant <code class="command">GRANT</code>.
- </p><div class="sect2" id="PGBUFFERCACHE-PG-BUFFERCACHE"><div class="titlepage"><div><div><h3 class="title">F.27.1. La vue <code class="structname">pg_buffercache</code> <a href="#PGBUFFERCACHE-PG-BUFFERCACHE" class="id_link">#</a></h3></div></div></div><p>
+ </p></div>
+
+### F\.27\.1\. La vue <code class="structname">pg\_buffercache</code> { id="PGBUFFERCACHE-PG-BUFFERCACHE" }
+
+<div class="pgContent"><p>
    Voici la définition des colonnes exposées par la vue affichée dans <a class="xref" href="pgbuffercache.html#PGBUFFERCACHE-COLUMNS" title="Tableau F.15. Colonnes de pg_buffercache">Tableau F.15</a> :
   </p><div class="table" id="PGBUFFERCACHE-COLUMNS"><p class="title"><strong>Tableau F.15. Colonnes de <code class="structname">pg_buffercache</code></strong></p><div class="table-contents"><table class="table" summary="Colonnes de pg_buffercache" border="1"><colgroup><col /></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
         Type de la colonne
@@ -102,7 +112,11 @@
    normale du tampon, mais il ne fournit pas un ensemble cohérent de résultats
    sur tous les tampons. Néanmoins, nous nous assurons que l'information de
    chaque tampon est cohérente avec lui-même.
-  </p></div><div class="sect2" id="PGBUFFERCACHE-SUMMARY"><div class="titlepage"><div><div><h3 class="title">F.27.2. Fonction <code class="function">pg_buffercache_summary()</code> <a href="#PGBUFFERCACHE-SUMMARY" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### F\.27\.2\. Fonction <code class="function">pg\_buffercache\_summary()</code> { id="PGBUFFERCACHE-SUMMARY" }
+
+<div class="pgContent"><p>
    Les définitions des colonnes exposées par la fonction sont affichées dans
    <a class="xref" href="pgbuffercache.html#PGBUFFERCACHE-SUMMARY-COLUMNS" title="Tableau F.16. Colonnes en sortie de pg_buffercache_summary()">Tableau F.16</a>.
   </p><div class="table" id="PGBUFFERCACHE-SUMMARY-COLUMNS"><p class="title"><strong>Tableau F.16. Colonnes en sortie de <code class="function">pg_buffercache_summary()</code></strong></p><div class="table-contents"><table class="table" summary="Colonnes en sortie de pg_buffercache_summary()" border="1"><colgroup><col /></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
@@ -146,7 +160,11 @@
    <code class="function">pg_buffercache_summary()</code> n'acquiert pas de verrous
    dans le gestionnaire de tampons. Donc une activité concurrente peut
    amener des inexactitudes mineuses dans le résultat.
-  </p></div><div class="sect2" id="PGBUFFERCACHE-USAGE-COUNTS"><div class="titlepage"><div><div><h3 class="title">F.27.3. Fonction <code class="function">pg_buffercache_usage_counts()</code> <a href="#PGBUFFERCACHE-USAGE-COUNTS" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### F\.27\.3\. Fonction <code class="function">pg\_buffercache\_usage\_counts()</code> { id="PGBUFFERCACHE-USAGE-COUNTS" }
+
+<div class="pgContent"><p>
    Les définitions des colonnes exposées par la fonction sont affichées dans
    <a class="xref" href="pgbuffercache.html#PGBUFFERCACHE_USAGE_COUNTS-COLUMNS" title="Tableau F.17. Colonnes en sortie de pg_buffercache_usage_counts()">Tableau F.17</a>.
   </p><div class="table" id="PGBUFFERCACHE_USAGE_COUNTS-COLUMNS"><p class="title"><strong>Tableau F.17. Colonnes en sortie de <code class="function">pg_buffercache_usage_counts()</code></strong></p><div class="table-contents"><table class="table" summary="Colonnes en sortie de pg_buffercache_usage_counts()" border="1"><colgroup><col /></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
@@ -186,7 +204,11 @@
    <code class="function">pg_buffercache_usage_counts()</code> n'acquiert pas de verrous
    par le gestionnaire de tampons. De ce fait, l'activité concurrente peut
    amener à des inexactitudes mineures dans le résultat.
-  </p></div><div class="sect2" id="PGBUFFERCACHE-SAMPLE-OUTPUT"><div class="titlepage"><div><div><h3 class="title">F.27.4. Affichage en sortie <a href="#PGBUFFERCACHE-SAMPLE-OUTPUT" class="id_link">#</a></h3></div></div></div><pre class="screen">
+  </p></div>
+
+### F\.27\.4\. Affichage en sortie { id="PGBUFFERCACHE-SAMPLE-OUTPUT" }
+
+<div class="pgContent"><pre class="screen">
   regression=# SELECT n.nspname, c.relname, count(*) AS buffers
                FROM pg_buffercache b JOIN pg_class c
                ON b.relfilenode = pg_relation_filenode(c.oid) AND
@@ -228,10 +250,14 @@ regression=# SELECT * FROM pg_buffercache_usage_counts();
            4 |       9 |     7 |      0
            5 |     164 |   106 |      0
 (6 rows)
-  </pre></div><div class="sect2" id="PGBUFFERCACHE-AUTHORS"><div class="titlepage"><div><div><h3 class="title">F.27.5. Auteurs <a href="#PGBUFFERCACHE-AUTHORS" class="id_link">#</a></h3></div></div></div><p>
+  </pre></div>
+
+### F\.27\.5\. Auteurs { id="PGBUFFERCACHE-AUTHORS" }
+
+<div class="pgContent"><p>
    Mark Kirkwood <code class="email">&lt;<a class="email" href="mailto:markir@paradise.net.nz">markir@paradise.net.nz</a>&gt;</code>
   </p><p>
    Suggestions de conception : Neil Conway <code class="email">&lt;<a class="email" href="mailto:neilc@samurai.com">neilc@samurai.com</a>&gt;</code>
   </p><p>
    Conseils pour le débogage : Tom Lane <code class="email">&lt;<a class="email" href="mailto:tgl@sss.pgh.pa.us">tgl@sss.pgh.pa.us</a>&gt;</code>
-  </p></div></div></div></body></html>
+  </p></div>

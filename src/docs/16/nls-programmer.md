@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>57.2. Pour le développeur</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="nls-translator.html" title="57.1. Pour le traducteur" /><link rel="next" href="plhandler.html" title="Chapitre 58. Écrire un gestionnaire de langage procédural" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="nls.html">Support natif des langues</a></span> » <span class="breadcrumb-node">Pour le développeur</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="nls-translator.html" title="57.1. Pour le traducteur">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="nls.html" title="Chapitre 57. Support natif des langues">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="plhandler.html" title="Chapitre 58. Écrire un gestionnaire de langage procédural">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">57.1. Pour le traducteur </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Chapitre 58. Écrire un gestionnaire de langage procédural</td></tr></table></div><div class="sect1" id="NLS-PROGRAMMER"><div class="titlepage"><div><div><h2 class="title" style="clear: both">57.2. Pour le développeur <a href="#NLS-PROGRAMMER" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="nls-programmer.html#NLS-MECHANICS">57.2.1. Mécaniques</a></span></dt><dt><span class="sect2"><a href="nls-programmer.html#NLS-GUIDELINES">57.2.2. Guide d'écriture des messages</a></span></dt></dl></div><div class="sect2" id="NLS-MECHANICS"><div class="titlepage"><div><div><h3 class="title">57.2.1. Mécaniques <a href="#NLS-MECHANICS" class="id_link">#</a></h3></div></div></div><p>
+---
+title: "57.2. Pour le développeur"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="nls.html">Support natif des langues</a></span> » <span class="breadcrumb-node">Pour le développeur</span><div class="supported-versions">Supported Versions: <a href="../18/nls-programmer.html">18</a> / <a href="../17/nls-programmer.html">17</a> / <strong>16</strong> / <a href="../15/nls-programmer.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="nls-translator.html" title="57.1. Pour le traducteur">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="nls.html" title="Chapitre 57. Support natif des langues">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="plhandler.html" title="Chapitre 58. Écrire un gestionnaire de langage procédural">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">57.1. Pour le traducteur </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Chapitre 58. Écrire un gestionnaire de langage procédural</td></tr></table></div></div>
+
+## 57\.2\. Pour le développeur { id="NLS-PROGRAMMER" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="nls-programmer.html#NLS-MECHANICS">57.2.1. Mécaniques</a></span></dt><dt><span class="sect2"><a href="nls-programmer.html#NLS-GUIDELINES">57.2.2. Guide d'écriture des messages</a></span></dt></dl></div></div>
+
+### 57\.2\.1\. Mécaniques { id="NLS-MECHANICS" }
+
+<div class="pgContent"><p>
     Cette section explique comment implémenter le support natif d'une langue dans
     un programme ou dans une bibliothèque qui fait partie de la distribution
     <span class="productname">PostgreSQL</span>. Actuellement, cela s'applique uniquement aux
@@ -75,7 +86,11 @@ textdomain("<em class="replaceable"><code>nomprog</code></em>");
      </p></li></ol></div><p>
     Le système de construction s'occupera automatiquement de construire et
     installer les catalogues de messages.
-   </p></div><div class="sect2" id="NLS-GUIDELINES"><div class="titlepage"><div><div><h3 class="title">57.2.2. Guide d'écriture des messages <a href="#NLS-GUIDELINES" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 57\.2\.2\. Guide d'écriture des messages { id="NLS-GUIDELINES" }
+
+<div class="pgContent"><p>
     Voici quelques lignes de conduite pour l'écriture de messages facilement
     traduisibles.
 
@@ -146,4 +161,4 @@ errmsg_plural("copied %d file",
        Ces commentaires sont copiés dans les catalogues de messages de façon à
        ce que les traducteurs les voient.
       </p></li></ul></div><p>
-   </p></div></div></div></body></html>
+   </p></div>

@@ -1,0 +1,9 @@
+---
+title: "Chapitre 55. Conventions de codage pour PostgreSQL"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 18.6</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-node">Conventions de codage pour PostgreSQL</span><div class="supported-versions">Supported Versions: <strong>18</strong> / <a href="../17/source.html">17</a> / <a href="../16/source.html">16</a> / <a href="../15/source.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="protocol-changes.html" title="54.10. Résumé des changements depuis le protocole 2.0">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="internals.html" title="Partie VII. Internes">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="source-format.html" title="55.1. Formatage">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">54.10. Résumé des changements depuis le protocole 2.0 </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 18.6">Sommaire</a></td><td width="40%" align="right" valign="top"> 55.1. Formatage</td></tr></table></div></div>
+
+## Chapitre 55\. Conventions de codage pour PostgreSQL { id="SOURCE" }
+
+<div class="pgContent"><div class="toc"><p><strong>Table des matières</strong></p><dl class="toc"><dt><span class="sect1"><a href="source-format.html">55.1. Formatage</a></span></dt><dt><span class="sect1"><a href="error-message-reporting.html">55.2. Reporter les erreurs dans le serveur</a></span></dt><dt><span class="sect1"><a href="error-style-guide.html">55.3. Guide de style des messages d'erreur</a></span></dt><dt><span class="sect1"><a href="source-conventions.html">55.4. Conventions diverses de codage</a></span></dt></dl></div></div>

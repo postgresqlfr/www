@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>72.1. Aperçu</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="hash-index.html" title="Chapitre 72. Index Hash" /><link rel="next" href="hash-implementation.html" title="72.2. Implémentation" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="hash-index.html">Index Hash</a></span> » <span class="breadcrumb-node">Aperçu</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="hash-index.html" title="Chapitre 72. Index Hash">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="hash-index.html" title="Chapitre 72. Index Hash">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="hash-implementation.html" title="72.2. Implémentation">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 72. Index Hash </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 72.2. Implémentation</td></tr></table></div><div class="sect1" id="HASH-INTRO"><div class="titlepage"><div><div><h2 class="title" style="clear: both">72.1. Aperçu <a href="#HASH-INTRO" class="id_link">#</a></h2></div></div></div><p>
+---
+title: "72.1. Aperçu"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="hash-index.html">Index Hash</a></span> » <span class="breadcrumb-node">Aperçu</span><div class="supported-versions">Supported Versions: <strong>16</strong> / <a href="../15/hash-intro.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="hash-index.html" title="Chapitre 72. Index Hash">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="hash-index.html" title="Chapitre 72. Index Hash">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="hash-implementation.html" title="72.2. Implémentation">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 72. Index Hash </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 72.2. Implémentation</td></tr></table></div></div>
+
+## 72\.1\. Aperçu { id="HASH-INTRO" }
+
+<div class="pgContent"><p>
   <span class="productname">PostgreSQL</span> propose une implémentation d'index
   hash sur disque, qui est résistant aux crashs. Tout type de données peut
   être indexé par un index hash, y compris les types de données qui n'ont pas
@@ -81,4 +88,4 @@
   durée d'exécution des insertions par les utilisateurs. De ce fait, les
   index hash pourraient ne pas convenir pour des tables ayant un nombre de
   lignes augmentant rapidement.
- </p></div></div></body></html>
+ </p></div>

@@ -1,0 +1,368 @@
+---
+title: "46.2. Valeur des données avec PL/Python"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 15.19</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="plpython.html">PL/Python  --  Langage de procédures Python</a></span> » <span class="breadcrumb-node">Valeur des données avec PL/Python</span><div class="supported-versions">Supported Versions: <a href="../18/plpython-data.html">18</a> / <a href="../17/plpython-data.html">17</a> / <a href="../16/plpython-data.html">16</a> / <strong>15</strong></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="plpython-funcs.html" title="46.1. Fonctions PL/Python">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="plpython.html" title="Chapitre 46. PL/Python  --  Langage de procédures Python">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="plpython-sharing.html" title="46.3. Partage de données">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">46.1. Fonctions PL/Python </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 15.19">Sommaire</a></td><td width="40%" align="right" valign="top"> 46.3. Partage de données</td></tr></table></div></div>
+
+## 46\.2\. Valeur des données avec PL/Python { id="PLPYTHON-DATA" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="plpython-data.html#id-1.8.11.10.3">46.2.1. Type de données</a></span></dt><dt><span class="sect2"><a href="plpython-data.html#id-1.8.11.10.4">46.2.2. Null, None</a></span></dt><dt><span class="sect2"><a href="plpython-data.html#PLPYTHON-ARRAYS">46.2.3. Tableaux, Listes</a></span></dt><dt><span class="sect2"><a href="plpython-data.html#id-1.8.11.10.6">46.2.4. Types composites</a></span></dt><dt><span class="sect2"><a href="plpython-data.html#id-1.8.11.10.7">46.2.5. Fonctions renvoyant des ensembles</a></span></dt></dl></div><p>De manière générale, le but de PL/Python est de fournir une relation
+   <span class="quote">« <span class="quote">naturelle</span> »</span> entre PostgreSQL et le monde Python. Ces règles
+   relationelles sont décrites ci-dessous.
+  </p></div>
+
+### 46\.2\.1\. Type de données { id="id-1.8.11.10.3" }
+
+<div class="pgContent"><p>
+    Quand une procédure stockée PL/python est appelée, les paramètres de la
+    fonction sont convertis de leur type de données PostgreSQL vers un type
+    correspondant en Python :
+    </p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
+       Le type PostgreSQL <code class="type">boolean</code> est converti vers le type Python
+       <code class="type">bool</code>.
+      </p></li><li class="listitem"><p>
+       Les types PostgreSQL <code class="type">smallint</code>, <code class="type">int</code>,
+       <code class="type">bigint</code> et <code class="type">oid</code> sont convertis vers le type
+       Python <code class="type">int</code>.
+      </p></li><li class="listitem"><p>
+       Les types PostgreSQL <code class="type">real</code> et <code class="type">double</code> sont
+       convertis vers le type Python <code class="type">float</code>.
+      </p></li><li class="listitem"><p>
+       Le type PostgreSQL <code class="type">numeric</code> est converti vers le type
+       Python <code class="type">Decimal</code>. Ce type est importé à partir du paquet
+       <code class="literal">cdecimal</code> s'il est disponible. Dans le cas contraire,
+       <code class="literal">decimal.Decimal</code> est utilisé à partir de la bibliothèque
+       standard. <code class="literal">cdecimal</code> est bien plus performant que
+       <code class="literal">decimal</code>. Néanmoins, avec Python 3.3 et les versions ultérieures,
+       <code class="literal">cdecimal</code> a été intégré dans la bibliothèque standard
+       sous le nom de <code class="literal">decimal</code>, donc la différence n'est plus
+       valide.
+      </p></li><li class="listitem"><p>
+       Le type PostgreSQL <code class="type">bytea</code> est converti vers le type Python
+       <code class="type">bytes</code>.
+      </p></li><li class="listitem"><p>
+       Tous les autres types de données, incluant les types chaînes de
+       caractères de PostgreSQL, sont convertis vers un type Python
+       <code class="type">str</code> (en Unicode comme toutes les chaînes Python).
+      </p></li><li class="listitem"><p>
+       Pour les données non scalaires, voir ci-dessous.
+      </p></li></ul></div><p>
+   </p><p>
+    Quand une fonction PL/python renvoie des données, la valeur de retour est
+    convertie en type de données PostgreSQL comme suit:
+    </p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
+       Quand le type de la valeur PostgreSQL renvoyée est <code class="type">boolean</code>,
+       la valeur de retour sera évaluée en fonction des règles
+       <span class="emphasis"><em>Python</em></span>. Ainsi, les 0 et les chaines vides sont
+       fausses, mais la valeur <code class="literal">'f'</code> est vraie.
+      </p></li><li class="listitem"><p>
+       Quand le type de retour PostgreSQL est <code class="type">bytea</code>, la valeur de
+       retour sera convertie vers le type Python <code class="type">bytes</code> en utilisant
+       les fonctions internes de Python, et le résultat sera converti de nouveau
+       en <code class="type">bytea</code>.
+      </p></li><li class="listitem"><p>
+       Pour tous les autres types de données renvoyées, la valeur de retour est
+       convertie en une chaîne de caractère en utilisant la fonction Python interne
+       <code class="literal">str</code>, et le résultat est passé à la fonction d'entrée du
+       type de données PostgreSQL. (si la valeur Python est un flottant, il est
+       converti en utilisant la fonction interne <code class="literal">repr</code> au lieu de
+       <code class="literal">str</code>, pour éviter la perte de précision.)
+      </p><p>
+       Les chaînes sont automatiquement converties dans l'encodage du serveur
+       PostgreSQL quand elles lui sont passées à PostgreSQL.
+      </p></li><li class="listitem"><p>
+       Pour les données non-scalaires, voir ci-dessous.
+      </p></li></ul></div><p>
+
+    Notez que les erreurs logiques entre le type de retour déclaré dans
+    PostgreSQL et le type de l'objet Python renvoyé ne sont pas détectées. La
+    valeur sera convertie dans tous les cas.
+   </p></div>
+
+### 46\.2\.2\. Null, None { id="id-1.8.11.10.4" }
+
+<div class="pgContent"><p>
+    Si une valeur SQL NULL<a id="id-1.8.11.10.4.2.1" class="indexterm"></a> est passée à une fonction,
+    la valeur de l'argument apparaîtra comme <code class="symbol">None</code> au niveau de
+    Python. Par exemple, la définition de la fonction <code class="function">pymax</code>
+    indiquée dans <a class="xref" href="plpython-funcs.html" title="46.1. Fonctions PL/Python">Section 46.1</a> renverra la mauvaise réponse
+    pour des entrées NULL. Nous pouvons jouer <code class="literal">STRICT</code> à la
+    définition de la fonction pour faire en sorte que
+    <span class="productname">PostgreSQL</span> fasse quelque-chose de plus
+    raisonnable : si une valeur NULL est passée, la fonction ne sera pas
+    appelée du tout mais renverra juste un résultat NULL automatiquement.
+    Sinon, vous pouvez vérifier les entrées NULL dans le corps de la
+    fonction :
+
+    </p><pre class="programlisting">CREATE FUNCTION pymax (a integer, b integer)
+  RETURNS integer
+AS $$
+  if (a is None) or (b is None):
+    return None
+  if a &gt; b:
+    return a
+  return b
+$$ LANGUAGE plpython3u;
+    </pre><p>
+
+    Comme montré ci-dessus, pour renvoyer une valeur SQL NULL à partir d'une
+    fonction PL/Python, renvoyez la valeur <code class="symbol">None</code>. Ceci peut
+    se faire que la fonction soit stricte ou non.
+   </p></div>
+
+### 46\.2\.3\. Tableaux, Listes { id="PLPYTHON-ARRAYS" }
+
+<div class="pgContent"><p>
+    Les valeurs de type tableaux SQL sont passées via PL/Python comme des listes
+    Python. Pour renvoyer une valeur de type tableau SQL par une fonction
+    PL/Python, renvoyez une liste Python :
+
+    </p><pre class="programlisting">
+CREATE FUNCTION return_arr()
+  RETURNS int[]
+AS $$
+return [1, 2, 3, 4, 5]
+$$ LANGUAGE plpython3u;
+
+SELECT return_arr();
+ return_arr
+-------------
+ {1,2,3,4,5}
+(1 row)
+    </pre><p>
+
+    Les tableaux multi-dimensionnels sont passés dans PL/Python en tant que
+    listes Python imbriquées.  Un tableau à 2 dimensions est une liste de
+    liste, par exemple.  Quand une fonction PL/Python renvoie un tableau SQL
+    multi-dimensionnel, les listes internes doivent avoir la même taille à
+    chaque niveau.  Par exemple :
+
+    </p><pre class="programlisting">
+CREATE FUNCTION test_type_conversion_array_int4(x int4[]) RETURNS int4[] AS $$
+plpy.info(x, type(x))
+return x
+$$ LANGUAGE plpython3u;
+
+SELECT * FROM test_type_conversion_array_int4(ARRAY[[1,2,3],[4,5,6]]);
+INFO:  ([[1, 2, 3], [4, 5, 6]], &lt;type 'list'&gt;)
+ test_type_conversion_array_int4
+---------------------------------
+ {{1,2,3},{4,5,6}}
+(1 row)
+    </pre><p>
+
+    Les autres séquences Python, comme les tuples, sont également acceptées
+    pour compatibilité descendante avec les versions 9.6 et inférieures de
+    PostgreSQL, quand les tableaux multi-dimensionnels n'étaient pas supportés.
+    Cependant, ils sont toujours traités comme des tableaux à une dimension,
+    car ils sont ambigus avec les types composites.  Pour la même raison, quand
+    un type composite est utilisé dans un tableau multi-dimensionnel, il doit
+    être représenté par un tuple, plutôt que par une liste.
+   </p><p>
+    Notez que, avec Python, les chaînes sont des séquences, ce qui peut avoir
+    des effets indésirables qui peuvent être familiers aux codeurs Python :
+
+    </p><pre class="programlisting">
+CREATE FUNCTION return_str_arr()
+  RETURNS varchar[]
+AS $$
+return "hello"
+$$ LANGUAGE plpython3u;
+
+SELECT return_str_arr();
+ return_str_arr
+----------------
+ {h,e,l,l,o}
+(1 row)
+    </pre><p>
+   </p></div>
+
+### 46\.2\.4\. Types composites { id="id-1.8.11.10.6" }
+
+<div class="pgContent"><p>
+    Les arguments de type composite sont passés à la fonction via une
+    correspondance Python. Les noms d'élément de la correspondance sont les noms
+    d'attribut du type composite. Si un attribut a une valeur NULL dans la ligne
+    traitée; il a la valeur NULL dans sa correspondance. Voici un exemple :
+
+    </p><pre class="programlisting">CREATE TABLE employe (
+  nom text,
+  salaire integer,
+  age integer
+);
+
+CREATE FUNCTION trop_paye (e employe)
+  RETURNS boolean
+AS $$
+  if e["salaire"] &gt; 200000:
+    return True
+  if (e["age"] &lt; 30) and (e["salaire"] &gt; 100000):
+    return True
+  return False
+$$ LANGUAGE plpython3u;
+    </pre><p>
+   </p><p>
+    Il existe plusieurs façons de renvoyer une ligne ou des types composites à
+    partir d'une fonction Python. Les exemples suivants supposent que nous
+    avons :
+
+    </p><pre class="programlisting">CREATE TABLE valeur_nommee (
+  nom   text,
+  valeur  integer
+);
+    </pre><p>
+    ou
+    </p><pre class="programlisting">CREATE TYPE valeur_nommee AS (
+  nom   text,
+  valeur  integer
+);
+    </pre><p>
+
+    Une valeur composite peut être renvoyée comme :
+    </p><div class="variablelist"><dl class="variablelist"><dt><span class="term">Un type séquence (ligne ou liste), mais pas
+       un ensemble parce que ce n'est pas indexable</span></dt><dd><p>
+        Les objets séquences renvoyés doivent avoir le même nombre d'éléments que
+        le type composite a de champs. L'élément d'index 0 est affecté au
+        premier champ du type composite, 1 au second et ainsi de suite. Par
+        exemple :
+
+        </p><pre class="programlisting">CREATE FUNCTION cree_paire (nom text, valeur integer)
+  RETURNS valeur_nommee
+AS $$
+  return ( nom, valeur )
+  # ou autrement, en tant que liste : return [ nom, valeur ]
+$$ LANGUAGE plpython3u;
+        </pre><p>
+
+        Pour renvoyer NULL dans une colonne, insérez <code class="symbol">None</code> à la
+        position correspondante.
+       </p><p>
+        Quand un tableau de types composites est retourné, il ne peut pas être
+        retourné comme une liste, car il est ambigu de savoir si la liste
+        Python représente un type composite ou une autre dimension de tableau.
+       </p></dd><dt><span class="term">Correspondance (dictionnaire)</span></dt><dd><p>
+        La valeur de chaque colonne du type résultat est récupérée à partir de la
+        correspondance avec le nom de colonne comme clé. Exemple :
+
+        </p><pre class="programlisting">CREATE FUNCTION cree_paire (nom text, valeur integer)
+  RETURNS valeur_nommee
+AS $$
+  return { "nom": nom, "valeur": valeur }
+$$ LANGUAGE plpython3u;
+        </pre><p>
+
+        Des paires clés/valeurs supplémentaires du dictionnaire sont ignorées.
+        Les clés manquantes sont traitées comme des erreurs.
+        Pour renvoyer NULL comme une colonne, insérez <code class="symbol">None</code>
+        avec le nom de la colonne correspondante comme clé.
+       </p></dd><dt><span class="term">Objet (tout objet fournissant la méthode <code class="literal">__getattr__</code>)</span></dt><dd><p>
+        Ceci fonctionne de la même façon qu'une correspondance.
+        Exemple :
+
+        </p><pre class="programlisting">CREATE FUNCTION cree_paire (nom text, valeur integer)
+  RETURNS valeur_nommee
+AS $$
+  class valeur_nommee:
+    def __init__ (self, n, v):
+      self.nom = n
+      self.valeur = v
+  return valeur_nommee(nom, valeur)
+
+  # ou simplement
+  class nv: pass
+  nv.nom = nom
+  nv.valeur = valeur
+  return nv
+$$ LANGUAGE plpython3u;
+        </pre><p>
+       </p></dd></dl></div><p>
+   </p><p>
+    Les fonctions ayant des paramètres <code class="literal">OUT</code> sont
+    aussi supportées. Par exemple :
+    </p><pre class="programlisting">
+CREATE FUNCTION multiout_simple(OUT i integer, OUT j integer) AS $$
+return (1, 2)
+$$ LANGUAGE plpython3u;
+
+SELECT * FROM multiout_simple();
+    </pre><p>
+   </p><p>
+    Les paramètres en sortie de procédures sont renvoyés de la même façon. Par
+    exemple :
+    </p><pre class="programlisting">
+CREATE PROCEDURE python_triple(INOUT a integer, INOUT b integer) AS $$
+return (a * 3, b * 3)
+$$ LANGUAGE plpython3u;
+
+CALL python_triple(5, 10);
+    </pre><p>
+   </p></div>
+
+### 46\.2\.5\. Fonctions renvoyant des ensembles { id="id-1.8.11.10.7" }
+
+<div class="pgContent"><p>
+    Une fonction <span class="application">PL/Python</span> peut aussi renvoyer des
+    ensembles scalaires ou des types composites. Il existe plusieurs façon de
+    faire ceci parce que l'objet renvoyé est transformé en interne en itérateur.
+    Les exemples suivants supposent que nous avons le type composite :
+
+    </p><pre class="programlisting">CREATE TYPE greeting AS (
+  how text,
+  who text
+);
+    </pre><p>
+
+    Un résultat ensemble peut être renvoyé à partir de :
+    </p><div class="variablelist"><dl class="variablelist"><dt><span class="term">Un type séquence (ligne, liste, ensemble)</span></dt><dd><p>
+        </p><pre class="programlisting">CREATE FUNCTION greet (how text)
+  RETURNS SETOF greeting
+AS $$
+  # renvoie la ligne contenant les listes en tant que types composites
+  # toutes les autres combinaisons fonctionnent aussi
+  return ( [ how, "World" ], [ how, "PostgreSQL" ], [ how, "PL/Python" ] )
+$$ LANGUAGE plpython3u;
+        </pre><p>
+       </p></dd><dt><span class="term">L'itérateur (tout objet fournissant les méthodes <code class="symbol">__iter__</code>
+       et <code class="symbol">__next__</code>)</span></dt><dd><p>
+        </p><pre class="programlisting">CREATE FUNCTION greet (how text)
+  RETURNS SETOF greeting
+AS $$
+  class producer:
+    def __init__ (self, how, who):
+      self.how = how
+      self.who = who
+      self.ndx = -1
+
+    def __iter__ (self):
+      return self
+
+    def __next__ (self):
+      self.ndx += 1
+      if self.ndx == len(self.who):
+        raise StopIteration
+      return ( self.how, self.who[self.ndx] )
+
+  return producer(how, [ "World", "PostgreSQL", "PL/Python" ])
+$$ LANGUAGE plpython3u;
+        </pre><p>
+       </p></dd><dt><span class="term">Le générateur (<code class="literal">yield</code>)</span></dt><dd><p>
+        </p><pre class="programlisting">CREATE FUNCTION greet (how text)
+  RETURNS SETOF greeting
+AS $$
+  for who in [ "World", "PostgreSQL", "PL/Python" ]:
+    yield ( how, who )
+$$ LANGUAGE plpython3u;
+        </pre><p>
+       </p></dd></dl></div><p>
+   </p><p>
+    Les fonctions renvoyant des ensembles et ayant des paramètres
+    <code class="literal">OUT</code>  (en utilisant <code class="literal">RETURNS SETOF
+     record</code>) sont aussi supportées. Par exemple :
+    </p><pre class="programlisting">
+CREATE FUNCTION multiout_simple_setof(n integer, OUT integer, OUT integer) RETURNS SETOF record AS $$
+return [(1, 2)] * n
+$$ LANGUAGE plpython3u;
+
+SELECT * FROM multiout_simple_setof(3);
+    </pre><p>
+   </p></div>

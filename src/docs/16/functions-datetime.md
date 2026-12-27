@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>9.9. Fonctions et opérateurs pour date/heure</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="functions-formatting.html" title="9.8. Fonctions de formatage de type de données" /><link rel="next" href="functions-enum.html" title="9.10. Fonctions de support d'enum" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="functions.html">Fonctions et opérateurs</a></span> » <span class="breadcrumb-node">Fonctions et opérateurs pour date/heure</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="functions-formatting.html" title="9.8. Fonctions de formatage de type de données">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="functions.html" title="Chapitre 9. Fonctions et opérateurs">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="functions-enum.html" title="9.10. Fonctions de support d'enum">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">9.8. Fonctions de formatage de type de données </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 9.10. Fonctions de support d'enum</td></tr></table></div><div class="sect1" id="FUNCTIONS-DATETIME"><div class="titlepage"><div><div><h2 class="title" style="clear: both">9.9. Fonctions et opérateurs pour date/heure <a href="#FUNCTIONS-DATETIME" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="functions-datetime.html#FUNCTIONS-DATETIME-EXTRACT">9.9.1. <code class="function">EXTRACT</code>, <code class="function">date_part</code></a></span></dt><dt><span class="sect2"><a href="functions-datetime.html#FUNCTIONS-DATETIME-TRUNC">9.9.2. <code class="function">date_trunc</code></a></span></dt><dt><span class="sect2"><a href="functions-datetime.html#FUNCTIONS-DATETIME-BIN">9.9.3. <code class="function">date_bin</code></a></span></dt><dt><span class="sect2"><a href="functions-datetime.html#FUNCTIONS-DATETIME-ZONECONVERT">9.9.4. <code class="literal">AT TIME ZONE</code></a></span></dt><dt><span class="sect2"><a href="functions-datetime.html#FUNCTIONS-DATETIME-CURRENT">9.9.5. Date/Heure actuelle</a></span></dt><dt><span class="sect2"><a href="functions-datetime.html#FUNCTIONS-DATETIME-DELAY">9.9.6. Retarder l'exécution</a></span></dt></dl></div><p>
+---
+title: "9.9. Fonctions et opérateurs pour date/heure"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="functions.html">Fonctions et opérateurs</a></span> » <span class="breadcrumb-node">Fonctions et opérateurs pour date/heure</span><div class="supported-versions">Supported Versions: <a href="../18/functions-datetime.html">18</a> / <a href="../17/functions-datetime.html">17</a> / <strong>16</strong> / <a href="../15/functions-datetime.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="functions-formatting.html" title="9.8. Fonctions de formatage de type de données">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="functions.html" title="Chapitre 9. Fonctions et opérateurs">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="functions-enum.html" title="9.10. Fonctions de support d'enum">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">9.8. Fonctions de formatage de type de données </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 9.10. Fonctions de support d'enum</td></tr></table></div></div>
+
+## 9\.9\. Fonctions et opérateurs pour date/heure { id="FUNCTIONS-DATETIME" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="functions-datetime.html#FUNCTIONS-DATETIME-EXTRACT">9.9.1. <code class="function">EXTRACT</code>, <code class="function">date_part</code></a></span></dt><dt><span class="sect2"><a href="functions-datetime.html#FUNCTIONS-DATETIME-TRUNC">9.9.2. <code class="function">date_trunc</code></a></span></dt><dt><span class="sect2"><a href="functions-datetime.html#FUNCTIONS-DATETIME-BIN">9.9.3. <code class="function">date_bin</code></a></span></dt><dt><span class="sect2"><a href="functions-datetime.html#FUNCTIONS-DATETIME-ZONECONVERT">9.9.4. <code class="literal">AT TIME ZONE</code></a></span></dt><dt><span class="sect2"><a href="functions-datetime.html#FUNCTIONS-DATETIME-CURRENT">9.9.5. Date/Heure actuelle</a></span></dt><dt><span class="sect2"><a href="functions-datetime.html#FUNCTIONS-DATETIME-DELAY">9.9.6. Retarder l'exécution</a></span></dt></dl></div><p>
   <a class="xref" href="functions-datetime.html#FUNCTIONS-DATETIME-TABLE" title="Tableau 9.33. Fonctions Date/Heure">Tableau 9.33</a> affiche les fonctions
   disponibles pour le traitement de valeurs date/heure, avec des détails dans
   les sections suivantes. <a class="xref" href="functions-datetime.html#OPERATORS-DATETIME-TABLE" title="Tableau 9.32. Opérateurs Date/Heure">Tableau 9.32</a> illustre
@@ -819,7 +826,11 @@ SELECT timestamptz '2013-07-01 12:00:00' - timestamptz '2013-03-01 12:00:00';
 <em class="lineannotation"><span class="lineannotation">Résultat : </span></em><code class="computeroutput">121 days 23:00:00</code>
 SELECT age(timestamptz '2013-07-01 12:00:00', timestamptz '2013-03-01 12:00:00');
 <em class="lineannotation"><span class="lineannotation">Résultat : </span></em><code class="computeroutput">4 mons</code>
- </pre><div class="sect2" id="FUNCTIONS-DATETIME-EXTRACT"><div class="titlepage"><div><div><h3 class="title">9.9.1. <code class="function">EXTRACT</code>, <code class="function">date_part</code> <a href="#FUNCTIONS-DATETIME-EXTRACT" class="id_link">#</a></h3></div></div></div><a id="id-1.5.8.15.13.2" class="indexterm"></a><a id="id-1.5.8.15.13.3" class="indexterm"></a><pre class="synopsis">
+ </pre></div>
+
+### 9\.9\.1\. <code class="function">EXTRACT</code>, <code class="function">date\_part</code> { id="FUNCTIONS-DATETIME-EXTRACT" }
+
+<div class="pgContent"><a id="id-1.5.8.15.13.2" class="indexterm"></a><a id="id-1.5.8.15.13.3" class="indexterm"></a><pre class="synopsis">
 EXTRACT(<em class="replaceable"><code>field</code></em> FROM <em class="replaceable"><code>source</code></em>)
   </pre><p>
    La fonction <code class="function">extract</code> récupère les champs tels que
@@ -1085,7 +1096,11 @@ SELECT date_part('day', TIMESTAMP '2001-02-16 20:38:40');
 <em class="lineannotation"><span class="lineannotation">Résultat : </span></em><code class="computeroutput">16</code>
 SELECT date_part('hour', INTERVAL '4 hours 3 minutes');
 <em class="lineannotation"><span class="lineannotation">Résultat : </span></em><code class="computeroutput">4</code>
-  </pre></div><div class="sect2" id="FUNCTIONS-DATETIME-TRUNC"><div class="titlepage"><div><div><h3 class="title">9.9.2. <code class="function">date_trunc</code> <a href="#FUNCTIONS-DATETIME-TRUNC" class="id_link">#</a></h3></div></div></div><a id="id-1.5.8.15.14.2" class="indexterm"></a><p>
+  </pre></div>
+
+### 9\.9\.2\. <code class="function">date\_trunc</code> { id="FUNCTIONS-DATETIME-TRUNC" }
+
+<div class="pgContent"><a id="id-1.5.8.15.14.2" class="indexterm"></a><p>
    La fonction <code class="function">date_trunc</code> est conceptuellement similaire
    à la fonction <code class="function">trunc</code> pour les nombres.
   </p><p>
@@ -1134,7 +1149,11 @@ SELECT date_trunc('day', TIMESTAMP WITH TIME ZONE '2001-02-16 20:38:40+00', 'Aus
 SELECT date_trunc('hour', INTERVAL '3 days 02:47:33');
 <em class="lineannotation"><span class="lineannotation">Résultat : </span></em><code class="computeroutput">3 days 02:00:00</code>
    </pre><p>
-  </p></div><div class="sect2" id="FUNCTIONS-DATETIME-BIN"><div class="titlepage"><div><div><h3 class="title">9.9.3. <code class="function">date_bin</code> <a href="#FUNCTIONS-DATETIME-BIN" class="id_link">#</a></h3></div></div></div><a id="id-1.5.8.15.15.2" class="indexterm"></a><p>
+  </p></div>
+
+### 9\.9\.3\. <code class="function">date\_bin</code> { id="FUNCTIONS-DATETIME-BIN" }
+
+<div class="pgContent"><a id="id-1.5.8.15.15.2" class="indexterm"></a><p>
     La fonction <code class="function">date_bin</code> place l'instant en entrée au
     sein de l'intervalle spécifié (le <em class="firstterm">pas</em>), aligné
     avec une origine donnée.
@@ -1166,7 +1185,11 @@ SELECT date_bin('15 minutes', TIMESTAMP '2020-02-11 15:44:17', TIMESTAMP '2001-0
    </p><p>
     L'intervalle <em class="parameter"><code>pas</code></em> doit être plus grand que zéro et
     ne peut contenir ni des mois, ni des unités plus grandes.
-   </p></div><div class="sect2" id="FUNCTIONS-DATETIME-ZONECONVERT"><div class="titlepage"><div><div><h3 class="title">9.9.4. <code class="literal">AT TIME ZONE</code> <a href="#FUNCTIONS-DATETIME-ZONECONVERT" class="id_link">#</a></h3></div></div></div><a id="id-1.5.8.15.16.2" class="indexterm"></a><a id="id-1.5.8.15.16.3" class="indexterm"></a><p>
+   </p></div>
+
+### 9\.9\.4\. <code class="literal">AT TIME ZONE</code> { id="FUNCTIONS-DATETIME-ZONECONVERT" }
+
+<div class="pgContent"><a id="id-1.5.8.15.16.2" class="indexterm"></a><a id="id-1.5.8.15.16.3" class="indexterm"></a><p>
    L'opérateur <code class="literal">AT TIME ZONE</code> convertit l'horodatage
    <span class="emphasis"><em>sans</em></span> sans fuseau horaire en horodatage
    <span class="emphasis"><em>avec</em></span> fuseau horaire, et des valeurs <code class="type">time with
@@ -1251,7 +1274,11 @@ SELECT TIMESTAMP '2001-02-16 20:38:40' AT TIME ZONE 'Asia/Tokyo' AT TIME ZONE 'A
    construction conforme au standard SQL
    <code class="literal"><em class="replaceable"><code>timestamp</code></em> AT TIME ZONE
     <em class="replaceable"><code>zone</code></em></code>.
-  </p></div><div class="sect2" id="FUNCTIONS-DATETIME-CURRENT"><div class="titlepage"><div><div><h3 class="title">9.9.5. Date/Heure actuelle <a href="#FUNCTIONS-DATETIME-CURRENT" class="id_link">#</a></h3></div></div></div><a id="id-1.5.8.15.17.2" class="indexterm"></a><a id="id-1.5.8.15.17.3" class="indexterm"></a><p>
+  </p></div>
+
+### 9\.9\.5\. Date/Heure actuelle { id="FUNCTIONS-DATETIME-CURRENT" }
+
+<div class="pgContent"><a id="id-1.5.8.15.17.2" class="indexterm"></a><a id="id-1.5.8.15.17.3" class="indexterm"></a><p>
    <span class="productname">PostgreSQL</span> fournit un certain nombre de
    fonctions qui renvoient des valeurs relatives à la date et l'heure
    actuelles. Ces fonctions SQL renvoient des valeurs basées sur l'heure de
@@ -1358,7 +1385,11 @@ SELECT TIMESTAMP 'now'; -- mais voir l'astuce ci-dessous
     évaluées avant l'utilisation de la valeur par défaut, il s'agit d'appels
     de fonctions. C'est donc bien le comportement attendu, l'heure
     d'insertion comme valeur par défaut, qui est obtenu. (Voir aussi <a class="xref" href="datatype-datetime.html#DATATYPE-DATETIME-SPECIAL-VALUES" title="8.5.1.4. Valeurs spéciales">Section 8.5.1.4</a>.)
-   </p></div></div><div class="sect2" id="FUNCTIONS-DATETIME-DELAY"><div class="titlepage"><div><div><h3 class="title">9.9.6. Retarder l'exécution <a href="#FUNCTIONS-DATETIME-DELAY" class="id_link">#</a></h3></div></div></div><a id="id-1.5.8.15.18.2" class="indexterm"></a><a id="id-1.5.8.15.18.3" class="indexterm"></a><a id="id-1.5.8.15.18.4" class="indexterm"></a><a id="id-1.5.8.15.18.5" class="indexterm"></a><a id="id-1.5.8.15.18.6" class="indexterm"></a><p>
+   </p></div></div>
+
+### 9\.9\.6\. Retarder l'exécution { id="FUNCTIONS-DATETIME-DELAY" }
+
+<div class="pgContent"><a id="id-1.5.8.15.18.2" class="indexterm"></a><a id="id-1.5.8.15.18.3" class="indexterm"></a><a id="id-1.5.8.15.18.4" class="indexterm"></a><a id="id-1.5.8.15.18.5" class="indexterm"></a><a id="id-1.5.8.15.18.6" class="indexterm"></a><p>
    Les fonctions suivants sont disponibles pour retarder l'exécution du
    traitement du serveur :
    </p><pre class="synopsis">
@@ -1394,4 +1425,4 @@ SELECT pg_sleep_until('tomorrow 03:00');
     nécessaire lors de l'appel de <code class="function">pg_sleep</code> ou une de
     ses variantes. Sinon, d'autres sessions pourraient avoir à attendre le
     processus en attente, ralentissant le système entier.
-   </p></div></div></div></div></body></html>
+   </p></div></div>

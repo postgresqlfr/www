@@ -1,9 +1,20 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>56.3. Guide de style des messages d'erreur</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="error-message-reporting.html" title="56.2. Reporter les erreurs dans le serveur" /><link rel="next" href="source-conventions.html" title="56.4. Conventions diverses de codage" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="source.html">Conventions de codage pour PostgreSQL</a></span> » <span class="breadcrumb-node">Guide de style des messages d'erreur</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="error-message-reporting.html" title="56.2. Reporter les erreurs dans le serveur">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="source.html" title="Chapitre 56. Conventions de codage pour PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="source-conventions.html" title="56.4. Conventions diverses de codage">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">56.2. Reporter les erreurs dans le serveur </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 56.4. Conventions diverses de codage</td></tr></table></div><div class="sect1" id="ERROR-STYLE-GUIDE"><div class="titlepage"><div><div><h2 class="title" style="clear: both">56.3. Guide de style des messages d'erreur <a href="#ERROR-STYLE-GUIDE" class="id_link">#</a></h2></div></div></div><p>
+---
+title: "56.3. Guide de style des messages d'erreur"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="source.html">Conventions de codage pour PostgreSQL</a></span> » <span class="breadcrumb-node">Guide de style des messages d'erreur</span><div class="supported-versions">Supported Versions: <a href="../18/error-style-guide.html">18</a> / <a href="../17/error-style-guide.html">17</a> / <strong>16</strong> / <a href="../15/error-style-guide.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="error-message-reporting.html" title="56.2. Reporter les erreurs dans le serveur">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="source.html" title="Chapitre 56. Conventions de codage pour PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="source-conventions.html" title="56.4. Conventions diverses de codage">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">56.2. Reporter les erreurs dans le serveur </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 56.4. Conventions diverses de codage</td></tr></table></div></div>
+
+## 56\.3\. Guide de style des messages d'erreur { id="ERROR-STYLE-GUIDE" }
+
+<div class="pgContent"><p>
     Ce guide de style est fourni dans l'espoir de maintenir une
     cohérence et un style facile à comprendre dans tous les messages
     générés par <span class="productname">PostgreSQL</span>.
-   </p><div class="simplesect" id="ERROR-STYLE-GUIDE-WHAT-GOES-WHERE"><div class="titlepage"><div><div><h3 class="title">Ce qui va où <a href="#ERROR-STYLE-GUIDE-WHAT-GOES-WHERE" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### Ce qui va où { id="ERROR-STYLE-GUIDE-WHAT-GOES-WHERE" }
+
+<div class="pgContent"><p>
     Le message primaire devrait être court, factuel et éviter les
     références aux détails d'exécution comme le nom de fonction
     spécifique. <span class="quote">« <span class="quote">Court</span> »</span> veut dire <span class="quote">« <span class="quote">devrait tenir
@@ -34,7 +45,11 @@ Astuce:     Le supplément</pre><p>
     l'espace.  La référence aux détails d'implémentation est à éviter
     puisque les utilisateurs ne sont pas supposés connaître tous les
     détails.
-   </p></div><div class="simplesect" id="ERROR-STYLE-GUIDE-FORMATTING"><div class="titlepage"><div><div><h3 class="title">Formatage <a href="#ERROR-STYLE-GUIDE-FORMATTING" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### Formatage { id="ERROR-STYLE-GUIDE-FORMATTING" }
+
+<div class="pgContent"><p>
     N'émettez pas d'hypothèses spécifiques à propos du formatage dans
     les messages textes.  Attendez-vous à ce que les clients et les traces
     du serveur enveloppent les lignes pour correspondre à leurs
@@ -51,7 +66,11 @@ Astuce:     Le supplément</pre><p>
     dans un affichage de type terminal.  Dans les interfaces
     graphiques ou les navigateurs, ces instructions de formatage sont,
     au mieux, ignorées.
-   </p></div><div class="simplesect" id="ERROR-STYLE-GUIDE-QUOTATION-MARKS"><div class="titlepage"><div><div><h3 class="title">Guillemets <a href="#ERROR-STYLE-GUIDE-QUOTATION-MARKS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### Guillemets { id="ERROR-STYLE-GUIDE-QUOTATION-MARKS" }
+
+<div class="pgContent"><p>
     Les textes en anglais devraient utiliser des guillemets doubles
     quand la mise entre guillemets est appropriée.  Les textes dans
     les autres langues devraient uniformément employer un genre de
@@ -69,7 +88,11 @@ Astuce:     Le supplément</pre><p>
     prennent pas en compte les autres genres de termes entre
     guillemets, ne sont pas traduites dans d'autres langues et
     manquent un peu de sens aussi.
-   </p></div><div class="simplesect" id="ERROR-STYLE-GUIDE-QUOTES"><div class="titlepage"><div><div><h3 class="title">Utilisation des guillemets <a href="#ERROR-STYLE-GUIDE-QUOTES" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### Utilisation des guillemets { id="ERROR-STYLE-GUIDE-QUOTES" }
+
+<div class="pgContent"><p>
     Utilisez toujours les guillemets pour délimiter les noms de
     fichiers, les identifiants fournis par les utilisateurs et les
     autres variables qui peuvent contenir des mots.  Ne les utilisez
@@ -86,7 +109,11 @@ Astuce:     Le supplément</pre><p>
     indiquant où un nom commence et finit.  Mais n'encombrez pas les
     messages avec des guillemets qui ne sont pas nécessaires ou qui
     sont dupliqués.
-   </p></div><div class="simplesect" id="ERROR-STYLE-GUIDE-GRAMMAR-PUNCTUATION"><div class="titlepage"><div><div><h3 class="title">Grammaire et ponctuation <a href="#ERROR-STYLE-GUIDE-GRAMMAR-PUNCTUATION" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### Grammaire et ponctuation { id="ERROR-STYLE-GUIDE-GRAMMAR-PUNCTUATION" }
+
+<div class="pgContent"><p>
     Les règles sont différentes pour les messages d'erreur primaires
     et pour les messages détails/conseils :
    </p><p>
@@ -113,7 +140,11 @@ Astuce:     Le supplément</pre><p>
     détails et conseils sont longs et peuvent avoir besoin d'inclure
     de nombreuses phrases. Pour la cohérence, ils devraient suivre le
     style des phrases complètes même s'il y a seulement une phrase.
-   </p></div><div class="simplesect" id="ERROR-STYLE-GUIDE-CASE"><div class="titlepage"><div><div><h3 class="title">Majuscule contre minuscule <a href="#ERROR-STYLE-GUIDE-CASE" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### Majuscule contre minuscule { id="ERROR-STYLE-GUIDE-CASE" }
+
+<div class="pgContent"><p>
     Utilisez les minuscules pour les mots d'un message, inclus la
     première lettre d'un message d'erreur primaire.  Utilisez les
     majuscules pour les commandes et les mots-clé SQL s'ils
@@ -122,7 +153,11 @@ Astuce:     Le supplément</pre><p>
     Raisonnement : il est plus facile de rendre toutes les choses plus
     cohérentes au regard de cette façon, puisque certains messages
     sont des phrases complètes et d'autres non.
-   </p></div><div class="simplesect" id="ERROR-STYLE-GUIDE-PASSIVE-VOICE"><div class="titlepage"><div><div><h3 class="title">Éviter la voix passive <a href="#ERROR-STYLE-GUIDE-PASSIVE-VOICE" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### Éviter la voix passive { id="ERROR-STYLE-GUIDE-PASSIVE-VOICE" }
+
+<div class="pgContent"><p>
     Utilisez la voix active. Utilisez des phrases complètes quand il
     y a un sujet (<span class="quote">« <span class="quote">A ne peut pas faire B</span> »</span>). Utilisez le
     style télégramme, sans sujet, si le sujet est le programme
@@ -130,7 +165,11 @@ Astuce:     Le supplément</pre><p>
    </p><p>
     Raisonnement : le programme n'est pas humain. Ne prétendez pas
     autre chose.
-   </p></div><div class="simplesect" id="ERROR-STYLE-GUIDE-TENSE"><div class="titlepage"><div><div><h3 class="title">Présent contre passé <a href="#ERROR-STYLE-GUIDE-TENSE" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### Présent contre passé { id="ERROR-STYLE-GUIDE-TENSE" }
+
+<div class="pgContent"><p>
     Utilisez le passé si une tentative de faire quelque chose
     échouait, mais pourrait peut-être réussir la prochaine fois
     (peut-être après avoir corriger certains problèmes). Utilisez le
@@ -157,19 +196,31 @@ et :
     de tirer de grandes conclusions simplement à partir du temps du
     message mais, puisque la langue nous fournit une grammaire, nous
     devons l'utiliser correctement.
-   </p></div><div class="simplesect" id="ERROR-STYLE-GUIDE-OBJECT-TYPE"><div class="titlepage"><div><div><h3 class="title">Type de l'objet <a href="#ERROR-STYLE-GUIDE-OBJECT-TYPE" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### Type de l'objet { id="ERROR-STYLE-GUIDE-OBJECT-TYPE" }
+
+<div class="pgContent"><p>
     En citant le nom d'un objet, spécifiez quel genre d'objet c'est.
    </p><p>
     Raisonnement : sinon personne ne saura ce qu'est
     <span class="quote">« <span class="quote">foo.bar.baz</span> »</span>.
-   </p></div><div class="simplesect" id="ERROR-STYLE-GUIDE-BRACKETS"><div class="titlepage"><div><div><h3 class="title">Crochets <a href="#ERROR-STYLE-GUIDE-BRACKETS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### Crochets { id="ERROR-STYLE-GUIDE-BRACKETS" }
+
+<div class="pgContent"><p>
     Les crochets sont uniquement utilisés (1) dans les synopsis des
     commandes pour indiquer des arguments optionnels ou (2) pour
     indiquer l'indice inférieur d'un tableau.
    </p><p>
     Raisonnement : rien de ce qui ne correspond pas à l'utilisation
     habituelle, largement connue troublera les gens.
-   </p></div><div class="simplesect" id="ERROR-STYLE-GUIDE-ERROR-MESSAGES"><div class="titlepage"><div><div><h3 class="title">Assembler les messages d'erreur <a href="#ERROR-STYLE-GUIDE-ERROR-MESSAGES" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### Assembler les messages d'erreur { id="ERROR-STYLE-GUIDE-ERROR-MESSAGES" }
+
+<div class="pgContent"><p>
    Quand un message inclut du texte produit ailleurs,
    il est intégré dans ce style :
 </p><pre class="programlisting">n'a pas pu ouvrir le fichier %s: %m</pre><p>
@@ -180,13 +231,21 @@ et :
     texte inclus entre parenthèses a été également suggéré, mais ce
     n'est pas naturel si le texte inclus est susceptible d'être la
     partie la plus importante du message, comme c'est souvent le cas.
-   </p></div><div class="simplesect" id="ERROR-STYLE-GUIDE-ERROR-REASONS"><div class="titlepage"><div><div><h3 class="title">Raisons pour les erreurs <a href="#ERROR-STYLE-GUIDE-ERROR-REASONS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### Raisons pour les erreurs { id="ERROR-STYLE-GUIDE-ERROR-REASONS" }
+
+<div class="pgContent"><p>
     Les messages devraient toujours indiquer la raison pour laquelle
     une erreur s'est produite. Par exemple :
 </p><pre class="programlisting">MAUVAIS :  n'a pas pu ouvrir le fichier %s
 MEILLEUR : n'a pas pu ouvrir le fichier %s (échec E/S)</pre><p>
     Si aucune raison n'est connue, vous feriez mieux de corriger le code.
-   </p></div><div class="simplesect" id="ERROR-STYLE-GUIDE-FUNCTION-NAMES"><div class="titlepage"><div><div><h3 class="title">Nom des fonctions <a href="#ERROR-STYLE-GUIDE-FUNCTION-NAMES" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### Nom des fonctions { id="ERROR-STYLE-GUIDE-FUNCTION-NAMES" }
+
+<div class="pgContent"><p>
     N'incluez pas le nom de la routine de rapport dans le texte de
     l'erreur.  Nous avons d'autres mécanismes pour trouver cela quand
     c'est nécessaire et, pour la plupart des utilisateurs, ce n'est pas
@@ -206,7 +265,11 @@ MEILLEUR : n'a pas pu ouvrir le fichier %s: %m</pre><p>
    </p><p>
     Raisonnement : les utilisateurs ne savent pas tout ce que ces
     fonctions font.
-   </p></div><div class="simplesect" id="ERROR-STYLE-GUIDE-TRICKY-WORDS"><div class="titlepage"><div><div><h3 class="title">Mots délicats à éviter <a href="#ERROR-STYLE-GUIDE-TRICKY-WORDS" class="id_link">#</a></h3></div></div></div><p><strong>Incapable. </strong>
+   </p></div>
+
+### Mots délicats à éviter { id="ERROR-STYLE-GUIDE-TRICKY-WORDS" }
+
+<div class="pgContent"><p><strong>Incapable. </strong>
     <span class="quote">« <span class="quote">Incapable</span> »</span> est presque la voix passive.  Une
     meilleure utilisation est <span class="quote">« <span class="quote">ne pouvait pas</span> »</span> ou
     <span class="quote">« <span class="quote">ne pourrait pas</span> »</span> selon les cas.
@@ -252,7 +315,11 @@ MEILLEUR : type de nœud non reconnu : 42</pre><p>
     Éviter <span class="quote">« <span class="quote">non-negative</span> »</span> car c'est ambigu sur l'acceptation ou
     non de zéro. Il est préférable d'utiliser <span class="quote">« <span class="quote">greater than
     zero</span> »</span> ou <span class="quote">« <span class="quote">greater than or equal to zero</span> »</span>.
-   </p></div><div class="simplesect" id="ERROR-STYLE-GUIDE-SPELLING"><div class="titlepage"><div><div><h3 class="title">Orthographe appropriée <a href="#ERROR-STYLE-GUIDE-SPELLING" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### Orthographe appropriée { id="ERROR-STYLE-GUIDE-SPELLING" }
+
+<div class="pgContent"><p>
     Orthographiez les mots en entier.  Par exemple, évitez :
   </p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
      spec (NdT : spécification)
@@ -267,9 +334,13 @@ MEILLEUR : type de nœud non reconnu : 42</pre><p>
     </p></li></ul></div><p>
    </p><p>
     Raisonnement : cela améliore la cohérence.
-   </p></div><div class="simplesect" id="ERROR-STYLE-GUIDE-LOCALIZATION"><div class="titlepage"><div><div><h3 class="title">Adaptation linguistique <a href="#ERROR-STYLE-GUIDE-LOCALIZATION" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### Adaptation linguistique { id="ERROR-STYLE-GUIDE-LOCALIZATION" }
+
+<div class="pgContent"><p>
     Gardez à l'esprit que les textes des messages d'erreur ont besoin
     d'être traduit en d'autres langues.  Suivez les directives dans la
     <a class="xref" href="nls-programmer.html#NLS-GUIDELINES" title="57.2.2. Guide d'écriture des messages">Section 57.2.2</a> pour éviter de rendre la vie
     difficile aux traducteurs.
-   </p></div></div></div></body></html>
+   </p></div>

@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>49.8. Support de la réplication synchrone pour le décodage logique</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="logicaldecoding-writer.html" title="49.7. Écrivains de sortie de décodage logique" /><link rel="next" href="logicaldecoding-streaming.html" title="49.9. Envoi en flux de grosses transactions pour le décodage logique" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="logicaldecoding.html">Décodage logique (Logical Decoding)</a></span> » <span class="breadcrumb-node">Support de la réplication synchrone pour le décodage logique</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="logicaldecoding-writer.html" title="49.7. Écrivains de sortie de décodage logique">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="logicaldecoding.html" title="Chapitre 49. Décodage logique (Logical Decoding)">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="logicaldecoding-streaming.html" title="49.9. Envoi en flux de grosses transactions pour le décodage logique">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">49.7. Écrivains de sortie de décodage logique </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 49.9. Envoi en flux de grosses transactions pour le décodage logique</td></tr></table></div><div class="sect1" id="LOGICALDECODING-SYNCHRONOUS"><div class="titlepage"><div><div><h2 class="title" style="clear: both">49.8. Support de la réplication synchrone pour le décodage logique <a href="#LOGICALDECODING-SYNCHRONOUS" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="logicaldecoding-synchronous.html#LOGICALDECODING-SYNCHRONOUS-OVERVIEW">49.8.1. Aperçu</a></span></dt><dt><span class="sect2"><a href="logicaldecoding-synchronous.html#LOGICALDECODING-SYNCHRONOUS-CAVEATS">49.8.2. Mises en garde</a></span></dt></dl></div><div class="sect2" id="LOGICALDECODING-SYNCHRONOUS-OVERVIEW"><div class="titlepage"><div><div><h3 class="title">49.8.1. Aperçu <a href="#LOGICALDECODING-SYNCHRONOUS-OVERVIEW" class="id_link">#</a></h3></div></div></div><p>
+---
+title: "49.8. Support de la réplication synchrone pour le décodage logique"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="logicaldecoding.html">Décodage logique (Logical Decoding)</a></span> » <span class="breadcrumb-node">Support de la réplication synchrone pour le décodage logique</span><div class="supported-versions">Supported Versions: <a href="../18/logicaldecoding-synchronous.html">18</a> / <a href="../17/logicaldecoding-synchronous.html">17</a> / <strong>16</strong> / <a href="../15/logicaldecoding-synchronous.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="logicaldecoding-writer.html" title="49.7. Écrivains de sortie de décodage logique">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="logicaldecoding.html" title="Chapitre 49. Décodage logique (Logical Decoding)">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="logicaldecoding-streaming.html" title="49.9. Envoi en flux de grosses transactions pour le décodage logique">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">49.7. Écrivains de sortie de décodage logique </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 49.9. Envoi en flux de grosses transactions pour le décodage logique</td></tr></table></div></div>
+
+## 49\.8\. Support de la réplication synchrone pour le décodage logique { id="LOGICALDECODING-SYNCHRONOUS" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="logicaldecoding-synchronous.html#LOGICALDECODING-SYNCHRONOUS-OVERVIEW">49.8.1. Aperçu</a></span></dt><dt><span class="sect2"><a href="logicaldecoding-synchronous.html#LOGICALDECODING-SYNCHRONOUS-CAVEATS">49.8.2. Mises en garde</a></span></dt></dl></div></div>
+
+### 49\.8\.1\. Aperçu { id="LOGICALDECODING-SYNCHRONOUS-OVERVIEW" }
+
+<div class="pgContent"><p>
     Le décodage logique peut être utilisé pour construire des solutions de
     <a class="link" href="warm-standby.html#SYNCHRONOUS-REPLICATION" title="27.2.8. Réplication synchrone">réplication synchrone</a> avec
     la même interface utilisateur que la réplication synchrone de la <a class="link" href="warm-standby.html#STREAMING-REPLICATION" title="27.2.5. Réplication en flux">réplication par flux</a>. Pour cela,
@@ -14,7 +25,11 @@
      actuellement commun à toutes les instances, cela signifie que cette
      technique ne marchera pas convenablement si plus d'une base de
      l'instance est utilisée activement.
-    </p></div></div><div class="sect2" id="LOGICALDECODING-SYNCHRONOUS-CAVEATS"><div class="titlepage"><div><div><h3 class="title">49.8.2. Mises en garde <a href="#LOGICALDECODING-SYNCHRONOUS-CAVEATS" class="id_link">#</a></h3></div></div></div><p>
+    </p></div></div>
+
+### 49\.8\.2\. Mises en garde { id="LOGICALDECODING-SYNCHRONOUS-CAVEATS" }
+
+<div class="pgContent"><p>
     Dans une configuration de réplication synchrone, un verrou deadlock peut
     survenir si la transaction a verrouillé les tables du catalogue de façon
     exclusive. Voir <a class="xref" href="logicaldecoding-output-plugin.html#LOGICALDECODING-CAPABILITIES" title="49.6.2. Capacités">Section 49.6.2</a> pour des
@@ -47,4 +62,4 @@
     Notez que ces commandes pouvant causer des deadlocks s'appliquent non
     seulement aux tables du catalogue système indiquées explicitement mais
     aussi aux autres tables du catalogue utilisateur.
-   </p></div></div></div></body></html>
+   </p></div>

@@ -1,6 +1,13 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>F.13. dict_int</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="contrib-dblink-build-sql-update.html" title="dblink_build_sql_update" /><link rel="next" href="dict-xsyn.html" title="F.14. dict_xsyn -- dictionnaire d'exemple pour la recherche de synonymes avec la recherche plein texte" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">dict_int</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="contrib-dblink-build-sql-update.html" title="dblink_build_sql_update">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="dict-xsyn.html" title="F.14. dict_xsyn  --  dictionnaire d'exemple pour la recherche de&#10; synonymes avec la recherche plein texte">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">dblink_build_sql_update </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.14. dict_xsyn  --  dictionnaire d'exemple pour la recherche de
- synonymes avec la recherche plein texte</td></tr></table></div><div class="sect1" id="DICT-INT"><div class="titlepage"><div><div><h2 class="title" style="clear: both">F.13. dict_int <a href="#DICT-INT" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="dict-int.html#DICT-INT-CONFIG">F.13.1. Configuration</a></span></dt><dt><span class="sect2"><a href="dict-int.html#DICT-INT-USAGE">F.13.2. Utilisation</a></span></dt></dl></div><a id="id-1.11.7.24.2" class="indexterm"></a><p>
+---
+title: "F.13. dict_int"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">dict_int</span><div class="supported-versions">Supported Versions: <a href="../18/dict-int.html">18</a> / <a href="../17/dict-int.html">17</a> / <strong>16</strong> / <a href="../15/dict-int.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="contrib-dblink-build-sql-update.html" title="dblink_build_sql_update">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="dict-xsyn.html" title="F.14. dict_xsyn  --  dictionnaire d'exemple pour la recherche de&#10; synonymes avec la recherche plein texte">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">dblink_build_sql_update </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.14. dict_xsyn  --  dictionnaire d'exemple pour la recherche de
+ synonymes avec la recherche plein texte</td></tr></table></div></div>
+
+## F\.13\. dict\_int { id="DICT-INT" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="dict-int.html#DICT-INT-CONFIG">F.13.1. Configuration</a></span></dt><dt><span class="sect2"><a href="dict-int.html#DICT-INT-USAGE">F.13.2. Utilisation</a></span></dt></dl></div><a id="id-1.11.7.24.2" class="indexterm"></a><p>
   <code class="filename">dict_int</code> est un exemple de modèle de dictionnaire pour
   la recherche plein texte. La création de ce dictionnaire a été motivée par la
   volonté de pouvoir contrôler l'indexage d'entiers (signés et non signés),
@@ -12,7 +19,11 @@
   peut être installé par des utilisateurs simples (sans attribut
   <code class="literal">SUPERUSER</code>) et qui ont l'attribut <code class="literal">CREATE</code>
   sur la base de données courante.
- </p><div class="sect2" id="DICT-INT-CONFIG"><div class="titlepage"><div><div><h3 class="title">F.13.1. Configuration <a href="#DICT-INT-CONFIG" class="id_link">#</a></h3></div></div></div><p>
+ </p></div>
+
+### F\.13\.1\. Configuration { id="DICT-INT-CONFIG" }
+
+<div class="pgContent"><p>
    Le dictionnaire accepte trois options :
   </p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
      le paramètre <code class="literal">maxlen</code> indique le nombre maximum de
@@ -33,7 +44,11 @@
      au début doivent être supprimés des entiers. Par défaut, la valeur est
      <code class="literal">false</code>. Quand la valeur vaut <code class="literal">true</code>, le signe
      est supprimé avant que <code class="literal">maxlen</code> soit appliquée.
-    </p></li></ul></div></div><div class="sect2" id="DICT-INT-USAGE"><div class="titlepage"><div><div><h3 class="title">F.13.2. Utilisation <a href="#DICT-INT-USAGE" class="id_link">#</a></h3></div></div></div><p>
+    </p></li></ul></div></div>
+
+### F\.13\.2\. Utilisation { id="DICT-INT-USAGE" }
+
+<div class="pgContent"><p>
    Installer l'extension <code class="literal">dict_int</code> crée un modèle de recherche plein
    texte <code class="literal">intdict_template</code> et un dictionnaire
    <code class="literal">intdict</code> basé sur ce dernier avec les paramètres par
@@ -63,4 +78,4 @@ ALTER TEXT SEARCH CONFIGURATION english
     ALTER MAPPING FOR int, uint WITH intdict;
    </pre><p>
 
-  </p></div></div></div></body></html>
+  </p></div>

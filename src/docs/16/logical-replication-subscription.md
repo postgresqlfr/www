@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>31.2. Abonnement</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="logical-replication-publication.html" title="31.1. Publication" /><link rel="next" href="logical-replication-row-filter.html" title="31.3. Filtres de lignes" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="logical-replication.html">Réplication logique</a></span> » <span class="breadcrumb-node">Abonnement</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="logical-replication-publication.html" title="31.1. Publication">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="logical-replication.html" title="Chapitre 31. Réplication logique">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="logical-replication-row-filter.html" title="31.3. Filtres de lignes">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">31.1. Publication </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 31.3. Filtres de lignes</td></tr></table></div><div class="sect1" id="LOGICAL-REPLICATION-SUBSCRIPTION"><div class="titlepage"><div><div><h2 class="title" style="clear: both">31.2. Abonnement <a href="#LOGICAL-REPLICATION-SUBSCRIPTION" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="logical-replication-subscription.html#LOGICAL-REPLICATION-SUBSCRIPTION-SLOT">31.2.1. Gestion des slots de réplication</a></span></dt><dt><span class="sect2"><a href="logical-replication-subscription.html#LOGICAL-REPLICATION-SUBSCRIPTION-EXAMPLES">31.2.2. Exemples : Mettre en place la réplication logique</a></span></dt><dt><span class="sect2"><a href="logical-replication-subscription.html#LOGICAL-REPLICATION-SUBSCRIPTION-EXAMPLES-DEFERRED-SLOT">31.2.3. Exemples : Création de slot de réplication différée</a></span></dt></dl></div><p>
+---
+title: "31.2. Abonnement"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="logical-replication.html">Réplication logique</a></span> » <span class="breadcrumb-node">Abonnement</span><div class="supported-versions">Supported Versions: <a href="../18/logical-replication-subscription.html">18</a> / <a href="../17/logical-replication-subscription.html">17</a> / <strong>16</strong> / <a href="../15/logical-replication-subscription.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="logical-replication-publication.html" title="31.1. Publication">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="logical-replication.html" title="Chapitre 31. Réplication logique">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="logical-replication-row-filter.html" title="31.3. Filtres de lignes">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">31.1. Publication </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 31.3. Filtres de lignes</td></tr></table></div></div>
+
+## 31\.2\. Abonnement { id="LOGICAL-REPLICATION-SUBSCRIPTION" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="logical-replication-subscription.html#LOGICAL-REPLICATION-SUBSCRIPTION-SLOT">31.2.1. Gestion des slots de réplication</a></span></dt><dt><span class="sect2"><a href="logical-replication-subscription.html#LOGICAL-REPLICATION-SUBSCRIPTION-EXAMPLES">31.2.2. Exemples : Mettre en place la réplication logique</a></span></dt><dt><span class="sect2"><a href="logical-replication-subscription.html#LOGICAL-REPLICATION-SUBSCRIPTION-EXAMPLES-DEFERRED-SLOT">31.2.3. Exemples : Création de slot de réplication différée</a></span></dt></dl></div><p>
    Un <em class="firstterm">abonnement</em> est le côté aval de la réplication
    logique. Le nœud où un abonnement a été défini est nommé
    <em class="firstterm">abonné</em>. Un abonnement définit la connexion à une
@@ -65,7 +72,11 @@
    restrictive. Voir l'option
    <a class="link" href="sql-createsubscription.html#SQL-CREATESUBSCRIPTION-WITH-BINARY"><code class="literal">binary</code></a>
    de <code class="command">CREATE SUBSCRIPTION</code> pour les détails.
-  </p><div class="sect2" id="LOGICAL-REPLICATION-SUBSCRIPTION-SLOT"><div class="titlepage"><div><div><h3 class="title">31.2.1. Gestion des slots de réplication <a href="#LOGICAL-REPLICATION-SUBSCRIPTION-SLOT" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 31\.2\.1\. Gestion des slots de réplication { id="LOGICAL-REPLICATION-SUBSCRIPTION-SLOT" }
+
+<div class="pgContent"><p>
     Comme présenté plus tôt, chaque abonnement (actif) reçoit les changements
     depuis un slot de réplication du serveur distant (publication).
    </p><p>
@@ -118,7 +129,11 @@
        disque disponible. Ces cas doivent être traités avec beaucoup de
        précautions.
       </p></li></ul></div><p>
-   </p></div><div class="sect2" id="LOGICAL-REPLICATION-SUBSCRIPTION-EXAMPLES"><div class="titlepage"><div><div><h3 class="title">31.2.2. Exemples : Mettre en place la réplication logique <a href="#LOGICAL-REPLICATION-SUBSCRIPTION-EXAMPLES" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 31\.2\.2\. Exemples \: Mettre en place la réplication logique { id="LOGICAL-REPLICATION-SUBSCRIPTION-EXAMPLES" }
+
+<div class="pgContent"><p>
      Créer des tables tests sur le publieur.
 </p><pre class="programlisting">
 test_pub=# CREATE TABLE t1(a int, b text, PRIMARY KEY(a));
@@ -291,7 +306,11 @@ test_sub=# SELECT * FROM t3;
  3 | iii
  6 | vi
 (4 rows)
-</pre></div><div class="sect2" id="LOGICAL-REPLICATION-SUBSCRIPTION-EXAMPLES-DEFERRED-SLOT"><div class="titlepage"><div><div><h3 class="title">31.2.3. Exemples : Création de slot de réplication différée <a href="#LOGICAL-REPLICATION-SUBSCRIPTION-EXAMPLES-DEFERRED-SLOT" class="id_link">#</a></h3></div></div></div><p>
+</pre></div>
+
+### 31\.2\.3\. Exemples \: Création de slot de réplication différée { id="LOGICAL-REPLICATION-SUBSCRIPTION-EXAMPLES-DEFERRED-SLOT" }
+
+<div class="pgContent"><p>
     Dans certains cas (i.e
     <a class="xref" href="logical-replication-subscription.html#LOGICAL-REPLICATION-SUBSCRIPTION-SLOT" title="31.2.1. Gestion des slots de réplication">Section 31.2.1</a>), si le slot de réplication
     n'a pas été créé automatiquement, l'utilisateur doit le créer manuellement
@@ -402,4 +421,4 @@ ALTER SUBSCRIPTION
 test_sub=# ALTER SUBSCRIPTION sub1 REFRESH PUBLICATION;
 ALTER SUBSCRIPTION
 </pre></li></ul></div><p>
-   </p></div></div></div></body></html>
+   </p></div>

@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>4.2. Expressions de valeurs</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-syntax-lexical.html" title="4.1. Structure lexicale" /><link rel="next" href="sql-syntax-calling-funcs.html" title="4.3. Fonctions appelantes" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="sql-syntax.html">Syntaxe SQL</a></span> » <span class="breadcrumb-node">Expressions de valeurs</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-syntax-lexical.html" title="4.1. Structure lexicale">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-syntax.html" title="Chapitre 4. Syntaxe SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-syntax-calling-funcs.html" title="4.3. Fonctions appelantes">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">4.1. Structure lexicale </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 4.3. Fonctions appelantes</td></tr></table></div><div class="sect1" id="SQL-EXPRESSIONS"><div class="titlepage"><div><div><h2 class="title" style="clear: both">4.2. Expressions de valeurs <a href="#SQL-EXPRESSIONS" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="sql-expressions.html#SQL-EXPRESSIONS-COLUMN-REFS">4.2.1. Références de colonnes</a></span></dt><dt><span class="sect2"><a href="sql-expressions.html#SQL-EXPRESSIONS-PARAMETERS-POSITIONAL">4.2.2. Paramètres de position</a></span></dt><dt><span class="sect2"><a href="sql-expressions.html#SQL-EXPRESSIONS-SUBSCRIPTS">4.2.3. Indices</a></span></dt><dt><span class="sect2"><a href="sql-expressions.html#FIELD-SELECTION">4.2.4. Sélection de champs</a></span></dt><dt><span class="sect2"><a href="sql-expressions.html#SQL-EXPRESSIONS-OPERATOR-CALLS">4.2.5. Appels d'opérateurs</a></span></dt><dt><span class="sect2"><a href="sql-expressions.html#SQL-EXPRESSIONS-FUNCTION-CALLS">4.2.6. Appels de fonctions</a></span></dt><dt><span class="sect2"><a href="sql-expressions.html#SYNTAX-AGGREGATES">4.2.7. Expressions d'agrégat</a></span></dt><dt><span class="sect2"><a href="sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS">4.2.8. Appels de fonction de fenêtrage</a></span></dt><dt><span class="sect2"><a href="sql-expressions.html#SQL-SYNTAX-TYPE-CASTS">4.2.9. Conversions de type</a></span></dt><dt><span class="sect2"><a href="sql-expressions.html#SQL-SYNTAX-COLLATE-EXPRS">4.2.10. Expressions de collationnement</a></span></dt><dt><span class="sect2"><a href="sql-expressions.html#SQL-SYNTAX-SCALAR-SUBQUERIES">4.2.11. Sous-requêtes scalaires</a></span></dt><dt><span class="sect2"><a href="sql-expressions.html#SQL-SYNTAX-ARRAY-CONSTRUCTORS">4.2.12. Constructeurs de tableaux</a></span></dt><dt><span class="sect2"><a href="sql-expressions.html#SQL-SYNTAX-ROW-CONSTRUCTORS">4.2.13. Constructeurs de lignes</a></span></dt><dt><span class="sect2"><a href="sql-expressions.html#SYNTAX-EXPRESS-EVAL">4.2.14. Règles d'évaluation des expressions</a></span></dt></dl></div><a id="id-1.5.3.6.2" class="indexterm"></a><a id="id-1.5.3.6.3" class="indexterm"></a><a id="id-1.5.3.6.4" class="indexterm"></a><p>
+---
+title: "4.2. Expressions de valeurs"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="sql-syntax.html">Syntaxe SQL</a></span> » <span class="breadcrumb-node">Expressions de valeurs</span><div class="supported-versions">Supported Versions: <a href="../18/sql-expressions.html">18</a> / <a href="../17/sql-expressions.html">17</a> / <strong>16</strong> / <a href="../15/sql-expressions.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-syntax-lexical.html" title="4.1. Structure lexicale">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-syntax.html" title="Chapitre 4. Syntaxe SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-syntax-calling-funcs.html" title="4.3. Fonctions appelantes">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">4.1. Structure lexicale </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 4.3. Fonctions appelantes</td></tr></table></div></div>
+
+## 4\.2\. Expressions de valeurs { id="SQL-EXPRESSIONS" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="sql-expressions.html#SQL-EXPRESSIONS-COLUMN-REFS">4.2.1. Références de colonnes</a></span></dt><dt><span class="sect2"><a href="sql-expressions.html#SQL-EXPRESSIONS-PARAMETERS-POSITIONAL">4.2.2. Paramètres de position</a></span></dt><dt><span class="sect2"><a href="sql-expressions.html#SQL-EXPRESSIONS-SUBSCRIPTS">4.2.3. Indices</a></span></dt><dt><span class="sect2"><a href="sql-expressions.html#FIELD-SELECTION">4.2.4. Sélection de champs</a></span></dt><dt><span class="sect2"><a href="sql-expressions.html#SQL-EXPRESSIONS-OPERATOR-CALLS">4.2.5. Appels d'opérateurs</a></span></dt><dt><span class="sect2"><a href="sql-expressions.html#SQL-EXPRESSIONS-FUNCTION-CALLS">4.2.6. Appels de fonctions</a></span></dt><dt><span class="sect2"><a href="sql-expressions.html#SYNTAX-AGGREGATES">4.2.7. Expressions d'agrégat</a></span></dt><dt><span class="sect2"><a href="sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS">4.2.8. Appels de fonction de fenêtrage</a></span></dt><dt><span class="sect2"><a href="sql-expressions.html#SQL-SYNTAX-TYPE-CASTS">4.2.9. Conversions de type</a></span></dt><dt><span class="sect2"><a href="sql-expressions.html#SQL-SYNTAX-COLLATE-EXPRS">4.2.10. Expressions de collationnement</a></span></dt><dt><span class="sect2"><a href="sql-expressions.html#SQL-SYNTAX-SCALAR-SUBQUERIES">4.2.11. Sous-requêtes scalaires</a></span></dt><dt><span class="sect2"><a href="sql-expressions.html#SQL-SYNTAX-ARRAY-CONSTRUCTORS">4.2.12. Constructeurs de tableaux</a></span></dt><dt><span class="sect2"><a href="sql-expressions.html#SQL-SYNTAX-ROW-CONSTRUCTORS">4.2.13. Constructeurs de lignes</a></span></dt><dt><span class="sect2"><a href="sql-expressions.html#SYNTAX-EXPRESS-EVAL">4.2.14. Règles d'évaluation des expressions</a></span></dt></dl></div><a id="id-1.5.3.6.2" class="indexterm"></a><a id="id-1.5.3.6.3" class="indexterm"></a><a id="id-1.5.3.6.4" class="indexterm"></a><p>
    Les expressions de valeurs sont utilisées dans une grande variété de
    contextes, tels que dans la liste cible d'une commande
    <code class="command">SELECT</code>, dans les nouvelles valeurs de colonnes d'une
@@ -58,7 +65,11 @@
   </p><p>
    Nous avons déjà discuté des constantes dans la <a class="xref" href="sql-syntax-lexical.html#SQL-SYNTAX-CONSTANTS" title="4.1.2. Constantes">Section 4.1.2</a>. Les sections suivantes discutent des
    options restantes.
-  </p><div class="sect2" id="SQL-EXPRESSIONS-COLUMN-REFS"><div class="titlepage"><div><div><h3 class="title">4.2.1. Références de colonnes <a href="#SQL-EXPRESSIONS-COLUMN-REFS" class="id_link">#</a></h3></div></div></div><a id="id-1.5.3.6.9.2" class="indexterm"></a><p>
+  </p></div>
+
+### 4\.2\.1\. Références de colonnes { id="SQL-EXPRESSIONS-COLUMN-REFS" }
+
+<div class="pgContent"><a id="id-1.5.3.6.9.2" class="indexterm"></a><p>
     Une colonne peut être référencée avec la forme :
 </p><pre class="synopsis"><em class="replaceable"><code>correlation</code></em>.<em class="replaceable"><code>nom_colonne</code></em></pre><p>
    </p><p>
@@ -67,7 +78,11 @@
     la clause <code class="literal">FROM</code>. Le nom de corrélation et le point de
     séparation peuvent être omis si le nom de colonne est unique dans les
     tables utilisées par la requête courante (voir aussi le <a class="xref" href="queries.html" title="Chapitre 7. Requêtes">Chapitre 7</a>).
-   </p></div><div class="sect2" id="SQL-EXPRESSIONS-PARAMETERS-POSITIONAL"><div class="titlepage"><div><div><h3 class="title">4.2.2. Paramètres de position <a href="#SQL-EXPRESSIONS-PARAMETERS-POSITIONAL" class="id_link">#</a></h3></div></div></div><a id="id-1.5.3.6.10.2" class="indexterm"></a><a id="id-1.5.3.6.10.3" class="indexterm"></a><p>
+   </p></div>
+
+### 4\.2\.2\. Paramètres de position { id="SQL-EXPRESSIONS-PARAMETERS-POSITIONAL" }
+
+<div class="pgContent"><a id="id-1.5.3.6.10.2" class="indexterm"></a><a id="id-1.5.3.6.10.3" class="indexterm"></a><p>
     Un paramètre de position est utilisé pour indiquer une valeur fournie en
     externe par une instruction SQL. Les paramètres sont utilisés dans des
     définitions de fonction SQL et dans les requêtes préparées. Quelques
@@ -86,7 +101,11 @@
 
     Dans cet exemple, <code class="literal">$1</code> référence la valeur du premier
     argument de la fonction à chaque appel de cette commande.
-   </p></div><div class="sect2" id="SQL-EXPRESSIONS-SUBSCRIPTS"><div class="titlepage"><div><div><h3 class="title">4.2.3. Indices <a href="#SQL-EXPRESSIONS-SUBSCRIPTS" class="id_link">#</a></h3></div></div></div><a id="id-1.5.3.6.11.2" class="indexterm"></a><p>
+   </p></div>
+
+### 4\.2\.3\. Indices { id="SQL-EXPRESSIONS-SUBSCRIPTS" }
+
+<div class="pgContent"><a id="id-1.5.3.6.11.2" class="indexterm"></a><p>
     Si une expression récupère une valeur de type tableau, alors un élément
     spécifique du tableau peut être extrait en écrivant :
 </p><pre class="synopsis"><em class="replaceable"><code>expression</code></em>[<em class="replaceable"><code>indice</code></em>]</pre><p>
@@ -111,7 +130,11 @@ $1[10:42]
     </pre><p>
 
     Dans ce dernier exemple, les parenthèses sont requises. Voir la <a class="xref" href="arrays.html" title="8.15. Tableaux">Section 8.15</a> pour plus d'informations sur les tableaux.
-   </p></div><div class="sect2" id="FIELD-SELECTION"><div class="titlepage"><div><div><h3 class="title">4.2.4. Sélection de champs <a href="#FIELD-SELECTION" class="id_link">#</a></h3></div></div></div><a id="id-1.5.3.6.12.2" class="indexterm"></a><p>
+   </p></div>
+
+### 4\.2\.4\. Sélection de champs { id="FIELD-SELECTION" }
+
+<div class="pgContent"><a id="id-1.5.3.6.12.2" class="indexterm"></a><p>
     Si une expression récupère une valeur de type composite (type row), alors
     un champ spécifique de la ligne est extrait en écrivant :
     </p><pre class="synopsis"><em class="replaceable"><code>expression</code></em>.<em class="replaceable"><code>nom_champ</code></em></pre><p>
@@ -145,7 +168,11 @@ $1.unecolonne
 (compositecol).*
     </pre><p>
     Cette syntaxe se comporte différemment suivant le contexte. Voir <a class="xref" href="rowtypes.html#ROWTYPES-USAGE" title="8.16.5. Utiliser des types composites dans les requêtes">Section 8.16.5</a> pour plus de détails.
-   </p></div><div class="sect2" id="SQL-EXPRESSIONS-OPERATOR-CALLS"><div class="titlepage"><div><div><h3 class="title">4.2.5. Appels d'opérateurs <a href="#SQL-EXPRESSIONS-OPERATOR-CALLS" class="id_link">#</a></h3></div></div></div><a id="id-1.5.3.6.13.2" class="indexterm"></a><p>
+   </p></div>
+
+### 4\.2\.5\. Appels d'opérateurs { id="SQL-EXPRESSIONS-OPERATOR-CALLS" }
+
+<div class="pgContent"><a id="id-1.5.3.6.13.2" class="indexterm"></a><p>
     Il existe deux syntaxes possibles pour l'appel d'un opérateur :
     </p><table border="0" summary="Simple list" class="simplelist"><tr><td><em class="replaceable"><code>expression</code></em>
       <em class="replaceable"><code>opérateur</code></em> <em class="replaceable"><code>expression</code></em>
@@ -158,7 +185,11 @@ $1.unecolonne
     </p><pre class="synopsis"><code class="literal">OPERATOR(</code><em class="replaceable"><code>schema</code></em><code class="literal">.</code><em class="replaceable"><code>nom_operateur</code></em><code class="literal">)</code></pre><p>
     Le fait qu'opérateur particulier existe et qu'il soit unaire ou binaire dépend des
     opérateurs définis par le système ou l'utilisateur. Le <a class="xref" href="functions.html" title="Chapitre 9. Fonctions et opérateurs">Chapitre 9</a> décrit les opérateurs internes.
-   </p></div><div class="sect2" id="SQL-EXPRESSIONS-FUNCTION-CALLS"><div class="titlepage"><div><div><h3 class="title">4.2.6. Appels de fonctions <a href="#SQL-EXPRESSIONS-FUNCTION-CALLS" class="id_link">#</a></h3></div></div></div><a id="id-1.5.3.6.14.2" class="indexterm"></a><p>
+   </p></div>
+
+### 4\.2\.6\. Appels de fonctions { id="SQL-EXPRESSIONS-FUNCTION-CALLS" }
+
+<div class="pgContent"><a id="id-1.5.3.6.14.2" class="indexterm"></a><p>
     La syntaxe pour un appel de fonction est le nom d'une fonction (qualifié ou
     non du nom du schéma) suivi par sa liste d'arguments entre
     parenthèses :
@@ -185,7 +216,11 @@ $1.unecolonne
      est fourni dans <span class="productname">PostgreSQL</span>, car il permet
      l'utilisation de fonctions émulant les <span class="quote">« <span class="quote">champs calculés</span> »</span>.
      Pour plus d'informations, voir la <a class="xref" href="rowtypes.html#ROWTYPES-USAGE" title="8.16.5. Utiliser des types composites dans les requêtes">Section 8.16.5</a>.
-    </p></div></div><div class="sect2" id="SYNTAX-AGGREGATES"><div class="titlepage"><div><div><h3 class="title">4.2.7. Expressions d'agrégat <a href="#SYNTAX-AGGREGATES" class="id_link">#</a></h3></div></div></div><a id="id-1.5.3.6.15.2" class="indexterm"></a><a id="id-1.5.3.6.15.3" class="indexterm"></a><a id="id-1.5.3.6.15.4" class="indexterm"></a><a id="id-1.5.3.6.15.5" class="indexterm"></a><p>
+    </p></div></div>
+
+### 4\.2\.7\. Expressions d'agrégat { id="SYNTAX-AGGREGATES" }
+
+<div class="pgContent"><a id="id-1.5.3.6.15.2" class="indexterm"></a><a id="id-1.5.3.6.15.3" class="indexterm"></a><a id="id-1.5.3.6.15.4" class="indexterm"></a><a id="id-1.5.3.6.15.5" class="indexterm"></a><p>
     Une <em class="firstterm">expression d'agrégat</em> représente l'application
     d'une fonction d'agrégat à travers les lignes sélectionnées par une requête.
     Une fonction d'agrégat réduit les nombres entrés en une seule valeur de
@@ -350,7 +385,11 @@ FROM generate_series(1,10) AS s(i);
     La restriction apparaissant seulement dans la liste de résultats ou dans la
     clause <code class="literal">HAVING</code> s'applique avec respect du niveau de
     requête auquel appartient l'agrégat.
-   </p></div><div class="sect2" id="SYNTAX-WINDOW-FUNCTIONS"><div class="titlepage"><div><div><h3 class="title">4.2.8. Appels de fonction de fenêtrage <a href="#SYNTAX-WINDOW-FUNCTIONS" class="id_link">#</a></h3></div></div></div><a id="id-1.5.3.6.16.2" class="indexterm"></a><a id="id-1.5.3.6.16.3" class="indexterm"></a><p>
+   </p></div>
+
+### 4\.2\.8\. Appels de fonction de fenêtrage { id="SYNTAX-WINDOW-FUNCTIONS" }
+
+<div class="pgContent"><a id="id-1.5.3.6.16.2" class="indexterm"></a><a id="id-1.5.3.6.16.3" class="indexterm"></a><p>
     Un <em class="firstterm">appel de fonction de fenêtrage</em> représente
     l'application d'une fonction de type agrégat sur une portion des lignes
     sélectionnées par une requête. Contrairement aux appels de fonction
@@ -565,7 +604,11 @@ EXCLUDE NO OTHERS
    </p><p>
     Il existe plus d'informations sur les fonctions de fenêtrages dans la
     <a class="xref" href="tutorial-window.html" title="3.5. Fonctions de fenêtrage">Section 3.5</a>, dans la <a class="xref" href="functions-window.html" title="9.22. Fonctions de fenêtrage">Section 9.22</a> et dans la <a class="xref" href="queries-table-expressions.html#QUERIES-WINDOW" title="7.2.5. Traitement de fonctions Window">Section 7.2.5</a>.
-   </p></div><div class="sect2" id="SQL-SYNTAX-TYPE-CASTS"><div class="titlepage"><div><div><h3 class="title">4.2.9. Conversions de type <a href="#SQL-SYNTAX-TYPE-CASTS" class="id_link">#</a></h3></div></div></div><a id="id-1.5.3.6.17.2" class="indexterm"></a><a id="id-1.5.3.6.17.3" class="indexterm"></a><a id="id-1.5.3.6.17.4" class="indexterm"></a><p>
+   </p></div>
+
+### 4\.2\.9\. Conversions de type { id="SQL-SYNTAX-TYPE-CASTS" }
+
+<div class="pgContent"><a id="id-1.5.3.6.17.2" class="indexterm"></a><a id="id-1.5.3.6.17.3" class="indexterm"></a><a id="id-1.5.3.6.17.4" class="indexterm"></a><p>
     Une conversion de type spécifie une conversion à partir d'un type de données
     vers un autre. <span class="productname">PostgreSQL</span> accepte deux syntaxes
     équivalentes pour les conversions de type :
@@ -615,7 +658,11 @@ EXCLUDE NO OTHERS
      par fonction n'est rien de plus qu'un appel direct à la fonction de
      conversion sous-jacente. Évidemment, une application portable ne devrait
      pas s'y fier. Pour plus d'informations, voir la page de manuel de <a class="xref" href="sql-createcast.html" title="CREATE CAST"><span class="refentrytitle">CREATE CAST</span></a>.
-    </p></div></div><div class="sect2" id="SQL-SYNTAX-COLLATE-EXPRS"><div class="titlepage"><div><div><h3 class="title">4.2.10. Expressions de collationnement <a href="#SQL-SYNTAX-COLLATE-EXPRS" class="id_link">#</a></h3></div></div></div><a id="id-1.5.3.6.18.2" class="indexterm"></a><p>
+    </p></div></div>
+
+### 4\.2\.10\. Expressions de collationnement { id="SQL-SYNTAX-COLLATE-EXPRS" }
+
+<div class="pgContent"><a id="id-1.5.3.6.18.2" class="indexterm"></a><p>
     La clause <code class="literal">COLLATE</code> surcharge le collationnement d'une
     expression. Elle est ajoutée à l'expression à laquelle elle
     s'applique :
@@ -656,7 +703,11 @@ SELECT * FROM tbl WHERE a &gt; 'foo' COLLATE "C";
     car cette requête cherche à appliquer un collationnement au résultat de
     l'opérateur <code class="literal">&gt;</code>, qui est du type <code class="type">boolean</code>,
     type non sujet au collationnement.
-   </p></div><div class="sect2" id="SQL-SYNTAX-SCALAR-SUBQUERIES"><div class="titlepage"><div><div><h3 class="title">4.2.11. Sous-requêtes scalaires <a href="#SQL-SYNTAX-SCALAR-SUBQUERIES" class="id_link">#</a></h3></div></div></div><a id="id-1.5.3.6.19.2" class="indexterm"></a><p>
+   </p></div>
+
+### 4\.2\.11\. Sous\-requêtes scalaires { id="SQL-SYNTAX-SCALAR-SUBQUERIES" }
+
+<div class="pgContent"><a id="id-1.5.3.6.19.2" class="indexterm"></a><p>
     Une sous-requête scalaire est une requête <code class="command">SELECT</code>
     ordinaire entre parenthèses renvoyant exactement une ligne avec une colonne
     (voir le <a class="xref" href="queries.html" title="Chapitre 7. Requêtes">Chapitre 7</a> pour plus d'informations sur l'écriture
@@ -674,7 +725,11 @@ SELECT * FROM tbl WHERE a &gt; 'foo' COLLATE "C";
     importante dans chaque état :
 </p><pre class="programlisting">SELECT nom, (SELECT max(pop) FROM villes WHERE villes.etat = etat.nom)
     FROM etats;</pre><p>
-   </p></div><div class="sect2" id="SQL-SYNTAX-ARRAY-CONSTRUCTORS"><div class="titlepage"><div><div><h3 class="title">4.2.12. Constructeurs de tableaux <a href="#SQL-SYNTAX-ARRAY-CONSTRUCTORS" class="id_link">#</a></h3></div></div></div><a id="id-1.5.3.6.20.2" class="indexterm"></a><a id="id-1.5.3.6.20.3" class="indexterm"></a><p>
+   </p></div>
+
+### 4\.2\.12\. Constructeurs de tableaux { id="SQL-SYNTAX-ARRAY-CONSTRUCTORS" }
+
+<div class="pgContent"><a id="id-1.5.3.6.20.2" class="indexterm"></a><a id="id-1.5.3.6.20.3" class="indexterm"></a><p>
     Un constructeur de tableau est une expression qui construit une valeur de
     tableau à partir de la valeur de ses membres. Un constructeur de tableau
     simple utilise le mot-clé <code class="literal">ARRAY</code>, un crochet ouvrant
@@ -774,7 +829,11 @@ SELECT ARRAY(SELECT ARRAY[i, i*2] FROM generate_series(1,5) AS a(i));
   </p><p>
    Les indices d'un tableau construit avec <code class="literal">ARRAY</code> commencent
    toujours à un. Pour plus d'informations sur les tableaux, voir la <a class="xref" href="arrays.html" title="8.15. Tableaux">Section 8.15</a>.
-  </p></div><div class="sect2" id="SQL-SYNTAX-ROW-CONSTRUCTORS"><div class="titlepage"><div><div><h3 class="title">4.2.13. Constructeurs de lignes <a href="#SQL-SYNTAX-ROW-CONSTRUCTORS" class="id_link">#</a></h3></div></div></div><a id="id-1.5.3.6.21.2" class="indexterm"></a><a id="id-1.5.3.6.21.3" class="indexterm"></a><a id="id-1.5.3.6.21.4" class="indexterm"></a><p>
+  </p></div>
+
+### 4\.2\.13\. Constructeurs de lignes { id="SQL-SYNTAX-ROW-CONSTRUCTORS" }
+
+<div class="pgContent"><a id="id-1.5.3.6.21.2" class="indexterm"></a><a id="id-1.5.3.6.21.3" class="indexterm"></a><a id="id-1.5.3.6.21.4" class="indexterm"></a><p>
       Un constructeur de ligne est une expression qui construit une valeur de
       ligne (aussi appelée une valeur composite) à partir des valeurs de ses
       membres. Un constructeur de ligne consiste en un mot-clé
@@ -855,7 +914,11 @@ SELECT ROW(table.*) IS NULL FROM table; -- détecte toutes les lignes non NULL</
    Pour plus de détails, voir la <a class="xref" href="functions-comparisons.html" title="9.24. Comparaisons de ligne et de tableau">Section 9.24</a>. Les
    constructeurs de lignes peuvent aussi être utilisés en relation avec
    des sous-requêtes, comme discuté dans la <a class="xref" href="functions-subquery.html" title="9.23. Expressions de sous-requêtes">Section 9.23</a>.
-  </p></div><div class="sect2" id="SYNTAX-EXPRESS-EVAL"><div class="titlepage"><div><div><h3 class="title">4.2.14. Règles d'évaluation des expressions <a href="#SYNTAX-EXPRESS-EVAL" class="id_link">#</a></h3></div></div></div><a id="id-1.5.3.6.22.2" class="indexterm"></a><p>
+  </p></div>
+
+### 4\.2\.14\. Règles d'évaluation des expressions { id="SYNTAX-EXPRESS-EVAL" }
+
+<div class="pgContent"><a id="id-1.5.3.6.22.2" class="indexterm"></a><p>
     L'ordre d'évaluation des sous-expressions n'est pas défini. En particulier,
     les entrées d'un opérateur ou d'une fonction ne sont pas obligatoirement
     évaluées de la gauche vers la droite ou dans un autre ordre fixé.
@@ -938,4 +1001,4 @@ SELECT CASE WHEN min(employees) &gt; 0
     <code class="literal">WHERE</code> ou une clause <code class="literal">FILTER</code> pour
     empêcher les lignes problématiques en entrée d'atteindre la fonction
     d'agrégat.
-   </p></div></div></div></body></html>
+   </p></div>

@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>20.4. Consommation des ressources</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="runtime-config-connection.html" title="20.3. Connexions et authentification" /><link rel="next" href="runtime-config-wal.html" title="20.5. Write Ahead Log" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="runtime-config.html">Configuration du serveur</a></span> » <span class="breadcrumb-node">Consommation des ressources</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="runtime-config-connection.html" title="20.3. Connexions et authentification">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="runtime-config.html" title="Chapitre 20. Configuration du serveur">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="runtime-config-wal.html" title="20.5. Write Ahead Log">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">20.3. Connexions et authentification </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 20.5. Write Ahead Log</td></tr></table></div><div class="sect1" id="RUNTIME-CONFIG-RESOURCE"><div class="titlepage"><div><div><h2 class="title" style="clear: both">20.4. Consommation des ressources <a href="#RUNTIME-CONFIG-RESOURCE" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="runtime-config-resource.html#RUNTIME-CONFIG-RESOURCE-MEMORY">20.4.1. Mémoire</a></span></dt><dt><span class="sect2"><a href="runtime-config-resource.html#RUNTIME-CONFIG-RESOURCE-DISK">20.4.2. Disque</a></span></dt><dt><span class="sect2"><a href="runtime-config-resource.html#RUNTIME-CONFIG-RESOURCE-KERNEL">20.4.3. Usage des ressources du noyau</a></span></dt><dt><span class="sect2"><a href="runtime-config-resource.html#RUNTIME-CONFIG-RESOURCE-VACUUM-COST">20.4.4. Report du VACUUM en fonction de son coût</a></span></dt><dt><span class="sect2"><a href="runtime-config-resource.html#RUNTIME-CONFIG-RESOURCE-BACKGROUND-WRITER">20.4.5. Processus d'écriture en arrière-plan</a></span></dt><dt><span class="sect2"><a href="runtime-config-resource.html#RUNTIME-CONFIG-RESOURCE-ASYNC-BEHAVIOR">20.4.6. Comportement asynchrone</a></span></dt></dl></div><div class="sect2" id="RUNTIME-CONFIG-RESOURCE-MEMORY"><div class="titlepage"><div><div><h3 class="title">20.4.1. Mémoire <a href="#RUNTIME-CONFIG-RESOURCE-MEMORY" class="id_link">#</a></h3></div></div></div><div class="variablelist"><dl class="variablelist"><dt id="GUC-SHARED-BUFFERS"><span class="term"><code class="varname">shared_buffers</code> (<code class="type">integer</code>)</span> <a href="#GUC-SHARED-BUFFERS" class="id_link">#</a></dt><dd><a id="id-1.6.7.7.2.2.1.2.1" class="indexterm"></a><p>
+---
+title: "20.4. Consommation des ressources"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="runtime-config.html">Configuration du serveur</a></span> » <span class="breadcrumb-node">Consommation des ressources</span><div class="supported-versions">Supported Versions: <a href="../18/runtime-config-resource.html">18</a> / <a href="../17/runtime-config-resource.html">17</a> / <strong>16</strong> / <a href="../15/runtime-config-resource.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="runtime-config-connection.html" title="20.3. Connexions et authentification">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="runtime-config.html" title="Chapitre 20. Configuration du serveur">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="runtime-config-wal.html" title="20.5. Write Ahead Log">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">20.3. Connexions et authentification </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 20.5. Write Ahead Log</td></tr></table></div></div>
+
+## 20\.4\. Consommation des ressources { id="RUNTIME-CONFIG-RESOURCE" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="runtime-config-resource.html#RUNTIME-CONFIG-RESOURCE-MEMORY">20.4.1. Mémoire</a></span></dt><dt><span class="sect2"><a href="runtime-config-resource.html#RUNTIME-CONFIG-RESOURCE-DISK">20.4.2. Disque</a></span></dt><dt><span class="sect2"><a href="runtime-config-resource.html#RUNTIME-CONFIG-RESOURCE-KERNEL">20.4.3. Usage des ressources du noyau</a></span></dt><dt><span class="sect2"><a href="runtime-config-resource.html#RUNTIME-CONFIG-RESOURCE-VACUUM-COST">20.4.4. Report du VACUUM en fonction de son coût</a></span></dt><dt><span class="sect2"><a href="runtime-config-resource.html#RUNTIME-CONFIG-RESOURCE-BACKGROUND-WRITER">20.4.5. Processus d'écriture en arrière-plan</a></span></dt><dt><span class="sect2"><a href="runtime-config-resource.html#RUNTIME-CONFIG-RESOURCE-ASYNC-BEHAVIOR">20.4.6. Comportement asynchrone</a></span></dt></dl></div></div>
+
+### 20\.4\.1\. Mémoire { id="RUNTIME-CONFIG-RESOURCE-MEMORY" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt id="GUC-SHARED-BUFFERS"><span class="term"><code class="varname">shared_buffers</code> (<code class="type">integer</code>)</span> <a href="#GUC-SHARED-BUFFERS" class="id_link">#</a></dt><dd><a id="id-1.6.7.7.2.2.1.2.1" class="indexterm"></a><p>
      Initialise la quantité de mémoire que le serveur de bases de données
      utilise comme mémoire partagée. La valeur par défaut, en général
      128 Mo, peut être automatiquement abaissée si la configuration du
@@ -341,7 +352,11 @@
      d'exploitation lorsque c'est supporté et peut bénéficier de plus grandes
      pages sur les systèmes d'exploitation où c'est géré automatiquement. La
      valeur par défaut est <code class="literal">0</code> (aucune).
-    </p></dd></dl></div></div><div class="sect2" id="RUNTIME-CONFIG-RESOURCE-DISK"><div class="titlepage"><div><div><h3 class="title">20.4.2. Disque <a href="#RUNTIME-CONFIG-RESOURCE-DISK" class="id_link">#</a></h3></div></div></div><div class="variablelist"><dl class="variablelist"><dt id="GUC-TEMP-FILE-LIMIT"><span class="term"><code class="varname">temp_file_limit</code> (<code class="type">integer</code>)</span> <a href="#GUC-TEMP-FILE-LIMIT" class="id_link">#</a></dt><dd><a id="id-1.6.7.7.3.2.1.2.1" class="indexterm"></a><p>
+    </p></dd></dl></div></div>
+
+### 20\.4\.2\. Disque { id="RUNTIME-CONFIG-RESOURCE-DISK" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt id="GUC-TEMP-FILE-LIMIT"><span class="term"><code class="varname">temp_file_limit</code> (<code class="type">integer</code>)</span> <a href="#GUC-TEMP-FILE-LIMIT" class="id_link">#</a></dt><dd><a id="id-1.6.7.7.3.2.1.2.1" class="indexterm"></a><p>
      Spécifie la quantité maximale d'espace disque qu'un processus peut
      utiliser pour les fichiers temporaires, comme par exemple ceux
      utilisés pour les tris et hachages, ou le fichier de stockage pour
@@ -380,7 +395,11 @@
        </p></li></ul></div><p>
      La méthode <code class="literal">write_zeros</code> est toujours utilisée quand les
      fichiers de données sont étendues par huit blocs ou moins.
-    </p></dd></dl></div></div><div class="sect2" id="RUNTIME-CONFIG-RESOURCE-KERNEL"><div class="titlepage"><div><div><h3 class="title">20.4.3. Usage des ressources du noyau <a href="#RUNTIME-CONFIG-RESOURCE-KERNEL" class="id_link">#</a></h3></div></div></div><div class="variablelist"><dl class="variablelist"><dt id="GUC-MAX-FILES-PER-PROCESS"><span class="term"><code class="varname">max_files_per_process</code> (<code class="type">integer</code>)</span> <a href="#GUC-MAX-FILES-PER-PROCESS" class="id_link">#</a></dt><dd><a id="id-1.6.7.7.4.2.1.2.1" class="indexterm"></a><p>
+    </p></dd></dl></div></div>
+
+### 20\.4\.3\. Usage des ressources du noyau { id="RUNTIME-CONFIG-RESOURCE-KERNEL" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt id="GUC-MAX-FILES-PER-PROCESS"><span class="term"><code class="varname">max_files_per_process</code> (<code class="type">integer</code>)</span> <a href="#GUC-MAX-FILES-PER-PROCESS" class="id_link">#</a></dt><dd><a id="id-1.6.7.7.4.2.1.2.1" class="indexterm"></a><p>
      Positionne le nombre maximum de fichiers simultanément ouverts par
      sous-processus serveur. La valeur par défaut est de 1000 fichiers. Si le
      noyau assure une limite par processus, il n'est pas nécessaire de
@@ -393,7 +412,11 @@
       ouverts</span> »</span>) apparaît, il faut essayer de
      réduire ce paramètre. Ce paramètre ne peut être configuré qu'au
      lancement du serveur.
-    </p></dd></dl></div></div><div class="sect2" id="RUNTIME-CONFIG-RESOURCE-VACUUM-COST"><div class="titlepage"><div><div><h3 class="title">20.4.4. Report du VACUUM en fonction de son coût <a href="#RUNTIME-CONFIG-RESOURCE-VACUUM-COST" class="id_link">#</a></h3></div></div></div><p>
+    </p></dd></dl></div></div>
+
+### 20\.4\.4\. Report du VACUUM en fonction de son coût { id="RUNTIME-CONFIG-RESOURCE-VACUUM-COST" }
+
+<div class="pgContent"><p>
   Lors de l'exécution des commandes
   <a class="xref" href="sql-vacuum.html" title="VACUUM"><span class="refentrytitle" id="SQL-VACUUM-TITLE">VACUUM</span></a> et
   <a class="xref" href="sql-analyze.html" title="ANALYZE"><span class="refentrytitle" id="SQL-ANALYZE-TITLE">ANALYZE</span></a>, le système
@@ -471,7 +494,11 @@
    <code class="varname">vacuum_cost_delay</code> * <code class="varname">accumulated_balance</code> /
    <code class="varname">vacuum_cost_limit</code> avec un maximum de
    <code class="varname">vacuum_cost_delay</code> * 4.
-  </p></div></div><div class="sect2" id="RUNTIME-CONFIG-RESOURCE-BACKGROUND-WRITER"><div class="titlepage"><div><div><h3 class="title">20.4.5. Processus d'écriture en arrière-plan <a href="#RUNTIME-CONFIG-RESOURCE-BACKGROUND-WRITER" class="id_link">#</a></h3></div></div></div><p>
+  </p></div></div>
+
+### 20\.4\.5\. Processus d'écriture en arrière\-plan { id="RUNTIME-CONFIG-RESOURCE-BACKGROUND-WRITER" }
+
+<div class="pgContent"><p>
   Il existe un processus serveur séparé appelé <em class="firstterm">background
   writer</em> dont le but est d'écrire les tampons <span class="quote">« <span class="quote">sales</span> »</span>
   (parce que nouveaux ou modifiés). Quand le nombre de tampons partagés
@@ -565,7 +592,11 @@
   d'écriture en arrière-plan. En contrepartie, la probabilité que les
   processus serveurs effectuent plus d'écritures par eux-mêmes augmente,
   ce qui retarde les requêtes interactives.
- </p></div><div class="sect2" id="RUNTIME-CONFIG-RESOURCE-ASYNC-BEHAVIOR"><div class="titlepage"><div><div><h3 class="title">20.4.6. Comportement asynchrone <a href="#RUNTIME-CONFIG-RESOURCE-ASYNC-BEHAVIOR" class="id_link">#</a></h3></div></div></div><div class="variablelist"><dl class="variablelist"><dt id="GUC-BACKEND-FLUSH-AFTER"><span class="term"><code class="varname">backend_flush_after</code> (<code class="type">integer</code>)
+ </p></div>
+
+### 20\.4\.6\. Comportement asynchrone { id="RUNTIME-CONFIG-RESOURCE-ASYNC-BEHAVIOR" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt id="GUC-BACKEND-FLUSH-AFTER"><span class="term"><code class="varname">backend_flush_after</code> (<code class="type">integer</code>)
    <a id="id-1.6.7.7.7.2.1.1.3" class="indexterm"></a>
    </span> <a href="#GUC-BACKEND-FLUSH-AFTER" class="id_link">#</a></dt><dd><p>
      Lorsqu'une quantité de données supérieure à cette valeur doit être écrite
@@ -766,4 +797,4 @@
      paramètre, comme les catalogues systèmes. Pour ces tables, ce paramètre ne
      réduira pas la fragmentation et ne pourra être la raison d'une erreur
      <span class="quote">« <span class="quote">snapshot too old</span> »</span> lors de son parcours.
-    </p></dd></dl></div></div></div></div></body></html>
+    </p></dd></dl></div></div>

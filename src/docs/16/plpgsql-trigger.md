@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>43.10. Fonctions trigger</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="plpgsql-errors-and-messages.html" title="43.9. Erreurs et messages" /><link rel="next" href="plpgsql-implementation.html" title="43.11. Les dessous de PL/pgSQL" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="plpgsql.html"><span class="application">PL/pgSQL</span>  --  Langage de procédures <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Fonctions trigger</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="plpgsql-errors-and-messages.html" title="43.9. Erreurs et messages">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="plpgsql.html" title="Chapitre 43. PL/pgSQL  --  Langage de procédures SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="plpgsql-implementation.html" title="43.11. Les dessous de PL/pgSQL">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">43.9. Erreurs et messages </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 43.11. Les dessous de <span class="application">PL/pgSQL</span></td></tr></table></div><div class="sect1" id="PLPGSQL-TRIGGER"><div class="titlepage"><div><div><h2 class="title" style="clear: both">43.10. Fonctions trigger <a href="#PLPGSQL-TRIGGER" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="plpgsql-trigger.html#PLPGSQL-DML-TRIGGER">43.10.1. Triggers sur les modifications de données</a></span></dt><dt><span class="sect2"><a href="plpgsql-trigger.html#PLPGSQL-EVENT-TRIGGER">43.10.2. Triggers sur des événements</a></span></dt></dl></div><a id="id-1.8.8.12.2" class="indexterm"></a><p>
+---
+title: "43.10. Fonctions trigger"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="plpgsql.html"><span class="application">PL/pgSQL</span>  --  Langage de procédures <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Fonctions trigger</span><div class="supported-versions">Supported Versions: <a href="../18/plpgsql-trigger.html">18</a> / <a href="../17/plpgsql-trigger.html">17</a> / <strong>16</strong> / <a href="../15/plpgsql-trigger.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="plpgsql-errors-and-messages.html" title="43.9. Erreurs et messages">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="plpgsql.html" title="Chapitre 43. PL/pgSQL  --  Langage de procédures SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="plpgsql-implementation.html" title="43.11. Les dessous de PL/pgSQL">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">43.9. Erreurs et messages </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 43.11. Les dessous de <span class="application">PL/pgSQL</span></td></tr></table></div></div>
+
+## 43\.10\. Fonctions trigger { id="PLPGSQL-TRIGGER" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="plpgsql-trigger.html#PLPGSQL-DML-TRIGGER">43.10.1. Triggers sur les modifications de données</a></span></dt><dt><span class="sect2"><a href="plpgsql-trigger.html#PLPGSQL-EVENT-TRIGGER">43.10.2. Triggers sur des événements</a></span></dt></dl></div><a id="id-1.8.8.12.2" class="indexterm"></a><p>
   <span class="application">PL/pgSQL</span> peut être utilisé pour définir des
   fonctions trigger sur les modifications de données ou sur les événements
   en base. Une fonction trigger est créée avec la commande, en la déclarant
@@ -9,7 +16,11 @@
   base). Des variables locales spéciales, nommées
   <code class="varname">TG_<em class="replaceable"><code>quelquechose</code></em></code> sont
   automatiquement définies pour décrire la condition qui a déclenché l'appel.
- </p><div class="sect2" id="PLPGSQL-DML-TRIGGER"><div class="titlepage"><div><div><h3 class="title">43.10.1. Triggers sur les modifications de données <a href="#PLPGSQL-DML-TRIGGER" class="id_link">#</a></h3></div></div></div><p>
+ </p></div>
+
+### 43\.10\.1\. Triggers sur les modifications de données { id="PLPGSQL-DML-TRIGGER" }
+
+<div class="pgContent"><p>
    Un <a class="link" href="triggers.html" title="Chapitre 39. Triggers (triggers)">trigger sur modification de données</a> est
    déclaré comme une fonction sans arguments et renvoyant le type
    <code class="type">trigger</code>. Notez que la fonction doit être déclarée sans
@@ -483,7 +494,11 @@ CREATE TRIGGER emp_audit_del
     AFTER DELETE ON emp
     REFERENCING OLD TABLE AS old_table
     FOR EACH STATEMENT EXECUTE FUNCTION process_emp_audit();
-   </pre></div></div><br class="example-break" /></div><div class="sect2" id="PLPGSQL-EVENT-TRIGGER"><div class="titlepage"><div><div><h3 class="title">43.10.2. Triggers sur des événements <a href="#PLPGSQL-EVENT-TRIGGER" class="id_link">#</a></h3></div></div></div><p>
+   </pre></div></div><br class="example-break" /></div>
+
+### 43\.10\.2\. Triggers sur des événements { id="PLPGSQL-EVENT-TRIGGER" }
+
+<div class="pgContent"><p>
    <span class="application">PL/pgSQL</span> peut être utilisé pour définir des
    <a class="link" href="event-triggers.html" title="Chapitre 40. Triggers sur événement">triggers sur des événements</a>. <span class="productname">PostgreSQL</span> requiert
    qu'une fonction qui doit appelée en tant que trigger d'événement soit
@@ -515,4 +530,4 @@ END;
 $$ LANGUAGE plpgsql;
 
 CREATE EVENT TRIGGER rapporte ON ddl_command_start EXECUTE FUNCTION rapporte();
-   </pre></div></div><br class="example-break" /></div></div></div></body></html>
+   </pre></div></div><br class="example-break" /></div>

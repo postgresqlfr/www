@@ -1,8 +1,19 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>12.4. Fonctionnalités supplémentaires</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="textsearch-controls.html" title="12.3. Contrôler la recherche plein texte" /><link rel="next" href="textsearch-parsers.html" title="12.5. Analyseurs" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="textsearch.html">Recherche plein texte</a></span> » <span class="breadcrumb-node">Fonctionnalités supplémentaires</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="textsearch-controls.html" title="12.3. Contrôler la recherche plein texte">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="textsearch.html" title="Chapitre 12. Recherche plein texte">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="textsearch-parsers.html" title="12.5. Analyseurs">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">12.3. Contrôler la recherche plein texte </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 12.5. Analyseurs</td></tr></table></div><div class="sect1" id="TEXTSEARCH-FEATURES"><div class="titlepage"><div><div><h2 class="title" style="clear: both">12.4. Fonctionnalités supplémentaires <a href="#TEXTSEARCH-FEATURES" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="textsearch-features.html#TEXTSEARCH-MANIPULATE-TSVECTOR">12.4.1. Manipuler des documents</a></span></dt><dt><span class="sect2"><a href="textsearch-features.html#TEXTSEARCH-MANIPULATE-TSQUERY">12.4.2. Manipuler des requêtes</a></span></dt><dt><span class="sect2"><a href="textsearch-features.html#TEXTSEARCH-UPDATE-TRIGGERS">12.4.3. Triggers pour les mises à jour automatiques</a></span></dt><dt><span class="sect2"><a href="textsearch-features.html#TEXTSEARCH-STATISTICS">12.4.4. Récupérer des statistiques sur les documents</a></span></dt></dl></div><p>
+---
+title: "12.4. Fonctionnalités supplémentaires"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="textsearch.html">Recherche plein texte</a></span> » <span class="breadcrumb-node">Fonctionnalités supplémentaires</span><div class="supported-versions">Supported Versions: <a href="../18/textsearch-features.html">18</a> / <a href="../17/textsearch-features.html">17</a> / <strong>16</strong> / <a href="../15/textsearch-features.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="textsearch-controls.html" title="12.3. Contrôler la recherche plein texte">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="textsearch.html" title="Chapitre 12. Recherche plein texte">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="textsearch-parsers.html" title="12.5. Analyseurs">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">12.3. Contrôler la recherche plein texte </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 12.5. Analyseurs</td></tr></table></div></div>
+
+## 12\.4\. Fonctionnalités supplémentaires { id="TEXTSEARCH-FEATURES" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="textsearch-features.html#TEXTSEARCH-MANIPULATE-TSVECTOR">12.4.1. Manipuler des documents</a></span></dt><dt><span class="sect2"><a href="textsearch-features.html#TEXTSEARCH-MANIPULATE-TSQUERY">12.4.2. Manipuler des requêtes</a></span></dt><dt><span class="sect2"><a href="textsearch-features.html#TEXTSEARCH-UPDATE-TRIGGERS">12.4.3. Triggers pour les mises à jour automatiques</a></span></dt><dt><span class="sect2"><a href="textsearch-features.html#TEXTSEARCH-STATISTICS">12.4.4. Récupérer des statistiques sur les documents</a></span></dt></dl></div><p>
    Cette section décrit des fonctions et opérateurs supplémentaires qui sont
    utiles en relation avec la recherche plein texte.
-  </p><div class="sect2" id="TEXTSEARCH-MANIPULATE-TSVECTOR"><div class="titlepage"><div><div><h3 class="title">12.4.1. Manipuler des documents <a href="#TEXTSEARCH-MANIPULATE-TSVECTOR" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 12\.4\.1\. Manipuler des documents { id="TEXTSEARCH-MANIPULATE-TSVECTOR" }
+
+<div class="pgContent"><p>
     La <a class="xref" href="textsearch-controls.html#TEXTSEARCH-PARSING-DOCUMENTS" title="12.3.1. Analyser des documents">Section 12.3.1</a> a montré comment des
     documents
     en texte brut peuvent être convertis en valeurs <code class="type">tsvector</code>.
@@ -77,7 +88,11 @@
       </p></dd></dl></div><p>
     Une liste complète des fonctions relatives aux <code class="type">tsvector</code> est disponible
     à <a class="xref" href="functions-textsearch.html#TEXTSEARCH-FUNCTIONS-TABLE" title="Tableau 9.43. Fonctions de recherche plein texte">Tableau 9.43</a>.
-   </p></div><div class="sect2" id="TEXTSEARCH-MANIPULATE-TSQUERY"><div class="titlepage"><div><div><h3 class="title">12.4.2. Manipuler des requêtes <a href="#TEXTSEARCH-MANIPULATE-TSQUERY" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 12\.4\.2\. Manipuler des requêtes { id="TEXTSEARCH-MANIPULATE-TSQUERY" }
+
+<div class="pgContent"><p>
     La <a class="xref" href="textsearch-controls.html#TEXTSEARCH-PARSING-QUERIES" title="12.3.2. Analyser des requêtes">Section 12.3.2</a> a montré comment des
     requêtes
     texte peuvent être converties en valeurs de type <code class="type">tsquery</code>.
@@ -174,7 +189,11 @@ SELECT querytree(to_tsquery('!defined'));
 -----------
  T
        </pre><p>
-      </p></dd></dl></div><div class="sect3" id="TEXTSEARCH-QUERY-REWRITING"><div class="titlepage"><div><div><h4 class="title">12.4.2.1. Ré-écriture des requêtes <a href="#TEXTSEARCH-QUERY-REWRITING" class="id_link">#</a></h4></div></div></div><a id="id-1.5.11.7.4.4.2" class="indexterm"></a><p>
+      </p></dd></dl></div></div>
+
+#### 12\.4\.2\.1\. Ré\-écriture des requêtes { id="TEXTSEARCH-QUERY-REWRITING" }
+
+<div class="pgContent"><a id="id-1.5.11.7.4.4.2" class="indexterm"></a><p>
      La famille de fonctions <code class="function">ts_rewrite</code> cherche dans un
      <code class="type">tsquery</code> donné les occurrences d'une sous-requête cible et
      remplace chaque occurrence avec une autre sous-requête de substitution.
@@ -274,7 +293,11 @@ SELECT ts_rewrite('a &amp; b'::tsquery,
 ------------
  'b' &amp; 'c'
      </pre><p>
-    </p></div></div><div class="sect2" id="TEXTSEARCH-UPDATE-TRIGGERS"><div class="titlepage"><div><div><h3 class="title">12.4.3. Triggers pour les mises à jour automatiques <a href="#TEXTSEARCH-UPDATE-TRIGGERS" class="id_link">#</a></h3></div></div></div><a id="id-1.5.11.7.5.2" class="indexterm"></a><div class="note"><h3 class="title">Note</h3><p>
+    </p></div>
+
+### 12\.4\.3\. Triggers pour les mises à jour automatiques { id="TEXTSEARCH-UPDATE-TRIGGERS" }
+
+<div class="pgContent"><a id="id-1.5.11.7.5.2" class="indexterm"></a><div class="note"><h3 class="title">Note</h3><p>
      La méthode décrite dans cette section a été rendue obsolète par
      l'utilisation des colonnes générées stockées, comme décrit dans
      <a class="xref" href="textsearch-tables.html#TEXTSEARCH-TABLES-INDEX" title="12.2.2. Créer des index">Section 12.2.2</a>.
@@ -366,7 +389,11 @@ ON messages FOR EACH ROW EXECUTE FUNCTION messages_trigger();
     modifications de <code class="varname">default_text_search_config</code>. Dans le cas
     contraire, des problèmes surviendront comme des résultats de recherche
     changeant après une sauvegarde/restauration.
-   </p></div><div class="sect2" id="TEXTSEARCH-STATISTICS"><div class="titlepage"><div><div><h3 class="title">12.4.4. Récupérer des statistiques sur les documents <a href="#TEXTSEARCH-STATISTICS" class="id_link">#</a></h3></div></div></div><a id="id-1.5.11.7.6.2" class="indexterm"></a><p>
+   </p></div>
+
+### 12\.4\.4\. Récupérer des statistiques sur les documents { id="TEXTSEARCH-STATISTICS" }
+
+<div class="pgContent"><a id="id-1.5.11.7.6.2" class="indexterm"></a><p>
     La fonction <code class="function">ts_stat</code> est utile pour vérifier votre
     configuration et pour trouver des candidats pour les termes courants.
    </p><pre class="synopsis">
@@ -411,4 +438,4 @@ SELECT * FROM ts_stat('SELECT vector FROM apod', 'ab')
 ORDER BY nentry DESC, ndoc DESC, word
 LIMIT 10;
     </pre><p>
-   </p></div></div></div></body></html>
+   </p></div>

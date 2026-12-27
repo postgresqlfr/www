@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>12.1. Introduction</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="textsearch.html" title="Chapitre 12. Recherche plein texte" /><link rel="next" href="textsearch-tables.html" title="12.2. Tables et index" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="textsearch.html">Recherche plein texte</a></span> » <span class="breadcrumb-node">Introduction</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="textsearch.html" title="Chapitre 12. Recherche plein texte">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="textsearch.html" title="Chapitre 12. Recherche plein texte">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="textsearch-tables.html" title="12.2. Tables et index">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 12. Recherche plein texte </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 12.2. Tables et index</td></tr></table></div><div class="sect1" id="TEXTSEARCH-INTRO"><div class="titlepage"><div><div><h2 class="title" style="clear: both">12.1. Introduction <a href="#TEXTSEARCH-INTRO" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="textsearch-intro.html#TEXTSEARCH-DOCUMENT">12.1.1. Qu'est-ce qu'un document ?</a></span></dt><dt><span class="sect2"><a href="textsearch-intro.html#TEXTSEARCH-MATCHING">12.1.2. Correspondance de base d'un texte</a></span></dt><dt><span class="sect2"><a href="textsearch-intro.html#TEXTSEARCH-INTRO-CONFIGURATIONS">12.1.3. Configurations</a></span></dt></dl></div><p>
+---
+title: "12.1. Introduction"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="textsearch.html">Recherche plein texte</a></span> » <span class="breadcrumb-node">Introduction</span><div class="supported-versions">Supported Versions: <a href="../18/textsearch-intro.html">18</a> / <a href="../17/textsearch-intro.html">17</a> / <strong>16</strong> / <a href="../15/textsearch-intro.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="textsearch.html" title="Chapitre 12. Recherche plein texte">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="textsearch.html" title="Chapitre 12. Recherche plein texte">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="textsearch-tables.html" title="12.2. Tables et index">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 12. Recherche plein texte </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 12.2. Tables et index</td></tr></table></div></div>
+
+## 12\.1\. Introduction { id="TEXTSEARCH-INTRO" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="textsearch-intro.html#TEXTSEARCH-DOCUMENT">12.1.1. Qu'est-ce qu'un document ?</a></span></dt><dt><span class="sect2"><a href="textsearch-intro.html#TEXTSEARCH-MATCHING">12.1.2. Correspondance de base d'un texte</a></span></dt><dt><span class="sect2"><a href="textsearch-intro.html#TEXTSEARCH-INTRO-CONFIGURATIONS">12.1.3. Configurations</a></span></dt></dl></div><p>
    La recherche plein texte (ou plus simplement la <em class="firstterm">recherche de
     texte</em>) permet de sélectionner des
    <em class="firstterm">documents</em> en langage naturel qui satisfont une
@@ -107,7 +114,11 @@
    de correspondance <code class="literal">@@</code>, dont nous parlons dans la
    <a class="xref" href="textsearch-intro.html#TEXTSEARCH-MATCHING" title="12.1.2. Correspondance de base d'un texte">Section 12.1.2</a>. Les recherches plein texte peuvent
    être accélérées en utilisant des index (<a class="xref" href="textsearch-indexes.html" title="12.9. Types d'index préférés pour la recherche plein texte">Section 12.9</a>).
-  </p><div class="sect2" id="TEXTSEARCH-DOCUMENT"><div class="titlepage"><div><div><h3 class="title">12.1.1. Qu'est-ce qu'un document ? <a href="#TEXTSEARCH-DOCUMENT" class="id_link">#</a></h3></div></div></div><a id="id-1.5.11.4.10.2" class="indexterm"></a><p>
+  </p></div>
+
+### 12\.1\.1\. Qu'est\-ce qu'un document ? { id="TEXTSEARCH-DOCUMENT" }
+
+<div class="pgContent"><a id="id-1.5.11.4.10.2" class="indexterm"></a><p>
     Un <em class="firstterm">document</em> est l'unité de recherche dans un système
     de recherche plein texte, par exemple un article de magazine ou un
     message email. Le moteur de recherche plein texte doit être capable
@@ -156,7 +167,11 @@ WHERE m.mid = did AND mid = 12;
     lorsque le document a été sélectionné pour être montré à l'utilisateur.
     Nous utilisons souvent <code class="type">tsvector</code> pour le document, mais, bien
     sûr, il ne s'agit que d'une représentation compacte du document complet.
-   </p></div><div class="sect2" id="TEXTSEARCH-MATCHING"><div class="titlepage"><div><div><h3 class="title">12.1.2. Correspondance de base d'un texte <a href="#TEXTSEARCH-MATCHING" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 12\.1\.2\. Correspondance de base d'un texte { id="TEXTSEARCH-MATCHING" }
+
+<div class="pgContent"><p>
     La recherche plein texte dans <span class="productname">PostgreSQL</span> est
     basée sur l'opérateur de correspondance <code class="literal">@@</code>, qui renvoie
     <code class="literal">true</code> si un <code class="type">tsvector</code> (document) correspond
@@ -310,7 +325,11 @@ SELECT phraseto_tsquery('the cats ate the rats');
     place ; mais avec des situations plus complexes comme les motifs de
     correspondance avec préfixe, une requête de cette forme pourrait être
     utile.)
-   </p></div><div class="sect2" id="TEXTSEARCH-INTRO-CONFIGURATIONS"><div class="titlepage"><div><div><h3 class="title">12.1.3. Configurations <a href="#TEXTSEARCH-INTRO-CONFIGURATIONS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 12\.1\.3\. Configurations { id="TEXTSEARCH-INTRO-CONFIGURATIONS" }
+
+<div class="pgContent"><p>
     Les exemples ci-dessus ne sont que des exemples simples de recherche plein
     texte. Comme mentionné précédemment, la recherche plein texte permet de
     faire beaucoup plus : ignorer  l'indexation de certains mots (termes
@@ -373,4 +392,4 @@ SELECT phraseto_tsquery('the cats ate the rats');
     dictionnaire ou une nouvelle configuration. Les exemples personnalisés de création de
     dictionnaires et de configurations seront présentés plus tard
     dans ce chapitre.
-   </p></div></div></div></body></html>
+   </p></div>

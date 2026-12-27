@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>20.11. Valeurs par défaut des connexions client</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="runtime-config-autovacuum.html" title="20.10. Nettoyage (vacuum) automatique" /><link rel="next" href="runtime-config-locks.html" title="20.12. Gestion des verrous" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="runtime-config.html">Configuration du serveur</a></span> » <span class="breadcrumb-node">Valeurs par défaut des connexions client</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="runtime-config-autovacuum.html" title="20.10. Nettoyage (vacuum) automatique">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="runtime-config.html" title="Chapitre 20. Configuration du serveur">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="runtime-config-locks.html" title="20.12. Gestion des verrous">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">20.10. Nettoyage (<code class="command">vacuum</code>) automatique </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 20.12. Gestion des verrous</td></tr></table></div><div class="sect1" id="RUNTIME-CONFIG-CLIENT"><div class="titlepage"><div><div><h2 class="title" style="clear: both">20.11. Valeurs par défaut des connexions client <a href="#RUNTIME-CONFIG-CLIENT" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="runtime-config-client.html#RUNTIME-CONFIG-CLIENT-STATEMENT">20.11.1. Comportement des instructions</a></span></dt><dt><span class="sect2"><a href="runtime-config-client.html#RUNTIME-CONFIG-CLIENT-PRELOAD">20.11.2. Préchargement de bibliothèques partagées</a></span></dt><dt><span class="sect2"><a href="runtime-config-client.html#RUNTIME-CONFIG-CLIENT-FORMAT">20.11.3. Locale et formatage</a></span></dt><dt><span class="sect2"><a href="runtime-config-client.html#RUNTIME-CONFIG-CLIENT-OTHER">20.11.4. Autres valeurs par défaut</a></span></dt></dl></div><div class="sect2" id="RUNTIME-CONFIG-CLIENT-STATEMENT"><div class="titlepage"><div><div><h3 class="title">20.11.1. Comportement des instructions <a href="#RUNTIME-CONFIG-CLIENT-STATEMENT" class="id_link">#</a></h3></div></div></div><div class="variablelist"><dl class="variablelist"><dt id="GUC-CLIENT-MIN-MESSAGES"><span class="term"><code class="varname">client_min_messages</code> (<code class="type">enum</code>)</span> <a href="#GUC-CLIENT-MIN-MESSAGES" class="id_link">#</a></dt><dd><a id="id-1.6.7.14.2.2.1.2.1" class="indexterm"></a><p>
+---
+title: "20.11. Valeurs par défaut des connexions client"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="runtime-config.html">Configuration du serveur</a></span> » <span class="breadcrumb-node">Valeurs par défaut des connexions client</span><div class="supported-versions">Supported Versions: <a href="../18/runtime-config-client.html">18</a> / <a href="../17/runtime-config-client.html">17</a> / <strong>16</strong> / <a href="../15/runtime-config-client.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="runtime-config-autovacuum.html" title="20.10. Nettoyage (vacuum) automatique">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="runtime-config.html" title="Chapitre 20. Configuration du serveur">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="runtime-config-locks.html" title="20.12. Gestion des verrous">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">20.10. Nettoyage (<code class="command">vacuum</code>) automatique </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 20.12. Gestion des verrous</td></tr></table></div></div>
+
+## 20\.11\. Valeurs par défaut des connexions client { id="RUNTIME-CONFIG-CLIENT" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="runtime-config-client.html#RUNTIME-CONFIG-CLIENT-STATEMENT">20.11.1. Comportement des instructions</a></span></dt><dt><span class="sect2"><a href="runtime-config-client.html#RUNTIME-CONFIG-CLIENT-PRELOAD">20.11.2. Préchargement de bibliothèques partagées</a></span></dt><dt><span class="sect2"><a href="runtime-config-client.html#RUNTIME-CONFIG-CLIENT-FORMAT">20.11.3. Locale et formatage</a></span></dt><dt><span class="sect2"><a href="runtime-config-client.html#RUNTIME-CONFIG-CLIENT-OTHER">20.11.4. Autres valeurs par défaut</a></span></dt></dl></div></div>
+
+### 20\.11\.1\. Comportement des instructions { id="RUNTIME-CONFIG-CLIENT-STATEMENT" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt id="GUC-CLIENT-MIN-MESSAGES"><span class="term"><code class="varname">client_min_messages</code> (<code class="type">enum</code>)</span> <a href="#GUC-CLIENT-MIN-MESSAGES" class="id_link">#</a></dt><dd><a id="id-1.6.7.14.2.2.1.2.1" class="indexterm"></a><p>
      Contrôle les <a class="link" href="runtime-config-logging.html#RUNTIME-CONFIG-SEVERITY-LEVELS" title="Tableau 20.2. Niveaux de sévérité des messages">niveaux de
       message</a> envoyés au client. Les valeurs valides sont
      <code class="literal">DEBUG5</code>, <code class="literal">DEBUG4</code>,
@@ -494,7 +505,11 @@
 SET XML OPTION { DOCUMENT | CONTENT };
      </pre><p>
      Cette syntaxe est aussi disponible dans PostgreSQL.
-    </p></dd></dl></div></div><div class="sect2" id="RUNTIME-CONFIG-CLIENT-PRELOAD"><div class="titlepage"><div><div><h3 class="title">20.11.2. Préchargement de bibliothèques partagées <a href="#RUNTIME-CONFIG-CLIENT-PRELOAD" class="id_link">#</a></h3></div></div></div><p>
+    </p></dd></dl></div></div>
+
+### 20\.11\.2\. Préchargement de bibliothèques partagées { id="RUNTIME-CONFIG-CLIENT-PRELOAD" }
+
+<div class="pgContent"><p>
   Plusieurs paramètres sont disponibles pour le préchargement de
   bibliothèques partagées sur le serveur. Ces bibliothèques peuvent servir
   à ajouter des fonctionnalités supplémentaires ou à améliorer les
@@ -690,7 +705,11 @@ SET XML OPTION { DOCUMENT | CONTENT };
      utilisateurs. La valeur configurée doit être une liste séparée par des
      virgules de type de relation. Actuellement, les types de relation acceptés
      sont <code class="literal">view</code> et <code class="literal">foreign-table</code>.
-    </p></dd></dl></div></div><div class="sect2" id="RUNTIME-CONFIG-CLIENT-FORMAT"><div class="titlepage"><div><div><h3 class="title">20.11.3. Locale et formatage <a href="#RUNTIME-CONFIG-CLIENT-FORMAT" class="id_link">#</a></h3></div></div></div><div class="variablelist"><dl class="variablelist"><dt id="GUC-DATESTYLE"><span class="term"><code class="varname">datestyle</code> (<code class="type">string</code>)</span> <a href="#GUC-DATESTYLE" class="id_link">#</a></dt><dd><a id="id-1.6.7.14.4.2.1.2.1" class="indexterm"></a><p>
+    </p></dd></dl></div></div>
+
+### 20\.11\.3\. Locale et formatage { id="RUNTIME-CONFIG-CLIENT-FORMAT" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt id="GUC-DATESTYLE"><span class="term"><code class="varname">datestyle</code> (<code class="type">string</code>)</span> <a href="#GUC-DATESTYLE" class="id_link">#</a></dt><dd><a id="id-1.6.7.14.4.2.1.2.1" class="indexterm"></a><p>
      Configure le format d'affichage des valeurs de type date et
      heure, ainsi que les règles d'interprétation des valeurs ambiguës
      de dates saisies. Pour des raisons historiques, cette variable
@@ -841,7 +860,11 @@ SET XML OPTION { DOCUMENT | CONTENT };
      configuration avec une valeur qui correspond à la locale choisie pour
      <code class="varname">lc_ctype</code> s'il est possible d'identifier une configuration
      correspondant à la locale.
-    </p></dd></dl></div></div><div class="sect2" id="RUNTIME-CONFIG-CLIENT-OTHER"><div class="titlepage"><div><div><h3 class="title">20.11.4. Autres valeurs par défaut <a href="#RUNTIME-CONFIG-CLIENT-OTHER" class="id_link">#</a></h3></div></div></div><div class="variablelist"><dl class="variablelist"><dt id="GUC-DYNAMIC-LIBRARY-PATH"><span class="term"><code class="varname">dynamic_library_path</code> (<code class="type">string</code>)</span> <a href="#GUC-DYNAMIC-LIBRARY-PATH" class="id_link">#</a></dt><dd><a id="id-1.6.7.14.5.2.1.2.1" class="indexterm"></a><a id="id-1.6.7.14.5.2.1.2.2" class="indexterm"></a><p>
+    </p></dd></dl></div></div>
+
+### 20\.11\.4\. Autres valeurs par défaut { id="RUNTIME-CONFIG-CLIENT-OTHER" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt id="GUC-DYNAMIC-LIBRARY-PATH"><span class="term"><code class="varname">dynamic_library_path</code> (<code class="type">string</code>)</span> <a href="#GUC-DYNAMIC-LIBRARY-PATH" class="id_link">#</a></dt><dd><a id="id-1.6.7.14.5.2.1.2.1" class="indexterm"></a><a id="id-1.6.7.14.5.2.1.2.2" class="indexterm"></a><p>
      Chemin de recherche utilisé lorsqu'un module chargeable
      dynamiquement doit être ouvert et
      que le nom de fichier indiqué dans la commande
@@ -883,4 +906,4 @@ SET XML OPTION { DOCUMENT | CONTENT };
     </p></dd><dt id="GUC-GIN-FUZZY-SEARCH-LIMIT"><span class="term"><code class="varname">gin_fuzzy_search_limit</code> (<code class="type">integer</code>)</span> <a href="#GUC-GIN-FUZZY-SEARCH-LIMIT" class="id_link">#</a></dt><dd><a id="id-1.6.7.14.5.2.2.2.1" class="indexterm"></a><p>
         Limite souple haute de la taille de l'ensemble renvoyé par un index GIN.
         Pour plus d'informations, voir <a class="xref" href="gin-tips.html" title="70.5. Conseils et astuces sur GIN">Section 70.5</a>.
-       </p></dd></dl></div></div></div></div></body></html>
+       </p></dd></dl></div></div>

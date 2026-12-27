@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>17.5. Initialisation post-installation</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="install-meson.html" title="17.4. Compilation et installation avec Meson" /><link rel="next" href="supported-platforms.html" title="17.6. Plateformes supportées" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="installation.html">Procédure d'installation depuis le code source</a></span> » <span class="breadcrumb-node">Initialisation post-installation</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="install-meson.html" title="17.4. Compilation et installation avec Meson">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="installation.html" title="Chapitre 17. Procédure d'installation depuis le code source">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="supported-platforms.html" title="17.6. Plateformes supportées">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">17.4. Compilation et installation avec Meson </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 17.6. Plateformes supportées</td></tr></table></div><div class="sect1" id="INSTALL-POST"><div class="titlepage"><div><div><h2 class="title" style="clear: both">17.5. Initialisation post-installation <a href="#INSTALL-POST" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="install-post.html#INSTALL-POST-SHLIBS">17.5.1. Bibliothèques partagées</a></span></dt><dt><span class="sect2"><a href="install-post.html#INSTALL-POST-ENV-VARS">17.5.2. Variables d'environnement</a></span></dt></dl></div><div class="sect2" id="INSTALL-POST-SHLIBS"><div class="titlepage"><div><div><h3 class="title">17.5.1. Bibliothèques partagées <a href="#INSTALL-POST-SHLIBS" class="id_link">#</a></h3></div></div></div><a id="id-1.6.4.9.2.2" class="indexterm"></a><p>
+---
+title: "17.5. Initialisation post-installation"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="installation.html">Procédure d'installation depuis le code source</a></span> » <span class="breadcrumb-node">Initialisation post-installation</span><div class="supported-versions">Supported Versions: <a href="../18/install-post.html">18</a> / <a href="../17/install-post.html">17</a> / <strong>16</strong> / <a href="../15/install-post.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="install-meson.html" title="17.4. Compilation et installation avec Meson">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="installation.html" title="Chapitre 17. Procédure d'installation depuis le code source">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="supported-platforms.html" title="17.6. Plateformes supportées">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">17.4. Compilation et installation avec Meson </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 17.6. Plateformes supportées</td></tr></table></div></div>
+
+## 17\.5\. Initialisation post\-installation { id="INSTALL-POST" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="install-post.html#INSTALL-POST-SHLIBS">17.5.1. Bibliothèques partagées</a></span></dt><dt><span class="sect2"><a href="install-post.html#INSTALL-POST-ENV-VARS">17.5.2. Variables d'environnement</a></span></dt></dl></div></div>
+
+### 17\.5\.1\. Bibliothèques partagées { id="INSTALL-POST-SHLIBS" }
+
+<div class="pgContent"><a id="id-1.6.4.9.2.2" class="indexterm"></a><p>
   Sur certains systèmes gérant des bibliothèques partagées,
   il faut spécifier comment trouver
   les nouvelles bibliothèques partagées. Les systèmes sur lesquels ce
@@ -55,7 +66,11 @@ libpq.so.2.1: cannot open shared object file: No such file or directory</pre><p>
 </p><pre class="programlisting">/sbin/ldconfig -m /usr/local/pgsql/lib</pre><p>
     Les autres systèmes d'exploitation ne sont pas connus pour avoir de
     commande équivalente.
-   </p></div><div class="sect2" id="INSTALL-POST-ENV-VARS"><div class="titlepage"><div><div><h3 class="title">17.5.2. Variables d'environnement <a href="#INSTALL-POST-ENV-VARS" class="id_link">#</a></h3></div></div></div><a id="id-1.6.4.9.3.2" class="indexterm"></a><p>
+   </p></div>
+
+### 17\.5\.2\. Variables d'environnement { id="INSTALL-POST-ENV-VARS" }
+
+<div class="pgContent"><a id="id-1.6.4.9.3.2" class="indexterm"></a><p>
     Si l'installation a été réalisée dans
     <code class="filename">/usr/local/pgsql</code> ou à un autre chemin hors des
     répertoires où par défaut sont recherchés les exécutables, vous devez ajouter
@@ -90,4 +105,4 @@ export MANPATH</pre><p>
     paramètrent <code class="envar">PGHOST</code>. Ce n'est pas une
     obligation, cependant, la configuration peut être communiquée via les
     options de lignes de commande à la plupart des programmes clients.
-   </p></div></div></div></body></html>
+   </p></div>

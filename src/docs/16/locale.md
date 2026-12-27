@@ -1,12 +1,23 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>24.1. Support des locales</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="charset.html" title="Chapitre 24. Localisation" /><link rel="next" href="collation.html" title="24.2. Support des collations" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="charset.html">Localisation</a></span> » <span class="breadcrumb-node">Support des locales</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="charset.html" title="Chapitre 24. Localisation">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="charset.html" title="Chapitre 24. Localisation">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="collation.html" title="24.2. Support des collations">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 24. Localisation </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 24.2. Support des collations</td></tr></table></div><div class="sect1" id="LOCALE"><div class="titlepage"><div><div><h2 class="title" style="clear: both">24.1. Support des locales <a href="#LOCALE" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="locale.html#LOCALE-OVERVIEW">24.1.1. Aperçu</a></span></dt><dt><span class="sect2"><a href="locale.html#LOCALE-BEHAVIOR">24.1.2. Comportement</a></span></dt><dt><span class="sect2"><a href="locale.html#LOCALE-SELECTING-LOCALES">24.1.3. Sélectionner les locales</a></span></dt><dt><span class="sect2"><a href="locale.html#LOCALE-PROVIDERS">24.1.4. Fournisseurs de locale</a></span></dt><dt><span class="sect2"><a href="locale.html#ICU-LOCALES">24.1.5. Locales ICU</a></span></dt><dt><span class="sect2"><a href="locale.html#LOCALE-PROBLEMS">24.1.6. Problèmes</a></span></dt></dl></div><a id="id-1.6.11.3.2" class="indexterm"></a><p>
+---
+title: "24.1. Support des locales"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="charset.html">Localisation</a></span> » <span class="breadcrumb-node">Support des locales</span><div class="supported-versions">Supported Versions: <a href="../18/locale.html">18</a> / <a href="../17/locale.html">17</a> / <strong>16</strong> / <a href="../15/locale.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="charset.html" title="Chapitre 24. Localisation">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="charset.html" title="Chapitre 24. Localisation">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="collation.html" title="24.2. Support des collations">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 24. Localisation </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 24.2. Support des collations</td></tr></table></div></div>
+
+## 24\.1\. Support des locales { id="LOCALE" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="locale.html#LOCALE-OVERVIEW">24.1.1. Aperçu</a></span></dt><dt><span class="sect2"><a href="locale.html#LOCALE-BEHAVIOR">24.1.2. Comportement</a></span></dt><dt><span class="sect2"><a href="locale.html#LOCALE-SELECTING-LOCALES">24.1.3. Sélectionner les locales</a></span></dt><dt><span class="sect2"><a href="locale.html#LOCALE-PROVIDERS">24.1.4. Fournisseurs de locale</a></span></dt><dt><span class="sect2"><a href="locale.html#ICU-LOCALES">24.1.5. Locales ICU</a></span></dt><dt><span class="sect2"><a href="locale.html#LOCALE-PROBLEMS">24.1.6. Problèmes</a></span></dt></dl></div><a id="id-1.6.11.3.2" class="indexterm"></a><p>
    Le support des <em class="firstterm">locales</em> fait référence à une application
    respectant les préférences culturelles portant sur les alphabets,
    le tri, le format des nombres, etc. <span class="productname">PostgreSQL</span> utilise
    les outils C et <acronym class="acronym">POSIX</acronym> du standard
    ISO fournis par le système d'exploitation du serveur. Pour plus d'informations,
    consulter la documentation du système.
-  </p><div class="sect2" id="LOCALE-OVERVIEW"><div class="titlepage"><div><div><h3 class="title">24.1.1. Aperçu <a href="#LOCALE-OVERVIEW" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 24\.1\.1\. Aperçu { id="LOCALE-OVERVIEW" }
+
+<div class="pgContent"><p>
     Le support des locales est configuré automatiquement lorsqu'une instance de
     base de données est créée avec <code class="command">initdb</code>.
     <code class="command">initdb</code> initialise l'instance avec la valeur de
@@ -111,7 +122,11 @@
     l'utilisateur, <acronym class="acronym">NLS</acronym> doit avoir été activé à la
     compilation (<code class="literal">configure --enable-nls</code>). Le reste
     de l'outillage des locales est automatiquement inclus.
-   </p></div><div class="sect2" id="LOCALE-BEHAVIOR"><div class="titlepage"><div><div><h3 class="title">24.1.2. Comportement <a href="#LOCALE-BEHAVIOR" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 24\.1\.2\. Comportement { id="LOCALE-BEHAVIOR" }
+
+<div class="pgContent"><p>
     Le paramétrage de la locale influence les fonctionnalités SQL
     suivantes :
 
@@ -155,7 +170,11 @@
     possibilité est de créer des index en utilisant la collation
     <code class="literal">C</code>, comme discuté dans
     <a class="xref" href="collation.html" title="24.2. Support des collations">Section 24.2</a>.
-   </p></div><div class="sect2" id="LOCALE-SELECTING-LOCALES"><div class="titlepage"><div><div><h3 class="title">24.1.3. Sélectionner les locales <a href="#LOCALE-SELECTING-LOCALES" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 24\.1\.3\. Sélectionner les locales { id="LOCALE-SELECTING-LOCALES" }
+
+<div class="pgContent"><p>
     Les locales peuvent être sélectionnées dans différentes configurations
     suivant les besoins. L'aperçu ci-dessus montrait comment les locales sont
     spécifiées en utilisant <code class="command">initdb</code> pour configurer les
@@ -194,7 +213,11 @@
       individuelle. De nouveau, cela utilise des objets SQL de collation. Cela
       permet de modifier l'ordre de tri en se basant sur un choix au moment de
       l'exécution ou pour une expérimentation.
-     </p></li></ol></div></div><div class="sect2" id="LOCALE-PROVIDERS"><div class="titlepage"><div><div><h3 class="title">24.1.4. Fournisseurs de locale <a href="#LOCALE-PROVIDERS" class="id_link">#</a></h3></div></div></div><p>
+     </p></li></ol></div></div>
+
+### 24\.1\.4\. Fournisseurs de locale { id="LOCALE-PROVIDERS" }
+
+<div class="pgContent"><p>
     <span class="productname">PostgreSQL</span> accepte plusieurs
     <em class="firstterm">fournisseurs de locale</em>. Elle indique la bibliothèque
     qui fournit les données de locale. Un nom de fournisseur standard est
@@ -228,14 +251,24 @@ initdb --locale-provider=icu --icu-locale=en
     d'exploitation ; certains systèmes d'exploitation sont meilleurs que
     d'autres. Pour des utilisations avancées, ICU offre plus de variants de
     locale et plus d'options de personnalisation.
-   </p></div><div class="sect2" id="ICU-LOCALES"><div class="titlepage"><div><div><h3 class="title">24.1.5. Locales ICU <a href="#ICU-LOCALES" class="id_link">#</a></h3></div></div></div><div class="sect3" id="ICU-LOCALE-NAMES"><div class="titlepage"><div><div><h4 class="title">24.1.5.1. Noms des locales ICU <a href="#ICU-LOCALE-NAMES" class="id_link">#</a></h4></div></div></div><p>
+   </p></div>
+
+### 24\.1\.5\. Locales ICU { id="ICU-LOCALES" }
+
+#### 24\.1\.5\.1\. Noms des locales ICU { id="ICU-LOCALE-NAMES" }
+
+<div class="pgContent"><p>
      Le format ICU pour les noms de locale est une <a class="link" href="locale.html#ICU-LANGUAGE-TAG" title="24.1.5.3. Etiquette de langage">étiquette de langage</a>.
 
 </p><pre class="programlisting">
 CREATE COLLATION mycollation1 (provider = icu, locale = 'ja-JP');
 CREATE COLLATION mycollation2 (provider = icu, locale = 'fr');
 </pre><p>
-    </p></div><div class="sect3" id="ICU-CANONICALIZATION"><div class="titlepage"><div><div><h4 class="title">24.1.5.2. Canonisation et validation de locale <a href="#ICU-CANONICALIZATION" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 24\.1\.5\.2\. Canonisation et validation de locale { id="ICU-CANONICALIZATION" }
+
+<div class="pgContent"><p>
      Quand un nouvel objet collation ICU ou base de données avec un fournisseur ICU est défini,
      le nom donné de la locale est transformé (<span class="quote">« <span class="quote">canonisé</span> »</span>) en une étiquette de langage s'il
      n'est pas déjà sous cette forme. Par exemple,
@@ -275,7 +308,11 @@ CREATE COLLATION
      affiché. À moins qu'il soit affiché à <code class="literal">ERROR</code>, la collation
      sera toujours créée,
      mais le comportement pourrait ne pas être ce qui est attendu par l'utilisateur.
-    </p></div><div class="sect3" id="ICU-LANGUAGE-TAG"><div class="titlepage"><div><div><h4 class="title">24.1.5.3. Etiquette de langage <a href="#ICU-LANGUAGE-TAG" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 24\.1\.5\.3\. Etiquette de langage { id="ICU-LANGUAGE-TAG" }
+
+<div class="pgContent"><p>
      Une étiquette de langage, définie en BCP 47, est un identifiant standardisé utilisé
      pour identifier les langages, régions et autres informations à propos d'une locale.
     </p><p>
@@ -331,7 +368,11 @@ SELECT 'N-45' &lt; 'N-123' COLLATE mycollation5 as result;
      Voir <a class="xref" href="collation.html#ICU-CUSTOM-COLLATIONS" title="24.2.3. Collations personalisées ICU">Section 24.2.3</a> pour les détails
      et exemples supplémentaires d'utilisation des étiquettes de langage
      avec informations personalisées des collations pour la locale.
-    </p></div></div><div class="sect2" id="LOCALE-PROBLEMS"><div class="titlepage"><div><div><h3 class="title">24.1.6. Problèmes <a href="#LOCALE-PROBLEMS" class="id_link">#</a></h3></div></div></div><p>
+    </p></div>
+
+### 24\.1\.6\. Problèmes { id="LOCALE-PROBLEMS" }
+
+<div class="pgContent"><p>
     Si le support des locales ne fonctionne pas au regard des explications ci-dessus,
     vérifiez que le support au niveau du système d'exploitation est
     correctement configuré. Pour vérifier les locales installées sur
@@ -366,4 +407,4 @@ SELECT 'N-45' &lt; 'N-123' COLLATE mycollation5 as result;
     pas complètement traduits, toute aide est la bienvenue. Pour apporter
     votre aide à ce projet, consultez le <a class="xref" href="nls.html" title="Chapitre 57. Support natif des langues">Chapitre 57</a>, ou écrivez à
     la liste de diffusion des développeurs.
-   </p></div></div></div></body></html>
+   </p></div>

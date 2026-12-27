@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>71.1. Introduction</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="brin.html" title="Chapitre 71. Index BRIN" /><link rel="next" href="brin-builtin-opclasses.html" title="71.2. Classes d'opérateur intégrées" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="brin.html">Index BRIN</a></span> » <span class="breadcrumb-node">Introduction</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="brin.html" title="Chapitre 71. Index BRIN">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="brin.html" title="Chapitre 71. Index BRIN">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="brin-builtin-opclasses.html" title="71.2. Classes d'opérateur intégrées">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 71. Index BRIN </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 71.2. Classes d'opérateur intégrées</td></tr></table></div><div class="sect1" id="BRIN-INTRO"><div class="titlepage"><div><div><h2 class="title" style="clear: both">71.1. Introduction <a href="#BRIN-INTRO" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="brin-intro.html#BRIN-OPERATION">71.1.1. Maintenance de l'index</a></span></dt></dl></div><p>
+---
+title: "71.1. Introduction"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="brin.html">Index BRIN</a></span> » <span class="breadcrumb-node">Introduction</span><div class="supported-versions">Supported Versions: <strong>16</strong> / <a href="../15/brin-intro.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="brin.html" title="Chapitre 71. Index BRIN">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="brin.html" title="Chapitre 71. Index BRIN">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="brin-builtin-opclasses.html" title="71.2. Classes d'opérateur intégrées">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 71. Index BRIN </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 71.2. Classes d'opérateur intégrées</td></tr></table></div></div>
+
+## 71\.1\. Introduction { id="BRIN-INTRO" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="brin-intro.html#BRIN-OPERATION">71.1.1. Maintenance de l'index</a></span></dt></dl></div><p>
    <acronym class="acronym">BRIN</acronym> signifie Block Range Index, soit index par
    intervalles de bloc. <acronym class="acronym">BRIN</acronym> est conçu pour gérer de grosses
    tables dont certaines ont des colonnes ayant une corrélation naturelle avec
@@ -46,7 +53,11 @@
    à stocker) mais, en même temps, le résumé des informations stockées pourra
    être plus précis, et un nombre plus important de blocs de données pourront
    être ignorés pendant le parcours d'index.
-  </p><div class="sect2" id="BRIN-OPERATION"><div class="titlepage"><div><div><h3 class="title">71.1.1. Maintenance de l'index <a href="#BRIN-OPERATION" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 71\.1\.1\. Maintenance de l'index { id="BRIN-OPERATION" }
+
+<div class="pgContent"><p>
     Lors de la création de l'index, toutes les pages de la table sont
     parcourues et un résumé des lignes de l'index est créé pour chaque
     intervalle, incluant certainement aussi un intervalle incomplet à la fin.
@@ -96,4 +107,4 @@
     fonction <code class="function">brin_desummarize_range(regclass, bigint)</code>, qui
     est utile quand l'enregistrement de l'index n'est plus une très bonne
     représentation car les valeurs existantes ont changées. Voir <a class="xref" href="functions-admin.html#FUNCTIONS-ADMIN-INDEX" title="9.27.8. Fonctions de maintenance des index">Section 9.27.8</a> pour les détails.
-   </p></div></div></div></body></html>
+   </p></div>

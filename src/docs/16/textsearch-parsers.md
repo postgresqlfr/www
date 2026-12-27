@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>12.5. Analyseurs</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="textsearch-features.html" title="12.4. Fonctionnalités supplémentaires" /><link rel="next" href="textsearch-dictionaries.html" title="12.6. Dictionnaires" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="textsearch.html">Recherche plein texte</a></span> » <span class="breadcrumb-node">Analyseurs</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="textsearch-features.html" title="12.4. Fonctionnalités supplémentaires">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="textsearch.html" title="Chapitre 12. Recherche plein texte">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="textsearch-dictionaries.html" title="12.6. Dictionnaires">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">12.4. Fonctionnalités supplémentaires </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 12.6. Dictionnaires</td></tr></table></div><div class="sect1" id="TEXTSEARCH-PARSERS"><div class="titlepage"><div><div><h2 class="title" style="clear: both">12.5. Analyseurs <a href="#TEXTSEARCH-PARSERS" class="id_link">#</a></h2></div></div></div><p>
+---
+title: "12.5. Analyseurs"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="textsearch.html">Recherche plein texte</a></span> » <span class="breadcrumb-node">Analyseurs</span><div class="supported-versions">Supported Versions: <a href="../18/textsearch-parsers.html">18</a> / <a href="../17/textsearch-parsers.html">17</a> / <strong>16</strong> / <a href="../15/textsearch-parsers.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="textsearch-features.html" title="12.4. Fonctionnalités supplémentaires">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="textsearch.html" title="Chapitre 12. Recherche plein texte">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="textsearch-dictionaries.html" title="12.6. Dictionnaires">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">12.4. Fonctionnalités supplémentaires </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 12.6. Dictionnaires</td></tr></table></div></div>
+
+## 12\.5\. Analyseurs { id="TEXTSEARCH-PARSERS" }
+
+<div class="pgContent"><p>
    Les analyseurs de recherche plein texte sont responsables du découpage d'un
    document brut en <em class="firstterm">jetons</em> et d'identifier le type des
    jetons. L'ensemble des types possibles est défini par l'analyseur lui-même.
@@ -71,4 +78,4 @@ SELECT alias, description, token FROM ts_debug('http://example.com/stuff/index.h
  host     | Host          | example.com
  url_path | URL path      | /stuff/index.html
    </pre><p>
-  </p></div></div></body></html>
+  </p></div>

@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>8.11. Types de recherche plein texte</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="datatype-bit.html" title="8.10. Type chaîne de bits" /><link rel="next" href="datatype-uuid.html" title="8.12. Type UUID" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="datatype.html">Types de données</a></span> » <span class="breadcrumb-node">Types de recherche plein texte</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="datatype-bit.html" title="8.10. Type chaîne de bits">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="datatype.html" title="Chapitre 8. Types de données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="datatype-uuid.html" title="8.12. Type UUID">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">8.10. Type chaîne de bits </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 8.12. Type <acronym class="acronym">UUID</acronym></td></tr></table></div><div class="sect1" id="DATATYPE-TEXTSEARCH"><div class="titlepage"><div><div><h2 class="title" style="clear: both">8.11. Types de recherche plein texte <a href="#DATATYPE-TEXTSEARCH" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="datatype-textsearch.html#DATATYPE-TSVECTOR">8.11.1. <code class="type">tsvector</code></a></span></dt><dt><span class="sect2"><a href="datatype-textsearch.html#DATATYPE-TSQUERY">8.11.2. <code class="type">tsquery</code></a></span></dt></dl></div><a id="id-1.5.7.19.2" class="indexterm"></a><a id="id-1.5.7.19.3" class="indexterm"></a><p>
+---
+title: "8.11. Types de recherche plein texte"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="datatype.html">Types de données</a></span> » <span class="breadcrumb-node">Types de recherche plein texte</span><div class="supported-versions">Supported Versions: <a href="../18/datatype-textsearch.html">18</a> / <a href="../17/datatype-textsearch.html">17</a> / <strong>16</strong> / <a href="../15/datatype-textsearch.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="datatype-bit.html" title="8.10. Type chaîne de bits">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="datatype.html" title="Chapitre 8. Types de données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="datatype-uuid.html" title="8.12. Type UUID">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">8.10. Type chaîne de bits </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 8.12. Type <acronym class="acronym">UUID</acronym></td></tr></table></div></div>
+
+## 8\.11\. Types de recherche plein texte { id="DATATYPE-TEXTSEARCH" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="datatype-textsearch.html#DATATYPE-TSVECTOR">8.11.1. <code class="type">tsvector</code></a></span></dt><dt><span class="sect2"><a href="datatype-textsearch.html#DATATYPE-TSQUERY">8.11.2. <code class="type">tsquery</code></a></span></dt></dl></div><a id="id-1.5.7.19.2" class="indexterm"></a><a id="id-1.5.7.19.3" class="indexterm"></a><p>
     <span class="productname">PostgreSQL</span> fournit deux types de données conçus
     pour supporter la recherche plein texte qui est l'activité de recherche
     via une collection de <em class="firstterm">documents</em> en langage naturel
@@ -10,7 +17,11 @@
     <a class="xref" href="textsearch.html" title="Chapitre 12. Recherche plein texte">Chapitre 12</a> fournit une explication détaillée de cette
     capacité et <a class="xref" href="functions-textsearch.html" title="9.13. Fonctions et opérateurs de recherche plein texte">Section 9.13</a> résume les fonctions
     et opérateurs en relation.
-   </p><div class="sect2" id="DATATYPE-TSVECTOR"><div class="titlepage"><div><div><h3 class="title">8.11.1. <code class="type">tsvector</code> <a href="#DATATYPE-TSVECTOR" class="id_link">#</a></h3></div></div></div><a id="id-1.5.7.19.5.2" class="indexterm"></a><p>
+   </p></div>
+
+### 8\.11\.1\. <code class="type">tsvector</code> { id="DATATYPE-TSVECTOR" }
+
+<div class="pgContent"><a id="id-1.5.7.19.5.2" class="indexterm"></a><p>
      Une valeur <code class="type">tsvector</code> est une liste triée de
      <em class="firstterm">lexemes</em> distincts, qui sont des mots qui ont été
      <em class="firstterm">normalisés</em> pour fusionner différentes variantes du
@@ -109,7 +120,11 @@ SELECT to_tsvector('english', 'The Fat Rats');
        </pre><p>
 
        De nouveau, voir <a class="xref" href="textsearch.html" title="Chapitre 12. Recherche plein texte">Chapitre 12</a> pour plus de détails.
-      </p></div><div class="sect2" id="DATATYPE-TSQUERY"><div class="titlepage"><div><div><h3 class="title">8.11.2. <code class="type">tsquery</code> <a href="#DATATYPE-TSQUERY" class="id_link">#</a></h3></div></div></div><a id="id-1.5.7.19.6.2" class="indexterm"></a><p>
+      </p></div>
+
+### 8\.11\.2\. <code class="type">tsquery</code> { id="DATATYPE-TSQUERY" }
+
+<div class="pgContent"><a id="id-1.5.7.19.6.2" class="indexterm"></a><p>
        Une valeur <code class="type">tsquery</code> enregistre les lexèmes qui doivent être
        recherchés, et peut les combiner en utilisant les opérateurs booléens
        <code class="literal">&amp;</code> (AND), <code class="literal">|</code> (OR) et
@@ -201,4 +216,4 @@ SELECT to_tsvector( 'postgraduate' ), to_tsquery( 'postgres:*' );
  'postgradu':1 | 'postgr':*
        </pre><p>
        qui correspondra à la forme native de <code class="literal">postgraduate</code>.
-      </p></div></div></div></body></html>
+      </p></div>

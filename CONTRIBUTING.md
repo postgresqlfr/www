@@ -35,7 +35,7 @@ régénèrent aussi la liste des dernières versions de PostgreSQL
 
 Si un changement n'apparaît pas, notamment après une modification des scripts
 de `custom/scripts/`, relancez une construction complète avec
-`PYTHONPATH=custom/scripts uv run zensical build --clean`.
+`uv run zensical build --clean`.
 
 
 

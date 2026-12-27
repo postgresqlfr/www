@@ -1,0 +1,156 @@
+---
+title: "pg_waldump"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 15.19</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="reference-server.html">Applications relatives au serveur PostgreSQL</a></span> » <span class="breadcrumb-node"><span class="application">pg_waldump</span></span><div class="supported-versions">Supported Versions: <a href="../18/pgwaldump.html">18</a> / <a href="../17/pgwaldump.html">17</a> / <a href="../16/pgwaldump.html">16</a> / <strong>15</strong></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="pgupgrade.html" title="pg_upgrade">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="reference-server.html" title="Applications relatives au serveur PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="app-postgres.html" title="postgres">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top"><span class="application">pg_upgrade</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 15.19">Sommaire</a></td><td width="40%" align="right" valign="top"> <span class="application">postgres</span></td></tr></table></div><a id="PGWALDUMP"></a><div class="titlepage"></div><a id="id-1.9.5.13.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle"><span class="application">pg\_waldump</span></span>
+
+<div class="pgContent"><p>pg_waldump — affiche une version lisible du contenu des fichiers WAL
+   (journaux de transactions) d'une instance
+   <span class="productname">PostgreSQL</span>
+  </p></div>
+
+## Synopsis
+
+<div class="pgContent"><div class="cmdsynopsis"><p id="id-1.9.5.13.4.1"><code class="command">pg_waldump</code> [<code class="option">option</code>...] [<code class="option">startseg</code> [<code class="option">endseg</code>]]</p></div></div>
+
+## Description { id="R1-APP-PGWALDUMP-1" }
+
+<div class="pgContent"><p>
+   <code class="command">pg_waldump</code> affiche une version lisible des journaux de
+   transactions (appelés aussi fichiers WAL), ce qui peut être très utile pour
+   le debugging ou l'apprentissage.
+  </p><p>
+   Cet utilitaire peut seulement être lancé par l'utilisateur qui a installé
+   l'instance car il nécessite un accès en lecture seule sur le répertoire
+   principal des données.
+  </p></div>
+
+## Options { id="id-1.9.5.13.6" }
+
+<div class="pgContent"><p>
+   Les options suivantes de la ligne de commande vérifient l'emplacement et
+   le format de la sortie :
+
+   </p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>startseg</code></em></span></dt><dd><p>
+       On commence à lire au niveau du segment de journal spécifié.
+       Implicitement, cela détermine le chemin dans lequel les fichiers vont
+       être cherchés et la timeline à utiliser.
+      </p></dd><dt><span class="term"><em class="replaceable"><code>endseg</code></em></span></dt><dd><p>
+       On arrête de lire au niveau du segment de journal spécifié.
+      </p></dd><dt><span class="term"><code class="option">-b</code><br /></span><span class="term"><code class="option">--bkp-details</code></span></dt><dd><p>
+       Permet de renvoyer des informations détaillées sur les blocs de
+       sauvegarde.
+      </p></dd><dt><span class="term"><code class="option">-B <em class="replaceable"><code>block</code></em></code><br /></span><span class="term"><code class="option">--block=<em class="replaceable"><code>block</code></em></code></span></dt><dd><p>
+       Affiche seulement les enregistrements qui modifient le bloc indiqué.  La
+       relation doit aussi être indiquée avec les arguments
+       <code class="option">--relation</code> ou <code class="option">-R</code>.
+      </p></dd><dt><span class="term"><code class="option">-e <em class="replaceable"><code>end</code></em></code><br /></span><span class="term"><code class="option">--end=<em class="replaceable"><code>end</code></em></code></span></dt><dd><p>
+       Arrête la lecture à une position dans le journal spécifié, au lieu de
+       lire jusqu'à la fin du flux.
+      </p></dd><dt><span class="term"><code class="option">-f</code><br /></span><span class="term"><code class="option">--follow</code></span></dt><dd><p>
+       Après avoir atteint la fin d'un fichier WAL valide, la commande
+       vérifie toutes les secondes si un nouveau fichier WAL est apparu.
+      </p></dd><dt><span class="term"><code class="option">-F <em class="replaceable"><code>fork</code></em></code><br /></span><span class="term"><code class="option">--fork=<em class="replaceable"><code>fork</code></em></code></span></dt><dd><p>
+       Si indiqué, affiche seulement les enregistrements qui modifient des blocs
+       dans le <span class="foreignphrase"><em class="foreignphrase">fork</em></span> donné.  Les valeurs valides
+       sont <code class="literal">main</code> pour la partie principale,
+       <code class="literal">fsm</code> pour la carte des espaces libres,
+       <code class="literal">vm</code> pour la carte de visibilité, et
+       <code class="literal">init</code> pour la partie init.
+      </p></dd><dt><span class="term"><code class="option">-n <em class="replaceable"><code>limite</code></em></code><br /></span><span class="term"><code class="option">--limit=<em class="replaceable"><code>limite</code></em></code></span></dt><dd><p>
+       Affiche seulement le nombre spécifié d'enregistrements, puis s'arrête.
+      </p></dd><dt><span class="term"><code class="option">-p <em class="replaceable"><code>chemin</code></em></code><br /></span><span class="term"><code class="option">--path=<em class="replaceable"><code>chemin</code></em></code></span></dt><dd><p>
+       Indique un répertoire où rechercher les segments de journaux de
+       transactions ou un répertoire contenant un sous-répertoire
+       <code class="literal">pg_wal</code> qui contient ces fichiers. Par défaut,
+       l'outil recherche dans le répertoire courant, dans le sous-répertoire
+       <code class="literal">pg_wal</code> du répertoire courant et dans le
+       sous-répertoire <code class="literal">pg_wal</code> du répertoire ciblé par
+       <code class="envar">PGDATA</code>.
+      </p></dd><dt><span class="term"><code class="option">-q</code><br /></span><span class="term"><code class="option">--quiet</code></span></dt><dd><p>
+       N'affiche aucun message, sauf en cas d'erreurs. Cette option peut être
+       utile quand vous voulez connaître l'intervalle d'enregistrements
+       pouvant être analysés mais que vous n'ayez pas besoin du contenu des
+       enregistrements.
+      </p></dd><dt><span class="term"><code class="option">-r <em class="replaceable"><code>rmgr</code></em></code><br /></span><span class="term"><code class="option">--rmgr=<em class="replaceable"><code>rmgr</code></em></code></span></dt><dd><p>
+       N'affiche que les enregistrements générés par le gestionnaire de
+       ressources spécifié.  Vous pouvez indiquer l'option plusieurs fois pour
+       sélectionner plusieurs gestionnaires de ressources.  Si
+       <code class="literal">list</code> est positionné comme un nom, alors cela affiche
+       la liste des gestionnaires valides, puis quitte.  </p><p> Les
+       extensions peuvent définir des gestionnaires personnalisés de ressources,
+       mais pg_waldump ne charge pas le module d'extension et de ce fait, ne
+       reconnaît pas les gestionnaires personnalisés de ressources par nom. À la
+       place, vous pouvez indiquer les gestionnaires personnalisés de ressource
+       comme <code class="literal">custom###</code> où "<code class="literal">###</code>" est
+       l'identifiant du gestionnaire de ressources sur trois chiffres.  Les noms
+       de cette forme seront toujours considérés valides.
+      </p></dd><dt><span class="term"><code class="option">-R <em class="replaceable"><code>tblspc</code></em>/<em class="replaceable"><code>db</code></em>/<em class="replaceable"><code>rel</code></em></code><br /></span><span class="term"><code class="option">--relation=<em class="replaceable"><code>tblspc</code></em>/<em class="replaceable"><code>db</code></em>/<em class="replaceable"><code>rel</code></em></code></span></dt><dd><p>
+       Affiche seulement les enregistrements qui modifient des blocs dans la
+       relation indiquée. La relation est indiquée avec l'OID du tablespace,
+       l'OID de la base et le relfilenode, séparés par des slashs, par exemple
+       <code class="literal">1234/12345/12345</code>. C'est le même format utilisé pour
+       les relations dans la sortie du programme.
+      </p></dd><dt><span class="term"><code class="option">-s <em class="replaceable"><code>début</code></em></code><br /></span><span class="term"><code class="option">--start=<em class="replaceable"><code>début</code></em></code></span></dt><dd><p>
+       Position dans le journal de début de lecture. Par défaut, la lecture
+       commence au premier enregistrement valide trouvé dans le fichier le
+       plus ancien trouvé.
+      </p></dd><dt><span class="term"><code class="option">-t <em class="replaceable"><code>timeline</code></em></code><br /></span><span class="term"><code class="option">--timeline=<em class="replaceable"><code>timeline</code></em></code></span></dt><dd><p>
+       La timeline des journaux depuis laquelle on lit les enregistrements.
+       Le comportement par défaut prendra la valeur trouvée dans
+       <em class="replaceable"><code>startseg</code></em>, s'il est spécifié, sinon la
+       valeur par défaut sera 1.
+      </p></dd><dt><span class="term"><code class="option">-V</code><br /></span><span class="term"><code class="option">--version</code></span></dt><dd><p>
+       Affiche la version de <span class="application">pg_waldump</span>, puis
+       quitte.
+      </p></dd><dt><span class="term"><code class="option">-w</code><br /></span><span class="term"><code class="option">--fullpage</code></span></dt><dd><p>
+       Affiche seulement les enregistrements qui incluent des images de bloc
+       complet.
+      </p></dd><dt><span class="term"><code class="option">-x <em class="replaceable"><code>xid</code></em></code><br /></span><span class="term"><code class="option">--xid=<em class="replaceable"><code>xid</code></em></code></span></dt><dd><p>
+       N'affiche que les enregistrements marqués avec l'identifiant de
+       transaction donné.
+      </p></dd><dt><span class="term"><code class="option">-z</code><br /></span><span class="term"><code class="option">--stats[=enregistrement]</code></span></dt><dd><p>
+       Affiche un résumé des statistiques (nombre, taille des enregistrements
+       et bloc complet) au lieu des enregistrements individuels. En option,
+       il peut générer les statistiques par enregistrement plutôt que par
+       gestionnaire de ressources.
+      </p><p>
+       Si <span class="application">pg_waldump</span> est terminé par le signal
+       <span class="systemitem">SIGINT</span> (<span class="keycap"><strong>Control</strong></span>+<span class="keycap"><strong>C</strong></span>), le
+       résumé des statistiques calculées est affiché jusqu'à ce moment. Cette
+       opération n'est pas supportée sur <span class="productname">Windows</span>.
+      </p></dd><dt><span class="term"><code class="option">-?</code><br /></span><span class="term"><code class="option">--help</code></span></dt><dd><p>
+       Affiche l'aide sur les arguments en ligne de commande de
+       <span class="application">pg_waldump</span> puis quitte.
+      </p></dd></dl></div><p>
+  </p></div>
+
+## Environment { id="id-1.9.5.13.7" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="envar">PGDATA</code></span></dt><dd><p>
+      Répertoire des données ; voir aussi l'option <code class="option">-p</code>.
+     </p></dd><dt><span class="term"><code class="envar">PG_COLOR</code></span></dt><dd><p>
+      Indique s'il faut utiliser la couleur dans les messages de diagnostic.
+      Les valeurs possibles sont <code class="literal">always</code>,
+      <code class="literal">auto</code>, <code class="literal">never</code>.
+     </p></dd></dl></div></div>
+
+## Notes { id="id-1.9.5.13.8" }
+
+<div class="pgContent"><p>
+   Les résultats peuvent être erronés lorsque le serveur est démarré.
+  </p><p>
+   Seule la timeline spécifiée est affichée (ou celle par défaut s'il n'y en a
+   pas de spécifiée). Les enregistrements des autres timelines sont ignorés.
+  </p><p>
+   <span class="application">pg_waldump</span> ne peut pas lire les fichiers
+   suffixés avec <code class="literal">.partial</code>. Si ces fichiers ont tout de même
+   besoin d'être lus, le suffixe <code class="literal">.partial</code> doit être retiré
+   du nom du fichier.
+  </p></div>
+
+## Voir aussi { id="id-1.9.5.13.9" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="wal-internals.html" title="30.6. Vue interne des journaux de transaction">Section 30.6</a></span></div>

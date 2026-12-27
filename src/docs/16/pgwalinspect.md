@@ -1,9 +1,15 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>F.37. pg_walinspect -- inspection bas niveau des journaux de transactions</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="pgvisibility.html" title="F.36. pg_visibility -- informations et outils sur la carte de visibilité" /><link rel="next" href="postgres-fdw.html" title="F.38. postgres_fdw -- accéder à des données enregistrées dans des serveurs PostgreSQL externes" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">pg_walinspect  --  inspection bas niveau des journaux de
-  transactions</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="pgvisibility.html" title="F.36. pg_visibility  --  informations et outils sur la carte de visibilité">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="postgres-fdw.html" title="F.38. postgres_fdw  -- &#10;   accéder à des données enregistrées dans des serveurs PostgreSQL&#10;   externes">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.36. pg_visibility  --  informations et outils sur la carte de visibilité </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.38. postgres_fdw  -- 
+---
+title: "F.37. pg_walinspect -- inspection bas niveau des journaux de transactions"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">pg_walinspect  --  inspection bas niveau des journaux de
+  transactions</span><div class="supported-versions">Supported Versions: <a href="../18/pgwalinspect.html">18</a> / <a href="../17/pgwalinspect.html">17</a> / <strong>16</strong> / <a href="../15/pgwalinspect.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="pgvisibility.html" title="F.36. pg_visibility  --  informations et outils sur la carte de visibilité">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="postgres-fdw.html" title="F.38. postgres_fdw  -- &#10;   accéder à des données enregistrées dans des serveurs PostgreSQL&#10;   externes">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.36. pg_visibility  --  informations et outils sur la carte de visibilité </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.38. postgres_fdw  -- 
    accéder à des données enregistrées dans des serveurs <span class="productname">PostgreSQL</span>
-   externes</td></tr></table></div><div class="sect1" id="PGWALINSPECT"><div class="titlepage"><div><div><h2 class="title" style="clear: both">F.37. pg_walinspect  --  inspection bas niveau des journaux de
-  transactions <a href="#PGWALINSPECT" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="pgwalinspect.html#PGWALINSPECT-FUNCS">F.37.1. Fonctions générales</a></span></dt><dt><span class="sect2"><a href="pgwalinspect.html#PGWALINSPECT-AUTHOR">F.37.2. Auteur</a></span></dt></dl></div><a id="id-1.11.7.48.2" class="indexterm"></a><p>
+   externes</td></tr></table></div></div>
+
+## F\.37\. pg\_walinspect \-\- inspection bas niveau des journaux de transactions { id="PGWALINSPECT" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="pgwalinspect.html#PGWALINSPECT-FUNCS">F.37.1. Fonctions générales</a></span></dt><dt><span class="sect2"><a href="pgwalinspect.html#PGWALINSPECT-AUTHOR">F.37.2. Auteur</a></span></dt></dl></div><a id="id-1.11.7.48.2" class="indexterm"></a><p>
   Le module <code class="filename">pg_walinspect</code> fournit des fonctions SQL qui
   vous permettent d'inspecter à bas niveau, le contenu des journaux de
   transactions d'une instance <span class="productname">PostgreSQL</span> en cours
@@ -37,7 +43,11 @@
   et aux membres du rôle <code class="literal">pg_read_server_files</code>. L'accès peut
   être accordé par des superutilisateurs à d'autres utilisateurs grâce à la
   commande <code class="command">GRANT</code>.
- </p><div class="sect2" id="PGWALINSPECT-FUNCS"><div class="titlepage"><div><div><h3 class="title">F.37.1. Fonctions générales <a href="#PGWALINSPECT-FUNCS" class="id_link">#</a></h3></div></div></div><div class="variablelist"><dl class="variablelist"><dt id="PGWALINSPECT-FUNCS-PG-GET-WAL-RECORD-INFO"><span class="term">
+ </p></div>
+
+### F\.37\.1\. Fonctions générales { id="PGWALINSPECT-FUNCS" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt id="PGWALINSPECT-FUNCS-PG-GET-WAL-RECORD-INFO"><span class="term">
      <code class="function">pg_get_wal_record_info(in_lsn pg_lsn) returns record</code>
     </span> <a href="#PGWALINSPECT-FUNCS-PG-GET-WAL-RECORD-INFO" class="id_link">#</a></dt><dd><p>
       Obtient les informations d'un enregistrement WAL situé sur ou après
@@ -202,6 +212,10 @@ combined_size_percentage     | 2.8634072910530795
 </pre><p>
       La fonction renvoie une erreur si
       <em class="replaceable"><code>start_lsn</code></em> n'est pas disponible.
-     </p></dd></dl></div></div><div class="sect2" id="PGWALINSPECT-AUTHOR"><div class="titlepage"><div><div><h3 class="title">F.37.2. Auteur <a href="#PGWALINSPECT-AUTHOR" class="id_link">#</a></h3></div></div></div><p>
+     </p></dd></dl></div></div>
+
+### F\.37\.2\. Auteur { id="PGWALINSPECT-AUTHOR" }
+
+<div class="pgContent"><p>
    Bharath Rupireddy <code class="email">&lt;<a class="email" href="mailto:bharath.rupireddyforpostgres@gmail.com">bharath.rupireddyforpostgres@gmail.com</a>&gt;</code>
-  </p></div></div></div></body></html>
+  </p></div>

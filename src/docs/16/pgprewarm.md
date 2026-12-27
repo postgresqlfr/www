@@ -1,8 +1,14 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>F.30. pg_prewarm -- précharger les données des relations dans le cache disque de PostgreSQL</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="pgfreespacemap.html" title="F.29. pg_freespacemap -- examiner la carte des espaces libres" /><link rel="next" href="pgrowlocks.html" title="F.31. pgrowlocks -- afficher des informations sur le verrouillage d'une table" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">pg_prewarm  --  précharger les données des relations dans le cache
-  disque de PostgreSQL</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="pgfreespacemap.html" title="F.29. pg_freespacemap  --  examiner la carte des espaces libres">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="pgrowlocks.html" title="F.31. pgrowlocks  --  afficher des informations sur le verrouillage&#10;  d'une table">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.29. pg_freespacemap  --  examiner la carte des espaces libres </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.31. pgrowlocks  --  afficher des informations sur le verrouillage
-  d'une table</td></tr></table></div><div class="sect1" id="PGPREWARM"><div class="titlepage"><div><div><h2 class="title" style="clear: both">F.30. pg_prewarm  --  précharger les données des relations dans le cache
-  disque de PostgreSQL <a href="#PGPREWARM" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="pgprewarm.html#PGPREWARM-FUNCS">F.30.1. Fonctions</a></span></dt><dt><span class="sect2"><a href="pgprewarm.html#PGPREWARM-CONFIG-PARAMS">F.30.2. Paramètres de configuration</a></span></dt><dt><span class="sect2"><a href="pgprewarm.html#PGPREWARM-AUTHOR">F.30.3. Auteur</a></span></dt></dl></div><a id="id-1.11.7.41.2" class="indexterm"></a><p>
+---
+title: "F.30. pg_prewarm -- précharger les données des relations dans le cache disque de PostgreSQL"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">pg_prewarm  --  précharger les données des relations dans le cache
+  disque de PostgreSQL</span><div class="supported-versions">Supported Versions: <a href="../18/pgprewarm.html">18</a> / <a href="../17/pgprewarm.html">17</a> / <strong>16</strong> / <a href="../15/pgprewarm.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="pgfreespacemap.html" title="F.29. pg_freespacemap  --  examiner la carte des espaces libres">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="pgrowlocks.html" title="F.31. pgrowlocks  --  afficher des informations sur le verrouillage&#10;  d'une table">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.29. pg_freespacemap  --  examiner la carte des espaces libres </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.31. pgrowlocks  --  afficher des informations sur le verrouillage
+  d'une table</td></tr></table></div></div>
+
+## F\.30\. pg\_prewarm \-\- précharger les données des relations dans le cache disque de PostgreSQL { id="PGPREWARM" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="pgprewarm.html#PGPREWARM-FUNCS">F.30.1. Fonctions</a></span></dt><dt><span class="sect2"><a href="pgprewarm.html#PGPREWARM-CONFIG-PARAMS">F.30.2. Paramètres de configuration</a></span></dt><dt><span class="sect2"><a href="pgprewarm.html#PGPREWARM-AUTHOR">F.30.3. Auteur</a></span></dt></dl></div><a id="id-1.11.7.41.2" class="indexterm"></a><p>
   Le module <code class="filename">pg_prewarm</code> fournit un moyen pratique
   de charger des données des relations dans le cache de données du système
   d'exploitation ou dans le cache de données de
@@ -16,7 +22,11 @@
   dans un fichier nommé <code class="filename">autoprewarm.blocks</code> puis,
   après un redémarrage rechargera ces blocs en utilisant deux
   <span class="foreignphrase"><em class="foreignphrase">background workers</em></span>.
- </p><div class="sect2" id="PGPREWARM-FUNCS"><div class="titlepage"><div><div><h3 class="title">F.30.1. Fonctions <a href="#PGPREWARM-FUNCS" class="id_link">#</a></h3></div></div></div><pre class="synopsis">
+ </p></div>
+
+### F\.30\.1\. Fonctions { id="PGPREWARM-FUNCS" }
+
+<div class="pgContent"><pre class="synopsis">
 pg_prewarm(regclass, mode text default 'buffer', fork text default 'main',
            first_block int8 default null,
            last_block int8 default null) RETURNS int8
@@ -68,7 +78,11 @@ autoprewarm_dump_now() RETURNS int8
    prévoyez de le lancer après le prochain redémarrage.
    La valeur retournée est le nombre d'enregistrements écrits dans
    <code class="filename">autoprewarm.blocks</code>.
-  </p></div><div class="sect2" id="PGPREWARM-CONFIG-PARAMS"><div class="titlepage"><div><div><h3 class="title">F.30.2. Paramètres de configuration <a href="#PGPREWARM-CONFIG-PARAMS" class="id_link">#</a></h3></div></div></div><div class="variablelist"><dl class="variablelist"><dt><span class="term">
+  </p></div>
+
+### F\.30\.2\. Paramètres de configuration { id="PGPREWARM-CONFIG-PARAMS" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term">
      <code class="varname">pg_prewarm.autoprewarm</code> (<code class="type">boolean</code>)
      <a id="id-1.11.7.41.5.2.1.1.3" class="indexterm"></a>
     </span></dt><dd><p>
@@ -93,6 +107,10 @@ shared_preload_libraries = 'pg_prewarm'
 
 pg_prewarm.autoprewarm = true
 pg_prewarm.autoprewarm_interval = 300s
-  </pre></div><div class="sect2" id="PGPREWARM-AUTHOR"><div class="titlepage"><div><div><h3 class="title">F.30.3. Auteur <a href="#PGPREWARM-AUTHOR" class="id_link">#</a></h3></div></div></div><p>
+  </pre></div>
+
+### F\.30\.3\. Auteur { id="PGPREWARM-AUTHOR" }
+
+<div class="pgContent"><p>
    Robert Haas <code class="email">&lt;<a class="email" href="mailto:rhaas@postgresql.org">rhaas@postgresql.org</a>&gt;</code>
-  </p></div></div></div></body></html>
+  </p></div>

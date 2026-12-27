@@ -1,10 +1,21 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>J.3. Construire la documentation avec Make</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="docguide-toolsets.html" title="J.2. Ensemble d'outils" /><link rel="next" href="docguide-build-meson.html" title="J.4. Construire la documentation avec Meson" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="docguide.html">Documentation</a></span> » <span class="breadcrumb-node">Construire la documentation avec Make</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="docguide-toolsets.html" title="J.2. Ensemble d'outils">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="docguide.html" title="Annexe J. Documentation">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="docguide-build-meson.html" title="J.4. Construire la documentation avec Meson">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">J.2. Ensemble d'outils </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> J.4. Construire la documentation avec Meson</td></tr></table></div><div class="sect1" id="DOCGUIDE-BUILD"><div class="titlepage"><div><div><h2 class="title" style="clear: both">J.3. Construire la documentation avec Make <a href="#DOCGUIDE-BUILD" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="docguide-build.html#DOCGUIDE-BUILD-HTML">J.3.1. HTML</a></span></dt><dt><span class="sect2"><a href="docguide-build.html#DOCGUIDE-BUILD-MANPAGES">J.3.2. Pages man (de manuel)</a></span></dt><dt><span class="sect2"><a href="docguide-build.html#DOCGUIDE-BUILD-PDF">J.3.3. PDF</a></span></dt><dt><span class="sect2"><a href="docguide-build.html#DOCGUIDE-BUILD-PLAIN-TEXT">J.3.4. Fichiers texte</a></span></dt><dt><span class="sect2"><a href="docguide-build.html#DOCGUIDE-BUILD-SYNTAX-CHECK">J.3.5. Vérification syntaxique</a></span></dt></dl></div><p>
+---
+title: "J.3. Construire la documentation avec Make"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="docguide.html">Documentation</a></span> » <span class="breadcrumb-node">Construire la documentation avec Make</span><div class="supported-versions">Supported Versions: <a href="../18/docguide-build.html">18</a> / <a href="../17/docguide-build.html">17</a> / <strong>16</strong> / <a href="../15/docguide-build.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="docguide-toolsets.html" title="J.2. Ensemble d'outils">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="docguide.html" title="Annexe J. Documentation">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="docguide-build-meson.html" title="J.4. Construire la documentation avec Meson">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">J.2. Ensemble d'outils </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> J.4. Construire la documentation avec Meson</td></tr></table></div></div>
+
+## J\.3\. Construire la documentation avec Make { id="DOCGUIDE-BUILD" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="docguide-build.html#DOCGUIDE-BUILD-HTML">J.3.1. HTML</a></span></dt><dt><span class="sect2"><a href="docguide-build.html#DOCGUIDE-BUILD-MANPAGES">J.3.2. Pages man (de manuel)</a></span></dt><dt><span class="sect2"><a href="docguide-build.html#DOCGUIDE-BUILD-PDF">J.3.3. PDF</a></span></dt><dt><span class="sect2"><a href="docguide-build.html#DOCGUIDE-BUILD-PLAIN-TEXT">J.3.4. Fichiers texte</a></span></dt><dt><span class="sect2"><a href="docguide-build.html#DOCGUIDE-BUILD-SYNTAX-CHECK">J.3.5. Vérification syntaxique</a></span></dt></dl></div><p>
    Lorsque tout est en place, se placer dans le répertoire
    <code class="filename">doc/src/sgml</code> et lancer une des commandes décrites dans
    les sections suivantes afin de produire la documentation. (Il est impératif
    d'utiliser la version GNU de make.)
-  </p><div class="sect2" id="DOCGUIDE-BUILD-HTML"><div class="titlepage"><div><div><h3 class="title">J.3.1. HTML <a href="#DOCGUIDE-BUILD-HTML" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### J\.3\.1\. HTML { id="DOCGUIDE-BUILD-HTML" }
+
+<div class="pgContent"><p>
     Pour engendrer la version <acronym class="acronym">HTML</acronym> de la
     documentation, effectuer :
 </p><pre class="screen"><code class="prompt">doc/src/sgml$ </code><strong class="userinput"><code>make html</code></strong></pre><p>
@@ -22,7 +33,11 @@
     HTML générés incluent des références aux feuilles de style intégrées sur
     <a class="ulink" href="https://www.postgresql.org/docs/current/" target="_top">postgresql.org</a>
     et nécessite l'accès réseau pour les visualiser.
-   </p></div><div class="sect2" id="DOCGUIDE-BUILD-MANPAGES"><div class="titlepage"><div><div><h3 class="title">J.3.2. Pages man (de manuel) <a href="#DOCGUIDE-BUILD-MANPAGES" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### J\.3\.2\. Pages man (de manuel) { id="DOCGUIDE-BUILD-MANPAGES" }
+
+<div class="pgContent"><p>
     Nous utilisons les feuilles de style XSL DocBook pour convertir les pages
     de références <span class="productname">DocBook</span> dans un format *roff
     compatible avec les pages man. Pour créer les pages man, utiliser les
@@ -30,7 +45,11 @@
     </p><pre class="screen">
 <code class="prompt">doc/src/sgml$ </code><strong class="userinput"><code>make man</code></strong>
     </pre><p>
-   </p></div><div class="sect2" id="DOCGUIDE-BUILD-PDF"><div class="titlepage"><div><div><h3 class="title">J.3.3. PDF <a href="#DOCGUIDE-BUILD-PDF" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### J\.3\.3\. PDF { id="DOCGUIDE-BUILD-PDF" }
+
+<div class="pgContent"><p>
     Pour produire un rendu PDF de la documentation en utilisant
     <span class="productname">FOP</span>, vous pouvez utiliser l'une des commandes
     suivantes, en fonction du format de papier préféré :
@@ -74,7 +93,11 @@ LOGLEVEL=-Dorg.apache.commons.logging.simplelog.defaultlog=WARN
        D'autres processeurs XSL-FO peuvent également être utilisés
        manuellement, mais le processus de compilation automatique ne supporte
        que FOP.
-      </p></div><div class="sect2" id="DOCGUIDE-BUILD-PLAIN-TEXT"><div class="titlepage"><div><div><h3 class="title">J.3.4. Fichiers texte <a href="#DOCGUIDE-BUILD-PLAIN-TEXT" class="id_link">#</a></h3></div></div></div><p>
+      </p></div>
+
+### J\.3\.4\. Fichiers texte { id="DOCGUIDE-BUILD-PLAIN-TEXT" }
+
+<div class="pgContent"><p>
        Les instructions d'installation sont aussi distribuées sous la forme d'un
        fichier texte, au cas où cela se révélerait nécessaire (par exemple si
        des outils plus avancés n'étaient pas disponibles). Le fichier
@@ -89,11 +112,15 @@ LOGLEVEL=-Dorg.apache.commons.logging.simplelog.defaultlog=WARN
        Dans le passé, les notes de versions et les instructions pour les tests de
        régression étaient aussi distribuées sous la forme de fichiers textes mais
        ce n'est plus le cas.
-      </p></div><div class="sect2" id="DOCGUIDE-BUILD-SYNTAX-CHECK"><div class="titlepage"><div><div><h3 class="title">J.3.5. Vérification syntaxique <a href="#DOCGUIDE-BUILD-SYNTAX-CHECK" class="id_link">#</a></h3></div></div></div><p>
+      </p></div>
+
+### J\.3\.5\. Vérification syntaxique { id="DOCGUIDE-BUILD-SYNTAX-CHECK" }
+
+<div class="pgContent"><p>
        Fabriquer la documentation peut prendre beaucoup de temps. Il existe
        cependant une méthode, qui ne prend que quelques secondes, permettant juste
        de vérifier que la syntaxe est correcte dans les fichiers de
        documentation :
        </p><pre class="screen"><code class="prompt">doc/src/sgml$ </code><strong class="userinput"><code>make check</code></strong>
        </pre><p>
-      </p></div></div></div></body></html>
+      </p></div>

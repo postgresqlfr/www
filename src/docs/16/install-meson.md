@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>17.4. Compilation et installation avec Meson</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="install-make.html" title="17.3. Complilation et installation avec Autoconf et Make" /><link rel="next" href="install-post.html" title="17.5. Initialisation post-installation" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="installation.html">Procédure d'installation depuis le code source</a></span> » <span class="breadcrumb-node">Compilation et installation avec Meson</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="install-make.html" title="17.3. Complilation et installation avec Autoconf et Make">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="installation.html" title="Chapitre 17. Procédure d'installation depuis le code source">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="install-post.html" title="17.5. Initialisation post-installation">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">17.3. Complilation et installation avec Autoconf et Make </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 17.5. Initialisation post-installation</td></tr></table></div><div class="sect1" id="INSTALL-MESON"><div class="titlepage"><div><div><h2 class="title" style="clear: both">17.4. Compilation et installation avec Meson <a href="#INSTALL-MESON" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="install-meson.html#INSTALL-SHORT-MESON">17.4.1. Version courte</a></span></dt><dt><span class="sect2"><a href="install-meson.html#INSTALL-PROCEDURE-MESON">17.4.2. Procédure d'installation</a></span></dt><dt><span class="sect2"><a href="install-meson.html#MESON-OPTIONS">17.4.3. Options de <code class="literal">meson setup</code></a></span></dt></dl></div><div class="sect2" id="INSTALL-SHORT-MESON"><div class="titlepage"><div><div><h3 class="title">17.4.1. Version courte <a href="#INSTALL-SHORT-MESON" class="id_link">#</a></h3></div></div></div><p>
+---
+title: "17.4. Compilation et installation avec Meson"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="installation.html">Procédure d'installation depuis le code source</a></span> » <span class="breadcrumb-node">Compilation et installation avec Meson</span><div class="supported-versions">Supported Versions: <a href="../18/install-meson.html">18</a> / <a href="../17/install-meson.html">17</a> / <strong>16</strong></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="install-make.html" title="17.3. Complilation et installation avec Autoconf et Make">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="installation.html" title="Chapitre 17. Procédure d'installation depuis le code source">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="install-post.html" title="17.5. Initialisation post-installation">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">17.3. Complilation et installation avec Autoconf et Make </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 17.5. Initialisation post-installation</td></tr></table></div></div>
+
+## 17\.4\. Compilation et installation avec Meson { id="INSTALL-MESON" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="install-meson.html#INSTALL-SHORT-MESON">17.4.1. Version courte</a></span></dt><dt><span class="sect2"><a href="install-meson.html#INSTALL-PROCEDURE-MESON">17.4.2. Procédure d'installation</a></span></dt><dt><span class="sect2"><a href="install-meson.html#MESON-OPTIONS">17.4.3. Options de <code class="literal">meson setup</code></a></span></dt></dl></div></div>
+
+### 17\.4\.1\. Version courte { id="INSTALL-SHORT-MESON" }
+
+<div class="pgContent"><p>
 </p><pre class="synopsis">
 meson setup build --prefix=/usr/local/pgsql
 cd build
@@ -16,7 +27,11 @@ su - postgres
 /usr/local/pgsql/bin/psql test
 </pre><p>
    La version longue correspond au reste de cette <span class="phrase">section</span>.
-  </p></div><div class="sect2" id="INSTALL-PROCEDURE-MESON"><div class="titlepage"><div><div><h3 class="title">17.4.2. Procédure d'installation <a href="#INSTALL-PROCEDURE-MESON" class="id_link">#</a></h3></div></div></div><div class="procedure"><ol class="procedure" type="1"><li class="step" id="MESON-CONFIGURE"><p class="title"><strong>Configuration</strong></p><p>
+  </p></div>
+
+### 17\.4\.2\. Procédure d'installation { id="INSTALL-PROCEDURE-MESON" }
+
+<div class="pgContent"><div class="procedure"><ol class="procedure" type="1"><li class="step" id="MESON-CONFIGURE"><p class="title"><strong>Configuration</strong></p><p>
     La première étape de la procédure d'installation est de configurer le
     répertoire de compilation pour votre système et de choisir les options que
     vous souhaitez. Pour créer et configurer le répertoire de compilation, vous
@@ -137,7 +152,11 @@ ninja install
     Après l'installation, vous pouvez libérer l'espace disque en supprimant
     les fichiers compilés depuis le répertoire source avec la commande
     <code class="command">ninja clean</code>.
-   </p></div><div class="sect2" id="MESON-OPTIONS"><div class="titlepage"><div><div><h3 class="title">17.4.3. Options de <code class="literal">meson setup</code> <a href="#MESON-OPTIONS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 17\.4\.3\. Options de <code class="literal">meson setup</code> { id="MESON-OPTIONS" }
+
+<div class="pgContent"><p>
     Les options de la ligne de commande <code class="literal">meson setup</code> sont
     explicitées ci-dessous. La liste n'est pas exhaustive (utiliser
     <code class="literal">meson configure --help</code> pour obtenir l'exhaustivité). Les
@@ -145,7 +164,11 @@ ninja install
     documentées dans la <a class="ulink" href="https://mesonbuild.com/Commands.html#configure" target="_top">documentation de
     Meson</a>. Ces arguments peuvent être utilisés aussi bien avec
     <code class="command">meson setup</code>.
-   </p><div class="sect3" id="MESON-OPTIONS-LOCATIONS"><div class="titlepage"><div><div><h4 class="title">17.4.3.1. Emplacements d'installation <a href="#MESON-OPTIONS-LOCATIONS" class="id_link">#</a></h4></div></div></div><p>
+   </p></div>
+
+#### 17\.4\.3\.1\. Emplacements d'installation { id="MESON-OPTIONS-LOCATIONS" }
+
+<div class="pgContent"><p>
       Ces options contrôlent où <code class="literal">ninja install</code> (ou
       <code class="literal">meson install</code>) vont déposer les fichiers. L'option
       <code class="option">--prefix</code> (exemple <a class="xref" href="install-meson.html#INSTALL-SHORT-MESON" title="17.4.1. Version courte">Section 17.4.1</a>)
@@ -214,7 +237,11 @@ ninja install
        fichiers entêtes. Enfin, un sous-répertoire privé sera aussi créé, si cela est
        approprié, sous <code class="varname">libdir</code> pour les modules dynamiquement
        chargeables.
-      </p></div></div><div class="sect3" id="MESON-OPTIONS-FEATURES"><div class="titlepage"><div><div><h4 class="title">17.4.3.2. fonctionnalités de <span class="productname">PostgreSQL</span> <a href="#MESON-OPTIONS-FEATURES" class="id_link">#</a></h4></div></div></div><p>
+      </p></div></div>
+
+#### 17\.4\.3\.2\. fonctionnalités de <span class="productname">PostgreSQL</span> { id="MESON-OPTIONS-FEATURES" }
+
+<div class="pgContent"><p>
      Les options décrites dans cette section permettent la compilation de
      diverses fonctionnalités obsolètes de <span class="productname">PostgreSQL</span>.
      La plupart requièrent des logiciels additionnels, comme décrit dans
@@ -350,7 +377,11 @@ ninja install
         Compile avec lbxslt, activant le <a class="xref" href="xml2.html" title="F.50. xml2 -- fonctionnalités de requêtage XPath et XSLT">xml2</a>module de
         transformation XSL du XML. L'option <code class="option">-Dlibxml</code> doit
         aussi être définiée. Le défaut est auto.
-       </p></dd></dl></div></div><div class="sect3" id="MESON-OPTIONS-ANTI-FEATURES"><div class="titlepage"><div><div><h4 class="title">17.4.3.3. Anti-Fonctionnalités <a href="#MESON-OPTIONS-ANTI-FEATURES" class="id_link">#</a></h4></div></div></div><div class="variablelist"><dl class="variablelist"><dt id="CONFIGURE-READLINE-MESON"><span class="term"><code class="option">-Dreadline={ auto | enabled | disabled }</code></span> <a href="#CONFIGURE-READLINE-MESON" class="id_link">#</a></dt><dd><p>
+       </p></dd></dl></div></div>
+
+#### 17\.4\.3\.3\. Anti\-Fonctionnalités { id="MESON-OPTIONS-ANTI-FEATURES" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt id="CONFIGURE-READLINE-MESON"><span class="term"><code class="option">-Dreadline={ auto | enabled | disabled }</code></span> <a href="#CONFIGURE-READLINE-MESON" class="id_link">#</a></dt><dd><p>
         Permet l'utilisation de la bibliothèque
         <span class="application">Readline</span> (et aussi
         <span class="application">libedit</span>). Le défaut de l'option est auto et
@@ -388,7 +419,11 @@ ninja install
         les plateformes qui les ont, désactiver les opérations atomiques donnera
         de mauvaises performances. Modifier cette option n'est seulement utile
         que pour du debug ou pour faire des comparaisons de performances.
-       </p></dd></dl></div></div><div class="sect3" id="MESON-OPTIONS-BUILD-PROCESS"><div class="titlepage"><div><div><h4 class="title">17.4.3.4. Détails du processus de compilation <a href="#MESON-OPTIONS-BUILD-PROCESS" class="id_link">#</a></h4></div></div></div><div class="variablelist"><dl class="variablelist"><dt id="CONFIGURE-AUTO-FEATURES-MESON"><span class="term"><code class="option">--auto-features={ auto | enabled | disabled }</code></span> <a href="#CONFIGURE-AUTO-FEATURES-MESON" class="id_link">#</a></dt><dd><p>
+       </p></dd></dl></div></div>
+
+#### 17\.4\.3\.4\. Détails du processus de compilation { id="MESON-OPTIONS-BUILD-PROCESS" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt id="CONFIGURE-AUTO-FEATURES-MESON"><span class="term"><code class="option">--auto-features={ auto | enabled | disabled }</code></span> <a href="#CONFIGURE-AUTO-FEATURES-MESON" class="id_link">#</a></dt><dd><p>
         Affecter cette option permet d'écraser les valeurs de toutes les
         fonctionnalités <span class="quote">« <span class="quote">auto</span> »</span> (les fonctionnalités qui sont
         activées automatiquement si le logiciel requis est trouvé). Ceci peut
@@ -480,7 +515,11 @@ ninja install
         en exécutant <code class="literal">meson configure</code>.
         Exemple :
 </p><pre class="programlisting">meson configure -DBISON=PATH_TO_BISON</pre><p>
-       </p></dd></dl></div></div><div class="sect3" id="MESON-OPTIONS-DOCS"><div class="titlepage"><div><div><h4 class="title">17.4.3.5. Documentation <a href="#MESON-OPTIONS-DOCS" class="id_link">#</a></h4></div></div></div><p>
+       </p></dd></dl></div></div>
+
+#### 17\.4\.3\.5\. Documentation { id="MESON-OPTIONS-DOCS" }
+
+<div class="pgContent"><p>
      Voir <a class="xref" href="docguide-toolsets.html" title="J.2. Ensemble d'outils">Section J.2</a> pour les outils nécessaires pour
      compiler la documentation.
     </p><div class="variablelist"><dl class="variablelist"><dt id="CONFIGURE-DOCS-MESON"><span class="term"><code class="option">-Ddocs={ auto | enabled | disabled }</code></span> <a href="#CONFIGURE-DOCS-MESON" class="id_link">#</a></dt><dd><p>
@@ -493,7 +532,11 @@ ninja install
         Contrôle quelle feuille de style <acronym class="acronym">CSS</acronym> est utilisée.
         Le défaut est <code class="literal">simple</code>. Si mis à <code class="literal">website</code>,
         la documentation HTML va référencer la feuille de style pour <a class="ulink" href="https://www.postgresql.org/docs/current/" target="_top">postgresql.org</a>.
-       </p></dd></dl></div></div><div class="sect3" id="MESON-OPTIONS-MISC"><div class="titlepage"><div><div><h4 class="title">17.4.3.6. Divers <a href="#MESON-OPTIONS-MISC" class="id_link">#</a></h4></div></div></div><div class="variablelist"><dl class="variablelist"><dt id="CONFIGURE-PGPORT-MESON"><span class="term"><code class="option">-Dpgport=<em class="replaceable"><code>NUMBER</code></em></code></span> <a href="#CONFIGURE-PGPORT-MESON" class="id_link">#</a></dt><dd><p>
+       </p></dd></dl></div></div>
+
+#### 17\.4\.3\.6\. Divers { id="MESON-OPTIONS-MISC" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt id="CONFIGURE-PGPORT-MESON"><span class="term"><code class="option">-Dpgport=<em class="replaceable"><code>NUMBER</code></em></code></span> <a href="#CONFIGURE-PGPORT-MESON" class="id_link">#</a></dt><dd><p>
         Affecte <em class="replaceable"><code>NUMBER</code></em> comme numéro de port par
         défaut pour le serveur et les clients.  Le défaut est 5432. Le port peut
         toujours être changé après, mais si vous le spécifiez ici alors le
@@ -538,7 +581,11 @@ ninja install
         approprié pour la majorité des situations ; mais d'autres valeurs
         peuvent être utiles dans des cas spéciaux.  Cette valeur doit être une
         puissance de 2 entre 1 et 64 (kilo-octets).
-       </p></dd></dl></div></div><div class="sect3" id="MESON-OPTIONS-DEVEL"><div class="titlepage"><div><div><h4 class="title">17.4.3.7. Options développeur <a href="#MESON-OPTIONS-DEVEL" class="id_link">#</a></h4></div></div></div><p>
+       </p></dd></dl></div></div>
+
+#### 17\.4\.3\.7\. Options développeur { id="MESON-OPTIONS-DEVEL" }
+
+<div class="pgContent"><p>
      La plupart des options dans cette section sont seulement intéressantes pour
      le développement ou le debug de <span class="productname">PostgreSQL</span>.
      Elles ne sont pas recommandées pour les compilations de production, sauf
@@ -626,4 +673,4 @@ ninja install
          aux segments. Indique la taille de segment d'une relation en blocs. Si
          l'option <code class="option">-Dsegsize</code> et celle ci sont affectées, cette
          option l'emporte.
-        </p></dd></dl></div></div></div></div></div></body></html>
+        </p></dd></dl></div></div>

@@ -1,8 +1,19 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>38.2. Le système des types de PostgreSQL</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="extend-how.html" title="38.1. L'extensibilité" /><link rel="next" href="xfunc.html" title="38.3. Fonctions utilisateur" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="extend.html">Étendre <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Le système des types de <span class="productname">PostgreSQL</span></span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="extend-how.html" title="38.1. L'extensibilité">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="extend.html" title="Chapitre 38. Étendre SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="xfunc.html" title="38.3. Fonctions utilisateur">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">38.1. L'extensibilité </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 38.3. Fonctions utilisateur</td></tr></table></div><div class="sect1" id="EXTEND-TYPE-SYSTEM"><div class="titlepage"><div><div><h2 class="title" style="clear: both">38.2. Le système des types de <span class="productname">PostgreSQL</span> <a href="#EXTEND-TYPE-SYSTEM" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="extend-type-system.html#EXTEND-TYPE-SYSTEM-BASE">38.2.1. Les types de base</a></span></dt><dt><span class="sect2"><a href="extend-type-system.html#EXTEND-TYPE-SYSTEM-CONTAINER">38.2.2. Les types conteneurs</a></span></dt><dt><span class="sect2"><a href="extend-type-system.html#EXTEND-TYPE-SYSTEM-DOMAINS">38.2.3. Les domaines</a></span></dt><dt><span class="sect2"><a href="extend-type-system.html#EXTEND-TYPE-SYSTEM-PSEUDO">38.2.4. Pseudo-types</a></span></dt><dt><span class="sect2"><a href="extend-type-system.html#EXTEND-TYPES-POLYMORPHIC">38.2.5. Types et fonctions polymorphes</a></span></dt></dl></div><a id="id-1.8.3.5.2" class="indexterm"></a><a id="id-1.8.3.5.3" class="indexterm"></a><a id="id-1.8.3.5.4" class="indexterm"></a><a id="id-1.8.3.5.5" class="indexterm"></a><a id="id-1.8.3.5.6" class="indexterm"></a><a id="id-1.8.3.5.7" class="indexterm"></a><p>
+---
+title: "38.2. Le système des types de PostgreSQL"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="extend.html">Étendre <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Le système des types de <span class="productname">PostgreSQL</span></span><div class="supported-versions">Supported Versions: <a href="../18/extend-type-system.html">18</a> / <a href="../17/extend-type-system.html">17</a> / <strong>16</strong> / <a href="../15/extend-type-system.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="extend-how.html" title="38.1. L'extensibilité">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="extend.html" title="Chapitre 38. Étendre SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="xfunc.html" title="38.3. Fonctions utilisateur">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">38.1. L'extensibilité </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 38.3. Fonctions utilisateur</td></tr></table></div></div>
+
+## 38\.2\. Le système des types de <span class="productname">PostgreSQL</span> { id="EXTEND-TYPE-SYSTEM" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="extend-type-system.html#EXTEND-TYPE-SYSTEM-BASE">38.2.1. Les types de base</a></span></dt><dt><span class="sect2"><a href="extend-type-system.html#EXTEND-TYPE-SYSTEM-CONTAINER">38.2.2. Les types conteneurs</a></span></dt><dt><span class="sect2"><a href="extend-type-system.html#EXTEND-TYPE-SYSTEM-DOMAINS">38.2.3. Les domaines</a></span></dt><dt><span class="sect2"><a href="extend-type-system.html#EXTEND-TYPE-SYSTEM-PSEUDO">38.2.4. Pseudo-types</a></span></dt><dt><span class="sect2"><a href="extend-type-system.html#EXTEND-TYPES-POLYMORPHIC">38.2.5. Types et fonctions polymorphes</a></span></dt></dl></div><a id="id-1.8.3.5.2" class="indexterm"></a><a id="id-1.8.3.5.3" class="indexterm"></a><a id="id-1.8.3.5.4" class="indexterm"></a><a id="id-1.8.3.5.5" class="indexterm"></a><a id="id-1.8.3.5.6" class="indexterm"></a><a id="id-1.8.3.5.7" class="indexterm"></a><p>
    Les types de données de <span class="productname">PostgreSQL</span> sont répartis
    en types de base, types conteneurs, domaines et pseudo-types.
-  </p><div class="sect2" id="EXTEND-TYPE-SYSTEM-BASE"><div class="titlepage"><div><div><h3 class="title">38.2.1. Les types de base <a href="#EXTEND-TYPE-SYSTEM-BASE" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 38\.2\.1\. Les types de base { id="EXTEND-TYPE-SYSTEM-BASE" }
+
+<div class="pgContent"><p>
     Les types de base sont ceux qui, comme <code class="type">integer</code>, sont implantés
     sous le niveau du langage <acronym class="acronym">SQL</acronym> (typiquement dans un
     langage de bas niveau comme le C). Ils correspondent généralement à ce que
@@ -16,7 +27,11 @@
     des types de base. La différence principale est qu'ils peuvent être créés
     en utilisant juste les commandes <acronym class="acronym">SQL</acronym>, sans
     programmation de bas niveau. Référez-vous à <a class="xref" href="datatype-enum.html" title="8.7. Types énumération">Section 8.7</a> pour plus d'informations.
-   </p></div><div class="sect2" id="EXTEND-TYPE-SYSTEM-CONTAINER"><div class="titlepage"><div><div><h3 class="title">38.2.2. Les types conteneurs <a href="#EXTEND-TYPE-SYSTEM-CONTAINER" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 38\.2\.2\. Les types conteneurs { id="EXTEND-TYPE-SYSTEM-CONTAINER" }
+
+<div class="pgContent"><p>
     <span class="productname">PostgreSQL</span> a trois genres de types
     <span class="quote">« <span class="quote">conteneurs</span> »</span>, qui sont des types contenant plusieurs valeurs
     d'autres types. Ce sont des tableaux, des valeurs composites et des
@@ -45,14 +60,22 @@
     bien que quelques-uns soient intégrés.
 
     Référez-vous à <a class="xref" href="rangetypes.html" title="8.17. Types intervalle de valeurs">Section 8.17</a> pour plus d'informations.
-   </p></div><div class="sect2" id="EXTEND-TYPE-SYSTEM-DOMAINS"><div class="titlepage"><div><div><h3 class="title">38.2.3. Les domaines <a href="#EXTEND-TYPE-SYSTEM-DOMAINS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 38\.2\.3\. Les domaines { id="EXTEND-TYPE-SYSTEM-DOMAINS" }
+
+<div class="pgContent"><p>
     Un domaine est basé sur un type sous-jacent donné particulier, et est
     interchangeable avec ce type dans beaucoup d'utilisations. Cependant,
     un domaine peut avoir des contraintes restreignant ses valeurs à un
     sous-ensemble de ce que permet le type sous-jacent. Les domaines sont
     créés avec la fonction <acronym class="acronym">SQL</acronym> <a class="xref" href="sql-createdomain.html" title="CREATE DOMAIN"><span class="refentrytitle">CREATE DOMAIN</span></a>.
     Référez-vous à <a class="xref" href="domains.html" title="8.18. Types domaine">Section 8.18</a> pour plus d'informations.
-   </p></div><div class="sect2" id="EXTEND-TYPE-SYSTEM-PSEUDO"><div class="titlepage"><div><div><h3 class="title">38.2.4. Pseudo-types <a href="#EXTEND-TYPE-SYSTEM-PSEUDO" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 38\.2\.4\. Pseudo\-types { id="EXTEND-TYPE-SYSTEM-PSEUDO" }
+
+<div class="pgContent"><p>
     Il existe quelques <span class="quote">« <span class="quote">pseudo-types</span> »</span> pour des besoins
     particuliers. Les pseudo-types ne peuvent pas apparaître comme champs de
     table ou comme composants de types conteneurs, mais ils peuvent être
@@ -61,7 +84,11 @@
     d'identification des classes spéciales de fonctions. La
     <a class="xref" href="datatype-pseudo.html#DATATYPE-PSEUDOTYPES-TABLE" title="Tableau 8.27. Pseudo-Types">Tableau 8.27</a> donne la liste des
     pseudo-types qui existent.
-   </p></div><div class="sect2" id="EXTEND-TYPES-POLYMORPHIC"><div class="titlepage"><div><div><h3 class="title">38.2.5. Types et fonctions polymorphes <a href="#EXTEND-TYPES-POLYMORPHIC" class="id_link">#</a></h3></div></div></div><a id="id-1.8.3.5.13.2" class="indexterm"></a><a id="id-1.8.3.5.13.3" class="indexterm"></a><a id="id-1.8.3.5.13.4" class="indexterm"></a><a id="id-1.8.3.5.13.5" class="indexterm"></a><p>
+   </p></div>
+
+### 38\.2\.5\. Types et fonctions polymorphes { id="EXTEND-TYPES-POLYMORPHIC" }
+
+<div class="pgContent"><a id="id-1.8.3.5.13.2" class="indexterm"></a><a id="id-1.8.3.5.13.3" class="indexterm"></a><a id="id-1.8.3.5.13.4" class="indexterm"></a><a id="id-1.8.3.5.13.5" class="indexterm"></a><p>
     Les pseudo-types ayant un intérêt particulier sont les <em class="firstterm">types
      polymorphiques</em>, utilisés pour déclarer des
     <em class="firstterm">fonctions polymorphiques</em>. Cette puissante
@@ -236,4 +263,4 @@ RETURNS anycompatible AS ...
     fonction se comporte de la même façon que si vous aviez écrit le nombre
     approprié de paramètres <code class="type">anynonarray</code> ou
     <code class="type">anycompatiblenonarray</code>.
-   </p></div></div></div></body></html>
+   </p></div>

@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>34.10. Fonctions associées à la commande COPY</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="libpq-notify.html" title="34.9. Notification asynchrone" /><link rel="next" href="libpq-control.html" title="34.11. Fonctions de contrôle" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="libpq.html"><span class="application">libpq</span>  --  Bibliothèque C</a></span> » <span class="breadcrumb-node">Fonctions associées à la commande <code class="command">COPY</code></span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="libpq-notify.html" title="34.9. Notification asynchrone">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="libpq.html" title="Chapitre 34. libpq  --  Bibliothèque C">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="libpq-control.html" title="34.11. Fonctions de contrôle">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">34.9. Notification asynchrone </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 34.11. Fonctions de contrôle</td></tr></table></div><div class="sect1" id="LIBPQ-COPY"><div class="titlepage"><div><div><h2 class="title" style="clear: both">34.10. Fonctions associées à la commande <code class="command">COPY</code> <a href="#LIBPQ-COPY" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="libpq-copy.html#LIBPQ-COPY-SEND">34.10.1. Fonctions d'envoi de données pour <code class="command">COPY</code></a></span></dt><dt><span class="sect2"><a href="libpq-copy.html#LIBPQ-COPY-RECEIVE">34.10.2. Fonctions de réception des données de <code class="command">COPY</code></a></span></dt><dt><span class="sect2"><a href="libpq-copy.html#LIBPQ-COPY-DEPRECATED">34.10.3. Fonctions obsolètes pour <code class="command">COPY</code></a></span></dt></dl></div><a id="id-1.7.3.17.2" class="indexterm"></a><p>
+---
+title: "34.10. Fonctions associées à la commande COPY"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="libpq.html"><span class="application">libpq</span>  --  Bibliothèque C</a></span> » <span class="breadcrumb-node">Fonctions associées à la commande <code class="command">COPY</code></span><div class="supported-versions">Supported Versions: <a href="../18/libpq-copy.html">18</a> / <a href="../17/libpq-copy.html">17</a> / <strong>16</strong> / <a href="../15/libpq-copy.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="libpq-notify.html" title="34.9. Notification asynchrone">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="libpq.html" title="Chapitre 34. libpq  --  Bibliothèque C">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="libpq-control.html" title="34.11. Fonctions de contrôle">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">34.9. Notification asynchrone </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 34.11. Fonctions de contrôle</td></tr></table></div></div>
+
+## 34\.10\. Fonctions associées à la commande <code class="command">COPY</code> { id="LIBPQ-COPY" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="libpq-copy.html#LIBPQ-COPY-SEND">34.10.1. Fonctions d'envoi de données pour <code class="command">COPY</code></a></span></dt><dt><span class="sect2"><a href="libpq-copy.html#LIBPQ-COPY-RECEIVE">34.10.2. Fonctions de réception des données de <code class="command">COPY</code></a></span></dt><dt><span class="sect2"><a href="libpq-copy.html#LIBPQ-COPY-DEPRECATED">34.10.3. Fonctions obsolètes pour <code class="command">COPY</code></a></span></dt></dl></div><a id="id-1.7.3.17.2" class="indexterm"></a><p>
    Dans <span class="productname">PostgreSQL</span>, la commande <code class="command">COPY</code>
    a des options pour lire ou écrire à
    partir de la connexion réseau utilisée par <span class="application">libpq</span>.
@@ -60,7 +67,11 @@
        apparaissent dans une copie binaire  donc pour le moment
        les formats par colonnes correspondent toujours au format complet).
       </p></dd></dl></div><p>
-  </p><div class="sect2" id="LIBPQ-COPY-SEND"><div class="titlepage"><div><div><h3 class="title">34.10.1. Fonctions d'envoi de données pour <code class="command">COPY</code> <a href="#LIBPQ-COPY-SEND" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 34\.10\.1\. Fonctions d'envoi de données pour <code class="command">COPY</code> { id="LIBPQ-COPY-SEND" }
+
+<div class="pgContent"><p>
     Ces fonctions sont utilisées pour envoyer des données lors d'un <code class="literal">COPY
      FROM STDIN</code>. Elles échoueront si elles sont appelées alors que la connexion
     ne se trouve pas dans l'état <code class="literal">COPY_IN</code>.
@@ -120,7 +131,11 @@
        <a class="xref" href="libpq-async.html#LIBPQ-PQGETRESULT"><code class="function">PQgetResult</code></a> pour obtenir le statut de résultat final de la commande
        <code class="command">COPY</code>. Vous pouvez attendre que le résultat soit disponible de la
        même façon. Puis, retournez au fonctionnement normal.
-      </p></dd></dl></div></div><div class="sect2" id="LIBPQ-COPY-RECEIVE"><div class="titlepage"><div><div><h3 class="title">34.10.2. Fonctions de réception des données de <code class="command">COPY</code> <a href="#LIBPQ-COPY-RECEIVE" class="id_link">#</a></h3></div></div></div><p>
+      </p></dd></dl></div></div>
+
+### 34\.10\.2\. Fonctions de réception des données de <code class="command">COPY</code> { id="LIBPQ-COPY-RECEIVE" }
+
+<div class="pgContent"><p>
     Ces fonctions sont utilisées pour recevoir des données lors d'un <code class="literal">COPY
      TO STDOUT</code>. Elles échoueront si elles sont appelées alors que la connexion
     n'est pas dans l'état <code class="literal">COPY_OUT</code>
@@ -164,7 +179,11 @@
        <a class="xref" href="libpq-async.html#LIBPQ-PQGETRESULT"><code class="function">PQgetResult</code></a> pour obtenir le statut de résultat final de la commande
        <code class="command">COPY</code>. On peut attendre la disponibilité de ce résultat comme
        d'habitude. Puis, retournez aux opérations habituelles.
-      </p></dd></dl></div></div><div class="sect2" id="LIBPQ-COPY-DEPRECATED"><div class="titlepage"><div><div><h3 class="title">34.10.3. Fonctions obsolètes pour <code class="command">COPY</code> <a href="#LIBPQ-COPY-DEPRECATED" class="id_link">#</a></h3></div></div></div><p>
+      </p></dd></dl></div></div>
+
+### 34\.10\.3\. Fonctions obsolètes pour <code class="command">COPY</code> { id="LIBPQ-COPY-DEPRECATED" }
+
+<div class="pgContent"><p>
     Ces fonctions représentent d'anciennes méthodes de gestion de
     <code class="command">COPY</code>. Bien qu'elles fonctionnent toujours, elles sont obsolètes à
     cause de leur pauvre gestion des erreurs, des méthodes inadéquates de
@@ -298,4 +317,4 @@
        <a class="xref" href="libpq-copy.html#LIBPQ-PQENDCOPY"><code class="function">PQendcopy</code></a>. Ceci fonctionnera correctement seulement si
        <code class="command">COPY</code> est la seule commande <acronym class="acronym">SQL</acronym> dans la
        chaîne de commandes.
-      </p></dd></dl></div></div></div></div></body></html>
+      </p></dd></dl></div></div>

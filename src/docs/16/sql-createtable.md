@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>CREATE TABLE</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-createsubscription.html" title="CREATE SUBSCRIPTION" /><link rel="next" href="sql-createtableas.html" title="CREATE TABLE AS" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE TABLE</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createsubscription.html" title="CREATE SUBSCRIPTION">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createtableas.html" title="CREATE TABLE AS">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE SUBSCRIPTION </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE TABLE AS</td></tr></table></div><div class="refentry" id="SQL-CREATETABLE"><div class="titlepage"></div><a id="id-1.9.3.85.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">CREATE TABLE</span></h2><p>CREATE TABLE — Définir une nouvelle table</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">CREATE [ [ GLOBAL | LOCAL ] { TEMPORARY | TEMP } | UNLOGGED ] TABLE [ IF NOT EXISTS ] <em class="replaceable"><code>nom_table</code></em> ( [
+---
+title: "CREATE TABLE"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE TABLE</span><div class="supported-versions">Supported Versions: <a href="../18/sql-createtable.html">18</a> / <a href="../17/sql-createtable.html">17</a> / <strong>16</strong> / <a href="../15/sql-createtable.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createsubscription.html" title="CREATE SUBSCRIPTION">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createtableas.html" title="CREATE TABLE AS">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE SUBSCRIPTION </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE TABLE AS</td></tr></table></div><a id="SQL-CREATETABLE"></a><div class="titlepage"></div><a id="id-1.9.3.85.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">CREATE TABLE</span>
+
+<div class="pgContent"><p>CREATE TABLE — Définir une nouvelle table</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">CREATE [ [ GLOBAL | LOCAL ] { TEMPORARY | TEMP } | UNLOGGED ] TABLE [ IF NOT EXISTS ] <em class="replaceable"><code>nom_table</code></em> ( [
   { <em class="replaceable"><code>nom_colonne</code></em> <em class="replaceable"><code>type_donnees</code></em> [ STORAGE { PLAIN | EXTERNAL | EXTENDED | MAIN | DEFAULT } ] [ COMPRESSION <em class="replaceable"><code>méthode_compression</code></em> ] [ COLLATE <em class="replaceable"><code>collation</code></em> ] [ <em class="replaceable"><code>contrainte_colonne</code></em> [ ... ] ]
     | <em class="replaceable"><code>contrainte_table</code></em>
     | LIKE <em class="replaceable"><code>table_source</code></em> [ <em class="replaceable"><code>option_like</code></em> ... ] }
@@ -94,7 +105,11 @@ contrainte <code class="literal">EXCLUDE</code> peut valoir :</span>
 <span class="phrase"><em class="replaceable"><code>referential_action</code></em>dans une contrainte <code class="literal">FOREIGN KEY</code>/<code class="literal">REFERENCES</code> vaut :</span>
 
 { NO ACTION | RESTRICT | CASCADE | SET NULL [ ( <em class="replaceable"><code>nom_colonne</code></em> [, ... ] ) ] | SET DEFAULT [ ( <em class="replaceable"><code>nom_colonne</code></em> [, ... ] ) ] }
-  </pre></div><div class="refsect1" id="SQL-CREATETABLE-DESCRIPTION"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="SQL-CREATETABLE-DESCRIPTION" }
+
+<div class="pgContent"><p>
    <code class="command">CREATE TABLE</code> crée une nouvelle table initialement vide
    dans la base de données courante. La table appartient à
    l'utilisateur qui exécute cette commande.
@@ -129,7 +144,11 @@ contrainte <code class="literal">EXCLUDE</code> peut valoir :</span>
    Pour pouvoir créer une table, vous devez avoir le droit
    <code class="literal">USAGE</code> sur les types de chaque colonne ou sur le type
    indiqué dans la clause <code class="literal">OF</code>.
-  </p></div><div class="refsect1" id="id-1.9.3.85.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt id="SQL-CREATETABLE-TEMPORARY"><span class="term"><code class="literal">TEMPORARY</code> ou <code class="literal">TEMP</code></span> <a href="#SQL-CREATETABLE-TEMPORARY" class="id_link">#</a></dt><dd><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.85.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt id="SQL-CREATETABLE-TEMPORARY"><span class="term"><code class="literal">TEMPORARY</code> ou <code class="literal">TEMP</code></span> <a href="#SQL-CREATETABLE-TEMPORARY" class="id_link">#</a></dt><dd><p>
       La table est temporaire. Les tables temporaires sont automatiquement
       supprimées à la fin d'une session ou, optionnellement, à la fin de la
       transaction en cours (voir <code class="command">ON COMMIT</code> ci-dessous). Le
@@ -952,7 +971,11 @@ contrainte <code class="literal">EXCLUDE</code> peut valoir :</span>
       si la table est temporaire auquel cas <a class="xref" href="runtime-config-client.html#GUC-TEMP-TABLESPACES">temp_tablespaces</a>
       est utilisé.
 
-     </p></dd></dl></div><div class="refsect2" id="SQL-CREATETABLE-STORAGE-PARAMETERS"><h3>Paramètres de stockage</h3><a id="id-1.9.3.85.6.3.2" class="indexterm"></a><p>
+     </p></dd></dl></div></div>
+
+### Paramètres de stockage { id="SQL-CREATETABLE-STORAGE-PARAMETERS" }
+
+<div class="pgContent"><a id="id-1.9.3.85.6.3.2" class="indexterm"></a><p>
     La clause <code class="literal">WITH</code> spécifie des <em class="firstterm">paramètres de
      stockage</em> pour les tables ainsi que pour les index associés
     avec une contrainte <code class="literal">UNIQUE</code>, <code class="literal">PRIMARY
@@ -1143,7 +1166,11 @@ contrainte <code class="literal">EXCLUDE</code> peut valoir :</span>
        Déclare la table comme une autre table du catalogue dans le cadre de la
        réplication logique. Voir <a class="xref" href="logicaldecoding-output-plugin.html#LOGICALDECODING-CAPABILITIES" title="49.6.2. Capacités">Section 49.6.2</a> pour les détails. Ce paramètre
        ne peut pas être configuré pour les tables TOAST.
-      </p></dd></dl></div></div></div><div class="refsect1" id="SQL-CREATETABLE-NOTES"><h2>Notes</h2><p>
+      </p></dd></dl></div></div>
+
+## Notes { id="SQL-CREATETABLE-NOTES" }
+
+<div class="pgContent"><p>
    <span class="productname">PostgreSQL</span> crée automatiquement un index pour
    chaque contrainte d'unicité ou clé primaire afin d'assurer l'unicité.
    Il n'est donc pas nécessaire de créer un index
@@ -1157,7 +1184,11 @@ contrainte <code class="literal">EXCLUDE</code> peut valoir :</span>
    Une table ne peut pas avoir plus de 1600 colonnes (en pratique, la limite
    réelle est habituellement plus basse du fait de contraintes sur la longueur
    des lignes).
-  </p></div><div class="refsect1" id="SQL-CREATETABLE-EXAMPLES"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="SQL-CREATETABLE-EXAMPLES" }
+
+<div class="pgContent"><p>
    Créer une table <code class="structname">films</code> et une table
    <code class="structname">distributeurs</code> :
 
@@ -1418,10 +1449,18 @@ CREATE TABLE orders_p4 PARTITION OF orders
    </p><pre class="programlisting">
 CREATE TABLE cities_partdef
     PARTITION OF cities DEFAULT;
-   </pre></div><div class="refsect1" id="SQL-CREATETABLE-COMPATIBILITY"><h2>Compatibilité</h2><p>
+   </pre></div>
+
+## Compatibilité { id="SQL-CREATETABLE-COMPATIBILITY" }
+
+<div class="pgContent"><p>
    La commande <code class="command">CREATE TABLE</code> est conforme au standard
    <acronym class="acronym">SQL</acronym>, aux exceptions indiquées ci-dessous.
-  </p><div class="refsect2" id="id-1.9.3.85.9.3"><h3>Tables temporaires</h3><p>
+  </p></div>
+
+### Tables temporaires { id="id-1.9.3.85.9.3" }
+
+<div class="pgContent"><p>
     Bien que la syntaxe de <code class="literal">CREATE TEMPORARY TABLE</code> ressemble
     à celle du SQL standard, l'effet n'est pas le même. Dans le standard, les
     tables temporaires sont définies une seule fois et existent
@@ -1460,7 +1499,11 @@ CREATE TABLE cities_partdef
     comme comportement par défaut. <span class="productname">PostgreSQL</span> utilise
     <code class="literal">ON COMMIT PRESERVE ROWS</code> par défaut. De plus, l'option
     <code class="literal">ON COMMIT DROP</code> n'existe pas en SQL.
-   </p></div><div class="refsect2" id="id-1.9.3.85.9.4"><h3>Contraintes d'unicité non déferrées</h3><p>
+   </p></div>
+
+### Contraintes d'unicité non déferrées { id="id-1.9.3.85.9.4" }
+
+<div class="pgContent"><p>
     Quand une contrainte <code class="literal">UNIQUE</code> ou <code class="literal">PRIMARY
      KEY</code> est non déferrable, <span class="productname">PostgreSQL</span>
     vérifie l'unicité immédiatement après qu'une ligne soit insérée ou
@@ -1471,7 +1514,11 @@ CREATE TABLE cities_partdef
     comme <code class="literal">DEFERRABLE</code> mais non déferrée (c'est-à-dire que
     <code class="literal">INITIALLY IMMEDIATE</code>). Faites attention que cela peut
     être beaucoup plus lent qu'une vérification d'unicité immédiate.
-   </p></div><div class="refsect2" id="id-1.9.3.85.9.5"><h3>Contraintes de vérification de colonnes</h3><p>
+   </p></div>
+
+### Contraintes de vérification de colonnes { id="id-1.9.3.85.9.5" }
+
+<div class="pgContent"><p>
     Dans le standard, les contraintes de vérification <code class="literal">CHECK</code>
     de colonne ne peuvent faire référence qu'à la colonne à laquelle elles
     s'appliquent ; seules les contraintes <code class="literal">CHECK</code> de table
@@ -1479,10 +1526,18 @@ CREATE TABLE cities_partdef
     <span class="productname">PostgreSQL</span> n'impose pas cette restriction ;
     les contraintes de vérifications de colonnes et de table ont un traitement
     identique.
-   </p></div><div class="refsect2" id="id-1.9.3.85.9.6"><h3><code class="literal">EXCLUDE</code> Constraint</h3><p>
+   </p></div>
+
+### <code class="literal">EXCLUDE</code> Constraint { id="id-1.9.3.85.9.6" }
+
+<div class="pgContent"><p>
     Le type de contrainte <code class="literal">EXCLUDE</code> est une extension
     <span class="productname">PostgreSQL</span>.
-   </p></div><div class="refsect2" id="id-1.9.3.85.9.7"><h3>Contraintes de clé étrangère</h3><p>
+   </p></div>
+
+### Contraintes de clé étrangère { id="id-1.9.3.85.9.7" }
+
+<div class="pgContent"><p>
     La possibilité d'indiquer des listes de colonne dans les actions
     <code class="literal">SET DEFAULT</code> et <code class="literal">SET NULL</code> des clés
     étrangères est une extension <span class="productname">PostgreSQL</span>.
@@ -1490,14 +1545,22 @@ CREATE TABLE cities_partdef
     <span class="productname">PostgreSQL</span> étend la contrainte de clé étrangère
     en permettant de référencer les colonnes d'un index d'unicité au lieu des
     colonnes d'une clé primaire ou d'une contrainte d'unicité.
-   </p></div><div class="refsect2" id="id-1.9.3.85.9.8"><h3>Contrainte <code class="literal">NULL</code></h3><p>
+   </p></div>
+
+### Contrainte <code class="literal">NULL</code> { id="id-1.9.3.85.9.8" }
+
+<div class="pgContent"><p>
     La <span class="quote">« <span class="quote">contrainte</span> »</span> <code class="literal">NULL</code> (en fait, une
     non-contrainte) est une extension <span class="productname">PostgreSQL</span> au
     standard SQL, incluse pour des raisons de compatibilité avec d'autres
     systèmes de bases de données (et par symétrie avec la contrainte
     <code class="literal">NOT NULL</code>). Comme c'est la valeur par défaut de toute
     colonne, sa présence est un simple bruit.
-   </p></div><div class="refsect2" id="id-1.9.3.85.9.9"><h3>Nommage de contrainte</h3><p>
+   </p></div>
+
+### Nommage de contrainte { id="id-1.9.3.85.9.9" }
+
+<div class="pgContent"><p>
     Le standard SQL stipule que les contraintes de table et de domaine doivent
     avoir des noms uniques sur le schéma contenant la table ou le domaine.
     <span class="productname">PostgreSQL</span> est laxiste : il requiert
@@ -1513,20 +1576,32 @@ CREATE TABLE cities_partdef
     noms pour les contraintes <code class="literal">NOT NULL</code>, donc elles ne sont
     pas sujettes aux restrictions d'unicité. Ceci pourrait changer dans une
     prochaine version.
-   </p></div><div class="refsect2" id="id-1.9.3.85.9.10"><h3>Héritage</h3><p>
+   </p></div>
+
+### Héritage { id="id-1.9.3.85.9.10" }
+
+<div class="pgContent"><p>
     L'héritage multiple via la clause <code class="literal">INHERITS</code> est une
     extension du langage <span class="productname">PostgreSQL</span>. SQL:1999 et
     les versions ultérieures définissent un héritage simple en utilisant une
     syntaxe et des sémantiques différentes. L'héritage style SQL:1999 n'est pas
     encore supporté par <span class="productname">PostgreSQL</span>.
-   </p></div><div class="refsect2" id="id-1.9.3.85.9.11"><h3>Tables sans colonne</h3><p>
+   </p></div>
+
+### Tables sans colonne { id="id-1.9.3.85.9.11" }
+
+<div class="pgContent"><p>
     <span class="productname">PostgreSQL</span> autorise la création de tables sans
     colonne (par exemple, <code class="literal">CREATE TABLE foo();</code>). C'est une
     extension du standard SQL, qui ne le permet pas. Les tables sans colonne ne
     sont pas très utiles mais les interdire conduit à un comportement étrange de
     <code class="command">ALTER TABLE DROP COLUMN</code>. Il est donc plus sage
     d'ignorer simplement cette restriction.
-   </p></div><div class="refsect2" id="id-1.9.3.85.9.12"><h3>Colonnes d'identités multiples</h3><p>
+   </p></div>
+
+### Colonnes d'identités multiples { id="id-1.9.3.85.9.12" }
+
+<div class="pgContent"><p>
     <span class="productname">PostgreSQL</span> autorise une table à avoir plus d'une
     colonne d'identité.  le standard spécifie qu'une table peut avoir au plus
     une colonne d'identité.  Cette règle est assouplie principalement pour
@@ -1535,33 +1610,65 @@ CREATE TABLE cities_partdef
     supporte uniquement une seule clause de surcharge qui s'appliquent à la
     commande entière, et donc avoir de multiples colonnes d'identités avec des
     comportements différents n'est pas bien supporté.
-   </p></div><div class="refsect2" id="id-1.9.3.85.9.13"><h3>Generated Columns</h3><p>
+   </p></div>
+
+### Generated Columns { id="id-1.9.3.85.9.13" }
+
+<div class="pgContent"><p>
     L'option <code class="literal">STORED</code> n'est pas standard mais est également
     utilisée dans d'autres implémentations SQL. le standard SQL ne spécifie pas
     de clause de stockage pour les colonnes générées.
-   </p></div><div class="refsect2" id="id-1.9.3.85.9.14"><h3>Clause <code class="literal">LIKE</code></h3><p>
+   </p></div>
+
+### Clause <code class="literal">LIKE</code> { id="id-1.9.3.85.9.14" }
+
+<div class="pgContent"><p>
     Alors qu'une clause <code class="literal">LIKE</code> existe dans le standard SQL,
     beaucoup des options acceptées par <span class="productname">PostgreSQL</span>
     ne sont pas dans le standard, et certaines options du standard ne sont pas
     implémentées dans <span class="productname">PostgreSQL</span>.
-   </p></div><div class="refsect2" id="id-1.9.3.85.9.15"><h3>Clause <code class="literal">WITH</code></h3><p>
+   </p></div>
+
+### Clause <code class="literal">WITH</code> { id="id-1.9.3.85.9.15" }
+
+<div class="pgContent"><p>
     La clause <code class="literal">WITH</code> est une extension
     <span class="productname">PostgreSQL</span> ; les paramètres de stockage
     ne sont pas dans le standard.
-   </p></div><div class="refsect2" id="id-1.9.3.85.9.16"><h3>Tablespaces</h3><p>
+   </p></div>
+
+### Tablespaces { id="id-1.9.3.85.9.16" }
+
+<div class="pgContent"><p>
     Le concept <span class="productname">PostgreSQL</span> de tablespace n'est
     pas celui du standard. De ce fait, les clauses <code class="literal">TABLESPACE</code>
     et <code class="literal">USING INDEX TABLESPACE</code> sont des extensions.
-   </p></div><div class="refsect2" id="id-1.9.3.85.9.17"><h3>Tables typées</h3><p>
+   </p></div>
+
+### Tables typées { id="id-1.9.3.85.9.17" }
+
+<div class="pgContent"><p>
     Les tables typées implémentent un sous-ensemble du standard SQL. Suivant
     le standard, une table typée a des colonnes correspondant au type
     composite ainsi qu'une autre colonne qui est la <span class="quote">« <span class="quote">colonne
      auto-référente</span> »</span>. <span class="productname">PostgreSQL</span> ne supporte
     pas ces colonnes auto-référentes explicitement.
-   </p></div><div class="refsect2" id="id-1.9.3.85.9.18"><h3>Clause <code class="literal">PARTITION BY</code></h3><p>
+   </p></div>
+
+### Clause <code class="literal">PARTITION BY</code> { id="id-1.9.3.85.9.18" }
+
+<div class="pgContent"><p>
     La clause<code class="literal">PARTITION BY</code> est une extension
     <span class="productname">PostgreSQL</span> de la norme SQL.
-   </p></div><div class="refsect2" id="id-1.9.3.85.9.19"><h3>Clause <code class="literal">PARTITION OF</code></h3><p>
+   </p></div>
+
+### Clause <code class="literal">PARTITION OF</code> { id="id-1.9.3.85.9.19" }
+
+<div class="pgContent"><p>
     La clause <code class="literal">PARTITION OF</code> est une extension
     <span class="productname">PostgreSQL</span> de la norme SQL.
-   </p></div></div><div class="refsect1" id="id-1.9.3.85.10"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-altertable.html" title="ALTER TABLE"><span class="refentrytitle">ALTER TABLE</span></a>, <a class="xref" href="sql-droptable.html" title="DROP TABLE"><span class="refentrytitle">DROP TABLE</span></a>, <a class="xref" href="sql-createtableas.html" title="CREATE TABLE AS"><span class="refentrytitle">CREATE TABLE AS</span></a>, <a class="xref" href="sql-createtablespace.html" title="CREATE TABLESPACE"><span class="refentrytitle">CREATE TABLESPACE</span></a></span></div></div></div></body></html>
+   </p></div>
+
+## Voir aussi { id="id-1.9.3.85.10" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-altertable.html" title="ALTER TABLE"><span class="refentrytitle">ALTER TABLE</span></a>, <a class="xref" href="sql-droptable.html" title="DROP TABLE"><span class="refentrytitle">DROP TABLE</span></a>, <a class="xref" href="sql-createtableas.html" title="CREATE TABLE AS"><span class="refentrytitle">CREATE TABLE AS</span></a>, <a class="xref" href="sql-createtablespace.html" title="CREATE TABLESPACE"><span class="refentrytitle">CREATE TABLESPACE</span></a></span></div>

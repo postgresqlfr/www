@@ -1,8 +1,14 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>F.40. sepgsql -- module de sécurité SELinux pour le contrôle d'accès basé sur les labels</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="seg.html" title="F.39. seg -- un type de données pour les segments de ligne et pour les intervalles en virgule flottante" /><link rel="next" href="contrib-spi.html" title="F.41. spi -- exemples et fonctionnalités du Server Programming Interface" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">sepgsql  -- 
-   module de sécurité SELinux pour le contrôle d'accès basé sur les labels</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="seg.html" title="F.39. seg  --  un type de données pour les segments de ligne et pour&#10; les intervalles en virgule flottante">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="contrib-spi.html" title="F.41. spi  --  exemples et fonctionnalités du Server Programming Interface">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.39. seg  --  un type de données pour les segments de ligne et pour
- les intervalles en virgule flottante </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.41. spi  --  exemples et fonctionnalités du Server Programming Interface</td></tr></table></div><div class="sect1" id="SEPGSQL"><div class="titlepage"><div><div><h2 class="title" style="clear: both">F.40. sepgsql  -- 
-   module de sécurité SELinux pour le contrôle d'accès basé sur les labels <a href="#SEPGSQL" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="sepgsql.html#SEPGSQL-OVERVIEW">F.40.1. Aperçu</a></span></dt><dt><span class="sect2"><a href="sepgsql.html#SEPGSQL-INSTALLATION">F.40.2. Installation</a></span></dt><dt><span class="sect2"><a href="sepgsql.html#SEPGSQL-REGRESSION">F.40.3. Tests de régression</a></span></dt><dt><span class="sect2"><a href="sepgsql.html#SEPGSQL-PARAMETERS">F.40.4. Paramètres GUC</a></span></dt><dt><span class="sect2"><a href="sepgsql.html#SEPGSQL-FEATURES">F.40.5. Fonctionnalités</a></span></dt><dt><span class="sect2"><a href="sepgsql.html#SEPGSQL-FUNCTIONS">F.40.6. Fonctions Sepgsql</a></span></dt><dt><span class="sect2"><a href="sepgsql.html#SEPGSQL-LIMITATIONS">F.40.7. Limitations</a></span></dt><dt><span class="sect2"><a href="sepgsql.html#SEPGSQL-RESOURCES">F.40.8. Ressources externes</a></span></dt><dt><span class="sect2"><a href="sepgsql.html#SEPGSQL-AUTHOR">F.40.9. Auteur</a></span></dt></dl></div><a id="id-1.11.7.51.2" class="indexterm"></a><p>
+---
+title: "F.40. sepgsql -- module de sécurité SELinux pour le contrôle d'accès basé sur les labels"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">sepgsql  -- 
+   module de sécurité SELinux pour le contrôle d'accès basé sur les labels</span><div class="supported-versions">Supported Versions: <a href="../18/sepgsql.html">18</a> / <a href="../17/sepgsql.html">17</a> / <strong>16</strong> / <a href="../15/sepgsql.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="seg.html" title="F.39. seg  --  un type de données pour les segments de ligne et pour&#10; les intervalles en virgule flottante">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="contrib-spi.html" title="F.41. spi  --  exemples et fonctionnalités du Server Programming Interface">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.39. seg  --  un type de données pour les segments de ligne et pour
+ les intervalles en virgule flottante </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.41. spi  --  exemples et fonctionnalités du Server Programming Interface</td></tr></table></div></div>
+
+## F\.40\. sepgsql \-\- module de sécurité SELinux pour le contrôle d'accès basé sur les labels { id="SEPGSQL" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="sepgsql.html#SEPGSQL-OVERVIEW">F.40.1. Aperçu</a></span></dt><dt><span class="sect2"><a href="sepgsql.html#SEPGSQL-INSTALLATION">F.40.2. Installation</a></span></dt><dt><span class="sect2"><a href="sepgsql.html#SEPGSQL-REGRESSION">F.40.3. Tests de régression</a></span></dt><dt><span class="sect2"><a href="sepgsql.html#SEPGSQL-PARAMETERS">F.40.4. Paramètres GUC</a></span></dt><dt><span class="sect2"><a href="sepgsql.html#SEPGSQL-FEATURES">F.40.5. Fonctionnalités</a></span></dt><dt><span class="sect2"><a href="sepgsql.html#SEPGSQL-FUNCTIONS">F.40.6. Fonctions Sepgsql</a></span></dt><dt><span class="sect2"><a href="sepgsql.html#SEPGSQL-LIMITATIONS">F.40.7. Limitations</a></span></dt><dt><span class="sect2"><a href="sepgsql.html#SEPGSQL-RESOURCES">F.40.8. Ressources externes</a></span></dt><dt><span class="sect2"><a href="sepgsql.html#SEPGSQL-AUTHOR">F.40.9. Auteur</a></span></dt></dl></div><a id="id-1.11.7.51.2" class="indexterm"></a><p>
   <code class="filename">sepgsql</code> est un module chargeable ajoutant le
   support des contrôles d'accès par label basé sur la politique de
   sécurité de <span class="productname">SELinux</span>.
@@ -10,7 +16,11 @@
    L'implémentation actuelle a des limitations importantes et ne force pas
    le contrôle d'accès pour toutes les actions. Voir
    <a class="xref" href="sepgsql.html#SEPGSQL-LIMITATIONS" title="F.40.7. Limitations">Section F.40.7</a>.
-  </p></div><div class="sect2" id="SEPGSQL-OVERVIEW"><div class="titlepage"><div><div><h3 class="title">F.40.1. Aperçu <a href="#SEPGSQL-OVERVIEW" class="id_link">#</a></h3></div></div></div><p>
+  </p></div></div>
+
+### F\.40\.1\. Aperçu { id="SEPGSQL-OVERVIEW" }
+
+<div class="pgContent"><p>
    Ce module s'intègre avec <span class="productname">SELinux</span> pour
    fournir une couche de vérification de sécurité supplémentaire qui va
    au-delà de ce qui est déjà fourni par
@@ -40,7 +50,11 @@
    L'instruction <a class="link" href="sql-security-label.html" title="SECURITY LABEL"><code class="command">SECURITY
    LABEL</code></a> permet d'affecter
    un label de sécurité à un objet de la base de données.
-  </p></div><div class="sect2" id="SEPGSQL-INSTALLATION"><div class="titlepage"><div><div><h3 class="title">F.40.2. Installation <a href="#SEPGSQL-INSTALLATION" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### F\.40\.2\. Installation { id="SEPGSQL-INSTALLATION" }
+
+<div class="pgContent"><p>
    <code class="filename">sepgsql</code> peut seulement être utilisé sur
    <span class="productname">Linux</span> 2.6.28 ou ultérieur, avec
    <span class="productname">SELinux</span> activé. Il n'est pas disponible
@@ -113,7 +127,11 @@ $ export PGDATA=/path/to/data/directory
   </p><p>
    Si le processus d'installation se termine sans erreurs, vous pouvez
    commencer à lancer le serveur normalement.
-  </p></div><div class="sect2" id="SEPGSQL-REGRESSION"><div class="titlepage"><div><div><h3 class="title">F.40.3. Tests de régression <a href="#SEPGSQL-REGRESSION" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### F\.40\.3\. Tests de régression { id="SEPGSQL-REGRESSION" }
+
+<div class="pgContent"><p>
    Dû à la nature de <span class="productname">SELinux</span>, exécuter les
    tests de régression pour <code class="filename">sepgsql</code> nécessite
    quelques étapes de configuration supplémentaires, certaines se faisant en
@@ -184,7 +202,11 @@ $ sudo setsebool sepgsql_regression_test_mode off
    <code class="filename">sepgsql-regtest</code> :
   </p><pre class="screen">
 $ sudo semodule -r sepgsql-regtest
-  </pre></div><div class="sect2" id="SEPGSQL-PARAMETERS"><div class="titlepage"><div><div><h3 class="title">F.40.4. Paramètres GUC <a href="#SEPGSQL-PARAMETERS" class="id_link">#</a></h3></div></div></div><div class="variablelist"><dl class="variablelist"><dt id="GUC-SEPGSQL-PERMISSIVE"><span class="term"><code class="varname">sepgsql.permissive</code> (<code class="type">boolean</code>)</span> <a href="#GUC-SEPGSQL-PERMISSIVE" class="id_link">#</a></dt><dd><a id="id-1.11.7.51.8.2.1.2.1" class="indexterm"></a><p>
+  </pre></div>
+
+### F\.40\.4\. Paramètres GUC { id="SEPGSQL-PARAMETERS" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt id="GUC-SEPGSQL-PERMISSIVE"><span class="term"><code class="varname">sepgsql.permissive</code> (<code class="type">boolean</code>)</span> <a href="#GUC-SEPGSQL-PERMISSIVE" class="id_link">#</a></dt><dd><a id="id-1.11.7.51.8.2.1.2.1" class="indexterm"></a><p>
       Ce paramètre active <span class="productname">sepgsql</span> pour
       qu'il fonctionne en mode permissif, quelle que soit la configuration
       du système. La valeur par défaut est off.
@@ -208,7 +230,13 @@ $ sudo semodule -r sepgsql-regtest
      </p><p>
       Ce paramètre force l'activation de toutes les traces, quelle que soit
       la politique du système.
-     </p></dd></dl></div></div><div class="sect2" id="SEPGSQL-FEATURES"><div class="titlepage"><div><div><h3 class="title">F.40.5. Fonctionnalités <a href="#SEPGSQL-FEATURES" class="id_link">#</a></h3></div></div></div><div class="sect3" id="SEPGSQL-FEATURES-CONTROLLED-OBJ-CLASSES"><div class="titlepage"><div><div><h4 class="title">F.40.5.1. Classes d'objet contrôlé <a href="#SEPGSQL-FEATURES-CONTROLLED-OBJ-CLASSES" class="id_link">#</a></h4></div></div></div><p>
+     </p></dd></dl></div></div>
+
+### F\.40\.5\. Fonctionnalités { id="SEPGSQL-FEATURES" }
+
+#### F\.40\.5\.1\. Classes d'objet contrôlé { id="SEPGSQL-FEATURES-CONTROLLED-OBJ-CLASSES" }
+
+<div class="pgContent"><p>
     Le modèle de sécurité <span class="productname">SELinux</span> décrit toutes
     les règles de contrôle d'accès comme des relations entre une entité
     sujet (habituellement le client d'une base) et une entité objet
@@ -234,7 +262,11 @@ $ sudo semodule -r sepgsql-regtest
     la base de données ; pour les tables, séquences, vues et
     fonctions, il s'agit du schéma ; pour les colonnes, il s'agit
     de la table.
-   </p></div><div class="sect3" id="SEPGSQL-FEATURES-DML-PERMISSIONS"><div class="titlepage"><div><div><h4 class="title">F.40.5.2. Droits DML <a href="#SEPGSQL-FEATURES-DML-PERMISSIONS" class="id_link">#</a></h4></div></div></div><p>
+   </p></div>
+
+#### F\.40\.5\.2\. Droits DML { id="SEPGSQL-FEATURES-DML-PERMISSIONS" }
+
+<div class="pgContent"><p>
     Pour les tables, <code class="literal">db_table:select</code>, <code class="literal">db_table:insert</code>,
     <code class="literal">db_table:update</code> ou <code class="literal">db_table:delete</code>
     sont vérifiés pour toutes les tables cibles référencées, suivant l'ordre
@@ -304,7 +336,11 @@ UPDATE t1 SET x = 2, y = func1(y) WHERE z = 100;
     utilisant des commandes DML, et de référencer ou modifier les tables
     TOAST. Ces opérations sont interdites quand
     <code class="filename">sepgsql</code> est activé.
-   </p></div><div class="sect3" id="SEPGSQL-FEATURES-DDL-PERMISSIONS"><div class="titlepage"><div><div><h4 class="title">F.40.5.3. Droits DDL <a href="#SEPGSQL-FEATURES-DDL-PERMISSIONS" class="id_link">#</a></h4></div></div></div><p>
+   </p></div>
+
+#### F\.40\.5\.3\. Droits DDL { id="SEPGSQL-FEATURES-DDL-PERMISSIONS" }
+
+<div class="pgContent"><p>
     <span class="productname">SELinux</span> définit plusieurs droits pour contrôler
     les opérations standards pour chaque type d'objet : création,
     modification, suppression et changement du label de sécurité. De plus,
@@ -364,7 +400,11 @@ UPDATE t1 SET x = 2, y = func1(y) WHERE z = 100;
       <span class="productname">SELinux</span>, seul <code class="literal">setattr</code> peut
       être vérifié ici. Cela ne peut pas se faire actuellement à cause des
       restrictions de l'implémentation.)
-     </p></li></ul></div></div><div class="sect3" id="SEPGSQL-FEATURES-TRUSTED-PROCEDURES"><div class="titlepage"><div><div><h4 class="title">F.40.5.4. Procédures de confiance <a href="#SEPGSQL-FEATURES-TRUSTED-PROCEDURES" class="id_link">#</a></h4></div></div></div><p>
+     </p></li></ul></div></div>
+
+#### F\.40\.5\.4\. Procédures de confiance { id="SEPGSQL-FEATURES-TRUSTED-PROCEDURES" }
+
+<div class="pgContent"><p>
     Les procédures de confiance sont similaires aux fonctions dont la
     sécurité est définie à la création ou aux commandes set-uid.
     <span class="productname">SELinux</span> propose une fonctionnalité qui
@@ -411,7 +451,11 @@ postgres=# SELECT cid, cname, show_credit(cid) FROM customer;
     confiance comme <code class="literal">show_credit</code> lui permet d'afficher
     le numéro de carte de crédit des clients, avec quelques chiffres
     masqués.
-   </p></div><div class="sect3" id="SEPGSQL-FEATURES-DYNAMIC-DOMAIN-TRANSITIONS"><div class="titlepage"><div><div><h4 class="title">F.40.5.5. Transitions de domaine dynamique <a href="#SEPGSQL-FEATURES-DYNAMIC-DOMAIN-TRANSITIONS" class="id_link">#</a></h4></div></div></div><p>
+   </p></div>
+
+#### F\.40\.5\.5\. Transitions de domaine dynamique { id="SEPGSQL-FEATURES-DYNAMIC-DOMAIN-TRANSITIONS" }
+
+<div class="pgContent"><p>
     Il est possible d'utiliser la fonctionnalité de transition de domaine
     dynamique de SELinux pour basculer le label de sécurité du processus
     client, le domaine client, vers un nouveau contexte, s'il s'avère que
@@ -465,11 +509,19 @@ ERROR:  SELinux: security policy violation
     pour un traitement sécurisé, le stockage des autorisations (table,
     définition de procédure, ou autres) doit être protégé des accès non
     autorisés.
-   </p></div><div class="sect3" id="SEPGSQL-FEATURES-MISC"><div class="titlepage"><div><div><h4 class="title">F.40.5.6. Divers <a href="#SEPGSQL-FEATURES-MISC" class="id_link">#</a></h4></div></div></div><p>
+   </p></div>
+
+#### F\.40\.5\.6\. Divers { id="SEPGSQL-FEATURES-MISC" }
+
+<div class="pgContent"><p>
     Nous rejetons la commande <a class="link" href="sql-load.html" title="LOAD"><code class="command">LOAD</code></a>
     car tout module chargé pourrait facilement court-circuiter la politique de
     sécurité.
-   </p></div></div><div class="sect2" id="SEPGSQL-FUNCTIONS"><div class="titlepage"><div><div><h3 class="title">F.40.6. Fonctions Sepgsql <a href="#SEPGSQL-FUNCTIONS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### F\.40\.6\. Fonctions Sepgsql { id="SEPGSQL-FUNCTIONS" }
+
+<div class="pgContent"><p>
    <a class="xref" href="sepgsql.html#SEPGSQL-FUNCTIONS-TABLE" title="Tableau F.31. Fonctions Sepgsql">Tableau F.31</a> affiche la liste des fonctions
    disponibles.
   </p><div class="table" id="SEPGSQL-FUNCTIONS-TABLE"><p class="title"><strong>Tableau F.31. Fonctions Sepgsql</strong></p><div class="table-contents"><table class="table" summary="Fonctions Sepgsql" border="1"><colgroup><col /></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
@@ -515,7 +567,11 @@ ERROR:  SELinux: security policy violation
         l'intérieur de la base de données actuelle. L'argument peut être NULL
         ou le nom d'un specfile à utiliser comme alternative du fichier système
         par défaut.
-       </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="SEPGSQL-LIMITATIONS"><div class="titlepage"><div><div><h3 class="title">F.40.7. Limitations <a href="#SEPGSQL-LIMITATIONS" class="id_link">#</a></h3></div></div></div><div class="variablelist"><dl class="variablelist"><dt><span class="term">Droits DDL</span></dt><dd><p>
+       </p></td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### F\.40\.7\. Limitations { id="SEPGSQL-LIMITATIONS" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term">Droits DDL</span></dt><dd><p>
       À cause de restrictions d'implémentations, certaines opérations DDL
       ne vérifient pas les droits.
      </p></dd><dt><span class="term">Droits DCL</span></dt><dd><p>
@@ -534,7 +590,11 @@ ERROR:  SELinux: security policy violation
       ne pouvons pas accéder au contenu de ces objets. L'existence d'une
       table secrète ne peut pas être caché. Nous ne faisons que
       verrouiller l'accès à son contenu.
-     </p></dd></dl></div></div><div class="sect2" id="SEPGSQL-RESOURCES"><div class="titlepage"><div><div><h3 class="title">F.40.8. Ressources externes <a href="#SEPGSQL-RESOURCES" class="id_link">#</a></h3></div></div></div><div class="variablelist"><dl class="variablelist"><dt><span class="term"><a class="ulink" href="https://wiki.postgresql.org/wiki/SEPostgreSQL" target="_top">SE-PostgreSQL Introduction</a></span></dt><dd><p>
+     </p></dd></dl></div></div>
+
+### F\.40\.8\. Ressources externes { id="SEPGSQL-RESOURCES" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><a class="ulink" href="https://wiki.postgresql.org/wiki/SEPostgreSQL" target="_top">SE-PostgreSQL Introduction</a></span></dt><dd><p>
       Cette page wiki fournit un bref aperçu, le concept de la sécurité,
       l'architecture, l'administration et les fonctionnalités futures.
      </p></dd><dt><span class="term"><a class="ulink" href="https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/selinux_users_and_administrators_guide/index" target="_top">SELinux User's and Administrator's Guide</a></span></dt><dd><p>
@@ -546,6 +606,10 @@ ERROR:  SELinux: security policy violation
       Ce document répond aux questions fréquemment posées sur
       <span class="productname">SELinux</span>.
       Il cible principalement Fedora mais n'y est pas limité.
-     </p></dd></dl></div></div><div class="sect2" id="SEPGSQL-AUTHOR"><div class="titlepage"><div><div><h3 class="title">F.40.9. Auteur <a href="#SEPGSQL-AUTHOR" class="id_link">#</a></h3></div></div></div><p>
+     </p></dd></dl></div></div>
+
+### F\.40\.9\. Auteur { id="SEPGSQL-AUTHOR" }
+
+<div class="pgContent"><p>
    KaiGai Kohei <code class="email">&lt;<a class="email" href="mailto:kaigai@ak.jp.nec.com">kaigai@ak.jp.nec.com</a>&gt;</code>
-  </p></div></div></div></body></html>
+  </p></div>

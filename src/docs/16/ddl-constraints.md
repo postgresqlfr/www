@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>5.4. Contraintes</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="ddl-generated-columns.html" title="5.3. Colonnes générées" /><link rel="next" href="ddl-system-columns.html" title="5.5. Colonnes système" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="ddl.html">Définition des données</a></span> » <span class="breadcrumb-node">Contraintes</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ddl-generated-columns.html" title="5.3. Colonnes générées">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="ddl.html" title="Chapitre 5. Définition des données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="ddl-system-columns.html" title="5.5. Colonnes système">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">5.3. Colonnes générées </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 5.5. Colonnes système</td></tr></table></div><div class="sect1" id="DDL-CONSTRAINTS"><div class="titlepage"><div><div><h2 class="title" style="clear: both">5.4. Contraintes <a href="#DDL-CONSTRAINTS" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="ddl-constraints.html#DDL-CONSTRAINTS-CHECK-CONSTRAINTS">5.4.1. Contraintes de vérification</a></span></dt><dt><span class="sect2"><a href="ddl-constraints.html#DDL-CONSTRAINTS-NOT-NULL">5.4.2. Contraintes non NULL</a></span></dt><dt><span class="sect2"><a href="ddl-constraints.html#DDL-CONSTRAINTS-UNIQUE-CONSTRAINTS">5.4.3. Contraintes d'unicité</a></span></dt><dt><span class="sect2"><a href="ddl-constraints.html#DDL-CONSTRAINTS-PRIMARY-KEYS">5.4.4. Clés primaires</a></span></dt><dt><span class="sect2"><a href="ddl-constraints.html#DDL-CONSTRAINTS-FK">5.4.5. Clés étrangères</a></span></dt><dt><span class="sect2"><a href="ddl-constraints.html#DDL-CONSTRAINTS-EXCLUSION">5.4.6. Contraintes d'exclusion</a></span></dt></dl></div><a id="id-1.5.4.6.2" class="indexterm"></a><p>
+---
+title: "5.4. Contraintes"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="ddl.html">Définition des données</a></span> » <span class="breadcrumb-node">Contraintes</span><div class="supported-versions">Supported Versions: <a href="../18/ddl-constraints.html">18</a> / <a href="../17/ddl-constraints.html">17</a> / <strong>16</strong> / <a href="../15/ddl-constraints.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ddl-generated-columns.html" title="5.3. Colonnes générées">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="ddl.html" title="Chapitre 5. Définition des données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="ddl-system-columns.html" title="5.5. Colonnes système">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">5.3. Colonnes générées </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 5.5. Colonnes système</td></tr></table></div></div>
+
+## 5\.4\. Contraintes { id="DDL-CONSTRAINTS" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="ddl-constraints.html#DDL-CONSTRAINTS-CHECK-CONSTRAINTS">5.4.1. Contraintes de vérification</a></span></dt><dt><span class="sect2"><a href="ddl-constraints.html#DDL-CONSTRAINTS-NOT-NULL">5.4.2. Contraintes non NULL</a></span></dt><dt><span class="sect2"><a href="ddl-constraints.html#DDL-CONSTRAINTS-UNIQUE-CONSTRAINTS">5.4.3. Contraintes d'unicité</a></span></dt><dt><span class="sect2"><a href="ddl-constraints.html#DDL-CONSTRAINTS-PRIMARY-KEYS">5.4.4. Clés primaires</a></span></dt><dt><span class="sect2"><a href="ddl-constraints.html#DDL-CONSTRAINTS-FK">5.4.5. Clés étrangères</a></span></dt><dt><span class="sect2"><a href="ddl-constraints.html#DDL-CONSTRAINTS-EXCLUSION">5.4.6. Contraintes d'exclusion</a></span></dt></dl></div><a id="id-1.5.4.6.2" class="indexterm"></a><p>
    Les types de données sont un moyen de restreindre la nature des données qui
    peuvent être stockées dans une table. Pour beaucoup d'applications,
    toutefois, la contrainte fournie par ce biais est trop grossière. Par
@@ -17,7 +24,11 @@
    stocker des données dans une colonne en violation d'une contrainte, une
    erreur est levée. Cela s'applique même si la valeur vient de la définition
    de la valeur par défaut.
-  </p><div class="sect2" id="DDL-CONSTRAINTS-CHECK-CONSTRAINTS"><div class="titlepage"><div><div><h3 class="title">5.4.1. Contraintes de vérification <a href="#DDL-CONSTRAINTS-CHECK-CONSTRAINTS" class="id_link">#</a></h3></div></div></div><a id="id-1.5.4.6.5.2" class="indexterm"></a><a id="id-1.5.4.6.5.3" class="indexterm"></a><p>
+  </p></div>
+
+### 5\.4\.1\. Contraintes de vérification { id="DDL-CONSTRAINTS-CHECK-CONSTRAINTS" }
+
+<div class="pgContent"><a id="id-1.5.4.6.5.2" class="indexterm"></a><a id="id-1.5.4.6.5.3" class="indexterm"></a><p>
     La contrainte de vérification est la contrainte la plus générique qui
     soit. Elle permet d'indiquer que la valeur d'une colonne particulière
     doit satisfaire une expression booléenne (valeur de vérité). Par exemple,
@@ -170,7 +181,11 @@
      contrainte (avec <code class="command">ALTER TABLE</code>), d'ajuster la
      définition de la fonction et de ré-appliquer la contrainte, la
      revalidant ainsi sur toutes les lignes de la table.
-    </p></div></div><div class="sect2" id="DDL-CONSTRAINTS-NOT-NULL"><div class="titlepage"><div><div><h3 class="title">5.4.2. Contraintes non NULL <a href="#DDL-CONSTRAINTS-NOT-NULL" class="id_link">#</a></h3></div></div></div><a id="id-1.5.4.6.6.2" class="indexterm"></a><a id="id-1.5.4.6.6.3" class="indexterm"></a><p>
+    </p></div></div>
+
+### 5\.4\.2\. Contraintes non NULL { id="DDL-CONSTRAINTS-NOT-NULL" }
+
+<div class="pgContent"><a id="id-1.5.4.6.6.2" class="indexterm"></a><a id="id-1.5.4.6.6.3" class="indexterm"></a><p>
     Une contrainte NOT NULL indique simplement qu'une colonne ne peut pas
     prendre la valeur NULL. Par exemple :
 
@@ -223,7 +238,11 @@
    </p><div class="tip"><h3 class="title">Astuce</h3><p>
      Dans la plupart des bases de données, il est préférable que la majorité
      des colonnes soient marquées NOT NULL.
-    </p></div></div><div class="sect2" id="DDL-CONSTRAINTS-UNIQUE-CONSTRAINTS"><div class="titlepage"><div><div><h3 class="title">5.4.3. Contraintes d'unicité <a href="#DDL-CONSTRAINTS-UNIQUE-CONSTRAINTS" class="id_link">#</a></h3></div></div></div><a id="id-1.5.4.6.7.2" class="indexterm"></a><a id="id-1.5.4.6.7.3" class="indexterm"></a><p>
+    </p></div></div>
+
+### 5\.4\.3\. Contraintes d'unicité { id="DDL-CONSTRAINTS-UNIQUE-CONSTRAINTS" }
+
+<div class="pgContent"><a id="id-1.5.4.6.7.2" class="indexterm"></a><a id="id-1.5.4.6.7.3" class="indexterm"></a><p>
     Les contraintes d'unicité garantissent l'unicité des données contenues
     dans une colonne ou un groupe de colonnes par rapport à toutes les lignes
     de la table. La syntaxe est :
@@ -303,7 +322,11 @@ CREATE TABLE products (
     standard SQL, alors que d'autres implémentations ont un comportement
     différent. Donc faites attention quand vous développez des applications
     qui ont pour but d'être portables.
-   </p></div><div class="sect2" id="DDL-CONSTRAINTS-PRIMARY-KEYS"><div class="titlepage"><div><div><h3 class="title">5.4.4. Clés primaires <a href="#DDL-CONSTRAINTS-PRIMARY-KEYS" class="id_link">#</a></h3></div></div></div><a id="id-1.5.4.6.8.2" class="indexterm"></a><a id="id-1.5.4.6.8.3" class="indexterm"></a><p>
+   </p></div>
+
+### 5\.4\.4\. Clés primaires { id="DDL-CONSTRAINTS-PRIMARY-KEYS" }
+
+<div class="pgContent"><a id="id-1.5.4.6.8.2" class="indexterm"></a><a id="id-1.5.4.6.8.3" class="indexterm"></a><p>
     Une contrainte de type clé primaire indique qu'une colonne, ou un groupe
     de colonnes, peuvent être utilisés comme un identifiant unique de ligne
     pour cette table. Ceci nécessite que les valeurs soient à la fois uniques
@@ -353,7 +376,11 @@ CREATE TABLE products (
     façon unique. Le système de bases de données utilise une clé primaire de
     différentes façons. Par exemple, la clé primaire définit les colonnes
     cibles par défaut pour les clés étrangères référençant cette table.
-   </p></div><div class="sect2" id="DDL-CONSTRAINTS-FK"><div class="titlepage"><div><div><h3 class="title">5.4.5. Clés étrangères <a href="#DDL-CONSTRAINTS-FK" class="id_link">#</a></h3></div></div></div><a id="id-1.5.4.6.9.2" class="indexterm"></a><a id="id-1.5.4.6.9.3" class="indexterm"></a><a id="id-1.5.4.6.9.4" class="indexterm"></a><p>
+   </p></div>
+
+### 5\.4\.5\. Clés étrangères { id="DDL-CONSTRAINTS-FK" }
+
+<div class="pgContent"><a id="id-1.5.4.6.9.2" class="indexterm"></a><a id="id-1.5.4.6.9.3" class="indexterm"></a><a id="id-1.5.4.6.9.4" class="indexterm"></a><p>
 	Une contrainte de clé étrangère stipule que les valeurs d'une colonne (ou
     d'un groupe de colonnes) doivent correspondre aux valeurs qui apparaissent
     dans les lignes d'une autre table. On dit que cela maintient
@@ -611,7 +638,11 @@ CREATE TABLE posts (
     référence une contrainte d'unicité, des possibilités supplémentaires sont
     offertes concernant la correspondance des valeurs NULL. Celles-ci sont
     expliquées dans la documentation de référence de <a class="xref" href="sql-createtable.html" title="CREATE TABLE"><span class="refentrytitle">CREATE TABLE</span></a>.
-   </p></div><div class="sect2" id="DDL-CONSTRAINTS-EXCLUSION"><div class="titlepage"><div><div><h3 class="title">5.4.6. Contraintes d'exclusion <a href="#DDL-CONSTRAINTS-EXCLUSION" class="id_link">#</a></h3></div></div></div><a id="id-1.5.4.6.10.2" class="indexterm"></a><a id="id-1.5.4.6.10.3" class="indexterm"></a><p>
+   </p></div>
+
+### 5\.4\.6\. Contraintes d'exclusion { id="DDL-CONSTRAINTS-EXCLUSION" }
+
+<div class="pgContent"><a id="id-1.5.4.6.10.2" class="indexterm"></a><a id="id-1.5.4.6.10.3" class="indexterm"></a><p>
     Les contraintes d'exclusion vous assurent que si deux lignes sont
     comparées sur les colonnes ou expressions spécifiées en utilisant les
     opérateurs indiqués, au moins une de ces comparaisons d'opérateurs
@@ -627,4 +658,4 @@ CREATE TABLE posts (
    </p><p>
     L'ajout d'une contrainte d'exclusion créera automatiquement un index du
     type spécifié dans la déclaration de la contrainte.
-   </p></div></div></div></body></html>
+   </p></div>

@@ -1,12 +1,27 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>CLUSTER</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-close.html" title="CLOSE" /><link rel="next" href="sql-comment.html" title="COMMENT" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CLUSTER</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-close.html" title="CLOSE">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-comment.html" title="COMMENT">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CLOSE </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> COMMENT</td></tr></table></div><div class="refentry" id="SQL-CLUSTER"><div class="titlepage"></div><a id="id-1.9.3.51.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">CLUSTER</span></h2><p>CLUSTER — Réorganiser une table en fonction d'un index</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">CLUSTER [VERBOSE] <em class="replaceable"><code>nom_table</code></em> [ USING <em class="replaceable"><code>nom_index</code></em> ]
+---
+title: "CLUSTER"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CLUSTER</span><div class="supported-versions">Supported Versions: <a href="../18/sql-cluster.html">18</a> / <a href="../17/sql-cluster.html">17</a> / <strong>16</strong> / <a href="../15/sql-cluster.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-close.html" title="CLOSE">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-comment.html" title="COMMENT">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CLOSE </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> COMMENT</td></tr></table></div><a id="SQL-CLUSTER"></a><div class="titlepage"></div><a id="id-1.9.3.51.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">CLUSTER</span>
+
+<div class="pgContent"><p>CLUSTER — Réorganiser une table en fonction d'un index</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">CLUSTER [VERBOSE] <em class="replaceable"><code>nom_table</code></em> [ USING <em class="replaceable"><code>nom_index</code></em> ]
 CLUSTER ( <em class="replaceable"><code>option</code></em> [, ...] ) <em class="replaceable"><code>nom_table</code></em> [ USING <em class="replaceable"><code>nom_index</code></em> ]
 CLUSTER [VERBOSE]
 
 <span class="phrase">où <em class="replaceable"><code>option</code></em> peut faire partie de :</span>
 
     VERBOSE [ <em class="replaceable"><code>boolean</code></em> ]
-  </pre></div><div class="refsect1" id="id-1.9.3.51.5"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.51.5" }
+
+<div class="pgContent"><p>
    <code class="command">CLUSTER</code> réorganise (trie) la table <em class="replaceable"><code>nom_table</code></em> en fonction de l'index <em class="replaceable"><code>nom_index</code></em>. L'index doit avoir été
    préalablement défini sur <em class="replaceable"><code>nom_table</code></em>.
   </p><p>
@@ -42,7 +57,11 @@ CLUSTER [VERBOSE]
    EXCLUSIVE</code> est acquis. Cela empêche toute opération sur la table (à
    la fois en lecture et en écriture) pendant l'exécution de
    <code class="command">CLUSTER</code>.
-  </p></div><div class="refsect1" id="id-1.9.3.51.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom_table</code></em></span></dt><dd><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.51.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom_table</code></em></span></dt><dd><p>
       Le nom d'une table (éventuellement qualifié du nom du schéma).
      </p></dd><dt><span class="term"><em class="replaceable"><code>nom_index</code></em></span></dt><dd><p>
       Le nom d'un index.
@@ -55,7 +74,11 @@ CLUSTER [VERBOSE]
       <code class="literal">OFF</code> ou <code class="literal">0</code> pour la désactiver. La
       valeur <em class="replaceable"><code>boolean</code></em> peut aussi
       être omise, auquel cas <code class="literal">TRUE</code> est supposé.
-     </p></dd></dl></div></div><div class="refsect1" id="id-1.9.3.51.7"><h2>Notes</h2><p>
+     </p></dd></dl></div></div>
+
+## Notes { id="id-1.9.3.51.7" }
+
+<div class="pgContent"><p>
    Lorsque les lignes d'une table sont accédées aléatoirement et unitairement,
    l'ordre réel des données dans la table n'a que peu d'importance.  Toutefois,
    si certaines données sont plus accédées que d'autres, et qu'un index les
@@ -111,7 +134,11 @@ CLUSTER [VERBOSE]
    utilisant la partition de l'index partitionné indiqué. Dans ce cas, l'index
    ne peut pas être omis. <code class="command">CLUSTER</code> sur une table partitionnée
    ne peut pas être exécutée dans un bloc de transaction.
-  </p></div><div class="refsect1" id="id-1.9.3.51.8"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="id-1.9.3.51.8" }
+
+<div class="pgContent"><p>
    Réorganiser la table <code class="literal">employes</code> sur la base de son index
    <code class="literal">employes_ind</code> :
    </p><pre class="programlisting">CLUSTER employes ON employes_ind;
@@ -126,7 +153,11 @@ CLUSTER [VERBOSE]
    préalablement réorganisées :
    </p><pre class="programlisting">CLUSTER;
    </pre><p>
-  </p></div><div class="refsect1" id="id-1.9.3.51.9"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="id-1.9.3.51.9" }
+
+<div class="pgContent"><p>
    Il n'existe pas d'instruction <code class="command">CLUSTER</code> dans le standard
    SQL.
   </p><p>
@@ -136,4 +167,8 @@ CLUSTER <em class="replaceable"><code>nom_index</code></em> ON <em class="replac
    </pre><p>
    est aussi supportée pour la compatibilité avec les versions de
    <span class="productname">PostgreSQL</span> antérieures à la 8.3.
-  </p></div><div class="refsect1" id="id-1.9.3.51.10"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="app-clusterdb.html" title="clusterdb"><span class="refentrytitle"><span class="application">clusterdb</span></span></a>, <a class="xref" href="progress-reporting.html#CLUSTER-PROGRESS-REPORTING" title="28.4.2. Rapporter la progression de CLUSTER">Section 28.4.2</a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.51.10" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="app-clusterdb.html" title="clusterdb"><span class="refentrytitle"><span class="application">clusterdb</span></span></a>, <a class="xref" href="progress-reporting.html#CLUSTER-PROGRESS-REPORTING" title="28.4.2. Rapporter la progression de CLUSTER">Section 28.4.2</a></span></div>

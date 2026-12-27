@@ -1,10 +1,25 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>DELETE</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-declare.html" title="DECLARE" /><link rel="next" href="sql-discard.html" title="DISCARD" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">DELETE</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-declare.html" title="DECLARE">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-discard.html" title="DISCARD">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">DECLARE </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> DISCARD</td></tr></table></div><div class="refentry" id="SQL-DELETE"><div class="titlepage"></div><a id="id-1.9.3.100.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">DELETE</span></h2><p>DELETE — Supprimer des lignes d'une table</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">[ WITH [ RECURSIVE ] <em class="replaceable"><code>requête_with</code></em> [, ...] ]
+---
+title: "DELETE"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">DELETE</span><div class="supported-versions">Supported Versions: <a href="../18/sql-delete.html">18</a> / <a href="../17/sql-delete.html">17</a> / <strong>16</strong> / <a href="../15/sql-delete.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-declare.html" title="DECLARE">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-discard.html" title="DISCARD">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">DECLARE </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> DISCARD</td></tr></table></div><a id="SQL-DELETE"></a><div class="titlepage"></div><a id="id-1.9.3.100.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">DELETE</span>
+
+<div class="pgContent"><p>DELETE — Supprimer des lignes d'une table</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">[ WITH [ RECURSIVE ] <em class="replaceable"><code>requête_with</code></em> [, ...] ]
 DELETE FROM [ ONLY ] <em class="replaceable"><code>nom_table</code></em> [ * ] [ [ AS ] <em class="replaceable"><code>alias</code></em> ]
     [ USING <em class="replaceable"><code>element_from</code></em> ]
     [ WHERE <em class="replaceable"><code>condition</code></em> | WHERE CURRENT OF <em class="replaceable"><code>nom_curseur</code></em> ]
     [ RETURNING { * | <em class="replaceable"><code>expression_sortie</code></em> [ [ AS ] <em class="replaceable"><code>nom_sortie</code></em> ] } [, ...] ]
-  </pre></div><div class="refsect1" id="id-1.9.3.100.5"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.100.5" }
+
+<div class="pgContent"><p>
    <code class="command">DELETE</code> supprime de la table spécifiée les lignes qui satisfont la clause
    <code class="literal">WHERE</code>. Si la clause
    <code class="literal">WHERE</code> est absente, toutes les lignes de la table sont
@@ -31,7 +46,11 @@ DELETE FROM [ ONLY ] <em class="replaceable"><code>nom_table</code></em> [ * ] [
    pour en supprimer des lignes, et le droit <code class="literal">SELECT</code> sur toute
    table de la clause <code class="literal">USING</code> et sur toute table dont les valeurs sont lues
    dans la <em class="replaceable"><code>condition</code></em>.
-  </p></div><div class="refsect1" id="id-1.9.3.100.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>requête_with</code></em></span></dt><dd><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.100.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>requête_with</code></em></span></dt><dd><p>
       La clause <code class="literal">WITH</code> vous permet de spécifier une ou
       plusieurs sous-requêtes qui peuvent être référencées par nom dans la
       requête<code class="command">DELETE</code>. Voir <a class="xref" href="queries-with.html" title="7.8. Requêtes WITH (Common Table Expressions)">Section 7.8</a> et
@@ -81,7 +100,11 @@ DELETE FROM [ ONLY ] <em class="replaceable"><code>nom_table</code></em> [ * ] [
       Indiquez <code class="literal">*</code> pour que toutes les colonnes soient renvoyées.
      </p></dd><dt><span class="term"><em class="replaceable"><code>nom_sortie</code></em></span></dt><dd><p>
       Un nom à utiliser pour une colonne renvoyée.
-     </p></dd></dl></div></div><div class="refsect1" id="id-1.9.3.100.7"><h2>Sorties</h2><p>
+     </p></dd></dl></div></div>
+
+## Sorties { id="id-1.9.3.100.7" }
+
+<div class="pgContent"><p>
    En cas de succès, une commande <code class="command">DELETE</code> renvoie une information de
    la forme
    </p><pre class="screen">DELETE <em class="replaceable"><code>nombre</code></em>
@@ -99,7 +122,11 @@ DELETE FROM [ ONLY ] <em class="replaceable"><code>nom_table</code></em> [ * ] [
    instruction <code class="command">SELECT</code> contenant les colonnes et les valeurs
    définies dans la liste <code class="literal">RETURNING</code>, à partir de la liste
    des lignes supprimées par la commande.
-  </p></div><div class="refsect1" id="id-1.9.3.100.8"><h2>Notes</h2><p>
+  </p></div>
+
+## Notes { id="id-1.9.3.100.8" }
+
+<div class="pgContent"><p>
    <span class="productname">PostgreSQL</span> autorise les références à des colonnes
    d'autres tables dans la condition <code class="literal">WHERE</code> par la spécification des autres
    tables dans la clause <code class="literal">USING</code>. Par exemple, pour
@@ -117,7 +144,11 @@ DELETE FROM [ ONLY ] <em class="replaceable"><code>nom_table</code></em> [ * ] [
    </pre><p>
    Dans certains cas, la jointure est plus facile à écrire ou plus rapide à
    exécuter que la sous-sélection.
-  </p></div><div class="refsect1" id="id-1.9.3.100.9"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="id-1.9.3.100.9" }
+
+<div class="pgContent"><p>
    Supprimer tous les films qui ne sont pas des films musicaux :
    </p><pre class="programlisting">DELETE FROM films WHERE genre &lt;&gt; 'Comédie musicale';
    </pre><p>
@@ -136,10 +167,18 @@ DELETE FROM [ ONLY ] <em class="replaceable"><code>nom_table</code></em> [ * ] [
    </p><pre class="programlisting">
 DELETE FROM taches WHERE CURRENT OF c_taches;
    </pre><p>
-  </p></div><div class="refsect1" id="id-1.9.3.100.10"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="id-1.9.3.100.10" }
+
+<div class="pgContent"><p>
    Cette commande est conforme au standard SQL, à l'exception des clauses
    <code class="literal">USING</code> et <code class="literal">RETURNING</code>, qui sont
    des extensions de <span class="productname">PostgreSQL</span>, comme la
    possibilité d'utiliser la clause <code class="literal">WITH</code> avec
    <code class="command">DELETE</code>.
-  </p></div><div class="refsect1" id="id-1.9.3.100.11"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-truncate.html" title="TRUNCATE"><span class="refentrytitle">TRUNCATE</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.100.11" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-truncate.html" title="TRUNCATE"><span class="refentrytitle">TRUNCATE</span></a></span></div>

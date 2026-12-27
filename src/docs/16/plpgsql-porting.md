@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>43.13. Portage d'Oracle PL/SQL</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="plpgsql-development-tips.html" title="43.12. Astuces pour développer en PL/pgSQL" /><link rel="next" href="pltcl.html" title="Chapitre 44. PL/Tcl -- Langage de procédures Tcl" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="plpgsql.html"><span class="application">PL/pgSQL</span>  --  Langage de procédures <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Portage d'<span class="productname">Oracle</span> PL/SQL</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="plpgsql-development-tips.html" title="43.12. Astuces pour développer en PL/pgSQL">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="plpgsql.html" title="Chapitre 43. PL/pgSQL  --  Langage de procédures SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="pltcl.html" title="Chapitre 44. PL/Tcl  --  Langage de procédures Tcl">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">43.12. Astuces pour développer en <span class="application">PL/pgSQL</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Chapitre 44. PL/Tcl  --  Langage de procédures Tcl</td></tr></table></div><div class="sect1" id="PLPGSQL-PORTING"><div class="titlepage"><div><div><h2 class="title" style="clear: both">43.13. Portage d'<span class="productname">Oracle</span> PL/SQL <a href="#PLPGSQL-PORTING" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="plpgsql-porting.html#PLPGSQL-PORTING-EXAMPLES">43.13.1. Exemples de portages</a></span></dt><dt><span class="sect2"><a href="plpgsql-porting.html#PLPGSQL-PORTING-OTHER">43.13.2. Autres choses à surveiller</a></span></dt><dt><span class="sect2"><a href="plpgsql-porting.html#PLPGSQL-PORTING-APPENDIX">43.13.3. Annexe</a></span></dt></dl></div><a id="id-1.8.8.15.2" class="indexterm"></a><a id="id-1.8.8.15.3" class="indexterm"></a><p>
+---
+title: "43.13. Portage d'Oracle PL/SQL"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="plpgsql.html"><span class="application">PL/pgSQL</span>  --  Langage de procédures <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Portage d'<span class="productname">Oracle</span> PL/SQL</span><div class="supported-versions">Supported Versions: <a href="../18/plpgsql-porting.html">18</a> / <a href="../17/plpgsql-porting.html">17</a> / <strong>16</strong> / <a href="../15/plpgsql-porting.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="plpgsql-development-tips.html" title="43.12. Astuces pour développer en PL/pgSQL">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="plpgsql.html" title="Chapitre 43. PL/pgSQL  --  Langage de procédures SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="pltcl.html" title="Chapitre 44. PL/Tcl  --  Langage de procédures Tcl">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">43.12. Astuces pour développer en <span class="application">PL/pgSQL</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Chapitre 44. PL/Tcl  --  Langage de procédures Tcl</td></tr></table></div></div>
+
+## 43\.13\. Portage d'<span class="productname">Oracle</span> PL/SQL { id="PLPGSQL-PORTING" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="plpgsql-porting.html#PLPGSQL-PORTING-EXAMPLES">43.13.1. Exemples de portages</a></span></dt><dt><span class="sect2"><a href="plpgsql-porting.html#PLPGSQL-PORTING-OTHER">43.13.2. Autres choses à surveiller</a></span></dt><dt><span class="sect2"><a href="plpgsql-porting.html#PLPGSQL-PORTING-APPENDIX">43.13.3. Annexe</a></span></dt></dl></div><a id="id-1.8.8.15.2" class="indexterm"></a><a id="id-1.8.8.15.3" class="indexterm"></a><p>
   Cette section explicite les différences entre le <span class="application">PL/pgSQL</span>
   de <span class="productname">PostgreSQL</span> et le langage <span class="application">PL/SQL</span>
   d'Oracle, afin d'aider les développeurs qui portent des applications d'<span class="trademark">Oracle</span>® vers <span class="productname">PostgreSQL</span>.
@@ -62,7 +69,11 @@
      Il existe plusieurs différences de notation pour l'utilisation des
      variables curseurs.
     </p></li></ul></div><p>
- </p><div class="sect2" id="PLPGSQL-PORTING-EXAMPLES"><div class="titlepage"><div><div><h3 class="title">43.13.1. Exemples de portages <a href="#PLPGSQL-PORTING-EXAMPLES" class="id_link">#</a></h3></div></div></div><p>
+ </p></div>
+
+### 43\.13\.1\. Exemples de portages { id="PLPGSQL-PORTING-EXAMPLES" }
+
+<div class="pgContent"><p>
    L'<a class="xref" href="plpgsql-porting.html#PGSQL-PORTING-EX1" title="Exemple 43.9. Portage d'une fonction simple de PL/SQL vers PL/pgSQL">Exemple 43.9</a> montre comment porter une simple fonction
    de <span class="application">PL/SQL</span> vers <span class="application">PL/pgSQL</span>.
   </p><div class="example" id="PGSQL-PORTING-EX1"><p class="title"><strong>Exemple 43.9. Portage d'une fonction simple de <span class="application">PL/SQL</span> vers <span class="application">PL/pgSQL</span></strong></p><div class="example-contents"><p>
@@ -378,10 +389,18 @@ $$ LANGUAGE plpgsql;
        d'exceptions définis par l'utilisateur,
        bien que vous puissiez aussi ignorer les valeurs SQLSTATE choisies par l'utilisateur.
       </p></td></tr></table></div><p>
-   </p></div></div><br class="example-break" /></div><div class="sect2" id="PLPGSQL-PORTING-OTHER"><div class="titlepage"><div><div><h3 class="title">43.13.2. Autres choses à surveiller <a href="#PLPGSQL-PORTING-OTHER" class="id_link">#</a></h3></div></div></div><p>
+   </p></div></div><br class="example-break" /></div>
+
+### 43\.13\.2\. Autres choses à surveiller { id="PLPGSQL-PORTING-OTHER" }
+
+<div class="pgContent"><p>
    Cette section explique quelques autres choses à surveiller quand on effectue
    un portage de fonctions <span class="application">PL/SQL</span> Oracle vers PostgreSQL.
-  </p><div class="sect3" id="PLPGSQL-PORTING-EXCEPTIONS"><div class="titlepage"><div><div><h4 class="title">43.13.2.1. Annulation implicite après une exception <a href="#PLPGSQL-PORTING-EXCEPTIONS" class="id_link">#</a></h4></div></div></div><p>
+  </p></div>
+
+#### 43\.13\.2\.1\. Annulation implicite après une exception { id="PLPGSQL-PORTING-EXCEPTIONS" }
+
+<div class="pgContent"><p>
     Dans <span class="application">PL/pgSQL</span>, quand une exception est récupérée par une
     clause <code class="literal">EXCEPTION</code>, toutes les modifications de la base de
     données depuis le bloc <code class="literal">BEGIN</code> sont automatiquement annulées.
@@ -406,14 +425,22 @@ END;</pre><p>
       <code class="command">ROLLBACK TO</code>. Si vous avez une procédure qui utilise
       <code class="command">SAVEPOINT</code> et <code class="command">ROLLBACK TO</code> d'une façon différente,
       alors un peu de réflexion supplémentaire sera nécessaire.
-     </p></div><div class="sect3" id="PLPGSQL-PORTING-OTHER-EXECUTE"><div class="titlepage"><div><div><h4 class="title">43.13.2.2. <code class="command">EXECUTE</code> <a href="#PLPGSQL-PORTING-OTHER-EXECUTE" class="id_link">#</a></h4></div></div></div><p>
+     </p></div>
+
+#### 43\.13\.2\.2\. <code class="command">EXECUTE</code> { id="PLPGSQL-PORTING-OTHER-EXECUTE" }
+
+<div class="pgContent"><p>
      La version <span class="application">PL/pgSQL</span> d'<code class="command">EXECUTE</code> fonctionne de façon
      similaire à la version <span class="application">PL/SQL</span> mais vous devez vous rappeler
      d'utiliser <code class="function">quote_literal</code> et
      <code class="function">quote_ident</code> comme décrit dans la <a class="xref" href="plpgsql-statements.html#PLPGSQL-STATEMENTS-EXECUTING-DYN" title="43.5.4. Exécuter des commandes dynamiques">Section 43.5.4</a>.  Les constructions de type
      <code class="literal">EXECUTE 'SELECT * FROM $1';</code> ne fonctionneront pas de
      façon fiable à moins d'utiliser ces fonctions.
-    </p></div><div class="sect3" id="PLPGSQL-PORTING-OPTIMIZATION"><div class="titlepage"><div><div><h4 class="title">43.13.2.3. Optimisation des fonctions <span class="application">PL/pgSQL</span> <a href="#PLPGSQL-PORTING-OPTIMIZATION" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 43\.13\.2\.3\. Optimisation des fonctions <span class="application">PL/pgSQL</span> { id="PLPGSQL-PORTING-OPTIMIZATION" }
+
+<div class="pgContent"><p>
      <span class="productname">PostgreSQL</span> vous donne deux modificateurs de création de
      fonctions pour optimiser l'exécution : la <span class="quote">« <span class="quote">volatilité</span> »</span>
      (la fonction renvoie toujours le même
@@ -428,7 +455,11 @@ END;</pre><p>
 ...
 $$ LANGUAGE plpgsql STRICT IMMUTABLE;
     </pre><p>
-   </p></div></div><div class="sect2" id="PLPGSQL-PORTING-APPENDIX"><div class="titlepage"><div><div><h3 class="title">43.13.3. Annexe <a href="#PLPGSQL-PORTING-APPENDIX" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 43\.13\.3\. Annexe { id="PLPGSQL-PORTING-APPENDIX" }
+
+<div class="pgContent"><p>
    Cette section contient le code d'un ensemble de fonctions <code class="function">instr</code>
    compatible Oracle que vous pouvez utiliser pour simplifier vos efforts de portage.
   </p><a id="id-1.8.8.15.8.3" class="indexterm"></a><a id="id-1.8.8.15.8.4" class="indexterm"></a><pre class="programlisting">
@@ -546,4 +577,4 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql STRICT IMMUTABLE;
 
-  </pre></div></div></div></body></html>
+  </pre></div>

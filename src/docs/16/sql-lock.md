@@ -1,10 +1,25 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>LOCK</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-load.html" title="LOAD" /><link rel="next" href="sql-merge.html" title="MERGE" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">LOCK</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-load.html" title="LOAD">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-merge.html" title="MERGE">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">LOAD </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> MERGE</td></tr></table></div><div class="refentry" id="SQL-LOCK"><div class="titlepage"></div><a id="id-1.9.3.155.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">LOCK</span></h2><p>LOCK — verrouiller une table</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">LOCK [ TABLE ] [ ONLY ] <em class="replaceable"><code>nom</code></em> [ * ] [, ...] [ IN <em class="replaceable"><code>mode_verrou</code></em> MODE ] [ NOWAIT ]
+---
+title: "LOCK"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">LOCK</span><div class="supported-versions">Supported Versions: <a href="../18/sql-lock.html">18</a> / <a href="../17/sql-lock.html">17</a> / <strong>16</strong> / <a href="../15/sql-lock.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-load.html" title="LOAD">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-merge.html" title="MERGE">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">LOAD </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> MERGE</td></tr></table></div><a id="SQL-LOCK"></a><div class="titlepage"></div><a id="id-1.9.3.155.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">LOCK</span>
+
+<div class="pgContent"><p>LOCK — verrouiller une table</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">LOCK [ TABLE ] [ ONLY ] <em class="replaceable"><code>nom</code></em> [ * ] [, ...] [ IN <em class="replaceable"><code>mode_verrou</code></em> MODE ] [ NOWAIT ]
 
 <span class="phrase">où <em class="replaceable"><code>mode_verrou</code></em> peut être :</span>
 
     ACCESS SHARE | ROW SHARE | ROW EXCLUSIVE | SHARE UPDATE EXCLUSIVE | SHARE | SHARE ROW EXCLUSIVE | EXCLUSIVE | ACCESS EXCLUSIVE
-  </pre></div><div class="refsect1" id="id-1.9.3.155.5"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.155.5" }
+
+<div class="pgContent"><p>
    <code class="command">LOCK TABLE</code> prend un verrou de niveau table, attendant
    si nécessaire que tout verrou conflictuel soit relâché. Si
    <code class="literal">NOWAIT</code> est spécifié, <code class="command">LOCK TABLE</code>
@@ -69,7 +84,11 @@
   </p><p>
    Plus d'informations sur les modes de verrou et les stratégies de verrouillage
    sont disponibles dans <a class="xref" href="explicit-locking.html" title="13.3. Verrouillage explicite">Section 13.3</a>.
-  </p></div><div class="refsect1" id="id-1.9.3.155.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.155.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
       Le nom d'une table à verrouiller (éventuellement qualifié du nom du
       schéma). Si <code class="literal">ONLY</code> est précisé avant le nom de la table,
       seule cette table est verrouillée. Dans le cas contraire, la table et
@@ -90,7 +109,11 @@
       <code class="command">LOCK TABLE</code> n'attend pas que les verrous
       conflictuels soient relâchés : si le verrou indiqué ne peut être
       acquis immédiatement sans attente, la transaction est annulée.
-     </p></dd></dl></div></div><div class="refsect1" id="id-1.9.3.155.7"><h2>Notes</h2><p>
+     </p></dd></dl></div></div>
+
+## Notes { id="id-1.9.3.155.7" }
+
+<div class="pgContent"><p>
    Pour verrouiller une table, l'utilisateur doit avoir le bon droit pour
    le <em class="replaceable"><code>mode_verrou</code></em> indiqué
    ou être le propriétaire de la table ou encore être un superutilisateur.
@@ -133,7 +156,11 @@
    <a class="xref" href="explicit-locking.html#LOCKING-ROWS" title="13.3.2. Verrous au niveau ligne">Section 13.3.2</a> et
    <a class="xref" href="sql-select.html#SQL-FOR-UPDATE-SHARE" title="Clause de verrouillage">Clause de verrouillage</a>
    dans la documentation de référence de <a class="xref" href="sql-select.html" title="SELECT"><span class="refentrytitle">SELECT</span></a>.
-  </p></div><div class="refsect1" id="id-1.9.3.155.8"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="id-1.9.3.155.8" }
+
+<div class="pgContent"><p>
    Obtenir un verrou <code class="literal">SHARE</code> sur une table avec clé primaire avant
    de réaliser des insertions dans une table disposant de la clé
    étrangère :
@@ -158,7 +185,11 @@ DELETE FROM commentaires_films WHERE id IN
 DELETE FROM films WHERE score &lt; 5;
 COMMIT WORK;
    </pre><p>
-  </p></div><div class="refsect1" id="id-1.9.3.155.9"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="id-1.9.3.155.9" }
+
+<div class="pgContent"><p>
    <code class="command">LOCK TABLE</code> n'existe pas dans le standard SQL. À la
    place, il utilise <code class="command">SET TRANSACTION</code> pour spécifier les niveaux
    de concurrence entre transactions. <span class="productname">PostgreSQL</span> en
@@ -170,4 +201,4 @@ COMMIT WORK;
    les modes de verrou <span class="productname">PostgreSQL</span> et la syntaxe
    <code class="command">LOCK TABLE</code> sont compatibles avec ceux présents dans
    <span class="productname">Oracle</span>.
-  </p></div></div></div></body></html>
+  </p></div>

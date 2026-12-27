@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>19.9. Connexions TCP/IP sécurisées avec SSL</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="encryption-options.html" title="19.8. Options de chiffrement" /><link rel="next" href="gssapi-enc.html" title="19.10. Connexions TCP/IP sécurisées avec le chiffrage GSSAPI" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="runtime.html">Configuration du serveur et mise en place</a></span> » <span class="breadcrumb-node">Connexions TCP/IP sécurisées avec SSL</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="encryption-options.html" title="19.8. Options de chiffrement">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="runtime.html" title="Chapitre 19. Configuration du serveur et mise en place">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="gssapi-enc.html" title="19.10. Connexions TCP/IP sécurisées avec le chiffrage GSSAPI">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">19.8. Options de chiffrement </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 19.10. Connexions TCP/IP sécurisées avec le chiffrage GSSAPI</td></tr></table></div><div class="sect1" id="SSL-TCP"><div class="titlepage"><div><div><h2 class="title" style="clear: both">19.9. Connexions TCP/IP sécurisées avec SSL <a href="#SSL-TCP" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="ssl-tcp.html#SSL-SETUP">19.9.1. Configuration basique</a></span></dt><dt><span class="sect2"><a href="ssl-tcp.html#SSL-OPENSSL-CONFIG">19.9.2. Configuration d'OpenSSL</a></span></dt><dt><span class="sect2"><a href="ssl-tcp.html#SSL-CLIENT-CERTIFICATES">19.9.3. Utiliser des certificats clients</a></span></dt><dt><span class="sect2"><a href="ssl-tcp.html#SSL-SERVER-FILES">19.9.4. Utilisation des fichiers serveur SSL</a></span></dt><dt><span class="sect2"><a href="ssl-tcp.html#SSL-CERTIFICATE-CREATION">19.9.5. Créer des certificats</a></span></dt></dl></div><a id="id-1.6.6.12.2" class="indexterm"></a><p>
+---
+title: "19.9. Connexions TCP/IP sécurisées avec SSL"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="runtime.html">Configuration du serveur et mise en place</a></span> » <span class="breadcrumb-node">Connexions TCP/IP sécurisées avec SSL</span><div class="supported-versions">Supported Versions: <a href="../18/ssl-tcp.html">18</a> / <a href="../17/ssl-tcp.html">17</a> / <strong>16</strong> / <a href="../15/ssl-tcp.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="encryption-options.html" title="19.8. Options de chiffrement">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="runtime.html" title="Chapitre 19. Configuration du serveur et mise en place">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="gssapi-enc.html" title="19.10. Connexions TCP/IP sécurisées avec le chiffrage GSSAPI">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">19.8. Options de chiffrement </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 19.10. Connexions TCP/IP sécurisées avec le chiffrage GSSAPI</td></tr></table></div></div>
+
+## 19\.9\. Connexions TCP/IP sécurisées avec SSL { id="SSL-TCP" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="ssl-tcp.html#SSL-SETUP">19.9.1. Configuration basique</a></span></dt><dt><span class="sect2"><a href="ssl-tcp.html#SSL-OPENSSL-CONFIG">19.9.2. Configuration d'OpenSSL</a></span></dt><dt><span class="sect2"><a href="ssl-tcp.html#SSL-CLIENT-CERTIFICATES">19.9.3. Utiliser des certificats clients</a></span></dt><dt><span class="sect2"><a href="ssl-tcp.html#SSL-SERVER-FILES">19.9.4. Utilisation des fichiers serveur SSL</a></span></dt><dt><span class="sect2"><a href="ssl-tcp.html#SSL-CERTIFICATE-CREATION">19.9.5. Créer des certificats</a></span></dt></dl></div><a id="id-1.6.6.12.2" class="indexterm"></a><p>
 <span class="productname">PostgreSQL</span> dispose d'un support natif pour l'utilisation de
 connexions <acronym class="acronym">SSL</acronym> et le chiffrage des communications
 client/serveur pour améliorer la sécurité améliorée.
@@ -17,7 +24,11 @@ construction de <span class="productname">PostgreSQL</span> (voir le <a class="x
    <acronym class="acronym">SSL</acronym> ne sont plus acceptées.  <acronym class="acronym">SSL</acronym> est
    utilisé de façon interchangeable avec <acronym class="acronym">TLS</acronym> dans
    <span class="productname">PostgreSQL</span>.
-  </p><div class="sect2" id="SSL-SETUP"><div class="titlepage"><div><div><h3 class="title">19.9.1. Configuration basique <a href="#SSL-SETUP" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 19\.9\.1\. Configuration basique { id="SSL-SETUP" }
+
+<div class="pgContent"><p>
 Avec <acronym class="acronym">SSL</acronym> intégré à la compilation, le serveur
 <span class="productname">PostgreSQL</span> peut être démarré avec
 le support des connexions chiffrées utilisant les protocoles
@@ -77,7 +88,11 @@ certificats intermédiaires.
 Il n'est pas nécessaire d'ajouter le certificat racine dans le fichier
 <code class="filename">server.crt</code>. À la place, les clients doivent avoir le
 certificat racine de la chaîne de certificats du serveur.
-</p></div><div class="sect2" id="SSL-OPENSSL-CONFIG"><div class="titlepage"><div><div><h3 class="title">19.9.2. Configuration d'OpenSSL <a href="#SSL-OPENSSL-CONFIG" class="id_link">#</a></h3></div></div></div><p>
+</p></div>
+
+### 19\.9\.2\. Configuration d'OpenSSL { id="SSL-OPENSSL-CONFIG" }
+
+<div class="pgContent"><p>
 <span class="productname">PostgreSQL</span> lit le fichier de configuration
 <span class="productname">OpenSSL</span> du système. Par défaut, ce fichier
 est nommé <code class="filename">openssl.cnf</code> et est situé dans le
@@ -100,7 +115,11 @@ en utilisant les chiffrements <code class="literal">NULL-SHA</code> ou
 du milieu » (<span class="foreignphrase"><em class="foreignphrase">man-in-the-middle</em></span>)
 pourrait lire et transmettre des communications entre client et serveur.
 Pour ces raisons, les chiffrements NULL ne sont pas recommandés.
-</p></div></div><div class="sect2" id="SSL-CLIENT-CERTIFICATES"><div class="titlepage"><div><div><h3 class="title">19.9.3. Utiliser des certificats clients <a href="#SSL-CLIENT-CERTIFICATES" class="id_link">#</a></h3></div></div></div><p>
+</p></div></div>
+
+### 19\.9\.3\. Utiliser des certificats clients { id="SSL-CLIENT-CERTIFICATES" }
+
+<div class="pgContent"><p>
 Pour réclamer au client de fournir un certificat de confiance, placez les
 certificats des autorités certificats racines (<acronym class="acronym">CA</acronym>) dont
 vous avez confiance dans un fichier du répertoire des données, configurez le
@@ -163,7 +182,11 @@ La première option ne garantit que la validité du certificat,
 alors que la seconde vérifie aussi que le
 <code class="literal">cn</code> (<span class="foreignphrase"><em class="foreignphrase">Common Name</em></span>)
 correspond au nom d'utilisateur ou au mappage applicable.
-</p></div><div class="sect2" id="SSL-SERVER-FILES"><div class="titlepage"><div><div><h3 class="title">19.9.4. Utilisation des fichiers serveur SSL <a href="#SSL-SERVER-FILES" class="id_link">#</a></h3></div></div></div><p>
+</p></div>
+
+### 19\.9\.4\. Utilisation des fichiers serveur SSL { id="SSL-SERVER-FILES" }
+
+<div class="pgContent"><p>
 <a class="xref" href="ssl-tcp.html#SSL-FILE-USAGE" title="Tableau 19.2. Utilisation des fichiers serveur SSL">Tableau 19.2</a> résume les fichiers qui ont un lien
 avec la configuration de SSL sur le serveur. (Les noms de fichiers
 indiqués sont les noms par défaut. Les noms configurés
@@ -186,7 +209,11 @@ systèmes <span class="systemitem">Windows</span>, si une erreur est
 détectée dans ces fichiers au démarrage d'un processus backend, celui-ci ne
 pourra établir une connexion SSL. Dans tous les cas, l'erreur sera rapportée
 dans les journaux du serveur.
-</p></div><div class="sect2" id="SSL-CERTIFICATE-CREATION"><div class="titlepage"><div><div><h3 class="title">19.9.5. Créer des certificats <a href="#SSL-CERTIFICATE-CREATION" class="id_link">#</a></h3></div></div></div><p>
+</p></div>
+
+### 19\.9\.5\. Créer des certificats { id="SSL-CERTIFICATE-CREATION" }
+
+<div class="pgContent"><p>
 Pour créer un certificat simple auto-signé pour le serveur, valide pour 365
 jours, utilisez la commande <span class="productname">OpenSSL</span> suivante, en
 remplaçant <em class="replaceable"><code>dbhost.yourdomain.com</code></em> avec le nom d'hôte
@@ -280,4 +307,4 @@ une chaîne de certificats liés au certificat racine de confiance.
 <code class="filename">root.key</code> et <code class="filename">intermediate.key</code> doivent
 être stockées hors ligne pour être utilisé dans la création des certificats
 futurs.
-</p></div></div></div></body></html>
+</p></div>

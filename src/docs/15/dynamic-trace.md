@@ -1,0 +1,364 @@
+---
+title: "28.5. Traces dynamiques"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 15.19</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="monitoring.html">Superviser l'activité de la base de données</a></span> » <span class="breadcrumb-node">Traces dynamiques</span><div class="supported-versions">Supported Versions: <a href="../18/dynamic-trace.html">18</a> / <a href="../17/dynamic-trace.html">17</a> / <a href="../16/dynamic-trace.html">16</a> / <strong>15</strong></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="progress-reporting.html" title="28.4. Rapporter la progression">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="monitoring.html" title="Chapitre 28. Superviser l'activité de la base de données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="diskusage.html" title="Chapitre 29. Surveiller l'utilisation des disques">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">28.4. Rapporter la progression </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 15.19">Sommaire</a></td><td width="40%" align="right" valign="top"> Chapitre 29. Surveiller l'utilisation des disques</td></tr></table></div></div>
+
+## 28\.5\. Traces dynamiques { id="DYNAMIC-TRACE" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="dynamic-trace.html#COMPILING-FOR-TRACE">28.5.1. Compiler en activant les traces dynamiques</a></span></dt><dt><span class="sect2"><a href="dynamic-trace.html#TRACE-POINTS">28.5.2. Sondes disponibles</a></span></dt><dt><span class="sect2"><a href="dynamic-trace.html#USING-TRACE-POINTS">28.5.3. Utiliser les sondes</a></span></dt><dt><span class="sect2"><a href="dynamic-trace.html#DEFINING-TRACE-POINTS">28.5.4. Définir de nouvelles sondes</a></span></dt></dl></div><a id="id-1.6.15.10.2" class="indexterm"></a><p>
+   <span class="productname">PostgreSQL</span> fournit un support pour les traces
+   dynamiques du serveur de bases de données. Ceci permet l'appel à un outil
+   externe à certains points du code pour tracer son exécution.
+  </p><p>
+   Un certain nombre de sondes et de points de traçage sont déjà insérés dans
+   le code source. Ces sondes ont pour but d'être utilisées par des développeurs
+   et des administrateurs de base de données. Par défaut, les sondes ne sont pas
+   compilées dans <span class="productname">PostgreSQL</span> ; l'utilisateur a
+   besoin de préciser explicitement au script configure de rendre disponible
+   les sondes.
+  </p><p>
+   Actuellement, l'outil <a class="ulink" href="https://en.wikipedia.org/wiki/DTrace" target="_top">DTrace</a> est supporté. Il
+   est disponible sur Solaris, macOS, FreeBSD, NetBSD et Oracle Linux. Le
+   projet <a class="ulink" href="https://sourceware.org/systemtap/" target="_top">SystemTap</a>
+   fournit un équivalent DTrace et peut aussi être utilisé. Le support
+   d'autres outils de traces dynamiques est possible théoriquement en modifiant
+   les définitions des macros dans
+   <code class="filename">src/include/utils/probes.h</code>.
+  </p></div>
+
+### 28\.5\.1\. Compiler en activant les traces dynamiques { id="COMPILING-FOR-TRACE" }
+
+<div class="pgContent"><p>
+    Par défaut, les sondes ne sont pas disponibles, donc vous aurez besoin d'indiquer
+    explicitement au script configure de les activer dans
+    <span class="productname">PostgreSQL</span>. Pour inclure le support de DTrace,
+    ajoutez <code class="option">--enable-dtrace</code> aux options de configure. Lire
+    <a class="xref" href="install-procedure.html" title="17.4. Procédure d'installation">Section 17.4</a> pour plus d'informations.
+   </p></div>
+
+### 28\.5\.2\. Sondes disponibles { id="TRACE-POINTS" }
+
+<div class="pgContent"><p>
+    Un certain nombre de sondes standards sont fournies dans le code source,
+    comme indiqué dans <a class="xref" href="dynamic-trace.html#DTRACE-PROBE-POINT-TABLE" title="Tableau 28.47. Sondes disponibles pour DTrace">Tableau 28.47</a>. <a class="xref" href="dynamic-trace.html#TYPEDEFS-TABLE" title="Tableau 28.48. Types définis utilisés comme paramètres de sonde">Tableau 28.48</a> précise les types utilisés dans les sondes.
+    D'autres peuvent être ajoutées pour améliorer la surveillance de
+    <span class="productname">PostgreSQL</span>.
+   </p><div class="table" id="DTRACE-PROBE-POINT-TABLE"><p class="title"><strong>Tableau 28.47. Sondes disponibles pour DTrace</strong></p><div class="table-contents"><table class="table" summary="Sondes disponibles pour DTrace" border="1"><colgroup><col /><col /><col /></colgroup><thead><tr><th>Nom</th><th>Paramètres</th><th>Aperçu</th></tr></thead><tbody><tr><td><code class="literal">transaction-start</code></td><td><code class="literal">(LocalTransactionId)</code></td><td>Sonde qui se déclenche au lancement d'une nouvelle transaction.
+        arg0 est l'identifiant de transaction</td></tr><tr><td><code class="literal">transaction-commit</code></td><td><code class="literal">(LocalTransactionId)</code></td><td>Sonde qui se déclenche quand une transaction se termine avec succès.
+        arg0 est l'identifiant de transaction</td></tr><tr><td><code class="literal">transaction-abort</code></td><td><code class="literal">(LocalTransactionId)</code></td><td>Sonde qui se déclenche quand une transaction échoue.
+        arg0 est l'identifiant de transaction</td></tr><tr><td><code class="literal">query-start</code></td><td><code class="literal">(const char *)</code></td><td>Sonde qui se déclenche lorsque le traitement d'une requête commence.
+        arg0 est la requête</td></tr><tr><td><code class="literal">query-done</code></td><td><code class="literal">(const char *)</code></td><td>Sonde qui se déclenche lorsque le traitement d'une requête se termine.
+        arg0 est la requête</td></tr><tr><td><code class="literal">query-parse-start</code></td><td><code class="literal">(const char *)</code></td><td>Sonde qui se déclenche lorsque l'analyse d'une requête commence.
+        arg0 est la requête</td></tr><tr><td><code class="literal">query-parse-done</code></td><td><code class="literal">(const char *)</code></td><td>Sonde qui se déclenche lorsque l'analyse d'une requête se termine.
+        arg0 est la requête</td></tr><tr><td><code class="literal">query-rewrite-start</code></td><td><code class="literal">(const char *)</code></td><td>Sonde qui se déclenche lorsque la ré-écriture d'une requête commence.
+        arg0 est la requête</td></tr><tr><td><code class="literal">query-rewrite-done</code></td><td><code class="literal">(const char *)</code></td><td>Sonde qui se déclenche lorsque la ré-écriture d'une requête se termine.
+        arg0 est la requête</td></tr><tr><td><code class="literal">query-plan-start</code></td><td><code class="literal">()</code></td><td>Sonde qui se déclenche lorsque la planification d'une requête commence</td></tr><tr><td><code class="literal">query-plan-done</code></td><td><code class="literal">()</code></td><td>Sonde qui se déclenche lorsque la planification d'une requête se termine</td></tr><tr><td><code class="literal">query-execute-start</code></td><td><code class="literal">()</code></td><td>Sonde qui se déclenche lorsque l'exécution d'une requête commence</td></tr><tr><td><code class="literal">query-execute-done</code></td><td><code class="literal">()</code></td><td>Sonde qui se déclenche lorsque l'exécution d'une requête se termine</td></tr><tr><td><code class="literal">statement-status</code></td><td><code class="literal">(const char *)</code></td><td>Sonde qui se déclenche à chaque fois que le processus serveur met à
+        jour son statut dans
+        <code class="structname">pg_stat_activity</code>.<code class="structfield">status</code>.
+        arg0 est la nouvelle chaîne de statut</td></tr><tr><td><code class="literal">checkpoint-start</code></td><td><code class="literal">(int)</code></td><td>Sonde qui se déclenche quand un point de retournement commence son
+        exécution.
+        arg0 détient les drapeaux bit à bit utilisés pour distinguer les
+        différents types de points de retournement, comme un point suite à un
+        arrêt, un point immédiat ou un point forcé</td></tr><tr><td><code class="literal">checkpoint-done</code></td><td><code class="literal">(int, int, int, int, int)</code></td><td>Sonde qui se déclenche quand un point de retournement a terminé son
+        exécution (les sondes listées après se déclenchent en séquence lors du
+        traitement d'un point de retournement).
+        arg0 est le nombre de tampons mémoires écrits. arg1 est le nombre total
+        de tampons mémoires. arg2, arg3 et arg4 contiennent respectivement le
+        nombre de journaux de transactions ajoutés, supprimés et recyclés</td></tr><tr><td><code class="literal">clog-checkpoint-start</code></td><td><code class="literal">(bool)</code></td><td>Sonde qui se déclenche quand la portion CLOG d'un point de
+        retournement commence.
+        arg0 est true pour un point de retournement normal, false pour un point
+        de retournement suite à un arrêt</td></tr><tr><td><code class="literal">clog-checkpoint-done</code></td><td><code class="literal">(bool)</code></td><td>Sonde qui se déclenche quand la portion CLOG d'un point de
+        retournement commence.
+        arg0 a la même signification que pour <code class="literal">clog-checkpoint-start</code></td></tr><tr><td><code class="literal">subtrans-checkpoint-start</code></td><td><code class="literal">(bool)</code></td><td>Sonde qui se déclenche quand la portion SUBTRANS d'un point de
+        retournement commence.
+        arg0 est true pour un point de retournement normal, false pour un point
+        de retournement suite à un arrêt</td></tr><tr><td><code class="literal">subtrans-checkpoint-done</code></td><td><code class="literal">(bool)</code></td><td>Sonde qui se déclenche quand la portion SUBTRANS d'un point de
+        retournement se termine.
+        arg0 a la même signification que pour <code class="literal">subtrans-checkpoint-start</code></td></tr><tr><td><code class="literal">multixact-checkpoint-start</code></td><td><code class="literal">(bool)</code></td><td>Sonde qui se déclenche quand la portion MultiXact d'un point de
+        retournement commence.
+        arg0 est true pour un point de retournement normal, false pour un point
+        de retournement suite à un arrêt</td></tr><tr><td><code class="literal">multixact-checkpoint-done</code></td><td><code class="literal">(bool)</code></td><td>Sonde qui se déclenche quand la portion MultiXact d'un point de
+        retournement se termine.
+        arg0 a la même signification que pour <code class="literal">multixact-checkpoint-start</code></td></tr><tr><td><code class="literal">buffer-checkpoint-start</code></td><td><code class="literal">(int)</code></td><td>Sonde qui se déclenche quand la portion d'écriture de tampons d'un
+        point de retournement commence.
+        arg0 contient les drapeaux bit à bit pour distinguer différents types de
+        point de retournement comme le point après arrêt, un point immédiat, un
+        point forcé</td></tr><tr><td><code class="literal">buffer-sync-start</code></td><td><code class="literal">(int, int)</code></td><td>Sonde qui se déclenche quand nous commençons d'écrire les tampons
+        modifiés pendant un point de retournement (après identification des
+        tampons qui doivent être écrits).
+        arg0 est le nombre total de tampons.
+        arg1 est le nombre de tampons qui sont modifiés et n'ont pas besoin
+        d'être écrits</td></tr><tr><td><code class="literal">buffer-sync-written</code></td><td><code class="literal">(int)</code></td><td>Sonde qui se déclenche après chaque écriture d'un tampon lors d'un
+        point de retournement.
+        arg0 est le numéro d'identifiant du tampon</td></tr><tr><td><code class="literal">buffer-sync-done</code></td><td><code class="literal">(int, int, int)</code></td><td>Sonde qui se déclenche quand tous les tampons modifiés ont été
+        écrits.
+        arg0 est le nombre total de tampons.
+        arg1 est le nombre de tampons réellement écrits par le processus de point
+        de retournement.
+        arg2 est le nombre attendu de tampons à écrire (arg1 de
+        <code class="literal">buffer-sync-start</code>) ; toute différence reflète d'autres processus
+        écrivant des tampons lors du point de retournement</td></tr><tr><td><code class="literal">buffer-checkpoint-sync-start</code></td><td><code class="literal">()</code></td><td>Sonde qui se déclenche une fois les tampons modifiés écrits par le
+        noyau et avant de commencer à lancer des requêtes fsync</td></tr><tr><td><code class="literal">buffer-checkpoint-done</code></td><td><code class="literal">()</code></td><td>Sonde qui se déclenche après la fin de la synchronisation des
+        tampons sur le disque</td></tr><tr><td><code class="literal">twophase-checkpoint-start</code></td><td><code class="literal">()</code></td><td>Sonde qui se déclenche quand la portion deux-phases d'un point de
+        retournement est commencée</td></tr><tr><td><code class="literal">twophase-checkpoint-done</code></td><td><code class="literal">()</code></td><td>Sonde qui se déclenche quand la portion deux-phases d'un point de
+        retournement est terminée</td></tr><tr><td><code class="literal">buffer-read-start</code></td><td><code class="literal">(ForkNumber, BlockNumber, Oid, Oid, Oid, int, bool)</code></td><td>Sonde qui se déclenche quand la lecture d'un tampon commence.
+        arg0 et arg1 contiennent les numéros de fork et de bloc de la page (arg1
+        vaudra -1 s'il s'agit de demande d'extension de la relation).
+        arg2, arg3 et arg4 contiennent respectivement l'OID du tablespace, de la
+        base de données et de la relation identifiant ainsi précisément la
+        relation.
+        arg5 est l'identifiant du processus moteur qui a créé la relation
+        temporaire pour un tampon local ou <code class="symbol">InvalidBackendId</code> (-1) pour un
+        tampon partagé.
+        arg6 est true pour une demande d'extension de la relation, false pour
+        une lecture ordinaire</td></tr><tr><td><code class="literal">buffer-read-done</code></td><td><code class="literal">(ForkNumber, BlockNumber, Oid, Oid, Oid, int, bool, bool)</code></td><td>Sonde qui se déclenche quand la lecture d'un tampon se termine.
+        arg0 et arg1 contiennent les numéros de fork et de bloc de la page (arg1
+        contient le numéro de bloc du nouveau bloc ajouté s'il s'agit de demande
+        d'extension de la relation).
+        arg2, arg3 et arg4 contiennent respectivement l'OID du tablespace, de la
+        base de données et de la relation identifiant ainsi précisément la
+        relation.
+        arg5 est l'identifiant du processus moteur qui a créé la relation
+        temporaire pour un tampon local ou <code class="symbol">InvalidBackendId</code> (-1) pour un
+        tampon partagé.
+        arg6 est true pour une demande d'extension de la relation, false pour
+        une lecture ordinaire.
+        arg7 est true si la tampon était disponible en mémoire, false sinon</td></tr><tr><td><code class="literal">buffer-flush-start</code></td><td><code class="literal">(ForkNumber, BlockNumber, Oid, Oid, Oid)</code></td><td>Sonde qui se déclenche avant de lancer une demande d'écriture pour
+        un bloc partagé.
+        arg2, arg3 et arg4 contiennent respectivement l'OID du tablespace, de la
+        base de données et de la relation identifiant ainsi précisément la
+        relation</td></tr><tr><td><code class="literal">buffer-flush-done</code></td><td><code class="literal">(ForkNumber, BlockNumber, Oid, Oid, Oid)</code></td><td>Sonde qui se déclenche quand une demande d'écriture se termine.
+        (Notez que ceci ne reflète que le temps passé pour fournir la donnée au
+        noyau ; ce n'est habituellement pas encore écrit sur le disque.)
+        Les arguments sont identiques à ceux de <code class="literal">buffer-flush-start</code></td></tr><tr><td><code class="literal">buffer-write-dirty-start</code></td><td><code class="literal">(ForkNumber, BlockNumber, Oid, Oid, Oid)</code></td><td>Sonde qui se déclenche quand un processus serveur commence à écrire
+        un tampon modifié sur disque. Si cela arrive souvent, cela implique que
+        <a class="xref" href="runtime-config-resource.html#GUC-SHARED-BUFFERS">shared_buffers</a> est trop petit ou que les paramètres
+        de contrôle de bgwriter ont besoin d'un ajustement.)
+        arg0 et arg1 contiennent les numéros de fork et de bloc de la page.
+        arg2, arg3 et arg4 contiennent respectivement l'OID du tablespace, de la
+        base de données et de la relation identifiant ainsi précisément la
+        relation</td></tr><tr><td><code class="literal">buffer-write-dirty-done</code></td><td><code class="literal">(ForkNumber, BlockNumber, Oid, Oid, Oid)</code></td><td>Sonde qui se déclenche quand l'écriture d'un tampon modifié est
+        terminé.
+        Les arguments sont identiques à ceux de <code class="literal">buffer-write-dirty-start</code></td></tr><tr><td><code class="literal">wal-buffer-write-dirty-start</code></td><td><code class="literal">()</code></td><td>Sonde qui se déclenche quand un processus serveur commence à écrire
+        un tampon modifié d'un journal de transactions parce qu'il n'y a plus
+        d'espace disponible dans le cache des journaux de transactions. (Si cela
+        arrive souvent, cela implique que <a class="xref" href="runtime-config-wal.html#GUC-WAL-BUFFERS">wal_buffers</a> est
+        trop petit.)</td></tr><tr><td><code class="literal">wal-buffer-write-dirty-done</code></td><td><code class="literal">()</code></td><td>Sonde qui se déclenche quand l'écriture d'un tampon modifié d'un
+        journal de transactions est terminée</td></tr><tr><td><code class="literal">wal-insert</code></td><td><code class="literal">(unsigned char, unsigned char)</code></td><td>Sonde qui se déclenche quand un enregistrement est inséré dans un
+        journal de transactions.
+        arg0 est le gestionnaire de ressource (rmid) pour l'enregistrement.
+        arg1 contient des informations supplémentaires</td></tr><tr><td><code class="literal">wal-switch</code></td><td><code class="literal">()</code></td><td>Sonde qui se déclenche quand une bascule du journal de transactions
+        est demandée</td></tr><tr><td><code class="literal">smgr-md-read-start</code></td><td><code class="literal">(ForkNumber, BlockNumber, Oid, Oid, Oid, int)</code></td><td>Sonde qui se déclenche au début de la lecture d'un bloc d'une
+        relation.
+        arg0 et arg1 contiennent les numéros de fork et de bloc de la page.
+        arg2, arg3 et arg4 contiennent respectivement l'OID du tablespace, de la
+        base de données et de la relation identifiant ainsi précisément la
+        relation.
+        arg5 est l'identifiant du processus moteur qui a créé la relation
+        temporaire pour un tampon local ou <code class="symbol">InvalidBackendId</code> (-1) pour un
+        tampon partagé</td></tr><tr><td><code class="literal">smgr-md-read-done</code></td><td><code class="literal">(ForkNumber, BlockNumber, Oid, Oid, Oid, int, int, int)</code></td><td>Sonde qui se déclenche à la fin de la lecture d'un bloc.
+        arg0 et arg1 contiennent les numéros de fork et de bloc de la page.
+        arg2, arg3 et arg4 contiennent respectivement l'OID du tablespace, de la
+        base de données et de la relation identifiant ainsi précisément la
+        relation.
+        arg5 est l'identifiant du processus moteur qui a créé la relation
+        temporaire pour un tampon local ou <code class="symbol">InvalidBackendId</code> (-1) pour un
+        tampon partagé.
+        arg6 est le nombre d'octets réellement lus alors que arg7 est le nombre
+        d'octets demandés (s'il y a une différence, il y a un problème)</td></tr><tr><td><code class="literal">smgr-md-write-start</code></td><td><code class="literal">(ForkNumber, BlockNumber, Oid, Oid, Oid, int)</code></td><td>Sonde qui se déclenche au début de l'écriture d'un bloc dans une
+        relation.
+        arg0 et arg1 contiennent les numéros de fork et de bloc de la page.
+        arg2, arg3 et arg4 contiennent respectivement l'OID du tablespace, de la
+        base de données et de la relation identifiant ainsi précisément la
+        relation.
+        arg5 est l'identifiant du processus moteur qui a créé la relation
+        temporaire pour un tampon local ou <code class="symbol">InvalidBackendId</code> (-1) pour un
+        tampon partagé</td></tr><tr><td><code class="literal">smgr-md-write-done</code></td><td><code class="literal">(ForkNumber, BlockNumber, Oid, Oid, Oid, int, int, int)</code></td><td>Sonde qui se déclenche à la fin de l'écriture d'un bloc.
+        arg0 et arg1 contiennent les numéros de fork et de bloc de la page.
+        arg2, arg3 et arg4 contiennent respectivement l'OID du tablespace, de la
+        base de données et de la relation identifiant ainsi précisément la
+        relation.
+        arg5 est l'identifiant du processus moteur qui a créé la relation
+        temporaire pour un tampon local ou <code class="symbol">InvalidBackendId</code> (-1) pour un
+        tampon partagé.
+        arg6 est le nombre d'octets réellement écrits alors que arg7 est le nombre
+        d'octets demandés (si ces nombres sont différents, cela indique un
+        problème)</td></tr><tr><td><code class="literal">sort-start</code></td><td><code class="literal">(int, bool, int, int, bool, int)</code></td><td>Sonde qui se déclenche quand une opération de tri est démarré.
+        arg0 indique un tri de la table, de l'index ou d'un datum.
+        arg1 est true si on force les valeurs uniques.
+        arg2 est le nombre de colonnes clés.
+        arg3 est le nombre de ko de mémoire autorisé pour ce travail.
+        arg4 est true si un accès aléatoire au résultat du tri est requis
+        arg5 indique serial si <code class="literal">0</code>, parallel worker si
+        <code class="literal">1</code>, ou parallel leader si <code class="literal">2</code>.</td></tr><tr><td><code class="literal">sort-done</code></td><td><code class="literal">(bool, long)</code></td><td>Sonde qui se déclenche quand un tri est terminé.
+        arg0 est true pour un tri externe, false pour un tri interne.
+        arg1 est le nombre de blocs disque utilisés pour un tri externe, ou le
+        nombre de ko de mémoire utilisés pour un tri interne</td></tr><tr><td><code class="literal">lwlock-acquire</code></td><td><code class="literal">(char *, LWLockMode)</code></td><td>Sonde qui se déclenche quand un LWLock a été acquis.
+        arg0 est la tranche de LWLock.
+        arg1 est le mode de verrou attendu, soit exclusif soit partagé.</td></tr><tr><td><code class="literal">lwlock-release</code></td><td><code class="literal">(char *)</code></td><td>Sonde qui se déclenche quand un LWLock a été relâché (mais notez
+        que tout processus en attente n'a pas encore été réveillé).
+        arg0 est la tranche de LWLock.</td></tr><tr><td><code class="literal">lwlock-wait-start</code></td><td><code class="literal">(char *, LWLockMode)</code></td><td>Sonde qui se déclenche quand un LWLock n'était pas immédiatement
+        disponible et qu'un processus serveur a commencé à attendre la
+        disponibilité du verrou.
+        arg0 est la tranche de LWLock.
+        arg1 est le mode de verrou attendu, soit exclusif soit partagé.</td></tr><tr><td><code class="literal">lwlock-wait-done</code></td><td><code class="literal">(char *, LWLockMode)</code></td><td>Sonde qui se déclenche quand un processus serveur n'est plus en
+        attente d'un LWLock (il n'a pas encore le verrou).
+        arg0 est la tranche de LWLock.
+        arg1 est le mode de verrou attendu, soit exclusif soit partagé.</td></tr><tr><td><code class="literal">lwlock-condacquire</code></td><td><code class="literal">(char *, LWLockMode)</code></td><td>Sonde qui se déclenche quand un LWLock a été acquis avec succès
+        malgré le fait que l'appelant ait demandé de ne pas attendre.
+        arg0 est la tranche de LWLock.
+        arg1 est le mode de verrou attendu, soit exclusif soit partagé.</td></tr><tr><td><code class="literal">lwlock-condacquire-fail</code></td><td><code class="literal">(char *, LWLockMode)</code></td><td>Sonde qui se déclenche quand un LWLock, demandé sans attente, n'est
+        pas accepté.
+        arg0 est la tranche de LWLock.
+        arg1 est le mode de verrou attendu, soit exclusif soit partagé.</td></tr><tr><td><code class="literal">lock-wait-start</code></td><td><code class="literal">(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int,  LOCKMODE)</code></td><td>Sonde qui se déclenche quand une demande d'un gros verrou
+        (<span class="foreignphrase"><em class="foreignphrase">lmgr lock</em></span>) a commencé l'attente parce que
+        le verrou n'était pas disponible.
+        arg0 à arg3 sont les champs identifiant l'objet en cours de verrouillage.
+        arg4 indique le type d'objet à verrouiller.
+        arg5 indique le type du verrou demandé</td></tr><tr><td><code class="literal">lock-wait-done</code></td><td><code class="literal">(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int,  LOCKMODE)</code></td><td>Sonde qui se déclenche quand une demande d'un gros verrou
+        (<span class="foreignphrase"><em class="foreignphrase">lmgr lock</em></span>) a fini d'attendre (c'est-à-dire
+        que le verrou a été accepté).
+        Les arguments sont identiques à ceux de lock-wait-start</td></tr><tr><td><code class="literal">deadlock-found</code></td><td><code class="literal">()</code></td><td>Sonde qui se déclenche quand un verrou mortel est trouvé par le
+        détecteur</td></tr></tbody></table></div></div><br class="table-break" /><div class="table" id="TYPEDEFS-TABLE"><p class="title"><strong>Tableau 28.48. Types définis utilisés comme paramètres de sonde</strong></p><div class="table-contents"><table class="table" summary="Types définis utilisés comme paramètres de sonde" border="1"><colgroup><col /><col /></colgroup><thead><tr><th>Type</th><th>Definition</th></tr></thead><tbody><tr><td><code class="type">LocalTransactionId</code></td><td><code class="type">unsigned int</code></td></tr><tr><td><code class="type">LWLockMode</code></td><td><code class="type">int</code></td></tr><tr><td><code class="type">LOCKMODE</code></td><td><code class="type">int</code></td></tr><tr><td><code class="type">BlockNumber</code></td><td><code class="type">unsigned int</code></td></tr><tr><td><code class="type">Oid</code></td><td><code class="type">unsigned int</code></td></tr><tr><td><code class="type">ForkNumber</code></td><td><code class="type">int</code></td></tr><tr><td><code class="type">bool</code></td><td><code class="type">unsigned char</code></td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### 28\.5\.3\. Utiliser les sondes { id="USING-TRACE-POINTS" }
+
+<div class="pgContent"><p>
+    L'exemple ci-dessous montre un script DTrace pour l'analyse du nombre de
+    transactions sur le système, comme alternative à l'interrogation régulière
+    de <code class="structname">pg_stat_database</code> avant et après un test de
+    performance :
+    </p><pre class="programlisting">#!/usr/sbin/dtrace -qs
+
+ postgresql$1:::transaction-start
+ {
+       @start["Start"] = count();
+       self-&gt;ts  = timestamp;
+ }
+
+ postgresql$1:::transaction-abort
+ {
+       @abort["Abort"] = count();
+ }
+
+ postgresql$1:::transaction-commit
+ /self-&gt;ts/
+ {
+       @commit["Commit"] = count();
+       @time["Total time (ns)"] = sum(timestamp - self-&gt;ts);
+       self-&gt;ts=0;
+ }
+    </pre><p>
+    À son exécution, le script de l'exemple D donne une sortie comme :
+    </p><pre class="screen"># ./txn_count.d `pgrep -n postgres` or ./txn_count.d &lt;PID&gt;
+ ^C
+
+ Start                                          71
+ Commit                                         70
+ Total time (ns)                        2312105013
+    </pre><p>
+   </p><div class="note"><h3 class="title">Note</h3><p>
+     SystemTap utilise une notation différente de DTrace pour les scripts de
+     trace, même si les points de trace sont compatibles. Il est intéressant de
+     noter que, lorsque nous avons écrit ce texte, les scripts SystemTap doivent
+     référencer les noms des sondes en utilisant des tirets bas doubles à la
+     place des tirets simples. Il est prévu que les prochaines versions de
+     SystemTap corrigent ce problème.
+    </p></div><p>
+    Vous devez vous rappeler que les programmes DTrace doivent être écrits
+    soigneusement, sinon les informations récoltées pourraient ne rien valoir.
+    Dans la plupart des cas où des problèmes sont découverts, c'est
+    l'instrumentation qui est erronée, pas le système sous-jacent. En discutant
+    des informations récupérées en utilisant un tel système, il est essentiel de
+    s'assurer que le script utilisé est lui-aussi vérifié et discuter.
+   </p></div>
+
+### 28\.5\.4\. Définir de nouvelles sondes { id="DEFINING-TRACE-POINTS" }
+
+<div class="pgContent"><p>
+    De nouvelles sondes peuvent être définies dans le code partout où le
+    développeur le souhaite bien que cela nécessite une nouvelle compilation.
+    Voici les étapes nécessaires pour insérer de nouvelles sondes :
+   </p><div class="procedure"><ol class="procedure" type="1"><li class="step"><p>
+      Décider du nom de la sonde et des données nécessaires pour la sonde
+     </p></li><li class="step"><p>
+      Ajoutez les définitions de sonde dans
+      <code class="filename">src/backend/utils/probes.d</code>
+     </p></li><li class="step"><p>
+      Inclure <code class="filename">pg_trace.h</code> s'il n'est pas déjà présent dans le
+      module contenant les points de sonde, et insérer les macros
+      <code class="literal">TRACE_POSTGRESQL</code> aux emplacements souhaités dans le code
+      source
+     </p></li><li class="step"><p>
+      Recompiler et vérifier que les nouvelles sondes sont disponibles
+     </p></li></ol></div><p><strong>Exemple : </strong>
+     Voici un exemple d'ajout d'une sonde pour tracer toutes les nouvelles
+     transactions par identifiant de transaction.
+    </p><div class="procedure"><ol class="procedure" type="1"><li class="step"><p>
+      La sonde sera nommée <code class="literal">transaction-start</code> et nécessite
+      un paramètre de type <code class="type">LocalTransactionId</code>
+     </p></li><li class="step"><p>
+      Ajout de la définition de la sonde dans
+      <code class="filename">src/backend/utils/probes.d</code> :
+      </p><pre class="programlisting">
+       probe transaction__start(LocalTransactionId);
+      </pre><p>
+      Notez l'utilisation du double tiret bas dans le nom de la sonde. Dans un
+      script DTrace utilisant la sonde, le double tiret bas doit être remplacé
+      par un tiret, donc <code class="literal">transaction-start</code> est le nom à
+      documenter pour les utilisateurs.
+     </p></li><li class="step"><p>
+      Au moment de la compilation, <code class="literal">transaction__start</code> est
+      converti en une macro appelée <code class="literal">TRACE_POSTGRESQL_TRANSACTION_START</code>
+      (notez que les tirets bas ne sont plus doubles ici), qui est disponible
+      en incluant le fichier <code class="filename">pg_trace.h</code>. Il faut ajouter
+      l'appel à la macro aux bons emplacements dans le code source. Dans ce
+      cas, cela ressemble à :
+
+      </p><pre class="programlisting">
+     TRACE_POSTGRESQL_TRANSACTION_START(vxid.localTransactionId);
+      </pre><p>
+     </p></li><li class="step"><p>
+      Après une nouvelle compilation et l'exécution du nouveau binaire, il
+      faut vérifier que la nouvelle sonde est disponible en exécutant la
+      commande DTrace suivante. Vous deviez avoir cette sortie :
+      </p><pre class="screen">
+ # dtrace -ln transaction-start
+    ID    PROVIDER          MODULE           Fonction NAME
+ 18705 postgresql49878     postgres     StartTransactionCommand transaction-start
+ 18755 postgresql49877     postgres     StartTransactionCommand transaction-start
+ 18805 postgresql49876     postgres     StartTransactionCommand transaction-start
+ 18855 postgresql49875     postgres     StartTransactionCommand transaction-start
+ 18986 postgresql49873     postgres     StartTransactionCommand transaction-start
+      </pre><p>
+     </p></li></ol></div><p>
+    Il faut faire attention à d'autres choses lors de l'ajout de macros de
+    trace dans le code C :
+
+    </p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
+       Vous devez faire attention au fait que les types de données indiqués
+       pour les paramètres d'une sonde correspondent aux types de données des
+       variables utilisées dans la macro. Dans le cas contraire, vous obtiendrez
+       des erreurs de compilation.
+      </p></li><li class="listitem"><p>
+       Sur la plupart des plateformes, si <span class="productname">PostgreSQL</span>
+       est construit avec <code class="option">--enable-dtrace</code>, les arguments pour
+       une macro de trace seront évalués à chaque fois que le contrôle passe
+       dans la macro, <span class="emphasis"><em>même si aucun traçage n'est réellement en
+        cours</em></span>. Cela a généralement peu d'importance si vous rapportez
+       seulement les valeurs de quelques variables locales, mais faites bien
+       attention à l'utilisation de fonctions coûteuses. Si vous devez le faire,
+       pensez à protéger la macro avec une vérification pour vous assurer que
+       la trace est bien activée :
+
+       </p><pre class="programlisting">
+     if (TRACE_POSTGRESQL_TRANSACTION_START_ENABLED())
+         TRACE_POSTGRESQL_TRANSACTION_START(some_function(...));
+       </pre><p>
+
+       Chaque macro de trace a une macro <code class="literal">ENABLED</code>
+       correspondante.
+      </p></li></ul></div><p>
+
+   </p></div>

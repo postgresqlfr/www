@@ -1,10 +1,25 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>CREATE SUBSCRIPTION</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-createstatistics.html" title="CREATE STATISTICS" /><link rel="next" href="sql-createtable.html" title="CREATE TABLE" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE SUBSCRIPTION</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createstatistics.html" title="CREATE STATISTICS">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createtable.html" title="CREATE TABLE">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE STATISTICS </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE TABLE</td></tr></table></div><div class="refentry" id="SQL-CREATESUBSCRIPTION"><div class="titlepage"></div><a id="id-1.9.3.84.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">CREATE SUBSCRIPTION</span></h2><p>CREATE SUBSCRIPTION — définir une nouvelle souscription</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+---
+title: "CREATE SUBSCRIPTION"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE SUBSCRIPTION</span><div class="supported-versions">Supported Versions: <a href="../18/sql-createsubscription.html">18</a> / <a href="../17/sql-createsubscription.html">17</a> / <strong>16</strong> / <a href="../15/sql-createsubscription.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createstatistics.html" title="CREATE STATISTICS">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createtable.html" title="CREATE TABLE">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE STATISTICS </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE TABLE</td></tr></table></div><a id="SQL-CREATESUBSCRIPTION"></a><div class="titlepage"></div><a id="id-1.9.3.84.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">CREATE SUBSCRIPTION</span>
+
+<div class="pgContent"><p>CREATE SUBSCRIPTION — définir une nouvelle souscription</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">
 CREATE SUBSCRIPTION <em class="replaceable"><code>nom_souscription</code></em>
     CONNECTION '<em class="replaceable"><code>information_connexion</code></em>'
     PUBLICATION <em class="replaceable"><code>nom_publication</code></em> [, ...]
     [ WITH ( <em class="replaceable"><code>param_souscription</code></em> [= <em class="replaceable"><code>valeur</code></em>] [, ... ] ) ]
-  </pre></div><div class="refsect1" id="id-1.9.3.84.5"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.84.5" }
+
+<div class="pgContent"><p>
    <code class="command">CREATE SUBSCRIPTION</code> ajoute une nouvelle souscription de
    réplication logique. L'utilisateur qui crée une souscription devient le
    propriétaire de la souscription. Le nom de la souscription doit être différent
@@ -26,7 +41,11 @@ CREATE SUBSCRIPTION <em class="replaceable"><code>nom_souscription</code></em>
   </p><p>
    Des informations supplémentaires sur la souscription et la réplication
    logique dans son ensemble sont également disponibles sur <a class="xref" href="logical-replication-subscription.html" title="31.2. Abonnement">Section 31.2</a> et <a class="xref" href="logical-replication.html" title="Chapitre 31. Réplication logique">Chapitre 31</a>.
-  </p></div><div class="refsect1" id="id-1.9.3.84.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt id="SQL-CREATESUBSCRIPTION-NAME"><span class="term"><em class="replaceable"><code>nom_souscription</code></em></span> <a href="#SQL-CREATESUBSCRIPTION-NAME" class="id_link">#</a></dt><dd><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.84.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt id="SQL-CREATESUBSCRIPTION-NAME"><span class="term"><em class="replaceable"><code>nom_souscription</code></em></span> <a href="#SQL-CREATESUBSCRIPTION-NAME" class="id_link">#</a></dt><dd><p>
       Le nom de la nouvelle souscription.
      </p></dd><dt id="SQL-CREATESUBSCRIPTION-CONNECTION"><span class="term"><code class="literal">CONNECTION '<em class="replaceable"><code>information_connexion</code></em>'</code></span> <a href="#SQL-CREATESUBSCRIPTION-CONNECTION" class="id_link">#</a></dt><dd><p>
       La chaîne de connexion <span class="application">libpq</span> définissant la
@@ -226,7 +245,11 @@ CREATE SUBSCRIPTION <em class="replaceable"><code>nom_souscription</code></em>
    Lors de la spécification d'un paramètre de type <code class="type">boolean</code>,
    la partie <code class="literal">=</code> <em class="replaceable"><code>valeur</code></em>
    peut être omise, ce qui est équivalent à indiquer <code class="literal">TRUE</code>.
-  </p></div><div class="refsect1" id="SQL-CREATESUBSCRIPTION-NOTES"><h2>Notes</h2><p>
+  </p></div>
+
+## Notes { id="SQL-CREATESUBSCRIPTION-NOTES" }
+
+<div class="pgContent"><p>
    Voir <a class="xref" href="logical-replication-security.html" title="31.9. Sécurité">Section 31.9</a> pour plus de
    détail sur comment configurer le contrôle d'accès entre la souscription et
    l'instance de publication.
@@ -306,7 +329,11 @@ WHERE C.relnamespace = N.oid AND
       C.oid IN (SELECT relid FROM pg_partition_ancestors(PS.srrelid) UNION
                 SELECT relid FROM pg_partition_tree(PS.srrelid))) AND
       PT.pubname IN (&lt;pub-names&gt;);
-</pre></div><div class="refsect1" id="id-1.9.3.84.8"><h2>Exemples</h2><p>
+</pre></div>
+
+## Exemples { id="id-1.9.3.84.8" }
+
+<div class="pgContent"><p>
    Créer une souscription à un serveur distant qui réplique les tables dans la
    publication <code class="literal">mypublication</code> et
    <code class="literal">insert_only</code> et démarre la réplication immédiatement après
@@ -326,7 +353,15 @@ CREATE SUBSCRIPTION mysub
         PUBLICATION insert_only
                WITH (enabled = false);
    </pre><p>
-  </p></div><div class="refsect1" id="id-1.9.3.84.9"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="id-1.9.3.84.9" }
+
+<div class="pgContent"><p>
    <code class="command">CREATE SUBSCRIPTION</code> est une extension
    <span class="productname">PostgreSQL</span> au standard SQL.
-  </p></div><div class="refsect1" id="id-1.9.3.84.10"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-altersubscription.html" title="ALTER SUBSCRIPTION"><span class="refentrytitle">ALTER SUBSCRIPTION</span></a>, <a class="xref" href="sql-dropsubscription.html" title="DROP SUBSCRIPTION"><span class="refentrytitle">DROP SUBSCRIPTION</span></a>, <a class="xref" href="sql-createpublication.html" title="CREATE PUBLICATION"><span class="refentrytitle">CREATE PUBLICATION</span></a>, <a class="xref" href="sql-alterpublication.html" title="ALTER PUBLICATION"><span class="refentrytitle">ALTER PUBLICATION</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.84.10" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-altersubscription.html" title="ALTER SUBSCRIPTION"><span class="refentrytitle">ALTER SUBSCRIPTION</span></a>, <a class="xref" href="sql-dropsubscription.html" title="DROP SUBSCRIPTION"><span class="refentrytitle">DROP SUBSCRIPTION</span></a>, <a class="xref" href="sql-createpublication.html" title="CREATE PUBLICATION"><span class="refentrytitle">CREATE PUBLICATION</span></a>, <a class="xref" href="sql-alterpublication.html" title="ALTER PUBLICATION"><span class="refentrytitle">ALTER PUBLICATION</span></a></span></div>

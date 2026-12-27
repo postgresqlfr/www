@@ -1,6 +1,13 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>34.20. Comportement des programmes threadés</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="libpq-ssl.html" title="34.19. Support de SSL" /><link rel="next" href="libpq-build.html" title="34.21. Construire des applications avec libpq" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="libpq.html"><span class="application">libpq</span>  --  Bibliothèque C</a></span> » <span class="breadcrumb-node">Comportement des programmes threadés</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="libpq-ssl.html" title="34.19. Support de SSL">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="libpq.html" title="Chapitre 34. libpq  --  Bibliothèque C">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="libpq-build.html" title="34.21. Construire des applications avec&#10;   libpq">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">34.19. Support de SSL </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 34.21. Construire des applications avec
-   <span class="application">libpq</span></td></tr></table></div><div class="sect1" id="LIBPQ-THREADING"><div class="titlepage"><div><div><h2 class="title" style="clear: both">34.20. Comportement des programmes threadés <a href="#LIBPQ-THREADING" class="id_link">#</a></h2></div></div></div><a id="id-1.7.3.27.2" class="indexterm"></a><p>
+---
+title: "34.20. Comportement des programmes threadés"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="libpq.html"><span class="application">libpq</span>  --  Bibliothèque C</a></span> » <span class="breadcrumb-node">Comportement des programmes threadés</span><div class="supported-versions">Supported Versions: <a href="../18/libpq-threading.html">18</a> / <a href="../17/libpq-threading.html">17</a> / <strong>16</strong> / <a href="../15/libpq-threading.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="libpq-ssl.html" title="34.19. Support de SSL">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="libpq.html" title="Chapitre 34. libpq  --  Bibliothèque C">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="libpq-build.html" title="34.21. Construire des applications avec&#10;   libpq">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">34.19. Support de SSL </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 34.21. Construire des applications avec
+   <span class="application">libpq</span></td></tr></table></div></div>
+
+## 34\.20\. Comportement des programmes threadés { id="LIBPQ-THREADING" }
+
+<div class="pgContent"><a id="id-1.7.3.27.2" class="indexterm"></a><p>
    <span class="application">libpq</span> est réentrante et compatible avec les threads par
    défaut. Vous pourriez avoir besoin d'utiliser des options de
    compilation supplémentaires en ligne lorsque vous compilez le code de votre
@@ -52,4 +59,4 @@
    dans le code source de <span class="application">libpq</span> sur comment
    faire un verrouillage coopératif entre <span class="application">libpq</span> et
    votre application.
-  </p></div></div></body></html>
+  </p></div>

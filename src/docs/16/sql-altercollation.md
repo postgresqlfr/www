@@ -1,11 +1,26 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>ALTER COLLATION</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-alteraggregate.html" title="ALTER AGGREGATE" /><link rel="next" href="sql-alterconversion.html" title="ALTER CONVERSION" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">ALTER COLLATION</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-alteraggregate.html" title="ALTER AGGREGATE">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-alterconversion.html" title="ALTER CONVERSION">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">ALTER AGGREGATE </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> ALTER CONVERSION</td></tr></table></div><div class="refentry" id="SQL-ALTERCOLLATION"><div class="titlepage"></div><a id="id-1.9.3.5.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">ALTER COLLATION</span></h2><p>ALTER COLLATION — modifie la définition d'une collation</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+---
+title: "ALTER COLLATION"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">ALTER COLLATION</span><div class="supported-versions">Supported Versions: <a href="../18/sql-altercollation.html">18</a> / <a href="../17/sql-altercollation.html">17</a> / <strong>16</strong> / <a href="../15/sql-altercollation.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-alteraggregate.html" title="ALTER AGGREGATE">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-alterconversion.html" title="ALTER CONVERSION">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">ALTER AGGREGATE </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> ALTER CONVERSION</td></tr></table></div><a id="SQL-ALTERCOLLATION"></a><div class="titlepage"></div><a id="id-1.9.3.5.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">ALTER COLLATION</span>
+
+<div class="pgContent"><p>ALTER COLLATION — modifie la définition d'une collation</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">
 ALTER COLLATION <em class="replaceable"><code>name</code></em> REFRESH VERSION
 
 ALTER COLLATION <em class="replaceable"><code>nom</code></em> RENAME TO <em class="replaceable"><code>nouveau_nom</code></em>
 ALTER COLLATION <em class="replaceable"><code>nom</code></em> OWNER TO { <em class="replaceable"><code>nouveau_propriétaire</code></em> | CURRENT_ROLE | CURRENT_USER | SESSION_USER }
 ALTER COLLATION <em class="replaceable"><code>nom</code></em> SET SCHEMA <em class="replaceable"><code>nouveau_schéma</code></em>
-  </pre></div><div class="refsect1" id="id-1.9.3.5.5"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.5.5" }
+
+<div class="pgContent"><p>
    <code class="command">ALTER COLLATION</code> modifie la définition d'une collation.
   </p><p>
    Vous devez être propriétaire de la collation pour utiliser <code class="command">ALTER
@@ -17,7 +32,11 @@ ALTER COLLATION <em class="replaceable"><code>nom</code></em> SET SCHEMA <em cla
    vous ne pouvez rien faire qui ne soit impossible en supprimant et en recréant
    la collation. De toute manière, un superutilisateur peut modifier le
    propriétaire de n'importe quelle collation.)
-  </p></div><div class="refsect1" id="id-1.9.3.5.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.5.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
       Le nom (éventuellement précédé par le schéma) d'une collation existante.
      </p></dd><dt><span class="term"><em class="replaceable"><code>nouveau_nom</code></em></span></dt><dd><p>
       Le nouveau nom de la collation.
@@ -27,7 +46,11 @@ ALTER COLLATION <em class="replaceable"><code>nom</code></em> SET SCHEMA <em cla
       Le nouveau schéma de la collation.
      </p></dd><dt><span class="term"><code class="literal">REFRESH VERSION</code></span></dt><dd><p>
       Met à jour la version de la collation.  Voir <a class="xref" href="sql-altercollation.html#SQL-ALTERCOLLATION-NOTES" title="Notes">Notes</a> ci-dessous.
-     </p></dd></dl></div></div><div class="refsect1" id="SQL-ALTERCOLLATION-NOTES"><h2>Notes</h2><p>
+     </p></dd></dl></div></div>
+
+## Notes { id="SQL-ALTERCOLLATION-NOTES" }
+
+<div class="pgContent"><p>
    Quand un objet de collation est créé, la version spécifique du fournisseur de
    la collation est enregistrée dans le catalogue système. Quand la collation
    est utilisée, la version courante est comparée à la version enregistrée, et
@@ -85,7 +108,11 @@ SELECT pg_describe_object(refclassid, refobjid, refobjsubid) AS "Collation",
   WHERE c.collversion &lt;&gt; pg_collation_actual_version(c.oid)
   ORDER BY 1, 2;
 </pre><p>
-  </p></div><div class="refsect1" id="id-1.9.3.5.8"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="id-1.9.3.5.8" }
+
+<div class="pgContent"><p>
    Pour renommer la collation <code class="literal">de_DE</code> en
    <code class="literal">german</code> :
    </p><pre class="programlisting">
@@ -97,7 +124,15 @@ ALTER COLLATION "de_DE" RENAME TO german;
    </p><pre class="programlisting">
 ALTER COLLATION "en_US" OWNER TO joe;
    </pre><p>
-  </p></div><div class="refsect1" id="id-1.9.3.5.9"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="id-1.9.3.5.9" }
+
+<div class="pgContent"><p>
    Il n'y a pas de commande <code class="command">ALTER COLLATION</code> dans le standard
    SQL.
-  </p></div><div class="refsect1" id="id-1.9.3.5.10"><h2>Voir également</h2><span class="simplelist"><a class="xref" href="sql-createcollation.html" title="CREATE COLLATION"><span class="refentrytitle">CREATE COLLATION</span></a>, <a class="xref" href="sql-dropcollation.html" title="DROP COLLATION"><span class="refentrytitle">DROP COLLATION</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir également { id="id-1.9.3.5.10" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-createcollation.html" title="CREATE COLLATION"><span class="refentrytitle">CREATE COLLATION</span></a>, <a class="xref" href="sql-dropcollation.html" title="DROP COLLATION"><span class="refentrytitle">DROP COLLATION</span></a></span></div>

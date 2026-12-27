@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>4.1. Structure lexicale</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-syntax.html" title="Chapitre 4. Syntaxe SQL" /><link rel="next" href="sql-expressions.html" title="4.2. Expressions de valeurs" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="sql-syntax.html">Syntaxe SQL</a></span> » <span class="breadcrumb-node">Structure lexicale</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-syntax.html" title="Chapitre 4. Syntaxe SQL">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-syntax.html" title="Chapitre 4. Syntaxe SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-expressions.html" title="4.2. Expressions de valeurs">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 4. Syntaxe SQL </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 4.2. Expressions de valeurs</td></tr></table></div><div class="sect1" id="SQL-SYNTAX-LEXICAL"><div class="titlepage"><div><div><h2 class="title" style="clear: both">4.1. Structure lexicale <a href="#SQL-SYNTAX-LEXICAL" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="sql-syntax-lexical.html#SQL-SYNTAX-IDENTIFIERS">4.1.1. identificateurs et mots-clés</a></span></dt><dt><span class="sect2"><a href="sql-syntax-lexical.html#SQL-SYNTAX-CONSTANTS">4.1.2. Constantes</a></span></dt><dt><span class="sect2"><a href="sql-syntax-lexical.html#SQL-SYNTAX-OPERATORS">4.1.3. Opérateurs</a></span></dt><dt><span class="sect2"><a href="sql-syntax-lexical.html#SQL-SYNTAX-SPECIAL-CHARS">4.1.4. Caractères spéciaux</a></span></dt><dt><span class="sect2"><a href="sql-syntax-lexical.html#SQL-SYNTAX-COMMENTS">4.1.5. Commentaires</a></span></dt><dt><span class="sect2"><a href="sql-syntax-lexical.html#SQL-PRECEDENCE">4.1.6. Précédence d'opérateurs</a></span></dt></dl></div><a id="id-1.5.3.5.2" class="indexterm"></a><p>
+---
+title: "4.1. Structure lexicale"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="sql-syntax.html">Syntaxe SQL</a></span> » <span class="breadcrumb-node">Structure lexicale</span><div class="supported-versions">Supported Versions: <a href="../18/sql-syntax-lexical.html">18</a> / <a href="../17/sql-syntax-lexical.html">17</a> / <strong>16</strong> / <a href="../15/sql-syntax-lexical.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-syntax.html" title="Chapitre 4. Syntaxe SQL">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-syntax.html" title="Chapitre 4. Syntaxe SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-expressions.html" title="4.2. Expressions de valeurs">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 4. Syntaxe SQL </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 4.2. Expressions de valeurs</td></tr></table></div></div>
+
+## 4\.1\. Structure lexicale { id="SQL-SYNTAX-LEXICAL" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="sql-syntax-lexical.html#SQL-SYNTAX-IDENTIFIERS">4.1.1. identificateurs et mots-clés</a></span></dt><dt><span class="sect2"><a href="sql-syntax-lexical.html#SQL-SYNTAX-CONSTANTS">4.1.2. Constantes</a></span></dt><dt><span class="sect2"><a href="sql-syntax-lexical.html#SQL-SYNTAX-OPERATORS">4.1.3. Opérateurs</a></span></dt><dt><span class="sect2"><a href="sql-syntax-lexical.html#SQL-SYNTAX-SPECIAL-CHARS">4.1.4. Caractères spéciaux</a></span></dt><dt><span class="sect2"><a href="sql-syntax-lexical.html#SQL-SYNTAX-COMMENTS">4.1.5. Commentaires</a></span></dt><dt><span class="sect2"><a href="sql-syntax-lexical.html#SQL-PRECEDENCE">4.1.6. Précédence d'opérateurs</a></span></dt></dl></div><a id="id-1.5.3.5.2" class="indexterm"></a><p>
    Une entrée SQL consiste en une séquence de <em class="firstterm">commandes</em>.
    Une commande est composée d'une séquence de <em class="firstterm">jetons</em>,
    terminés par un point-virgule (<span class="quote">« <span class="quote">;</span> »</span>). La fin du flux en entrée
@@ -37,7 +44,11 @@ INSERT INTO MA_TABLE VALUES (3, 'salut ici');</pre><p>
    variante particulière d'<code class="command">INSERT</code> requiert aussi un
    <code class="token">VALUES</code> pour être complète. Les règles précises de syntaxe
    pour chaque commande sont décrites dans la <a class="xref" href="reference.html" title="Partie VI. Référence">Partie VI</a>.
-  </p><div class="sect2" id="SQL-SYNTAX-IDENTIFIERS"><div class="titlepage"><div><div><h3 class="title">4.1.1. identificateurs et mots-clés <a href="#SQL-SYNTAX-IDENTIFIERS" class="id_link">#</a></h3></div></div></div><a id="id-1.5.3.5.8.2" class="indexterm"></a><a id="id-1.5.3.5.8.3" class="indexterm"></a><a id="id-1.5.3.5.8.4" class="indexterm"></a><p>
+  </p></div>
+
+### 4\.1\.1\. identificateurs et mots\-clés { id="SQL-SYNTAX-IDENTIFIERS" }
+
+<div class="pgContent"><a id="id-1.5.3.5.8.2" class="indexterm"></a><a id="id-1.5.3.5.8.3" class="indexterm"></a><a id="id-1.5.3.5.8.4" class="indexterm"></a><p>
     Les jetons tels que <code class="token">SELECT</code>, <code class="token">UPDATE</code> ou
     <code class="token">VALUES</code> dans l'exemple ci-dessus sont des exemples de
     <em class="firstterm">mots-clés</em>, c'est-à-dire des mots qui ont une
@@ -167,7 +178,11 @@ U&amp;"d!0061t!+000061" UESCAPE '!'
    Si l'encodage du serveur n'est pas UTF-8, le point code Unicode identifié
    par une des ces séquences d'échappement est converti vers l'encodage actuel
    du serveur. Une erreur est renvoyée si ce n'est pas possible.
-  </p></div><div class="sect2" id="SQL-SYNTAX-CONSTANTS"><div class="titlepage"><div><div><h3 class="title">4.1.2. Constantes <a href="#SQL-SYNTAX-CONSTANTS" class="id_link">#</a></h3></div></div></div><a id="id-1.5.3.5.9.2" class="indexterm"></a><p>
+  </p></div>
+
+### 4\.1\.2\. Constantes { id="SQL-SYNTAX-CONSTANTS" }
+
+<div class="pgContent"><a id="id-1.5.3.5.9.2" class="indexterm"></a><p>
    Il existe trois <em class="firstterm">types implicites de constantes</em> dans
    <span class="productname">PostgreSQL</span> : les chaînes, les chaînes de
    bits et les nombres. Les constantes peuvent aussi être spécifiées avec des
@@ -175,7 +190,11 @@ U&amp;"d!0061t!+000061" UESCAPE '!'
    et gérées plus efficacement par le système. Les constantes implicites sont
    décrites ci-dessous ; ces constantes sont discutées dans les
    sous-sections suivantes.
-  </p><div class="sect3" id="SQL-SYNTAX-STRINGS"><div class="titlepage"><div><div><h4 class="title">4.1.2.1. Constantes de chaînes <a href="#SQL-SYNTAX-STRINGS" class="id_link">#</a></h4></div></div></div><a id="id-1.5.3.5.9.4.2" class="indexterm"></a><p>
+  </p></div>
+
+#### 4\.1\.2\.1\. Constantes de chaînes { id="SQL-SYNTAX-STRINGS" }
+
+<div class="pgContent"><a id="id-1.5.3.5.9.4.2" class="indexterm"></a><p>
     <a id="id-1.5.3.5.9.4.3.1" class="indexterm"></a>
     Une constante de type chaîne en SQL est une séquence arbitraire de
     caractères entourée par des guillemets simples (<code class="literal">'</code>), par
@@ -198,7 +217,11 @@ U&amp;"d!0061t!+000061" UESCAPE '!'
      n'a pas une syntaxe valide (ce comportement légèrement bizarre est spécifié
      par le standard <acronym class="acronym">SQL</acronym> ;
      <span class="productname">PostgreSQL</span> suit le standard).
-    </p></div><div class="sect3" id="SQL-SYNTAX-STRINGS-ESCAPE"><div class="titlepage"><div><div><h4 class="title">4.1.2.2. Constantes chaîne avec des échappements de style C <a href="#SQL-SYNTAX-STRINGS-ESCAPE" class="id_link">#</a></h4></div></div></div><a id="id-1.5.3.5.9.5.2" class="indexterm"></a><a id="id-1.5.3.5.9.5.3" class="indexterm"></a><p>
+    </p></div>
+
+#### 4\.1\.2\.2\. Constantes chaîne avec des échappements de style C { id="SQL-SYNTAX-STRINGS-ESCAPE" }
+
+<div class="pgContent"><a id="id-1.5.3.5.9.5.2" class="indexterm"></a><a id="id-1.5.3.5.9.5.3" class="indexterm"></a><p>
      <span class="productname">PostgreSQL</span> accepte aussi les constantes de
      chaîne utilisant des échappements qui sont une extension au standard SQL.
      Une constante de type chaîne d'échappement est indiquée en écrivant la
@@ -260,7 +283,11 @@ U&amp;"d!0061t!+000061" UESCAPE '!'
     </p></div><p>
      Le caractère de code zéro ne peut pas être placé dans une constante de type
      chaîne.
-    </p></div><div class="sect3" id="SQL-SYNTAX-STRINGS-UESCAPE"><div class="titlepage"><div><div><h4 class="title">4.1.2.3. Constantes de chaînes avec des échappements Unicode <a href="#SQL-SYNTAX-STRINGS-UESCAPE" class="id_link">#</a></h4></div></div></div><a id="id-1.5.3.5.9.6.2" class="indexterm"></a><p>
+    </p></div>
+
+#### 4\.1\.2\.3\. Constantes de chaînes avec des échappements Unicode { id="SQL-SYNTAX-STRINGS-UESCAPE" }
+
+<div class="pgContent"><a id="id-1.5.3.5.9.6.2" class="indexterm"></a><p>
      <span class="productname">PostgreSQL</span> supporte aussi un autre type de
      syntaxe d'échappement pour les chaînes qui permettent d'indiquer des
      caractères Unicode arbitraires par code. Une constante de chaîne
@@ -316,7 +343,11 @@ U&amp;'d!0061t!+000061' UESCAPE '!'
     instructions SQL, au point que cela pourrait amener des injections SQL et
     des problèmes de sécurité similaires. Si le paramètre est désactivé, cette
     syntaxe sera rejetée avec un message d'erreur.
-   </p></div><div class="sect3" id="SQL-SYNTAX-DOLLAR-QUOTING"><div class="titlepage"><div><div><h4 class="title">4.1.2.4. Constantes de chaînes avec guillemet dollar <a href="#SQL-SYNTAX-DOLLAR-QUOTING" class="id_link">#</a></h4></div></div></div><a id="id-1.5.3.5.9.7.2" class="indexterm"></a><p>
+   </p></div>
+
+#### 4\.1\.2\.4\. Constantes de chaînes avec guillemet dollar { id="SQL-SYNTAX-DOLLAR-QUOTING" }
+
+<div class="pgContent"><a id="id-1.5.3.5.9.7.2" class="indexterm"></a><p>
     Alors que la syntaxe standard pour la spécification des constantes de
     chaînes est généralement agréable, elle peut être difficile à comprendre
     quand la chaîne désirée contient un grand nombre de guillemets simples
@@ -380,7 +411,11 @@ $fonction$</pre><p>
       antislashs dans l'analyse de la constante originale, puis à un lorsque
       la constante interne est analysée de nouveau lors de l'exécution de la
       fonction.
-     </p></div><div class="sect3" id="SQL-SYNTAX-BIT-STRINGS"><div class="titlepage"><div><div><h4 class="title">4.1.2.5. Constantes de chaînes de bits <a href="#SQL-SYNTAX-BIT-STRINGS" class="id_link">#</a></h4></div></div></div><a id="id-1.5.3.5.9.8.2" class="indexterm"></a><p>
+     </p></div>
+
+#### 4\.1\.2\.5\. Constantes de chaînes de bits { id="SQL-SYNTAX-BIT-STRINGS" }
+
+<div class="pgContent"><a id="id-1.5.3.5.9.8.2" class="indexterm"></a><p>
      Les constantes de chaînes de bits ressemblent aux constantes de chaînes
      standard avec un <code class="literal">B</code> (majuscule ou minuscule) juste
      avant le guillemet du début (sans espace blanc), c'est-à-dire
@@ -398,7 +433,11 @@ $fonction$</pre><p>
      sur plusieurs lignes de la même façon que les constantes de chaînes
      habituelles. Le guillemet dollar ne peut pas être utilisé dans une
      constante de chaîne de bits.
-    </p></div><div class="sect3" id="SQL-SYNTAX-CONSTANTS-NUMERIC"><div class="titlepage"><div><div><h4 class="title">4.1.2.6. Constantes numériques <a href="#SQL-SYNTAX-CONSTANTS-NUMERIC" class="id_link">#</a></h4></div></div></div><a id="id-1.5.3.5.9.9.2" class="indexterm"></a><p>
+    </p></div>
+
+#### 4\.1\.2\.6\. Constantes numériques { id="SQL-SYNTAX-CONSTANTS-NUMERIC" }
+
+<div class="pgContent"><a id="id-1.5.3.5.9.9.2" class="indexterm"></a><p>
      Les constantes numériques sont acceptées dans ces formes générales :
 </p><pre class="synopsis"><em class="replaceable"><code>chiffres</code></em>
 <em class="replaceable"><code>chiffres</code></em>.[<span class="optional"><em class="replaceable"><code>chiffres</code></em></span>][<span class="optional">e[<span class="optional">+-</span>]<em class="replaceable"><code>chiffres</code></em></span>]
@@ -489,7 +528,11 @@ $fonction$</pre><p>
 
       Ce sont en fait des cas spéciaux des notations de conversion générales
       discutées après.
-     </p></div><div class="sect3" id="SQL-SYNTAX-CONSTANTS-GENERIC"><div class="titlepage"><div><div><h4 class="title">4.1.2.7. Constantes d'autres types <a href="#SQL-SYNTAX-CONSTANTS-GENERIC" class="id_link">#</a></h4></div></div></div><a id="id-1.5.3.5.9.10.2" class="indexterm"></a><p>
+     </p></div>
+
+#### 4\.1\.2\.7\. Constantes d'autres types { id="SQL-SYNTAX-CONSTANTS-GENERIC" }
+
+<div class="pgContent"><a id="id-1.5.3.5.9.10.2" class="indexterm"></a><p>
      Une constante de type arbitraire peut être saisie en utilisant une des
      notations suivantes :
 </p><pre class="synopsis"><em class="replaceable"><code>type</code></em> '<em class="replaceable"><code>chaîne</code></em>'
@@ -531,7 +574,11 @@ CAST ( '<em class="replaceable"><code>chaîne</code></em>' AS <em class="replace
      les types. La syntaxe <code class="literal">::</code> est un usage historique dans
      <span class="productname">PostgreSQL</span>, comme l'est la syntaxe d'appel de
      fonction.
-    </p></div></div><div class="sect2" id="SQL-SYNTAX-OPERATORS"><div class="titlepage"><div><div><h3 class="title">4.1.3. Opérateurs <a href="#SQL-SYNTAX-OPERATORS" class="id_link">#</a></h3></div></div></div><a id="id-1.5.3.5.10.2" class="indexterm"></a><p>
+    </p></div>
+
+### 4\.1\.3\. Opérateurs { id="SQL-SYNTAX-OPERATORS" }
+
+<div class="pgContent"><a id="id-1.5.3.5.10.2" class="indexterm"></a><p>
     Un nom d'opérateur est une séquence d'au plus <code class="symbol">NAMEDATALEN</code>-1
     (63 par défaut) caractères provenant de la liste suivante :
 </p><div class="literallayout"><p>+ - * / &lt; &gt; = ~ ! @ # % ^ &amp; | ` ?</p></div><p>
@@ -560,7 +607,11 @@ CAST ( '<em class="replaceable"><code>chaîne</code></em>' AS <em class="replace
     <code class="literal">X* @Y</code> pour vous assurer que
     <span class="productname">PostgreSQL</span> le lit comme deux noms d'opérateurs,
     et non pas comme un seul.
-   </p></div><div class="sect2" id="SQL-SYNTAX-SPECIAL-CHARS"><div class="titlepage"><div><div><h3 class="title">4.1.4. Caractères spéciaux <a href="#SQL-SYNTAX-SPECIAL-CHARS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 4\.1\.4\. Caractères spéciaux { id="SQL-SYNTAX-SPECIAL-CHARS" }
+
+<div class="pgContent"><p>
    Quelques caractères non alphanumériques ont une signification spéciale,
    différente de celle d'un opérateur. Les détails sur leur utilisation sont
    disponibles à l'endroit où l'élément de syntaxe respectif est décrit. Cette
@@ -604,7 +655,11 @@ CAST ( '<em class="replaceable"><code>chaîne</code></em>' AS <em class="replace
       et pour séparer les noms de schéma, table et colonne.
      </p></li></ul></div><p>
 
-   </p></div><div class="sect2" id="SQL-SYNTAX-COMMENTS"><div class="titlepage"><div><div><h3 class="title">4.1.5. Commentaires <a href="#SQL-SYNTAX-COMMENTS" class="id_link">#</a></h3></div></div></div><a id="id-1.5.3.5.12.2" class="indexterm"></a><p>
+   </p></div>
+
+### 4\.1\.5\. Commentaires { id="SQL-SYNTAX-COMMENTS" }
+
+<div class="pgContent"><a id="id-1.5.3.5.12.2" class="indexterm"></a><p>
     Un commentaire est une séquence de caractères commençant avec deux tirets
     et s'étendant jusqu'à la fin de la ligne, par exemple :
 </p><pre class="programlisting">-- Ceci est un commentaire standard en SQL</pre><p>
@@ -621,7 +676,11 @@ CAST ( '<em class="replaceable"><code>chaîne</code></em>' AS <em class="replace
    </p><p>
     Un commentaire est supprimé du flux en entrée avant une analyse plus poussée
     de la syntaxe et est remplacé par un espace blanc.
-   </p></div><div class="sect2" id="SQL-PRECEDENCE"><div class="titlepage"><div><div><h3 class="title">4.1.6. Précédence d'opérateurs <a href="#SQL-PRECEDENCE" class="id_link">#</a></h3></div></div></div><a id="id-1.5.3.5.13.2" class="indexterm"></a><p>
+   </p></div>
+
+### 4\.1\.6\. Précédence d'opérateurs { id="SQL-PRECEDENCE" }
+
+<div class="pgContent"><a id="id-1.5.3.5.13.2" class="indexterm"></a><p>
     Le <a class="xref" href="sql-syntax-lexical.html#SQL-PRECEDENCE-TABLE" title="Tableau 4.2. Précédence des opérateurs (du plus haut vers le plus bas)">Tableau 4.2</a> affiche la précédence et
     l'associativité des opérateurs dans <span class="productname">PostgreSQL</span>.
     La plupart des opérateurs ont la même précédence et sont associatifs par la
@@ -666,4 +725,4 @@ CAST ( '<em class="replaceable"><code>chaîne</code></em>' AS <em class="replace
      corriger le problème. Néanmoins, il existe des cas particuliers où une
      requête pourrait voir son comportement changé sans qu'une erreur
      d'analyse soit renvoyée.
-    </p></div></div></div></div></body></html>
+    </p></div></div>

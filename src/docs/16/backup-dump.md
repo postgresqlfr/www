@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>26.1. Sauvegarde SQL</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="backup.html" title="Chapitre 26. Sauvegardes et restaurations" /><link rel="next" href="backup-file.html" title="26.2. Sauvegarde de niveau système de fichiers" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="backup.html">Sauvegardes et restaurations</a></span> » <span class="breadcrumb-node">Sauvegarde <acronym class="acronym">SQL</acronym></span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="backup.html" title="Chapitre 26. Sauvegardes et restaurations">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="backup.html" title="Chapitre 26. Sauvegardes et restaurations">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="backup-file.html" title="26.2. Sauvegarde de niveau système de fichiers">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 26. Sauvegardes et restaurations </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 26.2. Sauvegarde de niveau système de fichiers</td></tr></table></div><div class="sect1" id="BACKUP-DUMP"><div class="titlepage"><div><div><h2 class="title" style="clear: both">26.1. Sauvegarde <acronym class="acronym">SQL</acronym> <a href="#BACKUP-DUMP" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="backup-dump.html#BACKUP-DUMP-RESTORE">26.1.1. Restaurer la sauvegarde</a></span></dt><dt><span class="sect2"><a href="backup-dump.html#BACKUP-DUMP-ALL">26.1.2. Utilisation de <span class="application">pg_dumpall</span></a></span></dt><dt><span class="sect2"><a href="backup-dump.html#BACKUP-DUMP-LARGE">26.1.3. Gérer les grosses bases de données</a></span></dt></dl></div><p>
+---
+title: "26.1. Sauvegarde SQL"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="backup.html">Sauvegardes et restaurations</a></span> » <span class="breadcrumb-node">Sauvegarde <acronym class="acronym">SQL</acronym></span><div class="supported-versions">Supported Versions: <a href="../18/backup-dump.html">18</a> / <a href="../17/backup-dump.html">17</a> / <strong>16</strong> / <a href="../15/backup-dump.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="backup.html" title="Chapitre 26. Sauvegardes et restaurations">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="backup.html" title="Chapitre 26. Sauvegardes et restaurations">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="backup-file.html" title="26.2. Sauvegarde de niveau système de fichiers">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 26. Sauvegardes et restaurations </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 26.2. Sauvegarde de niveau système de fichiers</td></tr></table></div></div>
+
+## 26\.1\. Sauvegarde <acronym class="acronym">SQL</acronym> { id="BACKUP-DUMP" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="backup-dump.html#BACKUP-DUMP-RESTORE">26.1.1. Restaurer la sauvegarde</a></span></dt><dt><span class="sect2"><a href="backup-dump.html#BACKUP-DUMP-ALL">26.1.2. Utilisation de <span class="application">pg_dumpall</span></a></span></dt><dt><span class="sect2"><a href="backup-dump.html#BACKUP-DUMP-LARGE">26.1.3. Gérer les grosses bases de données</a></span></dt></dl></div><p>
    Le principe est de produire un fichier texte de commandes SQL
    (appelé <span class="quote">« <span class="quote">fichier dump</span> »</span>), qui, si on le renvoie au serveur,
    recrée une base de données identique à celle sauvegardée.
@@ -65,7 +72,11 @@
    bloque pas les autres opérations sur la base lorsqu'il fonctionne
    (sauf celles qui nécessitent un verrou exclusif, comme la plupart des
    formes d'<code class="command">ALTER TABLE</code>.)
-  </p><div class="sect2" id="BACKUP-DUMP-RESTORE"><div class="titlepage"><div><div><h3 class="title">26.1.1. Restaurer la sauvegarde <a href="#BACKUP-DUMP-RESTORE" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 26\.1\.1\. Restaurer la sauvegarde { id="BACKUP-DUMP-RESTORE" }
+
+<div class="pgContent"><p>
     Les fichiers texte créés par <span class="application">pg_dump</span> peuvent
     être lus par le programme <span class="application">psql</span> en utilisant sa
     configuration par défaut. La syntaxe
@@ -139,7 +150,11 @@
     utiles ; voir <a class="xref" href="routine-vacuuming.html#VACUUM-FOR-STATISTICS" title="25.1.3. Maintenir les statistiques de l'optimiseur">Section 25.1.3</a> et <a class="xref" href="routine-vacuuming.html#AUTOVACUUM" title="25.1.6. Le démon auto-vacuum">Section 25.1.6</a> pour plus d'informations. Pour plus de conseils
     sur le chargement efficace de grosses quantités de données dans
     <span class="productname">PostgreSQL</span>, on peut se référer à la <a class="xref" href="populate.html" title="14.4. Remplir une base de données">Section 14.4</a>.
-   </p></div><div class="sect2" id="BACKUP-DUMP-ALL"><div class="titlepage"><div><div><h3 class="title">26.1.2. Utilisation de <span class="application">pg_dumpall</span> <a href="#BACKUP-DUMP-ALL" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 26\.1\.2\. Utilisation de <span class="application">pg\_dumpall</span> { id="BACKUP-DUMP-ALL" }
+
+<div class="pgContent"><p>
     <span class="application">pg_dump</span> ne sauvegarde qu'une seule base à la
     fois, et ne sauvegarde pas les informations relatives aux rôles et
     <span class="foreignphrase"><em class="foreignphrase">tablespaces</em></span> (parce que ceux-ci portent sur
@@ -181,7 +196,11 @@
     sauvegarder entièrement l'instance si la commande
     <span class="application">pg_dump</span> est utilisée pour sauvegarder les
     bases individuelles.
-   </p></div><div class="sect2" id="BACKUP-DUMP-LARGE"><div class="titlepage"><div><div><h3 class="title">26.1.3. Gérer les grosses bases de données <a href="#BACKUP-DUMP-LARGE" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 26\.1\.3\. Gérer les grosses bases de données { id="BACKUP-DUMP-LARGE" }
+
+<div class="pgContent"><p>
     Certains systèmes d'exploitation ont des limites sur la taille maximale
     des fichiers qui peuvent poser problème lors de la création de gros
     fichiers de sauvegarde avec <span class="application">pg_dump</span>.
@@ -262,4 +281,4 @@ pg_restore -d <em class="replaceable"><code>nom_base</code></em> <em class="repl
      archive, qu'elle soit dans le mode personnalisé ou répertoire. Elle n'a
      pas besoin d'avoir été créée avec le mode parallélisé de
      <code class="command">pg_dump</code>.
-    </p></div></div></div></body></html>
+    </p></div>

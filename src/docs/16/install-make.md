@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>17.3. Complilation et installation avec Autoconf et Make</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="install-getsource.html" title="17.2. Obtenir les sources" /><link rel="next" href="install-meson.html" title="17.4. Compilation et installation avec Meson" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="installation.html">Procédure d'installation depuis le code source</a></span> » <span class="breadcrumb-node">Complilation et installation avec Autoconf et Make</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="install-getsource.html" title="17.2. Obtenir les sources">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="installation.html" title="Chapitre 17. Procédure d'installation depuis le code source">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="install-meson.html" title="17.4. Compilation et installation avec Meson">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">17.2. Obtenir les sources </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 17.4. Compilation et installation avec Meson</td></tr></table></div><div class="sect1" id="INSTALL-MAKE"><div class="titlepage"><div><div><h2 class="title" style="clear: both">17.3. Complilation et installation avec Autoconf et Make <a href="#INSTALL-MAKE" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="install-make.html#INSTALL-SHORT-MAKE">17.3.1. Version courte</a></span></dt><dt><span class="sect2"><a href="install-make.html#INSTALL-PROCEDURE-MAKE">17.3.2. Procédure d'installation</a></span></dt><dt><span class="sect2"><a href="install-make.html#CONFIGURE-OPTIONS">17.3.3. Options de <code class="filename">configure</code></a></span></dt><dt><span class="sect2"><a href="install-make.html#CONFIGURE-ENVVARS">17.3.4. Variables d'environnement de <code class="filename">configure</code></a></span></dt></dl></div><div class="sect2" id="INSTALL-SHORT-MAKE"><div class="titlepage"><div><div><h3 class="title">17.3.1. Version courte <a href="#INSTALL-SHORT-MAKE" class="id_link">#</a></h3></div></div></div><p>
+---
+title: "17.3. Complilation et installation avec Autoconf et Make"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="installation.html">Procédure d'installation depuis le code source</a></span> » <span class="breadcrumb-node">Complilation et installation avec Autoconf et Make</span><div class="supported-versions">Supported Versions: <a href="../18/install-make.html">18</a> / <a href="../17/install-make.html">17</a> / <strong>16</strong></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="install-getsource.html" title="17.2. Obtenir les sources">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="installation.html" title="Chapitre 17. Procédure d'installation depuis le code source">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="install-meson.html" title="17.4. Compilation et installation avec Meson">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">17.2. Obtenir les sources </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 17.4. Compilation et installation avec Meson</td></tr></table></div></div>
+
+## 17\.3\. Complilation et installation avec Autoconf et Make { id="INSTALL-MAKE" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="install-make.html#INSTALL-SHORT-MAKE">17.3.1. Version courte</a></span></dt><dt><span class="sect2"><a href="install-make.html#INSTALL-PROCEDURE-MAKE">17.3.2. Procédure d'installation</a></span></dt><dt><span class="sect2"><a href="install-make.html#CONFIGURE-OPTIONS">17.3.3. Options de <code class="filename">configure</code></a></span></dt><dt><span class="sect2"><a href="install-make.html#CONFIGURE-ENVVARS">17.3.4. Variables d'environnement de <code class="filename">configure</code></a></span></dt></dl></div></div>
+
+### 17\.3\.1\. Version courte { id="INSTALL-SHORT-MAKE" }
+
+<div class="pgContent"><p>
 </p><pre class="synopsis">
 ./configure
 make
@@ -15,7 +26,11 @@ su - postgres
 /usr/local/pgsql/bin/psql test
 </pre><p>
    La version longue correspond au reste de cette <span class="phrase">section</span>.
-  </p></div><div class="sect2" id="INSTALL-PROCEDURE-MAKE"><div class="titlepage"><div><div><h3 class="title">17.3.2. Procédure d'installation <a href="#INSTALL-PROCEDURE-MAKE" class="id_link">#</a></h3></div></div></div><div class="procedure"><ol class="procedure" type="1"><li class="step" id="CONFIGURE"><p class="title"><strong>Configuration</strong></p><a id="id-1.6.4.7.3.2.1.2" class="indexterm"></a><p>
+  </p></div>
+
+### 17\.3\.2\. Procédure d'installation { id="INSTALL-PROCEDURE-MAKE" }
+
+<div class="pgContent"><div class="procedure"><ol class="procedure" type="1"><li class="step" id="CONFIGURE"><p class="title"><strong>Configuration</strong></p><a id="id-1.6.4.7.3.2.1.2" class="indexterm"></a><p>
     La première étape de la procédure d'installation est de configurer
     l'arborescence système et de choisir les options qui vous intéressent.
     Cela se fait en exécutant le script <code class="filename">configure</code>. Pour une
@@ -198,14 +213,22 @@ build-postgresql:
  il est conseillé de faire <code class="command">make distclean</code> avant de reconfigurer
  et recompiler. Sans cela, vos choix de configuration pourraient ne pas se
  propager à tous les endroits nécessaires.
-</p></div><div class="sect2" id="CONFIGURE-OPTIONS"><div class="titlepage"><div><div><h3 class="title">17.3.3. Options de <code class="filename">configure</code> <a href="#CONFIGURE-OPTIONS" class="id_link">#</a></h3></div></div></div><a id="id-1.6.4.7.4.2" class="indexterm"></a><p>
+</p></div>
+
+### 17\.3\.3\. Options de <code class="filename">configure</code> { id="CONFIGURE-OPTIONS" }
+
+<div class="pgContent"><a id="id-1.6.4.7.4.2" class="indexterm"></a><p>
   Les paramètres en ligne de commande à <code class="command">configure</code>
   sont expliqués ci-dessous.
   Cette liste n'est pas exhaustive (utilisez <code class="literal">./configure --help</code>
   pour en avoir une qui le soit). Les options non évoquées ici sont
   destinées à des utilisations avancées, comme la compilation croisée,
   et figurent dans la documentation standard d'Autoconf.
- </p><div class="sect3" id="CONFIGURE-OPTIONS-LOCATIONS"><div class="titlepage"><div><div><h4 class="title">17.3.3.1. Emplacements de l'installation <a href="#CONFIGURE-OPTIONS-LOCATIONS" class="id_link">#</a></h4></div></div></div><p>
+ </p></div>
+
+#### 17\.3\.3\.1\. Emplacements de l'installation { id="CONFIGURE-OPTIONS-LOCATIONS" }
+
+<div class="pgContent"><p>
    Ces options contrôlent où <code class="literal">make install</code> va poser
    les fichiers.
    L'option <code class="option">--prefix</code> est suffisante dans la plupart des cas.
@@ -304,7 +327,11 @@ build-postgresql:
     ces fichiers d'en-tête.
     Enfin, si nécessaire, un répertoire privé sera aussi créé sous
     <code class="varname">libdir</code>, pour les modules chargeables dynamiquement.
-   </p></div></div><div class="sect3" id="CONFIGURE-OPTIONS-FEATURES"><div class="titlepage"><div><div><h4 class="title">17.3.3.2. Fonctionnalités de <span class="productname">PostgreSQL</span> <a href="#CONFIGURE-OPTIONS-FEATURES" class="id_link">#</a></h4></div></div></div><p>
+   </p></div></div>
+
+#### 17\.3\.3\.2\. Fonctionnalités de <span class="productname">PostgreSQL</span> { id="CONFIGURE-OPTIONS-FEATURES" }
+
+<div class="pgContent"><p>
    Les options décrites dans cette section permettent d'ajouter
    diverses fonctionnalités de <span class="productname">PostgreSQL</span>
    qui ne sont pas compilées par défaut ; pour la plupart à cause du
@@ -471,7 +498,11 @@ build-postgresql:
       Compile avec libxslt, activant le module
       <a class="xref" href="xml2.html" title="F.50. xml2 -- fonctionnalités de requêtage XPath et XSLT">xml2</a> pour opérer des transformations XSL sur du XML.
       <code class="option">--with-libxml</code> doit être spécifié aussi.
-     </p></dd></dl></div></div><div class="sect3" id="CONFIGURE-OPTIONS-ANTI-FEATURES"><div class="titlepage"><div><div><h4 class="title">17.3.3.3. Anti-Fonctionnalités <a href="#CONFIGURE-OPTIONS-ANTI-FEATURES" class="id_link">#</a></h4></div></div></div><p>
+     </p></dd></dl></div></div>
+
+#### 17\.3\.3\.3\. Anti\-Fonctionnalités { id="CONFIGURE-OPTIONS-ANTI-FEATURES" }
+
+<div class="pgContent"><p>
    Les options décrites dans cette section permettent de désactiver
    certaines fonctionnalités de <span class="productname">PostgreSQL</span>
    compilées par défaut, mais que vous pouvez désactiver si ne sont pas
@@ -519,7 +550,11 @@ build-postgresql:
       de contrôler en toute sécurité leurs pointeurs de connexion privés.
       N'utiliser que sur les plateformes avec un support des threads
       défaillant.
-     </p></dd></dl></div></div><div class="sect3" id="CONFIGURE-OPTIONS-BUILD-PROCESS"><div class="titlepage"><div><div><h4 class="title">17.3.3.4. Détails du processus de compilation <a href="#CONFIGURE-OPTIONS-BUILD-PROCESS" class="id_link">#</a></h4></div></div></div><div class="variablelist"><dl class="variablelist"><dt id="CONFIGURE-OPTION-WITH-INCLUDES"><span class="term"><code class="option">--with-includes=<em class="replaceable"><code>RÉPERTOIRES</code></em></code></span> <a href="#CONFIGURE-OPTION-WITH-INCLUDES" class="id_link">#</a></dt><dd><p>
+     </p></dd></dl></div></div>
+
+#### 17\.3\.3\.4\. Détails du processus de compilation { id="CONFIGURE-OPTIONS-BUILD-PROCESS" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt id="CONFIGURE-OPTION-WITH-INCLUDES"><span class="term"><code class="option">--with-includes=<em class="replaceable"><code>RÉPERTOIRES</code></em></code></span> <a href="#CONFIGURE-OPTION-WITH-INCLUDES" class="id_link">#</a></dt><dd><p>
       <em class="replaceable"><code>RÉPERTOIRES</code></em> est une liste de répertoires,
       séparés par le caractère deux points (:), qui seront ajoutés à la liste de ceux
       où le compilateur recherche des fichiers d'en-tête.
@@ -586,7 +621,11 @@ build-postgresql:
       Typiquement, cela implique de configurer l'éditeur de liens
       du système d'exploitation pour les rechercher ;
       voir <a class="xref" href="install-post.html#INSTALL-POST-SHLIBS" title="17.5.1. Bibliothèques partagées">Section 17.5.1</a> pour plus de détails.
-     </p></dd></dl></div></div><div class="sect3" id="CONFIGURE-OPTIONS-MISC"><div class="titlepage"><div><div><h4 class="title">17.3.3.5. Divers <a href="#CONFIGURE-OPTIONS-MISC" class="id_link">#</a></h4></div></div></div><p>
+     </p></dd></dl></div></div>
+
+#### 17\.3\.3\.5\. Divers { id="CONFIGURE-OPTIONS-MISC" }
+
+<div class="pgContent"><p>
    Il est assez courant, particulièrement pour les compilations de test,
    de modifier le numéro de port avec l'option <code class="option">--with-pgport</code>.
    Les autres options de cette section ne sont recommandées que pour
@@ -654,7 +693,11 @@ build-postgresql:
       au niveau fichier, ce qui veut dire que vous ne pouvez pas utiliser
       <code class="command">pg_upgrade</code> pour mettre à jour vers une
       version compilée avec une taille de bloc de WAL différente.
-     </p></dd></dl></div></div><div class="sect3" id="CONFIGURE-OPTIONS-DEVEL"><div class="titlepage"><div><div><h4 class="title">17.3.3.6. Options pour les développeurs <a href="#CONFIGURE-OPTIONS-DEVEL" class="id_link">#</a></h4></div></div></div><p>
+     </p></dd></dl></div></div>
+
+#### 17\.3\.3\.6\. Options pour les développeurs { id="CONFIGURE-OPTIONS-DEVEL" }
+
+<div class="pgContent"><p>
    La plupart des options de cette section n'ont d'intérêt
    que pour développer ou déboguer <span class="productname">PostgreSQL</span>.
    Elles ne sont pas recommandées pour la production, sauf
@@ -754,7 +797,11 @@ build-postgresql:
       <code class="option">--with-segsize</code> et cette option sont toutes les deux
       précisées, cette option l'emporte. Cette option est seulement pour les
       développeurs, pour tester le code en relation aux segments.
-     </p></dd></dl></div></div></div><div class="sect2" id="CONFIGURE-ENVVARS"><div class="titlepage"><div><div><h3 class="title">17.3.4. Variables d'environnement de <code class="filename">configure</code> <a href="#CONFIGURE-ENVVARS" class="id_link">#</a></h3></div></div></div><a id="id-1.6.4.7.5.2" class="indexterm"></a><p>
+     </p></dd></dl></div></div>
+
+### 17\.3\.4\. Variables d'environnement de <code class="filename">configure</code> { id="CONFIGURE-ENVVARS" }
+
+<div class="pgContent"><a id="id-1.6.4.7.5.2" class="indexterm"></a><p>
   En plus des options de ligne de commande ordinaires décrites
   plus haut, <code class="filename">configure</code> répond à nombre
   de variables d'environnement.
@@ -888,4 +935,4 @@ build-postgresql:
    une affaire de préférence, mais l'usage parmi les développeurs
    est d'utiliser <code class="envar">PROFILE</code> pour les ajustements ponctuels,
    alors que <code class="envar">COPT</code> peut être conservée en permanence.
-  </p></div></div></div></div></body></html>
+  </p></div></div>

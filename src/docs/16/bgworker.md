@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>Chapitre 48. Processus en tâche de fond (background worker)</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="spi-exemples.html" title="47.6. Exemples" /><link rel="next" href="logicaldecoding.html" title="Chapitre 49. Décodage logique (Logical Decoding)" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-node">Processus en tâche de fond (background worker)</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="spi-exemples.html" title="47.6. Exemples">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="server-programming.html" title="Partie V. Programmation serveur">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="logicaldecoding.html" title="Chapitre 49. Décodage logique (Logical Decoding)">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">47.6. Exemples </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Chapitre 49. Décodage logique (Logical Decoding)</td></tr></table></div><div class="chapter" id="BGWORKER"><div class="titlepage"><div><div><h2 class="title">Chapitre 48. Processus en tâche de fond (background worker)</h2></div></div></div><a id="id-1.8.13.2" class="indexterm"></a><p>
+---
+title: "Chapitre 48. Processus en tâche de fond (background worker)"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-node">Processus en tâche de fond (background worker)</span><div class="supported-versions">Supported Versions: <a href="../18/bgworker.html">18</a> / <a href="../17/bgworker.html">17</a> / <strong>16</strong> / <a href="../15/bgworker.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="spi-exemples.html" title="47.6. Exemples">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="server-programming.html" title="Partie V. Programmation serveur">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="logicaldecoding.html" title="Chapitre 49. Décodage logique (Logical Decoding)">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">47.6. Exemples </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Chapitre 49. Décodage logique (Logical Decoding)</td></tr></table></div></div>
+
+## Chapitre 48\. Processus en tâche de fond (background worker) { id="BGWORKER" }
+
+<div class="pgContent"><a id="id-1.8.13.2" class="indexterm"></a><p>
   PostgreSQL peut être étendu pour lancer du code utilisateur dans des processus
   séparés. Ces processus sont démarrés, arrêtés et supervisés par
   <code class="command">postgres</code>, ce qui leur permet d'avoir un cycle de vie
@@ -249,4 +256,4 @@ typedef struct BackgroundWorker
  </p><p>
   Le nombre maximum de processus en tâche de fond enregistré est limité par
   <a class="xref" href="runtime-config-resource.html#GUC-MAX-WORKER-PROCESSES">max_worker_processes</a>.
- </p></div></div></body></html>
+ </p></div>

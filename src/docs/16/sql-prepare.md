@@ -1,6 +1,21 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>PREPARE</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-notify.html" title="NOTIFY" /><link rel="next" href="sql-prepare-transaction.html" title="PREPARE TRANSACTION" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">PREPARE</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-notify.html" title="NOTIFY">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-prepare-transaction.html" title="PREPARE TRANSACTION">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">NOTIFY </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> PREPARE TRANSACTION</td></tr></table></div><div class="refentry" id="SQL-PREPARE"><div class="titlepage"></div><a id="id-1.9.3.159.1" class="indexterm"></a><a id="id-1.9.3.159.2" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">PREPARE</span></h2><p>PREPARE — prépare une instruction pour exécution</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">PREPARE <em class="replaceable"><code>nom</code></em> [ (<em class="replaceable"><code>type_données</code></em> [, ...] ) ] AS <em class="replaceable"><code>instruction</code></em>
-  </pre></div><div class="refsect1" id="id-1.9.3.159.6"><h2>Description</h2><p>
+---
+title: "PREPARE"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">PREPARE</span><div class="supported-versions">Supported Versions: <a href="../18/sql-prepare.html">18</a> / <a href="../17/sql-prepare.html">17</a> / <strong>16</strong> / <a href="../15/sql-prepare.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-notify.html" title="NOTIFY">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-prepare-transaction.html" title="PREPARE TRANSACTION">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">NOTIFY </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> PREPARE TRANSACTION</td></tr></table></div><a id="SQL-PREPARE"></a><div class="titlepage"></div><a id="id-1.9.3.159.1" class="indexterm"></a><a id="id-1.9.3.159.2" class="indexterm"></a></div>
+
+## <span class="refentrytitle">PREPARE</span>
+
+<div class="pgContent"><p>PREPARE — prépare une instruction pour exécution</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">PREPARE <em class="replaceable"><code>nom</code></em> [ (<em class="replaceable"><code>type_données</code></em> [, ...] ) ] AS <em class="replaceable"><code>instruction</code></em>
+  </pre></div>
+
+## Description { id="id-1.9.3.159.6" }
+
+<div class="pgContent"><p>
    <code class="command">PREPARE</code> crée une instruction préparée. Une instruction
    préparée est un objet côté serveur qui peut être utilisé pour optimiser les
    performances. Quand l'instruction <code class="command">PREPARE</code> est exécutée,
@@ -41,7 +56,11 @@
    l'instruction est relativement simple à planifier ou à réécrire mais
    assez coûteuse à exécuter, l'avantage de performance des instructions
    préparées est moins net.
-  </p></div><div class="refsect1" id="id-1.9.3.159.7"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.159.7" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
       Un nom quelconque donné à cette instruction préparée particulière. Il
       doit être unique dans une session et est utilisé par la suite pour
       exécuter ou désallouer cette instruction préparée.
@@ -56,7 +75,11 @@
       Toute instruction <code class="command">SELECT</code>, <code class="command">INSERT</code>,
       <code class="command">UPDATE</code>, <code class="command">DELETE</code>, <code class="command">MERGE</code>
       ou <code class="command">VALUES</code>.
-     </p></dd></dl></div></div><div class="refsect1" id="SQL-PREPARE-NOTES"><h2>Notes</h2><p>
+     </p></dd></dl></div></div>
+
+## Notes { id="SQL-PREPARE-NOTES" }
+
+<div class="pgContent"><p>
    Une requête préparée peut être exécutée soit avec un <em class="firstterm">plan
     générique</em> soit avec un <em class="firstterm">plan
     personnalisé</em>. Un plan générique est le même pour toutes les
@@ -126,7 +149,11 @@ EXPLAIN EXECUTE <em class="replaceable"><code>nom</code></em>(<em class="replace
   </p><p>
    Vous pouvez voir toutes les instructions préparées disponibles dans la session
    en exécutant une requête sur la vue système <a class="link" href="view-pg-prepared-statements.html" title="54.15. pg_prepared_statements"><code class="structname">pg_prepared_statements</code></a>.
-  </p></div><div class="refsect1" id="SQL-PREPARE-EXAMPLES"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="SQL-PREPARE-EXAMPLES" }
+
+<div class="pgContent"><p>
    Crée une instruction préparée pour une instruction <code class="command">INSERT</code>,
    puis l'exécute :
    </p><pre class="programlisting">PREPARE fooplan (int, text, bool, numeric) AS
@@ -145,8 +172,16 @@ EXECUTE usrrptplan(1, current_date);
    Dans cet exemple, notez que le type de données du deuxième paramètre n'est
    pas indiqué, donc il est déduit du contexte dans lequel
    <code class="literal">$2</code> est utilisé.
-  </p></div><div class="refsect1" id="id-1.9.3.159.10"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="id-1.9.3.159.10" }
+
+<div class="pgContent"><p>
    Le standard SQL inclut une instruction <code class="command">PREPARE</code> mais il
    est seulement utilisé en SQL embarqué. Cette version de l'instruction
    <code class="command">PREPARE</code> utilise aussi une syntaxe quelque peu différente.
-  </p></div><div class="refsect1" id="id-1.9.3.159.11"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-deallocate.html" title="DEALLOCATE"><span class="refentrytitle">DEALLOCATE</span></a>, <a class="xref" href="sql-execute.html" title="EXECUTE"><span class="refentrytitle">EXECUTE</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.159.11" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-deallocate.html" title="DEALLOCATE"><span class="refentrytitle">DEALLOCATE</span></a>, <a class="xref" href="sql-execute.html" title="EXECUTE"><span class="refentrytitle">EXECUTE</span></a></span></div>

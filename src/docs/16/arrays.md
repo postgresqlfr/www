@@ -1,10 +1,21 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>8.15. Tableaux</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="datatype-json.html" title="8.14. Types JSON" /><link rel="next" href="rowtypes.html" title="8.16. Types composites" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="datatype.html">Types de données</a></span> » <span class="breadcrumb-node">Tableaux</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="datatype-json.html" title="8.14. Types JSON">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="datatype.html" title="Chapitre 8. Types de données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="rowtypes.html" title="8.16. Types composites">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">8.14. Types <acronym class="acronym">JSON</acronym> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 8.16. Types composites</td></tr></table></div><div class="sect1" id="ARRAYS"><div class="titlepage"><div><div><h2 class="title" style="clear: both">8.15. Tableaux <a href="#ARRAYS" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="arrays.html#ARRAYS-DECLARATION">8.15.1. Déclaration des types tableaux</a></span></dt><dt><span class="sect2"><a href="arrays.html#ARRAYS-INPUT">8.15.2. Saisie de valeurs de type tableau</a></span></dt><dt><span class="sect2"><a href="arrays.html#ARRAYS-ACCESSING">8.15.3. Accès aux tableaux</a></span></dt><dt><span class="sect2"><a href="arrays.html#ARRAYS-MODIFYING">8.15.4. Modification de tableaux</a></span></dt><dt><span class="sect2"><a href="arrays.html#ARRAYS-SEARCHING">8.15.5. Recherche dans les tableaux</a></span></dt><dt><span class="sect2"><a href="arrays.html#ARRAYS-IO">8.15.6. Syntaxe d'entrée et de sortie des tableaux</a></span></dt></dl></div><a id="id-1.5.7.23.2" class="indexterm"></a><p>
+---
+title: "8.15. Tableaux"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="datatype.html">Types de données</a></span> » <span class="breadcrumb-node">Tableaux</span><div class="supported-versions">Supported Versions: <a href="../18/arrays.html">18</a> / <a href="../17/arrays.html">17</a> / <strong>16</strong> / <a href="../15/arrays.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="datatype-json.html" title="8.14. Types JSON">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="datatype.html" title="Chapitre 8. Types de données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="rowtypes.html" title="8.16. Types composites">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">8.14. Types <acronym class="acronym">JSON</acronym> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 8.16. Types composites</td></tr></table></div></div>
+
+## 8\.15\. Tableaux { id="ARRAYS" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="arrays.html#ARRAYS-DECLARATION">8.15.1. Déclaration des types tableaux</a></span></dt><dt><span class="sect2"><a href="arrays.html#ARRAYS-INPUT">8.15.2. Saisie de valeurs de type tableau</a></span></dt><dt><span class="sect2"><a href="arrays.html#ARRAYS-ACCESSING">8.15.3. Accès aux tableaux</a></span></dt><dt><span class="sect2"><a href="arrays.html#ARRAYS-MODIFYING">8.15.4. Modification de tableaux</a></span></dt><dt><span class="sect2"><a href="arrays.html#ARRAYS-SEARCHING">8.15.5. Recherche dans les tableaux</a></span></dt><dt><span class="sect2"><a href="arrays.html#ARRAYS-IO">8.15.6. Syntaxe d'entrée et de sortie des tableaux</a></span></dt></dl></div><a id="id-1.5.7.23.2" class="indexterm"></a><p>
   <span class="productname">PostgreSQL</span> permet de définir des colonnes de
   table comme des tableaux multidimensionnels de longueur variable. Il est
   possible de créer des tableaux de n'importe quel type utilisateur :
   de base, énuméré, composé, intervalle, domaine.
- </p><div class="sect2" id="ARRAYS-DECLARATION"><div class="titlepage"><div><div><h3 class="title">8.15.1. Déclaration des types tableaux <a href="#ARRAYS-DECLARATION" class="id_link">#</a></h3></div></div></div><a id="id-1.5.7.23.4.2" class="indexterm"></a><p>
+ </p></div>
+
+### 8\.15\.1\. Déclaration des types tableaux { id="ARRAYS-DECLARATION" }
+
+<div class="pgContent"><a id="id-1.5.7.23.4.2" class="indexterm"></a><p>
    La création de la table suivante permet d'illustrer l'utilisation des types
    tableaux :
    </p><pre class="programlisting">CREATE TABLE sal_emp (
@@ -51,7 +62,11 @@
    </pre><p>
    Néanmoins, comme indiqué précédemment, <span class="productname">PostgreSQL</span>
    n'impose aucune restriction sur la taille dans tous les cas.
-  </p></div><div class="sect2" id="ARRAYS-INPUT"><div class="titlepage"><div><div><h3 class="title">8.15.2. Saisie de valeurs de type tableau <a href="#ARRAYS-INPUT" class="id_link">#</a></h3></div></div></div><a id="id-1.5.7.23.5.2" class="indexterm"></a><p>
+  </p></div>
+
+### 8\.15\.2\. Saisie de valeurs de type tableau { id="ARRAYS-INPUT" }
+
+<div class="pgContent"><a id="id-1.5.7.23.5.2" class="indexterm"></a><p>
    Pour écrire une valeur de type tableau comme une constante littérale,
    on encadre les valeurs des éléments par des accolades et on les sépare par des
    virgules (ce n'est pas différent de la syntaxe C utilisée
@@ -134,7 +149,11 @@ INSERT INTO sal_emp
   encadrées par des guillemets simples au lieu de guillemets doubles comme cela
   est le cas dans un tableau littéral. La syntaxe du constructeur
   <code class="literal">ARRAY</code> est discutée plus en profondeur dans la <a class="xref" href="sql-expressions.html#SQL-SYNTAX-ARRAY-CONSTRUCTORS" title="4.2.12. Constructeurs de tableaux">Section 4.2.12</a>.
- </p></div><div class="sect2" id="ARRAYS-ACCESSING"><div class="titlepage"><div><div><h3 class="title">8.15.3. Accès aux tableaux <a href="#ARRAYS-ACCESSING" class="id_link">#</a></h3></div></div></div><a id="id-1.5.7.23.6.2" class="indexterm"></a><p>
+ </p></div>
+
+### 8\.15\.3\. Accès aux tableaux { id="ARRAYS-ACCESSING" }
+
+<div class="pgContent"><a id="id-1.5.7.23.6.2" class="indexterm"></a><p>
   Quelques requêtes lancées sur la table permettent d'éclairer le propos
   précédent. Tout d'abord, l'accès à un seul élément du tableau.
   Cette requête retrouve le nom des employés dont la paye a
@@ -286,7 +305,11 @@ SELECT cardinality(planning) FROM sal_emp WHERE nom = 'Carol';
            4
 (1 row)
    </pre><p>
-  </p></div><div class="sect2" id="ARRAYS-MODIFYING"><div class="titlepage"><div><div><h3 class="title">8.15.4. Modification de tableaux <a href="#ARRAYS-MODIFYING" class="id_link">#</a></h3></div></div></div><a id="id-1.5.7.23.7.2" class="indexterm"></a><p>
+  </p></div>
+
+### 8\.15\.4\. Modification de tableaux { id="ARRAYS-MODIFYING" }
+
+<div class="pgContent"><a id="id-1.5.7.23.7.2" class="indexterm"></a><p>
    La valeur d'un tableau peut être complètement remplacée :
 
    </p><pre class="programlisting">UPDATE sal_emp SET paye_par_semaine = '{25000,25000,27000,27000}'
@@ -461,7 +484,11 @@ SELECT array_append(ARRAY[1, 2], NULL);    -- ceci peut être voulu
    corriger en convertissant la constante dans le type de données d'un élément
    du tableau. L'utilisation de la fonction <code class="function">array_append</code>
    peut être préférable.
-  </p></div><div class="sect2" id="ARRAYS-SEARCHING"><div class="titlepage"><div><div><h3 class="title">8.15.5. Recherche dans les tableaux <a href="#ARRAYS-SEARCHING" class="id_link">#</a></h3></div></div></div><a id="id-1.5.7.23.8.2" class="indexterm"></a><p>
+  </p></div>
+
+### 8\.15\.5\. Recherche dans les tableaux { id="ARRAYS-SEARCHING" }
+
+<div class="pgContent"><a id="id-1.5.7.23.8.2" class="indexterm"></a><p>
    Pour rechercher une valeur dans un tableau, il faut vérifier chaque valeur
    dans le tableau. Ceci peut se faire à la main lorsque la taille du
    tableau est connue. Par exemple :
@@ -533,7 +560,11 @@ SELECT array_positions(ARRAY[1, 4, 3, 1, 3, 4, 2, 1], 1);
     ligne pour chaque élément faisant partie du tableau. Cela simplifie
     la recherche et fonctionne mieux dans le cas d'un grand nombre
     d'éléments.
-   </p></div></div><div class="sect2" id="ARRAYS-IO"><div class="titlepage"><div><div><h3 class="title">8.15.6. Syntaxe d'entrée et de sortie des tableaux <a href="#ARRAYS-IO" class="id_link">#</a></h3></div></div></div><a id="id-1.5.7.23.9.2" class="indexterm"></a><p>
+   </p></div></div>
+
+### 8\.15\.6\. Syntaxe d'entrée et de sortie des tableaux { id="ARRAYS-IO" }
+
+<div class="pgContent"><a id="id-1.5.7.23.9.2" class="indexterm"></a><p>
    La représentation externe du type texte d'une valeur de type tableau consiste en
    des éléments interprétés suivant les règles de conversion d'entrées/sorties
    pour le type de l'élément du tableau, plus des décorations indiquant la
@@ -616,4 +647,4 @@ SELECT f1[1][-2][3] AS e1, f1[1][-1][5] AS e2
     que la syntaxe de tableau littéral lors de l'écriture des valeurs du tableau
     en commandes SQL. Avec <code class="literal">ARRAY</code>, les valeurs de l'élément individuel
     sont écrites comme elles le seraient si elles ne faisaient pas partie d'un tableau.
-   </p></div></div></div></div></body></html>
+   </p></div></div>

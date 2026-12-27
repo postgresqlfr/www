@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>REVOKE</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-reset.html" title="RESET" /><link rel="next" href="sql-rollback.html" title="ROLLBACK" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">REVOKE</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-reset.html" title="RESET">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-rollback.html" title="ROLLBACK">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">RESET </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> ROLLBACK</td></tr></table></div><div class="refentry" id="SQL-REVOKE"><div class="titlepage"></div><a id="id-1.9.3.166.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">REVOKE</span></h2><p>REVOKE — supprime les droits d'accès</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">REVOKE [ GRANT OPTION FOR ]
+---
+title: "REVOKE"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">REVOKE</span><div class="supported-versions">Supported Versions: <a href="../18/sql-revoke.html">18</a> / <a href="../17/sql-revoke.html">17</a> / <strong>16</strong> / <a href="../15/sql-revoke.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-reset.html" title="RESET">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-rollback.html" title="ROLLBACK">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">RESET </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> ROLLBACK</td></tr></table></div><a id="SQL-REVOKE"></a><div class="titlepage"></div><a id="id-1.9.3.166.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">REVOKE</span>
+
+<div class="pgContent"><p>REVOKE — supprime les droits d'accès</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">REVOKE [ GRANT OPTION FOR ]
     { { SELECT | INSERT | UPDATE | DELETE | TRUNCATE | REFERENCES | TRIGGER }
     [, ...] | ALL [ PRIVILEGES ] }
     ON { [ TABLE ] <em class="replaceable"><code>nom_table</code></em> [, ...]
@@ -115,7 +126,11 @@ REVOKE [ { ADMIN | INHERIT | SET } OPTION FOR ]
   | CURRENT_ROLE
   | CURRENT_USER
   | SESSION_USER
-  </pre></div><div class="refsect1" id="SQL-REVOKE-DESCRIPTION"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="SQL-REVOKE-DESCRIPTION" }
+
+<div class="pgContent"><p>
    La commande <code class="command">REVOKE</code> retire des droits précédemment
    attribués à un ou plusieurs rôles.
    Le mot clé <code class="literal">PUBLIC</code> fait référence au groupe implicitement
@@ -174,7 +189,11 @@ REVOKE [ { ADMIN | INHERIT | SET } OPTION FOR ]
    de rôle, il est aussi possible de révoquer <code class="literal">INHERIT OPTION</code>
    ou <code class="literal">SET OPTION</code>. Ceci est équivalent à configurer la valeur
    de l'option correspondante à <code class="literal">FALSE</code>.
-  </p></div><div class="refsect1" id="SQL-REVOKE-NOTES"><h2>Notes</h2><p>
+  </p></div>
+
+## Notes { id="SQL-REVOKE-NOTES" }
+
+<div class="pgContent"><p>
    Un utilisateur ne peut révoquer que les droits qu'il a donnés
    directement. Si, par exemple, un utilisateur A a donné un droit
    et la possibilité de le transmettre à un utilisateur B, et que
@@ -232,7 +251,11 @@ REVOKE [ { ADMIN | INHERIT | SET } OPTION FOR ]
    Voir <a class="xref" href="ddl-priv.html" title="5.7. Droits">Section 5.7</a> pour plus d'informations sur les types de
    droit spécifiques, ainsi que sur la façon pour inspecter les droits des
    objets.
-  </p></div><div class="refsect1" id="SQL-REVOKE-EXAMPLES"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="SQL-REVOKE-EXAMPLES" }
+
+<div class="pgContent"><p>
    Enlève au groupe public le droit d'insérer des lignes dans la table
    <code class="literal">films</code> :
 
@@ -253,11 +276,19 @@ REVOKE [ { ADMIN | INHERIT | SET } OPTION FOR ]
 
    </p><pre class="programlisting">REVOKE admins FROM joe;
    </pre><p>
-  </p></div><div class="refsect1" id="SQL-REVOKE-COMPATIBILITY"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="SQL-REVOKE-COMPATIBILITY" }
+
+<div class="pgContent"><p>
    La note de compatibilité de la commande <a class="link" href="sql-grant.html" title="GRANT"><code class="command">GRANT</code></a>
    s'applique par analogie à
    <code class="command">REVOKE</code>. Les mots clés <code class="literal">RESTRICT</code>
    ou <code class="literal">CASCADE</code> sont requis d'après le standard, mais
    <span class="productname">PostgreSQL</span> utilise <code class="literal">RESTRICT</code> par
    défaut.
-  </p></div><div class="refsect1" id="id-1.9.3.166.9"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-grant.html" title="GRANT"><span class="refentrytitle" id="SQL-GRANT-TITLE">GRANT</span></a>, <a class="xref" href="sql-alterdefaultprivileges.html" title="ALTER DEFAULT PRIVILEGES"><span class="refentrytitle">ALTER DEFAULT PRIVILEGES</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.166.9" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-grant.html" title="GRANT"><span class="refentrytitle" id="SQL-GRANT-TITLE">GRANT</span></a>, <a class="xref" href="sql-alterdefaultprivileges.html" title="ALTER DEFAULT PRIVILEGES"><span class="refentrytitle">ALTER DEFAULT PRIVILEGES</span></a></span></div>

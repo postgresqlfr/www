@@ -1,0 +1,241 @@
+---
+title: "9.6. Fonctions et opérateurs pour les chaînes de bit"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 18.6</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="functions.html">Fonctions et opérateurs</a></span> » <span class="breadcrumb-node">Fonctions et opérateurs pour les chaînes de bit</span><div class="supported-versions">Supported Versions: <strong>18</strong> / <a href="../17/functions-bitstring.html">17</a> / <a href="../16/functions-bitstring.html">16</a> / <a href="../15/functions-bitstring.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="functions-binarystring.html" title="9.5. Fonctions et opérateurs pour les chaînes binaires">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="functions.html" title="Chapitre 9. Fonctions et opérateurs">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="functions-matching.html" title="9.7. Correspondance de motif">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">9.5. Fonctions et opérateurs pour les chaînes binaires </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 18.6">Sommaire</a></td><td width="40%" align="right" valign="top"> 9.7. Correspondance de motif</td></tr></table></div></div>
+
+## 9\.6\. Fonctions et opérateurs pour les chaînes de bit { id="FUNCTIONS-BITSTRING" }
+
+<div class="pgContent"><a id="id-1.5.8.12.2" class="indexterm"></a><p>
+  Cette section décrit les fonctions et opérateurs pour examiner et
+  manipuler les chaînes de bit, c'est-à-dire des valeurs de type
+  <code class="type">bit</code> et <code class="type">bit varying</code>. (Alors que seul le type
+  <code class="type">bit</code> est mentionné dans ces tables, les valeurs de type
+  <code class="type">bit varying</code> peuvent être utilisées de façon interchangeable.)
+  Les chaînes de bit supportent les opérateurs de comparaison habituels
+  indiqués dans <a class="xref" href="functions-comparison.html#FUNCTIONS-COMPARISON-OP-TABLE" title="Tableau 9.1. Opérateurs de comparaison">Tableau 9.1</a>, ainsi que
+  les opérateurs montrés dans <a class="xref" href="functions-bitstring.html#FUNCTIONS-BIT-STRING-OP-TABLE" title="Tableau 9.14. Opérateurs pour les chaînes de bit">Tableau 9.14</a>.
+ </p><div class="table" id="FUNCTIONS-BIT-STRING-OP-TABLE"><p class="title"><strong>Tableau 9.14. Opérateurs pour les chaînes de bit</strong></p><div class="table-contents"><table class="table" summary="Opérateurs pour les chaînes de bit" border="1"><colgroup><col /></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
+       Opérateur
+      </p>
+      <p>
+       Description
+      </p>
+      <p>
+       Exemple(s)
+      </p></th></tr></thead><tbody><tr><td class="func_table_entry"><p class="func_signature">
+       <code class="type">bit</code> <code class="literal">||</code> <code class="type">bit</code>
+       → <code class="returnvalue">bit</code>
+      </p>
+      <p>
+       Concaténation
+      </p>
+      <p>
+       <code class="literal">B'10001' || B'011'</code>
+       → <code class="returnvalue">10001011</code>
+      </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+       <code class="type">bit</code> <code class="literal">&amp;</code> <code class="type">bit</code>
+       → <code class="returnvalue">bit</code>
+      </p>
+      <p>
+       AND bit à bit (les arguments doivent être de même longueur)
+      </p>
+      <p>
+       <code class="literal">B'10001' &amp; B'01101'</code>
+       → <code class="returnvalue">00001</code>
+      </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+       <code class="type">bit</code> <code class="literal">|</code> <code class="type">bit</code>
+       → <code class="returnvalue">bit</code>
+      </p>
+      <p>
+       OR bit à bit (les arguments doivent être de même longueur)
+      </p>
+      <p>
+       <code class="literal">B'10001' | B'01101'</code>
+       → <code class="returnvalue">11101</code>
+      </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+       <code class="type">bit</code> <code class="literal">#</code> <code class="type">bit</code>
+       → <code class="returnvalue">bit</code>
+      </p>
+      <p>
+       OR exclusif bit à bit (les arguments doivent être de même longueur)
+      </p>
+      <p>
+       <code class="literal">B'10001' # B'01101'</code>
+       → <code class="returnvalue">11100</code>
+      </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+       <code class="literal">~</code> <code class="type">bit</code>
+       → <code class="returnvalue">bit</code>
+      </p>
+      <p>
+       NOT bit à bit
+      </p>
+      <p>
+       <code class="literal">~ B'10001'</code>
+       → <code class="returnvalue">01110</code>
+      </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+       <code class="type">bit</code> <code class="literal">&lt;&lt;</code> <code class="type">integer</code>
+       → <code class="returnvalue">bit</code>
+      </p>
+      <p>
+       Décalage à gauche bit à bit
+       (la longueur de la chaîne est préservée)
+      </p>
+      <p>
+       <code class="literal">B'10001' &lt;&lt; 3</code>
+       → <code class="returnvalue">01000</code>
+      </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+       <code class="type">bit</code> <code class="literal">&gt;&gt;</code> <code class="type">integer</code>
+       → <code class="returnvalue">bit</code>
+      </p>
+      <p>
+       Décalage à droite bit à bit
+       (la longueur de la chaîne est préservée)
+      </p>
+      <p>
+       <code class="literal">B'10001' &gt;&gt; 2</code>
+       → <code class="returnvalue">00100</code>
+      </p></td></tr></tbody></table></div></div><br class="table-break" /><p>
+  Certaines des fonctions disponibles pour les chaînes binaires sont aussi
+  disponibles pour les chaînes de bit, comme indiquées dans <a class="xref" href="functions-bitstring.html#FUNCTIONS-BIT-STRING-TABLE" title="Tableau 9.15. Fonctions pour les chaînes de bit">Tableau 9.15</a>.
+ </p><div class="table" id="FUNCTIONS-BIT-STRING-TABLE"><p class="title"><strong>Tableau 9.15. Fonctions pour les chaînes de bit</strong></p><div class="table-contents"><table class="table" summary="Fonctions pour les chaînes de bit" border="1"><colgroup><col /></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
+       Fonction
+      </p>
+      <p>
+       Description
+      </p>
+      <p>
+       Exemple(s)
+      </p></th></tr></thead><tbody><tr><td class="func_table_entry"><p class="func_signature">
+      <a id="id-1.5.8.12.6.2.2.1.1.1.1" class="indexterm"></a>
+      <code class="function">bit_count</code> ( <code class="type">bit</code> )
+      → <code class="returnvalue">bigint</code>
+     </p>
+     <p>
+      Retourne le nombre de bits initialisés dans la chaîne de bits (aussi appelée
+      <span class="quote">« <span class="quote">popcount</span> »</span>).
+     </p>
+     <p>
+      <code class="literal">bit_count(B'10111')</code>
+      → <code class="returnvalue">4</code>
+     </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+       <a id="id-1.5.8.12.6.2.2.2.1.1.1" class="indexterm"></a>
+       <code class="function">bit_length</code> ( <code class="type">bit</code> )
+       → <code class="returnvalue">integer</code>
+      </p>
+      <p>
+       Renvoie le nombre de bits d'une chaîne de bit.
+      </p>
+      <p>
+       <code class="literal">bit_length(B'10111')</code>
+       → <code class="returnvalue">5</code>
+      </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+       <a id="id-1.5.8.12.6.2.2.3.1.1.1" class="indexterm"></a>
+       <a id="id-1.5.8.12.6.2.2.3.1.1.2" class="indexterm"></a>
+       <code class="function">length</code> ( <code class="type">bit</code> )
+       → <code class="returnvalue">integer</code>
+      </p>
+      <p>
+       Renvoie le nombre de bits d'une chaîne de bit.
+      </p>
+      <p>
+       <code class="literal">length(B'10111')</code>
+       → <code class="returnvalue">5</code>
+      </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+       <a id="id-1.5.8.12.6.2.2.4.1.1.1" class="indexterm"></a>
+       <code class="function">octet_length</code> ( <code class="type">bit</code> )
+       → <code class="returnvalue">integer</code>
+      </p>
+      <p>
+       Renvoie le nombre d'octets d'une chaîne de bit.
+      </p>
+      <p>
+       <code class="literal">octet_length(B'1011111011')</code>
+       → <code class="returnvalue">2</code>
+      </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+       <a id="id-1.5.8.12.6.2.2.5.1.1.1" class="indexterm"></a>
+       <code class="function">overlay</code> ( <em class="parameter"><code>bits</code></em> <code class="type">bit</code> <code class="literal">PLACING</code> <em class="parameter"><code>newsubstring</code></em> <code class="type">bit</code> <code class="literal">FROM</code> <em class="parameter"><code>start</code></em> <code class="type">integer</code> [<span class="optional"> <code class="literal">FOR</code> <em class="parameter"><code>count</code></em> <code class="type">integer</code> </span>] )
+       → <code class="returnvalue">bit</code>
+      </p>
+      <p>
+       Remplace la sous-chaîne de <em class="parameter"><code>bits</code></em> commençant au
+       <em class="parameter"><code>start</code></em>-ième bit et s'étendant sur
+       <em class="parameter"><code>count</code></em> bits avec
+       <em class="parameter"><code>newsubstring</code></em>. Si <em class="parameter"><code>count</code></em>
+       est omis, sa valeur par défaut est la longueur de
+       <em class="parameter"><code>newsubstring</code></em>.
+      </p>
+      <p>
+       <code class="literal">overlay(B'01010101010101010' placing B'11111' from 2 for 3)</code>
+       → <code class="returnvalue">0111110101010101010</code>
+      </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+       <a id="id-1.5.8.12.6.2.2.6.1.1.1" class="indexterm"></a>
+       <code class="function">position</code> ( <em class="parameter"><code>substring</code></em> <code class="type">bit</code> <code class="literal">IN</code> <em class="parameter"><code>bits</code></em> <code class="type">bit</code> )
+       → <code class="returnvalue">integer</code>
+      </p>
+      <p>
+       Renvoie la position de départ de <em class="parameter"><code>substring</code></em>
+       dans <em class="parameter"><code>bits</code></em>, ou zéro s'il n'est pas présent.
+      </p>
+      <p>
+       <code class="literal">position(B'010' in B'000001101011')</code>
+       → <code class="returnvalue">8</code>
+      </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+       <a id="id-1.5.8.12.6.2.2.7.1.1.1" class="indexterm"></a>
+       <code class="function">substring</code> ( <em class="parameter"><code>bits</code></em> <code class="type">bit</code> [<span class="optional"> <code class="literal">FROM</code> <em class="parameter"><code>start</code></em> <code class="type">integer</code> </span>] [<span class="optional"> <code class="literal">FOR</code> <em class="parameter"><code>count</code></em> <code class="type">integer</code> </span>] )
+       → <code class="returnvalue">bit</code>
+      </p>
+      <p>
+       Extrait la sous-chaîne de <em class="parameter"><code>bits</code></em> commençant au
+       <em class="parameter"><code>start</code></em>-ième bit s'il est précisé, et s'arrêtant
+       après <em class="parameter"><code>count</code></em> bits s'il est précisé. Il est
+       requis qu'au moins soit <em class="parameter"><code>start</code></em> soit
+       <em class="parameter"><code>count</code></em> soient renseignés.
+      </p>
+      <p>
+       <code class="literal">substring(B'110010111111' from 3 for 2)</code>
+       → <code class="returnvalue">00</code>
+      </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+       <a id="id-1.5.8.12.6.2.2.8.1.1.1" class="indexterm"></a>
+       <code class="function">get_bit</code> ( <em class="parameter"><code>bits</code></em> <code class="type">bit</code>,
+       <em class="parameter"><code>n</code></em> <code class="type">integer</code> )
+       → <code class="returnvalue">integer</code>
+      </p>
+      <p>
+       Extrait le <em class="parameter"><code>n</code></em>-ième bit de la chaîne de bits.
+       Le premier bit (le plus à gauche) est le bit 0.
+      </p>
+      <p>
+       <code class="literal">get_bit(B'101010101010101010', 6)</code>
+       → <code class="returnvalue">1</code>
+      </p></td></tr><tr><td class="func_table_entry"><p class="func_signature">
+       <a id="id-1.5.8.12.6.2.2.9.1.1.1" class="indexterm"></a>
+       <code class="function">set_bit</code> ( <em class="parameter"><code>bits</code></em> <code class="type">bit</code>,
+       <em class="parameter"><code>n</code></em> <code class="type">integer</code>,
+       <em class="parameter"><code>newvalue</code></em> <code class="type">integer</code> )
+       → <code class="returnvalue">bit</code>
+      </p>
+      <p>
+       Initialise le <em class="parameter"><code>n</code></em>-ième bit dans la chaîne de bit
+       avec <em class="parameter"><code>newvalue</code></em>. Le premier bit (le plus à
+       gauche) est le bit 0.
+      </p>
+      <p>
+       <code class="literal">set_bit(B'101010101010101010', 6, 0)</code>
+       → <code class="returnvalue">101010001010101010</code>
+      </p></td></tr></tbody></table></div></div><br class="table-break" /><p>
+  De plus, il est possible de convertir les valeurs intégrales à partir ou
+  vers le type <code class="type">bit</code>. Convertir un entier en <code class="type">bit(n)</code>
+  copie les <code class="literal">n</code> bits les plus à droite. Convertir un entier
+  en une chaîne de bits, dont la largeur est plus importante que l'entier
+  lui-même, l'étendra sur la gauche. Quelques exemples :
+  </p><pre class="programlisting">
+44::bit(10)                    <em class="lineannotation"><span class="lineannotation">0000101100</span></em>
+44::bit(3)                     <em class="lineannotation"><span class="lineannotation">100</span></em>
+cast(-44 as bit(12))           <em class="lineannotation"><span class="lineannotation">111111010100</span></em>
+'1110'::bit(4)::integer        <em class="lineannotation"><span class="lineannotation">14</span></em>
+  </pre><p>
+  Il faut noter que la conversion vers simplement <span class="quote">« <span class="quote">bit</span> »</span>
+  signifie une conversion vers <code class="literal">bit(1)</code>, et ne renverra
+  donc que le bit le moins significatif de l'entier.
+ </p></div>

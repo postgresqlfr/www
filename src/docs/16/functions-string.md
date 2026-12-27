@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>9.4. Fonctions et opérateurs sur des chaînes de caractères</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="functions-math.html" title="9.3. Fonctions et opérateurs mathématiques" /><link rel="next" href="functions-binarystring.html" title="9.5. Fonctions et opérateurs pour les chaînes binaires" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="functions.html">Fonctions et opérateurs</a></span> » <span class="breadcrumb-node">Fonctions et opérateurs sur des chaînes de caractères</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="functions-math.html" title="9.3. Fonctions et opérateurs mathématiques">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="functions.html" title="Chapitre 9. Fonctions et opérateurs">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="functions-binarystring.html" title="9.5. Fonctions et opérateurs pour les chaînes binaires">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">9.3. Fonctions et opérateurs mathématiques </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 9.5. Fonctions et opérateurs pour les chaînes binaires</td></tr></table></div><div class="sect1" id="FUNCTIONS-STRING"><div class="titlepage"><div><div><h2 class="title" style="clear: both">9.4. Fonctions et opérateurs sur des chaînes de caractères <a href="#FUNCTIONS-STRING" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="functions-string.html#FUNCTIONS-STRING-FORMAT">9.4.1. <code class="function">format</code></a></span></dt></dl></div><p>
+---
+title: "9.4. Fonctions et opérateurs sur des chaînes de caractères"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="functions.html">Fonctions et opérateurs</a></span> » <span class="breadcrumb-node">Fonctions et opérateurs sur des chaînes de caractères</span><div class="supported-versions">Supported Versions: <a href="../18/functions-string.html">18</a> / <a href="../17/functions-string.html">17</a> / <strong>16</strong> / <a href="../15/functions-string.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="functions-math.html" title="9.3. Fonctions et opérateurs mathématiques">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="functions.html" title="Chapitre 9. Fonctions et opérateurs">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="functions-binarystring.html" title="9.5. Fonctions et opérateurs pour les chaînes binaires">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">9.3. Fonctions et opérateurs mathématiques </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 9.5. Fonctions et opérateurs pour les chaînes binaires</td></tr></table></div></div>
+
+## 9\.4\. Fonctions et opérateurs sur des chaînes de caractères { id="FUNCTIONS-STRING" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="functions-string.html#FUNCTIONS-STRING-FORMAT">9.4.1. <code class="function">format</code></a></span></dt></dl></div><p>
   Cette section décrit les fonctions et opérateurs pour l'examen et la
   manipulation de valeurs de type chaîne de caractères. Dans ce contexte,
   les chaînes incluent les valeurs de type <code class="type">character</code>,
@@ -1069,7 +1076,11 @@
  </p><p>
   Voir aussi la fonction d'agrégat <code class="function">string_agg</code> in <a class="xref" href="functions-aggregate.html" title="9.21. Fonctions d'agrégat">Section 9.21</a>, et les fonctions de conversions entre des
   chaînes de caractères et le type <code class="type">bytea</code> dans <a class="xref" href="functions-binarystring.html#FUNCTIONS-BINARYSTRING-CONVERSIONS" title="Tableau 9.13. Fonctions de conversion texte/binaire">Tableau 9.13</a>.
- </p><div class="sect2" id="FUNCTIONS-STRING-FORMAT"><div class="titlepage"><div><div><h3 class="title">9.4.1. <code class="function">format</code> <a href="#FUNCTIONS-STRING-FORMAT" class="id_link">#</a></h3></div></div></div><a id="id-1.5.8.10.10.2" class="indexterm"></a><p>
+ </p></div>
+
+### 9\.4\.1\. <code class="function">format</code> { id="FUNCTIONS-STRING-FORMAT" }
+
+<div class="pgContent"><a id="id-1.5.8.10.10.2" class="indexterm"></a><p>
    La fonction <code class="function">format</code> produit une sortie formatée
    suivant une chaîne de formatage, dans un style similaire à la fonction C
    <code class="function">sprintf</code>.
@@ -1222,4 +1233,4 @@ SELECT format('Testing %3$s, %2$s, %s', 'one', 'two', 'three');
    Les jokers de format <code class="literal">%I</code> et <code class="literal">%L</code> sont
    particulièrement utiles pour construire en toute sécurité des requêtes
    SQL dynamiques. Voir <a class="xref" href="plpgsql-statements.html#PLPGSQL-QUOTE-LITERAL-EXAMPLE" title="Exemple 43.1. Mettre entre guillemets des valeurs dans des requêtes dynamiques">Exemple 43.1</a>.
-  </p></div></div></div></body></html>
+  </p></div>

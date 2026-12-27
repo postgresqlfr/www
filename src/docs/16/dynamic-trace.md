@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>28.5. Traces dynamiques</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="progress-reporting.html" title="28.4. Rapporter la progression" /><link rel="next" href="diskusage.html" title="Chapitre 29. Surveiller l'utilisation des disques" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="monitoring.html">Superviser l'activité de la base de données</a></span> » <span class="breadcrumb-node">Traces dynamiques</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="progress-reporting.html" title="28.4. Rapporter la progression">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="monitoring.html" title="Chapitre 28. Superviser l'activité de la base de données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="diskusage.html" title="Chapitre 29. Surveiller l'utilisation des disques">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">28.4. Rapporter la progression </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Chapitre 29. Surveiller l'utilisation des disques</td></tr></table></div><div class="sect1" id="DYNAMIC-TRACE"><div class="titlepage"><div><div><h2 class="title" style="clear: both">28.5. Traces dynamiques <a href="#DYNAMIC-TRACE" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="dynamic-trace.html#COMPILING-FOR-TRACE">28.5.1. Compiler en activant les traces dynamiques</a></span></dt><dt><span class="sect2"><a href="dynamic-trace.html#TRACE-POINTS">28.5.2. Sondes disponibles</a></span></dt><dt><span class="sect2"><a href="dynamic-trace.html#USING-TRACE-POINTS">28.5.3. Utiliser les sondes</a></span></dt><dt><span class="sect2"><a href="dynamic-trace.html#DEFINING-TRACE-POINTS">28.5.4. Définir de nouvelles sondes</a></span></dt></dl></div><a id="id-1.6.15.10.2" class="indexterm"></a><p>
+---
+title: "28.5. Traces dynamiques"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="monitoring.html">Superviser l'activité de la base de données</a></span> » <span class="breadcrumb-node">Traces dynamiques</span><div class="supported-versions">Supported Versions: <a href="../18/dynamic-trace.html">18</a> / <a href="../17/dynamic-trace.html">17</a> / <strong>16</strong> / <a href="../15/dynamic-trace.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="progress-reporting.html" title="28.4. Rapporter la progression">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="monitoring.html" title="Chapitre 28. Superviser l'activité de la base de données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="diskusage.html" title="Chapitre 29. Surveiller l'utilisation des disques">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">28.4. Rapporter la progression </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Chapitre 29. Surveiller l'utilisation des disques</td></tr></table></div></div>
+
+## 28\.5\. Traces dynamiques { id="DYNAMIC-TRACE" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="dynamic-trace.html#COMPILING-FOR-TRACE">28.5.1. Compiler en activant les traces dynamiques</a></span></dt><dt><span class="sect2"><a href="dynamic-trace.html#TRACE-POINTS">28.5.2. Sondes disponibles</a></span></dt><dt><span class="sect2"><a href="dynamic-trace.html#USING-TRACE-POINTS">28.5.3. Utiliser les sondes</a></span></dt><dt><span class="sect2"><a href="dynamic-trace.html#DEFINING-TRACE-POINTS">28.5.4. Définir de nouvelles sondes</a></span></dt></dl></div><a id="id-1.6.15.10.2" class="indexterm"></a><p>
    <span class="productname">PostgreSQL</span> fournit un support pour les traces
    dynamiques du serveur de bases de données. Ceci permet l'appel à un outil
    externe à certains points du code pour tracer son exécution.
@@ -18,13 +25,21 @@
    d'autres outils de traces dynamiques est possible théoriquement en modifiant
    les définitions des macros dans
    <code class="filename">src/include/utils/probes.h</code>.
-  </p><div class="sect2" id="COMPILING-FOR-TRACE"><div class="titlepage"><div><div><h3 class="title">28.5.1. Compiler en activant les traces dynamiques <a href="#COMPILING-FOR-TRACE" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 28\.5\.1\. Compiler en activant les traces dynamiques { id="COMPILING-FOR-TRACE" }
+
+<div class="pgContent"><p>
     Par défaut, les sondes ne sont pas disponibles, donc vous aurez besoin d'indiquer
     explicitement au script configure de les activer dans
     <span class="productname">PostgreSQL</span>. Pour inclure le support de DTrace,
     ajoutez <code class="option">--enable-dtrace</code> aux options de configure. Lire
     <a class="xref" href="install-make.html#CONFIGURE-OPTIONS-DEVEL" title="17.3.3.6. Options pour les développeurs">Section 17.3.3.6</a> pour plus d'informations.
-   </p></div><div class="sect2" id="TRACE-POINTS"><div class="titlepage"><div><div><h3 class="title">28.5.2. Sondes disponibles <a href="#TRACE-POINTS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 28\.5\.2\. Sondes disponibles { id="TRACE-POINTS" }
+
+<div class="pgContent"><p>
     Un certain nombre de sondes standards sont fournies dans le code source,
     comme indiqué dans <a class="xref" href="dynamic-trace.html#DTRACE-PROBE-POINT-TABLE" title="Tableau 28.48. Sondes disponibles pour DTrace">Tableau 28.48</a>. <a class="xref" href="dynamic-trace.html#TYPEDEFS-TABLE" title="Tableau 28.49. Types définis utilisés comme paramètres de sonde">Tableau 28.49</a> précise les types utilisés dans les sondes.
     D'autres peuvent être ajoutées pour améliorer la surveillance de
@@ -204,7 +219,11 @@
         (<span class="foreignphrase"><em class="foreignphrase">lmgr lock</em></span>) a fini d'attendre (c'est-à-dire
         que le verrou a été accepté).
         Les arguments sont identiques à ceux de lock-wait-start</td></tr><tr><td><code class="literal">deadlock-found</code></td><td><code class="literal">()</code></td><td>Sonde qui se déclenche quand un verrou mortel est trouvé par le
-        détecteur</td></tr></tbody></table></div></div><br class="table-break" /><div class="table" id="TYPEDEFS-TABLE"><p class="title"><strong>Tableau 28.49. Types définis utilisés comme paramètres de sonde</strong></p><div class="table-contents"><table class="table" summary="Types définis utilisés comme paramètres de sonde" border="1"><colgroup><col /><col /></colgroup><thead><tr><th>Type</th><th>Definition</th></tr></thead><tbody><tr><td><code class="type">LocalTransactionId</code></td><td><code class="type">unsigned int</code></td></tr><tr><td><code class="type">LWLockMode</code></td><td><code class="type">int</code></td></tr><tr><td><code class="type">LOCKMODE</code></td><td><code class="type">int</code></td></tr><tr><td><code class="type">BlockNumber</code></td><td><code class="type">unsigned int</code></td></tr><tr><td><code class="type">Oid</code></td><td><code class="type">unsigned int</code></td></tr><tr><td><code class="type">ForkNumber</code></td><td><code class="type">int</code></td></tr><tr><td><code class="type">bool</code></td><td><code class="type">unsigned char</code></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="USING-TRACE-POINTS"><div class="titlepage"><div><div><h3 class="title">28.5.3. Utiliser les sondes <a href="#USING-TRACE-POINTS" class="id_link">#</a></h3></div></div></div><p>
+        détecteur</td></tr></tbody></table></div></div><br class="table-break" /><div class="table" id="TYPEDEFS-TABLE"><p class="title"><strong>Tableau 28.49. Types définis utilisés comme paramètres de sonde</strong></p><div class="table-contents"><table class="table" summary="Types définis utilisés comme paramètres de sonde" border="1"><colgroup><col /><col /></colgroup><thead><tr><th>Type</th><th>Definition</th></tr></thead><tbody><tr><td><code class="type">LocalTransactionId</code></td><td><code class="type">unsigned int</code></td></tr><tr><td><code class="type">LWLockMode</code></td><td><code class="type">int</code></td></tr><tr><td><code class="type">LOCKMODE</code></td><td><code class="type">int</code></td></tr><tr><td><code class="type">BlockNumber</code></td><td><code class="type">unsigned int</code></td></tr><tr><td><code class="type">Oid</code></td><td><code class="type">unsigned int</code></td></tr><tr><td><code class="type">ForkNumber</code></td><td><code class="type">int</code></td></tr><tr><td><code class="type">bool</code></td><td><code class="type">unsigned char</code></td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### 28\.5\.3\. Utiliser les sondes { id="USING-TRACE-POINTS" }
+
+<div class="pgContent"><p>
     L'exemple ci-dessous montre un script DTrace pour l'analyse du nombre de
     transactions sur le système, comme alternative à l'interrogation régulière
     de <code class="structname">pg_stat_database</code> avant et après un test de
@@ -252,7 +271,11 @@
     l'instrumentation qui est erronée, pas le système sous-jacent. En discutant
     des informations récupérées en utilisant un tel système, il est essentiel de
     s'assurer que le script utilisé est lui-aussi vérifié et discuter.
-   </p></div><div class="sect2" id="DEFINING-TRACE-POINTS"><div class="titlepage"><div><div><h3 class="title">28.5.4. Définir de nouvelles sondes <a href="#DEFINING-TRACE-POINTS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 28\.5\.4\. Définir de nouvelles sondes { id="DEFINING-TRACE-POINTS" }
+
+<div class="pgContent"><p>
     De nouvelles sondes peuvent être définies dans le code partout où le
     développeur le souhaite bien que cela nécessite une nouvelle compilation.
     Voici les étapes nécessaires pour insérer de nouvelles sondes :
@@ -337,4 +360,4 @@
        correspondante.
       </p></li></ul></div><p>
 
-   </p></div></div></div></body></html>
+   </p></div>

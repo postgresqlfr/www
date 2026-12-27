@@ -1,0 +1,291 @@
+---
+title: "CREATE ROLE"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 15.19</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE ROLE</span><div class="supported-versions">Supported Versions: <a href="../18/sql-createrole.html">18</a> / <a href="../17/sql-createrole.html">17</a> / <a href="../16/sql-createrole.html">16</a> / <strong>15</strong></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createpublication.html" title="CREATE PUBLICATION">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createrule.html" title="CREATE RULE">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE PUBLICATION </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 15.19">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE RULE</td></tr></table></div><a id="SQL-CREATEROLE"></a><div class="titlepage"></div><a id="id-1.9.3.78.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">CREATE ROLE</span>
+
+<div class="pgContent"><p>CREATE ROLE — Définir un nouveau rôle de base de données</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">CREATE ROLE <em class="replaceable"><code>nom</code></em> [ [ WITH ] <em class="replaceable"><code>option</code></em> [ ... ] ]
+
+<span class="phrase">où <em class="replaceable"><code>option</code></em> peut être :</span>
+
+      SUPERUSER | NOSUPERUSER
+    | CREATEDB | NOCREATEDB
+    | CREATEROLE | NOCREATEROLE
+
+    | INHERIT | NOINHERIT
+    | LOGIN | NOLOGIN
+    | REPLICATION | NOREPLICATION
+    | BYPASSRLS | NOBYPASSRLS
+    | CONNECTION LIMIT <em class="replaceable"><code>limite_connexion</code></em>
+    | [ ENCRYPTED ] PASSWORD '<em class="replaceable"><code>motdepasse</code></em>' | PASSWORD NULL
+    | VALID UNTIL '<em class="replaceable"><code>heuredate</code></em>'
+    | IN ROLE <em class="replaceable"><code>nom_role</code></em> [, ...]
+    | IN GROUP <em class="replaceable"><code>nom_role</code></em> [, ...]
+    | ROLE <em class="replaceable"><code>nom_role</code></em> [, ...]
+    | ADMIN <em class="replaceable"><code>nom_role</code></em> [, ...]
+    | USER <em class="replaceable"><code>nom_role</code></em> [, ...]
+    | SYSID <em class="replaceable"><code>uid</code></em>
+  </pre></div>
+
+## Description { id="id-1.9.3.78.5" }
+
+<div class="pgContent"><p>
+   <code class="command">CREATE ROLE</code> ajoute un nouveau rôle dans une instance
+   <span class="productname">PostgreSQL</span>. Un rôle est une entité qui peut
+   posséder des objets de la base de données et avoir des droits sur la base
+   et ses objets. Il peut être considéré comme un <span class="quote">« <span class="quote">utilisateur</span> »</span>,
+   un <span class="quote">« <span class="quote">groupe</span> »</span> ou les deux suivant la façon dont il est utilisé.
+   <a class="xref" href="user-manag.html" title="Chapitre 22. Rôles de la base de données">Chapitre 22</a> et <a class="xref" href="client-authentication.html" title="Chapitre 21. Authentification du client">Chapitre 21</a>
+   donnent de plus amples informations sur la gestion des utilisateurs et
+   l'authentification. Il est nécessaire de posséder le droit
+   <code class="literal">CREATEROLE</code> ou d'être superutilisateur pour utiliser
+   cette commande.
+  </p><p>
+   Les rôles sont définis au niveau de l'instance, et sont donc disponibles
+   dans toutes les bases de l'instance.
+  </p></div>
+
+## Paramètres { id="id-1.9.3.78.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
+      Le nom du nouveau rôle.
+     </p></dd><dt><span class="term"><code class="literal">SUPERUSER</code><br /></span><span class="term"><code class="literal">NOSUPERUSER</code></span></dt><dd><p>
+      Ces clauses définissent si le nouveau rôle est un
+      <span class="quote">« <span class="quote">superutilisateur</span> »</span> et peut ainsi outrepasser les droits
+      d'accès à la base de données. Le statut de superutilisateur est
+      dangereux et ne doit être utilisé qu'en cas d'absolue nécessité. Seul un
+      superutilisateur peut créer un superutilisateur.
+      <code class="literal">NOSUPERUSER</code> est la valeur par défaut.
+     </p></dd><dt><span class="term"><code class="literal">CREATEDB</code><br /></span><span class="term"><code class="literal">NOCREATEDB</code></span></dt><dd><p>
+      Ces clauses précisent le droit de création de bases de données. Si
+      <code class="literal">CREATEDB</code> est spécifié, l'autorisation est donnée au
+      rôle. <code class="literal">NOCREATEDB</code>, valeur par défaut, produit l'effet
+      inverse.
+     </p></dd><dt><span class="term"><code class="literal">CREATEROLE</code><br /></span><span class="term"><code class="literal">NOCREATEROLE</code></span></dt><dd><p>
+      Ces clauses précisent le droit de création, modification, suppression,
+      ajout de commentaire, modification du label de sécurité, d'ajout et de
+      suppression de membres pour les rôles.
+      Voir <a class="xref" href="role-attributes.html#ROLE-CREATION">création de rôle</a> pour plus de détails sur les
+      possibilités offertes par ce droit.
+      <code class="literal">NOCREATEROLE</code> est la valeur
+      par défaut.
+     </p></dd><dt><span class="term"><code class="literal">INHERIT</code><br /></span><span class="term"><code class="literal">NOINHERIT</code></span></dt><dd><p>
+      Ces clauses précisent si un rôle <span class="quote">« <span class="quote">hérite</span> »</span> des droits d'un
+      rôle dont il est membre. Un rôle qui possède l'attribut
+      <code class="literal">INHERIT</code> peut automatiquement utiliser tout droit
+      détenu par un rôle dont il est membre direct ou indirect. Sans
+      <code class="literal">INHERIT</code>, l'appartenance à un autre rôle lui confère
+      uniquement la possibilité d'utiliser <code class="command">SET ROLE</code> pour
+      acquérir les droits de l'autre rôle ; ils ne sont disponibles
+      qu'après cela. <code class="literal">INHERIT</code> est la valeur par défaut.
+     </p></dd><dt><span class="term"><code class="literal">LOGIN</code><br /></span><span class="term"><code class="literal">NOLOGIN</code></span></dt><dd><p>
+      Ces clauses précisent si un rôle est autorisé à se connecter,
+      c'est-à-dire si le rôle peut être donné comme nom pour l'autorisation
+      initiale de session à la connexion du client. Un rôle ayant l'attribut
+      <code class="literal">LOGIN</code> peut être vu comme un utilisateur. Les rôles
+      qui ne disposent pas de cet attribut sont utiles pour gérer les droits
+      de la base de données mais ne sont pas des utilisateurs au sens habituel
+      du mot. <code class="literal">NOLOGIN</code> est la valeur par défaut, sauf
+      lorsque <code class="command">CREATE ROLE</code> est appelé à travers la commande
+      <a class="link" href="sql-createuser.html" title="CREATE USER"><code class="command">CREATE USER</code></a>.
+     </p></dd><dt><span class="term"><code class="literal">REPLICATION</code><br /></span><span class="term"><code class="literal">NOREPLICATION</code></span></dt><dd><p>
+      Ces clauses déterminent si un rôle est un rôle de réplication. Un rôle
+      doit avoir cet attribut (ou être un superutilisateur) pour être capable
+      de se connecter à un serveur en mode réplication (physique ou logique)
+      et pour être capable de créer ou supprimer des slots de réplication.
+      Vous devez être superutilisateur pour créer un nouveau rôle ayant
+      l'attribut <code class="literal">REPLICATION</code>.
+     </p></dd><dt><span class="term"><code class="literal">BYPASSRLS</code><br /></span><span class="term"><code class="literal">NOBYPASSRLS</code></span></dt><dd><p>
+      Ces clauses déterminent si un rôle contourne toute politique de sécurité
+      au niveau ligne (RLS). <code class="literal">NOBYPASSRLS</code> est la valeur par
+      défaut.
+      Vous devez être superutilisateur pour créer un nouveau rôle ayant
+      l'attribut <code class="literal">BYPASSRLS</code>.
+     </p><p>
+      Notez que l'outil <span class="application">pg_dump</span> configure
+      <code class="literal">row_security</code> à <code class="literal">OFF</code> par défaut pour
+      s'assurer que tout le contenu d'une table est sauvegardé. Si
+      l'utilisateur exécutant <span class="application">pg_dump</span> n'a pas les
+      droits appropriés, une erreur est renvoyée. Néanmoins, les
+      superutilisateurs et le propriétaire de la table sauvegardée contournent
+      toujours RLS.
+     </p></dd><dt><span class="term"><code class="literal">CONNECTION LIMIT</code> <em class="replaceable"><code>limiteconnexion</code></em></span></dt><dd><p>
+      Le nombre maximum de connexions concurrentes possibles pour le rôle,
+      s'il possède le droit de connexion. -1 (valeur par défaut) signifie
+      qu'il n'y a pas de limite. Il est à noter que seules les connexions
+      normales sont soumises à cette limite. Les transactions préparées et
+      les connexions des processus worker n'y sont pas soumis.
+     </p></dd><dt><span class="term">[ <code class="literal">ENCRYPTED</code> ] <code class="literal">PASSWORD</code> <em class="replaceable"><code>motdepasse</code></em> | PASSWORD NULL</span></dt><dd><p>
+      Le mot de passe du rôle. Il n'est utile que pour les rôles ayant
+      l'attribut <code class="literal">LOGIN</code>, mais il est possible d'en définir
+      un pour les rôles qui ne l'ont pas. Cette option peut être omise si
+      l'authentification par mot de passe n'est pas envisagée. Si aucun mot de
+      passe n'est spécifié, le mot de passe est NULL et l'authentification par
+      mot de passe échouera toujours pour cet utilisateur. Un mot de passe
+      NULL peut aussi être indiqué explicitement avec <code class="literal">PASSWORD
+       NULL</code>.
+     </p><div class="note"><h3 class="title">Note</h3><p>
+       Indiquer un mot de passe vide configurera aussi le mot de passe à NULL,
+       ce qui n'était pas le cas avant la version 10 de
+       <span class="productname">PostgreSQL</span>. Dans les versions précédentes,
+       une chaîne vide pouvait être utilisée ou non, suivant la méthode
+       d'authentification et la version exacte, alors que libpq refuserait de
+       l'utiliser dans tous les cas. Pour lever l'ambiguité, une chaîne vide
+       doit être évité.
+      </p></div><p>
+      Le mot de passe est toujours stocké chiffré dans les catalogues système.
+      Le mot clé <code class="literal">ENCRYPTED</code> n'a aucun effet, mais est accepté
+      pour compatibilité descendante.  La méthode de chiffrement est déterminée
+      par le paramètre de configuration <a class="xref" href="runtime-config-connection.html#GUC-PASSWORD-ENCRYPTION">password_encryption</a>.
+      Si le texte du mot de passe présenté est chiffré avec un format MD5 ou
+      SCRAM, alors il sera stocké tel quel sans prendre en compte
+      <code class="varname">password_encryption</code> (puisque le système ne peut pas
+      déchiffrer la chaîne du mot de passe spécifiée, pour le chiffrer dans un
+      format différent).  Cela permet de recharger des mots de passe chiffrés
+      durant une opération de sauvegarde / restauration.
+     </p></dd><dt><span class="term"><code class="literal">VALID UNTIL</code> '<em class="replaceable"><code>dateheure</code></em>'</span></dt><dd><p>
+      Cette clause configure la date et l'heure de fin de validité du mot de
+      passe. Sans précision, le mot de passe est indéfiniment valide.
+     </p></dd><dt><span class="term"><code class="literal">IN ROLE</code> <em class="replaceable"><code>nom_role</code></em></span></dt><dd><p>
+      Cette clause liste les rôles dont le nouveau rôle est membre. Il
+      n'existe pas d'option pour ajouter le nouveau rôle en tant que
+      superutilisateur ; cela se fait à l'aide d'une commande
+      <code class="command">GRANT</code> séparée.
+     </p></dd><dt><span class="term"><code class="literal">IN GROUP</code> <em class="replaceable"><code>nom_role</code></em></span></dt><dd><p>
+      <code class="literal">IN GROUP</code> est un équivalent obsolète de <code class="literal">IN
+       ROLE</code>.
+     </p></dd><dt><span class="term"><code class="literal">ROLE</code> <em class="replaceable"><code>nom_role</code></em></span></dt><dd><p>
+      Cette clause liste les rôles membres du nouveau rôle. Le nouveau rôle
+      devient ainsi un <span class="quote">« <span class="quote">groupe</span> »</span>.
+     </p></dd><dt><span class="term"><code class="literal">ADMIN</code> <em class="replaceable"><code>nom_role</code></em></span></dt><dd><p>
+      Cette clause est équivalente à la clause <code class="literal">ROLE</code>, à la
+      différence que les rôles nommés sont ajoutés au nouveau rôle avec
+      l'option <code class="literal">WITH ADMIN OPTION</code>. Cela leur confère le
+      droit de promouvoir à d'autres rôles l'appartenance à celui-ci.
+     </p></dd><dt><span class="term"><code class="literal">USER</code> <em class="replaceable"><code>nom_role</code></em></span></dt><dd><p>
+      <code class="literal">USER</code> est un équivalent obsolète de
+      <code class="literal">ROLE</code>.
+     </p></dd><dt><span class="term"><code class="literal">SYSID</code> <em class="replaceable"><code>uid</code></em></span></dt><dd><p>
+      La clause <code class="literal">SYSID</code> est ignorée, mais toujours acceptée
+      pour des raisons de compatibilité.
+     </p></dd></dl></div></div>
+
+## Notes { id="id-1.9.3.78.7" }
+
+<div class="pgContent"><p>
+   <a class="link" href="sql-alterrole.html" title="ALTER ROLE"><code class="command">ALTER ROLE</code></a>
+   est utilisé pour modifier les attributs d'un rôle, et <a class="link" href="sql-droprole.html" title="DROP ROLE"><code class="command">DROP ROLE</code></a> pour supprimer
+   un rôle. Tous
+   les attributs positionnés par <code class="command">CREATE ROLE</code> peuvent être
+   modifiés par la suite à l'aide de commandes <code class="command">ALTER ROLE</code>.
+  </p><p>
+   Il est préférable d'utiliser <a class="link" href="sql-grant.html" title="GRANT"><code class="command">GRANT</code></a>
+   et <a class="link" href="sql-revoke.html" title="REVOKE"><code class="command">REVOKE</code></a>.
+   pour ajouter et supprimer des membres de rôles utilisés
+   comme groupe.
+  </p><p>
+   La clause <code class="literal">VALID UNTIL</code> définit les date et heure
+   d'expiration du mot de passe uniquement, pas du rôle. En particulier, les
+   date et heure d'expiration ne sont pas vérifiées lors de connexions à
+   l'aide de méthodes d'authentification qui n'utilisent pas les mots de
+   passe.
+  </p><p>
+   L'attribut <code class="literal">INHERIT</code> gouverne l'héritage des droits
+   conférables (c'est-à-dire les droits d'accès aux objets de la base de
+   données et les appartenances aux rôles). Il ne s'applique pas aux attributs
+   de rôle configurés par <code class="command">CREATE ROLE</code> et <code class="command">ALTER
+    ROLE</code>. Par exemple, être membre d'un rôle disposant du droit
+   <code class="literal">CREATEDB</code> ne confère pas automatiquement le droit de
+   création de bases de données, même avec <code class="literal">INHERIT</code>
+   positionné ; il est nécessaire d'acquérir ce rôle via <a class="link" href="sql-set-role.html" title="SET ROLE"><code class="command">SET ROLE</code></a> avant de créer
+   une base de données.
+  </p><p>
+   L'attribut <code class="literal">INHERIT</code> est la valeur par défaut pour des
+   raisons de compatibilité descendante : dans les précédentes versions
+   de <span class="productname">PostgreSQL</span>, les utilisateurs avaient toujours
+   accès à tous les droits des groupes dont ils étaient membres. Toutefois,
+   <code class="literal">NOINHERIT</code> est plus respectueux de la sémantique
+   spécifiée dans le standard SQL.
+  </p><p>
+   L'attribut <code class="literal">CREATEROLE</code> impose quelques précautions. Il
+   n'y a pas de concept d'héritage des droits pour un tel rôle. Cela signifie
+   qu'un rôle qui ne possède pas un droit spécifique, mais est autorisé à
+   créer d'autres rôles, peut aisément créer un rôle possédant des droits
+   différents des siens (sauf en ce qui concerne la création des rôles
+   superutilisateurs). Par exemple, si le rôle <span class="quote">« <span class="quote">u1</span> »</span> a le droit
+   <code class="literal">CREATEROLE</code> mais pas le droit
+   <code class="literal">CREATEDB</code>, il peut toujours créer un rôle possédant le
+   droit <code class="literal">CREATEDB</code>. Il est de ce fait important de
+   considérer les rôles possédant l'attribut <code class="literal">CREATEROLE</code>
+   comme des superutilisateurs en puissance.
+  </p><p>
+   <span class="productname">PostgreSQL</span> inclut un programme, <a class="xref" href="app-createuser.html" title="createuser"><span class="refentrytitle"><span class="application">createuser</span></span></a>, qui possède les mêmes fonctionnalités que
+   <code class="command">CREATE ROLE</code> (en fait, il appelle cette commande) et peut
+   être lancé à partir du shell.
+  </p><p>
+   L'option <code class="literal">CONNECTION LIMIT</code> n'est vérifiée
+   qu'approximativement. Si deux nouvelles sessions sont lancées à peu près
+   simultanément alors qu'il ne reste qu'un seule possibilité de connexion
+   pour le rôle, il est possible que les deux échouent. De plus, la limite
+   n'est jamais vérifiée pour les superutilisateurs.
+  </p><p>
+   Faites attention lorsque vous donnez un mot de passe non chiffré avec cette
+   commande. Le mot de passe sera transmis en clair au serveur. Ce dernier
+   pourrait être tracé dans l'historique des commandes du client ou dans les
+   traces du serveur. Néanmoins, la commande <a class="xref" href="app-createuser.html" title="createuser"><span class="refentrytitle"><span class="application">createuser</span></span></a>
+   transmet le mot de passe chiffré. De plus, <a class="xref" href="app-psql.html" title="psql"><span class="refentrytitle" id="APP-PSQL-TITLE"><span class="application">psql</span></span></a>
+   contient une commande <code class="command">\password</code> que vous pouvez utiliser
+   pour modifier en toute sécurité votre mot de passe.
+  </p></div>
+
+## Exemples { id="id-1.9.3.78.8" }
+
+<div class="pgContent"><p>
+   Créer un rôle qui peut se connecter mais sans lui donner de mot de
+   passe :
+   </p><pre class="programlisting">CREATE ROLE jonathan LOGIN;</pre><p>
+  </p><p>
+   Créer un rôle avec un mot de passe :
+   </p><pre class="programlisting">CREATE USER davide WITH PASSWORD 'jw8s0F4';</pre><p>
+   (<code class="command">CREATE USER</code> est identique à <code class="command">CREATE ROLE</code> mais
+   implique l'attribut <code class="literal">LOGIN</code>.)
+  </p><p>
+   Créer un rôle avec un mot de passe valide jusqu'à fin 2006. Une seconde
+   après le passage à 2007, le mot de passe n'est plus valide.
+   </p><pre class="programlisting">CREATE ROLE miriam WITH LOGIN PASSWORD 'jw8s0F4' VALID UNTIL '2007-01-01';</pre><p>
+  </p><p>
+   Créer un rôle qui peut créer des bases de données et gérer des rôles :
+   </p><pre class="programlisting">CREATE ROLE admin WITH CREATEDB CREATEROLE;</pre><p>
+  </p></div>
+
+## Compatibilité { id="id-1.9.3.78.9" }
+
+<div class="pgContent"><p>
+   L'instruction <code class="command">CREATE ROLE</code> est définie dans le standard
+   SQL. Ce dernier n'impose que la syntaxe
+   </p><pre class="synopsis">CREATE ROLE <em class="replaceable"><code>nom</code></em> [ WITH ADMIN <em class="replaceable"><code>nom_role</code></em> ]</pre><p>
+   La possibilité d'avoir plusieurs superutilisateurs initiaux et toutes les
+   autres options de <code class="command">CREATE ROLE</code> sont des extensions
+   <span class="productname">PostgreSQL</span>.
+  </p><p>
+   Le standard SQL définit les concepts d'utilisateurs et de rôles mais les
+   considère comme des concepts distincts et laisse la spécification des
+   commandes de définition des utilisateurs à l'implémentation de chaque
+   moteur de bases de données. <span class="productname">PostgreSQL</span> a pris le
+   parti d'unifier les utilisateurs et les rôles au sein d'une même entité.
+   Ainsi, les rôles ont plus d'attributs optionnels que dans le standard.
+  </p><p>
+   Le comportement spécifié par le standard SQL peut être approché en donnant
+   aux utilisateurs l'attribut <code class="literal">NOINHERIT</code> et aux rôles
+   l'attribut <code class="literal">INHERIT</code>.
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.78.10" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-set-role.html" title="SET ROLE"><span class="refentrytitle">SET ROLE</span></a>, <a class="xref" href="sql-alterrole.html" title="ALTER ROLE"><span class="refentrytitle">ALTER ROLE</span></a>, <a class="xref" href="sql-droprole.html" title="DROP ROLE"><span class="refentrytitle">DROP ROLE</span></a>, <a class="xref" href="sql-grant.html" title="GRANT"><span class="refentrytitle" id="SQL-GRANT-TITLE">GRANT</span></a>, <a class="xref" href="sql-revoke.html" title="REVOKE"><span class="refentrytitle">REVOKE</span></a>, <a class="xref" href="app-createuser.html" title="createuser"><span class="refentrytitle"><span class="application">createuser</span></span></a></span></div>

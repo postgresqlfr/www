@@ -1,6 +1,21 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>SPI_execute</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="spi-spi-finish.html" title="SPI_finish" /><link rel="next" href="spi-spi-exec.html" title="SPI_exec" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="spi.html">Interface de programmation serveur</a></span> » <span class="breadcrumb-link"><a href="spi-interface.html">Fonctions d'interface</a></span> » <span class="breadcrumb-node">SPI_execute</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="spi-spi-finish.html" title="SPI_finish">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="spi-interface.html" title="47.1. Fonctions d'interface">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="spi-spi-exec.html" title="SPI_exec">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">SPI_finish </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> SPI_exec</td></tr></table></div><div class="refentry" id="SPI-SPI-EXECUTE"><div class="titlepage"></div><a id="id-1.8.12.8.4.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">SPI_execute</span></h2><p>SPI_execute — exécute une commande</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">int SPI_execute(const char * <em class="parameter"><code>command</code></em>, bool <em class="parameter"><code>read_only</code></em>, long <em class="parameter"><code>count</code></em>)
-      </pre></div><div class="refsect1" id="id-1.8.12.8.4.5"><h2>Description</h2><p>
+---
+title: "SPI_execute"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="spi.html">Interface de programmation serveur</a></span> » <span class="breadcrumb-link"><a href="spi-interface.html">Fonctions d'interface</a></span> » <span class="breadcrumb-node">SPI_execute</span><div class="supported-versions">Supported Versions: <a href="../18/spi-spi-execute.html">18</a> / <a href="../17/spi-spi-execute.html">17</a> / <strong>16</strong> / <a href="../15/spi-spi-execute.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="spi-spi-finish.html" title="SPI_finish">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="spi-interface.html" title="47.1. Fonctions d'interface">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="spi-spi-exec.html" title="SPI_exec">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">SPI_finish </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> SPI_exec</td></tr></table></div><a id="SPI-SPI-EXECUTE"></a><div class="titlepage"></div><a id="id-1.8.12.8.4.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">SPI\_execute</span>
+
+<div class="pgContent"><p>SPI_execute — exécute une commande</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">int SPI_execute(const char * <em class="parameter"><code>command</code></em>, bool <em class="parameter"><code>read_only</code></em>, long <em class="parameter"><code>count</code></em>)
+      </pre></div>
+
+## Description { id="id-1.8.12.8.4.5" }
+
+<div class="pgContent"><p>
        <code class="function">SPI_exec</code> lance la commande SQL spécifiée
        pour <em class="parameter"><code>count</code></em> lignes. Si <em class="parameter"><code>read_only</code></em>
        est <code class="literal">true</code>, la commande doit être en lecture seule et la surcharge
@@ -110,14 +125,22 @@
        <code class="structname">SPITupleTable</code>s allouées pendant la fonction C
        courante. Vous pouvez libérer une table de résultats donnée plus tôt, si vous
        en avez terminé avec elle, en appelant <code class="function">SPI_freetuptable</code>.
-      </p></div><div class="refsect1" id="id-1.8.12.8.4.6"><h2>Arguments</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">const char * <em class="parameter"><code>command</code></em></code></span></dt><dd><p>
+      </p></div>
+
+## Arguments { id="id-1.8.12.8.4.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">const char * <em class="parameter"><code>command</code></em></code></span></dt><dd><p>
           chaîne contenant la commande à exécuter
          </p></dd><dt><span class="term"><code class="literal">bool <em class="parameter"><code>read_only</code></em></code></span></dt><dd><p>
           <code class="literal">true</code> en cas d'exécution en lecture seule
          </p></dd><dt><span class="term"><code class="literal">long <em class="parameter"><code>count</code></em></code></span></dt><dd><p>
           nombre maximum de lignes à traiter ou <code class="literal">0</code> pour aucune
           limite
-         </p></dd></dl></div></div><div class="refsect1" id="id-1.8.12.8.4.7"><h2>Valeur de retour</h2><p>
+         </p></dd></dl></div></div>
+
+## Valeur de retour { id="id-1.8.12.8.4.7" }
+
+<div class="pgContent"><p>
        Si l'exécution de la commande a réussi, alors l'une des
        valeurs (positives) suivantes sera renvoyée :
 
@@ -173,7 +196,11 @@
           </p></dd><dt><span class="term"><code class="symbol">SPI_ERROR_UNCONNECTED</code></span></dt><dd><p>
            si appel à partir d'une fonction C non connectée
           </p></dd></dl></div><p>
-      </p></div><div class="refsect1" id="id-1.8.12.8.4.8"><h2>Notes</h2><p>
+      </p></div>
+
+## Notes { id="id-1.8.12.8.4.8" }
+
+<div class="pgContent"><p>
        Toutes les fonctions d'exécution de requêtes SPI changent à la fois
        <code class="varname">SPI_processed</code> et
        <code class="varname">SPI_tuptable</code> (juste le pointeur, pas le contenu
@@ -181,4 +208,4 @@
        locales de fonctions C si vous voulez accéder à la table des résultats de
        <code class="function">SPI_execute</code> ou d'une fonction d'exécution de requêtes
        sur plusieurs appels.
-      </p></div></div></div></body></html>
+      </p></div>

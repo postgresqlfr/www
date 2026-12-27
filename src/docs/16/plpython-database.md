@@ -1,10 +1,21 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>46.6. Accès à la base de données</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="plpython-trigger.html" title="46.5. Fonctions de triggers" /><link rel="next" href="plpython-subtransaction.html" title="46.7. Sous-transactions explicites" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="plpython.html">PL/Python  --  Langage de procédures Python</a></span> » <span class="breadcrumb-node">Accès à la base de données</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="plpython-trigger.html" title="46.5. Fonctions de triggers">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="plpython.html" title="Chapitre 46. PL/Python  --  Langage de procédures Python">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="plpython-subtransaction.html" title="46.7. Sous-transactions explicites">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">46.5. Fonctions de triggers </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 46.7. Sous-transactions explicites</td></tr></table></div><div class="sect1" id="PLPYTHON-DATABASE"><div class="titlepage"><div><div><h2 class="title" style="clear: both">46.6. Accès à la base de données <a href="#PLPYTHON-DATABASE" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="plpython-database.html#PLPYTHON-DATABASE-ACCESS-FUNCS">46.6.1. Fonctions d'accès à la base de données</a></span></dt><dt><span class="sect2"><a href="plpython-database.html#PLPYTHON-TRAPPING">46.6.2. Récupérer les erreurs</a></span></dt></dl></div><p>
+---
+title: "46.6. Accès à la base de données"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="plpython.html">PL/Python  --  Langage de procédures Python</a></span> » <span class="breadcrumb-node">Accès à la base de données</span><div class="supported-versions">Supported Versions: <a href="../18/plpython-database.html">18</a> / <a href="../17/plpython-database.html">17</a> / <strong>16</strong> / <a href="../15/plpython-database.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="plpython-trigger.html" title="46.5. Fonctions de triggers">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="plpython.html" title="Chapitre 46. PL/Python  --  Langage de procédures Python">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="plpython-subtransaction.html" title="46.7. Sous-transactions explicites">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">46.5. Fonctions de triggers </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 46.7. Sous-transactions explicites</td></tr></table></div></div>
+
+## 46\.6\. Accès à la base de données { id="PLPYTHON-DATABASE" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="plpython-database.html#PLPYTHON-DATABASE-ACCESS-FUNCS">46.6.1. Fonctions d'accès à la base de données</a></span></dt><dt><span class="sect2"><a href="plpython-database.html#PLPYTHON-TRAPPING">46.6.2. Récupérer les erreurs</a></span></dt></dl></div><p>
    Le module du langage PL/Python importe automatiquement un module Python
    appelé <code class="literal">plpy</code>. Les fonctions et constantes de ce module
    vous sont accessibles dans le code Python via
    <code class="literal">plpy.<em class="replaceable"><code>foo</code></em></code>.
-  </p><div class="sect2" id="PLPYTHON-DATABASE-ACCESS-FUNCS"><div class="titlepage"><div><div><h3 class="title">46.6.1. Fonctions d'accès à la base de données <a href="#PLPYTHON-DATABASE-ACCESS-FUNCS" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 46\.6\.1\. Fonctions d'accès à la base de données { id="PLPYTHON-DATABASE-ACCESS-FUNCS" }
+
+<div class="pgContent"><p>
     Le module <code class="literal">plpy</code> fournit plusieurs fonctions pour exécuter
     des commandes sur la base de données :
    </p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">plpy.<code class="function">execute</code>(<em class="replaceable"><code>query</code></em> [, <em class="replaceable"><code>limit</code></em>])</code></span></dt><dd><p>
@@ -180,7 +191,11 @@ $$ LANGUAGE plpython3u;
         avec les curseurs DB-API comme définis par <a class="ulink" href="https://www.python.org/dev/peps/pep-0249/" target="_top">
          la spécification Python Database API</a>. Ils n'ont rien en commun si
         ce n'est le nom.
-       </p></div></dd></dl></div></div><div class="sect2" id="PLPYTHON-TRAPPING"><div class="titlepage"><div><div><h3 class="title">46.6.2. Récupérer les erreurs <a href="#PLPYTHON-TRAPPING" class="id_link">#</a></h3></div></div></div><p>
+       </p></div></dd></dl></div></div>
+
+### 46\.6\.2\. Récupérer les erreurs { id="PLPYTHON-TRAPPING" }
+
+<div class="pgContent"><p>
     Les fonctions accédant à la base de données peuvent rencontrer des
     erreurs, qui forceront leur annulation et lèveront une exception.
     <code class="function">plpy.execute</code> et
@@ -240,4 +255,4 @@ $$ LANGUAGE plpython3u;
     <code class="literal">sqlstate</code> de l'objet exception. Cet attribut est
     une chaîne contenant le code d'erreur <span class="quote">« <span class="quote">SQLSTATE</span> »</span>. Cette
     approche fournit approximativement la même fonctionnalité.
-   </p></div></div></div></body></html>
+   </p></div>

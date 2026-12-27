@@ -43,10 +43,10 @@ www/docs/%.md: $(PGDOCS_DIR)/postgresql/%.xml
 
 .PHONY: site serve planete versions
 site: planete versions
-	PYTHONPATH=custom/scripts uv run zensical build
+	uv run zensical build
 
 serve: planete versions
-	PYTHONPATH=custom/scripts uv run zensical serve
+	uv run zensical serve
 
 planete: #: générer la page Planète et la liste de la page d'accueil depuis le flux Atom
 	uv run custom/scripts/planete.py src/planete/index.md 20 src/includes/planete_titles.md 5

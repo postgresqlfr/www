@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>13.2. Isolation des transactions</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="mvcc-intro.html" title="13.1. Introduction" /><link rel="next" href="explicit-locking.html" title="13.3. Verrouillage explicite" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="mvcc.html">Contrôle d'accès simultané</a></span> » <span class="breadcrumb-node">Isolation des transactions</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="mvcc-intro.html" title="13.1. Introduction">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="mvcc.html" title="Chapitre 13. Contrôle d'accès simultané">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="explicit-locking.html" title="13.3. Verrouillage explicite">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">13.1. Introduction </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 13.3. Verrouillage explicite</td></tr></table></div><div class="sect1" id="TRANSACTION-ISO"><div class="titlepage"><div><div><h2 class="title" style="clear: both">13.2. Isolation des transactions <a href="#TRANSACTION-ISO" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="transaction-iso.html#XACT-READ-COMMITTED">13.2.1. Niveau d'isolation Read committed (lecture uniquement des données validées)</a></span></dt><dt><span class="sect2"><a href="transaction-iso.html#XACT-REPEATABLE-READ">13.2.2. Niveau d'isolation Repeatable Read</a></span></dt><dt><span class="sect2"><a href="transaction-iso.html#XACT-SERIALIZABLE">13.2.3. Niveau d'Isolation Serializable</a></span></dt></dl></div><a id="id-1.5.12.5.2" class="indexterm"></a><p>
+---
+title: "13.2. Isolation des transactions"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="mvcc.html">Contrôle d'accès simultané</a></span> » <span class="breadcrumb-node">Isolation des transactions</span><div class="supported-versions">Supported Versions: <a href="../18/transaction-iso.html">18</a> / <a href="../17/transaction-iso.html">17</a> / <strong>16</strong> / <a href="../15/transaction-iso.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="mvcc-intro.html" title="13.1. Introduction">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="mvcc.html" title="Chapitre 13. Contrôle d'accès simultané">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="explicit-locking.html" title="13.3. Verrouillage explicite">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">13.1. Introduction </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 13.3. Verrouillage explicite</td></tr></table></div></div>
+
+## 13\.2\. Isolation des transactions { id="TRANSACTION-ISO" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="transaction-iso.html#XACT-READ-COMMITTED">13.2.1. Niveau d'isolation Read committed (lecture uniquement des données validées)</a></span></dt><dt><span class="sect2"><a href="transaction-iso.html#XACT-REPEATABLE-READ">13.2.2. Niveau d'isolation Repeatable Read</a></span></dt><dt><span class="sect2"><a href="transaction-iso.html#XACT-SERIALIZABLE">13.2.3. Niveau d'Isolation Serializable</a></span></dt></dl></div><a id="id-1.5.12.5.2" class="indexterm"></a><p>
    Le standard <acronym class="acronym">SQL</acronym> définit quatre niveaux d'isolation de
    transaction.
    Le plus strict est Serializable, qui est défini par le standard dans
@@ -128,7 +135,11 @@
     de toutes les autres transactions et ne sont pas annulées si la transaction
     qui a fait la modification est annulée. Voir
     <a class="xref" href="functions-sequence.html" title="9.17. Fonctions de manipulation de séquence">Section 9.17</a> et <a class="xref" href="datatype-numeric.html#DATATYPE-SERIAL" title="8.1.4. Types seriés">Section 8.1.4</a>.
-   </p></div><div class="sect2" id="XACT-READ-COMMITTED"><div class="titlepage"><div><div><h3 class="title">13.2.1. Niveau d'isolation Read committed (lecture uniquement des données validées) <a href="#XACT-READ-COMMITTED" class="id_link">#</a></h3></div></div></div><a id="id-1.5.12.5.11.2" class="indexterm"></a><a id="id-1.5.12.5.11.3" class="indexterm"></a><p>
+   </p></div></div>
+
+### 13\.2\.1\. Niveau d'isolation Read committed (lecture uniquement des données validées) { id="XACT-READ-COMMITTED" }
+
+<div class="pgContent"><a id="id-1.5.12.5.11.2" class="indexterm"></a><a id="id-1.5.12.5.11.3" class="indexterm"></a><p>
     <em class="firstterm">Read Committed</em> est le niveau d'isolation par défaut
     dans <span class="productname">PostgreSQL</span>. Quand une transaction utilise
     ce niveau d'isolation, une requête <code class="command">SELECT</code> (sans clause
@@ -273,7 +284,11 @@ COMMIT;
     Les applications qui exécutent des requêtes et des mises à jour complexes
     pourraient avoir besoin d'une vue plus rigoureusement cohérente de la base
     de données, une vue que le mode Read Committed ne fournit pas.
-   </p></div><div class="sect2" id="XACT-REPEATABLE-READ"><div class="titlepage"><div><div><h3 class="title">13.2.2. Niveau d'isolation Repeatable Read <a href="#XACT-REPEATABLE-READ" class="id_link">#</a></h3></div></div></div><a id="id-1.5.12.5.12.2" class="indexterm"></a><a id="id-1.5.12.5.12.3" class="indexterm"></a><p>
+   </p></div>
+
+### 13\.2\.2\. Niveau d'isolation Repeatable Read { id="XACT-REPEATABLE-READ" }
+
+<div class="pgContent"><a id="id-1.5.12.5.12.2" class="indexterm"></a><a id="id-1.5.12.5.12.3" class="indexterm"></a><p>
     Le niveau d'isolation <em class="firstterm">Repeatable Read</em> ne
     voit que les données validées avant que la transaction ait démarré; il ne
     voit jamais ni les données non validées, ni les données validées par les
@@ -365,7 +380,11 @@ COMMIT;
     demande d'isolation de transaction Serializable fournissait exactement
     le comportement décrit ici. Pour maintenir l'ancien niveau Serializable,
     il faudra maintenant demander Repeatable Read.
-   </p></div><div class="sect2" id="XACT-SERIALIZABLE"><div class="titlepage"><div><div><h3 class="title">13.2.3. Niveau d'Isolation Serializable <a href="#XACT-SERIALIZABLE" class="id_link">#</a></h3></div></div></div><a id="id-1.5.12.5.13.2" class="indexterm"></a><a id="id-1.5.12.5.13.3" class="indexterm"></a><a id="id-1.5.12.5.13.4" class="indexterm"></a><a id="id-1.5.12.5.13.5" class="indexterm"></a><p>
+   </p></div>
+
+### 13\.2\.3\. Niveau d'Isolation Serializable { id="XACT-SERIALIZABLE" }
+
+<div class="pgContent"><a id="id-1.5.12.5.13.2" class="indexterm"></a><a id="id-1.5.12.5.13.3" class="indexterm"></a><a id="id-1.5.12.5.13.4" class="indexterm"></a><a id="id-1.5.12.5.13.5" class="indexterm"></a><p>
     Le niveau d'isolation <em class="firstterm">Serializable</em> fournit
     le niveau d'isolation le plus strict. Ce niveau émule l'exécution
     sérielle de transactions pour toutes les transactions validées, comme si
@@ -571,4 +590,4 @@ ERREUR:  n'a pas pu sérialiser un accès à cause d'une mise à jour en parall�
     performance peuvent être observées lors de la comparaison avec d'autres
     systèmes qui utilisent une technique de verrouillage traditionnelle. Merci
     de lire <a class="xref" href="biblio.html#PORTS12">[ports12]</a> pour des informations détaillées.
-   </p></div></div></div></body></html>
+   </p></div>

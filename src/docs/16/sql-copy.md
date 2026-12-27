@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>COPY</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-commit-prepared.html" title="COMMIT PREPARED" /><link rel="next" href="sql-create-access-method.html" title="CREATE ACCESS METHOD" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">COPY</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-commit-prepared.html" title="COMMIT PREPARED">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-create-access-method.html" title="CREATE ACCESS METHOD">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">COMMIT PREPARED </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE ACCESS METHOD</td></tr></table></div><div class="refentry" id="SQL-COPY"><div class="titlepage"></div><a id="id-1.9.3.55.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">COPY</span></h2><p>COPY — Copier des données depuis/vers un fichier vers/depuis une table</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+---
+title: "COPY"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">COPY</span><div class="supported-versions">Supported Versions: <a href="../18/sql-copy.html">18</a> / <a href="../17/sql-copy.html">17</a> / <strong>16</strong> / <a href="../15/sql-copy.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-commit-prepared.html" title="COMMIT PREPARED">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-create-access-method.html" title="CREATE ACCESS METHOD">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">COMMIT PREPARED </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE ACCESS METHOD</td></tr></table></div><a id="SQL-COPY"></a><div class="titlepage"></div><a id="id-1.9.3.55.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">COPY</span>
+
+<div class="pgContent"><p>COPY — Copier des données depuis/vers un fichier vers/depuis une table</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">
 COPY <em class="replaceable"><code>nom_table</code></em> [ ( <em class="replaceable"><code>nom_colonne</code></em> [, ...] ) ]
     FROM { '<em class="replaceable"><code>nom_fichier</code></em>' | PROGRAM '<em class="replaceable"><code>commande</code></em>' | STDIN }
     [ [ WITH ] ( <em class="replaceable"><code>option</code></em> [, ...] ) ]
@@ -24,7 +35,11 @@ de :</span>
     FORCE_NOT_NULL ( <em class="replaceable"><code>nom_colonne</code></em> [, ...] )
     FORCE_NULL ( <em class="replaceable"><code>nom_colonne</code></em> [, ...] )
     ENCODING '<em class="replaceable"><code>nom_encodage</code></em>'
-  </pre></div><div class="refsect1" id="id-1.9.3.55.5"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.55.5" }
+
+<div class="pgContent"><p>
    <code class="command">COPY</code> transfère des données entre les tables de
    <span class="productname">PostgreSQL</span> et les fichiers du système de
    fichiers standard. <code class="command">COPY TO</code> copie le contenu d'une table
@@ -56,7 +71,11 @@ de :</span>
   </p><p>
    Chaque processus exécutant <code class="command">COPY</code> indiquera sa progression
    dans la vue <code class="structname">pg_stat_progress_copy</code>. Voir <a class="xref" href="progress-reporting.html#COPY-PROGRESS-REPORTING" title="28.4.3. Rapporter la progression de COPY">Section 28.4.3</a> pour les détails.
-  </p></div><div class="refsect1" id="id-1.9.3.55.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom_table</code></em></span></dt><dd><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.55.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom_table</code></em></span></dt><dd><p>
       Le nom de la table (éventuellement qualifié du nom du schéma).
      </p></dd><dt><span class="term"><em class="replaceable"><code>nom_colonne</code></em></span></dt><dd><p>
       Une liste optionnelle de colonnes à copier. Sans précision,
@@ -222,7 +241,11 @@ WHERE <em class="replaceable"><code>condition</code></em>
       <code class="command">COPY</code> elle même. (Cela a son importance lorsque
       l'expression utilisée contient des appels à des fonctions
       <code class="literal">VOLATILE</code>)
-     </p></dd></dl></div></div><div class="refsect1" id="id-1.9.3.55.7"><h2>Affichage</h2><p>
+     </p></dd></dl></div></div>
+
+## Affichage { id="id-1.9.3.55.7" }
+
+<div class="pgContent"><p>
    En cas de succès, une commande <code class="command">COPY</code> renvoie une balise
    de la forme
    </p><pre class="screen">
@@ -236,7 +259,11 @@ COPY <em class="replaceable"><code>nombre</code></em>
     sous <span class="application">psql</span> (la méta-commande
     <code class="literal">\copy ... to stdout</code>). Ceci a pour but d'empêcher toute
     confusion entre la balise de commande et les données affichées.
-   </p></div></div><div class="refsect1" id="id-1.9.3.55.8"><h2>Notes</h2><p>
+   </p></div></div>
+
+## Notes { id="id-1.9.3.55.8" }
+
+<div class="pgContent"><p>
    <code class="command">COPY TO</code> ne peut être utilisé qu'avec des tables réelles,
    pas avec des vues, et ne peut pas copier les lignes des tables enfants ou
    des partitions enfants. Par exemple, <code class="literal">COPY <em class="replaceable"><code>table</code></em> TO</code> copie les mêmes lignes
@@ -344,7 +371,13 @@ COPY <em class="replaceable"><code>nombre</code></em>
    client et les données en sortie sont encodées suivant l'encodage client
    même si les données ne passent pas par le client mais sont lues à partir
    d'un fichier ou écrites dans un fichier.
-  </p></div><div class="refsect1" id="id-1.9.3.55.9"><h2>Formats de fichiers</h2><div class="refsect2" id="id-1.9.3.55.9.2"><h3>Format texte</h3><p>
+  </p></div>
+
+## Formats de fichiers { id="id-1.9.3.55.9" }
+
+### Format texte { id="id-1.9.3.55.9.2" }
+
+<div class="pgContent"><p>
     Quand le format <code class="literal">text</code> est utilisé, les données sont lues
     ou écrites dans un
     fichier texte, chaque ligne correspondant à une ligne de la table. Les colonnes
@@ -425,7 +458,11 @@ COPY <em class="replaceable"><code>nombre</code></em>
     ou des retours chariot non précédés d'antislash, considéré de fait comme
     des données, <code class="command">COPY FROM</code> émet un avertissement si les
     fins de lignes ne sont pas toutes identiques.
-   </p></div><div class="refsect2" id="id-1.9.3.55.9.3"><h3>Format CSV</h3><p>
+   </p></div>
+
+### Format CSV { id="id-1.9.3.55.9.3" }
+
+<div class="pgContent"><p>
     Ce format est utilisé pour importer et exporter des données au format
     de fichier <code class="literal">CSV</code> (acronyme de
     <span class="foreignphrase"><em class="foreignphrase">Comma Separated Value</em></span>, littéralement
@@ -490,7 +527,11 @@ COPY <em class="replaceable"><code>nombre</code></em>
      Il est alors possible de rencontrer des fichiers que ce mécanisme ne sait
      pas importer. De plus, <code class="command">COPY</code> peut produire des fichiers
      inutilisables par d'autres programmes.
-    </p></div></div><div class="refsect2" id="id-1.9.3.55.9.4"><h3>Format binaire</h3><p>
+    </p></div></div>
+
+### Format binaire { id="id-1.9.3.55.9.4" }
+
+<div class="pgContent"><p>
     Le format <code class="literal">binary</code> fait que toutes les données sont
     stockées/lues au format binaire plutôt que texte. Il est un peu plus
     rapide que les formats texte et <code class="literal">CSV</code> mais un fichier au
@@ -508,7 +549,11 @@ COPY <em class="replaceable"><code>nombre</code></em>
    </p><div class="note"><h3 class="title">Note</h3><p>
      Les versions de <span class="productname">PostgreSQL</span> antérieures à la
      7.4 utilisaient un format de fichier binaire différent.
-    </p></div><div class="refsect3" id="id-1.9.3.55.9.4.5"><h4>Entête du fichier</h4><p>
+    </p></div></div>
+
+#### Entête du fichier { id="id-1.9.3.55.9.4.5" }
+
+<div class="pgContent"><p>
      L'en-tête du fichier est constitutée de 15 octets de champs fixes, suivis par une
      aire d'extension de l'en-tête de longueur variable. Les champs fixes
      sont :
@@ -560,7 +605,11 @@ COPY <em class="replaceable"><code>nombre</code></em>
      et les modifications non compatibles (initialisation des octets commutateurs de
      poids fort pour signaler de telles modifications, et ajout des données de support dans
      l'aire d'extension si nécessaire).
-    </p></div><div class="refsect3" id="id-1.9.3.55.9.4.6"><h4>Tuples</h4><p>
+    </p></div>
+
+#### Tuples { id="id-1.9.3.55.9.4.6" }
+
+<div class="pgContent"><p>
      Chaque tuple débute par un compteur, entier codé sur 16 bits, représentant le nombre de champs
      du tuple. (Actuellement, tous les tuples d'une table ont le même compteur,
      mais il est probable que cela ne soit pas toujours le cas.) On trouve ensuite,
@@ -588,7 +637,11 @@ COPY <em class="replaceable"><code>nombre</code></em>
      le compteur de champ. C'est un champ normal, à ceci près qu'il n'est pas
      inclus dans le compteur. Notez que les colonnes système OID ne sont pas
      supportées dans la version courante de <span class="productname">PostgreSQL</span>.
-    </p></div><div class="refsect3" id="id-1.9.3.55.9.4.7"><h4>Queue du fichier</h4><p>
+    </p></div>
+
+#### Queue du fichier { id="id-1.9.3.55.9.4.7" }
+
+<div class="pgContent"><p>
      La fin du fichier consiste en un entier sur 16 bits contenant -1. Cela permet
      de le
      distinguer aisément du compteur de champs d'un tuple.
@@ -597,7 +650,11 @@ COPY <em class="replaceable"><code>nombre</code></em>
      ni -1 ni le nombre attendu de colonnes. Cela assure une vérification
      supplémentaire d'une éventuelle désynchronisation d'avec les
      données.
-    </p></div></div></div><div class="refsect1" id="id-1.9.3.55.10"><h2>Exemples</h2><p>
+    </p></div>
+
+## Exemples { id="id-1.9.3.55.10" }
+
+<div class="pgContent"><p>
    Copier une table vers le client en utilisant la barre
    verticale (<code class="literal">|</code>) comme délimiteur de champ :
    </p><pre class="programlisting">COPY pays TO STDOUT (DELIMITER '|');
@@ -644,7 +701,11 @@ ZW      ZIMBABWE
 0000160 377 377  \0 003  \0  \0  \0 002   Z   W  \0  \0  \0  \b   Z   I
 0000200   M   B   A   B   W   E 377 377 377 377 377 377
    </pre><p>
-  </p></div><div class="refsect1" id="id-1.9.3.55.11"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="id-1.9.3.55.11" }
+
+<div class="pgContent"><p>
    Il n'existe pas d'instruction <code class="command">COPY</code> dans le standard SQL.
   </p><p>
    La syntaxe suivante était utilisée avant <span class="productname">PostgreSQL</span>
@@ -690,4 +751,8 @@ COPY [ BINARY ] <em class="replaceable"><code>nom_table</code></em>
     [ [USING] DELIMITERS '<em class="replaceable"><code>caractère_délimiteur</code></em>' ]
     [ WITH NULL AS '<em class="replaceable"><code>chaîne NULL</code></em>' ]
    </pre><p>
-  </p></div><div class="refsect1" id="id-1.9.3.55.12"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="progress-reporting.html#COPY-PROGRESS-REPORTING" title="28.4.3. Rapporter la progression de COPY">Section 28.4.3</a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.55.12" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="progress-reporting.html#COPY-PROGRESS-REPORTING" title="28.4.3. Rapporter la progression de COPY">Section 28.4.3</a></span></div>

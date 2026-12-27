@@ -1,9 +1,20 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>ALTER SEQUENCE</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-alterschema.html" title="ALTER SCHEMA" /><link rel="next" href="sql-alterserver.html" title="ALTER SERVER" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">ALTER SEQUENCE</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-alterschema.html" title="ALTER SCHEMA">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-alterserver.html" title="ALTER SERVER">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">ALTER SCHEMA </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> ALTER SERVER</td></tr></table></div><div class="refentry" id="SQL-ALTERSEQUENCE"><div class="titlepage"></div><a id="id-1.9.3.30.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">ALTER SEQUENCE</span></h2><p>
+---
+title: "ALTER SEQUENCE"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">ALTER SEQUENCE</span><div class="supported-versions">Supported Versions: <a href="../18/sql-altersequence.html">18</a> / <a href="../17/sql-altersequence.html">17</a> / <strong>16</strong> / <a href="../15/sql-altersequence.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-alterschema.html" title="ALTER SCHEMA">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-alterserver.html" title="ALTER SERVER">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">ALTER SCHEMA </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> ALTER SERVER</td></tr></table></div><a id="SQL-ALTERSEQUENCE"></a><div class="titlepage"></div><a id="id-1.9.3.30.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">ALTER SEQUENCE</span>
+
+<div class="pgContent"><p>
    ALTER SEQUENCE
    — 
    Modifier la définition d'un générateur de séquence
-  </p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">ALTER SEQUENCE [ IF EXISTS ] <em class="replaceable"><code>nom</code></em>
+  </p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">ALTER SEQUENCE [ IF EXISTS ] <em class="replaceable"><code>nom</code></em>
     [ AS <em class="replaceable"><code>type_donnee</code></em> ]
     [ INCREMENT [ BY ] <em class="replaceable"><code>incrément</code></em> ]
     [ MINVALUE <em class="replaceable"><code>valeurmin</code></em> | NO MINVALUE ] [ MAXVALUE <em class="replaceable"><code>valeurmax</code></em> | NO MAXVALUE ]
@@ -15,7 +26,11 @@ ALTER SEQUENCE [ IF EXISTS ] <em class="replaceable"><code>nom</code></em> SET {
 ALTER SEQUENCE [ IF EXISTS ] <em class="replaceable"><code>nom</code></em> OWNER TO { <em class="replaceable"><code>nouveau_propriétaire</code></em> | CURRENT_ROLE | CURRENT_USER | SESSION_USER }
 ALTER SEQUENCE [ IF EXISTS ] <em class="replaceable"><code>nom</code></em> RENAME TO <em class="replaceable"><code>nouveau_nom</code></em>
 ALTER SEQUENCE [ IF EXISTS ] <em class="replaceable"><code>nom</code></em> SET SCHEMA <em class="replaceable"><code>nouveau_schéma</code></em>
-  </pre></div><div class="refsect1" id="id-1.9.3.30.5"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.30.5" }
+
+<div class="pgContent"><p>
    <code class="command">ALTER SEQUENCE</code> modifie les paramètres d'un générateur de
    séquence. Tout paramètre non précisé dans la commande <code class="command">ALTER
    SEQUENCE</code> conserve sa valeur précédente.
@@ -30,7 +45,11 @@ ALTER SEQUENCE [ IF EXISTS ] <em class="replaceable"><code>nom</code></em> SET S
    Seul le propriétaire de la séquence peut utiliser <code class="command">ALTER
    SEQUENCE</code>. Pour modifier le schéma de la séquence, il faut posséder
    le droit <code class="literal">CREATE</code> sur le nouveau schéma.
-  </p></div><div class="refsect1" id="id-1.9.3.30.6"><h2>Paramètres</h2><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.30.6" }
+
+<div class="pgContent"><p>
    </p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
        Le nom de la séquence à modifier (éventuellement qualifié du nom du
        schéma).
@@ -132,7 +151,11 @@ ALTER SEQUENCE [ IF EXISTS ] <em class="replaceable"><code>nom</code></em> SET S
       </p></dd><dt><span class="term"><em class="replaceable"><code>nouveau_schema</code></em></span></dt><dd><p>
        Le nouveau schéma de la séquence.
       </p></dd></dl></div><p>
-  </p></div><div class="refsect1" id="id-1.9.3.30.7"><h2>Notes</h2><p>
+  </p></div>
+
+## Notes { id="id-1.9.3.30.7" }
+
+<div class="pgContent"><p>
    <code class="command">ALTER SEQUENCE</code> n'affecte pas immédiatement les résultats
    de <code class="function">nextval</code> pour les sessions, à l'exception de la
    session courante, qui ont préalloué (placé en cache) des valeurs de la
@@ -152,15 +175,27 @@ ALTER SEQUENCE [ IF EXISTS ] <em class="replaceable"><code>nom</code></em> SET S
    utilisé avec les séquences, mais seules les variantes d'<code class="command">ALTER
    TABLE</code> autorisées pour les séquences sont équivalentes aux formes
    affichées ci-dessus.
-  </p></div><div class="refsect1" id="id-1.9.3.30.8"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="id-1.9.3.30.8" }
+
+<div class="pgContent"><p>
    Redémarrez la séquence <code class="literal">serial</code> à 105 :
    </p><pre class="programlisting">
 ALTER SEQUENCE serial RESTART WITH 105;
    </pre><p>
-  </p></div><div class="refsect1" id="id-1.9.3.30.9"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="id-1.9.3.30.9" }
+
+<div class="pgContent"><p>
    <code class="command">ALTER SEQUENCE</code> est conforme au standard
    <acronym class="acronym">SQL</acronym>, à l'exception des variantes <code class="literal">AS</code>,
    <code class="literal">START WITH</code>, <code class="literal">OWNED BY</code>, <code class="literal">OWNER
    TO</code>, <code class="literal">RENAME TO</code> et <code class="literal">SET SCHEMA</code>
    qui sont une extension <span class="productname">PostgreSQL</span>.
-  </p></div><div class="refsect1" id="id-1.9.3.30.10"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-createsequence.html" title="CREATE SEQUENCE"><span class="refentrytitle">CREATE SEQUENCE</span></a>, <a class="xref" href="sql-dropsequence.html" title="DROP SEQUENCE"><span class="refentrytitle">DROP SEQUENCE</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.30.10" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-createsequence.html" title="CREATE SEQUENCE"><span class="refentrytitle">CREATE SEQUENCE</span></a>, <a class="xref" href="sql-dropsequence.html" title="DROP SEQUENCE"><span class="refentrytitle">DROP SEQUENCE</span></a></span></div>

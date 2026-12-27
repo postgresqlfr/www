@@ -1,11 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>F.38. postgres_fdw -- accéder à des données enregistrées dans des serveurs PostgreSQL externes</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="pgwalinspect.html" title="F.37. pg_walinspect -- inspection bas niveau des journaux de transactions" /><link rel="next" href="seg.html" title="F.39. seg -- un type de données pour les segments de ligne et pour les intervalles en virgule flottante" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">postgres_fdw  -- 
+---
+title: "F.38. postgres_fdw -- accéder à des données enregistrées dans des serveurs PostgreSQL externes"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">postgres_fdw  -- 
    accéder à des données enregistrées dans des serveurs <span class="productname">PostgreSQL</span>
-   externes</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="pgwalinspect.html" title="F.37. pg_walinspect  --  inspection bas niveau des journaux de&#10;  transactions">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="seg.html" title="F.39. seg  --  un type de données pour les segments de ligne et pour&#10; les intervalles en virgule flottante">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.37. pg_walinspect  --  inspection bas niveau des journaux de
+   externes</span><div class="supported-versions">Supported Versions: <a href="../18/postgres-fdw.html">18</a> / <a href="../17/postgres-fdw.html">17</a> / <strong>16</strong> / <a href="../15/postgres-fdw.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="pgwalinspect.html" title="F.37. pg_walinspect  --  inspection bas niveau des journaux de&#10;  transactions">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="seg.html" title="F.39. seg  --  un type de données pour les segments de ligne et pour&#10; les intervalles en virgule flottante">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.37. pg_walinspect  --  inspection bas niveau des journaux de
   transactions </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.39. seg  --  un type de données pour les segments de ligne et pour
- les intervalles en virgule flottante</td></tr></table></div><div class="sect1" id="POSTGRES-FDW"><div class="titlepage"><div><div><h2 class="title" style="clear: both">F.38. postgres_fdw  -- 
-   accéder à des données enregistrées dans des serveurs <span class="productname">PostgreSQL</span>
-   externes <a href="#POSTGRES-FDW" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="postgres-fdw.html#POSTGRES-FDW-OPTIONS">F.38.1. Options FDW de postgres_fdw</a></span></dt><dt><span class="sect2"><a href="postgres-fdw.html#POSTGRES-FDW-FUNCTIONS">F.38.2. Fonctions</a></span></dt><dt><span class="sect2"><a href="postgres-fdw.html#POSTGRES-FDW-CONNECTION-MANAGEMENT">F.38.3. Gestion des connexions</a></span></dt><dt><span class="sect2"><a href="postgres-fdw.html#POSTGRES-FDW-TRANSACTION-MANAGEMENT">F.38.4. Gestion des transactions</a></span></dt><dt><span class="sect2"><a href="postgres-fdw.html#POSTGRES-FDW-REMOTE-QUERY-OPTIMIZATION">F.38.5. Optimisation des requêtes distantes</a></span></dt><dt><span class="sect2"><a href="postgres-fdw.html#POSTGRES-FDW-REMOTE-QUERY-EXECUTION-ENVIRONMENT">F.38.6. Environnement d'exécution de requêtes distantes</a></span></dt><dt><span class="sect2"><a href="postgres-fdw.html#POSTGRES-FDW-CROSS-VERSION-COMPATIBILITY">F.38.7. Compatibilité entre versions</a></span></dt><dt><span class="sect2"><a href="postgres-fdw.html#POSTGRES-FDW-CONFIGURATION-PARAMETERS">F.38.8. Paramètres de configuration</a></span></dt><dt><span class="sect2"><a href="postgres-fdw.html#POSTGRES-FDW-EXAMPLES">F.38.9. Exemples</a></span></dt><dt><span class="sect2"><a href="postgres-fdw.html#POSTGRES-FDW-AUTHOR">F.38.10. Auteur</a></span></dt></dl></div><a id="id-1.11.7.49.2" class="indexterm"></a><p>
+ les intervalles en virgule flottante</td></tr></table></div></div>
+
+## F\.38\. postgres\_fdw \-\- accéder à des données enregistrées dans des serveurs <span class="productname">PostgreSQL</span> externes { id="POSTGRES-FDW" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="postgres-fdw.html#POSTGRES-FDW-OPTIONS">F.38.1. Options FDW de postgres_fdw</a></span></dt><dt><span class="sect2"><a href="postgres-fdw.html#POSTGRES-FDW-FUNCTIONS">F.38.2. Fonctions</a></span></dt><dt><span class="sect2"><a href="postgres-fdw.html#POSTGRES-FDW-CONNECTION-MANAGEMENT">F.38.3. Gestion des connexions</a></span></dt><dt><span class="sect2"><a href="postgres-fdw.html#POSTGRES-FDW-TRANSACTION-MANAGEMENT">F.38.4. Gestion des transactions</a></span></dt><dt><span class="sect2"><a href="postgres-fdw.html#POSTGRES-FDW-REMOTE-QUERY-OPTIMIZATION">F.38.5. Optimisation des requêtes distantes</a></span></dt><dt><span class="sect2"><a href="postgres-fdw.html#POSTGRES-FDW-REMOTE-QUERY-EXECUTION-ENVIRONMENT">F.38.6. Environnement d'exécution de requêtes distantes</a></span></dt><dt><span class="sect2"><a href="postgres-fdw.html#POSTGRES-FDW-CROSS-VERSION-COMPATIBILITY">F.38.7. Compatibilité entre versions</a></span></dt><dt><span class="sect2"><a href="postgres-fdw.html#POSTGRES-FDW-CONFIGURATION-PARAMETERS">F.38.8. Paramètres de configuration</a></span></dt><dt><span class="sect2"><a href="postgres-fdw.html#POSTGRES-FDW-EXAMPLES">F.38.9. Exemples</a></span></dt><dt><span class="sect2"><a href="postgres-fdw.html#POSTGRES-FDW-AUTHOR">F.38.10. Auteur</a></span></dt></dl></div><a id="id-1.11.7.49.2" class="indexterm"></a><p>
   Le module <code class="filename">postgres_fdw</code> fournit le wrapper de données
   distantes <code class="literal">postgres_fdw</code>, dont le but est de donner accès
   à des données enregistrées dans des serveurs
@@ -80,7 +85,13 @@
   Notez qu'une table distante peut être déclarée avec moins de colonnes ou avec
   les colonnes dans un ordre différent. La correspondance des colonnes sur
   la table du serveur distant se fait par nom, et non pas par position.
- </p><div class="sect2" id="POSTGRES-FDW-OPTIONS"><div class="titlepage"><div><div><h3 class="title">F.38.1. Options FDW de postgres_fdw <a href="#POSTGRES-FDW-OPTIONS" class="id_link">#</a></h3></div></div></div><div class="sect3" id="POSTGRES-FDW-OPTIONS-CONNECTION"><div class="titlepage"><div><div><h4 class="title">F.38.1.1. Options de connexions <a href="#POSTGRES-FDW-OPTIONS-CONNECTION" class="id_link">#</a></h4></div></div></div><p>
+ </p></div>
+
+### F\.38\.1\. Options FDW de postgres\_fdw { id="POSTGRES-FDW-OPTIONS" }
+
+#### F\.38\.1\.1\. Options de connexions { id="POSTGRES-FDW-OPTIONS-CONNECTION" }
+
+<div class="pgContent"><p>
     Un serveur distant utilisant le wrapper de données distantes
     <code class="filename">postgres_fdw</code> peut avoir les mêmes options que celles
     acceptées par <span class="application">libpq</span> dans les chaînes de connexion
@@ -153,7 +164,11 @@ OPTIONS (ADD password_required 'false');
     serveur PostgreSQL. Ils peuvent aussi utiliser toute relation de confiance
     autorisée par les modes d'authentification comme <code class="literal">peer</code>
     et <code class="literal">ident</code>.
-   </p></div><div class="sect3" id="POSTGRES-FDW-OPTIONS-OBJECT-NAME"><div class="titlepage"><div><div><h4 class="title">F.38.1.2. Options pour le nom de l'objet <a href="#POSTGRES-FDW-OPTIONS-OBJECT-NAME" class="id_link">#</a></h4></div></div></div><p>
+   </p></div>
+
+#### F\.38\.1\.2\. Options pour le nom de l'objet { id="POSTGRES-FDW-OPTIONS-OBJECT-NAME" }
+
+<div class="pgContent"><p>
     Ces options peuvent être utilisées pour contrôler les noms utilisés dans
     les requêtes SQL envoyées au serveur <span class="productname">PostgreSQL</span>
     distant. Ces options sont nécessaires lorsqu'une table distante est créée
@@ -171,7 +186,11 @@ OPTIONS (ADD password_required 'false');
        donne le nom de la colonne à utiliser pour la colonne de la table du serveur
        distant. Si cette option est omise, le nom de la colonne de la table
        distante est utilisé.
-      </p></dd></dl></div></div><div class="sect3" id="POSTGRES-FDW-OPTIONS-COST-ESTIMATION"><div class="titlepage"><div><div><h4 class="title">F.38.1.3. Options d'estimation du coût <a href="#POSTGRES-FDW-OPTIONS-COST-ESTIMATION" class="id_link">#</a></h4></div></div></div><p>
+      </p></dd></dl></div></div>
+
+#### F\.38\.1\.3\. Options d'estimation du coût { id="POSTGRES-FDW-OPTIONS-COST-ESTIMATION" }
+
+<div class="pgContent"><p>
     <code class="filename">postgres_fdw</code> récupère des données distantes en exécutant
     des requêtes sur des serveurs distants. Idéalement, le coût estimé du parcours
     d'une table distante devrait être celui occasionné par le parcours de la
@@ -246,7 +265,11 @@ OPTIONS (ADD password_required 'false');
        défaut) sélectionne l'échantillonnage recommandée automatiquement ;
        actuellement, cela signifie soit <code class="literal">bernoulli</code> soit
        <code class="literal">random</code> suivant la version du serveur distant.
-      </p></dd></dl></div></div><div class="sect3" id="POSTGRES-FDW-OPTIONS-REMOTE-EXECUTION"><div class="titlepage"><div><div><h4 class="title">F.38.1.4. Options d'exécution à distance <a href="#POSTGRES-FDW-OPTIONS-REMOTE-EXECUTION" class="id_link">#</a></h4></div></div></div><p>
+      </p></dd></dl></div></div>
+
+#### F\.38\.1\.4\. Options d'exécution à distance { id="POSTGRES-FDW-OPTIONS-REMOTE-EXECUTION" }
+
+<div class="pgContent"><p>
     Par défaut, seules les clauses <code class="literal">WHERE</code> utilisant des
     opérateurs et des fonctions intégrés sont considérés pour une exécution
     sur le serveur distant. Les clauses impliquant des fonctions non intégrées
@@ -298,7 +321,11 @@ OPTIONS (ADD password_required 'false');
        façon similaire au cas de l'insertion, mais c'est limité à au plus 1000
        du fait des restrictions d'implémentation de la commande
        <code class="command">COPY</code>.
-      </p></dd></dl></div></div><div class="sect3" id="POSTGRES-FDW-OPTIONS-ASYNCHRONOUS-EXECUTION"><div class="titlepage"><div><div><h4 class="title">F.38.1.5. Options d'exécution asynchrone <a href="#POSTGRES-FDW-OPTIONS-ASYNCHRONOUS-EXECUTION" class="id_link">#</a></h4></div></div></div><p>
+      </p></dd></dl></div></div>
+
+#### F\.38\.1\.5\. Options d'exécution asynchrone { id="POSTGRES-FDW-OPTIONS-ASYNCHRONOUS-EXECUTION" }
+
+<div class="pgContent"><p>
     <code class="filename">postgres_fdw</code> supporte les exécutions asynchrones, qui
     exécutent plusieurs parties d'un nœud <code class="structname">Append</code> de
     manière concurrente plutôt qu'en série pour améliorer les performances.
@@ -330,7 +357,11 @@ OPTIONS (ADD password_required 'false');
        sous-plan est exécuté pendant que les sous-plans aynchrones attendent
        les résultats des requêtes asynchrones envoyées au serveur distant. Ce
        comportement pourrait changer dans une version future.
-      </p></dd></dl></div></div><div class="sect3" id="POSTGRES-FDW-OPTIONS-TRANSACTION-MANAGEMENT"><div class="titlepage"><div><div><h4 class="title">F.38.1.6. Options de gestion de la transaction <a href="#POSTGRES-FDW-OPTIONS-TRANSACTION-MANAGEMENT" class="id_link">#</a></h4></div></div></div><p>
+      </p></dd></dl></div></div>
+
+#### F\.38\.1\.6\. Options de gestion de la transaction { id="POSTGRES-FDW-OPTIONS-TRANSACTION-MANAGEMENT" }
+
+<div class="pgContent"><p>
     Comme décrit dans la section sur la gestion des transactions, avec
     <code class="filename">postgres_fdw</code>, les transactions sont gérées en créant
     des transactions distantes correspondantes et les sous-transactions sont
@@ -368,7 +399,11 @@ OPTIONS (ADD password_required 'false');
     Quand ces options sont activées, un serveur distant avec plusieurs
     transactions distantes pourrait voir un impact négatif sur les
     performances quand la transaction locale est validée ou annulée.
-   </p></div><div class="sect3" id="POSTGRES-FDW-OPTIONS-UPDATABILITY"><div class="titlepage"><div><div><h4 class="title">F.38.1.7. Options de mise à jour <a href="#POSTGRES-FDW-OPTIONS-UPDATABILITY" class="id_link">#</a></h4></div></div></div><p>
+   </p></div>
+
+#### F\.38\.1\.7\. Options de mise à jour { id="POSTGRES-FDW-OPTIONS-UPDATABILITY" }
+
+<div class="pgContent"><p>
     Par défaut, toutes les tables distantes utilisant <code class="filename">postgres_fdw</code>
     sont supposées comme étant modifiables. Cela peut se surcharger en utilisant
     l'option suivante :
@@ -388,7 +423,11 @@ OPTIONS (ADD password_required 'false');
        <code class="literal">information_schema</code> indiqueront que la table distante
        est modifiable ou pas, suivant la configuration de cette option, et donc
        sans vérification du serveur distant.
-      </p></dd></dl></div></div><div class="sect3" id="POSTGRES-FDW-OPTIONS-TRUNCATABILITY"><div class="titlepage"><div><div><h4 class="title">F.38.1.8. Options de troncabilité <a href="#POSTGRES-FDW-OPTIONS-TRUNCATABILITY" class="id_link">#</a></h4></div></div></div><p>
+      </p></dd></dl></div></div>
+
+#### F\.38\.1\.8\. Options de troncabilité { id="POSTGRES-FDW-OPTIONS-TRUNCATABILITY" }
+
+<div class="pgContent"><p>
     Par défaut, toutes les tables distantes utilisant
     <code class="filename">postgres_fdw</code> sont considérées comme troncable. Ceci
     peut être surchargé en utilisant l'option suivante :
@@ -404,7 +443,11 @@ OPTIONS (ADD password_required 'false');
        se produira de toute façon. L'utilisation principale de cette option
        permet que l'erreur soit déclenchée localement sans requêter le
        serveur distant.
-      </p></dd></dl></div></div><div class="sect3" id="POSTGRES-FDW-OPTIONS-IMPORTING"><div class="titlepage"><div><div><h4 class="title">F.38.1.9. Options d'import <a href="#POSTGRES-FDW-OPTIONS-IMPORTING" class="id_link">#</a></h4></div></div></div><p>
+      </p></dd></dl></div></div>
+
+#### F\.38\.1\.9\. Options d'import { id="POSTGRES-FDW-OPTIONS-IMPORTING" }
+
+<div class="pgContent"><p>
     <code class="filename">postgres_fdw</code> est capable d'importer les définitions
     des tables distantes en utilisant <a class="xref" href="sql-importforeignschema.html" title="IMPORT FOREIGN SCHEMA"><span class="refentrytitle">IMPORT FOREIGN SCHEMA</span></a>. Cette commande crée les définitions
     des tables distantes sur le serveur local, correspondant aux tables et
@@ -477,7 +520,11 @@ OPTIONS (ADD password_required 'false');
     qui constitue la racine de la hiérarchie de partitionnement, l'importation des seules
     tables partitionnées devrait permettre d'accéder à l'ensemble des données sans
     créer d'objets supplémentaires.
-   </p></div><div class="sect3" id="POSTGRES-FDW-OPTIONS-CONNECTION-MANAGEMENT"><div class="titlepage"><div><div><h4 class="title">F.38.1.10. Options de gestion de connexions <a href="#POSTGRES-FDW-OPTIONS-CONNECTION-MANAGEMENT" class="id_link">#</a></h4></div></div></div><p>
+   </p></div>
+
+#### F\.38\.1\.10\. Options de gestion de connexions { id="POSTGRES-FDW-OPTIONS-CONNECTION-MANAGEMENT" }
+
+<div class="pgContent"><p>
      Par défaut, toutes les connexions que <code class="filename">postgres_fdw</code>
      établit au serveur distant sont conservées ouvertes en session locale
      pour une réutilisation.
@@ -488,7 +535,11 @@ OPTIONS (ADD password_required 'false');
         serveur distant. La valeur par défaut est <code class="literal">on</code>. Si
         elle est configurée à <code class="literal">off</code>, toutes les connexions à
         ce serveur distant seront supprimées à la fin de chaque transaction.
-      </p></dd></dl></div></div></div><div class="sect2" id="POSTGRES-FDW-FUNCTIONS"><div class="titlepage"><div><div><h3 class="title">F.38.2. Fonctions <a href="#POSTGRES-FDW-FUNCTIONS" class="id_link">#</a></h3></div></div></div><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="function">postgres_fdw_get_connections(OUT server_name text, OUT valid boolean) retourne un setof record</code></span></dt><dd><p>
+      </p></dd></dl></div></div>
+
+### F\.38\.2\. Fonctions { id="POSTGRES-FDW-FUNCTIONS" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="function">postgres_fdw_get_connections(OUT server_name text, OUT valid boolean) retourne un setof record</code></span></dt><dd><p>
       Cette fonction renvoie les noms des serveurs distants de toutes les
       connexions ouvertes que <code class="filename">postgres_fdw</code> a établies.
       Elle renvoie aussi la validité ou non de chaque connexion.
@@ -542,7 +593,11 @@ OPTIONS (ADD password_required 'false');
 -----------------------------
  t
 </pre><p>
-     </p></dd></dl></div></div><div class="sect2" id="POSTGRES-FDW-CONNECTION-MANAGEMENT"><div class="titlepage"><div><div><h3 class="title">F.38.3. Gestion des connexions <a href="#POSTGRES-FDW-CONNECTION-MANAGEMENT" class="id_link">#</a></h3></div></div></div><p>
+     </p></dd></dl></div></div>
+
+### F\.38\.3\. Gestion des connexions { id="POSTGRES-FDW-CONNECTION-MANAGEMENT" }
+
+<div class="pgContent"><p>
    <code class="filename">postgres_fdw</code> établit une connexion au serveur distant
    lors de la première requête qui utilise une table distante associée avec
    le serveur distant. Par défaut cette connexion est conservée et
@@ -569,7 +624,11 @@ OPTIONS (ADD password_required 'false');
    <code class="function">postgres_fdw_disconnect_all</code>. Par exemple, ces
    dernières sont utiles pour fermer les connexions qui ne sont plus
    nécessaires, libérant ainsi les connexions sur le serveur distant.
-  </p></div><div class="sect2" id="POSTGRES-FDW-TRANSACTION-MANAGEMENT"><div class="titlepage"><div><div><h3 class="title">F.38.4. Gestion des transactions <a href="#POSTGRES-FDW-TRANSACTION-MANAGEMENT" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### F\.38\.4\. Gestion des transactions { id="POSTGRES-FDW-TRANSACTION-MANAGEMENT" }
+
+<div class="pgContent"><p>
    Lorsqu'une requête référence des tables sur un serveur distant,
    <code class="filename">postgres_fdw</code> ouvre une transaction sur le serveur
    distant si une transaction n'est pas déjà ouverte pour la transaction
@@ -595,7 +654,11 @@ OPTIONS (ADD password_required 'false');
   </p><p>
    Notez que <code class="filename">postgres_fdw</code> ne supporte pas actuellement de
    préparer la transaction distante pour une validation en deux phases (2PC).
-  </p></div><div class="sect2" id="POSTGRES-FDW-REMOTE-QUERY-OPTIMIZATION"><div class="titlepage"><div><div><h3 class="title">F.38.5. Optimisation des requêtes distantes <a href="#POSTGRES-FDW-REMOTE-QUERY-OPTIMIZATION" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### F\.38\.5\. Optimisation des requêtes distantes { id="POSTGRES-FDW-REMOTE-QUERY-OPTIMIZATION" }
+
+<div class="pgContent"><p>
    <code class="filename">postgres_fdw</code> tente d'optimiser les requêtes distantes
    pour réduire la quantité de données transférées depuis les serveurs distants.
    Cela se fait en envoyant les clauses <code class="literal">WHERE</code> au serveur
@@ -630,7 +693,11 @@ OPTIONS (ADD password_required 'false');
   </p><p>
    La requête envoyée au serveur distant pour exécution peut être examinée en
    utilisant <code class="command">EXPLAIN VERBOSE</code>.
-  </p></div><div class="sect2" id="POSTGRES-FDW-REMOTE-QUERY-EXECUTION-ENVIRONMENT"><div class="titlepage"><div><div><h3 class="title">F.38.6. Environnement d'exécution de requêtes distantes <a href="#POSTGRES-FDW-REMOTE-QUERY-EXECUTION-ENVIRONMENT" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### F\.38\.6\. Environnement d'exécution de requêtes distantes { id="POSTGRES-FDW-REMOTE-QUERY-EXECUTION-ENVIRONMENT" }
+
+<div class="pgContent"><p>
    Dans les sessions distantes ouvertes par <code class="filename">postgres_fdw</code>,
    le paramètre <a class="xref" href="runtime-config-client.html#GUC-SEARCH-PATH">search_path</a> est configuré à
    <code class="literal">pg_catalog</code>, pour que seuls les objets internes soient
@@ -666,7 +733,11 @@ OPTIONS (ADD password_required 'false');
    en modifiant la configuration de la session pour ces paramètres. Cela peut
    être la cause d'un mauvais fonctionnement de
    <code class="filename">postgres_fdw</code>.
-  </p></div><div class="sect2" id="POSTGRES-FDW-CROSS-VERSION-COMPATIBILITY"><div class="titlepage"><div><div><h3 class="title">F.38.7. Compatibilité entre versions <a href="#POSTGRES-FDW-CROSS-VERSION-COMPATIBILITY" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### F\.38\.7\. Compatibilité entre versions { id="POSTGRES-FDW-CROSS-VERSION-COMPATIBILITY" }
+
+<div class="pgContent"><p>
    <code class="filename">postgres_fdw</code> peut être utilisé avec les serveurs distants
    de version 8.3 et ultérieures. En lecture seule, il est possible d'aller aussi
    loin que la 8.1. Néanmoins, une limitation est que
@@ -681,7 +752,11 @@ OPTIONS (ADD password_required 'false');
    distance dans un sous-<code class="literal">SELECT</code> avec <code class="literal">OFFSET 0</code>
    comme optimisation, et plaçant la fonction ou l'opérateur problématique
    en dehors du sous-<code class="literal">SELECT</code>.
-  </p></div><div class="sect2" id="POSTGRES-FDW-CONFIGURATION-PARAMETERS"><div class="titlepage"><div><div><h3 class="title">F.38.8. Paramètres de configuration <a href="#POSTGRES-FDW-CONFIGURATION-PARAMETERS" class="id_link">#</a></h3></div></div></div><div class="variablelist"><dl class="variablelist"><dt id="GUC-PGFDW-APPLICATION-NAME"><span class="term">
+  </p></div>
+
+### F\.38\.8\. Paramètres de configuration { id="POSTGRES-FDW-CONFIGURATION-PARAMETERS" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt id="GUC-PGFDW-APPLICATION-NAME"><span class="term">
      <code class="varname">postgres_fdw.application_name</code> (<code class="type">string</code>)
      <a id="id-1.11.7.49.18.2.1.1.3" class="indexterm"></a>
     </span> <a href="#GUC-PGFDW-APPLICATION-NAME" class="id_link">#</a></dt><dd><p>
@@ -720,7 +795,11 @@ OPTIONS (ADD password_required 'false');
       <code class="literal">foreign_user</code>, la configuration <code class="literal">'db=%d,
       user=%u'</code> est remplacée par <code class="literal">'db=local_db,
       user=local_user'</code>.
-     </p></dd></dl></div></div><div class="sect2" id="POSTGRES-FDW-EXAMPLES"><div class="titlepage"><div><div><h3 class="title">F.38.9. Exemples <a href="#POSTGRES-FDW-EXAMPLES" class="id_link">#</a></h3></div></div></div><p>
+     </p></dd></dl></div></div>
+
+### F\.38\.9\. Exemples { id="POSTGRES-FDW-EXAMPLES" }
+
+<div class="pgContent"><p>
    Voici un exemple de création d'une table distante avec
    <code class="literal">postgres_fdw</code>. Tout d'abord, il faut installer l'extension :
   </p><pre class="programlisting">
@@ -771,6 +850,10 @@ CREATE FOREIGN TABLE foreign_table (
    distante.
    Dans de nombreux cas, l'utilisation de <a class="link" href="sql-importforeignschema.html" title="IMPORT FOREIGN SCHEMA"><code class="command">IMPORT FOREIGN SCHEMA</code></a>
    est préférable à la construction manuelle des tables distantes.
-  </p></div><div class="sect2" id="POSTGRES-FDW-AUTHOR"><div class="titlepage"><div><div><h3 class="title">F.38.10. Auteur <a href="#POSTGRES-FDW-AUTHOR" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### F\.38\.10\. Auteur { id="POSTGRES-FDW-AUTHOR" }
+
+<div class="pgContent"><p>
    Shigeru Hanada <code class="email">&lt;<a class="email" href="mailto:shigeru.hanada@gmail.com">shigeru.hanada@gmail.com</a>&gt;</code>
-  </p></div></div></div></body></html>
+  </p></div>

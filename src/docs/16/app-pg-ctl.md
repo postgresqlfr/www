@@ -1,12 +1,27 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>pg_ctl</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="app-pgcontroldata.html" title="pg_controldata" /><link rel="next" href="app-pgresetwal.html" title="pg_resetwal" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="reference-server.html">Applications relatives au serveur PostgreSQL</a></span> » <span class="breadcrumb-node"><span class="application">pg_ctl</span></span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="app-pgcontroldata.html" title="pg_controldata">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="reference-server.html" title="Applications relatives au serveur PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="app-pgresetwal.html" title="pg_resetwal">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top"><span class="application">pg_controldata</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> <span class="application">pg_resetwal</span></td></tr></table></div><div class="refentry" id="APP-PG-CTL"><div class="titlepage"></div><a id="id-1.9.5.7.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle"><span class="application">pg_ctl</span></span></h2><p>pg_ctl — initialiser, démarrer, arrêter ou contrôler le serveur
-   <span class="productname">PostgreSQL</span></p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p id="id-1.9.5.7.4.1"><code class="command">pg_ctl</code>  <code class="option">init[db]</code>  [<code class="option">-D</code> <em class="replaceable"><code>répertoire_données</code></em>] [<code class="option">-s</code>] [<code class="option">-o</code> <em class="replaceable"><code>options-initdb</code></em>]</p></div><div class="cmdsynopsis"><p id="id-1.9.5.7.4.2"><code class="command">pg_ctl</code>  <code class="option">start</code>  [<code class="option">-D</code> <em class="replaceable"><code>répertoire_données</code></em>] [<code class="option">-l</code> <em class="replaceable"><code>nomfichier</code></em>] [<code class="option">-W</code>] [<code class="option">-t</code> <em class="replaceable"><code>secondes</code></em>] [<code class="option">-s</code>] [<code class="option">-o</code> <em class="replaceable"><code>options</code></em>] [<code class="option">-p</code> <em class="replaceable"><code>chemin</code></em>] [<code class="option">-c</code>]</p></div><div class="cmdsynopsis"><p id="id-1.9.5.7.4.3"><code class="command">pg_ctl</code>  <code class="option">stop</code>  [<code class="option">-D</code> <em class="replaceable"><code>répertoire_données</code></em>] [<code class="option">-m</code>
+---
+title: "pg_ctl"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="reference-server.html">Applications relatives au serveur PostgreSQL</a></span> » <span class="breadcrumb-node"><span class="application">pg_ctl</span></span><div class="supported-versions">Supported Versions: <a href="../18/app-pg-ctl.html">18</a> / <a href="../17/app-pg-ctl.html">17</a> / <strong>16</strong> / <a href="../15/app-pg-ctl.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="app-pgcontroldata.html" title="pg_controldata">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="reference-server.html" title="Applications relatives au serveur PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="app-pgresetwal.html" title="pg_resetwal">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top"><span class="application">pg_controldata</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> <span class="application">pg_resetwal</span></td></tr></table></div><a id="APP-PG-CTL"></a><div class="titlepage"></div><a id="id-1.9.5.7.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle"><span class="application">pg\_ctl</span></span>
+
+<div class="pgContent"><p>pg_ctl — initialiser, démarrer, arrêter ou contrôler le serveur
+   <span class="productname">PostgreSQL</span></p></div>
+
+## Synopsis
+
+<div class="pgContent"><div class="cmdsynopsis"><p id="id-1.9.5.7.4.1"><code class="command">pg_ctl</code>  <code class="option">init[db]</code>  [<code class="option">-D</code> <em class="replaceable"><code>répertoire_données</code></em>] [<code class="option">-s</code>] [<code class="option">-o</code> <em class="replaceable"><code>options-initdb</code></em>]</p></div><div class="cmdsynopsis"><p id="id-1.9.5.7.4.2"><code class="command">pg_ctl</code>  <code class="option">start</code>  [<code class="option">-D</code> <em class="replaceable"><code>répertoire_données</code></em>] [<code class="option">-l</code> <em class="replaceable"><code>nomfichier</code></em>] [<code class="option">-W</code>] [<code class="option">-t</code> <em class="replaceable"><code>secondes</code></em>] [<code class="option">-s</code>] [<code class="option">-o</code> <em class="replaceable"><code>options</code></em>] [<code class="option">-p</code> <em class="replaceable"><code>chemin</code></em>] [<code class="option">-c</code>]</p></div><div class="cmdsynopsis"><p id="id-1.9.5.7.4.3"><code class="command">pg_ctl</code>  <code class="option">stop</code>  [<code class="option">-D</code> <em class="replaceable"><code>répertoire_données</code></em>] [<code class="option">-m</code>
        <code class="option">s[mart]</code>  |   <code class="option">f[ast]</code>  |   <code class="option">i[mmediate]</code>  
    ] [<code class="option">-W</code>] [<code class="option">-t</code> <em class="replaceable"><code>secondes</code></em>] [<code class="option">-s</code>]</p></div><div class="cmdsynopsis"><p id="id-1.9.5.7.4.4"><code class="command">pg_ctl</code>  <code class="option">logrotate</code>  [<code class="option">-D</code> <em class="replaceable"><code>répertoire_données</code></em>] [<code class="option">-s</code>]</p></div><div class="cmdsynopsis"><p id="id-1.9.5.7.4.5"><code class="command">pg_ctl</code>  <code class="option">restart</code>  [<code class="option">-D</code> <em class="replaceable"><code>répertoire_données</code></em>] [<code class="option">-m</code>
        <code class="option">s[mart]</code>  |   <code class="option">f[ast]</code>  |   <code class="option">i[mmediate]</code>  
    ] [<code class="option">-W</code>] [<code class="option">-t</code> <em class="replaceable"><code>secondes</code></em>] [<code class="option">-s</code>] [<code class="option">-o</code> <em class="replaceable"><code>options</code></em>] [<code class="option">-c</code>]</p></div><div class="cmdsynopsis"><p id="id-1.9.5.7.4.6"><code class="command">pg_ctl</code>  <code class="option">reload</code>  [<code class="option">-D</code> <em class="replaceable"><code>répertoire_données</code></em>] [<code class="option">-s</code>]</p></div><div class="cmdsynopsis"><p id="id-1.9.5.7.4.7"><code class="command">pg_ctl</code>  <code class="option">status</code>  [<code class="option">-D</code> <em class="replaceable"><code>répertoire_données</code></em>]</p></div><div class="cmdsynopsis"><p id="id-1.9.5.7.4.8"><code class="command">pg_ctl</code>  <code class="option">promote</code>  [<code class="option">-s</code>] [<code class="option">-D</code> <em class="replaceable"><code>répertoire_données</code></em>] [<code class="option">-W</code>] [<code class="option">-t</code> <em class="replaceable"><code>secondes</code></em>] [<code class="option">-s</code>]</p></div><div class="cmdsynopsis"><p id="id-1.9.5.7.4.9"><code class="command">pg_ctl</code>  <code class="option">kill</code>   <em class="replaceable"><code>nom_signal</code></em>   <em class="replaceable"><code>id_processus</code></em> </p></div><p>Sur Microsoft Windows, également :</p><div class="cmdsynopsis"><p id="id-1.9.5.7.4.11"><code class="command">pg_ctl</code>  <code class="option">register</code>  [<code class="option">-D</code> <em class="replaceable"><code>répertoire_données</code></em>] [<code class="option">-N</code> <em class="replaceable"><code>nom_service</code></em>] [<code class="option">-U</code> <em class="replaceable"><code>nom_utilisateur</code></em>] [<code class="option">-P</code> <em class="replaceable"><code>mot_de_passe</code></em>] [<code class="option">-S</code>
        <code class="option">a[uto]</code>  |   <code class="option">d[emand]</code>  
-   ] [<code class="option">-e</code> <em class="replaceable"><code>source</code></em>] [<code class="option">-W</code>] [<code class="option">-t</code> <em class="replaceable"><code>secondes</code></em>] [<code class="option">-s</code>] [<code class="option">-o</code> <em class="replaceable"><code>options</code></em>]</p></div><div class="cmdsynopsis"><p id="id-1.9.5.7.4.12"><code class="command">pg_ctl</code>  <code class="option">unregister</code>  [<code class="option">-N</code> <em class="replaceable"><code>nom_service</code></em>]</p></div></div><div class="refsect1" id="APP-PG-CTL-DESCRIPTION"><h2>Description</h2><p>
+   ] [<code class="option">-e</code> <em class="replaceable"><code>source</code></em>] [<code class="option">-W</code>] [<code class="option">-t</code> <em class="replaceable"><code>secondes</code></em>] [<code class="option">-s</code>] [<code class="option">-o</code> <em class="replaceable"><code>options</code></em>]</p></div><div class="cmdsynopsis"><p id="id-1.9.5.7.4.12"><code class="command">pg_ctl</code>  <code class="option">unregister</code>  [<code class="option">-N</code> <em class="replaceable"><code>nom_service</code></em>]</p></div></div>
+
+## Description { id="APP-PG-CTL-DESCRIPTION" }
+
+<div class="pgContent"><p>
    <span class="application">pg_ctl</span> est un outil qui permet d'initialiser une
    instance, de démarrer, d'arrêter, ou de redémarrer une instance
    <span class="productname">PostgreSQL</span> (<a class="xref" href="app-postgres.html" title="postgres"><span class="refentrytitle"><span class="application">postgres</span></span></a>). Il
@@ -100,7 +115,11 @@
    Le mode <code class="option">unregister</code> supprime l'enregistrement du service
    système sur <span class="productname">Microsoft Windows</span>. Ceci annule les
    effets de la commande <code class="option">register</code>.
-  </p></div><div class="refsect1" id="APP-PG-CTL-OPTIONS"><h2>Options</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="option">-c</code><br /></span><span class="term"><code class="option">--core-files</code></span></dt><dd><p>
+  </p></div>
+
+## Options { id="APP-PG-CTL-OPTIONS" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="option">-c</code><br /></span><span class="term"><code class="option">--core-files</code></span></dt><dd><p>
       Tente d'autoriser la création de fichiers core suite à un arrêt brutal
       du serveur, sur les plateformes où cette fonctionnalité est disponible,
       en augmentant la limite logicielle qui en dépend. C'est utile pour le
@@ -189,7 +208,11 @@
      </p></dd></dl></div><p>
    Si une option spécifiée est valide mais n'est pas applicable pour le mode
    d'opération sélectionné, <span class="application">pg_ctl</span> l'ignore.
-  </p><div class="refsect2" id="APP-PG-CTL-WINDOWS-OPTIONS"><h3>Options Windows</h3><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="option">-e <em class="replaceable"><code>source</code></em></code></span></dt><dd><p>
+  </p></div>
+
+### Options Windows { id="APP-PG-CTL-WINDOWS-OPTIONS" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="option">-e <em class="replaceable"><code>source</code></em></code></span></dt><dd><p>
        Nom de la source d'événement à utiliser par
        <span class="application">pg_ctl</span> pour tracer dans le journal des
        événements lors de l'utilisation d'un service Windows. La valeur par
@@ -216,7 +239,11 @@
        Nom de l'utilisateur qui exécute le service. Pour les utilisateurs
        identifiés sur un domaine, on utilise le format
        <code class="literal">DOMAINE\nom_utilisateur</code>.
-      </p></dd></dl></div></div></div><div class="refsect1" id="id-1.9.5.7.7"><h2>Environnement</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="envar">PGCTLTIMEOUT</code></span></dt><dd><p>
+      </p></dd></dl></div></div>
+
+## Environnement { id="id-1.9.5.7.7" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="envar">PGCTLTIMEOUT</code></span></dt><dd><p>
       Limite par défaut du nombre de secondes à attendre pour la fin de
       l'opération de démarrage ou d'arrêt. Si elle n'est pas configurée,
       l'attente est de 60 secondes.
@@ -230,7 +257,11 @@
   </p><p>
    Pour des variables serveurs supplémentaires qui affectent le serveur, voir
    <a class="xref" href="app-postgres.html" title="postgres"><span class="refentrytitle"><span class="application">postgres</span></span></a>.
-  </p></div><div class="refsect1" id="id-1.9.5.7.8"><h2>Fichiers</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="filename">postmaster.pid</code></span></dt><dd><p>
+  </p></div>
+
+## Fichiers { id="id-1.9.5.7.8" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="filename">postmaster.pid</code></span></dt><dd><p>
       <span class="application">pg_ctl</span> examine ce fichier dans le répertoire
       de données pour déterminer si le serveur est actuellement en cours
       d'exécution.
@@ -241,7 +272,13 @@
       <span class="application">postgres</span>, sauf en cas de surcharge par
       l'option <code class="option">-o</code>. Le contenu de ce fichier est aussi affiché
       en mode <code class="option">status</code>.
-     </p></dd></dl></div></div><div class="refsect1" id="R1-APP-PGCTL-2"><h2>Exemples</h2><div class="refsect2" id="R2-APP-PGCTL-3"><h3>Lancer le serveur</h3><p>
+     </p></dd></dl></div></div>
+
+## Exemples { id="R1-APP-PGCTL-2" }
+
+### Lancer le serveur { id="R2-APP-PGCTL-3" }
+
+<div class="pgContent"><p>
     Démarrer un serveur, avec blocage tant que le serveur n'est pas
     complètement démarré :
     </p><pre class="screen"><code class="prompt">$</code> <strong class="userinput"><code>pg_ctl start</code></strong>
@@ -251,7 +288,11 @@
     <code class="function">fsync</code> :
     </p><pre class="screen"><code class="prompt">$</code> <strong class="userinput"><code>pg_ctl -o "-F -p 5433" start</code></strong>
     </pre><p>
-   </p></div><div class="refsect2" id="R2-APP-PGCTL-4"><h3>Arrêt du serveur</h3><p>
+   </p></div>
+
+### Arrêt du serveur { id="R2-APP-PGCTL-4" }
+
+<div class="pgContent"><p>
     Pour arrêter le serveur, utilisez :
     </p><pre class="screen"><code class="prompt">$</code> <strong class="userinput"><code>pg_ctl stop</code></strong>
     </pre><p>
@@ -260,7 +301,11 @@
     </p><pre class="screen">
 <code class="prompt">$</code> <strong class="userinput"><code>pg_ctl stop -m smart</code></strong>
     </pre><p>
-   </p></div><div class="refsect2" id="R2-APP-PGCTL-5"><h3>Redémarrage du serveur</h3><p>
+   </p></div>
+
+### Redémarrage du serveur { id="R2-APP-PGCTL-5" }
+
+<div class="pgContent"><p>
     Redémarrer le serveur est pratiquement équivalent à l'arrêter puis à le
     démarrer à nouveau si ce n'est que, par défaut, <code class="command">pg_ctl</code>
     sauvegarde et réutilise les options en ligne de commande qui étaient
@@ -274,7 +319,11 @@
     <code class="function">fsync</code> après redémarrage :
     </p><pre class="screen"><code class="prompt">$</code> <strong class="userinput"><code>pg_ctl -o "-F -p 5433" restart</code></strong>
     </pre><p>
-   </p></div><div class="refsect2" id="R2-APP-PGCTL-6"><h3>Affichage de l'état du serveur</h3><p>
+   </p></div>
+
+### Affichage de l'état du serveur { id="R2-APP-PGCTL-6" }
+
+<div class="pgContent"><p>
     Exemple de statut affiché à partir de
     <span class="application">pg_ctl</span> :
     </p><pre class="screen"><code class="prompt">$</code> <strong class="userinput"><code>pg_ctl status</code></strong>
@@ -282,4 +331,8 @@
 pg_ctl: server is running (PID: 13718)
 /usr/local/pgsql/bin/postgres "-D" "/usr/local/pgsql/data" "-p" "5433" "-B" "128"</code></pre><p>
     La deuxième ligne est la ligne de commande qui sera appelée en mode redémarrage.
-   </p></div></div><div class="refsect1" id="id-1.9.5.7.10"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="app-initdb.html" title="initdb"><span class="refentrytitle"><span class="application">initdb</span></span></a>, <a class="xref" href="app-postgres.html" title="postgres"><span class="refentrytitle"><span class="application">postgres</span></span></a></span></div></div></div></body></html>
+   </p></div>
+
+## Voir aussi { id="id-1.9.5.7.10" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="app-initdb.html" title="initdb"><span class="refentrytitle"><span class="application">initdb</span></span></a>, <a class="xref" href="app-postgres.html" title="postgres"><span class="refentrytitle"><span class="application">postgres</span></span></a></span></div>

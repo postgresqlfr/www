@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>F.4. auto_explain</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="auth-delay.html" title="F.3. auth_delay" /><link rel="next" href="basebackup-to-shell.html" title="F.5. basebackup_to_shell -- module d'exemple &quot;shell&quot; pour pg_basebackup" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">auto_explain</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="auth-delay.html" title="F.3. auth_delay">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="basebackup-to-shell.html" title="F.5. basebackup_to_shell  --  module d'exemple &quot;shell&quot; pour pg_basebackup">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.3. auth_delay </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.5. basebackup_to_shell  --  module d'exemple "shell" pour pg_basebackup</td></tr></table></div><div class="sect1" id="AUTO-EXPLAIN"><div class="titlepage"><div><div><h2 class="title" style="clear: both">F.4. auto_explain <a href="#AUTO-EXPLAIN" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="auto-explain.html#AUTO-EXPLAIN-CONFIGURATION-PARAMETERS">F.4.1. Paramètres de configuration</a></span></dt><dt><span class="sect2"><a href="auto-explain.html#AUTO-EXPLAIN-EXAMPLE">F.4.2. Exemple</a></span></dt><dt><span class="sect2"><a href="auto-explain.html#AUTO-EXPLAIN-AUTHOR">F.4.3. Auteur</a></span></dt></dl></div><a id="id-1.11.7.15.2" class="indexterm"></a><p>
+---
+title: "F.4. auto_explain"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">auto_explain</span><div class="supported-versions">Supported Versions: <a href="../18/auto-explain.html">18</a> / <a href="../17/auto-explain.html">17</a> / <strong>16</strong> / <a href="../15/auto-explain.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="auth-delay.html" title="F.3. auth_delay">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="basebackup-to-shell.html" title="F.5. basebackup_to_shell  --  module d'exemple &quot;shell&quot; pour pg_basebackup">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.3. auth_delay </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.5. basebackup_to_shell  --  module d'exemple "shell" pour pg_basebackup</td></tr></table></div></div>
+
+## F\.4\. auto\_explain { id="AUTO-EXPLAIN" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="auto-explain.html#AUTO-EXPLAIN-CONFIGURATION-PARAMETERS">F.4.1. Paramètres de configuration</a></span></dt><dt><span class="sect2"><a href="auto-explain.html#AUTO-EXPLAIN-EXAMPLE">F.4.2. Exemple</a></span></dt><dt><span class="sect2"><a href="auto-explain.html#AUTO-EXPLAIN-AUTHOR">F.4.3. Auteur</a></span></dt></dl></div><a id="id-1.11.7.15.2" class="indexterm"></a><p>
   Le module <code class="filename">auto_explain</code> fournit un moyen de tracer les
   plans d'exécution des requêtes lentes automatiquement, sans qu'il soit
   nécessaire de lancer <a class="xref" href="sql-explain.html" title="EXPLAIN"><span class="refentrytitle">EXPLAIN</span></a> manuellement. C'est
@@ -20,7 +27,11 @@
   <code class="filename">postgresql.conf</code>. Il est alors possible de récupérer les
   requêtes lentes non prévues, quel que soit le moment où elles se produisent.
   Évidemment, il y a un prix à payer pour cela.
- </p><div class="sect2" id="AUTO-EXPLAIN-CONFIGURATION-PARAMETERS"><div class="titlepage"><div><div><h3 class="title">F.4.1. Paramètres de configuration <a href="#AUTO-EXPLAIN-CONFIGURATION-PARAMETERS" class="id_link">#</a></h3></div></div></div><p>
+ </p></div>
+
+### F\.4\.1\. Paramètres de configuration { id="AUTO-EXPLAIN-CONFIGURATION-PARAMETERS" }
+
+<div class="pgContent"><p>
    Plusieurs paramètres de configuration contrôlent le comportement
    d'<code class="filename">auto_explain</code>. Le comportement par défaut est de ne
    rien faire. Il est donc nécessaire de préciser au minimum
@@ -179,7 +190,11 @@
 session_preload_libraries = 'auto_explain'
 
 auto_explain.log_min_duration = '3s'
-</pre></div><div class="sect2" id="AUTO-EXPLAIN-EXAMPLE"><div class="titlepage"><div><div><h3 class="title">F.4.2. Exemple <a href="#AUTO-EXPLAIN-EXAMPLE" class="id_link">#</a></h3></div></div></div><pre class="programlisting">
+</pre></div>
+
+### F\.4\.2\. Exemple { id="AUTO-EXPLAIN-EXAMPLE" }
+
+<div class="pgContent"><pre class="programlisting">
 postgres=# LOAD 'auto_explain';
 postgres=# SET auto_explain.log_min_duration = 0;
 postgres=# SET auto_explain.log_analyze = true;
@@ -201,6 +216,10 @@ postgres=# SELECT count(*)
                   Buckets: 1024  Batches: 1  Memory Usage: 4kB
                   -&gt;  Seq Scan on pg_index  (cost=0.00..3.02 rows=92 width=4) (actual time=0.008..3.187 rows=92 loops=1)
                         Filter: indisunique
-</pre></div><div class="sect2" id="AUTO-EXPLAIN-AUTHOR"><div class="titlepage"><div><div><h3 class="title">F.4.3. Auteur <a href="#AUTO-EXPLAIN-AUTHOR" class="id_link">#</a></h3></div></div></div><p>
+</pre></div>
+
+### F\.4\.3\. Auteur { id="AUTO-EXPLAIN-AUTHOR" }
+
+<div class="pgContent"><p>
    Takahiro Itagaki <code class="email">&lt;<a class="email" href="mailto:itagaki.takahiro@oss.ntt.co.jp">itagaki.takahiro@oss.ntt.co.jp</a>&gt;</code>
-  </p></div></div></div></body></html>
+  </p></div>

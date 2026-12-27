@@ -1,0 +1,68 @@
+---
+title: "37.43. routine_sequence_usage"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 15.19</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="information-schema.html">Schéma d'information</a></span> » <span class="breadcrumb-node"><code class="literal">routine_sequence_usage</code></span><div class="supported-versions">Supported Versions: <a href="../18/infoschema-routine-sequence-usage.html">18</a> / <a href="../17/infoschema-routine-sequence-usage.html">17</a> / <a href="../16/infoschema-routine-sequence-usage.html">16</a> / <strong>15</strong></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="infoschema-routine-routine-usage.html" title="37.42. routine_routine_usage">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="information-schema.html" title="Chapitre 37. Schéma d'information">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="infoschema-routine-table-usage.html" title="37.44. routine_table_usage">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">37.42. <code class="literal">routine_routine_usage</code> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 15.19">Sommaire</a></td><td width="40%" align="right" valign="top"> 37.44. <code class="literal">routine_table_usage</code></td></tr></table></div></div>
+
+## 37\.43\. <code class="literal">routine\_sequence\_usage</code> { id="INFOSCHEMA-ROUTINE-SEQUENCE-USAGE" }
+
+<div class="pgContent"><p>
+   La vue <code class="literal">routine_sequence_usage</code> identifie
+   toutes les séquences qui sont utilisées par une fonction ou une procédure,
+   soit dans le corps SQL soit dans les expressions par défaut des paramètres.
+   (Ceci fonctionne seulement pour les corps SQL sans guillmets, les corps sans
+   guillemets les fonctions dans d'autres langages.) Une séquence est seulement
+   incluse si la séquence est la propriété d'un rôle actuellement actif.
+  </p><div class="table" id="id-1.7.6.47.3"><p class="title"><strong>Tableau 37.41. Colonnes de <code class="literal">routine_sequence_usage</code></strong></p><div class="table-contents"><table class="table" summary="Colonnes de routine_sequence_usage" border="1"><colgroup><col /></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
+       Type de la colonne
+      </p>
+      <p>
+       Description
+      </p></th></tr></thead><tbody><tr><td class="catalog_table_entry"><p class="column_definition">
+       <code class="structfield">specific_catalog</code> <code class="type">sql_identifier</code>
+      </p>
+      <p>
+       Nom de la base de données contenant la fonction (toujours la base courante)
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+       <code class="structfield">specific_schema</code> <code class="type">sql_identifier</code>
+      </p>
+      <p>
+       Nom du schéma contenant la fonction
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+       <code class="structfield">specific_name</code> <code class="type">sql_identifier</code>
+      </p>
+      <p>
+       Le <span class="quote">« <span class="quote">nom spécifique</span> »</span> de la fonction. Voir <a class="xref" href="infoschema-routines.html" title="37.45. routines">Section 37.45</a> pour plus d'information
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+       <code class="structfield">routine_catalog</code> <code class="type">sql_identifier</code>
+      </p>
+      <p>
+       Nom de la base de données contenant la fonction (toujours la base
+       courante)
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+       <code class="structfield">routine_schema</code> <code class="type">sql_identifier</code>
+      </p>
+      <p>
+       Nom du schéma contenant la fonction
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+       <code class="structfield">routine_name</code> <code class="type">sql_identifier</code>
+      </p>
+      <p>
+       Nom de la fonction (peut être dupliqué en cas de surcharge)
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+       <code class="structfield">schema_catalog</code> <code class="type">sql_identifier</code>
+      </p>
+      <p>
+       Nom de la base de données qui contient la séquence utilisée par la
+       fonction (toujours la base courante)
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+       <code class="structfield">sequence_schema</code> <code class="type">sql_identifier</code>
+      </p>
+      <p>
+       Nom du schéma qui contient la séquence utilisée par la fonction
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+       <code class="structfield">sequence_name</code> <code class="type">sql_identifier</code>
+      </p>
+      <p>
+       Nom de la séquence utilisée par la fonction
+      </p></td></tr></tbody></table></div></div><br class="table-break" /></div>

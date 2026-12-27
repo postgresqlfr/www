@@ -1,6 +1,21 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>pg_resetwal</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="app-pg-ctl.html" title="pg_ctl" /><link rel="next" href="app-pgrewind.html" title="pg_rewind" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="reference-server.html">Applications relatives au serveur PostgreSQL</a></span> » <span class="breadcrumb-node"><span class="application">pg_resetwal</span></span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="app-pg-ctl.html" title="pg_ctl">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="reference-server.html" title="Applications relatives au serveur PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="app-pgrewind.html" title="pg_rewind">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top"><span class="application">pg_ctl</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> <span class="application">pg_rewind</span></td></tr></table></div><div class="refentry" id="APP-PGRESETWAL"><div class="titlepage"></div><a id="id-1.9.5.8.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle"><span class="application">pg_resetwal</span></span></h2><p>pg_resetwal — réinitialiser les WAL et les autres informations de contrôle
-   d'une instance <span class="productname">PostgreSQL</span></p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p id="id-1.9.5.8.4.1"><code class="command">pg_resetwal</code> [ <code class="option">-f</code>  |   <code class="option">--force</code> ] [ <code class="option">-n</code>  |   <code class="option">--dry-run</code> ] [<em class="replaceable"><code>option</code></em>...]  [ <code class="option">-D</code>  |   <code class="option">--pgdata</code> ]<em class="replaceable"><code>répertoire_données</code></em> </p></div></div><div class="refsect1" id="R1-APP-PGRESETWAL-1"><h2>Description</h2><p>
+---
+title: "pg_resetwal"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="reference-server.html">Applications relatives au serveur PostgreSQL</a></span> » <span class="breadcrumb-node"><span class="application">pg_resetwal</span></span><div class="supported-versions">Supported Versions: <a href="../18/app-pgresetwal.html">18</a> / <a href="../17/app-pgresetwal.html">17</a> / <strong>16</strong> / <a href="../15/app-pgresetwal.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="app-pg-ctl.html" title="pg_ctl">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="reference-server.html" title="Applications relatives au serveur PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="app-pgrewind.html" title="pg_rewind">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top"><span class="application">pg_ctl</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> <span class="application">pg_rewind</span></td></tr></table></div><a id="APP-PGRESETWAL"></a><div class="titlepage"></div><a id="id-1.9.5.8.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle"><span class="application">pg\_resetwal</span></span>
+
+<div class="pgContent"><p>pg_resetwal — réinitialiser les WAL et les autres informations de contrôle
+   d'une instance <span class="productname">PostgreSQL</span></p></div>
+
+## Synopsis
+
+<div class="pgContent"><div class="cmdsynopsis"><p id="id-1.9.5.8.4.1"><code class="command">pg_resetwal</code> [ <code class="option">-f</code>  |   <code class="option">--force</code> ] [ <code class="option">-n</code>  |   <code class="option">--dry-run</code> ] [<em class="replaceable"><code>option</code></em>...]  [ <code class="option">-D</code>  |   <code class="option">--pgdata</code> ]<em class="replaceable"><code>répertoire_données</code></em> </p></div></div>
+
+## Description { id="R1-APP-PGRESETWAL-1" }
+
+<div class="pgContent"><p>
    <code class="command">pg_resetwal</code> efface les journaux d'écritures anticipées
    (<span class="foreignphrase"><em class="foreignphrase">Write-Ahead Log</em></span> ou WAL) et réinitialise
    optionnellement quelques autres informations de contrôle stockées dans le
@@ -37,7 +52,11 @@
    immédiate et un rechargement sont impératifs. <span class="emphasis"><em>Ne pas</em></span>
    exécuter d'opérations de modifications de données dans la base avant de
    sauvegarder ; ce type d'action risque de faire empirer la corruption.
-  </p></div><div class="refsect1" id="id-1.9.5.8.6"><h2>Options</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="option">-f</code><br /></span><span class="term"><code class="option">--force</code></span></dt><dd><p>
+  </p></div>
+
+## Options { id="id-1.9.5.8.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="option">-f</code><br /></span><span class="term"><code class="option">--force</code></span></dt><dd><p>
       Force <code class="command">pg_resetwal</code> à continuer même s'il ne peut pas
       déterminer de données valides pour <code class="filename">pg_control</code>,
       comme expliquées ci-dessus.
@@ -181,11 +200,19 @@
       <code class="filename">0011</code> est l'entrée la plus élevée dans
       <code class="filename">pg_xact</code>, <code class="literal">-x 0x1200000</code>
       fonctionnera (cinq zéros à l'arrière fournissent le bon multiplicateur).
-     </p></dd></dl></div></div><div class="refsect1" id="id-1.9.5.8.7"><h2>Environment</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="envar">PG_COLOR</code></span></dt><dd><p>
+     </p></dd></dl></div></div>
+
+## Environment { id="id-1.9.5.8.7" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="envar">PG_COLOR</code></span></dt><dd><p>
       Précise s'il faut utiliser des couleurs dans les messages de
       diagnostic. Les valeurs possibles sont <code class="literal">always</code>,
       <code class="literal">auto</code>, <code class="literal">never</code>.
-     </p></dd></dl></div></div><div class="refsect1" id="id-1.9.5.8.8"><h2>Notes</h2><p>
+     </p></dd></dl></div></div>
+
+## Notes { id="id-1.9.5.8.8" }
+
+<div class="pgContent"><p>
    Cette commande ne doit pas être utilisée quand le serveur est en cours
    d'exécution. <code class="command">pg_resetwal</code> refusera de démarrer s'il
    trouve un fichier verrou du serveur dans le répertoire de données. Si le
@@ -197,4 +224,8 @@
   </p><p>
    <code class="command">pg_resetwal</code> fonctionne seulement avec les serveurs de la
    même version majeure.
-  </p></div><div class="refsect1" id="id-1.9.5.8.9"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="app-pgcontroldata.html" title="pg_controldata"><span class="refentrytitle"><span class="application">pg_controldata</span></span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.5.8.9" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="app-pgcontroldata.html" title="pg_controldata"><span class="refentrytitle"><span class="application">pg_controldata</span></span></a></span></div>

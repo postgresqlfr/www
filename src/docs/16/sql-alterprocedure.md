@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>ALTER PROCEDURE</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-alterpolicy.html" title="ALTER POLICY" /><link rel="next" href="sql-alterpublication.html" title="ALTER PUBLICATION" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">ALTER PROCEDURE</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-alterpolicy.html" title="ALTER POLICY">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-alterpublication.html" title="ALTER PUBLICATION">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">ALTER POLICY </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> ALTER PUBLICATION</td></tr></table></div><div class="refentry" id="SQL-ALTERPROCEDURE"><div class="titlepage"></div><a id="id-1.9.3.24.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">ALTER PROCEDURE</span></h2><p>ALTER PROCEDURE — Modifier la définition d'une procédure</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+---
+title: "ALTER PROCEDURE"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">ALTER PROCEDURE</span><div class="supported-versions">Supported Versions: <a href="../18/sql-alterprocedure.html">18</a> / <a href="../17/sql-alterprocedure.html">17</a> / <strong>16</strong> / <a href="../15/sql-alterprocedure.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-alterpolicy.html" title="ALTER POLICY">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-alterpublication.html" title="ALTER PUBLICATION">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">ALTER POLICY </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> ALTER PUBLICATION</td></tr></table></div><a id="SQL-ALTERPROCEDURE"></a><div class="titlepage"></div><a id="id-1.9.3.24.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">ALTER PROCEDURE</span>
+
+<div class="pgContent"><p>ALTER PROCEDURE — Modifier la définition d'une procédure</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">
 ALTER PROCEDURE <em class="replaceable"><code>nom</code></em> [ ( [ [ <em class="replaceable"><code>mode_arg</code></em> ] [ <em class="replaceable"><code>nom_arg</code></em> ] <em class="replaceable"><code>type_arg</code></em> [, ...] ] ) ]
     <em class="replaceable"><code>action</code></em> [ ... ] [ RESTRICT ]
 
@@ -23,7 +34,11 @@ de :</span>
     SET <em class="replaceable"><code>paramètre_de_configuration</code></em> FROM CURRENT
     RESET <em class="replaceable"><code>paramètre_de_configuration</code></em>
     RESET ALL
-  </pre></div><div class="refsect1" id="id-1.9.3.24.5"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.24.5" }
+
+<div class="pgContent"><p>
    <code class="command">ALTER PROCEDURE</code> modifie la définition d'une procédure.
   </p><p>
    Seul le propriétaire de la procédure peut utiliser <code class="command">ALTER
@@ -37,7 +52,11 @@ de :</span>
    obtenus par la suppression et la re-création de la procédure ;
    toutefois, un superutilisateur peut modifier le propriétaire de n'importe
    quelle procédure.
-  </p></div><div class="refsect1" id="id-1.9.3.24.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.24.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
       Le nom d'une procédure existante (éventuellement qualifié par le schéma).
       Si aucune liste d'arguments n'est spécifiée, le nom doit être unique dans
       son schéma.
@@ -89,7 +108,11 @@ de :</span>
       plus d'informations sur les noms des paramètres et les valeurs autorisés.
      </p></dd><dt><span class="term"><code class="literal">RESTRICT</code></span></dt><dd><p>
       Ignoré, présent pour des raisons de conformité avec le standard SQL.
-     </p></dd></dl></div></div><div class="refsect1" id="id-1.9.3.24.7"><h2>Exemples</h2><p>
+     </p></dd></dl></div></div>
+
+## Exemples { id="id-1.9.3.24.7" }
+
+<div class="pgContent"><p>
    Renommer la procédure <code class="literal">insert_data</code> ayant deux arguments de
    type <code class="type">integer</code> vers <code class="literal">insert_record</code> :
    </p><pre class="programlisting">
@@ -129,7 +152,11 @@ ALTER PROCEDURE check_password(text) RESET search_path;
    </pre><p>
    La procédure s'exécutera maintenant avec la valeur de la session pour cette
    variable.
-  </p></div><div class="refsect1" id="id-1.9.3.24.8"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="id-1.9.3.24.8" }
+
+<div class="pgContent"><p>
    La compatibilité de cette instruction avec l'instruction <code class="command">ALTER
    PROCEDURE</code> du standard SQL est partielle. Le standard autorise la
    modification d'un plus grand nombre de propriétés d'une procédure mais ne
@@ -139,4 +166,8 @@ ALTER PROCEDURE check_password(text) RESET search_path;
    volatilité. Le standard requiert le mot clé
    <code class="literal">RESTRICT</code> ; il est optionnel avec
    <span class="productname">PostgreSQL</span>.
-  </p></div><div class="refsect1" id="id-1.9.3.24.9"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-createprocedure.html" title="CREATE PROCEDURE"><span class="refentrytitle">CREATE PROCEDURE</span></a>, <a class="xref" href="sql-dropprocedure.html" title="DROP PROCEDURE"><span class="refentrytitle">DROP PROCEDURE</span></a>, <a class="xref" href="sql-alterfunction.html" title="ALTER FUNCTION"><span class="refentrytitle">ALTER FUNCTION</span></a>, <a class="xref" href="sql-alterroutine.html" title="ALTER ROUTINE"><span class="refentrytitle">ALTER ROUTINE</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.24.9" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-createprocedure.html" title="CREATE PROCEDURE"><span class="refentrytitle">CREATE PROCEDURE</span></a>, <a class="xref" href="sql-dropprocedure.html" title="DROP PROCEDURE"><span class="refentrytitle">DROP PROCEDURE</span></a>, <a class="xref" href="sql-alterfunction.html" title="ALTER FUNCTION"><span class="refentrytitle">ALTER FUNCTION</span></a>, <a class="xref" href="sql-alterroutine.html" title="ALTER ROUTINE"><span class="refentrytitle">ALTER ROUTINE</span></a></span></div>

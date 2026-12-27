@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>19.6. Mise à jour d'une instance PostgreSQL</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="server-shutdown.html" title="19.5. Arrêter le serveur" /><link rel="next" href="preventing-server-spoofing.html" title="19.7. Empêcher l'usurpation de serveur (spoofing)" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="runtime.html">Configuration du serveur et mise en place</a></span> » <span class="breadcrumb-node">Mise à jour d'une instance <span class="productname">PostgreSQL</span></span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="server-shutdown.html" title="19.5. Arrêter le serveur">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="runtime.html" title="Chapitre 19. Configuration du serveur et mise en place">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="preventing-server-spoofing.html" title="19.7. Empêcher l'usurpation de serveur (spoofing)">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">19.5. Arrêter le serveur </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 19.7. Empêcher l'usurpation de serveur (spoofing)</td></tr></table></div><div class="sect1" id="UPGRADING"><div class="titlepage"><div><div><h2 class="title" style="clear: both">19.6. Mise à jour d'une instance <span class="productname">PostgreSQL</span> <a href="#UPGRADING" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="upgrading.html#UPGRADING-VIA-PGDUMPALL">19.6.1. Mettre à jour les données via <span class="application">pg_dumpall</span></a></span></dt><dt><span class="sect2"><a href="upgrading.html#UPGRADING-VIA-PG-UPGRADE">19.6.2. Mettre à jour les données via <span class="application">pg_upgrade</span></a></span></dt><dt><span class="sect2"><a href="upgrading.html#UPGRADING-VIA-REPLICATION">19.6.3. Mettre à jour les données via la réplication</a></span></dt></dl></div><a id="id-1.6.6.9.2" class="indexterm"></a><a id="id-1.6.6.9.3" class="indexterm"></a><p>
+---
+title: "19.6. Mise à jour d'une instance PostgreSQL"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="runtime.html">Configuration du serveur et mise en place</a></span> » <span class="breadcrumb-node">Mise à jour d'une instance <span class="productname">PostgreSQL</span></span><div class="supported-versions">Supported Versions: <a href="../18/upgrading.html">18</a> / <a href="../17/upgrading.html">17</a> / <strong>16</strong> / <a href="../15/upgrading.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="server-shutdown.html" title="19.5. Arrêter le serveur">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="runtime.html" title="Chapitre 19. Configuration du serveur et mise en place">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="preventing-server-spoofing.html" title="19.7. Empêcher l'usurpation de serveur (spoofing)">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">19.5. Arrêter le serveur </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 19.7. Empêcher l'usurpation de serveur (spoofing)</td></tr></table></div></div>
+
+## 19\.6\. Mise à jour d'une instance <span class="productname">PostgreSQL</span> { id="UPGRADING" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="upgrading.html#UPGRADING-VIA-PGDUMPALL">19.6.1. Mettre à jour les données via <span class="application">pg_dumpall</span></a></span></dt><dt><span class="sect2"><a href="upgrading.html#UPGRADING-VIA-PG-UPGRADE">19.6.2. Mettre à jour les données via <span class="application">pg_upgrade</span></a></span></dt><dt><span class="sect2"><a href="upgrading.html#UPGRADING-VIA-REPLICATION">19.6.3. Mettre à jour les données via la réplication</a></span></dt></dl></div><a id="id-1.6.6.9.2" class="indexterm"></a><a id="id-1.6.6.9.3" class="indexterm"></a><p>
    Cette section concerne la mise à jour des données de votre serveur
    d'une version de <span class="productname">PostgreSQL</span> vers une
    version ultérieure.
@@ -73,7 +80,11 @@
       Ceci implique des modifications dans l'API des fonctions du moteur
       qui est écrit en C. De telles modifications affectent le code qui
       fait référence à des fonctions du moteur.
-     </p></dd></dl></div><div class="sect2" id="UPGRADING-VIA-PGDUMPALL"><div class="titlepage"><div><div><h3 class="title">19.6.1. Mettre à jour les données via <span class="application">pg_dumpall</span> <a href="#UPGRADING-VIA-PGDUMPALL" class="id_link">#</a></h3></div></div></div><p>
+     </p></dd></dl></div></div>
+
+### 19\.6\.1\. Mettre à jour les données via <span class="application">pg\_dumpall</span> { id="UPGRADING-VIA-PGDUMPALL" }
+
+<div class="pgContent"><p>
     Une méthode de mise à jour revient à sauvegarder les données d'une version
     majeure de <span class="productname">PostgreSQL</span> et de la recharger dans une
     autre  --  pour cela, vous devez utiliser un outil de sauvegarde
@@ -195,7 +206,11 @@ comme :
 pg_dumpall -p 5432 | psql -d postgres -p 5433
 </pre><p>
 pour transférer vos données.
-</p></div><div class="sect2" id="UPGRADING-VIA-PG-UPGRADE"><div class="titlepage"><div><div><h3 class="title">19.6.2. Mettre à jour les données via <span class="application">pg_upgrade</span> <a href="#UPGRADING-VIA-PG-UPGRADE" class="id_link">#</a></h3></div></div></div><p>
+</p></div>
+
+### 19\.6\.2\. Mettre à jour les données via <span class="application">pg\_upgrade</span> { id="UPGRADING-VIA-PG-UPGRADE" }
+
+<div class="pgContent"><p>
 Le module <a class="xref" href="pgupgrade.html" title="pg_upgrade"><span class="refentrytitle"><span class="application">pg_upgrade</span></span></a> permet la mise à jour en ligne
 d'une installation d'une version majeure de
 <span class="productname">PostgreSQL</span> vers une autre. Les mises à jour se
@@ -204,7 +219,11 @@ Il requiert les mêmes étapes que pour <span class="application">pg_dumpall</sp
 ci-dessus, autrement dit lancer/arrêter le serveur, lancer
 <span class="application">initdb</span>.  La <a class="link" href="pgupgrade.html" title="pg_upgrade">documentation</a> de <span class="application">pg_upgrade</span>
 surligne les étapes nécessaires.
-</p></div><div class="sect2" id="UPGRADING-VIA-REPLICATION"><div class="titlepage"><div><div><h3 class="title">19.6.3. Mettre à jour les données via la réplication <a href="#UPGRADING-VIA-REPLICATION" class="id_link">#</a></h3></div></div></div><p>
+</p></div>
+
+### 19\.6\.3\. Mettre à jour les données via la réplication { id="UPGRADING-VIA-REPLICATION" }
+
+<div class="pgContent"><p>
 Il est aussi possible d'utiliser des méthodes de réplication logique
 pour créer un serveur secondaire
 avec une version plus récente de <span class="productname">PostgreSQL</span>.
@@ -222,4 +241,4 @@ Cette méthode de mise à jour peut être mise en œuvre avec la réplication
 logique intégrée comme avec des outils de réplication logique tels que
 <span class="productname">pglogical</span>, <span class="productname">Slony</span>,
 <span class="productname">Londiste</span>, et <span class="productname">Bucardo</span>.
-</p></div></div></div></body></html>
+</p></div>

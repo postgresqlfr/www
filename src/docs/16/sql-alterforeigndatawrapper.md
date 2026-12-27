@@ -1,12 +1,27 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>ALTER FOREIGN DATA WRAPPER</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-alterextension.html" title="ALTER EXTENSION" /><link rel="next" href="sql-alterforeigntable.html" title="ALTER FOREIGN TABLE" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">ALTER FOREIGN DATA WRAPPER</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-alterextension.html" title="ALTER EXTENSION">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-alterforeigntable.html" title="ALTER FOREIGN TABLE">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">ALTER EXTENSION </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> ALTER FOREIGN TABLE</td></tr></table></div><div class="refentry" id="SQL-ALTERFOREIGNDATAWRAPPER"><div class="titlepage"></div><a id="id-1.9.3.12.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">ALTER FOREIGN DATA WRAPPER</span></h2><p>ALTER FOREIGN DATA WRAPPER — modifier la définition d'un wrapper de données distantes</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+---
+title: "ALTER FOREIGN DATA WRAPPER"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">ALTER FOREIGN DATA WRAPPER</span><div class="supported-versions">Supported Versions: <a href="../18/sql-alterforeigndatawrapper.html">18</a> / <a href="../17/sql-alterforeigndatawrapper.html">17</a> / <strong>16</strong> / <a href="../15/sql-alterforeigndatawrapper.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-alterextension.html" title="ALTER EXTENSION">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-alterforeigntable.html" title="ALTER FOREIGN TABLE">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">ALTER EXTENSION </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> ALTER FOREIGN TABLE</td></tr></table></div><a id="SQL-ALTERFOREIGNDATAWRAPPER"></a><div class="titlepage"></div><a id="id-1.9.3.12.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">ALTER FOREIGN DATA WRAPPER</span>
+
+<div class="pgContent"><p>ALTER FOREIGN DATA WRAPPER — modifier la définition d'un wrapper de données distantes</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">
 ALTER FOREIGN DATA WRAPPER <em class="replaceable"><code>nom</code></em>
     [ HANDLER <em class="replaceable"><code>fonction_handler</code></em> | NO HANDLER ]
     [ VALIDATOR <em class="replaceable"><code>fonction_validation</code></em> | NO VALIDATOR ]
     [ OPTIONS ( [ ADD | SET | DROP ] <em class="replaceable"><code>option</code></em> ['<em class="replaceable"><code>valeur</code></em>'] [, ... ]) ]
 ALTER FOREIGN DATA WRAPPER <em class="replaceable"><code>nom</code></em> OWNER TO { <em class="replaceable"><code>nouveau_propriétaire</code></em> | CURRENT_ROLE | CURRENT_USER | SESSION_USER }
 ALTER FOREIGN DATA WRAPPER <em class="replaceable"><code>nom</code></em> RENAME TO <em class="replaceable"><code>nouveau_nom</code></em>
-  </pre></div><div class="refsect1" id="id-1.9.3.12.5"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.12.5" }
+
+<div class="pgContent"><p>
    <code class="command">ALTER FOREIGN DATA WRAPPER</code> modifie la définition d'un
    wrapper de données distantes. La première forme de la commande modifie les
    fonctions de support ou les options génériques du wrapper de données
@@ -16,7 +31,11 @@ ALTER FOREIGN DATA WRAPPER <em class="replaceable"><code>nom</code></em> RENAME 
    Seuls les superutilisateurs peuvent modifier les wrappers de données
    distantes. De plus, seuls les superutilisateurs peuvent être propriétaires
    de wrappers de données distantes.
-  </p></div><div class="refsect1" id="id-1.9.3.12.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.12.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
       Le nom d'un wrapper de données distantes existant.
      </p></dd><dt><span class="term"><code class="literal">HANDLER <em class="replaceable"><code>fonction_handler</code></em></code></span></dt><dd><p>
       Spécifie une nouvelle fonction de gestion pour le wrapper de données
@@ -52,7 +71,11 @@ ALTER FOREIGN DATA WRAPPER <em class="replaceable"><code>nom</code></em> RENAME 
       Le nom du nouveau propriétaire du wrapper de données distantes.
      </p></dd><dt><span class="term"><em class="replaceable"><code>nouveau_nom</code></em></span></dt><dd><p>
       Le nouveau nom du wrapper de données distantes.
-     </p></dd></dl></div></div><div class="refsect1" id="id-1.9.3.12.7"><h2>Exemples</h2><p>
+     </p></dd></dl></div></div>
+
+## Exemples { id="id-1.9.3.12.7" }
+
+<div class="pgContent"><p>
    Modifier le wrapper de données distantes <code class="literal">dbi</code>, ajouter
    l'option <code class="literal">foo</code>, supprimer <code class="literal">bar</code> :
    </p><pre class="programlisting">
@@ -64,9 +87,17 @@ ALTER FOREIGN DATA WRAPPER dbi OPTIONS (ADD foo '1', DROP bar);
    </p><pre class="programlisting">
 ALTER FOREIGN DATA WRAPPER dbi VALIDATOR bob.myvalidator;
    </pre><p>
-  </p></div><div class="refsect1" id="id-1.9.3.12.8"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="id-1.9.3.12.8" }
+
+<div class="pgContent"><p>
    <code class="command">ALTER FOREIGN DATA WRAPPER</code> se conforme à ISO/IEC 9075-9
    (SQL/MED). Néanmoins, les clauses <code class="literal">HANDLER</code>,
    <code class="literal">VALIDATOR</code>, <code class="literal">OWNER TO</code> et
    <code class="literal">RENAME</code> sont des extensions.
-  </p></div><div class="refsect1" id="id-1.9.3.12.9"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-createforeigndatawrapper.html" title="CREATE FOREIGN DATA WRAPPER"><span class="refentrytitle">CREATE FOREIGN DATA WRAPPER</span></a>, <a class="xref" href="sql-dropforeigndatawrapper.html" title="DROP FOREIGN DATA WRAPPER"><span class="refentrytitle">DROP FOREIGN DATA WRAPPER</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.12.9" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-createforeigndatawrapper.html" title="CREATE FOREIGN DATA WRAPPER"><span class="refentrytitle">CREATE FOREIGN DATA WRAPPER</span></a>, <a class="xref" href="sql-dropforeigndatawrapper.html" title="DROP FOREIGN DATA WRAPPER"><span class="refentrytitle">DROP FOREIGN DATA WRAPPER</span></a></span></div>

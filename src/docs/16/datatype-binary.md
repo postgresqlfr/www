@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>8.4. Types de données binaires</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="datatype-character.html" title="8.3. Types caractère" /><link rel="next" href="datatype-datetime.html" title="8.5. Types date/heure" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="datatype.html">Types de données</a></span> » <span class="breadcrumb-node">Types de données binaires</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="datatype-character.html" title="8.3. Types caractère">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="datatype.html" title="Chapitre 8. Types de données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="datatype-datetime.html" title="8.5. Types date/heure">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">8.3. Types caractère </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 8.5. Types date/heure</td></tr></table></div><div class="sect1" id="DATATYPE-BINARY"><div class="titlepage"><div><div><h2 class="title" style="clear: both">8.4. Types de données binaires <a href="#DATATYPE-BINARY" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="datatype-binary.html#DATATYPE-BINARY-BYTEA-HEX-FORMAT">8.4.1. Le format hexadécimal <code class="type">bytea</code></a></span></dt><dt><span class="sect2"><a href="datatype-binary.html#DATATYPE-BINARY-BYTEA-ESCAPE-FORMAT">8.4.2. Le format d'échappement <code class="type">bytea</code></a></span></dt></dl></div><a id="id-1.5.7.12.2" class="indexterm"></a><a id="id-1.5.7.12.3" class="indexterm"></a><p>
+---
+title: "8.4. Types de données binaires"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="datatype.html">Types de données</a></span> » <span class="breadcrumb-node">Types de données binaires</span><div class="supported-versions">Supported Versions: <a href="../18/datatype-binary.html">18</a> / <a href="../17/datatype-binary.html">17</a> / <strong>16</strong> / <a href="../15/datatype-binary.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="datatype-character.html" title="8.3. Types caractère">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="datatype.html" title="Chapitre 8. Types de données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="datatype-datetime.html" title="8.5. Types date/heure">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">8.3. Types caractère </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 8.5. Types date/heure</td></tr></table></div></div>
+
+## 8\.4\. Types de données binaires { id="DATATYPE-BINARY" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="datatype-binary.html#DATATYPE-BINARY-BYTEA-HEX-FORMAT">8.4.1. Le format hexadécimal <code class="type">bytea</code></a></span></dt><dt><span class="sect2"><a href="datatype-binary.html#DATATYPE-BINARY-BYTEA-ESCAPE-FORMAT">8.4.2. Le format d'échappement <code class="type">bytea</code></a></span></dt></dl></div><a id="id-1.5.7.12.2" class="indexterm"></a><a id="id-1.5.7.12.3" class="indexterm"></a><p>
     Le type de données <code class="type">bytea</code> permet de stocker des chaînes
     binaires ; voir le <a class="xref" href="datatype-binary.html#DATATYPE-BINARY-TABLE" title="Tableau 8.6. Types de données binaires">Tableau 8.6</a>.
    </p><div class="table" id="DATATYPE-BINARY-TABLE"><p class="title"><strong>Tableau 8.6. Types de données binaires</strong></p><div class="table-contents"><table class="table" summary="Types de données binaires" border="1"><colgroup><col /><col /><col /></colgroup><thead><tr><th>Nom</th><th>Espace de stockage</th><th>Description</th></tr></thead><tbody><tr><td><code class="type">bytea</code></td><td>un à quatre octets plus la taille de la chaîne binaire à stocker</td><td>Chaîne binaire de longueur variable</td></tr></tbody></table></div></div><br class="table-break" /><p>
@@ -32,7 +39,11 @@
     différent, appelé <code class="type">BLOB</code> ou <code class="type">BINARY LARGE OBJECT</code>.
     Le format en entrée est différent du <code class="type">bytea</code>, mais les fonctions
     et opérateurs fournis sont pratiquement les mêmes.
-   </p><div class="sect2" id="DATATYPE-BINARY-BYTEA-HEX-FORMAT"><div class="titlepage"><div><div><h3 class="title">8.4.1. Le format hexadécimal <code class="type">bytea</code> <a href="#DATATYPE-BINARY-BYTEA-HEX-FORMAT" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 8\.4\.1\. Le format hexadécimal <code class="type">bytea</code> { id="DATATYPE-BINARY-BYTEA-HEX-FORMAT" }
+
+<div class="pgContent"><p>
     Le format <span class="quote">« <span class="quote">hex</span> »</span> code les données binaires sous la forme de
     deux chiffres hexadécimaux par octet, le plus significatif en premier. La
     chaîne complète est précédée par la séquence <code class="literal">\x</code> (pour
@@ -56,7 +67,11 @@ SELECT '\xDEADBEEF'::bytea;
 ------------
  \xdeadbeef
     </pre><p>
-   </p></div><div class="sect2" id="DATATYPE-BINARY-BYTEA-ESCAPE-FORMAT"><div class="titlepage"><div><div><h3 class="title">8.4.2. Le format d'échappement <code class="type">bytea</code> <a href="#DATATYPE-BINARY-BYTEA-ESCAPE-FORMAT" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 8\.4\.2\. Le format d'échappement <code class="type">bytea</code> { id="DATATYPE-BINARY-BYTEA-ESCAPE-FORMAT" }
+
+<div class="pgContent"><p>
     Le format d'échappement (<span class="quote">« <span class="quote">escape</span> »</span>) est le format traditionnel
     de <span class="productname">PostgreSQL</span> pour le type <code class="type">bytea</code>.
     Son approche est de représenter une chaîne binaire comme un séquence de
@@ -129,4 +144,4 @@ SELECT 'abc \153\154\155 \052\251\124'::bytea;
     nécessaire. Il faut également
     échapper les sauts de lignes et retours à la ligne si l'interface les
     traduit automatiquement, par exemple.
-   </p></div></div></div></body></html>
+   </p></div>

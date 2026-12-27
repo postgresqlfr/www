@@ -11,10 +11,9 @@ grande partie est la documentation de PostgreSQL. Son cœur est écrit en Rust
 et il met en cache les pages déjà rendues, ce qui le rend rapide : le site
 complet, avec les quelque 1 170 pages de la documentation, se construit en
 deux minutes environ, et beaucoup moins quand peu de pages changent. Il reste
-compatible avec l'écosystème Python-Markdown, ce qui nous permet d'écrire
-de petites extensions en Python (`pgdoc_html.py` pour intégrer les pages HTML
-de la documentation, avec leur titre et leur table des matières) et des
-scripts simples lancés avec uv (`planete.py`).
+compatible avec l'écosystème Python-Markdown, et des scripts simples lancés
+avec uv préparent le contenu (`planete.py`, ou `convert_doc.py` pour convertir
+les pages HTML de la documentation en Markdown).
 
 ## Problèmes rencontrés avec Hugo
 

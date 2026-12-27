@@ -1,12 +1,23 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>24.2. Support des collations</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="locale.html" title="24.1. Support des locales" /><link rel="next" href="multibyte.html" title="24.3. Support des jeux de caractères" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="charset.html">Localisation</a></span> » <span class="breadcrumb-node">Support des collations</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="locale.html" title="24.1. Support des locales">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="charset.html" title="Chapitre 24. Localisation">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="multibyte.html" title="24.3. Support des jeux de caractères">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">24.1. Support des locales </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 24.3. Support des jeux de caractères</td></tr></table></div><div class="sect1" id="COLLATION"><div class="titlepage"><div><div><h2 class="title" style="clear: both">24.2. Support des collations <a href="#COLLATION" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="collation.html#COLLATION-CONCEPTS">24.2.1. Concepts</a></span></dt><dt><span class="sect2"><a href="collation.html#COLLATION-MANAGING">24.2.2. Gestion des collations</a></span></dt><dt><span class="sect2"><a href="collation.html#ICU-CUSTOM-COLLATIONS">24.2.3. Collations personalisées ICU</a></span></dt></dl></div><a id="id-1.6.11.4.2" class="indexterm"></a><p>
+---
+title: "24.2. Support des collations"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="charset.html">Localisation</a></span> » <span class="breadcrumb-node">Support des collations</span><div class="supported-versions">Supported Versions: <a href="../18/collation.html">18</a> / <a href="../17/collation.html">17</a> / <strong>16</strong> / <a href="../15/collation.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="locale.html" title="24.1. Support des locales">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="charset.html" title="Chapitre 24. Localisation">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="multibyte.html" title="24.3. Support des jeux de caractères">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">24.1. Support des locales </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 24.3. Support des jeux de caractères</td></tr></table></div></div>
+
+## 24\.2\. Support des collations { id="COLLATION" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="collation.html#COLLATION-CONCEPTS">24.2.1. Concepts</a></span></dt><dt><span class="sect2"><a href="collation.html#COLLATION-MANAGING">24.2.2. Gestion des collations</a></span></dt><dt><span class="sect2"><a href="collation.html#ICU-CUSTOM-COLLATIONS">24.2.3. Collations personalisées ICU</a></span></dt></dl></div><a id="id-1.6.11.4.2" class="indexterm"></a><p>
    Cette fonctionnalité permet de définir par colonne, ou pour chaque requête,
    la collation utilisée pour déterminer l'ordre de tri et le classement des
    caractères.
    Elle permet de lever la restriction sur les paramètres
    <code class="symbol">LC_COLLATE</code> et <code class="symbol">LC_CTYPE</code> d'une base de
    données, qui ne pouvaient pas être modifiés après sa création.
-</p><div class="sect2" id="COLLATION-CONCEPTS"><div class="titlepage"><div><div><h3 class="title">24.2.1. Concepts <a href="#COLLATION-CONCEPTS" class="id_link">#</a></h3></div></div></div><p>
+</p></div>
+
+### 24\.2\.1\. Concepts { id="COLLATION-CONCEPTS" }
+
+<div class="pgContent"><p>
     Conceptuellement, toute expression d'un type de donnée supportant les
     collations a une collation. (Les types de données intégrés supportant les
     collations sont <code class="type">text</code>, <code class="type">varchar</code>, et
@@ -143,7 +154,11 @@ SELECT * FROM test1 ORDER BY a || b;
     </p><pre class="programlisting">
 SELECT * FROM test1 ORDER BY a || b COLLATE "fr_FR";
     </pre><p>
-   </p></div><div class="sect2" id="COLLATION-MANAGING"><div class="titlepage"><div><div><h3 class="title">24.2.2. Gestion des collations <a href="#COLLATION-MANAGING" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 24\.2\.2\. Gestion des collations { id="COLLATION-MANAGING" }
+
+<div class="pgContent"><p>
     Une collation est un objet du catalogue SQL qui associe un nom SQL à une
     locale fournie par les bibliothèques installées sur le système. Une
     définition de collation a un <em class="firstterm">fournisseur</em>, qui
@@ -177,7 +192,11 @@ SELECT * FROM test1 ORDER BY a || b COLLATE "fr_FR";
     toujours les mêmes. De même, les collations ICU sont indépendantes de
     l'encodage ; il n'y a donc toujours qu'une seule collation ICU pour un nom donné dans une
     base de données.
-   </p><div class="sect3" id="COLLATION-MANAGING-STANDARD"><div class="titlepage"><div><div><h4 class="title">24.2.2.1. Collations standard <a href="#COLLATION-MANAGING-STANDARD" class="id_link">#</a></h4></div></div></div><p>
+   </p></div>
+
+#### 24\.2\.2\.1\. Collations standard { id="COLLATION-MANAGING-STANDARD" }
+
+<div class="pgContent"><p>
      Les collations nommées <code class="literal">default</code>, <code class="literal">C</code>, et <code class="literal">POSIX</code>
      sont disponibles sur toutes les plateformes. Des collations complémentaires peuvent
      être disponibles, ou non, en fonction du support au niveau du système d'exploitation.
@@ -206,7 +225,11 @@ SELECT * FROM test1 ORDER BY a || b COLLATE "fr_FR";
          a le même comportement que la spécification <code class="literal">C</code> de
          la locale libc dans l'encodage <code class="literal">UTF8</code>).
         </p></dd></dl></div><p>
-    </p></div><div class="sect3" id="COLLATION-MANAGING-PREDEFINED"><div class="titlepage"><div><div><h4 class="title">24.2.2.2. Collations prédéfinies <a href="#COLLATION-MANAGING-PREDEFINED" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 24\.2\.2\.2\. Collations prédéfinies { id="COLLATION-MANAGING-PREDEFINED" }
+
+<div class="pgContent"><p>
      Si le système d'exploitation permet de supporter plusieurs
      locales dans un même programme (fonction <code class="function">newlocale</code> et fonctions conjointes),
      ou si le support d'ICU est configuré, alors
@@ -217,7 +240,11 @@ SELECT * FROM test1 ORDER BY a || b COLLATE "fr_FR";
      Pour inspecter les locales actuellement disponibles, utilisez la requête <code class="literal">SELECT
       * FROM pg_collation</code>, ou la commande <code class="command">\dOS+</code>
      dans <span class="application">psql</span>.
-    </p><div class="sect4" id="COLLATION-MANAGING-PREDEFINED-LIBC"><div class="titlepage"><div><div><h5 class="title">24.2.2.2.1. Collations libc <a href="#COLLATION-MANAGING-PREDEFINED-LIBC" class="id_link">#</a></h5></div></div></div><p>
+    </p></div>
+
+##### 24\.2\.2\.2\.1\. Collations libc { id="COLLATION-MANAGING-PREDEFINED-LIBC" }
+
+<div class="pgContent"><p>
       Par exemple, le système
       d'exploitation peut fournir une locale appelée <code class="literal">de_DE.utf8</code>.
       <code class="command">initdb</code> créera alors une collation nommée
@@ -264,7 +291,11 @@ SELECT a COLLATE "C" &lt; b COLLATE "POSIX" FROM test1;
       <code class="literal">POSIX</code> possèdent des propriétés strictement identiques. Il n'est
       donc pas recommandé de mélanger des collations dont le nom est complet
       avec des collations dont le nom l'est pas.
-     </p></div><div class="sect4" id="COLLATION-MANAGING-PREDEFINED-ICU"><div class="titlepage"><div><div><h5 class="title">24.2.2.2.2. Collations ICU <a href="#COLLATION-MANAGING-PREDEFINED-ICU" class="id_link">#</a></h5></div></div></div><p>
+     </p></div>
+
+##### 24\.2\.2\.2\.2\. Collations ICU { id="COLLATION-MANAGING-PREDEFINED-ICU" }
+
+<div class="pgContent"><p>
       Avec ICU, il n'est pas raisonnable d'énumérer tous les noms de locales
       possibles. ICU utilise un système de nommage particulier pour les
       locales, mais il y a plus de façons de nommer une locale qu'il n'y en a
@@ -292,7 +323,11 @@ SELECT a COLLATE "C" &lt; b COLLATE "POSIX" FROM test1;
       les enregistrements de collations ICU dans <code class="literal">pg_collation</code>
       sont ignorés. Tenter d'en utiliser un renverra une erreur du type
       <span class="quote">« <span class="quote">collation "de-x-icu" for encoding "WIN874" does not exist</span> »</span>.
-     </p></div></div><div class="sect3" id="COLLATION-CREATE"><div class="titlepage"><div><div><h4 class="title">24.2.2.3. Créer de nouveaux objets de collation <a href="#COLLATION-CREATE" class="id_link">#</a></h4></div></div></div><p>
+     </p></div>
+
+#### 24\.2\.2\.3\. Créer de nouveaux objets de collation { id="COLLATION-CREATE" }
+
+<div class="pgContent"><p>
      Si les collations standards et prédéfinies ne sont pas suffisantes, les
      utilisateurs peuvent créer leur propres objets de collation en utilisant la
      commande SQL <a class="xref" href="sql-createcollation.html" title="CREATE COLLATION"><span class="refentrytitle">CREATE COLLATION</span></a>.
@@ -302,7 +337,11 @@ SELECT a COLLATE "C" &lt; b COLLATE "POSIX" FROM test1;
      collations définies par les utilisateurs doivent être créées dans des
      schémas utilisateurs. Ceci assure qu'elles seront sauvegardées par
      <code class="command">pg_dump</code>.
-    </p><div class="sect4" id="COLLATION-MANAGING-CREATE-LIBC"><div class="titlepage"><div><div><h5 class="title">24.2.2.3.1. Collations libc <a href="#COLLATION-MANAGING-CREATE-LIBC" class="id_link">#</a></h5></div></div></div><p>
+    </p></div>
+
+##### 24\.2\.2\.3\.1\. Collations libc { id="COLLATION-MANAGING-CREATE-LIBC" }
+
+<div class="pgContent"><p>
       Les nouvelles collations libc peuvent être créées ainsi :
       </p><pre class="programlisting">
 CREATE COLLATION german (provider = libc, locale = 'de_DE');
@@ -319,7 +358,11 @@ CREATE COLLATION german (provider = libc, locale = 'de_DE');
       de nommage (auquel cas, voir aussi <a class="xref" href="collation.html#COLLATION-COPY" title="24.2.2.3.3. Copier les collations">Section 24.2.2.3.3</a>), ou
       une mise à jour du système d'exploitation pour fournir les définitions
       des nouvelles locales (auquel cas, voir aussi <a class="link" href="functions-admin.html#FUNCTIONS-ADMIN-COLLATION" title="Tableau 9.98. Fonctions de gestion des collations"><code class="function">pg_import_system_collations()</code></a>).
-     </p></div><div class="sect4" id="COLLATION-MANAGING-CREATE-ICU"><div class="titlepage"><div><div><h5 class="title">24.2.2.3.2. Collations ICU <a href="#COLLATION-MANAGING-CREATE-ICU" class="id_link">#</a></h5></div></div></div><p>
+     </p></div>
+
+##### 24\.2\.2\.3\.2\. Collations ICU { id="COLLATION-MANAGING-CREATE-ICU" }
+
+<div class="pgContent"><p>
       Les collations ICU peuvent être créées comme :
 
 </p><pre class="programlisting">
@@ -333,7 +376,11 @@ CREATE COLLATION german (provider = icu, locale = 'de-DE');
       Les nouvelles collations ICU peuvent personnaliser le comportement de collation
       de manière étendue en incluant des attributs de collation dans les étiquettes
       de langage. Voir <a class="xref" href="collation.html#ICU-CUSTOM-COLLATIONS" title="24.2.3. Collations personalisées ICU">Section 24.2.3</a> pour les détails et exemples.
-     </p></div><div class="sect4" id="COLLATION-COPY"><div class="titlepage"><div><div><h5 class="title">24.2.2.3.3. Copier les collations <a href="#COLLATION-COPY" class="id_link">#</a></h5></div></div></div><p>
+     </p></div>
+
+##### 24\.2\.2\.3\.3\. Copier les collations { id="COLLATION-COPY" }
+
+<div class="pgContent"><p>
       La commande <a class="xref" href="sql-createcollation.html" title="CREATE COLLATION"><span class="refentrytitle">CREATE COLLATION</span></a> peut également être utilisée pour
       créer une nouvelle collation depuis une collation existante, ce qui peut être utile
       pour utiliser une collation indépendante du système dans
@@ -343,7 +390,11 @@ CREATE COLLATION german (provider = icu, locale = 'de-DE');
 CREATE COLLATION german FROM "de_DE";
 CREATE COLLATION french FROM "fr-x-icu";
       </pre><p>
-     </p></div></div><div class="sect3" id="COLLATION-NONDETERMINISTIC"><div class="titlepage"><div><div><h4 class="title">24.2.2.4. Collations non déterministes <a href="#COLLATION-NONDETERMINISTIC" class="id_link">#</a></h4></div></div></div><p>
+     </p></div>
+
+#### 24\.2\.2\.4\. Collations non déterministes { id="COLLATION-NONDETERMINISTIC" }
+
+<div class="pgContent"><p>
      Une collation est soit <em class="firstterm">déterministe</em>, soit
      <em class="firstterm">non déterministe</em>. Une collation déterministe utilise
      des comparaisons déterministes, ce qui signifie qu'elle considère les chaînes
@@ -398,7 +449,11 @@ CREATE COLLATION ignore_accents (provider = icu, locale = 'und-u-ks-level1-kc-tr
       prétraiter ou contrôler les chaînes de caractères, au lieu d'utiliser des
       collations non déterministes. Il y a des avantages et inconvénients différents
       à chaque approche.
-     </p></div></div></div><div class="sect2" id="ICU-CUSTOM-COLLATIONS"><div class="titlepage"><div><div><h3 class="title">24.2.3. Collations personalisées ICU <a href="#ICU-CUSTOM-COLLATIONS" class="id_link">#</a></h3></div></div></div><p>
+     </p></div></div>
+
+### 24\.2\.3\. Collations personalisées ICU { id="ICU-CUSTOM-COLLATIONS" }
+
+<div class="pgContent"><p>
     ICU permet un contrôle étendu sur le comportement des collations en définissant
     de nouvelles collations avec des paramètres de collation sous forme de partie d'étiquettes
     de langage. Par exemple :
@@ -421,7 +476,11 @@ SELECT 'w;x*y-z' = 'wxyz' COLLATE num_ignore_punct; -- vrai
 
     Les nombreuses options disponibles sont décrites dans
     <a class="xref" href="collation.html#ICU-COLLATION-SETTINGS" title="24.2.3.2. Paramètres de collation pour une locale ICU">Section 24.2.3.2</a>, ou voir <a class="xref" href="collation.html#ICU-EXTERNAL-REFERENCES" title="24.2.3.5. Références externes pour ICU">Section 24.2.3.5</a>  pour plus de détails.
-   </p><div class="sect3" id="ICU-COLLATION-COMPARISON-LEVELS"><div class="titlepage"><div><div><h4 class="title">24.2.3.1. Niveaux de comparaison ICU <a href="#ICU-COLLATION-COMPARISON-LEVELS" class="id_link">#</a></h4></div></div></div><p>
+   </p></div>
+
+#### 24\.2\.3\.1\. Niveaux de comparaison ICU { id="ICU-COLLATION-COMPARISON-LEVELS" }
+
+<div class="pgContent"><p>
      La comparaison de deux chaînes (collation) en ICU est déterminée par un
      processus multi-niveaux, où les fonctionnalités textuelles sont regroupées
      en niveaux. Le traitement de chaque niveau est contrôlé par les
@@ -445,7 +504,11 @@ SELECT 'w;x*y-z' = 'wxyz' COLLATE num_ignore_punct; -- vrai
      même au niveau <code class="literal">identic</code>. Pour traiter toute
      différence de représentation en point code comme distincte, utilisez une
      collation créée avec <code class="symbol">deterministic</code> mis à <code class="literal">vrai</code>.
-    </p><div class="sect4" id="ICU-COLLATION-LEVEL-EXAMPLES"><div class="titlepage"><div><div><h5 class="title">24.2.3.1.1. Exemples de niveau de collation <a href="#ICU-COLLATION-LEVEL-EXAMPLES" class="id_link">#</a></h5></div></div></div><p>
+    </p></div>
+
+##### 24\.2\.3\.1\.1\. Exemples de niveau de collation { id="ICU-COLLATION-LEVEL-EXAMPLES" }
+
+<div class="pgContent"><p>
 
 </p><pre class="programlisting">
 CREATE COLLATION level3 (provider = icu, deterministic = false, locale = 'und-u-ka-shifted-ks-level3');
@@ -461,7 +524,11 @@ SELECT 'x-y' = 'x_y' COLLATE level3; -- vrai
 SELECT 'x-y' = 'x_y' COLLATE level4; -- faux
 </pre><p>
 
-     </p></div></div><div class="sect3" id="ICU-COLLATION-SETTINGS"><div class="titlepage"><div><div><h4 class="title">24.2.3.2. Paramètres de collation pour une locale ICU <a href="#ICU-COLLATION-SETTINGS" class="id_link">#</a></h4></div></div></div><p>
+     </p></div>
+
+#### 24\.2\.3\.2\. Paramètres de collation pour une locale ICU { id="ICU-COLLATION-SETTINGS" }
+
+<div class="pgContent"><p>
      <a class="xref" href="collation.html#ICU-COLLATION-SETTINGS-TABLE" title="Tableau 24.2. Paramètres de collation ICU">Tableau 24.2</a> indique les paramètres de
      collation disponibles, qui peuvent être utilisés
      sous forme de partie d'étiquette de langage pour personnaliser une collation.
@@ -562,7 +629,11 @@ SELECT 'x-y' = 'x_y' COLLATE level4; -- faux
       les paramètres puissent avoir l'effet désiré (voir <a class="xref" href="collation.html#COLLATION-NONDETERMINISTIC" title="24.2.2.4. Collations non déterministes">Section 24.2.2.4</a>). En plus, certains paramètres
       ne prennent effet que si la clé <code class="literal">ka</code> est affectée à
       <code class="literal">shifted</code> (voir <a class="xref" href="collation.html#ICU-COLLATION-SETTINGS-TABLE" title="Tableau 24.2. Paramètres de collation ICU">Tableau 24.2</a>).
-     </p></div></div><div class="sect3" id="ICU-LOCALE-EXAMPLES"><div class="titlepage"><div><div><h4 class="title">24.2.3.3. Exemples <a href="#ICU-LOCALE-EXAMPLES" class="id_link">#</a></h4></div></div></div><p>
+     </p></div></div>
+
+#### 24\.2\.3\.3\. Exemples { id="ICU-LOCALE-EXAMPLES" }
+
+<div class="pgContent"><p>
      </p><div class="variablelist"><dl class="variablelist"><dt id="COLLATION-MANAGING-CREATE-ICU-DE-U-CO-PHONEBK-X-ICU"><span class="term"><code class="literal">CREATE COLLATION "de-u-co-phonebk-x-icu" (provider = icu, locale = 'de-u-co-phonebk');</code></span> <a href="#COLLATION-MANAGING-CREATE-ICU-DE-U-CO-PHONEBK-X-ICU" class="id_link">#</a></dt><dd><p>Collation Allemande avec une collation de type agenda téléphonique</p></dd><dt id="COLLATION-MANAGING-CREATE-ICU-UND-U-CO-EMOJI-X-ICU"><span class="term"><code class="literal">CREATE COLLATION "und-u-co-emoji-x-icu" (provider = icu, locale = 'und-u-co-emoji');</code></span> <a href="#COLLATION-MANAGING-CREATE-ICU-UND-U-CO-EMOJI-X-ICU" class="id_link">#</a></dt><dd><p>
          Collation racine avec une collation de type Emoji, pour le standard technique Unicode #51
         </p></dd><dt id="COLLATION-MANAGING-CREATE-ICU-EN-U-KR-GREK-LATN"><span class="term"><code class="literal">CREATE COLLATION latinlast (provider = icu, locale = 'en-u-kr-grek-latn');</code></span> <a href="#COLLATION-MANAGING-CREATE-ICU-EN-U-KR-GREK-LATN" class="id_link">#</a></dt><dd><p>
@@ -573,7 +644,11 @@ SELECT 'x-y' = 'x_y' COLLATE level4; -- faux
         </p></dd><dt id="COLLATION-MANAGING-CREATE-ICU-EN-U-KF-UPPER-KR-GREK-LATN"><span class="term"><code class="literal">CREATE COLLATION special (provider = icu, locale = 'en-u-kf-upper-kr-grek-latn');</code></span> <a href="#COLLATION-MANAGING-CREATE-ICU-EN-U-KF-UPPER-KR-GREK-LATN" class="id_link">#</a></dt><dd><p>
          Combine ensemble les deux options ci-dessus.
         </p></dd></dl></div><p>
-    </p></div><div class="sect3" id="ICU-TAILORING-RULES"><div class="titlepage"><div><div><h4 class="title">24.2.3.4. Règles d'adaptation ICU <a href="#ICU-TAILORING-RULES" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 24\.2\.3\.4\. Règles d'adaptation ICU { id="ICU-TAILORING-RULES" }
+
+<div class="pgContent"><p>
      Si les options proposées par les paramètres de collation indiqués
      ci-dessus ne suffisent pas, l'ordre des éléments de collation peut être
      modifié à l'aide de règles de personnalisation, dont la syntaxe est
@@ -620,7 +695,11 @@ ORDER BY c COLLATE ebcdic;
  1
  2
 </pre><p>
-    </p></div><div class="sect3" id="ICU-EXTERNAL-REFERENCES"><div class="titlepage"><div><div><h4 class="title">24.2.3.5. Références externes pour ICU <a href="#ICU-EXTERNAL-REFERENCES" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 24\.2\.3\.5\. Références externes pour ICU { id="ICU-EXTERNAL-REFERENCES" }
+
+<div class="pgContent"><p>
      La section (<a class="xref" href="collation.html#ICU-CUSTOM-COLLATIONS" title="24.2.3. Collations personalisées ICU">Section 24.2.3</a>) est seulement un bref
      aperçu des comportements ICU et des étiquettes de langage.
      Reférez vous aux documents suivants pour les détails techniques, options
@@ -637,4 +716,4 @@ ORDER BY c COLLATE ebcdic;
        <a class="ulink" href="https://unicode-org.github.io/icu/userguide/locale/" target="_top">https://unicode-org.github.io/icu/userguide/locale/</a>
       </p></li><li class="listitem"><p>
        <a class="ulink" href="https://unicode-org.github.io/icu/userguide/collation/api.html" target="_top">https://unicode-org.github.io/icu/userguide/collation/api.html</a>
-      </p></li></ul></div></div></div></div></div></body></html>
+      </p></li></ul></div></div>

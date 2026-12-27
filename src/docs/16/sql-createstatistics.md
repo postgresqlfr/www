@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>CREATE STATISTICS</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-createserver.html" title="CREATE SERVER" /><link rel="next" href="sql-createsubscription.html" title="CREATE SUBSCRIPTION" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE STATISTICS</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createserver.html" title="CREATE SERVER">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createsubscription.html" title="CREATE SUBSCRIPTION">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE SERVER </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE SUBSCRIPTION</td></tr></table></div><div class="refentry" id="SQL-CREATESTATISTICS"><div class="titlepage"></div><a id="id-1.9.3.83.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">CREATE STATISTICS</span></h2><p>CREATE STATISTICS — définit des statistiques étendues</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+---
+title: "CREATE STATISTICS"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE STATISTICS</span><div class="supported-versions">Supported Versions: <a href="../18/sql-createstatistics.html">18</a> / <a href="../17/sql-createstatistics.html">17</a> / <strong>16</strong> / <a href="../15/sql-createstatistics.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createserver.html" title="CREATE SERVER">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createsubscription.html" title="CREATE SUBSCRIPTION">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE SERVER </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE SUBSCRIPTION</td></tr></table></div><a id="SQL-CREATESTATISTICS"></a><div class="titlepage"></div><a id="id-1.9.3.83.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">CREATE STATISTICS</span>
+
+<div class="pgContent"><p>CREATE STATISTICS — définit des statistiques étendues</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">
 CREATE STATISTICS [ [ IF NOT EXISTS ] <em class="replaceable"><code>nom_statistique</code></em> ]
     ON ( <em class="replaceable"><code>expression</code></em> )
     FROM <em class="replaceable"><code>nom_table</code></em>
@@ -8,7 +19,11 @@ CREATE STATISTICS [ [ IF NOT EXISTS ] <em class="replaceable"><code>nom_statisti
     [ ( <em class="replaceable"><code>type_statistique</code></em> [, ... ] ) ]
     ON <em class="replaceable"><code>nom_colonne</code></em>, <em class="replaceable"><code>nom_colonne</code></em> [, ...]
     FROM <em class="replaceable"><code>nom_table</code></em>
-  </pre></div><div class="refsect1" id="SQL-CREATESTATISTICS-DESCRIPTION"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="SQL-CREATESTATISTICS-DESCRIPTION" }
+
+<div class="pgContent"><p>
    <code class="command">CREATE STATISTICS</code> créera un nouvel objet de suivi des
    statistiques étendues sur les données de la table, table distante ou vue
    matérialisée spécifiée. L'objet statistiques sera créé dans la base de
@@ -33,7 +48,11 @@ CREATE STATISTICS [ [ IF NOT EXISTS ] <em class="replaceable"><code>nom_statisti
    le nom de
    l'objet statistiques doit être différent du nom de tous les autres objets
    statistiques dans le même schéma.
-  </p></div><div class="refsect1" id="id-1.9.3.83.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">IF NOT EXISTS</code></span></dt><dd><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.83.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">IF NOT EXISTS</code></span></dt><dd><p>
       Ne renvoie pas d'erreur si un objet statistiques de même nom existe déjà.
       Une note est affichée dans ce cas. Veuiller noter que seul le nom de
       l'objet statistiques est pris en compte ici, et non pas le détail de sa
@@ -77,7 +96,11 @@ CREATE STATISTICS [ [ IF NOT EXISTS ] <em class="replaceable"><code>nom_statisti
       le(s) colonne(s) sur lesquelles les statistiques sont calculées ;
       voir <a class="xref" href="sql-analyze.html" title="ANALYZE"><span class="refentrytitle" id="SQL-ANALYZE-TITLE">ANALYZE</span></a> pour une explication de la gestion de
       l'héritage et des partitions.
-     </p></dd></dl></div></div><div class="refsect1" id="id-1.9.3.83.7"><h2>Notes</h2><p>
+     </p></dd></dl></div></div>
+
+## Notes { id="id-1.9.3.83.7" }
+
+<div class="pgContent"><p>
    Vous devez être le propriétaire de la table pour créer un objet statistiques
    lisant ses données. Une fois celui-ci créé, le propriétaire de l'objet
    statistiques est indépendant de la ou les tables sous-jacentes.
@@ -87,7 +110,11 @@ CREATE STATISTICS [ [ IF NOT EXISTS ] <em class="replaceable"><code>nom_statisti
    maintenance de l'index. Les statistiques d'expression sont construites
    automatiquement pour chaque expression dans la définition de l'objet
    statistique.
-  </p></div><div class="refsect1" id="SQL-CREATESTATISTICS-EXAMPLES"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="SQL-CREATESTATISTICS-EXAMPLES" }
+
+<div class="pgContent"><p>
    Créer une table <code class="structname">t1</code> avec deux colonnes
    fonctionnellement dépendantes, c'est-à-dire que la connaissance de la valeur
    de la première colonne est suffisante pour déterminer la valeur de l'autre
@@ -222,7 +249,15 @@ EXPLAIN ANALYZE SELECT date_trunc('month', a), date_trunc('day', a)
    pour la colonne. Avec de telles statistiques, le planificateur reconnaît
    que les conditions sont corrélées, et arrive à des estimations bien plus
    précises.
-  </p></div><div class="refsect1" id="id-1.9.3.83.9"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="id-1.9.3.83.9" }
+
+<div class="pgContent"><p>
    Il n'y a pas de commande <code class="command">CREATE STATISTICS</code> dans le
    standard SQL.
-  </p></div><div class="refsect1" id="id-1.9.3.83.10"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-alterstatistics.html" title="ALTER STATISTICS"><span class="refentrytitle">ALTER STATISTICS</span></a>, <a class="xref" href="sql-dropstatistics.html" title="DROP STATISTICS"><span class="refentrytitle">DROP STATISTICS</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.83.10" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-alterstatistics.html" title="ALTER STATISTICS"><span class="refentrytitle">ALTER STATISTICS</span></a>, <a class="xref" href="sql-dropstatistics.html" title="DROP STATISTICS"><span class="refentrytitle">DROP STATISTICS</span></a></span></div>

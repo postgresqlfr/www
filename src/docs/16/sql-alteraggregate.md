@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>ALTER AGGREGATE</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-abort.html" title="ABORT" /><link rel="next" href="sql-altercollation.html" title="ALTER COLLATION" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">ALTER AGGREGATE</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-abort.html" title="ABORT">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-altercollation.html" title="ALTER COLLATION">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">ABORT </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> ALTER COLLATION</td></tr></table></div><div class="refentry" id="SQL-ALTERAGGREGATE"><div class="titlepage"></div><a id="id-1.9.3.4.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">ALTER AGGREGATE</span></h2><p>ALTER AGGREGATE — Modifier la définition d'une fonction d'agrégat</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">ALTER AGGREGATE <em class="replaceable"><code>nom</code></em> ( <em class="replaceable"><code>signature_agrégat</code></em> ) RENAME TO <em class="replaceable"><code>nouveau_nom</code></em>
+---
+title: "ALTER AGGREGATE"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">ALTER AGGREGATE</span><div class="supported-versions">Supported Versions: <a href="../18/sql-alteraggregate.html">18</a> / <a href="../17/sql-alteraggregate.html">17</a> / <strong>16</strong> / <a href="../15/sql-alteraggregate.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-abort.html" title="ABORT">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-altercollation.html" title="ALTER COLLATION">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">ABORT </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> ALTER COLLATION</td></tr></table></div><a id="SQL-ALTERAGGREGATE"></a><div class="titlepage"></div><a id="id-1.9.3.4.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">ALTER AGGREGATE</span>
+
+<div class="pgContent"><p>ALTER AGGREGATE — Modifier la définition d'une fonction d'agrégat</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">ALTER AGGREGATE <em class="replaceable"><code>nom</code></em> ( <em class="replaceable"><code>signature_agrégat</code></em> ) RENAME TO <em class="replaceable"><code>nouveau_nom</code></em>
 ALTER AGGREGATE <em class="replaceable"><code>nom</code></em> ( <em class="replaceable"><code>signature_agrégat</code></em> )
                 OWNER TO { <em class="replaceable"><code>nouveau_propriétaire</code></em> | CURRENT_ROLE | CURRENT_USER | SESSION_USER }
 ALTER AGGREGATE <em class="replaceable"><code>nom</code></em> ( <em class="replaceable"><code>signature_agrégat</code></em> ) SET SCHEMA <em class="replaceable"><code>nouveau_schéma</code></em>
@@ -10,7 +21,11 @@ ALTER AGGREGATE <em class="replaceable"><code>nom</code></em> ( <em class="repla
 [ <em class="replaceable"><code>mode_arg</code></em> ] [ <em class="replaceable"><code>nom_arg</code></em> ] <em class="replaceable"><code>type_arg</code></em> [ , ... ] |
 [ [ <em class="replaceable"><code>mode_arg</code></em> ] [ <em class="replaceable"><code>nom_arg</code></em> ] <em class="replaceable"><code>type_arg</code></em> [ , ... ] ] ORDER BY [ <em class="replaceable"><code>mode_arg</code></em> ] [ <em class="replaceable"><code>nom_arg</code></em> ] <em class="replaceable"><code>type_arg</code></em> [ , ... ]
 
-  </pre></div><div class="refsect1" id="id-1.9.3.4.5"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.4.5" }
+
+<div class="pgContent"><p>
    <code class="command">ALTER AGGREGATE</code> change la définition d'une fonction
    d'agrégat.
   </p><p>
@@ -26,7 +41,11 @@ ALTER AGGREGATE <em class="replaceable"><code>nom</code></em> ( <em class="repla
    permet pas d'aller au-delà de ce que permet la suppression et la recréation
    d'une fonction d'agrégat. Toutefois, un superutilisateur peut modifier le
    propriétaire de n'importe quelle fonction d'agrégat.
-  </p></div><div class="refsect1" id="id-1.9.3.4.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.4.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
       Le nom (éventuellement qualifié du nom du schéma) de la fonction
       d'agrégat.
      </p></dd><dt><span class="term"><em class="replaceable"><code>mode_arg</code></em></span></dt><dd><p>
@@ -51,7 +70,11 @@ ALTER AGGREGATE <em class="replaceable"><code>nom</code></em> ( <em class="repla
       Le nouveau propriétaire de la fonction d'agrégat.
      </p></dd><dt><span class="term"><em class="replaceable"><code>nouveau_schema</code></em></span></dt><dd><p>
       Le nouveau schéma de la fonction d'agrégat.
-     </p></dd></dl></div></div><div class="refsect1" id="id-1.9.3.4.7"><h2>Notes</h2><p>
+     </p></dd></dl></div></div>
+
+## Notes { id="id-1.9.3.4.7" }
+
+<div class="pgContent"><p>
    La syntaxe recommandée pour référencer un agrégat dont l'ensemble est trié
    revient à écrire <code class="literal">ORDER BY</code> entre les spécifications de
    l'argument direct et de l'argument agrégé, dans le même style que <a class="link" href="sql-createaggregate.html" title="CREATE AGGREGATE"><code class="command">CREATE AGGREGATE</code></a>.
@@ -60,7 +83,11 @@ ALTER AGGREGATE <em class="replaceable"><code>nom</code></em> ( <em class="repla
    agrégé. Dans cette forme abréviée, si <code class="literal">VARIADIC "any"</code> a été
    utilisé à la fois dans l'argument direct et l'argument agrégé, écrire
    <code class="literal">VARIADIC "any"</code> seulement une fois.
-  </p></div><div class="refsect1" id="id-1.9.3.4.8"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="id-1.9.3.4.8" }
+
+<div class="pgContent"><p>
    Renommer la fonction d'agrégat <code class="literal">mamoyenne</code> de type
    <code class="type">integer</code> en <code class="literal">ma_moyenne</code> :
    </p><pre class="programlisting">ALTER AGGREGATE mamoyenne(integer) RENAME TO ma_moyenne;
@@ -81,7 +108,15 @@ ALTER AGGREGATE mon_pourcentage(float8 ORDER BY integer) SET SCHEMA mon_schema;
    </p><pre class="programlisting">
 ALTER AGGREGATE mon_pourcentage(float8, integer) SET SCHEMA mon_schema;
    </pre><p>
-  </p></div><div class="refsect1" id="id-1.9.3.4.9"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="id-1.9.3.4.9" }
+
+<div class="pgContent"><p>
    Il n'y a pas de commande <code class="command">ALTER AGGREGATE</code> dans le standard
    SQL.
-  </p></div><div class="refsect1" id="id-1.9.3.4.10"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-createaggregate.html" title="CREATE AGGREGATE"><span class="refentrytitle">CREATE AGGREGATE</span></a>, <a class="xref" href="sql-dropaggregate.html" title="DROP AGGREGATE"><span class="refentrytitle">DROP AGGREGATE</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.4.10" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-createaggregate.html" title="CREATE AGGREGATE"><span class="refentrytitle">CREATE AGGREGATE</span></a>, <a class="xref" href="sql-dropaggregate.html" title="DROP AGGREGATE"><span class="refentrytitle">DROP AGGREGATE</span></a></span></div>

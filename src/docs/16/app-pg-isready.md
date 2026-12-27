@@ -1,10 +1,29 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>pg_isready</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="app-pg-dumpall.html" title="pg_dumpall" /><link rel="next" href="app-pgreceivewal.html" title="pg_receivewal" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="reference-client.html">Applications client de PostgreSQL</a></span> » <span class="breadcrumb-node"><span class="application">pg_isready</span></span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="app-pg-dumpall.html" title="pg_dumpall">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="reference-client.html" title="Applications client de PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="app-pgreceivewal.html" title="pg_receivewal">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top"><span class="application">pg_dumpall</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> <span class="application">pg_receivewal</span></td></tr></table></div><div class="refentry" id="APP-PG-ISREADY"><div class="titlepage"></div><a id="id-1.9.4.15.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle"><span class="application">pg_isready</span></span></h2><p>pg_isready — vérifier le statut de connexion d'un serveur
-   <span class="productname">PostgreSQL</span></p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p id="id-1.9.4.15.4.1"><code class="command">pg_isready</code> [<em class="replaceable"><code>option-connexion</code></em>...] [<em class="replaceable"><code>option</code></em>...]</p></div></div><div class="refsect1" id="APP-PG-ISREADY-DESCRIPTION"><h2>Description</h2><p>
+---
+title: "pg_isready"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="reference-client.html">Applications client de PostgreSQL</a></span> » <span class="breadcrumb-node"><span class="application">pg_isready</span></span><div class="supported-versions">Supported Versions: <a href="../18/app-pg-isready.html">18</a> / <a href="../17/app-pg-isready.html">17</a> / <strong>16</strong> / <a href="../15/app-pg-isready.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="app-pg-dumpall.html" title="pg_dumpall">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="reference-client.html" title="Applications client de PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="app-pgreceivewal.html" title="pg_receivewal">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top"><span class="application">pg_dumpall</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> <span class="application">pg_receivewal</span></td></tr></table></div><a id="APP-PG-ISREADY"></a><div class="titlepage"></div><a id="id-1.9.4.15.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle"><span class="application">pg\_isready</span></span>
+
+<div class="pgContent"><p>pg_isready — vérifier le statut de connexion d'un serveur
+   <span class="productname">PostgreSQL</span></p></div>
+
+## Synopsis
+
+<div class="pgContent"><div class="cmdsynopsis"><p id="id-1.9.4.15.4.1"><code class="command">pg_isready</code> [<em class="replaceable"><code>option-connexion</code></em>...] [<em class="replaceable"><code>option</code></em>...]</p></div></div>
+
+## Description { id="APP-PG-ISREADY-DESCRIPTION" }
+
+<div class="pgContent"><p>
    <span class="application">pg_isready</span> est un outil qui vérifie le statut de
    connexion d'un serveur <span class="productname">PostgreSQL</span>. Le code de
    sortie indique le résultat de la vérification.
-  </p></div><div class="refsect1" id="APP-PG-ISREADY-OPTIONS"><h2>Options</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="option">-d <em class="replaceable"><code>nom_base</code></em></code><br /></span><span class="term"><code class="option">--dbname=<em class="replaceable"><code>nom_base</code></em></code></span></dt><dd><p>
+  </p></div>
+
+## Options { id="APP-PG-ISREADY-OPTIONS" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="option">-d <em class="replaceable"><code>nom_base</code></em></code><br /></span><span class="term"><code class="option">--dbname=<em class="replaceable"><code>nom_base</code></em></code></span></dt><dd><p>
       Indique le nom de la base de données de connexion. Ce nom de base peut
       être remplacé par une <a class="link" href="libpq-connect.html#LIBPQ-CONNSTRING" title="34.1.1. Chaînes de connexion">chaîne de
        connexion</a>. Dans ce cas, les paramètres de la chaîne de connexion
@@ -34,14 +53,22 @@
      </p></dd><dt><span class="term"><code class="option">-?</code><br /></span><span class="term"><code class="option">--help</code></span></dt><dd><p>
       Affiche l'aide sur les arguments en ligne de commande de
       <span class="application">pg_isready</span>, puis quitte.
-     </p></dd></dl></div></div><div class="refsect1" id="id-1.9.4.15.7"><h2>Code de sortie</h2><p>
+     </p></dd></dl></div></div>
+
+## Code de sortie { id="id-1.9.4.15.7" }
+
+<div class="pgContent"><p>
    <span class="application">pg_isready</span> renvoie <code class="literal">0</code> au shell
    si le serveur accepte normalement les connexions, <code class="literal">1</code> si
    le serveur rejette les connexions (par exemple lors du démarrage),
    <code class="literal">2</code> s'il n'y a pas de réponse une fois passé le délai
    d'attente et <code class="literal">3</code> si aucune tentative n'a eu lieu (par
    exemple à cause de paramètres invalides).
-  </p></div><div class="refsect1" id="id-1.9.4.15.8"><h2>Environnement</h2><p>
+  </p></div>
+
+## Environnement { id="id-1.9.4.15.8" }
+
+<div class="pgContent"><p>
    <code class="command">pg_isready</code>, comme la majorité des outils
    <span class="productname">PostgreSQL</span>, utilise les variables
    d'environnement supportées par <span class="application">libpq</span> (voir <a class="xref" href="libpq-envars.html" title="34.15. Variables d'environnement">Section 34.15</a>).
@@ -50,12 +77,20 @@
    utiliser les couleurs dans les messages de diagnostic. Les valeurs
    possibles sont <code class="literal">always</code>, <code class="literal">auto</code>,
    <code class="literal">never</code>.
-  </p></div><div class="refsect1" id="APP-PG-ISREADY-NOTES"><h2>Notes</h2><p>
+  </p></div>
+
+## Notes { id="APP-PG-ISREADY-NOTES" }
+
+<div class="pgContent"><p>
    Il n'est pas nécessaire de fournir un nom d'utilisateur, un mot de passe ou
    une base de données valides pour obtenir le statut du serveur. Néanmoins,
    si des valeurs incorrectes sont fournies, le serveur tracera une tentative
    échouée de connexion.
-  </p></div><div class="refsect1" id="APP-PG-ISREADY-EXAMPLES"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="APP-PG-ISREADY-EXAMPLES" }
+
+<div class="pgContent"><p>
    Usage standard :
    </p><pre class="screen">
 <code class="prompt">$</code> <strong class="userinput"><code>pg_isready</code></strong>
@@ -81,4 +116,4 @@
 <code class="prompt">$</code> <strong class="userinput"><code>echo $?</code></strong>
 <code class="computeroutput">2</code>
    </pre><p>
-  </p></div></div></div></body></html>
+  </p></div>

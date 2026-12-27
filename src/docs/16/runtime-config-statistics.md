@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>20.9. Statistiques d'exécution</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="runtime-config-logging.html" title="20.8. Remonter et tracer les erreurs" /><link rel="next" href="runtime-config-autovacuum.html" title="20.10. Nettoyage (vacuum) automatique" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="runtime-config.html">Configuration du serveur</a></span> » <span class="breadcrumb-node">Statistiques d'exécution</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="runtime-config-logging.html" title="20.8. Remonter et tracer les erreurs">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="runtime-config.html" title="Chapitre 20. Configuration du serveur">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="runtime-config-autovacuum.html" title="20.10. Nettoyage (vacuum) automatique">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">20.8. Remonter et tracer les erreurs </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 20.10. Nettoyage (<code class="command">vacuum</code>) automatique</td></tr></table></div><div class="sect1" id="RUNTIME-CONFIG-STATISTICS"><div class="titlepage"><div><div><h2 class="title" style="clear: both">20.9. Statistiques d'exécution <a href="#RUNTIME-CONFIG-STATISTICS" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="runtime-config-statistics.html#RUNTIME-CONFIG-CUMULATIVE-STATISTICS">20.9.1. Statistiques cumulatives sur les requêtes et index</a></span></dt><dt><span class="sect2"><a href="runtime-config-statistics.html#RUNTIME-CONFIG-STATISTICS-MONITOR">20.9.2. Surveillance et statistiques</a></span></dt></dl></div><div class="sect2" id="RUNTIME-CONFIG-CUMULATIVE-STATISTICS"><div class="titlepage"><div><div><h3 class="title">20.9.1. Statistiques cumulatives sur les requêtes et index <a href="#RUNTIME-CONFIG-CUMULATIVE-STATISTICS" class="id_link">#</a></h3></div></div></div><p>
+---
+title: "20.9. Statistiques d'exécution"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="runtime-config.html">Configuration du serveur</a></span> » <span class="breadcrumb-node">Statistiques d'exécution</span><div class="supported-versions">Supported Versions: <a href="../18/runtime-config-statistics.html">18</a> / <a href="../17/runtime-config-statistics.html">17</a> / <strong>16</strong> / <a href="../15/runtime-config-statistics.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="runtime-config-logging.html" title="20.8. Remonter et tracer les erreurs">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="runtime-config.html" title="Chapitre 20. Configuration du serveur">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="runtime-config-autovacuum.html" title="20.10. Nettoyage (vacuum) automatique">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">20.8. Remonter et tracer les erreurs </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 20.10. Nettoyage (<code class="command">vacuum</code>) automatique</td></tr></table></div></div>
+
+## 20\.9\. Statistiques d'exécution { id="RUNTIME-CONFIG-STATISTICS" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="runtime-config-statistics.html#RUNTIME-CONFIG-CUMULATIVE-STATISTICS">20.9.1. Statistiques cumulatives sur les requêtes et index</a></span></dt><dt><span class="sect2"><a href="runtime-config-statistics.html#RUNTIME-CONFIG-STATISTICS-MONITOR">20.9.2. Surveillance et statistiques</a></span></dt></dl></div></div>
+
+### 20\.9\.1\. Statistiques cumulatives sur les requêtes et index { id="RUNTIME-CONFIG-CUMULATIVE-STATISTICS" }
+
+<div class="pgContent"><p>
   Ces paramètres contrôlent le système de statistiques cumulatives.
   Lorsqu'il est activé, les données récupérées peuvent être
   visualisées à travers la
@@ -93,7 +104,11 @@
       <code class="literal">snapshot</code> peut être utile lors d'une inspection
       itérative des statistiques mais a une surcharge importante, en particulier
       si beaucoup d'objets existent.
-     </p></div></dd></dl></div></div><div class="sect2" id="RUNTIME-CONFIG-STATISTICS-MONITOR"><div class="titlepage"><div><div><h3 class="title">20.9.2. Surveillance et statistiques <a href="#RUNTIME-CONFIG-STATISTICS-MONITOR" class="id_link">#</a></h3></div></div></div><div class="variablelist"><dl class="variablelist"><dt id="GUC-COMPUTE-QUERY-ID"><span class="term"><code class="varname">compute_query_id</code> (<code class="type">enum</code>)
+     </p></div></dd></dl></div></div>
+
+### 20\.9\.2\. Surveillance et statistiques { id="RUNTIME-CONFIG-STATISTICS-MONITOR" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt id="GUC-COMPUTE-QUERY-ID"><span class="term"><code class="varname">compute_query_id</code> (<code class="type">enum</code>)
    <a id="id-1.6.7.12.3.2.1.1.3" class="indexterm"></a>
    </span> <a href="#GUC-COMPUTE-QUERY-ID" class="id_link">#</a></dt><dd><p>
      Active le calcul des identifiants de requête. Les identifiants de requête
@@ -136,4 +151,4 @@
      options sont désactivées. Seuls les superutilisateurs et les
      utilisateurs disposant des droits <code class="literal">SET</code> adéquats peuvent
      modifier ces paramètres.
-    </p></dd></dl></div></div></div></div></body></html>
+    </p></dd></dl></div></div>

@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>43.3. Déclarations</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="plpgsql-structure.html" title="43.2. Structure de PL/pgSQL" /><link rel="next" href="plpgsql-expressions.html" title="43.4. Expressions" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="plpgsql.html"><span class="application">PL/pgSQL</span>  --  Langage de procédures <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Déclarations</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="plpgsql-structure.html" title="43.2. Structure de PL/pgSQL">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="plpgsql.html" title="Chapitre 43. PL/pgSQL  --  Langage de procédures SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="plpgsql-expressions.html" title="43.4. Expressions">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">43.2. Structure de <span class="application">PL/pgSQL</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 43.4. Expressions</td></tr></table></div><div class="sect1" id="PLPGSQL-DECLARATIONS"><div class="titlepage"><div><div><h2 class="title" style="clear: both">43.3. Déclarations <a href="#PLPGSQL-DECLARATIONS" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="plpgsql-declarations.html#PLPGSQL-DECLARATION-PARAMETERS">43.3.1. Déclarer des paramètres de fonctions</a></span></dt><dt><span class="sect2"><a href="plpgsql-declarations.html#PLPGSQL-DECLARATION-ALIAS">43.3.2. <code class="literal">ALIAS</code></a></span></dt><dt><span class="sect2"><a href="plpgsql-declarations.html#PLPGSQL-DECLARATION-TYPE">43.3.3. Copie de types</a></span></dt><dt><span class="sect2"><a href="plpgsql-declarations.html#PLPGSQL-DECLARATION-ROWTYPES">43.3.4. Types ligne</a></span></dt><dt><span class="sect2"><a href="plpgsql-declarations.html#PLPGSQL-DECLARATION-RECORDS">43.3.5. Types record</a></span></dt><dt><span class="sect2"><a href="plpgsql-declarations.html#PLPGSQL-DECLARATION-COLLATION">43.3.6. Collationnement des variables <span class="application">PL/pgSQL</span></a></span></dt></dl></div><p>
+---
+title: "43.3. Déclarations"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="plpgsql.html"><span class="application">PL/pgSQL</span>  --  Langage de procédures <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Déclarations</span><div class="supported-versions">Supported Versions: <a href="../18/plpgsql-declarations.html">18</a> / <a href="../17/plpgsql-declarations.html">17</a> / <strong>16</strong> / <a href="../15/plpgsql-declarations.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="plpgsql-structure.html" title="43.2. Structure de PL/pgSQL">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="plpgsql.html" title="Chapitre 43. PL/pgSQL  --  Langage de procédures SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="plpgsql-expressions.html" title="43.4. Expressions">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">43.2. Structure de <span class="application">PL/pgSQL</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 43.4. Expressions</td></tr></table></div></div>
+
+## 43\.3\. Déclarations { id="PLPGSQL-DECLARATIONS" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="plpgsql-declarations.html#PLPGSQL-DECLARATION-PARAMETERS">43.3.1. Déclarer des paramètres de fonctions</a></span></dt><dt><span class="sect2"><a href="plpgsql-declarations.html#PLPGSQL-DECLARATION-ALIAS">43.3.2. <code class="literal">ALIAS</code></a></span></dt><dt><span class="sect2"><a href="plpgsql-declarations.html#PLPGSQL-DECLARATION-TYPE">43.3.3. Copie de types</a></span></dt><dt><span class="sect2"><a href="plpgsql-declarations.html#PLPGSQL-DECLARATION-ROWTYPES">43.3.4. Types ligne</a></span></dt><dt><span class="sect2"><a href="plpgsql-declarations.html#PLPGSQL-DECLARATION-RECORDS">43.3.5. Types record</a></span></dt><dt><span class="sect2"><a href="plpgsql-declarations.html#PLPGSQL-DECLARATION-COLLATION">43.3.6. Collationnement des variables <span class="application">PL/pgSQL</span></a></span></dt></dl></div><p>
    Toutes les variables utilisées dans un bloc doivent être déclarées dans la
    section déclaration du bloc. Les seules exceptions sont que la variable de
    boucle d'une boucle <code class="literal">FOR</code> effectuant une itération sur
@@ -61,7 +68,11 @@ DECLARE
   x integer := 1;
   y integer := x + 1;
 </pre><p>
-  </p><div class="sect2" id="PLPGSQL-DECLARATION-PARAMETERS"><div class="titlepage"><div><div><h3 class="title">43.3.1. Déclarer des paramètres de fonctions <a href="#PLPGSQL-DECLARATION-PARAMETERS" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 43\.3\.1\. Déclarer des paramètres de fonctions { id="PLPGSQL-DECLARATION-PARAMETERS" }
+
+<div class="pgContent"><p>
     Les paramètres passés aux fonctions sont nommés par les identifiants
     <code class="literal">$1</code>, <code class="literal">$2</code>,
     etc.  Éventuellement, des alias peuvent être déclarés pour les noms de paramètres
@@ -269,7 +280,11 @@ SELECT ajoute_trois_valeurs(1, 2, 4.7);
     numériques. La fonction utilisant <code class="type">anyelement</code> nécessiterait
     que vous convertissiez manuellement les trois arguments sur le même type
     de données.
-   </p></div><div class="sect2" id="PLPGSQL-DECLARATION-ALIAS"><div class="titlepage"><div><div><h3 class="title">43.3.2. <code class="literal">ALIAS</code> <a href="#PLPGSQL-DECLARATION-ALIAS" class="id_link">#</a></h3></div></div></div><pre class="synopsis">
+   </p></div>
+
+### 43\.3\.2\. <code class="literal">ALIAS</code> { id="PLPGSQL-DECLARATION-ALIAS" }
+
+<div class="pgContent"><pre class="synopsis">
 <em class="replaceable"><code>nouveaunom</code></em> ALIAS FOR <em class="replaceable"><code>anciennom</code></em>;
    </pre><p>
     La syntaxe <code class="literal">ALIAS</code> est plus générale que la section
@@ -289,7 +304,11 @@ DECLARE
     <code class="literal">ALIAS</code> créant deux manières différentes de nommer
     le même objet, son utilisation à outrance peut prêter à confusion. Il vaut
     mieux ne l'utiliser uniquement pour se passer des noms prédéterminés.
-   </p></div><div class="sect2" id="PLPGSQL-DECLARATION-TYPE"><div class="titlepage"><div><div><h3 class="title">43.3.3. Copie de types <a href="#PLPGSQL-DECLARATION-TYPE" class="id_link">#</a></h3></div></div></div><pre class="synopsis"><em class="replaceable"><code>variable</code></em>%TYPE
+   </p></div>
+
+### 43\.3\.3\. Copie de types { id="PLPGSQL-DECLARATION-TYPE" }
+
+<div class="pgContent"><pre class="synopsis"><em class="replaceable"><code>variable</code></em>%TYPE
    </pre><p>
     <code class="literal">%TYPE</code> fournit le type de données d'une variable ou d'une
     colonne de table. Vous pouvez l'utiliser pour déclarer des variables qui
@@ -313,7 +332,11 @@ DECLARE
     peuvent changer d'un appel à l'autre. Des variables appropriées peuvent être
     créées en appliquant <code class="literal">%TYPE</code> aux arguments de la fonction ou à
     la variable fictive de résultat.
-   </p></div><div class="sect2" id="PLPGSQL-DECLARATION-ROWTYPES"><div class="titlepage"><div><div><h3 class="title">43.3.4. Types ligne <a href="#PLPGSQL-DECLARATION-ROWTYPES" class="id_link">#</a></h3></div></div></div><pre class="synopsis"><em class="replaceable"><code>nom</code></em> <em class="replaceable"><code>nom_table</code></em><code class="literal">%ROWTYPE</code>;
+   </p></div>
+
+### 43\.3\.4\. Types ligne { id="PLPGSQL-DECLARATION-ROWTYPES" }
+
+<div class="pgContent"><pre class="synopsis"><em class="replaceable"><code>nom</code></em> <em class="replaceable"><code>nom_table</code></em><code class="literal">%ROWTYPE</code>;
 <em class="replaceable"><code>nom</code></em> <em class="replaceable"><code>nom_type_composite</code></em>;
    </pre><p>
     Une variable de type composite est appelée variable <em class="firstterm">ligne</em> (ou
@@ -351,7 +374,11 @@ $$ LANGUAGE plpgsql;
 
 SELECT assemble_champs(t.*) FROM table1 t WHERE ... ;
     </pre><p>
-   </p></div><div class="sect2" id="PLPGSQL-DECLARATION-RECORDS"><div class="titlepage"><div><div><h3 class="title">43.3.5. Types record <a href="#PLPGSQL-DECLARATION-RECORDS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 43\.3\.5\. Types record { id="PLPGSQL-DECLARATION-RECORDS" }
+
+<div class="pgContent"><p>
     </p><pre class="synopsis"><em class="replaceable"><code>nom</code></em> RECORD;
     </pre><p>
    </p><p>
@@ -373,7 +400,11 @@ SELECT assemble_champs(t.*) FROM table1 t WHERE ... ;
     la fonction est écrite mais, dans le cas d'une fonction renvoyant un type
     <code class="type">record</code>, la structure réelle est déterminée quand la requête appelante est
     analysée, alors qu'une variable record peut changer sa structure de ligne à la volée.
-   </p></div><div class="sect2" id="PLPGSQL-DECLARATION-COLLATION"><div class="titlepage"><div><div><h3 class="title">43.3.6. Collationnement des variables <span class="application">PL/pgSQL</span> <a href="#PLPGSQL-DECLARATION-COLLATION" class="id_link">#</a></h3></div></div></div><a id="id-1.8.8.5.14.2" class="indexterm"></a><p>
+   </p></div>
+
+### 43\.3\.6\. Collationnement des variables <span class="application">PL/pgSQL</span> { id="PLPGSQL-DECLARATION-COLLATION" }
+
+<div class="pgContent"><a id="id-1.8.8.5.14.2" class="indexterm"></a><p>
     Quand une fonction <span class="application">PL/pgSQL</span> a un ou
     plusieurs paramètres dont le type de données est collationnable, un
     collationnement est identifié pour chaque appel de fonction
@@ -455,4 +486,4 @@ $$ LANGUAGE plpgsql;
     Ceci surcharge les collationnements associés avec les colonnes de la
     table, les paramètres ou la variable locales utilisées dans
     l'expression, comme cela arriverait dans une commande SQL simple.
-   </p></div></div></div></body></html>
+   </p></div>

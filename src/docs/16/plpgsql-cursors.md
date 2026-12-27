@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>43.7. Curseurs</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="plpgsql-control-structures.html" title="43.6. Structures de contrôle" /><link rel="next" href="plpgsql-transactions.html" title="43.8. Gestion des transactions" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="plpgsql.html"><span class="application">PL/pgSQL</span>  --  Langage de procédures <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Curseurs</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="plpgsql-control-structures.html" title="43.6. Structures de contrôle">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="plpgsql.html" title="Chapitre 43. PL/pgSQL  --  Langage de procédures SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="plpgsql-transactions.html" title="43.8. Gestion des transactions">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">43.6. Structures de contrôle </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 43.8. Gestion des transactions</td></tr></table></div><div class="sect1" id="PLPGSQL-CURSORS"><div class="titlepage"><div><div><h2 class="title" style="clear: both">43.7. Curseurs <a href="#PLPGSQL-CURSORS" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="plpgsql-cursors.html#PLPGSQL-CURSOR-DECLARATIONS">43.7.1. Déclaration de variables curseur</a></span></dt><dt><span class="sect2"><a href="plpgsql-cursors.html#PLPGSQL-CURSOR-OPENING">43.7.2. Ouverture de curseurs</a></span></dt><dt><span class="sect2"><a href="plpgsql-cursors.html#PLPGSQL-CURSOR-USING">43.7.3. Utilisation des curseurs</a></span></dt><dt><span class="sect2"><a href="plpgsql-cursors.html#PLPGSQL-CURSOR-FOR-LOOP">43.7.4. Boucler dans les résultats d'un curseur</a></span></dt></dl></div><a id="id-1.8.8.9.2" class="indexterm"></a><p>
+---
+title: "43.7. Curseurs"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="plpgsql.html"><span class="application">PL/pgSQL</span>  --  Langage de procédures <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Curseurs</span><div class="supported-versions">Supported Versions: <a href="../18/plpgsql-cursors.html">18</a> / <a href="../17/plpgsql-cursors.html">17</a> / <strong>16</strong> / <a href="../15/plpgsql-cursors.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="plpgsql-control-structures.html" title="43.6. Structures de contrôle">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="plpgsql.html" title="Chapitre 43. PL/pgSQL  --  Langage de procédures SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="plpgsql-transactions.html" title="43.8. Gestion des transactions">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">43.6. Structures de contrôle </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 43.8. Gestion des transactions</td></tr></table></div></div>
+
+## 43\.7\. Curseurs { id="PLPGSQL-CURSORS" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="plpgsql-cursors.html#PLPGSQL-CURSOR-DECLARATIONS">43.7.1. Déclaration de variables curseur</a></span></dt><dt><span class="sect2"><a href="plpgsql-cursors.html#PLPGSQL-CURSOR-OPENING">43.7.2. Ouverture de curseurs</a></span></dt><dt><span class="sect2"><a href="plpgsql-cursors.html#PLPGSQL-CURSOR-USING">43.7.3. Utilisation des curseurs</a></span></dt><dt><span class="sect2"><a href="plpgsql-cursors.html#PLPGSQL-CURSOR-FOR-LOOP">43.7.4. Boucler dans les résultats d'un curseur</a></span></dt></dl></div><a id="id-1.8.8.9.2" class="indexterm"></a><p>
    Plutôt que d'exécuter la totalité d'une requête à la fois, il est possible de
    créer un <em class="firstterm">curseur</em> qui encapsule la requête, puis en lit le résultat
    quelques lignes à la fois. Une des raisons pour faire de la sorte est d'éviter les
@@ -10,7 +17,11 @@
    de renvoyer une référence à un curseur qu'une fonction a créé, permettant à l'appelant de
    lire les lignes. C'est un moyen efficace de renvoyer de grands ensembles de
    lignes à partir des fonctions.
-  </p><div class="sect2" id="PLPGSQL-CURSOR-DECLARATIONS"><div class="titlepage"><div><div><h3 class="title">43.7.1. Déclaration de variables curseur <a href="#PLPGSQL-CURSOR-DECLARATIONS" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 43\.7\.1\. Déclaration de variables curseur { id="PLPGSQL-CURSOR-DECLARATIONS" }
+
+<div class="pgContent"><p>
     Tous les accès aux curseurs dans <span class="application">PL/pgSQL</span> se font par les variables
     curseur, qui sont toujours du type de données spécial <code class="type">refcursor</code>. Un des
     moyens de créer une variable curseur est de simplement la déclarer comme une variable
@@ -53,7 +64,11 @@
      <code class="literal">SCROLL</code> suppose que relire la sortie de la requête
      donnera des résultats cohérents, ce qu'une fonction volatile ne peut pas
      faire.
-    </p></div><div class="sect2" id="PLPGSQL-CURSOR-OPENING"><div class="titlepage"><div><div><h3 class="title">43.7.2. Ouverture de curseurs <a href="#PLPGSQL-CURSOR-OPENING" class="id_link">#</a></h3></div></div></div><p>
+    </p></div>
+
+### 43\.7\.2\. Ouverture de curseurs { id="PLPGSQL-CURSOR-OPENING" }
+
+<div class="pgContent"><p>
     Avant qu'un curseur puisse être utilisé pour rapatrier des lignes, il doit
     être <em class="firstterm">ouvert</em> (c'est l'action équivalente de la
     commande SQL <a class="link" href="sql-declare.html" title="DECLARE"><code class="command">DECLARE
@@ -76,7 +91,11 @@
     qu'il crée. Néanmoins, si vous affectez une chaîne de caractères non NULL
     à une variable curseur, cette chaîne sera utilisée comme nom de portail.
     Cette fonctionnalité peut être utilisée comme décrit dans <a class="xref" href="plpgsql-cursors.html#PLPGSQL-CURSOR-RETURNING" title="43.7.3.5. Renvoi de curseurs">Section 43.7.3.5</a>.
-   </p><div class="sect3" id="PLPGSQL-CURSOR-OPENING-OPEN-FOR-QUERY"><div class="titlepage"><div><div><h4 class="title">43.7.2.1. <code class="command">OPEN FOR</code> <em class="replaceable"><code>requête</code></em> <a href="#PLPGSQL-CURSOR-OPENING-OPEN-FOR-QUERY" class="id_link">#</a></h4></div></div></div><pre class="synopsis">OPEN <em class="replaceable"><code>var_curseur_nonlie</code></em> [<span class="optional"> [<span class="optional"> NO </span>] SCROLL </span>] FOR <em class="replaceable"><code>requete</code></em>;
+   </p></div>
+
+#### 43\.7\.2\.1\. <code class="command">OPEN FOR</code> <em class="replaceable"><code>requête</code></em> { id="PLPGSQL-CURSOR-OPENING-OPEN-FOR-QUERY" }
+
+<div class="pgContent"><pre class="synopsis">OPEN <em class="replaceable"><code>var_curseur_nonlie</code></em> [<span class="optional"> [<span class="optional"> NO </span>] SCROLL </span>] FOR <em class="replaceable"><code>requete</code></em>;
     </pre><p>
      La variable curseur est ouverte et reçoit la requête spécifiée à
      exécuter. Le curseur ne peut pas être déjà ouvert, et il doit avoir
@@ -97,7 +116,11 @@
      Exemple :
      </p><pre class="programlisting">OPEN curs1 FOR SELECT * FROM foo WHERE cle = ma_cle;
      </pre><p>
-    </p></div><div class="sect3" id="PLPGSQL-CURSOR-OPENING-OPEN-FOR-EXECUTE"><div class="titlepage"><div><div><h4 class="title">43.7.2.2. <code class="command">OPEN FOR EXECUTE</code> <a href="#PLPGSQL-CURSOR-OPENING-OPEN-FOR-EXECUTE" class="id_link">#</a></h4></div></div></div><pre class="synopsis">OPEN <em class="replaceable"><code>var_curseur_nonlie</code></em> [<span class="optional"> [<span class="optional"> NO </span>] SCROLL </span>] FOR EXECUTE <em class="replaceable"><code>requete</code></em>
+    </p></div>
+
+#### 43\.7\.2\.2\. <code class="command">OPEN FOR EXECUTE</code> { id="PLPGSQL-CURSOR-OPENING-OPEN-FOR-EXECUTE" }
+
+<div class="pgContent"><pre class="synopsis">OPEN <em class="replaceable"><code>var_curseur_nonlie</code></em> [<span class="optional"> [<span class="optional"> NO </span>] SCROLL </span>] FOR EXECUTE <em class="replaceable"><code>requete</code></em>
                                      [<span class="optional"> USING <em class="replaceable"><code>expression</code></em> [<span class="optional">, ... </span>] </span>];
     </pre><p>
      La variable curseur est ouverte et reçoit la requête spécifiée à exécuter.
@@ -123,7 +146,11 @@
      <code class="literal">nom_colonne</code> utilisée pour la comparaison est
      insérée via le paramètre <code class="literal">USING</code>, c'est la raison
      pour laquelle elle n'a pas besoin d'être échappée.
-    </p></div><div class="sect3" id="PLPGSQL-OPEN-BOUND-CURSOR"><div class="titlepage"><div><div><h4 class="title">43.7.2.3. Ouverture d'un curseur lié <a href="#PLPGSQL-OPEN-BOUND-CURSOR" class="id_link">#</a></h4></div></div></div><pre class="synopsis">OPEN <em class="replaceable"><code>var_curseur_lié</code></em> [<span class="optional"> ( [<span class="optional"> <em class="replaceable"><code>nom_argument</code></em> := </span>] <em class="replaceable"><code>valeur_argument</code></em> [<span class="optional">, ...</span>] ) </span>];
+    </p></div>
+
+#### 43\.7\.2\.3\. Ouverture d'un curseur lié { id="PLPGSQL-OPEN-BOUND-CURSOR" }
+
+<div class="pgContent"><pre class="synopsis">OPEN <em class="replaceable"><code>var_curseur_lié</code></em> [<span class="optional"> ( [<span class="optional"> <em class="replaceable"><code>nom_argument</code></em> := </span>] <em class="replaceable"><code>valeur_argument</code></em> [<span class="optional">, ...</span>] ) </span>];
     </pre><p>
      Cette forme d'<code class="command">OPEN</code> est utilisée pour ouvrir une variable
      curseur à laquelle la requête est liée au moment de la déclaration.
@@ -173,7 +200,11 @@ BEGIN
     key := 42;
     OPEN curs4;
      </pre><p>
-    </p></div></div><div class="sect2" id="PLPGSQL-CURSOR-USING"><div class="titlepage"><div><div><h3 class="title">43.7.3. Utilisation des curseurs <a href="#PLPGSQL-CURSOR-USING" class="id_link">#</a></h3></div></div></div><p>
+    </p></div>
+
+### 43\.7\.3\. Utilisation des curseurs { id="PLPGSQL-CURSOR-USING" }
+
+<div class="pgContent"><p>
     Une fois qu'un curseur a été ouvert, il peut être manipulé grâce aux instructions
     décrites ci-dessous.
    </p><p>
@@ -188,7 +219,11 @@ BEGIN
     Tous les portails sont implicitement fermés à la fin de la transaction. C'est pourquoi
     une valeur <code class="type">refcursor</code> est utilisable pour référencer un curseur ouvert
     seulement jusqu'à la fin de la transaction.
-   </p><div class="sect3" id="PLPGSQL-CURSOR-USING-FETCH"><div class="titlepage"><div><div><h4 class="title">43.7.3.1. <code class="literal">FETCH</code> <a href="#PLPGSQL-CURSOR-USING-FETCH" class="id_link">#</a></h4></div></div></div><pre class="synopsis">FETCH [<span class="optional"> <em class="replaceable"><code>direction</code></em> { FROM | IN } </span>] <em class="replaceable"><code>curseur</code></em> INTO <em class="replaceable"><code>cible</code></em>;
+   </p></div>
+
+#### 43\.7\.3\.1\. <code class="literal">FETCH</code> { id="PLPGSQL-CURSOR-USING-FETCH" }
+
+<div class="pgContent"><pre class="synopsis">FETCH [<span class="optional"> <em class="replaceable"><code>direction</code></em> { FROM | IN } </span>] <em class="replaceable"><code>curseur</code></em> INTO <em class="replaceable"><code>cible</code></em>;
     </pre><p>
      <code class="command">FETCH</code> récupère la prochaine ligne (dans la direction
      indiquée) à partir d'un curseur
@@ -231,7 +266,11 @@ FETCH curs2 INTO foo, bar, baz;
 FETCH LAST FROM curs3 INTO x, y;
 FETCH RELATIVE -2 FROM curs4 INTO x;
      </pre><p>
-    </p></div><div class="sect3" id="PLPGSQL-CURSOR-USING-MOVE"><div class="titlepage"><div><div><h4 class="title">43.7.3.2. <code class="literal">MOVE</code> <a href="#PLPGSQL-CURSOR-USING-MOVE" class="id_link">#</a></h4></div></div></div><pre class="synopsis">
+    </p></div>
+
+#### 43\.7\.3\.2\. <code class="literal">MOVE</code> { id="PLPGSQL-CURSOR-USING-MOVE" }
+
+<div class="pgContent"><pre class="synopsis">
 MOVE [<span class="optional"> <em class="replaceable"><code>direction</code></em> { FROM | IN } </span>] <em class="replaceable"><code>curseur</code></em>;
     </pre><p>
      <code class="command">MOVE</code> repositionne un curseur sans récupérer de
@@ -260,7 +299,11 @@ MOVE LAST FROM curs3;
 MOVE RELATIVE -2 FROM curs4;
 MOVE FORWARD 2 FROM curs4;
      </pre><p>
-    </p></div><div class="sect3" id="PLPGSQL-CURSOR-USING-UPDATE-DELETE"><div class="titlepage"><div><div><h4 class="title">43.7.3.3. <code class="literal">UPDATE/DELETE WHERE CURRENT OF</code> <a href="#PLPGSQL-CURSOR-USING-UPDATE-DELETE" class="id_link">#</a></h4></div></div></div><pre class="synopsis">
+    </p></div>
+
+#### 43\.7\.3\.3\. <code class="literal">UPDATE/DELETE WHERE CURRENT OF</code> { id="PLPGSQL-CURSOR-USING-UPDATE-DELETE" }
+
+<div class="pgContent"><pre class="synopsis">
 UPDATE <em class="replaceable"><code>table</code></em> SET ... WHERE CURRENT OF <em class="replaceable"><code>curseur</code></em>;
 DELETE FROM <em class="replaceable"><code>table</code></em> WHERE CURRENT OF <em class="replaceable"><code>curseur</code></em>;
     </pre><p>
@@ -275,7 +318,11 @@ DELETE FROM <em class="replaceable"><code>table</code></em> WHERE CURRENT OF <em
      </p><pre class="programlisting">
 UPDATE foo SET valdonnee = mavaleur WHERE CURRENT OF curs1;
      </pre><p>
-    </p></div><div class="sect3" id="PLPGSQL-CURSOR-USING-CLOSE"><div class="titlepage"><div><div><h4 class="title">43.7.3.4. <code class="literal">CLOSE</code> <a href="#PLPGSQL-CURSOR-USING-CLOSE" class="id_link">#</a></h4></div></div></div><pre class="synopsis">CLOSE <em class="replaceable"><code>curseur</code></em>;
+    </p></div>
+
+#### 43\.7\.3\.4\. <code class="literal">CLOSE</code> { id="PLPGSQL-CURSOR-USING-CLOSE" }
+
+<div class="pgContent"><pre class="synopsis">CLOSE <em class="replaceable"><code>curseur</code></em>;
     </pre><p>
      <code class="command">CLOSE</code> ferme le portail sous-tendant un curseur ouvert. Ceci peut
      être utilisé pour libérer des ressources avant la fin de la transaction ou pour
@@ -284,7 +331,11 @@ UPDATE foo SET valdonnee = mavaleur WHERE CURRENT OF curs1;
      Exemple :
      </p><pre class="programlisting">CLOSE curs1;
      </pre><p>
-    </p></div><div class="sect3" id="PLPGSQL-CURSOR-RETURNING"><div class="titlepage"><div><div><h4 class="title">43.7.3.5. Renvoi de curseurs <a href="#PLPGSQL-CURSOR-RETURNING" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 43\.7\.3\.5\. Renvoi de curseurs { id="PLPGSQL-CURSOR-RETURNING" }
+
+<div class="pgContent"><p>
      Les fonctions <span class="application">PL/pgSQL</span> peuvent renvoyer des curseurs
      à l'appelant. Ceci est utile pour renvoyer plusieurs lignes ou
      colonnes, spécialement avec des ensembles de résultats très grands.
@@ -378,7 +429,11 @@ FETCH ALL FROM a;
 FETCH ALL FROM b;
 COMMIT;
      </pre><p>
-    </p></div></div><div class="sect2" id="PLPGSQL-CURSOR-FOR-LOOP"><div class="titlepage"><div><div><h3 class="title">43.7.4. Boucler dans les résultats d'un curseur <a href="#PLPGSQL-CURSOR-FOR-LOOP" class="id_link">#</a></h3></div></div></div><p>
+    </p></div>
+
+### 43\.7\.4\. Boucler dans les résultats d'un curseur { id="PLPGSQL-CURSOR-FOR-LOOP" }
+
+<div class="pgContent"><p>
     C'est une variante de l'instruction <code class="command">FOR</code> qui permet
     l'itération sur les lignes renvoyées par un curseur. La syntaxe est :
 
@@ -402,4 +457,4 @@ END LOOP [<span class="optional"> <em class="replaceable"><code>label</code></em
     définition existante d'un nom de variable est ignorée dans la boucle).
     Chaque ligne renvoyée par le curseur est successivement affectée à la variable
     d'enregistrement et le corps de la boucle est exécuté.
-   </p></div></div></div></body></html>
+   </p></div>

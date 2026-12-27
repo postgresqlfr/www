@@ -1,6 +1,21 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>pg_test_fsync</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="app-pgrewind.html" title="pg_rewind" /><link rel="next" href="pgtesttiming.html" title="pg_test_timing" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="reference-server.html">Applications relatives au serveur PostgreSQL</a></span> » <span class="breadcrumb-node"><span class="application">pg_test_fsync</span></span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="app-pgrewind.html" title="pg_rewind">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="reference-server.html" title="Applications relatives au serveur PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="pgtesttiming.html" title="pg_test_timing">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top"><span class="application">pg_rewind</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> <span class="application">pg_test_timing</span></td></tr></table></div><div class="refentry" id="PGTESTFSYNC"><div class="titlepage"></div><a id="id-1.9.5.10.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle"><span class="application">pg_test_fsync</span></span></h2><p>pg_test_fsync — déterminer la configuration de <code class="varname">wal_sync_method</code>
-   la plus rapide pour <span class="productname">PostgreSQL</span></p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p id="id-1.9.5.10.4.1"><code class="command">pg_test_fsync</code> [<em class="replaceable"><code>option</code></em>...]</p></div></div><div class="refsect1" id="id-1.9.5.10.5"><h2>Description</h2><p>
+---
+title: "pg_test_fsync"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="reference-server.html">Applications relatives au serveur PostgreSQL</a></span> » <span class="breadcrumb-node"><span class="application">pg_test_fsync</span></span><div class="supported-versions">Supported Versions: <a href="../18/pgtestfsync.html">18</a> / <a href="../17/pgtestfsync.html">17</a> / <strong>16</strong> / <a href="../15/pgtestfsync.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="app-pgrewind.html" title="pg_rewind">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="reference-server.html" title="Applications relatives au serveur PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="pgtesttiming.html" title="pg_test_timing">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top"><span class="application">pg_rewind</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> <span class="application">pg_test_timing</span></td></tr></table></div><a id="PGTESTFSYNC"></a><div class="titlepage"></div><a id="id-1.9.5.10.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle"><span class="application">pg\_test\_fsync</span></span>
+
+<div class="pgContent"><p>pg_test_fsync — déterminer la configuration de <code class="varname">wal_sync_method</code>
+   la plus rapide pour <span class="productname">PostgreSQL</span></p></div>
+
+## Synopsis
+
+<div class="pgContent"><div class="cmdsynopsis"><p id="id-1.9.5.10.4.1"><code class="command">pg_test_fsync</code> [<em class="replaceable"><code>option</code></em>...]</p></div></div>
+
+## Description { id="id-1.9.5.10.5" }
+
+<div class="pgContent"><p>
    <span class="application">pg_test_fsync</span> a pour but de donner une idée
    raisonnable de la configuration la plus rapide de <a class="xref" href="runtime-config-wal.html#GUC-WAL-SYNC-METHOD">wal_sync_method</a> sur votre système spécifique, ainsi que de
    fournir des informations de diagnostics dans le cas où un problème
@@ -13,7 +28,11 @@
    d'opération d'une synchronisation de fichiers en microsecondes pour chaque
    configuration possible de <code class="literal">wal_sync_method</code>, qui peut
    aussi être utilisé pour informer des efforts à optimiser la valeur de <a class="xref" href="runtime-config-wal.html#GUC-COMMIT-DELAY">commit_delay</a>.
-  </p></div><div class="refsect1" id="id-1.9.5.10.6"><h2>Options</h2><p>
+  </p></div>
+
+## Options { id="id-1.9.5.10.6" }
+
+<div class="pgContent"><p>
    <span class="application">pg_test_fsync</span> accepte les options suivantes en
    ligne de commande :
 
@@ -35,9 +54,17 @@
        Affiche l'aide sur les arguments en ligne de commande de
        <span class="application">pg_test_fsync</span>, puis quitte.
       </p></dd></dl></div><p>
-  </p></div><div class="refsect1" id="id-1.9.5.10.7"><h2>Environnement</h2><p>
+  </p></div>
+
+## Environnement { id="id-1.9.5.10.7" }
+
+<div class="pgContent"><p>
    La variable d'environnement <code class="envar">PG_COLOR</code> indique s'il faut
    utiliser la couleur dans les messages de diagnostic. Les valeurs
    possibles sont <code class="literal">always</code>, <code class="literal">auto</code> et
    <code class="literal">never</code>.
-  </p></div><div class="refsect1" id="id-1.9.5.10.8"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="app-postgres.html" title="postgres"><span class="refentrytitle"><span class="application">postgres</span></span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.5.10.8" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="app-postgres.html" title="postgres"><span class="refentrytitle"><span class="application">postgres</span></span></a></span></div>

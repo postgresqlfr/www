@@ -1,7 +1,13 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>41.4. Règles sur insert, update et delete</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="rules-materializedviews.html" title="41.3. Vues matérialisées" /><link rel="next" href="rules-privileges.html" title="41.5. Règles et droits" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="rules.html">Système de règles</a></span> » <span class="breadcrumb-node">Règles sur <code class="command">insert</code>, <code class="command">update</code> et
-   <code class="command">delete</code></span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="rules-materializedviews.html" title="41.3. Vues matérialisées">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="rules.html" title="Chapitre 41. Système de règles">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="rules-privileges.html" title="41.5. Règles et droits">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">41.3. Vues matérialisées </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 41.5. Règles et droits</td></tr></table></div><div class="sect1" id="RULES-UPDATE"><div class="titlepage"><div><div><h2 class="title" style="clear: both">41.4. Règles sur <code class="command">insert</code>, <code class="command">update</code> et
-   <code class="command">delete</code> <a href="#RULES-UPDATE" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="rules-update.html#RULES-UPDATE-HOW">41.4.1. Fonctionnement des règles de mise à jour</a></span></dt><dt><span class="sect2"><a href="rules-update.html#RULES-UPDATE-VIEWS">41.4.2. Coopération avec les vues</a></span></dt></dl></div><a id="id-1.8.6.9.2" class="indexterm"></a><a id="id-1.8.6.9.3" class="indexterm"></a><a id="id-1.8.6.9.4" class="indexterm"></a><p>
+---
+title: "41.4. Règles sur insert, update et delete"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="rules.html">Système de règles</a></span> » <span class="breadcrumb-node">Règles sur <code class="command">insert</code>, <code class="command">update</code> et
+   <code class="command">delete</code></span><div class="supported-versions">Supported Versions: <a href="../18/rules-update.html">18</a> / <a href="../17/rules-update.html">17</a> / <strong>16</strong> / <a href="../15/rules-update.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="rules-materializedviews.html" title="41.3. Vues matérialisées">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="rules.html" title="Chapitre 41. Système de règles">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="rules-privileges.html" title="41.5. Règles et droits">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">41.3. Vues matérialisées </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 41.5. Règles et droits</td></tr></table></div></div>
+
+## 41\.4\. Règles sur <code class="command">insert</code>, <code class="command">update</code> et <code class="command">delete</code> { id="RULES-UPDATE" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="rules-update.html#RULES-UPDATE-HOW">41.4.1. Fonctionnement des règles de mise à jour</a></span></dt><dt><span class="sect2"><a href="rules-update.html#RULES-UPDATE-VIEWS">41.4.2. Coopération avec les vues</a></span></dt></dl></div><a id="id-1.8.6.9.2" class="indexterm"></a><a id="id-1.8.6.9.3" class="indexterm"></a><a id="id-1.8.6.9.4" class="indexterm"></a><p>
    Les règles définies sur <code class="command">insert</code>, <code class="command">update</code>
    et <code class="command">delete</code> sont significativement différentes des règles de
    vue décrites dans les sections précédentes. Tout d'abord, leur commande
@@ -41,7 +47,11 @@
     constructions dans la requête d'une règle pourrait résulter en des
     évaluations multiples de la sous-requête, contrairement à l'intention
     réelle de l'auteur de la requête.
-   </p></div><div class="sect2" id="RULES-UPDATE-HOW"><div class="titlepage"><div><div><h3 class="title">41.4.1. Fonctionnement des règles de mise à jour <a href="#RULES-UPDATE-HOW" class="id_link">#</a></h3></div></div></div><p>
+   </p></div></div>
+
+### 41\.4\.1\. Fonctionnement des règles de mise à jour { id="RULES-UPDATE-HOW" }
+
+<div class="pgContent"><p>
     Gardez en tête la syntaxe :
 
     </p><pre class="programlisting">CREATE [ OR REPLACE ] RULE <em class="replaceable"><code>nom</code></em> as on <em class="replaceable"><code>evenement</code></em>
@@ -128,7 +138,11 @@
     vues ne peuvent pas insérer de nouvelles actions de mise à jour, donc il
     n'est pas nécessaire d'appliquer les règles de mise à jour à la sortie d'une
     réécriture de vue.
-   </p><div class="sect3" id="RULES-UPDATE-HOW-FIRST"><div class="titlepage"><div><div><h4 class="title">41.4.1.1. Une première requête étape par étape <a href="#RULES-UPDATE-HOW-FIRST" class="id_link">#</a></h4></div></div></div><p>
+   </p></div>
+
+#### 41\.4\.1\.1\. Une première requête étape par étape { id="RULES-UPDATE-HOW-FIRST" }
+
+<div class="pgContent"><p>
      Disons que nous voulons tracer les modifications dans la colonne
      <code class="literal">dispo_lacet</code> de la relation <code class="literal">donnees_lacet</code>. donc,
      nous allons configurer une table de traces et une règle qui va écrire une
@@ -335,7 +349,11 @@ SELECT donnees_lacet.nom_lacet, 0,
      exécuté avant, toutes les lignes pourraient aussi être initialisées à zéro,
      donc le <code class="command">insert</code> tracé ne trouvera aucune ligne à
      <code class="literal">0 &lt;&gt; donnees_lacet.dispo_lacet</code>.
-    </p></div></div><div class="sect2" id="RULES-UPDATE-VIEWS"><div class="titlepage"><div><div><h3 class="title">41.4.2. Coopération avec les vues <a href="#RULES-UPDATE-VIEWS" class="id_link">#</a></h3></div></div></div><a id="id-1.8.6.9.8.2" class="indexterm"></a><p>
+    </p></div>
+
+### 41\.4\.2\. Coopération avec les vues { id="RULES-UPDATE-VIEWS" }
+
+<div class="pgContent"><a id="id-1.8.6.9.8.2" class="indexterm"></a><p>
     Une façon simple de protéger les vues d'une exécution
     d'<code class="command">insert</code>, d'<code class="command">update</code> ou de
     <code class="command">delete</code> sur elles est de
@@ -722,4 +740,4 @@ INSERT INTO lacet VALUES ('sl10', 1000, 'magenta', 40.0, 'inch', 0.0);
     Il existe probablement seulement quelques situations dans le vrai monde où
     une telle construction est nécessaire. Mais, vous vous sentez mieux quand
     cela fonctionne.
-   </p></div></div></div></body></html>
+   </p></div>
