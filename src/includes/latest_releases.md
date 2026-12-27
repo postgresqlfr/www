@@ -1,0 +1,5 @@
+* [PostgreSQL 19.0](https://www.postgresql.org/download/) . [Documentation (EN)](https://www.postgresql.org/docs/19/)
+* [PostgreSQL 18.7](https://www.postgresql.org/download/) . [Documentation](https://docs.postgresql.fr/18/) ([EN](https://www.postgresql.org/docs/18/))
+* [PostgreSQL 17.12](https://www.postgresql.org/download/) . [Documentation](https://docs.postgresql.fr/17/) ([EN](https://www.postgresql.org/docs/17/))
+* [PostgreSQL 16.16](https://www.postgresql.org/download/) . [Documentation](https://docs.postgresql.fr/16/) ([EN](https://www.postgresql.org/docs/16/))
+* [PostgreSQL 15.20](https://www.postgresql.org/download/) . [Documentation](https://docs.postgresql.fr/15/) ([EN](https://www.postgresql.org/docs/15/))

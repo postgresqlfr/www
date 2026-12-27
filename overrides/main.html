@@ -22,4 +22,22 @@
       <div class="md-grid">{{ config.extra.shoutbox.text | safe }}</div>
     </div>
   {% endif %}
+  {#
+    Bandeau à image de fond, dans le style du « pg-jumbotron » de
+    postgresql.org. Affiché sur les pages dont l'en-tête définit « hero ».
+  #}
+  {% if page and page.meta and page.meta.hero %}
+    {% set hero = page.meta.hero %}
+    <div class="pg-jumbotron">
+      <div class="md-grid">
+        <h1 class="pg-jumbotron-header">{{ hero.title }}</h1>
+        {% for button in hero.buttons or [] %}
+          <a class="pg-jumbotron-button" href="{{ button.url | url }}">
+            {{- button.text -}}
+            {% if button.icon %}<span class="twemoji">{% include ".icons/" ~ button.icon ~ ".svg" %}</span>{% endif %}
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
 {% endblock %}
