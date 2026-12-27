@@ -28,7 +28,10 @@ Le site se construit avec `make`, depuis la racine du dépôt :
 
 Les deux commandes régénèrent d'abord la Planète (`make planete`) à partir
 du flux Atom : la page `src/planete/index.md` et la liste des derniers
-articles de la page d'accueil, `src/includes/planete_titles.md`.
+articles de la page d'accueil, `src/includes/planete_titles.md`. Elles
+régénèrent aussi la liste des dernières versions de PostgreSQL
+(`make versions`), `src/includes/latest_releases.md`, à partir de
+<https://www.postgresql.org/versions.json>.
 
 Si un changement n'apparaît pas, notamment après une modification des scripts
 de `custom/scripts/`, relancez une construction complète avec
@@ -56,6 +59,11 @@ Le site postgresql.fr est le pendant francophone du site postgresql.org
   `-brands-`). Le nom d'une icône est celui affiché sur le site de Font Awesome.
 
 
+Publier un événement dans l'agenda
+-------------------------------------------------------------------------------
+  
+
+TODO
 
 
 Publier un article de blog

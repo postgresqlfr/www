@@ -9,4 +9,3 @@ le dépot.
 * [doc](./doc.md)
 * [generateur](./generateur.md)
 * [planete](./planete.md)
-* [style](./style.md)

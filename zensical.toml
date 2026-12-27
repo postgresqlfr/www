@@ -11,9 +11,9 @@ site_description = "Communauté francophone de Postgres"
 # site_author = "Your name"
 
 copyright = "Copyright &copy; 2003-2026 PostgreSQLFr"
-repo_url = "https://github.com/postgresqlfr/www"
-repo_name = "postgresqlfr/www"
-edit_uri = "edit/main/src/"
+#repo_url = "https://github.com/postgresqlfr/www"
+#repo_name = "postgresqlfr/www"
+#edit_uri = "edit/main/src/"
 
 nav = [
   { "Accueil" = "/" },

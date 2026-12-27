@@ -19,21 +19,21 @@ date: 2013-09-09
 
 <p>
 
-&nbsp; <a href="#original_release">Texte original</a><br />
+&nbsp; <a href="#">Texte original</a><br />
 
-&nbsp; <a href="#features">Détail des fonctionnalités</a><br />
+&nbsp; <a href="#">Détail des fonctionnalités</a><br />
 
-&nbsp; <a href="#download">Où télécharger</a><br />
+&nbsp; <a href="#">Où télécharger</a><br />
 
-&nbsp; <a href="#docs">Documentation</a><br />
+&nbsp; <a href="#">Documentation</a><br />
 
-&nbsp; <a href="#license">Licence</a><br />
+&nbsp; <a href="#">Licence</a><br />
 
-&nbsp; <a href="#contact">Contacts</a><br />
+&nbsp; <a href="#">Contacts</a><br />
 
-&nbsp; <a href="#quoted_companies">Informations concernant les sociétés citées</a><br />
+&nbsp; <a href="#">Informations concernant les sociétés citées</a><br />
 
-&nbsp; <a href="#companies">Support commercial</a></p>
+&nbsp; <a href="#">Support commercial</a></p>
 
 <h2>Texte original</h2>
 

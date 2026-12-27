@@ -631,6 +631,7 @@ html .md-footer-meta.md-typeset a:not(:focus, :hover) {
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
+  filter: grayscale(100%);
 }
 
 .pg-jumbotron-header {

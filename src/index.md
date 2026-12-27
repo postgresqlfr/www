@@ -39,13 +39,9 @@ hero:
 
 <div markdown>
 
-!!! download ":fontawesome-solid-download: Téléchargement & Documentation"
+!!! download ":fontawesome-solid-download: Dernières versions"
 
-    * [PostgreSQL 18](https://www.postgresql.org/download/) . [Documentation](https://docs.postgresql.fr/18/) ([EN](http://www.postgresql.org/docs/18/))
-    * [PostgreSQL 17](https://www.postgresql.org/download/) . [Documentation](https://docs.postgresql.fr/17/) ([EN](http://www.postgresql.org/docs/17/))
-    * [PostgreSQL 16](https://www.postgresql.org/download/) . [Documentation](https://docs.postgresql.fr/16/) ([EN](http://www.postgresql.org/docs/16/))
-    * [PostgreSQL 15](https://www.postgresql.org/download/) . [Documentation](https://docs.postgresql.fr/15/) ([EN](http://www.postgresql.org/docs/15/))
-    * [PostgreSQL 14](https://www.postgresql.org/download/) . [Documentation](https://docs.postgresql.fr/14/) ([EN](http://www.postgresql.org/docs/14/))
+    --8<-- "latest_releases.md"
 
 !!! lien ":fontawesome-solid-link: Liens utiles"
 

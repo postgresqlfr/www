@@ -33,21 +33,21 @@ Les 293 fonctionnalités nouvelles ou améliorées sont autant de raisons suppl�
 
 <p>
 
-&nbsp; <a href="#original_release">Texte d'origine</a><br />
+&nbsp; <a href="#">Texte d'origine</a><br />
 
-&nbsp; <a href="#additional_features">Liste des fonctionnalités</a><br />
+&nbsp; <a href="#">Liste des fonctionnalités</a><br />
 
-&nbsp; <a href="#download">Où la télécharger</a><br />
+&nbsp; <a href="#">Où la télécharger</a><br />
 
-&nbsp; <a href="#docs">Documentation</a><br />
+&nbsp; <a href="#">Documentation</a><br />
 
-&nbsp; <a href="#license">Licence</a><br />
+&nbsp; <a href="#">Licence</a><br />
 
-&nbsp; <a href="#contact">Contacts</a><br />
+&nbsp; <a href="#">Contacts</a><br />
 
-&nbsp; <a href="#quoted_companies">Informations concernant les sociétés citées</a><br />
+&nbsp; <a href="#">Informations concernant les sociétés citées</a><br />
 
-&nbsp; <a href="#companies">Support commercial</a></p>
+&nbsp; <a href="#">Support commercial</a></p>
 
 <h2>Texte d'origine</h2>
 

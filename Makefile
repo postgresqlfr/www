@@ -41,15 +41,18 @@ www/docs/%.md: $(PGDOCS_DIR)/postgresql/%.xml
 ## Site
 ## 
 
-.PHONY: site serve planete
-site: planete
+.PHONY: site serve planete versions
+site: planete versions
 	PYTHONPATH=custom/scripts uv run zensical build
 
-serve: planete
+serve: planete versions
 	PYTHONPATH=custom/scripts uv run zensical serve
 
 planete: #: générer la page Planète et la liste de la page d'accueil depuis le flux Atom
 	uv run custom/scripts/planete.py src/planete/index.md 20 src/includes/planete_titles.md 5
+
+versions: #: générer la liste des dernières versions de PostgreSQL pour la page d'accueil
+	uv run custom/scripts/latest_release.py src/includes/latest_releases.md
 
 ##
 ## Nettoyage

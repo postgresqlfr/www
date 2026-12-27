@@ -25,25 +25,25 @@ PostgreSQL 8.2 Press Kit
 
 <p>
 
-&nbsp; <a href="#original_release">Version 8.2</a><br />
+&nbsp; <a href="#">Version 8.2</a><br />
 
-&nbsp; <a href="#additional_features">Fonctionnalités additionnelles</a><br />
+&nbsp; <a href="#">Fonctionnalités additionnelles</a><br />
 
-&nbsp; <a href="#download">Où la télécharger</a><br />
+&nbsp; <a href="#">Où la télécharger</a><br />
 
-&nbsp;	<a href="#docs">Documentation</a><br />
+&nbsp;	<a href="#">Documentation</a><br />
 
-&nbsp; <a href="#license">Licence</a><br />
+&nbsp; <a href="#">Licence</a><br />
 
-&nbsp; <a href="#contact">Contacts</a><br />
+&nbsp; <a href="#">Contacts</a><br />
 
-&nbsp; <a href="#quoted_companies">Informations sur les compagnies citées</a><br />
+&nbsp; <a href="#">Informations sur les compagnies citées</a><br />
 
-&nbsp; <a href="#companies">Support professionnel</a><br />
+&nbsp; <a href="#">Support professionnel</a><br />
 
-&nbsp; <a href="#additional_software">Logiciels additionnels</a><br />
+&nbsp; <a href="#">Logiciels additionnels</a><br />
 
-&nbsp; <a href="#translations">Version anglaise</a></p>
+&nbsp; <a href="#">Version anglaise</a></p>
 
 <h2>Version 8.2</h2>
 

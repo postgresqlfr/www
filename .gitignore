@@ -4,7 +4,9 @@ pgdocs_fr/
 site/
 
 # fichiers générés par les scripts
-src/planete.md
+src/planete/index.md
+src/includes/latest_releases.md
+src/includes/planete_titles.md
 
 # python
 .venv/
