@@ -1,5 +1,9 @@
 [project]
 docs_dir="src"
+# Fragments inclus via pymdownx.snippets, non publiés comme pages
+exclude_docs = """
+includes/
+"""
 use_directory_urls = false
 site_url = "https://www.postgresql.fr/"
 site_name = "PostgreSQL.fr"
@@ -7,20 +11,18 @@ site_description = "Communauté francophone de Postgres"
 # site_author = "Your name"
 
 copyright = "Copyright &copy; 2003-2026 PostgreSQLFr"
-
-# repo_url = "https://github.com/user/repo"
-# repo_name = "user/repo"
-# edit_uri = "edit/main/docs/"
+repo_url = "https://github.com/postgresqlfr/www"
+repo_name = "postgresqlfr/www"
+edit_uri = "edit/main/src/"
 
 nav = [
-  { "Accueil" = "index.md" },
+  { "Accueil" = "/" },
   { "Actualités" = "blog/" },
   { "Documentation" = "docs/" },
   { "Association" = "asso/" },
   { "Entreprises" = "entreprises/"},
-  { "Développeurs" = "dev.md" },
-  { "Planète" = "planete.md" },
-  { "Support" = "support.md" },
+  { "Planète" = "planete/" },
+  { "Support" = "support/" },
 ]
 
 extra_css = ["stylesheets/extra.css"]
@@ -138,7 +140,8 @@ pymdownx.keys = {}
 pymdownx.magiclink = {}
 pymdownx.mark = {}
 pymdownx.smartsymbols = {}
-# pymdownx.snippets.base_path = "includes"
+pymdownx.snippets.base_path = ["src/includes"]
+pymdownx.snippets.check_paths = true
 pymdownx.superfences.custom_fences = [
   { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
 ]

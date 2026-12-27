@@ -106,8 +106,9 @@ html {
   font-size: 125%;
 }
 
+/* Pages use the whole width of the window */
 .md-grid {
-  max-width: 72rem;
+  max-width: none;
 }
 
 /* ------------------------------------------------------------------- Navbar */
@@ -599,4 +600,90 @@ html .md-footer-meta.md-typeset a:not(:focus, :hover) {
 .pg-shout-box a:focus {
   color: var(--pgfr-shoutbox-fg);
   text-decoration: underline;
+}
+
+/* ---------------------------------------------------------------- Home page */
+/* Home boxes fill their column instead of the narrow centred callout */
+
+.md-typeset .admonition.about,
+.md-typeset .grid .admonition {
+  max-width: none;
+}
+
+.md-typeset .grid .admonition {
+  margin: 0 0 1rem;
+}
+
+.md-typeset .admonition-title .twemoji {
+  margin-right: 0.3em;
+}
+
+/* ---------------------------------------------------------------- Jumbotron */
+/* Same as postgresql.org's .pg-jumbotron (see overrides/main.html).
+   Photo : Willemijn Doelman, Pexels (licence Pexels, libre de droits). */
+
+.pg-jumbotron {
+  padding: 4em 0.8rem;
+  color: #fff;
+  text-align: center;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url("../assets/images/banner.jpg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.pg-jumbotron-header {
+  margin: 0 0 1.5rem;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.pg-jumbotron-button {
+  display: inline-flex;
+  gap: 0.4em;
+  align-items: center;
+  margin: 0.25rem;
+  padding: 0.4rem 1.2rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #212529;
+  background-color: #f8f9fa;
+  border-radius: 2rem;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.pg-jumbotron-button:hover,
+.pg-jumbotron-button:focus {
+  color: #212529;
+  background-color: #dae0e5;
+}
+
+.pg-jumbotron-button .twemoji svg {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
+
+@media screen and (max-width: 44.9375em) {
+  .pg-jumbotron {
+    padding: 2em 0.8rem;
+  }
+
+  .pg-jumbotron-header {
+    font-size: 1.3rem;
+  }
+}
+
+/* The jumbotron already shows the page title */
+.md-container:has(.pg-jumbotron) .md-content__inner > h1 {
+  display: none;
+}
+
+/* Home page: three columns of boxes on wide screens */
+@media screen and (min-width: 60em) {
+  .md-typeset .grid.pgfr-home {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }

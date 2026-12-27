@@ -48,8 +48,8 @@ site: planete
 serve: planete
 	PYTHONPATH=custom/scripts uv run zensical serve
 
-planete: #: générer src/planete.md depuis le flux Atom de la planète
-	uv run custom/scripts/planete.py src/planete.md 20
+planete: #: générer la page Planète et la liste de la page d'accueil depuis le flux Atom
+	uv run custom/scripts/planete.py src/planete/index.md 20 src/includes/planete_titles.md 5
 
 ##
 ## Nettoyage

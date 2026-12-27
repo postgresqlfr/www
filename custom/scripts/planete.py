@@ -1,9 +1,15 @@
-"""Generate src/planete.md from the Planète PostgreSQL Atom feed.
+"""Generate the Planète pages from the Planète PostgreSQL Atom feed.
 
-For the latest entries (newest first): title, author, date, the first words
-of the article and a "Lire plus…" link. Output is plain Markdown.
+Writes two Markdown files, newest entries first:
 
-Usage:  uv run custom/scripts/planete.py [output] [count]
+  - output (src/planete/index.md): the latest `count` entries, each with
+    title, author, date, the first words of the article and a "Lire plus…"
+    link;
+  - titles_output (src/includes/planete_titles.md): only the title, date and
+    link of the latest `titles_count` entries, to be included in a box on
+    the home page.
+
+Usage:  uv run custom/scripts/planete.py [output] [count] [titles_output] [titles_count]
 """
 
 import html
@@ -17,8 +23,10 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 FEED_URL = "https://postgresqlfr.github.io/planete/feed.atom"
-OUTPUT = Path(sys.argv[1] if len(sys.argv) > 1 else "src/planete.md")
+OUTPUT = Path(sys.argv[1] if len(sys.argv) > 1 else "src/planete/index.md")
 COUNT = int(sys.argv[2]) if len(sys.argv) > 2 else 20
+TITLES_OUTPUT = Path(sys.argv[3] if len(sys.argv) > 3 else "src/includes/planete_titles.md")
+TITLES_COUNT = int(sys.argv[4]) if len(sys.argv) > 4 else 5
 EXCERPT_WORDS = 100
 TIMEZONE = ZoneInfo("Europe/Paris")
 NS = {"a": "http://www.w3.org/2005/Atom"}
@@ -126,7 +134,7 @@ def fetch_entries():
             }
         )
     entries.sort(key=lambda e: e["date"], reverse=True)
-    return entries[:COUNT]
+    return entries
 
 
 def render(entries):
@@ -144,17 +152,34 @@ def render(entries):
     return "\n\n".join(blocks) + "\n"
 
 
+def render_titles(entries):
+    """One line per entry: linked title and date."""
+    lines = []
+    for e in entries:
+        date = e["date"].astimezone(TIMEZONE).strftime("%Y/%m/%d")
+        link = e["link"].replace(" ", "%20").replace(")", "%29")
+        lines.append(f"* [{md_escape(e['title'])}]({link}) — {date}")
+    return "\n".join(lines) + "\n"
+
+
+def write(path, text, count):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    print(f"planete: wrote {count} entries to {path}")
+
+
 def main():
     try:
         entries = fetch_entries()
     except Exception as exc:  # network or parse error
-        if OUTPUT.exists():
-            print(f"planete: cannot read feed ({exc}), keeping {OUTPUT}", file=sys.stderr)
+        if OUTPUT.exists() and TITLES_OUTPUT.exists():
+            print(f"planete: cannot read feed ({exc}), keeping {OUTPUT} and {TITLES_OUTPUT}",
+                  file=sys.stderr)
             return 0
         print(f"planete: cannot read feed ({exc})", file=sys.stderr)
         return 1
-    OUTPUT.write_text(render(entries), encoding="utf-8")
-    print(f"planete: wrote {len(entries)} entries to {OUTPUT}")
+    write(OUTPUT, render(entries[:COUNT]), len(entries[:COUNT]))
+    write(TITLES_OUTPUT, render_titles(entries[:TITLES_COUNT]), len(entries[:TITLES_COUNT]))
     return 0
 
 
