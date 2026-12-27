@@ -76,3 +76,9 @@ Traduction
 -------------------------------------------------------------------------------
 
 TODO
+
+Faire évoluer la structure du site
+-------------------------------------------------------------------------------
+
+Voir le contenu du dossier `design` qui contient les specs du site
+

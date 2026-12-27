@@ -82,7 +82,7 @@ hero:
 
 <div markdown>
 
-!!! tip ":fontawesome-solid-person-digging: Nouveau site !"
+!!! new ":fontawesome-solid-person-digging: Nouveau site !"
 
     Bienvenue sur la nouvelle version du site postgresql.fr. Elle est encore
     en cours de conception : certaines pages peuvent être incomplètes ou
