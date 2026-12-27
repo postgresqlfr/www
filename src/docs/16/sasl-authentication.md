@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>55.3. Authentification SASL</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="protocol-flow.html" title="55.2. Flot de messages" /><link rel="next" href="protocol-replication.html" title="55.4. Protocole de réplication en flux" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="protocol.html">Protocole Frontend/Backend</a></span> » <span class="breadcrumb-node">Authentification SASL</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="protocol-flow.html" title="55.2. Flot de messages">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="protocol.html" title="Chapitre 55. Protocole Frontend/Backend">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="protocol-replication.html" title="55.4. Protocole de réplication en flux">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">55.2. Flot de messages </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 55.4. Protocole de réplication en flux</td></tr></table></div><div class="sect1" id="SASL-AUTHENTICATION"><div class="titlepage"><div><div><h2 class="title" style="clear: both">55.3. Authentification SASL <a href="#SASL-AUTHENTICATION" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="sasl-authentication.html#SASL-SCRAM-SHA-256">55.3.1. Authentification SCRAM-SHA-256</a></span></dt></dl></div><p>
+---
+title: "55.3. Authentification SASL"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="protocol.html">Protocole Frontend/Backend</a></span> » <span class="breadcrumb-node">Authentification SASL</span><div class="supported-versions">Supported Versions: <a href="../18/sasl-authentication.html">18</a> / <a href="../17/sasl-authentication.html">17</a> / <strong>16</strong> / <a href="../15/sasl-authentication.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="protocol-flow.html" title="55.2. Flot de messages">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="protocol.html" title="Chapitre 55. Protocole Frontend/Backend">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="protocol-replication.html" title="55.4. Protocole de réplication en flux">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">55.2. Flot de messages </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 55.4. Protocole de réplication en flux</td></tr></table></div></div>
+
+## 55\.3\. Authentification SASL { id="SASL-AUTHENTICATION" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="sasl-authentication.html#SASL-SCRAM-SHA-256">55.3.1. Authentification SCRAM-SHA-256</a></span></dt></dl></div><p>
    <em class="firstterm">SASL</em> est un cadre pour l'authentification dans des
    protocoles orientés connexions. Actuellement,
    <span class="productname">PostgreSQL</span> implémente deux mécanismes
@@ -36,7 +43,11 @@
     </p></li></ol></div><p>
    En cas d'erreur, le serveur peut annuler l'authentification à tout moment,
    et envoie un message ErrorMessage.
-  </p><div class="sect2" id="SASL-SCRAM-SHA-256"><div class="titlepage"><div><div><h3 class="title">55.3.1. Authentification SCRAM-SHA-256 <a href="#SASL-SCRAM-SHA-256" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 55\.3\.1\. Authentification SCRAM\-SHA\-256 { id="SASL-SCRAM-SHA-256" }
+
+<div class="pgContent"><p>
     Les mécanismes SASL implémentés actuellement sont
     <code class="literal">SCRAM-SHA-256</code> et son variant avec la liaison de canal
     <code class="literal">SCRAM-SHA-256-PLUS</code>. Ils sont décrits en détails dans
@@ -111,4 +122,4 @@
       Le serveur envoie un message AuthenticationSASLFinal, avec le message
       SCRAM <code class="structname">server-final-message</code>, suivi immédiatement
       par un message AuthenticationOk.
-     </p></li></ol></div></div></div></div></body></html>
+     </p></li></ol></div></div>

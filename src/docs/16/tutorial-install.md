@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>1.1. Installation</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="tutorial-start.html" title="Chapitre 1. Démarrage" /><link rel="next" href="tutorial-arch.html" title="1.2. Concepts architecturaux de base" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="tutorial.html">Tutoriel</a></span> » <span class="breadcrumb-link"><a href="tutorial-start.html">Démarrage</a></span> » <span class="breadcrumb-node">Installation</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="tutorial-start.html" title="Chapitre 1. Démarrage">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="tutorial-start.html" title="Chapitre 1. Démarrage">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="tutorial-arch.html" title="1.2. Concepts architecturaux de base">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 1. Démarrage </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 1.2. Concepts architecturaux de base</td></tr></table></div><div class="sect1" id="TUTORIAL-INSTALL"><div class="titlepage"><div><div><h2 class="title" style="clear: both">1.1. Installation <a href="#TUTORIAL-INSTALL" class="id_link">#</a></h2></div></div></div><p>
+---
+title: "1.1. Installation"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="tutorial.html">Tutoriel</a></span> » <span class="breadcrumb-link"><a href="tutorial-start.html">Démarrage</a></span> » <span class="breadcrumb-node">Installation</span><div class="supported-versions">Supported Versions: <a href="../18/tutorial-install.html">18</a> / <a href="../17/tutorial-install.html">17</a> / <strong>16</strong> / <a href="../15/tutorial-install.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="tutorial-start.html" title="Chapitre 1. Démarrage">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="tutorial-start.html" title="Chapitre 1. Démarrage">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="tutorial-arch.html" title="1.2. Concepts architecturaux de base">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 1. Démarrage </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 1.2. Concepts architecturaux de base</td></tr></table></div></div>
+
+## 1\.1\. Installation { id="TUTORIAL-INSTALL" }
+
+<div class="pgContent"><p>
    Avant de pouvoir utiliser <span class="productname">PostgreSQL</span>,
    vous devez l'installer. Il est possible que
    <span class="productname">PostgreSQL</span> soit déjà installé dans votre
@@ -33,4 +40,4 @@
    consulter votre administrateur ou, si c'est vous, la documentation pour
    être sûr que votre environnement est correctement paramétré. Si vous n'avez
    pas compris le paragraphe précédent, lisez donc la prochaine section.
-  </p></div></div></body></html>
+  </p></div>

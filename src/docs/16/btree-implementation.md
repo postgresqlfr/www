@@ -1,11 +1,22 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>67.4. Implémentation</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="btree-support-funcs.html" title="67.3. Fonctions de support B-Tree" /><link rel="next" href="gist.html" title="Chapitre 68. Index GiST" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="btree.html">Index B-Tree</a></span> » <span class="breadcrumb-node">Implémentation</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="btree-support-funcs.html" title="67.3. Fonctions de support B-Tree">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="btree.html" title="Chapitre 67. Index B-Tree">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="gist.html" title="Chapitre 68. Index GiST">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">67.3. Fonctions de support B-Tree </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Chapitre 68. Index GiST</td></tr></table></div><div class="sect1" id="BTREE-IMPLEMENTATION"><div class="titlepage"><div><div><h2 class="title" style="clear: both">67.4. Implémentation <a href="#BTREE-IMPLEMENTATION" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="btree-implementation.html#BTREE-STRUCTURE">67.4.1. Structure B-Tree</a></span></dt><dt><span class="sect2"><a href="btree-implementation.html#BTREE-DELETION">67.4.2. Suppression ascendante d'index</a></span></dt><dt><span class="sect2"><a href="btree-implementation.html#BTREE-DEDUPLICATION">67.4.3. Dédoublement</a></span></dt></dl></div><p>
+---
+title: "67.4. Implémentation"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="btree.html">Index B-Tree</a></span> » <span class="breadcrumb-node">Implémentation</span><div class="supported-versions">Supported Versions: <strong>16</strong> / <a href="../15/btree-implementation.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="btree-support-funcs.html" title="67.3. Fonctions de support B-Tree">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="btree.html" title="Chapitre 67. Index B-Tree">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="gist.html" title="Chapitre 68. Index GiST">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">67.3. Fonctions de support B-Tree </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Chapitre 68. Index GiST</td></tr></table></div></div>
+
+## 67\.4\. Implémentation { id="BTREE-IMPLEMENTATION" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="btree-implementation.html#BTREE-STRUCTURE">67.4.1. Structure B-Tree</a></span></dt><dt><span class="sect2"><a href="btree-implementation.html#BTREE-DELETION">67.4.2. Suppression ascendante d'index</a></span></dt><dt><span class="sect2"><a href="btree-implementation.html#BTREE-DEDUPLICATION">67.4.3. Dédoublement</a></span></dt></dl></div><p>
    Cette section couvre les détails de l'implémentation des index B-Tree qui
    peuvent être utiles pour les utilisateurs avancés. Voir
    <code class="filename">src/backend/access/nbtree/README</code> dans les sources de
    la distribution pour une description plus en détails de l'implémentation du
    B-Tree.
-  </p><div class="sect2" id="BTREE-STRUCTURE"><div class="titlepage"><div><div><h3 class="title">67.4.1. Structure B-Tree <a href="#BTREE-STRUCTURE" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 67\.4\.1\. Structure B\-Tree { id="BTREE-STRUCTURE" }
+
+<div class="pgContent"><p>
     Les index B-Tree de <span class="productname">PostgreSQL</span> sont des
     structures arborescentes multi-niveaux, où chaque niveau de l'arbre peut
     être utilisé comme une liste doublement chaînée de pages. Une seule
@@ -33,7 +44,11 @@
      racine</em> se produit. Elle ajoute un nouveau niveau dans la
     structure arborescente en créant une nouvelle page racine un niveau au
     dessus de la page racine d'origine.
-   </p></div><div class="sect2" id="BTREE-DELETION"><div class="titlepage"><div><div><h3 class="title">67.4.2. Suppression ascendante d'index <a href="#BTREE-DELETION" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 67\.4\.2\. Suppression ascendante d'index { id="BTREE-DELETION" }
+
+<div class="pgContent"><p>
     Les index B-Tree n'ont pas directement connaissance que sous MVCC, il peut
     y avoir plusieurs versions existantes de la même ligne logique d'une
     table ; pour un index, chaque ligne est un objet indépendant qui a
@@ -136,7 +151,11 @@
     <acronym class="acronym">TID</acronym> dans une table au cours du temps (bien que cela ne
     peut jamais se produire avec deux enregistrements logiques dont
     l'espérance de vie couvre le même cycle <code class="command">VACUUM</code>).
-   </p></div><div class="sect2" id="BTREE-DEDUPLICATION"><div class="titlepage"><div><div><h3 class="title">67.4.3. Dédoublement <a href="#BTREE-DEDUPLICATION" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 67\.4\.3\. Dédoublement { id="BTREE-DEDUPLICATION" }
+
+<div class="pgContent"><p>
     Un doublon est un tuple de page feuille (un tuple qui pointe sur un
     enregistrement en table) où <span class="emphasis"><em>toutes</em></span> les valeurs des
     colonnes clés de l'index correspondent aux valeurs de colonnes respectives
@@ -265,4 +284,4 @@
     </p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
        Les index <code class="literal">INCLUDE</code> ne peuvent pas être dédoublonnés.
       </p></li></ul></div><p>
-   </p></div></div></div></body></html>
+   </p></div>

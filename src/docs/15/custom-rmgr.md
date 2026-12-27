@@ -1,0 +1,99 @@
+---
+title: "Chapitre 66. Gestionnaires de ressources WAL personnalisées"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 15.19</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-node">Gestionnaires de ressources WAL personnalisées</span><div class="supported-versions">Supported Versions: <a href="../18/custom-rmgr.html">18</a> / <a href="../17/custom-rmgr.html">17</a> / <a href="../16/custom-rmgr.html">16</a> / <strong>15</strong></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="generic-wal.html" title="Chapitre 65. Enregistrements génériques des journaux de transactions">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="internals.html" title="Partie VII. Internes">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="btree.html" title="Chapitre 67. Index B-Tree">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 65. Enregistrements génériques des journaux de transactions </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 15.19">Sommaire</a></td><td width="40%" align="right" valign="top"> Chapitre 67. Index B-Tree</td></tr></table></div></div>
+
+## Chapitre 66\. Gestionnaires de ressources WAL personnalisées { id="CUSTOM-RMGR" }
+
+<div class="pgContent"><p>
+  Ce chapitre explique l'interface entre le cœur du système
+  <span class="productname">PostgreSQL</span> et les gestionnaires de
+  ressources WAL personnalisées, qui permettent aux extensions de s'intégrer
+  directement avec les <a class="link" href="wal.html" title="Chapitre 30. Fiabilité et journaux de transaction"><acronym class="acronym">WAL</acronym></a>.
+ </p><p>
+  Une extension, en particulier une <a class="link" href="tableam.html" title="Chapitre 63. Définition de l'interface des méthodes d'accès aux tables">méthode d'accès à
+  une table</a> ou une <a class="link" href="indexam.html" title="Chapitre 64. Définition de l'interface des méthodes d'accès aux index">méthode d'accès à un index</a>,
+  peut avoir besoin d'utiliser des WAL pour la restauration, la
+  réplication et/ou le <a class="link" href="logicaldecoding.html" title="Chapitre 49. Décodage logique (Logical Decoding)">décodage logique</a>.
+  Les gestionnaires de ressources personnalisés sont une alternative plus
+  flexible aux <a class="link" href="generic-wal.html" title="Chapitre 65. Enregistrements génériques des journaux de transactions">enregistrements génériques des WAL</a>
+  (qui ne prennent pas en charge le décodage logique), mais plus
+  complexes à implémenter dans une extension.
+ </p><p>
+  Pour créer un nouveau gestionnaire de ressources WAL personnalisées,
+  définissez d'abord une structure <code class="structname">RmgrData</code>
+  avec l'implémentation des méthodes du gestionnaire de ressources.
+  Reportez-vous à
+  <code class="filename">src/backend/access/transam/README</code> et
+  <code class="filename">src/include/access/xlog_internal.h</code> dans la source de
+  <span class="productname">PostgreSQL</span>.
+</p><pre class="programlisting">
+/*
+ * Table de méthodes pour les gestionnaires de ressources.
+ *
+ * Cette structure doit rester synchronisée avec la définition de PG_RMGR dans
+ * rmgr.c.
+ *
+ * rm_identify doit renvoyer un nom pour l'enregistrement relatif à xl_info
+ * (sans référence au rmid). Par exemple, XLOG_BTREE_VACUUM serait nommé
+ * "VACUUM". rm_desc peut ensuite être appelé pour obtenir des détails
+ * supplémentaires pour l'enregistrement, s'ils sont disponibles (par exemple,
+ * le dernier bloc).
+ *
+ * rm_mask prend en entrée une page modifiée par le gestionnaire de ressources
+ * et masque les bits qui ne doivent pas être marqués par
+ * wal_consistency_checking.
+ *
+ * RmgrTable[] est indexé par les valeurs de RmgrId (voir rmgrlist.h).
+ * Si rm_name est NULL, l'entrée RmgrTable correspondante est considérée comme
+ * invalide.
+ */
+typedef struct RmgrData
+{
+    const char *rm_name;
+    void        (*rm_redo) (XLogReaderState *record);
+    void        (*rm_desc) (StringInfo buf, XLogReaderState *record);
+    const char *(*rm_identify) (uint8 info);
+    void        (*rm_startup) (void);
+    void        (*rm_cleanup) (void);
+    void        (*rm_mask) (char *pagedata, BlockNumber blkno);
+    void        (*rm_decode) (struct LogicalDecodingContext *ctx,
+                              struct XLogRecordBuffer *buf);
+} RmgrData;
+</pre><p>
+ </p><p>
+  Ensuite, enregistrez votre nouveau gestionnaire de ressources.
+
+</p><pre class="programlisting">
+/*
+ * Enregistrer un nouveau gestionnaire de ressources WAL personnalisées.
+ *
+ * Les ID de gestionnaire de ressources doivent être uniques au monde pour
+ * toutes les extensions. Se référer à
+ * https://wiki.postgresql.org/wiki/CustomWALResourceManagers pour réserver un
+ * RmgrId unique pour votre extension, afin d'éviter les conflits avec les
+ * extensions d'autres développeurs. Lors du développement, utilisez
+ * RM_EXPERIMENTAL_ID pour éviter la réservation inutile d'un nouvel ID.
+ */
+extern void RegisterCustomRmgr(RmgrId rmid, RmgrData *rmgr);
+</pre><p>
+  <code class="function">RegisterCustomRmgr</code> doit être appelé depuis la fonction
+  <a class="link" href="xfunc-c.html#XFUNC-C-DYNLOAD" title="38.10.1. Chargement dynamique">_PG_init</a> du module d'extension.
+  Lors du développement d'une nouvelle extension, utilisez
+  <code class="literal">RM_EXPERIMENTAL_ID</code> pour <em class="parameter"><code>rmid</code></em>.
+  Lorsque vous êtes prêt à publier l'extension pour les utilisateurs, réservez
+  un nouvel ID de gestionnaire de ressources sur la page <a class="ulink" href="https://wiki.postgresql.org/wiki/CustomWALResourceManagers" target="_top">Custom WAL
+  Resource Manager</a>.
+ </p><p>
+  Mettez le module d'extension implémentant le gestionnaire de ressources
+  personnalisées dans <a class="xref" href="runtime-config-client.html#GUC-SHARED-PRELOAD-LIBRARIES">shared_preload_libraries</a> afin qu'il
+  soit chargé assez tôt lors du démarrage de <span class="productname">PostgreSQL
+  </span>.
+ </p><div class="note"><h3 class="title">Note</h3><p>
+    L'extension doit rester dans shared_preload_libraries tant que des
+    enregistrements personnalisés de WAL peuvent exister dans le système. Sinon,
+    <span class="productname">PostgreSQL</span> ne pourra pas appliquer ou décoder les
+    enregistrements personnalisés de WAL, ce qui peut empêcher le serveur
+    de démarrer.
+   </p></div></div>

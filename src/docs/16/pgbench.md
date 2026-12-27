@@ -1,6 +1,21 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>pgbench</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="app-pgbasebackup.html" title="pg_basebackup" /><link rel="next" href="app-pgconfig.html" title="pg_config" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="reference-client.html">Applications client de PostgreSQL</a></span> » <span class="breadcrumb-node"><span class="application">pgbench</span></span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="app-pgbasebackup.html" title="pg_basebackup">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="reference-client.html" title="Applications client de PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="app-pgconfig.html" title="pg_config">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top"><span class="application">pg_basebackup</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> <span class="application">pg_config</span></td></tr></table></div><div class="refentry" id="PGBENCH"><div class="titlepage"></div><a id="id-1.9.4.11.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle"><span class="application">pgbench</span></span></h2><p>pgbench — Réalise un test de benchmark pour
-   <span class="productname">PostgreSQL</span></p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p id="id-1.9.4.11.4.1"><code class="command">pgbench</code>  <code class="option">-i</code>  [<em class="replaceable"><code>option</code></em>...] [<em class="replaceable"><code>nom_base</code></em>]</p></div><div class="cmdsynopsis"><p id="id-1.9.4.11.4.2"><code class="command">pgbench</code> [<em class="replaceable"><code>option</code></em>...] [<em class="replaceable"><code>nom_base</code></em>]</p></div></div><div class="refsect1" id="id-1.9.4.11.5"><h2>Description</h2><p>
+---
+title: "pgbench"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="reference-client.html">Applications client de PostgreSQL</a></span> » <span class="breadcrumb-node"><span class="application">pgbench</span></span><div class="supported-versions">Supported Versions: <a href="../18/pgbench.html">18</a> / <a href="../17/pgbench.html">17</a> / <strong>16</strong> / <a href="../15/pgbench.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="app-pgbasebackup.html" title="pg_basebackup">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="reference-client.html" title="Applications client de PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="app-pgconfig.html" title="pg_config">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top"><span class="application">pg_basebackup</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> <span class="application">pg_config</span></td></tr></table></div><a id="PGBENCH"></a><div class="titlepage"></div><a id="id-1.9.4.11.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle"><span class="application">pgbench</span></span>
+
+<div class="pgContent"><p>pgbench — Réalise un test de benchmark pour
+   <span class="productname">PostgreSQL</span></p></div>
+
+## Synopsis
+
+<div class="pgContent"><div class="cmdsynopsis"><p id="id-1.9.4.11.4.1"><code class="command">pgbench</code>  <code class="option">-i</code>  [<em class="replaceable"><code>option</code></em>...] [<em class="replaceable"><code>nom_base</code></em>]</p></div><div class="cmdsynopsis"><p id="id-1.9.4.11.4.2"><code class="command">pgbench</code> [<em class="replaceable"><code>option</code></em>...] [<em class="replaceable"><code>nom_base</code></em>]</p></div></div>
+
+## Description { id="id-1.9.4.11.5" }
+
+<div class="pgContent"><p>
    <span class="application">pgbench</span> est un programme pour réaliser simplement des
    tests de performance (<span class="foreignphrase"><em class="foreignphrase">benchmark</em></span>)
    sur <span class="productname">PostgreSQL</span>.  Il
@@ -108,11 +123,19 @@ pgbench [<span class="optional"> <em class="replaceable"><code>options</code></e
    <code class="option">-T</code> (l'intervalle de temps)
    et <code class="option">-f</code> (le script à lancer).
    Vous trouverez ci-dessous toutes les options disponibles.
-  </p></div><div class="refsect1" id="id-1.9.4.11.6"><h2>Options</h2><p>
+  </p></div>
+
+## Options { id="id-1.9.4.11.6" }
+
+<div class="pgContent"><p>
    La partie suivante est divisée en trois sous-parties : des options
    différentes sont utilisées pendant l'initialisation et pendant les tests ;
    certaines options sont utiles dans les deux cas.
-  </p><div class="refsect2" id="PGBENCH-INIT-OPTIONS"><h3>Options d'initialisation</h3><p>
+  </p></div>
+
+### Options d'initialisation { id="PGBENCH-INIT-OPTIONS" }
+
+<div class="pgContent"><p>
     Pour réaliser l'initialisation, <span class="application">pgbench</span>
     accepte les arguments suivants en ligne de commande :
 
@@ -236,7 +259,11 @@ pgbench [<span class="optional"> <em class="replaceable"><code>options</code></e
         (<span class="foreignphrase"><em class="foreignphrase">unlogged tables</em></span>)
         plutôt qu'en tant que tables permanentes.
        </p></dd></dl></div><p>
-   </p></div><div class="refsect2" id="PGBENCH-RUN-OPTIONS"><h3>Options des benchmarks</h3><p>
+   </p></div>
+
+### Options des benchmarks { id="PGBENCH-RUN-OPTIONS" }
+
+<div class="pgContent"><p>
     Pour réaliser un benchmark <span class="application">pgbench</span>
     accepte les arguments suivants en ligne de commande :
 
@@ -541,7 +568,11 @@ pgbench [<span class="optional"> <em class="replaceable"><code>options</code></e
         (Notez que dans ce cas le débit peut être significativement amélioré.)
         Voir <a class="xref" href="pgbench.html#FAILURES-AND-RETRIES" title="Nouvelles tentatives suite à des erreurs de sérialisation ou des deadlocks">Failures and Serialization/Deadlock Retries</a> pour plus d'informations.
        </p></dd></dl></div><p>
-   </p></div><div class="refsect2" id="PGBENCH-COMMON-OPTIONS"><h3>Options courantes</h3><p>
+   </p></div>
+
+### Options courantes { id="PGBENCH-COMMON-OPTIONS" }
+
+<div class="pgContent"><p>
     <span class="application">pgbench</span> accepte aussi les arguments suivants en
     ligne de commande pour les paramètres de connexion :
 
@@ -564,7 +595,11 @@ pgbench [<span class="optional"> <em class="replaceable"><code>options</code></e
         Affiche l'aide sur les arguments en ligne de commande de
         <span class="application">pgbench</span> puis quitte.
        </p></dd></dl></div><p>
-   </p></div></div><div class="refsect1" id="id-1.9.4.11.7"><h2>Code de sortie</h2><p>
+   </p></div>
+
+## Code de sortie { id="id-1.9.4.11.7" }
+
+<div class="pgContent"><p>
    Une exécution réussie se terminera avec un code d'erreur 0.
    Une valeur 1 indique des problèmes comme des options de ligne de commande
    invalides ou des erreurs internes supposée ne jamais arriver.
@@ -573,7 +608,11 @@ pgbench [<span class="optional"> <em class="replaceable"><code>options</code></e
    Des erreurs pendant l'exécution, comme des erreurs de base de données ou des
    problèmes dans le script, provoquent une erreur de code 2.
    Dans ce dernier cas, pgbench affichera des résultats partiels.
-  </p></div><div class="refsect1" id="id-1.9.4.11.8"><h2>Environnement</h2><div class="variablelist"><dl class="variablelist"><dt id="PGBENCH-ENVIRONMENT-PGDATABASE"><span class="term"><code class="envar">PGDATABASE</code><br /></span><span class="term"><code class="envar">PGHOST</code><br /></span><span class="term"><code class="envar">PGPORT</code><br /></span><span class="term"><code class="envar">PGUSER</code></span> <a href="#PGBENCH-ENVIRONMENT-PGDATABASE" class="id_link">#</a></dt><dd><p>
+  </p></div>
+
+## Environnement { id="id-1.9.4.11.8" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt id="PGBENCH-ENVIRONMENT-PGDATABASE"><span class="term"><code class="envar">PGDATABASE</code><br /></span><span class="term"><code class="envar">PGHOST</code><br /></span><span class="term"><code class="envar">PGPORT</code><br /></span><span class="term"><code class="envar">PGUSER</code></span> <a href="#PGBENCH-ENVIRONMENT-PGDATABASE" class="id_link">#</a></dt><dd><p>
       Paramètres de connexion par défaut.
      </p></dd></dl></div><p>
    Cet outil, comme la plupart des autres outils
@@ -586,8 +625,13 @@ pgbench [<span class="optional"> <em class="replaceable"><code>options</code></e
    Les valeurs possibles sont
    <code class="literal">always</code>, <code class="literal">auto</code> et
    <code class="literal">never</code>.
-  </p></div><div class="refsect1" id="id-1.9.4.11.9"><h2>Notes</h2><div class="refsect2" id="TRANSACTIONS-AND-SCRIPTS"><h3>Qu'est-ce qu'une <span class="quote">« <span class="quote">Transaction</span> »</span>
-    réellement exécutée par <span class="application">pgbench</span> ?</h3><p>
+  </p></div>
+
+## Notes { id="id-1.9.4.11.9" }
+
+### Qu'est\-ce qu'une <span class="quote">« <span class="quote">Transaction</span> »</span> réellement exécutée par <span class="application">pgbench</span> ? { id="TRANSACTIONS-AND-SCRIPTS" }
+
+<div class="pgContent"><p>
     <span class="application">pgbench</span> exécute des scripts de tests choisis de
     façon aléatoire à partir d'une sélection. Les scripts peuvent inclure
     des scripts internes, indiqués avec l'option <code class="option">-b</code>, et des
@@ -620,7 +664,11 @@ pgbench [<span class="optional"> <em class="replaceable"><code>options</code></e
    </p><p>
     Si vous sélectionnez le script interne <code class="literal">select-only</code> (ou
     <code class="option">-S</code>), alors seul le <code class="command">SELECT</code> est exécuté.
-   </p></div><div class="refsect2" id="id-1.9.4.11.9.3"><h3>Scripts personnalisés</h3><p>
+   </p></div>
+
+### Scripts personnalisés { id="id-1.9.4.11.9.3" }
+
+<div class="pgContent"><p>
     <span class="application">pgbench</span> est capable d'utiliser des
     scénarios de test de performance personnalisés, en remplaçant le
     script de transactions par défaut (décrit ci-dessus) par un script de
@@ -826,7 +874,11 @@ SELECT 4 AS four \; SELECT 5 AS five \aset
          résultat des requêtes précédentes.
          Voir <a class="xref" href="libpq-pipeline-mode.html" title="34.5. Mode pipeline">Section 34.5</a> pour plus de détails.
          Le mode pipeline impose l'utilisation du protocole de requête étendu.
-      </p></dd></dl></div></div><div class="refsect2" id="PGBENCH-BUILTIN-OPERATORS"><h3>Opérateurs intégrés</h3><p>
+      </p></dd></dl></div></div>
+
+### Opérateurs intégrés { id="PGBENCH-BUILTIN-OPERATORS" }
+
+<div class="pgContent"><p>
     Les opérateurs arithmétiques, de manipulation de bits, de comparaison et
     logiques listés dans <a class="xref" href="pgbench.html#PGBENCH-OPERATORS" title="Tableau 294. Opérateurs pgbench">Tableau 294</a> sont intégrés
     dans <span class="application">pgbench</span> et peuvent être utilisés dans des
@@ -1084,7 +1136,11 @@ SELECT 4 AS four \; SELECT 5 AS five \aset
         <p>
          <code class="literal">- 2.0</code>
          → <code class="returnvalue">-2.0</code>
-        </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="refsect2" id="PGBENCH-BUILTIN-FUNCTIONS"><h3>Fonctions internes</h3><p>
+        </p></td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### Fonctions internes { id="PGBENCH-BUILTIN-FUNCTIONS" }
+
+<div class="pgContent"><p>
     Les fonctions listées dans <a class="xref" href="pgbench.html#PGBENCH-FUNCTIONS" title="Tableau 295. pgbench Functions">Tableau 295</a> sont
     internes à <span class="application">pgbench</span> et peuvent être
     utilisées dans des expressions apparaissant dans
@@ -1485,7 +1541,11 @@ SELECT 4 AS four \; SELECT 5 AS five \aset
     (Cet exemple montre aussi pourquoi il est important que chaque session
     cliente ait ses propres variables  --  sinon elles n'affecteront
     pas les différentes lignes de façon indépendante.
-   </p></div><div class="refsect2" id="id-1.9.4.11.9.6"><h3>Journaux par transaction</h3><p>
+   </p></div>
+
+### Journaux par transaction { id="id-1.9.4.11.9.6" }
+
+<div class="pgContent"><p>
     Avec l'option <code class="option">-l</code> (mais sans l'option
     <code class="option">--aggregate-interval</code>),
     <span class="application">pgbench</span> va écrire des informations sur
@@ -1608,7 +1668,11 @@ SELECT 4 AS four \; SELECT 5 AS five \aset
     L'option <code class="option">--sampling-rate</code> peut être utilisée pour
     journaliser seulement un extrait aléatoire des transactions
     effectuées.
-   </p></div><div class="refsect2" id="id-1.9.4.11.9.7"><h3>Agrégation de la journalisation</h3><p>
+   </p></div>
+
+### Agrégation de la journalisation { id="id-1.9.4.11.9.7" }
+
+<div class="pgContent"><p>
     Avec l'option <code class="option">--aggregate-interval</code>, les fichiers
     journaux utilisent un format quelque peu différent.
     Chaque ligne décrit un intervalle d'agrégation.
@@ -1671,7 +1735,11 @@ SELECT 4 AS four \; SELECT 5 AS five \aset
     utilisé pour chaque transaction, le format agrégé ne l'affiche pas.
     De ce fait, si vous avez besoin des valeurs pour chaque script,
     vous devrez agréger ces données vous-même.
-   </p></div><div class="refsect2" id="id-1.9.4.11.9.8"><h3>Rapport par requête</h3><p>
+   </p></div>
+
+### Rapport par requête { id="id-1.9.4.11.9.8" }
+
+<div class="pgContent"><p>
     Avec l'option <code class="option">-r</code>, <span class="application">pgbench</span>
     collecte les statistiques suivantes pour chaque requête :
     </p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
@@ -1771,7 +1839,11 @@ statement latencies in milliseconds, failures and retries:
     Comparer la moyenne des valeurs de TPS avec et sans intégration
     de la latence est une bonne manière de voir
     si la surcharge induite par le chronométrage est importante ou pas.
-   </p></div><div class="refsect2" id="FAILURES-AND-RETRIES"><h3>Nouvelles tentatives suite à des erreurs de sérialisation ou des deadlocks</h3><p>
+   </p></div>
+
+### Nouvelles tentatives suite à des erreurs de sérialisation ou des deadlocks { id="FAILURES-AND-RETRIES" }
+
+<div class="pgContent"><p>
     À l'exécution de <span class="application">pgbench</span>, il y a trois
     principaux types d'erreurs, qui comprennent :
     </p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
@@ -1875,7 +1947,11 @@ statement latencies in milliseconds, failures and retries:
     quelles limites sur les tentatives ont été dépassées, et de combien,
     pour les échecs de sérialisation ou sur deadlock,
     utilisez <code class="option">--verbose-errors</code>.
-   </p></div><div class="refsect2" id="id-1.9.4.11.9.10"><h3>Méthodes d'accès aux tables</h3><p>
+   </p></div>
+
+### Méthodes d'accès aux tables { id="id-1.9.4.11.9.10" }
+
+<div class="pgContent"><p>
     Vous pouvez préciser la <a class="link" href="tableam.html" title="Chapitre 63. Définition de l'interface des méthodes d'accès aux tables">méthode d'accès aux
     tables</a> pour les tables de pgbench. La variable d'environnement
     <code class="envar">PGOPTIONS</code> indique les options de configuration de la base,
@@ -1886,7 +1962,11 @@ statement latencies in milliseconds, failures and retries:
  </p><pre class="programlisting">
  PGOPTIONS='-c default_table_access_method=wuzza'
  </pre><p>
-   </p></div><div class="refsect2" id="id-1.9.4.11.9.11"><h3>Bonnes pratiques</h3><p>
+   </p></div>
+
+### Bonnes pratiques { id="id-1.9.4.11.9.11" }
+
+<div class="pgContent"><p>
     Il est facile d'utiliser <span class="application">pgbench</span> pour produire
     des résultats complètement dénués de sens !
     Voici quelques conseils pour vous aider à obtenir des résultats
@@ -1932,11 +2012,15 @@ statement latencies in milliseconds, failures and retries:
     Il peut même être utile de lancer plusieurs instances parallèles de
     <span class="application">pgbench</span>, depuis
     plusieurs machines clientes vers le même serveur de base de données.
-   </p></div><div class="refsect2" id="id-1.9.4.11.9.12"><h3>Securité</h3><p>
+   </p></div>
+
+### Securité { id="id-1.9.4.11.9.12" }
+
+<div class="pgContent"><p>
     Si des utilisateurs non dignes de confiance ont accès à une base de
     données qui n'a pas adopté une <a class="link" href="ddl-schemas.html#DDL-SCHEMAS-PATTERNS" title="5.9.6. Utilisation">méthode
      sécurisée d'utilisation des schémas</a>, il ne faut pas exécuter
     <span class="application">pgbench</span> dans cette base.
     <span class="application">pgbench</span> utilise des noms non qualifiés et ne
     modifie pas le chemin de recherche.
-   </p></div></div></div></div></body></html>
+   </p></div>

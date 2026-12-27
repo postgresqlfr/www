@@ -1,8 +1,23 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>SET ROLE</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-set-constraints.html" title="SET CONSTRAINTS" /><link rel="next" href="sql-set-session-authorization.html" title="SET SESSION AUTHORIZATION" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">SET ROLE</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-set-constraints.html" title="SET CONSTRAINTS">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-set-session-authorization.html" title="SET SESSION AUTHORIZATION">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">SET CONSTRAINTS </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> SET SESSION AUTHORIZATION</td></tr></table></div><div class="refentry" id="SQL-SET-ROLE"><div class="titlepage"></div><a id="id-1.9.3.176.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">SET ROLE</span></h2><p>SET ROLE — initialise l'identifiant utilisateur courant de la session en cours</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">SET [ SESSION | LOCAL ] ROLE <em class="replaceable"><code>nom_rôle</code></em>
+---
+title: "SET ROLE"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">SET ROLE</span><div class="supported-versions">Supported Versions: <a href="../18/sql-set-role.html">18</a> / <a href="../17/sql-set-role.html">17</a> / <strong>16</strong> / <a href="../15/sql-set-role.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-set-constraints.html" title="SET CONSTRAINTS">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-set-session-authorization.html" title="SET SESSION AUTHORIZATION">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">SET CONSTRAINTS </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> SET SESSION AUTHORIZATION</td></tr></table></div><a id="SQL-SET-ROLE"></a><div class="titlepage"></div><a id="id-1.9.3.176.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">SET ROLE</span>
+
+<div class="pgContent"><p>SET ROLE — initialise l'identifiant utilisateur courant de la session en cours</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">SET [ SESSION | LOCAL ] ROLE <em class="replaceable"><code>nom_rôle</code></em>
 SET [ SESSION | LOCAL ] ROLE NONE
 RESET ROLE
-  </pre></div><div class="refsect1" id="id-1.9.3.176.5"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.176.5" }
+
+<div class="pgContent"><p>
    Cette commande positionne l'identifiant utilisateur courant suivant la
    session SQL en cours à <em class="replaceable"><code>nom_rôle</code></em>. Le nom du rôle peut être
    un identifiant ou une chaîne littérale.
@@ -30,7 +45,11 @@ RESET ROLE
    <code class="literal">RESET ROLE</code> initialise l'identifiant utilisateur courant
    avec l'identifiant utilisateur courant. Ces formats peuvent être exécutés
    par tout utilisateur.
-  </p></div><div class="refsect1" id="id-1.9.3.176.6"><h2>Notes</h2><p>
+  </p></div>
+
+## Notes { id="id-1.9.3.176.6" }
+
+<div class="pgContent"><p>
    L'utilisation de cette commande permet d'étendre ou de restreindre les
    privilèges d'un utilisateur. Si le rôle de la session s'est vu donné
    des membres avec <code class="literal">WITH INHERIT TRUE</code>, il a
@@ -66,7 +85,11 @@ RESET ROLE
   </p><p>
    <code class="command">SET ROLE</code> ne peut pas être utilisé dans une
    fonction <code class="literal">SECURITY DEFINER</code>.
-  </p></div><div class="refsect1" id="id-1.9.3.176.7"><h2>Exemples</h2><pre class="programlisting">SELECT SESSION_USER, CURRENT_USER;
+  </p></div>
+
+## Exemples { id="id-1.9.3.176.7" }
+
+<div class="pgContent"><pre class="programlisting">SELECT SESSION_USER, CURRENT_USER;
 
  session_user | current_user
 --------------+--------------
@@ -79,7 +102,11 @@ SELECT SESSION_USER, CURRENT_USER;
  session_user | current_user
 --------------+--------------
  peter        | paul
-  </pre></div><div class="refsect1" id="id-1.9.3.176.8"><h2>Compatibilité</h2><p>
+  </pre></div>
+
+## Compatibilité { id="id-1.9.3.176.8" }
+
+<div class="pgContent"><p>
    <span class="productname">PostgreSQL</span> autorise la syntaxe identifiant
    (<code class="literal">"<em class="replaceable"><code>nom_role</code></em>"</code>) alors que le SQL
    standard impose une chaîne littérale pour le nom du rôle.
@@ -88,4 +115,8 @@ SELECT SESSION_USER, CURRENT_USER;
    rien ne justifie cette interdiction. Les modificateurs
    <code class="literal">SESSION</code> et <code class="literal">LOCAL</code> sont des extensions
    <span class="productname">PostgreSQL</span> tout comme la syntaxe <code class="literal">RESET</code>.
-  </p></div><div class="refsect1" id="id-1.9.3.176.9"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-set-session-authorization.html" title="SET SESSION AUTHORIZATION"><span class="refentrytitle">SET SESSION AUTHORIZATION</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.176.9" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-set-session-authorization.html" title="SET SESSION AUTHORIZATION"><span class="refentrytitle">SET SESSION AUTHORIZATION</span></a></span></div>

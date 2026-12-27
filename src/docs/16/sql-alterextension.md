@@ -1,7 +1,18 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>ALTER EXTENSION</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-altereventtrigger.html" title="ALTER EVENT TRIGGER" /><link rel="next" href="sql-alterforeigndatawrapper.html" title="ALTER FOREIGN DATA WRAPPER" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">ALTER EXTENSION</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-altereventtrigger.html" title="ALTER EVENT TRIGGER">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-alterforeigndatawrapper.html" title="ALTER FOREIGN DATA WRAPPER">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">ALTER EVENT TRIGGER </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> ALTER FOREIGN DATA WRAPPER</td></tr></table></div><div class="refentry" id="SQL-ALTEREXTENSION"><div class="titlepage"></div><a id="id-1.9.3.11.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">ALTER EXTENSION</span></h2><p>ALTER EXTENSION — 
+---
+title: "ALTER EXTENSION"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">ALTER EXTENSION</span><div class="supported-versions">Supported Versions: <a href="../18/sql-alterextension.html">18</a> / <a href="../17/sql-alterextension.html">17</a> / <strong>16</strong> / <a href="../15/sql-alterextension.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-altereventtrigger.html" title="ALTER EVENT TRIGGER">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-alterforeigndatawrapper.html" title="ALTER FOREIGN DATA WRAPPER">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">ALTER EVENT TRIGGER </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> ALTER FOREIGN DATA WRAPPER</td></tr></table></div><a id="SQL-ALTEREXTENSION"></a><div class="titlepage"></div><a id="id-1.9.3.11.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">ALTER EXTENSION</span>
+
+<div class="pgContent"><p>ALTER EXTENSION — 
    modifie la définition d'une extension
-  </p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+  </p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">
 ALTER EXTENSION <em class="replaceable"><code>nom</code></em> UPDATE [ TO <em class="replaceable"><code>nouvelle_version</code></em> ]
 ALTER EXTENSION <em class="replaceable"><code>nom</code></em> SET SCHEMA <em class="replaceable"><code>nouveau_schéma</code></em>
 ALTER EXTENSION <em class="replaceable"><code>nom</code></em> ADD <em class="replaceable"><code>objet_membre</code></em>
@@ -43,7 +54,11 @@ ALTER EXTENSION <em class="replaceable"><code>nom</code></em> DROP <em class="re
 * |
 [ <em class="replaceable"><code>mode_arg</code></em> ] [ <em class="replaceable"><code>nom_arg</code></em> ] <em class="replaceable"><code>type_arg</code></em> [ , ... ] |
 [ [ <em class="replaceable"><code>mode_arg</code></em> ] [ <em class="replaceable"><code>nom_arg</code></em> ] <em class="replaceable"><code>type_arg</code></em> [ , ... ] ] ORDER BY [ <em class="replaceable"><code>mode_arg</code></em> ] [ <em class="replaceable"><code>nom_arg</code></em> ] <em class="replaceable"><code>type_arg</code></em> [ , ... ]
-  </pre></div><div class="refsect1" id="id-1.9.3.11.5"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.11.5" }
+
+<div class="pgContent"><p>
    <code class="command">ALTER EXTENSION</code> modifie la définition d'une extension. Il
    existe plusieurs variantes :
 
@@ -74,7 +89,11 @@ ALTER EXTENSION <em class="replaceable"><code>nom</code></em> DROP <em class="re
    EXTENSION</code> pour supprimer l'extension. Les options
    <code class="literal">ADD</code> ou <code class="literal">DROP</code> nécessitent en complément
    d'être le propriétaire de l'objet concerné par l'ajout ou la suppression.
-  </p></div><div class="refsect1" id="id-1.9.3.11.6"><h2>Paramètres</h2><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.11.6" }
+
+<div class="pgContent"><p>
    </p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
        Le nom de l'extension concernée.
       </p></dd><dt><span class="term"><em class="replaceable"><code>nouvelle_version</code></em></span></dt><dd><p>
@@ -126,7 +145,11 @@ ALTER EXTENSION <em class="replaceable"><code>nom</code></em> DROP <em class="re
       </p></dd><dt><span class="term"><em class="replaceable"><code>nom_language</code></em></span></dt><dd><p>
        Le nom du langage pour la transformation.
       </p></dd></dl></div><p>
-  </p></div><div class="refsect1" id="id-1.9.3.11.7"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="id-1.9.3.11.7" }
+
+<div class="pgContent"><p>
    Pour mettre à jour l'extension <code class="literal">hstore</code> à la version
    2.0 :
    </p><pre class="programlisting">
@@ -143,7 +166,15 @@ ALTER EXTENSION hstore SET SCHEMA utils;
    <code class="literal">hstore</code> :
    </p><pre class="programlisting">
 ALTER EXTENSION hstore ADD FUNCTION populate_record(anyelement, hstore);
-   </pre></div><div class="refsect1" id="id-1.9.3.11.8"><h2>Compatibilité</h2><p>
+   </pre></div>
+
+## Compatibilité { id="id-1.9.3.11.8" }
+
+<div class="pgContent"><p>
    <code class="command">ALTER EXTENSION</code> est une extension de
    <span class="productname">PostgreSQL</span>.
-  </p></div><div class="refsect1" id="SQL-ALTEREXTENSION-SEE-ALSO"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-createextension.html" title="CREATE EXTENSION"><span class="refentrytitle">CREATE EXTENSION</span></a>, <a class="xref" href="sql-dropextension.html" title="DROP EXTENSION"><span class="refentrytitle">DROP EXTENSION</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="SQL-ALTEREXTENSION-SEE-ALSO" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-createextension.html" title="CREATE EXTENSION"><span class="refentrytitle">CREATE EXTENSION</span></a>, <a class="xref" href="sql-dropextension.html" title="DROP EXTENSION"><span class="refentrytitle">DROP EXTENSION</span></a></span></div>

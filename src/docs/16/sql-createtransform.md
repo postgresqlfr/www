@@ -1,10 +1,25 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>CREATE TRANSFORM</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-createtstemplate.html" title="CREATE TEXT SEARCH TEMPLATE" /><link rel="next" href="sql-createtrigger.html" title="CREATE TRIGGER" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE TRANSFORM</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createtstemplate.html" title="CREATE TEXT SEARCH TEMPLATE">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createtrigger.html" title="CREATE TRIGGER">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE TEXT SEARCH TEMPLATE </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE TRIGGER</td></tr></table></div><div class="refentry" id="SQL-CREATETRANSFORM"><div class="titlepage"></div><a id="id-1.9.3.92.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">CREATE TRANSFORM</span></h2><p>CREATE TRANSFORM — définir une nouvelle transformation</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+---
+title: "CREATE TRANSFORM"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE TRANSFORM</span><div class="supported-versions">Supported Versions: <a href="../18/sql-createtransform.html">18</a> / <a href="../17/sql-createtransform.html">17</a> / <strong>16</strong> / <a href="../15/sql-createtransform.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createtstemplate.html" title="CREATE TEXT SEARCH TEMPLATE">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createtrigger.html" title="CREATE TRIGGER">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE TEXT SEARCH TEMPLATE </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE TRIGGER</td></tr></table></div><a id="SQL-CREATETRANSFORM"></a><div class="titlepage"></div><a id="id-1.9.3.92.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">CREATE TRANSFORM</span>
+
+<div class="pgContent"><p>CREATE TRANSFORM — définir une nouvelle transformation</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">
 CREATE [ OR REPLACE ] TRANSFORM FOR <em class="replaceable"><code>nom_type</code></em> LANGUAGE <em class="replaceable"><code>nom_lang</code></em> (
     FROM SQL WITH FUNCTION <em class="replaceable"><code>nom_fonction_from_sql_</code></em> [ (<em class="replaceable"><code>type_argument</code></em> [, ...]) ],
     TO SQL WITH FUNCTION <em class="replaceable"><code>nom_fonction_to_sql_</code></em> [ (<em class="replaceable"><code>type_argument</code></em> [, ...]) ]
 );
-  </pre></div><div class="refsect1" id="SQL-CREATETRANSFORM-DESCRIPTION"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="SQL-CREATETRANSFORM-DESCRIPTION" }
+
+<div class="pgContent"><p>
    <code class="command">CREATE TRANSFORM</code> définit une nouvelle transformation.
    <code class="command">CREATE OR REPLACE TRANSFORM</code> va soit créer une
    nouvelle transformation, soit en remplacer une déjà existante.
@@ -44,7 +59,11 @@ CREATE [ OR REPLACE ] TRANSFORM FOR <em class="replaceable"><code>nom_type</code
    langage, ainsi qu'être le propriétaire et avoir le droit
    <code class="literal">EXECUTE</code> sur les fonctions from-SQL et to-SQL
    si spécifié.
-  </p></div><div class="refsect1" id="id-1.9.3.92.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom_type</code></em></span></dt><dd><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.92.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom_type</code></em></span></dt><dd><p>
       Le nom du type de données de la transformation.
      </p></dd><dt><span class="term"><em class="replaceable"><code>nom_lang</code></em></span></dt><dd><p>
       Le nom du langage de la transformation.
@@ -71,10 +90,18 @@ CREATE [ OR REPLACE ] TRANSFORM FOR <em class="replaceable"><code>nom_type</code
       langage.
       Si aucune liste n'est spécifiée en argument, le nom de la fonction doit
       être unique dans son schéma.
-     </p></dd></dl></div></div><div class="refsect1" id="SQL-CREATETRANSFORM-NOTES"><h2>Notes</h2><p>
+     </p></dd></dl></div></div>
+
+## Notes { id="SQL-CREATETRANSFORM-NOTES" }
+
+<div class="pgContent"><p>
    Utiliser <a class="link" href="sql-droptransform.html" title="DROP TRANSFORM"><code class="command">DROP TRANSFORM</code></a>
    pour supprimer des transformations.
-  </p></div><div class="refsect1" id="SQL-CREATETRANSFORM-EXAMPLES"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="SQL-CREATETRANSFORM-EXAMPLES" }
+
+<div class="pgContent"><p>
    Pour créer une transformation pour le type <code class="type">hstore</code> et le
    langage <code class="literal">plpython3u</code>, il faut d'abord définir le type
    et le langage :
@@ -105,16 +132,24 @@ CREATE TRANSFORM FOR hstore LANGUAGE plpython3u (
    La section <code class="filename">contrib</code> contient un certain nombre
    d'extensions fournissant des transformations, qui peuvent être
    utilisés comme des exemples concrets.
-  </p></div><div class="refsect1" id="SQL-CREATETRANSFORM-COMPAT"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="SQL-CREATETRANSFORM-COMPAT" }
+
+<div class="pgContent"><p>
    Cette forme de <code class="command">CREATE TRANSFORM</code> est une extension
    <span class="productname">PostgreSQL</span>. Il existe une commande
    <code class="command">CREATE TRANSFORM</code> dans le standard <acronym class="acronym">SQL</acronym>,
    mais elle est utilisée pour adapter les types de données
    aux langages clients. Cette utilisation n'est pas supportée par
    <span class="productname">PostgreSQL</span>.
-  </p></div><div class="refsect1" id="SQL-CREATETRANSFORM-SEEALSO"><h2>Voir aussi</h2><p>
+  </p></div>
+
+## Voir aussi { id="SQL-CREATETRANSFORM-SEEALSO" }
+
+<div class="pgContent"><p>
    <a class="xref" href="sql-createfunction.html" title="CREATE FUNCTION"><span class="refentrytitle">CREATE FUNCTION</span></a>,
    <a class="xref" href="sql-createlanguage.html" title="CREATE LANGUAGE"><span class="refentrytitle">CREATE LANGUAGE</span></a>,
    <a class="xref" href="sql-createtype.html" title="CREATE TYPE"><span class="refentrytitle">CREATE TYPE</span></a>,
    <a class="xref" href="sql-droptransform.html" title="DROP TRANSFORM"><span class="refentrytitle">DROP TRANSFORM</span></a>
-  </p></div></div></div></body></html>
+  </p></div>

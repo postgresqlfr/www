@@ -1,9 +1,20 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>34.3. Fonctions d'exécution de commandes</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="libpq-status.html" title="34.2. Fonctions de statut de connexion" /><link rel="next" href="libpq-async.html" title="34.4. Traitement des commandes asynchrones" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="libpq.html"><span class="application">libpq</span>  --  Bibliothèque C</a></span> » <span class="breadcrumb-node">Fonctions d'exécution de commandes</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="libpq-status.html" title="34.2. Fonctions de statut de connexion">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="libpq.html" title="Chapitre 34. libpq  --  Bibliothèque C">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="libpq-async.html" title="34.4. Traitement des commandes asynchrones">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">34.2. Fonctions de statut de connexion </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 34.4. Traitement des commandes asynchrones</td></tr></table></div><div class="sect1" id="LIBPQ-EXEC"><div class="titlepage"><div><div><h2 class="title" style="clear: both">34.3. Fonctions d'exécution de commandes <a href="#LIBPQ-EXEC" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="libpq-exec.html#LIBPQ-EXEC-MAIN">34.3.1. Fonctions principales</a></span></dt><dt><span class="sect2"><a href="libpq-exec.html#LIBPQ-EXEC-SELECT-INFO">34.3.2. Récupérer l'information dans le résultat des requêtes</a></span></dt><dt><span class="sect2"><a href="libpq-exec.html#LIBPQ-EXEC-NONSELECT">34.3.3. Récupérer d'autres informations de résultats</a></span></dt><dt><span class="sect2"><a href="libpq-exec.html#LIBPQ-EXEC-ESCAPE-STRING">34.3.4. Échapper les chaînes dans les commandes SQL</a></span></dt></dl></div><p>
+---
+title: "34.3. Fonctions d'exécution de commandes"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="libpq.html"><span class="application">libpq</span>  --  Bibliothèque C</a></span> » <span class="breadcrumb-node">Fonctions d'exécution de commandes</span><div class="supported-versions">Supported Versions: <a href="../18/libpq-exec.html">18</a> / <a href="../17/libpq-exec.html">17</a> / <strong>16</strong> / <a href="../15/libpq-exec.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="libpq-status.html" title="34.2. Fonctions de statut de connexion">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="libpq.html" title="Chapitre 34. libpq  --  Bibliothèque C">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="libpq-async.html" title="34.4. Traitement des commandes asynchrones">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">34.2. Fonctions de statut de connexion </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 34.4. Traitement des commandes asynchrones</td></tr></table></div></div>
+
+## 34\.3\. Fonctions d'exécution de commandes { id="LIBPQ-EXEC" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="libpq-exec.html#LIBPQ-EXEC-MAIN">34.3.1. Fonctions principales</a></span></dt><dt><span class="sect2"><a href="libpq-exec.html#LIBPQ-EXEC-SELECT-INFO">34.3.2. Récupérer l'information dans le résultat des requêtes</a></span></dt><dt><span class="sect2"><a href="libpq-exec.html#LIBPQ-EXEC-NONSELECT">34.3.3. Récupérer d'autres informations de résultats</a></span></dt><dt><span class="sect2"><a href="libpq-exec.html#LIBPQ-EXEC-ESCAPE-STRING">34.3.4. Échapper les chaînes dans les commandes SQL</a></span></dt></dl></div><p>
    Une fois la connexion au serveur de la base de données établie avec
    succès, les fonctions décrites ici sont utilisées pour exécuter les requêtes
    SQL et les commandes.
-  </p><div class="sect2" id="LIBPQ-EXEC-MAIN"><div class="titlepage"><div><div><h3 class="title">34.3.1. Fonctions principales <a href="#LIBPQ-EXEC-MAIN" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 34\.3\.1\. Fonctions principales { id="LIBPQ-EXEC-MAIN" }
+
+<div class="pgContent"><p>
     </p><div class="variablelist"><dl class="variablelist"><dt id="LIBPQ-PQEXEC"><span class="term"><code class="function">PQexec</code><a id="id-1.7.3.10.3.2.1.1.1.2" class="indexterm"></a></span> <a href="#LIBPQ-PQEXEC" class="id_link">#</a></dt><dd><p>
         Soumet une commande au serveur et attend le résultat.
         </p><pre class="synopsis">PGresult *PQexec(PGconn *conn, const char *command);
@@ -508,7 +519,11 @@ char *PQresultVerboseErrorMessage(const PGresult *res,
         <a class="xref" href="libpq-exec.html#LIBPQ-PQCLEAR"><code class="function">PQclear</code></a>. En cas d'oubli, le résultat sera une
         fuite de mémoire dans votre application.
        </p></dd></dl></div><p>
-   </p></div><div class="sect2" id="LIBPQ-EXEC-SELECT-INFO"><div class="titlepage"><div><div><h3 class="title">34.3.2. Récupérer l'information dans le résultat des requêtes <a href="#LIBPQ-EXEC-SELECT-INFO" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 34\.3\.2\. Récupérer l'information dans le résultat des requêtes { id="LIBPQ-EXEC-SELECT-INFO" }
+
+<div class="pgContent"><p>
     Ces fonctions sont utilisées pour extraire des informations provenant d'un objet
     <code class="structname">PGresult</code> représentant un résultat valide pour une
     requête (statut <code class="literal">PGRES_TUPLES_OK</code> ou
@@ -759,7 +774,11 @@ char *PQresultVerboseErrorMessage(const PGresult *res,
        Cette fonction était auparavant utilisée par <span class="application">psql</span>
        pour afficher les résultats des requêtes mais ce n'est plus le cas. Notez
        qu'elle assume que les données sont dans un format textuel.
-      </p></dd></dl></div></div><div class="sect2" id="LIBPQ-EXEC-NONSELECT"><div class="titlepage"><div><div><h3 class="title">34.3.3. Récupérer d'autres informations de résultats <a href="#LIBPQ-EXEC-NONSELECT" class="id_link">#</a></h3></div></div></div><p>
+      </p></dd></dl></div></div>
+
+### 34\.3\.3\. Récupérer d'autres informations de résultats { id="LIBPQ-EXEC-NONSELECT" }
+
+<div class="pgContent"><p>
     Ces fonctions sont utilisées pour extraire d'autres informations des objets
     <code class="structname">PGresult</code>.
    </p><div class="variablelist"><dl class="variablelist"><dt id="LIBPQ-PQCMDSTATUS"><span class="term"><code class="function">PQcmdStatus</code><a id="id-1.7.3.10.5.3.1.1.2" class="indexterm"></a></span> <a href="#LIBPQ-PQCMDSTATUS" class="id_link">#</a></dt><dd><p>
@@ -812,7 +831,11 @@ char *PQresultVerboseErrorMessage(const PGresult *res,
        la valeur de l'OID.
        </p><pre class="synopsis">char * PQoidStatus(const PGresult *res);
        </pre><p>
-      </p></dd></dl></div></div><div class="sect2" id="LIBPQ-EXEC-ESCAPE-STRING"><div class="titlepage"><div><div><h3 class="title">34.3.4. Échapper les chaînes dans les commandes SQL <a href="#LIBPQ-EXEC-ESCAPE-STRING" class="id_link">#</a></h3></div></div></div><a id="id-1.7.3.10.6.2" class="indexterm"></a><div class="variablelist"><dl class="variablelist"><dt id="LIBPQ-PQESCAPELITERAL"><span class="term">
+      </p></dd></dl></div></div>
+
+### 34\.3\.4\. Échapper les chaînes dans les commandes SQL { id="LIBPQ-EXEC-ESCAPE-STRING" }
+
+<div class="pgContent"><a id="id-1.7.3.10.6.2" class="indexterm"></a><div class="variablelist"><dl class="variablelist"><dt id="LIBPQ-PQESCAPELITERAL"><span class="term">
       <code class="function">PQescapeLiteral</code>
       <a id="id-1.7.3.10.6.3.1.1.2" class="indexterm"></a>
      </span> <a href="#LIBPQ-PQESCAPELITERAL" class="id_link">#</a></dt><dd><p>
@@ -1103,4 +1126,4 @@ char *PQresultVerboseErrorMessage(const PGresult *res,
        par <a class="xref" href="libpq-exec.html#LIBPQ-PQGETVALUE"><code class="function">PQgetvalue</code></a>. Cela veut dire, notamment,
        qu'il n'y a pas besoin de réfléchir à la mise entre
        guillemets de la chaîne, et donc pas besoin d'un paramètre <code class="structname">PGconn</code>.
-      </p></dd></dl></div></div></div></div></body></html>
+      </p></dd></dl></div></div>

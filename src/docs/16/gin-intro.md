@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>70.1. Introduction</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="gin.html" title="Chapitre 70. Index GIN" /><link rel="next" href="gin-builtin-opclasses.html" title="70.2. Classes d'opérateur natives" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="gin.html">Index GIN</a></span> » <span class="breadcrumb-node">Introduction</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="gin.html" title="Chapitre 70. Index GIN">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="gin.html" title="Chapitre 70. Index GIN">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="gin-builtin-opclasses.html" title="70.2. Classes d'opérateur natives">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 70. Index GIN </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 70.2. Classes d'opérateur natives</td></tr></table></div><div class="sect1" id="GIN-INTRO"><div class="titlepage"><div><div><h2 class="title" style="clear: both">70.1. Introduction <a href="#GIN-INTRO" class="id_link">#</a></h2></div></div></div><p>
+---
+title: "70.1. Introduction"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="gin.html">Index GIN</a></span> » <span class="breadcrumb-node">Introduction</span><div class="supported-versions">Supported Versions: <strong>16</strong> / <a href="../15/gin-intro.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="gin.html" title="Chapitre 70. Index GIN">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="gin.html" title="Chapitre 70. Index GIN">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="gin-builtin-opclasses.html" title="70.2. Classes d'opérateur natives">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 70. Index GIN </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 70.2. Classes d'opérateur natives</td></tr></table></div></div>
+
+## 70\.1\. Introduction { id="GIN-INTRO" }
+
+<div class="pgContent"><p>
    <acronym class="acronym">GIN</acronym> est l'acronyme de <span class="foreignphrase"><em class="foreignphrase">Generalized
    Inverted Index</em></span> (ou index générique inversé).
    <acronym class="acronym">GIN</acronym> est prévu pour traiter les cas où les éléments à
@@ -43,4 +50,4 @@
    <span class="productname">PostgreSQL</span> est principalement l'œuvre de Teodor
    Sigaev et Oleg Bartunov. Plus d'informations sur <acronym class="acronym">GIN</acronym>
    sont disponibles sur leur <a class="ulink" href="http://www.sai.msu.su/~megera/wiki/Gin" target="_top">site web</a>.
-  </p></div></div></body></html>
+  </p></div>

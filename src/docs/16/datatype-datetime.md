@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>8.5. Types date/heure</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="datatype-binary.html" title="8.4. Types de données binaires" /><link rel="next" href="datatype-boolean.html" title="8.6. Type booléen" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="datatype.html">Types de données</a></span> » <span class="breadcrumb-node">Types date/heure</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="datatype-binary.html" title="8.4. Types de données binaires">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="datatype.html" title="Chapitre 8. Types de données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="datatype-boolean.html" title="8.6. Type booléen">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">8.4. Types de données binaires </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 8.6. Type booléen</td></tr></table></div><div class="sect1" id="DATATYPE-DATETIME"><div class="titlepage"><div><div><h2 class="title" style="clear: both">8.5. Types date/heure <a href="#DATATYPE-DATETIME" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="datatype-datetime.html#DATATYPE-DATETIME-INPUT">8.5.1. Saisie des dates et heures</a></span></dt><dt><span class="sect2"><a href="datatype-datetime.html#DATATYPE-DATETIME-OUTPUT">8.5.2. Affichage des dates et heures</a></span></dt><dt><span class="sect2"><a href="datatype-datetime.html#DATATYPE-TIMEZONES">8.5.3. Fuseaux horaires</a></span></dt><dt><span class="sect2"><a href="datatype-datetime.html#DATATYPE-INTERVAL-INPUT">8.5.4. Saisie d'intervalle</a></span></dt><dt><span class="sect2"><a href="datatype-datetime.html#DATATYPE-INTERVAL-OUTPUT">8.5.5. Affichage d'intervalles</a></span></dt></dl></div><a id="id-1.5.7.13.2" class="indexterm"></a><a id="id-1.5.7.13.3" class="indexterm"></a><a id="id-1.5.7.13.4" class="indexterm"></a><a id="id-1.5.7.13.5" class="indexterm"></a><a id="id-1.5.7.13.6" class="indexterm"></a><a id="id-1.5.7.13.7" class="indexterm"></a><a id="id-1.5.7.13.8" class="indexterm"></a><a id="id-1.5.7.13.9" class="indexterm"></a><a id="id-1.5.7.13.10" class="indexterm"></a><a id="id-1.5.7.13.11" class="indexterm"></a><p>
+---
+title: "8.5. Types date/heure"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="datatype.html">Types de données</a></span> » <span class="breadcrumb-node">Types date/heure</span><div class="supported-versions">Supported Versions: <a href="../18/datatype-datetime.html">18</a> / <a href="../17/datatype-datetime.html">17</a> / <strong>16</strong> / <a href="../15/datatype-datetime.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="datatype-binary.html" title="8.4. Types de données binaires">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="datatype.html" title="Chapitre 8. Types de données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="datatype-boolean.html" title="8.6. Type booléen">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">8.4. Types de données binaires </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 8.6. Type booléen</td></tr></table></div></div>
+
+## 8\.5\. Types date/heure { id="DATATYPE-DATETIME" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="datatype-datetime.html#DATATYPE-DATETIME-INPUT">8.5.1. Saisie des dates et heures</a></span></dt><dt><span class="sect2"><a href="datatype-datetime.html#DATATYPE-DATETIME-OUTPUT">8.5.2. Affichage des dates et heures</a></span></dt><dt><span class="sect2"><a href="datatype-datetime.html#DATATYPE-TIMEZONES">8.5.3. Fuseaux horaires</a></span></dt><dt><span class="sect2"><a href="datatype-datetime.html#DATATYPE-INTERVAL-INPUT">8.5.4. Saisie d'intervalle</a></span></dt><dt><span class="sect2"><a href="datatype-datetime.html#DATATYPE-INTERVAL-OUTPUT">8.5.5. Affichage d'intervalles</a></span></dt></dl></div><a id="id-1.5.7.13.2" class="indexterm"></a><a id="id-1.5.7.13.3" class="indexterm"></a><a id="id-1.5.7.13.4" class="indexterm"></a><a id="id-1.5.7.13.5" class="indexterm"></a><a id="id-1.5.7.13.6" class="indexterm"></a><a id="id-1.5.7.13.7" class="indexterm"></a><a id="id-1.5.7.13.8" class="indexterm"></a><a id="id-1.5.7.13.9" class="indexterm"></a><a id="id-1.5.7.13.10" class="indexterm"></a><a id="id-1.5.7.13.11" class="indexterm"></a><p>
    <span class="productname">PostgreSQL</span> supporte l'ensemble des types date
    et heure du <acronym class="acronym">SQL</acronym>. Ces types sont présentés dans le <a class="xref" href="datatype-datetime.html#DATATYPE-DATETIME-TABLE" title="Tableau 8.9. Types date et heure">Tableau 8.9</a>. Les opérations disponibles sur ces
    types de données sont décrites dans la <a class="xref" href="functions-datetime.html" title="9.9. Fonctions et opérateurs pour date/heure">Section 9.9</a>.
@@ -48,7 +55,11 @@
    <code class="type">time</code>, <code class="type">timestamp without time zone</code> et
    <code class="type">timestamp with time zone</code> devrait permettre de résoudre
    toutes les fonctionnalités de date et heure nécessaires à une application.
-  </p><div class="sect2" id="DATATYPE-DATETIME-INPUT"><div class="titlepage"><div><div><h3 class="title">8.5.1. Saisie des dates et heures <a href="#DATATYPE-DATETIME-INPUT" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 8\.5\.1\. Saisie des dates et heures { id="DATATYPE-DATETIME-INPUT" }
+
+<div class="pgContent"><p>
     La saisie de dates et heures peut se faire dans la plupart des formats
     raisonnables, dont ISO8601, tout format compatible avec
     <acronym class="acronym">SQL</acronym>, le format <span class="productname">POSTGRES</span>
@@ -79,7 +90,11 @@
      Si aucune précision
      n'est indiquée dans une déclaration de constante, celle de la valeur
      littérale est utilisée (mais pas plus de 6 chiffres).
-    </p><div class="sect3" id="DATATYPE-DATETIME-INPUT-DATES"><div class="titlepage"><div><div><h4 class="title">8.5.1.1. Dates <a href="#DATATYPE-DATETIME-INPUT-DATES" class="id_link">#</a></h4></div></div></div><a id="id-1.5.7.13.18.5.2" class="indexterm"></a><p>
+    </p></div>
+
+#### 8\.5\.1\.1\. Dates { id="DATATYPE-DATETIME-INPUT-DATES" }
+
+<div class="pgContent"><a id="id-1.5.7.13.18.5.2" class="indexterm"></a><p>
      Le <a class="xref" href="datatype-datetime.html#DATATYPE-DATETIME-DATE-TABLE" title="Tableau 8.10. Saisie de date">Tableau 8.10</a> regroupe les formats
      de date possibles pour la saisie de valeurs de type <code class="type">date</code>.
     </p><div class="table" id="DATATYPE-DATETIME-DATE-TABLE"><p class="title"><strong>Tableau 8.10. Saisie de date</strong></p><div class="table-contents"><table class="table" summary="Saisie de date" border="1"><colgroup><col /><col /></colgroup><thead><tr><th>Exemple</th><th>Description</th></tr></thead><tbody><tr><td>1999-01-08</td><td>ISO-8601 ; 8 janvier, quel que soit le mode
@@ -89,7 +104,11 @@
           rejeté dans les autres modes</td></tr><tr><td>01/02/03</td><td>2 janvier 2003 en mode <code class="literal">MDY</code> ;
           1er février 2003 en mode <code class="literal">DMY</code> ;
           3 février 2001 en mode <code class="literal">YMD</code>
-         </td></tr><tr><td>1999-Jan-08</td><td>8 janvier dans tous les modes</td></tr><tr><td>Jan-08-1999</td><td>8 janvier dans tous les modes</td></tr><tr><td>08-Jan-1999</td><td>8 janvier dans tous les modes</td></tr><tr><td>99-Jan-08</td><td>8 janvier en mode <code class="literal">YMD</code>, erreur sinon</td></tr><tr><td>08-Jan-99</td><td>8 janvier, sauf en mode <code class="literal">YMD</code> : erreur</td></tr><tr><td>Jan-08-99</td><td>8 janvier, sauf en mode <code class="literal">YMD</code> : erreur</td></tr><tr><td>19990108</td><td>ISO-8601 ; 8 janvier 1999 dans tous les modes</td></tr><tr><td>990108</td><td>ISO-8601 ; 8 janvier 1999 dans tous les modes</td></tr><tr><td>1999.008</td><td>Année et jour de l'année</td></tr><tr><td>J2451187</td><td>Date du calendrier Julien</td></tr><tr><td>January 8, 99 BC</td><td>Année 99 avant Jésus Christ</td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect3" id="DATATYPE-DATETIME-INPUT-TIMES"><div class="titlepage"><div><div><h4 class="title">8.5.1.2. Heures <a href="#DATATYPE-DATETIME-INPUT-TIMES" class="id_link">#</a></h4></div></div></div><a id="id-1.5.7.13.18.6.2" class="indexterm"></a><a id="id-1.5.7.13.18.6.3" class="indexterm"></a><a id="id-1.5.7.13.18.6.4" class="indexterm"></a><p>
+         </td></tr><tr><td>1999-Jan-08</td><td>8 janvier dans tous les modes</td></tr><tr><td>Jan-08-1999</td><td>8 janvier dans tous les modes</td></tr><tr><td>08-Jan-1999</td><td>8 janvier dans tous les modes</td></tr><tr><td>99-Jan-08</td><td>8 janvier en mode <code class="literal">YMD</code>, erreur sinon</td></tr><tr><td>08-Jan-99</td><td>8 janvier, sauf en mode <code class="literal">YMD</code> : erreur</td></tr><tr><td>Jan-08-99</td><td>8 janvier, sauf en mode <code class="literal">YMD</code> : erreur</td></tr><tr><td>19990108</td><td>ISO-8601 ; 8 janvier 1999 dans tous les modes</td></tr><tr><td>990108</td><td>ISO-8601 ; 8 janvier 1999 dans tous les modes</td></tr><tr><td>1999.008</td><td>Année et jour de l'année</td></tr><tr><td>J2451187</td><td>Date du calendrier Julien</td></tr><tr><td>January 8, 99 BC</td><td>Année 99 avant Jésus Christ</td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+#### 8\.5\.1\.2\. Heures { id="DATATYPE-DATETIME-INPUT-TIMES" }
+
+<div class="pgContent"><a id="id-1.5.7.13.18.6.2" class="indexterm"></a><a id="id-1.5.7.13.18.6.3" class="indexterm"></a><a id="id-1.5.7.13.18.6.4" class="indexterm"></a><p>
       Les types <span class="quote">« <span class="quote">heure du jour</span> »</span> sont
       <code class="type">time [ (<em class="replaceable"><code>p</code></em>) ] without time zone</code> et
       <code class="type">time [ (<em class="replaceable"><code>p</code></em>) ] with time zone</code>.
@@ -111,7 +130,11 @@
      </p><div class="table" id="DATATYPE-DATETIME-TIME-TABLE"><p class="title"><strong>Tableau 8.11. Saisie d'heure</strong></p><div class="table-contents"><table class="table" summary="Saisie d'heure" border="1"><colgroup><col /><col /></colgroup><thead><tr><th>Exemple</th><th>Description</th></tr></thead><tbody><tr><td><code class="literal">04:05:06.789</code></td><td>ISO 8601</td></tr><tr><td><code class="literal">04:05:06</code></td><td>ISO 8601</td></tr><tr><td><code class="literal">04:05</code></td><td>ISO 8601</td></tr><tr><td><code class="literal">040506</code></td><td>ISO 8601</td></tr><tr><td><code class="literal">04:05 AM</code></td><td>Identique à 04:05 ; AM n'affecte pas la valeur</td></tr><tr><td><code class="literal">04:05 PM</code></td><td>Identique à 16:05 ; l'heure doit être &lt;= 12</td></tr><tr><td><code class="literal">04:05:06.789-8</code></td><td>ISO 8601, avec le décalage UTC comme fuseau horaire</td></tr><tr><td><code class="literal">04:05:06-08:00</code></td><td>ISO 8601, avec le décalage UTC comme fuseau horaire</td></tr><tr><td><code class="literal">04:05-08:00</code></td><td>ISO 8601, avec le décalage UTC comme fuseau horaire</td></tr><tr><td><code class="literal">040506+0730</code></td><td>ISO 8601, avec le décalage UTC avec un fuseau horaire en heure fractionnée</td></tr><tr><td><code class="literal">040506+07:30:00</code></td><td>décalage UTC exprimé en secondes (non autorisé dans ISO 8601)</td></tr><tr><td><code class="literal">040506-08</code></td><td>ISO 8601</td></tr><tr><td><code class="literal">04:05:06 PST</code></td><td>fuseau horaire abrégé</td></tr><tr><td><code class="literal">2003-04-12 04:05:06 America/New_York</code></td><td>fuseau horaire en nom complet</td></tr></tbody></table></div></div><br class="table-break" /><div class="table" id="DATATYPE-TIMEZONE-TABLE"><p class="title"><strong>Tableau 8.12. Saisie des fuseaux horaires</strong></p><div class="table-contents"><table class="table" summary="Saisie des fuseaux horaires" border="1"><colgroup><col /><col /></colgroup><thead><tr><th>Exemple</th><th>Description</th></tr></thead><tbody><tr><td>PST</td><td>Abréviation pour l'heure standard du Pacifique (Pacific Standard Time)</td></tr><tr><td><code class="literal">America/New_York</code></td><td>Nom complet du fuseau horaire</td></tr><tr><td><code class="literal">PST8PDT</code></td><td>Nommage POSIX du fuseau horaire</td></tr><tr><td><code class="literal">-8:00:00</code></td><td>Décalage UTC pour la zone PST</td></tr><tr><td>-8:00</td><td>Décalage ISO-8601 pour la zone PST (format étendu ISO 8601)</td></tr><tr><td>-800</td><td>Décalage ISO-8601 pour la zone PST (format basique ISO 8601)</td></tr><tr><td>-8</td><td>Décalage ISO-8601 pour la zone PST (format basique ISO 8601)</td></tr><tr><td><code class="literal">zulu</code></td><td>Abréviation militaire de GMT</td></tr><tr><td><code class="literal">z</code></td><td>Version courte de <code class="literal">zulu</code> (aussi dans ISO 8601)</td></tr></tbody></table></div></div><br class="table-break" /><p>
        La <a class="xref" href="datatype-datetime.html#DATATYPE-TIMEZONES" title="8.5.3. Fuseaux horaires">Section 8.5.3</a> apporte des précisions quant à
        la façon d'indiquer les fuseaux horaires.
-      </p></div><div class="sect3" id="DATATYPE-DATETIME-INPUT-TIME-STAMPS"><div class="titlepage"><div><div><h4 class="title">8.5.1.3. Horodatage <a href="#DATATYPE-DATETIME-INPUT-TIME-STAMPS" class="id_link">#</a></h4></div></div></div><a id="id-1.5.7.13.18.7.2" class="indexterm"></a><a id="id-1.5.7.13.18.7.3" class="indexterm"></a><a id="id-1.5.7.13.18.7.4" class="indexterm"></a><a id="id-1.5.7.13.18.7.5" class="indexterm"></a><a id="id-1.5.7.13.18.7.6" class="indexterm"></a><p>
+      </p></div>
+
+#### 8\.5\.1\.3\. Horodatage { id="DATATYPE-DATETIME-INPUT-TIME-STAMPS" }
+
+<div class="pgContent"><a id="id-1.5.7.13.18.7.2" class="indexterm"></a><a id="id-1.5.7.13.18.7.3" class="indexterm"></a><a id="id-1.5.7.13.18.7.4" class="indexterm"></a><a id="id-1.5.7.13.18.7.5" class="indexterm"></a><a id="id-1.5.7.13.18.7.6" class="indexterm"></a><p>
      Les saisies valides sont constituées de la concaténation
      d'une date et d'une heure, éventuellement suivie d'un fuseau horaire et d'un
      qualificatif <code class="literal">AD</code> (après Jésus Christ) ou
@@ -183,7 +206,11 @@
       que la valeur <code class="type">timestamp without time zone</code> utilise
       le fuseau horaire <code class="varname">timezone</code>. Un fuseau différent
       peut être choisi en utilisant <code class="literal">AT TIME ZONE</code>.
-     </p></div><div class="sect3" id="DATATYPE-DATETIME-SPECIAL-VALUES"><div class="titlepage"><div><div><h4 class="title">8.5.1.4. Valeurs spéciales <a href="#DATATYPE-DATETIME-SPECIAL-VALUES" class="id_link">#</a></h4></div></div></div><a id="id-1.5.7.13.18.8.2" class="indexterm"></a><a id="id-1.5.7.13.18.8.3" class="indexterm"></a><p>
+     </p></div>
+
+#### 8\.5\.1\.4\. Valeurs spéciales { id="DATATYPE-DATETIME-SPECIAL-VALUES" }
+
+<div class="pgContent"><a id="id-1.5.7.13.18.8.2" class="indexterm"></a><a id="id-1.5.7.13.18.8.3" class="indexterm"></a><p>
       <span class="productname">PostgreSQL</span> supporte plusieurs
       valeurs de dates spéciales, dans un souci de simplification. Ces valeurs
       sont présentées dans le
@@ -218,7 +245,11 @@
         tels contextes, utilisez plutôt une des fonctions SQL. Par exemple,
         <code class="literal">CURRENT_DATE + 1</code> est plus sûr que
         <code class="literal">'tomorrow'::date</code>.
-       </p></div></div></div><div class="sect2" id="DATATYPE-DATETIME-OUTPUT"><div class="titlepage"><div><div><h3 class="title">8.5.2. Affichage des dates et heures <a href="#DATATYPE-DATETIME-OUTPUT" class="id_link">#</a></h3></div></div></div><a id="id-1.5.7.13.19.2" class="indexterm"></a><a id="id-1.5.7.13.19.3" class="indexterm"></a><p>
+       </p></div></div>
+
+### 8\.5\.2\. Affichage des dates et heures { id="DATATYPE-DATETIME-OUTPUT" }
+
+<div class="pgContent"><a id="id-1.5.7.13.19.2" class="indexterm"></a><a id="id-1.5.7.13.19.3" class="indexterm"></a><p>
      Le format de sortie des types date/heure peut être positionné à l'un des
      quatre formats de date suivants : ISO 8601, <acronym class="acronym">SQL</acronym>
      (Ingres), traditionnel <span class="productname">POSTGRES</span> (date au format
@@ -273,7 +304,11 @@
     </p><p>
      La fonction de formatage <code class="function">to_char</code> (voir <a class="xref" href="functions-formatting.html" title="9.8. Fonctions de formatage de type de données">Section 9.8</a>) permet de formater les affichages
      de date/heure de manière plus flexible.
-    </p></div><div class="sect2" id="DATATYPE-TIMEZONES"><div class="titlepage"><div><div><h3 class="title">8.5.3. Fuseaux horaires <a href="#DATATYPE-TIMEZONES" class="id_link">#</a></h3></div></div></div><a id="id-1.5.7.13.20.2" class="indexterm"></a><p>
+    </p></div>
+
+### 8\.5\.3\. Fuseaux horaires { id="DATATYPE-TIMEZONES" }
+
+<div class="pgContent"><a id="id-1.5.7.13.20.2" class="indexterm"></a><p>
      Les fuseaux horaires et les conventions liées sont influencés
      par des décisions politiques, pas uniquement par la géométrie de la Terre.
      Les fuseaux horaires se sont quelque peu standardisés au cours du
@@ -396,7 +431,11 @@
         <span class="application">libpq</span> pour envoyer une commande
         <code class="command">SET TIME ZONE</code> au serveur lors de la connexion.
        </p></li></ul></div><p>
-    </p></div><div class="sect2" id="DATATYPE-INTERVAL-INPUT"><div class="titlepage"><div><div><h3 class="title">8.5.4. Saisie d'intervalle <a href="#DATATYPE-INTERVAL-INPUT" class="id_link">#</a></h3></div></div></div><a id="id-1.5.7.13.21.2" class="indexterm"></a><p>
+    </p></div>
+
+### 8\.5\.4\. Saisie d'intervalle { id="DATATYPE-INTERVAL-INPUT" }
+
+<div class="pgContent"><a id="id-1.5.7.13.21.2" class="indexterm"></a><p>
       Les valeurs de type <code class="type">interval</code> peuvent être saisies en utilisant
       la syntaxe verbeuse suivante :
 
@@ -519,7 +558,11 @@ SELECT '2 years 15 months 100 weeks 99 hours 123456789 milliseconds'::interval;
     </p><p>
      <a class="xref" href="datatype-datetime.html#DATATYPE-INTERVAL-INPUT-EXAMPLES" title="Tableau 8.17. Saisie d'intervalle">Tableau 8.17</a> présente des exemples de saisies
      d'<code class="type">interval</code> valides.
-    </p><div class="table" id="DATATYPE-INTERVAL-INPUT-EXAMPLES"><p class="title"><strong>Tableau 8.17. Saisie d'intervalle</strong></p><div class="table-contents"><table class="table" summary="Saisie d'intervalle" border="1"><colgroup><col /><col /></colgroup><thead><tr><th>Exemple</th><th>Description</th></tr></thead><tbody><tr><td><code class="literal">1-2</code></td><td>Format SQL standard : 1 an 2 mois</td></tr><tr><td><code class="literal">3 4:05:06</code></td><td>Format SQL standard : 3 jours 4 heures 5 minutes 6 secondes</td></tr><tr><td><code class="literal">1 year 2 months 3 days 4 hours 5 minutes 6 seconds</code></td><td>Format PostgreSQL traditionnel : 1 an 2 mois 3 jours 4 heures 5 minutes 6 secondes</td></tr><tr><td><code class="literal">P1Y2M3DT4H5M6S</code></td><td><span class="quote">« <span class="quote">format avec désignateurs</span> »</span> ISO 8601 : signification identique à ci-dessus</td></tr><tr><td><code class="literal">P0001-02-03T04:05:06</code></td><td><span class="quote">« <span class="quote">format alternatif</span> »</span> ISO 8601 : signification identique à ci-dessus</td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="DATATYPE-INTERVAL-OUTPUT"><div class="titlepage"><div><div><h3 class="title">8.5.5. Affichage d'intervalles <a href="#DATATYPE-INTERVAL-OUTPUT" class="id_link">#</a></h3></div></div></div><a id="id-1.5.7.13.22.2" class="indexterm"></a><p>
+    </p><div class="table" id="DATATYPE-INTERVAL-INPUT-EXAMPLES"><p class="title"><strong>Tableau 8.17. Saisie d'intervalle</strong></p><div class="table-contents"><table class="table" summary="Saisie d'intervalle" border="1"><colgroup><col /><col /></colgroup><thead><tr><th>Exemple</th><th>Description</th></tr></thead><tbody><tr><td><code class="literal">1-2</code></td><td>Format SQL standard : 1 an 2 mois</td></tr><tr><td><code class="literal">3 4:05:06</code></td><td>Format SQL standard : 3 jours 4 heures 5 minutes 6 secondes</td></tr><tr><td><code class="literal">1 year 2 months 3 days 4 hours 5 minutes 6 seconds</code></td><td>Format PostgreSQL traditionnel : 1 an 2 mois 3 jours 4 heures 5 minutes 6 secondes</td></tr><tr><td><code class="literal">P1Y2M3DT4H5M6S</code></td><td><span class="quote">« <span class="quote">format avec désignateurs</span> »</span> ISO 8601 : signification identique à ci-dessus</td></tr><tr><td><code class="literal">P0001-02-03T04:05:06</code></td><td><span class="quote">« <span class="quote">format alternatif</span> »</span> ISO 8601 : signification identique à ci-dessus</td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### 8\.5\.5\. Affichage d'intervalles { id="DATATYPE-INTERVAL-OUTPUT" }
+
+<div class="pgContent"><a id="id-1.5.7.13.22.2" class="indexterm"></a><p>
      Comme indiqué précédemment, <span class="productname">PostgreSQL</span>
      enregistre les valeurs de type <code class="type">interval</code> sous le forme de mois,
      jours et microsecondes. En sortie, le champ <code class="literal">months</code> est
@@ -562,4 +605,4 @@ SELECT '2 years 15 months 100 weeks 99 hours 123456789 milliseconds'::interval;
     </p><p>
      La sortie du style <code class="literal">iso_8601</code> correspond au <span class="quote">« <span class="quote">format
       avec  designateurs</span> »</span> décrit dans la section 4.4.3.2 du standard ISO 8601.
-    </p><div class="table" id="INTERVAL-STYLE-OUTPUT-TABLE"><p class="title"><strong>Tableau 8.18. Exemples de styles d'affichage d'intervalles</strong></p><div class="table-contents"><table class="table" summary="Exemples de styles d'affichage d'intervalles" border="1"><colgroup><col /><col /><col /><col /></colgroup><thead><tr><th>Spécification de style</th><th>Intervalle année-mois</th><th>Intervalle date-temps</th><th>Interval Mixte</th></tr></thead><tbody><tr><td><code class="literal">sql_standard</code></td><td>1-2</td><td>3 4:05:06</td><td>-1-2 +3 -4:05:06</td></tr><tr><td><code class="literal">postgres</code></td><td>1 year 2 mons</td><td>3 days 04:05:06</td><td>-1 year -2 mons +3 days -04:05:06</td></tr><tr><td><code class="literal">postgres_verbose</code></td><td>@ 1 year 2 mons</td><td>@ 3 days 4 hours 5 mins 6 secs</td><td>@ 1 year 2 mons -3 days 4 hours 5 mins 6 secs ago</td></tr><tr><td><code class="literal">iso_8601</code></td><td>P1Y2M</td><td>P3DT4H5M6S</td><td><code class="literal">P-1Y-2M3DT-4H-5M-6S</code></td></tr></tbody></table></div></div><br class="table-break" /></div></div></div></body></html>
+    </p><div class="table" id="INTERVAL-STYLE-OUTPUT-TABLE"><p class="title"><strong>Tableau 8.18. Exemples de styles d'affichage d'intervalles</strong></p><div class="table-contents"><table class="table" summary="Exemples de styles d'affichage d'intervalles" border="1"><colgroup><col /><col /><col /><col /></colgroup><thead><tr><th>Spécification de style</th><th>Intervalle année-mois</th><th>Intervalle date-temps</th><th>Interval Mixte</th></tr></thead><tbody><tr><td><code class="literal">sql_standard</code></td><td>1-2</td><td>3 4:05:06</td><td>-1-2 +3 -4:05:06</td></tr><tr><td><code class="literal">postgres</code></td><td>1 year 2 mons</td><td>3 days 04:05:06</td><td>-1 year -2 mons +3 days -04:05:06</td></tr><tr><td><code class="literal">postgres_verbose</code></td><td>@ 1 year 2 mons</td><td>@ 3 days 4 hours 5 mins 6 secs</td><td>@ 1 year 2 mons -3 days 4 hours 5 mins 6 secs ago</td></tr><tr><td><code class="literal">iso_8601</code></td><td>P1Y2M</td><td>P3DT4H5M6S</td><td><code class="literal">P-1Y-2M3DT-4H-5M-6S</code></td></tr></tbody></table></div></div><br class="table-break" /></div>

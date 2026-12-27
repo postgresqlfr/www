@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>34.5. Mode pipeline</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="libpq-async.html" title="34.4. Traitement des commandes asynchrones" /><link rel="next" href="libpq-single-row-mode.html" title="34.6. Récupérer le résultats des requêtes ligne par ligne" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="libpq.html"><span class="application">libpq</span>  --  Bibliothèque C</a></span> » <span class="breadcrumb-node">Mode pipeline</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="libpq-async.html" title="34.4. Traitement des commandes asynchrones">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="libpq.html" title="Chapitre 34. libpq  --  Bibliothèque C">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="libpq-single-row-mode.html" title="34.6. Récupérer le résultats des requêtes ligne par ligne">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">34.4. Traitement des commandes asynchrones </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 34.6. Récupérer le résultats des requêtes ligne par ligne</td></tr></table></div><div class="sect1" id="LIBPQ-PIPELINE-MODE"><div class="titlepage"><div><div><h2 class="title" style="clear: both">34.5. Mode pipeline <a href="#LIBPQ-PIPELINE-MODE" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="libpq-pipeline-mode.html#LIBPQ-PIPELINE-USING">34.5.1. Utiliser le mode pipeline</a></span></dt><dt><span class="sect2"><a href="libpq-pipeline-mode.html#LIBPQ-PIPELINE-FUNCTIONS">34.5.2. Fonctions associées avec le mode pipeline</a></span></dt><dt><span class="sect2"><a href="libpq-pipeline-mode.html#LIBPQ-PIPELINE-TIPS">34.5.3. Quand utiliser le mode pipeline</a></span></dt></dl></div><a id="id-1.7.3.12.2" class="indexterm"></a><a id="id-1.7.3.12.3" class="indexterm"></a><a id="id-1.7.3.12.4" class="indexterm"></a><p>
+---
+title: "34.5. Mode pipeline"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="libpq.html"><span class="application">libpq</span>  --  Bibliothèque C</a></span> » <span class="breadcrumb-node">Mode pipeline</span><div class="supported-versions">Supported Versions: <a href="../18/libpq-pipeline-mode.html">18</a> / <a href="../17/libpq-pipeline-mode.html">17</a> / <strong>16</strong> / <a href="../15/libpq-pipeline-mode.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="libpq-async.html" title="34.4. Traitement des commandes asynchrones">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="libpq.html" title="Chapitre 34. libpq  --  Bibliothèque C">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="libpq-single-row-mode.html" title="34.6. Récupérer le résultats des requêtes ligne par ligne">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">34.4. Traitement des commandes asynchrones </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 34.6. Récupérer le résultats des requêtes ligne par ligne</td></tr></table></div></div>
+
+## 34\.5\. Mode pipeline { id="LIBPQ-PIPELINE-MODE" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="libpq-pipeline-mode.html#LIBPQ-PIPELINE-USING">34.5.1. Utiliser le mode pipeline</a></span></dt><dt><span class="sect2"><a href="libpq-pipeline-mode.html#LIBPQ-PIPELINE-FUNCTIONS">34.5.2. Fonctions associées avec le mode pipeline</a></span></dt><dt><span class="sect2"><a href="libpq-pipeline-mode.html#LIBPQ-PIPELINE-TIPS">34.5.3. Quand utiliser le mode pipeline</a></span></dt></dl></div><a id="id-1.7.3.12.2" class="indexterm"></a><a id="id-1.7.3.12.3" class="indexterm"></a><a id="id-1.7.3.12.4" class="indexterm"></a><p>
    Le mode pipeline de <span class="application">libpq</span> permet aux applications
    d'envoyer une requête sans avoir à lire le résultat de la requête
    précédemment envoyée. En utilisant le mode pipeline, un client attendra
@@ -21,7 +28,11 @@
    client qui ne requiert pas de support spécial côté serveur, et fonctionne
    avec tout serveur qui supporte le protocole de requêtes étendu v3. Pour
    plus d'informations, voir <a class="xref" href="protocol-flow.html#PROTOCOL-FLOW-PIPELINING" title="55.2.4. Pipelines">Section 55.2.4</a>.
-  </p><div class="sect2" id="LIBPQ-PIPELINE-USING"><div class="titlepage"><div><div><h3 class="title">34.5.1. Utiliser le mode pipeline <a href="#LIBPQ-PIPELINE-USING" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 34\.5\.1\. Utiliser le mode pipeline { id="LIBPQ-PIPELINE-USING" }
+
+<div class="pgContent"><p>
     Pour exécuter des pipelines, l'application doit basculer la connexion en
     mode pipeline, ce qui se fait avec <a class="xref" href="libpq-pipeline-mode.html#LIBPQ-PQENTERPIPELINEMODE"><code class="function">PQenterPipelineMode</code></a>.
     <a class="xref" href="libpq-pipeline-mode.html#LIBPQ-PQPIPELINESTATUS"><code class="function">PQpipelineStatus</code></a> peut être utilisé pour tester si
@@ -46,7 +57,11 @@
      le <a class="link" href="libpq-async.html#LIBPQ-PQSETNONBLOCKING">mode sans blocage</a>. Si utilisé en mode
      blocage, il est possible qu'un deadlock client/serveur survienne.
       <a href="#ftn.id-1.7.3.12.9.3.1.3" class="footnote"><sup class="footnote" id="id-1.7.3.12.9.3.1.3">[15]</sup></a>
-    </p></div><div class="sect3" id="LIBPQ-PIPELINE-SENDING"><div class="titlepage"><div><div><h4 class="title">34.5.1.1. Exécuter des requêtes <a href="#LIBPQ-PIPELINE-SENDING" class="id_link">#</a></h4></div></div></div><p>
+    </p></div></div>
+
+#### 34\.5\.1\.1\. Exécuter des requêtes { id="LIBPQ-PIPELINE-SENDING" }
+
+<div class="pgContent"><p>
 
      Après être entré en mode pipeline, l'application envoie les requêtes en
      utilisant
@@ -80,7 +95,11 @@
      que la prochaine requête du même pipeline utilise. De façon similaire, une
      application pourrait créer une requête préparée nommée et l'exécuter dans
      les requêtes suivantes du même pipeline.
-    </p></div><div class="sect3" id="LIBPQ-PIPELINE-RESULTS"><div class="titlepage"><div><div><h4 class="title">34.5.1.2. Traitement des résultats <a href="#LIBPQ-PIPELINE-RESULTS" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 34\.5\.1\.2\. Traitement des résultats { id="LIBPQ-PIPELINE-RESULTS" }
+
+<div class="pgContent"><p>
      Pour traiter le résultat d'une requête dans un pipeline, l'application
      appelle <code class="function">PQgetResult</code> de façon répété et gère chaque
      résultat jusqu'à ce que <code class="function">PQgetResult</code> renvoie null.
@@ -128,7 +147,11 @@
      doit garder la trace de l'ordre dans lequel elle a envoyé les requête,
      pour les associer avec les résultats correspondants. Les applications
      utiliseront typiquement une machine à état ou une queue FIFO pur ça.
-    </p></div><div class="sect3" id="LIBPQ-PIPELINE-ERRORS"><div class="titlepage"><div><div><h4 class="title">34.5.1.3. Gestion des erreurs <a href="#LIBPQ-PIPELINE-ERRORS" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 34\.5\.1\.3\. Gestion des erreurs { id="LIBPQ-PIPELINE-ERRORS" }
+
+<div class="pgContent"><p>
      Du point de vue du client, après que <code class="function">PQresultStatus</code>
      renvoie <code class="literal">PGRES_FATAL_ERROR</code>, le pipeline est considéré
      comme annulé. <code class="function">PQresultStatus</code> renverra un résultat
@@ -164,7 +187,11 @@
       l'application a besoin d'être capable de recommencer depuis le dernier
       changement validé <span class="emphasis"><em>reçu</em></span> et renvoie le travail
       effectué après ce point si quelque chose ne s'est pas bien passé.
-     </p></div></div><div class="sect3" id="LIBPQ-PIPELINE-INTERLEAVE"><div class="titlepage"><div><div><h4 class="title">34.5.1.4. Interleaving Result Processing and Query Dispatch <a href="#LIBPQ-PIPELINE-INTERLEAVE" class="id_link">#</a></h4></div></div></div><p>
+     </p></div></div>
+
+#### 34\.5\.1\.4\. Interleaving Result Processing and Query Dispatch { id="LIBPQ-PIPELINE-INTERLEAVE" }
+
+<div class="pgContent"><p>
      Pour éviter des verrous sur des pipelines importants, le client devrait
      être structuré autour d'une boucle d'événements non bloquante en
      utilisant les possibilités du système d'exploitation, tel que
@@ -190,7 +217,11 @@
      à état pour trace le travail envoyé et reçu se trouve dans
      <code class="filename">src/test/modules/libpq_pipeline/libpq_pipeline.c</code> à
      partir de la distribution des sources de PostgreSQL.
-    </p></div></div><div class="sect2" id="LIBPQ-PIPELINE-FUNCTIONS"><div class="titlepage"><div><div><h3 class="title">34.5.2. Fonctions associées avec le mode pipeline <a href="#LIBPQ-PIPELINE-FUNCTIONS" class="id_link">#</a></h3></div></div></div><div class="variablelist"><dl class="variablelist"><dt id="LIBPQ-PQPIPELINESTATUS"><span class="term"><code class="function">PQpipelineStatus</code><a id="id-1.7.3.12.10.2.1.1.2" class="indexterm"></a></span> <a href="#LIBPQ-PQPIPELINESTATUS" class="id_link">#</a></dt><dd><p>
+    </p></div>
+
+### 34\.5\.2\. Fonctions associées avec le mode pipeline { id="LIBPQ-PIPELINE-FUNCTIONS" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt id="LIBPQ-PQPIPELINESTATUS"><span class="term"><code class="function">PQpipelineStatus</code><a id="id-1.7.3.12.10.2.1.1.2" class="indexterm"></a></span> <a href="#LIBPQ-PQPIPELINESTATUS" class="id_link">#</a></dt><dd><p>
        Renvoie le statut actuel du mode pipeline de la connexion
       <span class="application">libpq</span>.
 </p><pre class="synopsis">
@@ -275,7 +306,11 @@ int PQsendFlushRequest(PGconn *conn);
         mode pipeline sans établir de point de synchronisation. Notez que la
         requête n'est pas elle-même vidée du serveur automatiquement ;
         utilisez <code class="function">PQflush</code> si nécessaire.
-       </p></dd></dl></div></div><div class="sect2" id="LIBPQ-PIPELINE-TIPS"><div class="titlepage"><div><div><h3 class="title">34.5.3. Quand utiliser le mode pipeline <a href="#LIBPQ-PIPELINE-TIPS" class="id_link">#</a></h3></div></div></div><p>
+       </p></dd></dl></div></div>
+
+### 34\.5\.3\. Quand utiliser le mode pipeline { id="LIBPQ-PIPELINE-TIPS" }
+
+<div class="pgContent"><p>
     Tout comme le mode de requête asynchrone, il n'y a pas de surcharge
     significative pour les performances lors de l'utilisation du mode pipeline.
     Il augmente la complexité de l'application cliente, et une grande attention
@@ -321,7 +356,7 @@ UPDATE mytable SET x = x + 1 WHERE id = 42;
    </p><p>
     Envoyer dans un pipeline est moins utile et plus complexe quand un seul
     pipeline contient plusieurs transactions (voir <a class="xref" href="libpq-pipeline-mode.html#LIBPQ-PIPELINE-ERRORS" title="34.5.1.3. Gestion des erreurs">Section 34.5.1.3</a>).
-   </p></div><div class="footnotes"><br /><hr style="width:100; text-align:left;margin-left: 0" /><div id="ftn.id-1.7.3.12.9.3.1.3" class="footnote"><p><a href="#id-1.7.3.12.9.3.1.3" class="para"><sup class="para">[15] </sup></a>
+   </p><div class="footnotes"><br /><hr style="width:100; text-align:left;margin-left: 0" /><div id="ftn.id-1.7.3.12.9.3.1.3" class="footnote"><p><a href="#id-1.7.3.12.9.3.1.3" class="para"><sup class="para">[15] </sup></a>
         Le client bloquera les tentatives d'envoyer des requêtes au serveur,
         mais le serveur bloquera en essayant d'envoyer les résultats au client
         des requêtes qu'il a déjà traité. Ceci survient seulement quand le
@@ -329,4 +364,4 @@ UPDATE mytable SET x = x + 1 WHERE id = 42;
         tampon en sortie et le tampon de réception du serveur avant qu'il
         bascule pour traiter les entrées du serveur, mais il est difficile
         de prédire exactement quand cela arrivera.
-       </p></div></div></div></div></body></html>
+       </p></div></div></div>

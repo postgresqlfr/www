@@ -1,9 +1,20 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>49.6. Plugins de sortie de décodage logique</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="logicaldecoding-catalogs.html" title="49.5. Catalogues systèmes liés au décodage logique" /><link rel="next" href="logicaldecoding-writer.html" title="49.7. Écrivains de sortie de décodage logique" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="logicaldecoding.html">Décodage logique (Logical Decoding)</a></span> » <span class="breadcrumb-node">Plugins de sortie de décodage logique</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="logicaldecoding-catalogs.html" title="49.5. Catalogues systèmes liés au décodage logique">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="logicaldecoding.html" title="Chapitre 49. Décodage logique (Logical Decoding)">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="logicaldecoding-writer.html" title="49.7. Écrivains de sortie de décodage logique">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">49.5. Catalogues systèmes liés au décodage logique </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 49.7. Écrivains de sortie de décodage logique</td></tr></table></div><div class="sect1" id="LOGICALDECODING-OUTPUT-PLUGIN"><div class="titlepage"><div><div><h2 class="title" style="clear: both">49.6. Plugins de sortie de décodage logique <a href="#LOGICALDECODING-OUTPUT-PLUGIN" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="logicaldecoding-output-plugin.html#LOGICALDECODING-OUTPUT-INIT">49.6.1. Fonction d'initialisation</a></span></dt><dt><span class="sect2"><a href="logicaldecoding-output-plugin.html#LOGICALDECODING-CAPABILITIES">49.6.2. Capacités</a></span></dt><dt><span class="sect2"><a href="logicaldecoding-output-plugin.html#LOGICALDECODING-OUTPUT-MODE">49.6.3. Modes de sortie</a></span></dt><dt><span class="sect2"><a href="logicaldecoding-output-plugin.html#LOGICALDECODING-OUTPUT-PLUGIN-CALLBACKS">49.6.4. Callbacks de plugin de sortie</a></span></dt><dt><span class="sect2"><a href="logicaldecoding-output-plugin.html#LOGICALDECODING-OUTPUT-PLUGIN-OUTPUT">49.6.5. Fonction pour produire une sortie</a></span></dt></dl></div><p>
+---
+title: "49.6. Plugins de sortie de décodage logique"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="logicaldecoding.html">Décodage logique (Logical Decoding)</a></span> » <span class="breadcrumb-node">Plugins de sortie de décodage logique</span><div class="supported-versions">Supported Versions: <a href="../18/logicaldecoding-output-plugin.html">18</a> / <a href="../17/logicaldecoding-output-plugin.html">17</a> / <strong>16</strong> / <a href="../15/logicaldecoding-output-plugin.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="logicaldecoding-catalogs.html" title="49.5. Catalogues systèmes liés au décodage logique">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="logicaldecoding.html" title="Chapitre 49. Décodage logique (Logical Decoding)">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="logicaldecoding-writer.html" title="49.7. Écrivains de sortie de décodage logique">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">49.5. Catalogues systèmes liés au décodage logique </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 49.7. Écrivains de sortie de décodage logique</td></tr></table></div></div>
+
+## 49\.6\. Plugins de sortie de décodage logique { id="LOGICALDECODING-OUTPUT-PLUGIN" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="logicaldecoding-output-plugin.html#LOGICALDECODING-OUTPUT-INIT">49.6.1. Fonction d'initialisation</a></span></dt><dt><span class="sect2"><a href="logicaldecoding-output-plugin.html#LOGICALDECODING-CAPABILITIES">49.6.2. Capacités</a></span></dt><dt><span class="sect2"><a href="logicaldecoding-output-plugin.html#LOGICALDECODING-OUTPUT-MODE">49.6.3. Modes de sortie</a></span></dt><dt><span class="sect2"><a href="logicaldecoding-output-plugin.html#LOGICALDECODING-OUTPUT-PLUGIN-CALLBACKS">49.6.4. Callbacks de plugin de sortie</a></span></dt><dt><span class="sect2"><a href="logicaldecoding-output-plugin.html#LOGICALDECODING-OUTPUT-PLUGIN-OUTPUT">49.6.5. Fonction pour produire une sortie</a></span></dt></dl></div><p>
    Un exemple de plugin de sortie peut être trouvé dans le sous-répertoire
    <a class="link" href="test-decoding.html" title="F.45. test_decoding -- module d'exemple et de test pour le décodage logique des journaux de transactions en SQL"><code class="filename">contrib/test_decoding</code></a>
    de l'arborescence du code source de PostgreSQL.
-  </p><div class="sect2" id="LOGICALDECODING-OUTPUT-INIT"><div class="titlepage"><div><div><h3 class="title">49.6.1. Fonction d'initialisation <a href="#LOGICALDECODING-OUTPUT-INIT" class="id_link">#</a></h3></div></div></div><a id="id-1.8.14.12.3.2" class="indexterm"></a><p>
+  </p></div>
+
+### 49\.6\.1\. Fonction d'initialisation { id="LOGICALDECODING-OUTPUT-INIT" }
+
+<div class="pgContent"><a id="id-1.8.14.12.3.2" class="indexterm"></a><p>
     Un plugin de sortie est initialisé en chargeant dynamiquement une bibliothèque
     partagée avec comme nom de base le nom du plugin de sortie. Le chemin de
     recherche de bibliothèque habituel est utilisé pour localiser cette
@@ -69,7 +80,11 @@ typedef void (*LogicalOutputPluginInit) (struct OutputPluginCallbacks *cb);</pre
     <code class="function">filter_prepare_cb</code> est facultatif.
     La callback <code class="function">stream_prepare_cb</code> est aussi requise si le
     plugin de sortie accepte le flux de grosses transactions en cours.
-   </p></div><div class="sect2" id="LOGICALDECODING-CAPABILITIES"><div class="titlepage"><div><div><h3 class="title">49.6.2. Capacités <a href="#LOGICALDECODING-CAPABILITIES" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 49\.6\.2\. Capacités { id="LOGICALDECODING-CAPABILITIES" }
+
+<div class="pgContent"><p>
     Pour décoder, formater et afficher les changements, les plugins de sortie
     peuvent utiliser une grande partie de l'infrastructure habituelle des
     processus clients, y compris l'appel aux fonctions de sortie. Les accès
@@ -88,7 +103,11 @@ CREATE TABLE autre_table_catalogue(data text) WITH (user_catalog_table = true);<
     amenant à l'affectation d'un identifiant de transaction est prohibée.
     Ceci, parmi d'autres choses, inclut l'écriture dans les tables, la réalisation
     de modifications DDL, et l'appel à <code class="literal">pg_current_xact_id()</code>.
-   </p></div><div class="sect2" id="LOGICALDECODING-OUTPUT-MODE"><div class="titlepage"><div><div><h3 class="title">49.6.3. Modes de sortie <a href="#LOGICALDECODING-OUTPUT-MODE" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 49\.6\.3\. Modes de sortie { id="LOGICALDECODING-OUTPUT-MODE" }
+
+<div class="pgContent"><p>
     Les fonctions callbacks des plugins en sortie peuvent renvoyer des données
     au consommateur dans des formats pratiquement arbitraires. Pour certains
     cas d'utilisation, comme la visualisation des changements en SQL, le
@@ -103,7 +122,11 @@ CREATE TABLE autre_table_catalogue(data text) WITH (user_catalog_table = true);<
     l'encodage du serveur pour qu'un champ de type <code class="type">text</code> puisse
     les contenir. Ceci est vérifié dans les constructions comprenant les
     assertions.
-   </p></div><div class="sect2" id="LOGICALDECODING-OUTPUT-PLUGIN-CALLBACKS"><div class="titlepage"><div><div><h3 class="title">49.6.4. Callbacks de plugin de sortie <a href="#LOGICALDECODING-OUTPUT-PLUGIN-CALLBACKS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 49\.6\.4\. Callbacks de plugin de sortie { id="LOGICALDECODING-OUTPUT-PLUGIN-CALLBACKS" }
+
+<div class="pgContent"><p>
     Un plugin de sortie est notifié des changements arrivant au travers de
     différents callbacks qu'il doit fournir.
    </p><p>
@@ -133,7 +156,11 @@ CREATE TABLE autre_table_catalogue(data text) WITH (user_catalog_table = true);<
      appel à <code class="literal">pg_logical_slot_get_changes()</code> juste après
      celui-ci quand <code class="varname">synchronous_commit</code> est positionné à
      <code class="literal">off</code>.
-    </p></div><div class="sect3" id="LOGICALDECODING-OUTPUT-PLUGIN-STARTUP"><div class="titlepage"><div><div><h4 class="title">49.6.4.1. Callback de démarrage <a href="#LOGICALDECODING-OUTPUT-PLUGIN-STARTUP" class="id_link">#</a></h4></div></div></div><p>
+    </p></div></div>
+
+#### 49\.6\.4\.1\. Callback de démarrage { id="LOGICALDECODING-OUTPUT-PLUGIN-STARTUP" }
+
+<div class="pgContent"><p>
      Le callback facultatif <code class="function">startup_cb</code> est appelé chaque
      fois qu'un slot de réplication est créé ou qu'on lui demande de fournir
      les flux de changement, indépendamment du nombre de changements qui sont
@@ -167,7 +194,11 @@ CREATE TABLE autre_table_catalogue(data text) WITH (user_catalog_table = true);<
      <code class="literal">ctx-&gt;output_plugin_options</code>. Si le plugin de sortie
      a besoin d'avoir un état, il peut utiliser
      <code class="literal">ctx-&gt;output_plugin_private</code> pour le stocker.
-    </p></div><div class="sect3" id="LOGICALDECODING-OUTPUT-PLUGIN-SHUTDOWN"><div class="titlepage"><div><div><h4 class="title">49.6.4.2. Callback d'arrêt <a href="#LOGICALDECODING-OUTPUT-PLUGIN-SHUTDOWN" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 49\.6\.4\.2\. Callback d'arrêt { id="LOGICALDECODING-OUTPUT-PLUGIN-SHUTDOWN" }
+
+<div class="pgContent"><p>
      Le callback facultatif <code class="function">shutdown_cb</code> est appelé chaque
      fois qu'un slot de réplication anciennement actif n'est plus utilisé et
      peut être utilisé pour désallouer les ressources privées du plugin de
@@ -176,7 +207,11 @@ CREATE TABLE autre_table_catalogue(data text) WITH (user_catalog_table = true);<
 
      </p><pre class="programlisting">typedef void (*LogicalDecodeShutdownCB) (struct LogicalDecodingContext *ctx);</pre><p>
 
-    </p></div><div class="sect3" id="LOGICALDECODING-OUTPUT-PLUGIN-BEGIN"><div class="titlepage"><div><div><h4 class="title">49.6.4.3. Callback de début de transaction <a href="#LOGICALDECODING-OUTPUT-PLUGIN-BEGIN" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 49\.6\.4\.3\. Callback de début de transaction { id="LOGICALDECODING-OUTPUT-PLUGIN-BEGIN" }
+
+<div class="pgContent"><p>
      Le callback obligatoire <code class="function">begin_cb</code> est appelé chaque
      fois que le début d'une transaction validée a été décodé. Les
      transactions annulées et leur contenu ne sont pas décodés.
@@ -185,7 +220,11 @@ CREATE TABLE autre_table_catalogue(data text) WITH (user_catalog_table = true);<
 
      Le paramètre <em class="parameter"><code>txn</code></em> contient des métadonnées sur la
      transaction, comme l'heure à laquelle elle a été validée et son XID.
-    </p></div><div class="sect3" id="LOGICALDECODING-OUTPUT-PLUGIN-COMMIT"><div class="titlepage"><div><div><h4 class="title">49.6.4.4. Callback de fin de transaction <a href="#LOGICALDECODING-OUTPUT-PLUGIN-COMMIT" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 49\.6\.4\.4\. Callback de fin de transaction { id="LOGICALDECODING-OUTPUT-PLUGIN-COMMIT" }
+
+<div class="pgContent"><p>
      Le callback obligatoire <code class="function">commit_cb</code> est appelé chaque
      fois qu'une transaction validée a été décodée. Le callback
      <code class="function">change_cb</code> aura été appelé avant cela pour chacune
@@ -194,7 +233,11 @@ CREATE TABLE autre_table_catalogue(data text) WITH (user_catalog_table = true);<
      </p><pre class="programlisting">typedef void (*LogicalDecodeCommitCB) (struct LogicalDecodingContext *ctx,
                                        ReorderBufferTXN *txn,
                                        XLogRecPtr commit_lsn);</pre><p>
-    </p></div><div class="sect3" id="LOGICALDECODING-OUTPUT-PLUGIN-CHANGE"><div class="titlepage"><div><div><h4 class="title">49.6.4.5. Callback de modification <a href="#LOGICALDECODING-OUTPUT-PLUGIN-CHANGE" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 49\.6\.4\.5\. Callback de modification { id="LOGICALDECODING-OUTPUT-PLUGIN-CHANGE" }
+
+<div class="pgContent"><p>
      Le callback obligatoire <code class="function">change_cb</code> est appelé pour
      chacune des modifications de ligne au sein d'une transaction, qu'il
      s'agisse d'un <code class="command">INSERT</code>, <code class="command">UPDATE</code> ou
@@ -227,7 +270,11 @@ CREATE TABLE autre_table_catalogue(data text) WITH (user_catalog_table = true);<
       sont journalisées (voir <a class="xref" href="sql-createtable.html#SQL-CREATETABLE-UNLOGGED"><code class="literal">UNLOGGED</code></a>) et
       non temporaires (voir <a class="xref" href="sql-createtable.html#SQL-CREATETABLE-TEMPORARY"><code class="literal">TEMPORARY</code> ou <code class="literal">TEMP</code></a>)
       peuvent être extraits avec le décodage logique.
-     </p></div></div><div class="sect3" id="LOGICALDECODING-OUTPUT-PLUGIN-TRUNCATE"><div class="titlepage"><div><div><h4 class="title">49.6.4.6. Callback Truncate <a href="#LOGICALDECODING-OUTPUT-PLUGIN-TRUNCATE" class="id_link">#</a></h4></div></div></div><p>
+     </p></div></div>
+
+#### 49\.6\.4\.6\. Callback Truncate { id="LOGICALDECODING-OUTPUT-PLUGIN-TRUNCATE" }
+
+<div class="pgContent"><p>
 
      La fonction callback <code class="function">truncate_cb</code> optionnelle est
      appelée pour la commande <code class="command">TRUNCATE</code>.
@@ -244,7 +291,11 @@ CREATE TABLE autre_table_catalogue(data text) WITH (user_catalog_table = true);<
      doivent être exécutées ensemble, ce callback reçoit un tableau de
      relations au lieu d'une seule relation. Voir la description de
      l'instruction <a class="xref" href="sql-truncate.html" title="TRUNCATE"><span class="refentrytitle">TRUNCATE</span></a> pour les détails.
-    </p></div><div class="sect3" id="LOGICALDECODING-OUTPUT-PLUGIN-FILTER-ORIGIN"><div class="titlepage"><div><div><h4 class="title">49.6.4.7. Fonction de filtre sur l'origine <a href="#LOGICALDECODING-OUTPUT-PLUGIN-FILTER-ORIGIN" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 49\.6\.4\.7\. Fonction de filtre sur l'origine { id="LOGICALDECODING-OUTPUT-PLUGIN-FILTER-ORIGIN" }
+
+<div class="pgContent"><p>
      La fonction optionnelle <code class="function">filter_by_origin_cb</code> est
      appelée pour déterminer si les données rejouées à partir de
      <em class="parameter"><code>origin_id</code></em> ont un intérêt pour le plugin de
@@ -268,7 +319,11 @@ CREATE TABLE autre_table_catalogue(data text) WITH (user_catalog_table = true);<
      sens des mêmes modifications dans ce type de configuration. Quand les
      transactions et les modifications contiennent aussi des informations sur
      l'origine, le filtre via cette fonction est beaucoup plus efficace.
-    </p></div><div class="sect3" id="LOGICALDECODING-OUTPUT-PLUGIN-MESSAGE"><div class="titlepage"><div><div><h4 class="title">49.6.4.8. Fonctions personnalisées de message générique <a href="#LOGICALDECODING-OUTPUT-PLUGIN-MESSAGE" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 49\.6\.4\.8\. Fonctions personnalisées de message générique { id="LOGICALDECODING-OUTPUT-PLUGIN-MESSAGE" }
+
+<div class="pgContent"><p>
      La fonction (callback) <code class="function">message_cb</code> est appelée quand
      un message de décodage logique a été décodé.
 
@@ -304,7 +359,11 @@ CREATE TABLE autre_table_catalogue(data text) WITH (user_catalog_table = true);<
      Une attention particulière doit être portée à l'unicité du préfixe que le
      plugin de sortie trouve intéressant. Utiliser le nom de l'extension ou
      du plugin de sortie est souvent un bon choix.
-    </p></div><div class="sect3" id="LOGICALDECODING-OUTPUT-PLUGIN-FILTER-PREPARE"><div class="titlepage"><div><div><h4 class="title">49.6.4.9. Fonction de filtre du PREPARE <a href="#LOGICALDECODING-OUTPUT-PLUGIN-FILTER-PREPARE" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 49\.6\.4\.9\. Fonction de filtre du PREPARE { id="LOGICALDECODING-OUTPUT-PLUGIN-FILTER-PREPARE" }
+
+<div class="pgContent"><p>
      La fonction callback facultative <code class="function">filter_prepare_cb</code>
      est appelée pour déterminer si les données qui font partie de la
      transaction de validation en deux phases en cours doivent être
@@ -333,7 +392,11 @@ CREATE TABLE autre_table_catalogue(data text) WITH (user_catalog_table = true);<
      pour décoder, et doit fournir la même réponse statique pour une paire
      donnée de <em class="parameter"><code>xid</code></em> et de <em class="parameter"><code>gid</code></em> à
      chaque fois qu'elle est appelée.
-    </p></div><div class="sect3" id="LOGICALDECODING-OUTPUT-PLUGIN-BEGIN-PREPARE"><div class="titlepage"><div><div><h4 class="title">49.6.4.10. Fonction de préparation de début de la transaction <a href="#LOGICALDECODING-OUTPUT-PLUGIN-BEGIN-PREPARE" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 49\.6\.4\.10\. Fonction de préparation de début de la transaction { id="LOGICALDECODING-OUTPUT-PLUGIN-BEGIN-PREPARE" }
+
+<div class="pgContent"><p>
      La fonction callback requise <code class="function">begin_prepare_cb</code> est
      appelée à chaque fois que le début d'une transaction préparée a été
      décodée. Le champ <em class="parameter"><code>gid</code></em>, qui fait partie du
@@ -344,7 +407,11 @@ CREATE TABLE autre_table_catalogue(data text) WITH (user_catalog_table = true);<
 
      </p><pre class="programlisting">typedef void (*LogicalDecodeBeginPrepareCB) (struct LogicalDecodingContext *ctx,
                                              ReorderBufferTXN *txn);</pre><p>
-    </p></div><div class="sect3" id="LOGICALDECODING-OUTPUT-PLUGIN-PREPARE"><div class="titlepage"><div><div><h4 class="title">49.6.4.11. Fonction de transaction préparée <a href="#LOGICALDECODING-OUTPUT-PLUGIN-PREPARE" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 49\.6\.4\.11\. Fonction de transaction préparée { id="LOGICALDECODING-OUTPUT-PLUGIN-PREPARE" }
+
+<div class="pgContent"><p>
      La fonction callback requise <code class="function">prepare_cb</code> est appelée
      à chaque fois qu'une transaction préparée pour une validation en deux
      phrases a été décodée. La fonction callback
@@ -357,7 +424,11 @@ CREATE TABLE autre_table_catalogue(data text) WITH (user_catalog_table = true);<
      </p><pre class="programlisting">typedef void (*LogicalDecodePrepareCB) (struct LogicalDecodingContext *ctx,
                                         ReorderBufferTXN *txn,
                                         XLogRecPtr prepare_lsn);</pre><p>
-    </p></div><div class="sect3" id="LOGICALDECODING-OUTPUT-PLUGIN-COMMIT-PREPARED"><div class="titlepage"><div><div><h4 class="title">49.6.4.12. Fonction pour le COMMIT PREPARED d'une transaction <a href="#LOGICALDECODING-OUTPUT-PLUGIN-COMMIT-PREPARED" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 49\.6\.4\.12\. Fonction pour le COMMIT PREPARED d'une transaction { id="LOGICALDECODING-OUTPUT-PLUGIN-COMMIT-PREPARED" }
+
+<div class="pgContent"><p>
      La fonction callback requise <code class="function">commit_prepared_cb</code> est
      appelée quand une commande <code class="command">COMMIT PREPARED</code> d'une
      transaction a été décodée. Le champ <em class="parameter"><code>gid</code></em>, qui fait
@@ -367,7 +438,11 @@ CREATE TABLE autre_table_catalogue(data text) WITH (user_catalog_table = true);<
      </p><pre class="programlisting">typedef void (*LogicalDecodeCommitPreparedCB) (struct LogicalDecodingContext *ctx,
                                                ReorderBufferTXN *txn,
                                                XLogRecPtr commit_lsn);</pre><p>
-    </p></div><div class="sect3" id="LOGICALDECODING-OUTPUT-PLUGIN-ROLLBACK-PREPARED"><div class="titlepage"><div><div><h4 class="title">49.6.4.13. Fonction d'annulation de transaction préparée <a href="#LOGICALDECODING-OUTPUT-PLUGIN-ROLLBACK-PREPARED" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 49\.6\.4\.13\. Fonction d'annulation de transaction préparée { id="LOGICALDECODING-OUTPUT-PLUGIN-ROLLBACK-PREPARED" }
+
+<div class="pgContent"><p>
      La fonction callback requise <code class="function">rollback_prepared_cb</code>
      est appelée à chaque fois qu'une transaction <code class="command">ROLLBACK
      PREPARED</code> a été décodée. Le champ <em class="parameter"><code>gid</code></em>,
@@ -385,28 +460,44 @@ CREATE TABLE autre_table_catalogue(data text) WITH (user_catalog_table = true);<
                                                  ReorderBufferTXN *txn,
                                                  XLogRecPtr prepare_end_lsn,
                                                  TimestampTz prepare_time);</pre><p>
-    </p></div><div class="sect3" id="LOGICALDECODING-OUTPUT-PLUGIN-STREAM-START"><div class="titlepage"><div><div><h4 class="title">49.6.4.14. Fonction de début de flux <a href="#LOGICALDECODING-OUTPUT-PLUGIN-STREAM-START" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 49\.6\.4\.14\. Fonction de début de flux { id="LOGICALDECODING-OUTPUT-PLUGIN-STREAM-START" }
+
+<div class="pgContent"><p>
      La fonction callback <code class="function">stream_start_cb</code> obligatoire est
      appelée à l'ouverture d'un bloc de changements en flux à partir d'une
      transaction en cours.
 
      </p><pre class="programlisting">typedef void (*LogicalDecodeStreamStartCB) (struct LogicalDecodingContext *ctx,
                                             ReorderBufferTXN *txn);</pre><p>
-    </p></div><div class="sect3" id="LOGICALDECODING-OUTPUT-PLUGIN-STREAM-STOP"><div class="titlepage"><div><div><h4 class="title">49.6.4.15. Fonction d'arrêt de flux <a href="#LOGICALDECODING-OUTPUT-PLUGIN-STREAM-STOP" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 49\.6\.4\.15\. Fonction d'arrêt de flux { id="LOGICALDECODING-OUTPUT-PLUGIN-STREAM-STOP" }
+
+<div class="pgContent"><p>
      La fonction callback <code class="function">stream_stop_cb</code> obligatoire est appelée lors
      de la fermeture d'un bloc de changements en flux provenant d'une
      transaction en cours.
 
      </p><pre class="programlisting">typedef void (*LogicalDecodeStreamStopCB) (struct LogicalDecodingContext *ctx,
                                            ReorderBufferTXN *txn);</pre><p>
-    </p></div><div class="sect3" id="LOGICALDECODING-OUTPUT-PLUGIN-STREAM-ABORT"><div class="titlepage"><div><div><h4 class="title">49.6.4.16. Fonction d'annulation du flux <a href="#LOGICALDECODING-OUTPUT-PLUGIN-STREAM-ABORT" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 49\.6\.4\.16\. Fonction d'annulation du flux { id="LOGICALDECODING-OUTPUT-PLUGIN-STREAM-ABORT" }
+
+<div class="pgContent"><p>
      La fonction callback <code class="function">stream_abort_cb</code> obligatoire est
      appelée lors de l'annulation d'une transaction en flux précédente.
 
      </p><pre class="programlisting">typedef void (*LogicalDecodeStreamAbortCB) (struct LogicalDecodingContext *ctx,
                                             ReorderBufferTXN *txn,
                                             XLogRecPtr abort_lsn);</pre><p>
-    </p></div><div class="sect3" id="LOGICALDECODING-OUTPUT-PLUGIN-STREAM-PREPARE"><div class="titlepage"><div><div><h4 class="title">49.6.4.17. Fonction de préparation du flux <a href="#LOGICALDECODING-OUTPUT-PLUGIN-STREAM-PREPARE" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 49\.6\.4\.17\. Fonction de préparation du flux { id="LOGICALDECODING-OUTPUT-PLUGIN-STREAM-PREPARE" }
+
+<div class="pgContent"><p>
      La fonction callback <code class="function">stream_prepare_cb</code> est appelée
      pour préparer une transaction en flux précédente pour faire partie d'une
      validation en deux phases. Ce callback est obligatoire quand le plugin de
@@ -416,14 +507,22 @@ CREATE TABLE autre_table_catalogue(data text) WITH (user_catalog_table = true);<
      </p><pre class="programlisting">typedef void (*LogicalDecodeStreamPrepareCB) (struct LogicalDecodingContext *ctx,
                                               ReorderBufferTXN *txn,
                                               XLogRecPtr prepare_lsn);</pre><p>
-    </p></div><div class="sect3" id="LOGICALDECODING-OUTPUT-PLUGIN-STREAM-COMMIT"><div class="titlepage"><div><div><h4 class="title">49.6.4.18. Fonction de validation d'un flux <a href="#LOGICALDECODING-OUTPUT-PLUGIN-STREAM-COMMIT" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 49\.6\.4\.18\. Fonction de validation d'un flux { id="LOGICALDECODING-OUTPUT-PLUGIN-STREAM-COMMIT" }
+
+<div class="pgContent"><p>
      La fonction callback <code class="function">stream_commit_cb</code> obligatoire est appelée
      pour valider une transaction en flux précédente.
 
      </p><pre class="programlisting">typedef void (*LogicalDecodeStreamCommitCB) (struct LogicalDecodingContext *ctx,
                                              ReorderBufferTXN *txn,
                                              XLogRecPtr commit_lsn);</pre><p>
-    </p></div><div class="sect3" id="LOGICALDECODING-OUTPUT-PLUGIN-STREAM-CHANGE"><div class="titlepage"><div><div><h4 class="title">49.6.4.19. Fonction de changement du flux <a href="#LOGICALDECODING-OUTPUT-PLUGIN-STREAM-CHANGE" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 49\.6\.4\.19\. Fonction de changement du flux { id="LOGICALDECODING-OUTPUT-PLUGIN-STREAM-CHANGE" }
+
+<div class="pgContent"><p>
      La fonction callback <code class="function">stream_change_cb</code> obligatoire est appelée
      pour un changement dans un bloc de changements de flux (démarqué par des
      appels à <code class="function">stream_start_cb</code> et
@@ -435,7 +534,11 @@ CREATE TABLE autre_table_catalogue(data text) WITH (user_catalog_table = true);<
                                              ReorderBufferTXN *txn,
                                              Relation relation,
                                              ReorderBufferChange *change);</pre><p>
-    </p></div><div class="sect3" id="LOGICALDECODING-OUTPUT-PLUGIN-STREAM-MESSAGE"><div class="titlepage"><div><div><h4 class="title">49.6.4.20. Fonction de message du flux <a href="#LOGICALDECODING-OUTPUT-PLUGIN-STREAM-MESSAGE" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 49\.6\.4\.20\. Fonction de message du flux { id="LOGICALDECODING-OUTPUT-PLUGIN-STREAM-MESSAGE" }
+
+<div class="pgContent"><p>
      La fonction callback <code class="function">stream_message_cb</code> optionnelle
      est appelée
      lors de l'envoi d'un message générique dans un bloc de changements en
@@ -452,7 +555,11 @@ CREATE TABLE autre_table_catalogue(data text) WITH (user_catalog_table = true);<
                                               const char *prefix,
                                               Size message_size,
                                               const char *message);</pre><p>
-    </p></div><div class="sect3" id="LOGICALDECODING-OUTPUT-PLUGIN-STREAM-TRUNCATE"><div class="titlepage"><div><div><h4 class="title">49.6.4.21. Fonction troncage du flux <a href="#LOGICALDECODING-OUTPUT-PLUGIN-STREAM-TRUNCATE" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 49\.6\.4\.21\. Fonction troncage du flux { id="LOGICALDECODING-OUTPUT-PLUGIN-STREAM-TRUNCATE" }
+
+<div class="pgContent"><p>
      La fonction callback <code class="function">stream_truncate_cb</code> optionnelle
      est appelée pour une commande
      <code class="command">TRUNCATE</code> dans un bloc de changements en flux
@@ -472,7 +579,11 @@ CREATE TABLE autre_table_catalogue(data text) WITH (user_catalog_table = true);<
      reçoit un tableau de relations au lieu d'une seule relation. Voir la
      description de l'instruction <a class="xref" href="sql-truncate.html" title="TRUNCATE"><span class="refentrytitle">TRUNCATE</span></a> pour les
      détails.
-    </p></div></div><div class="sect2" id="LOGICALDECODING-OUTPUT-PLUGIN-OUTPUT"><div class="titlepage"><div><div><h3 class="title">49.6.5. Fonction pour produire une sortie <a href="#LOGICALDECODING-OUTPUT-PLUGIN-OUTPUT" class="id_link">#</a></h3></div></div></div><p>
+    </p></div>
+
+### 49\.6\.5\. Fonction pour produire une sortie { id="LOGICALDECODING-OUTPUT-PLUGIN-OUTPUT" }
+
+<div class="pgContent"><p>
     Pour pouvoir produire une sortie, les plugins de sortie peuvent écrire des
     données dans le tampon de sortie <code class="literal">StringInfo</code> dans
     <code class="literal">ctx-&gt;out</code> dans les callbacks
@@ -489,4 +600,4 @@ CREATE TABLE autre_table_catalogue(data text) WITH (user_catalog_table = true);<
     </p><pre class="programlisting">OutputPluginPrepareWrite(ctx, true);
 appendStringInfo(ctx-&gt;out, "BEGIN %u", txn-&gt;xid);
 OutputPluginWrite(ctx, true);</pre><p>
-   </p></div></div></div></body></html>
+   </p></div>

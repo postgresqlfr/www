@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>5.9. Schémas</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="ddl-rowsecurity.html" title="5.8. Politiques de sécurité niveau ligne" /><link rel="next" href="ddl-inherit.html" title="5.10. L'héritage" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="ddl.html">Définition des données</a></span> » <span class="breadcrumb-node">Schémas</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ddl-rowsecurity.html" title="5.8. Politiques de sécurité niveau ligne">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="ddl.html" title="Chapitre 5. Définition des données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="ddl-inherit.html" title="5.10. L'héritage">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">5.8. Politiques de sécurité niveau ligne </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 5.10. L'héritage</td></tr></table></div><div class="sect1" id="DDL-SCHEMAS"><div class="titlepage"><div><div><h2 class="title" style="clear: both">5.9. Schémas <a href="#DDL-SCHEMAS" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="ddl-schemas.html#DDL-SCHEMAS-CREATE">5.9.1. Créer un schéma</a></span></dt><dt><span class="sect2"><a href="ddl-schemas.html#DDL-SCHEMAS-PUBLIC">5.9.2. Le schéma public</a></span></dt><dt><span class="sect2"><a href="ddl-schemas.html#DDL-SCHEMAS-PATH">5.9.3. Chemin de parcours des schémas</a></span></dt><dt><span class="sect2"><a href="ddl-schemas.html#DDL-SCHEMAS-PRIV">5.9.4. Schémas et droits</a></span></dt><dt><span class="sect2"><a href="ddl-schemas.html#DDL-SCHEMAS-CATALOG">5.9.5. Le schéma du catalogue système</a></span></dt><dt><span class="sect2"><a href="ddl-schemas.html#DDL-SCHEMAS-PATTERNS">5.9.6. Utilisation</a></span></dt><dt><span class="sect2"><a href="ddl-schemas.html#DDL-SCHEMAS-PORTABILITY">5.9.7. Portabilité</a></span></dt></dl></div><a id="id-1.5.4.11.2" class="indexterm"></a><p>
+---
+title: "5.9. Schémas"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="ddl.html">Définition des données</a></span> » <span class="breadcrumb-node">Schémas</span><div class="supported-versions">Supported Versions: <a href="../18/ddl-schemas.html">18</a> / <a href="../17/ddl-schemas.html">17</a> / <strong>16</strong> / <a href="../15/ddl-schemas.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ddl-rowsecurity.html" title="5.8. Politiques de sécurité niveau ligne">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="ddl.html" title="Chapitre 5. Définition des données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="ddl-inherit.html" title="5.10. L'héritage">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">5.8. Politiques de sécurité niveau ligne </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 5.10. L'héritage</td></tr></table></div></div>
+
+## 5\.9\. Schémas { id="DDL-SCHEMAS" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="ddl-schemas.html#DDL-SCHEMAS-CREATE">5.9.1. Créer un schéma</a></span></dt><dt><span class="sect2"><a href="ddl-schemas.html#DDL-SCHEMAS-PUBLIC">5.9.2. Le schéma public</a></span></dt><dt><span class="sect2"><a href="ddl-schemas.html#DDL-SCHEMAS-PATH">5.9.3. Chemin de parcours des schémas</a></span></dt><dt><span class="sect2"><a href="ddl-schemas.html#DDL-SCHEMAS-PRIV">5.9.4. Schémas et droits</a></span></dt><dt><span class="sect2"><a href="ddl-schemas.html#DDL-SCHEMAS-CATALOG">5.9.5. Le schéma du catalogue système</a></span></dt><dt><span class="sect2"><a href="ddl-schemas.html#DDL-SCHEMAS-PATTERNS">5.9.6. Utilisation</a></span></dt><dt><span class="sect2"><a href="ddl-schemas.html#DDL-SCHEMAS-PORTABILITY">5.9.7. Portabilité</a></span></dt></dl></div><a id="id-1.5.4.11.2" class="indexterm"></a><p>
    Une instance de bases de données <span class="productname">PostgreSQL</span>
    contient une ou plusieurs base(s) nommée(s). Les rôles et quelques autres
    types d'objets sont partagés sur l'ensemble de l'instance. Une connexion
@@ -40,7 +47,11 @@
 
    Les schémas sont comparables aux répertoires du système d'exploitation, à
    ceci près qu'ils ne peuvent pas être imbriqués.
-  </p><div class="sect2" id="DDL-SCHEMAS-CREATE"><div class="titlepage"><div><div><h3 class="title">5.9.1. Créer un schéma <a href="#DDL-SCHEMAS-CREATE" class="id_link">#</a></h3></div></div></div><a id="id-1.5.4.11.7.2" class="indexterm"></a><p>
+  </p></div>
+
+### 5\.9\.1\. Créer un schéma { id="DDL-SCHEMAS-CREATE" }
+
+<div class="pgContent"><a id="id-1.5.4.11.7.2" class="indexterm"></a><p>
     Pour créer un schéma, on utilise la commande <a class="xref" href="sql-createschema.html" title="CREATE SCHEMA"><span class="refentrytitle">CREATE SCHEMA</span></a>. Le nom du schéma est libre. Par
     exemple : </p><pre class="programlisting">CREATE SCHEMA
     mon_schema;</pre><p>
@@ -99,7 +110,11 @@
     Les noms de schéma commençant par <code class="literal">pg_</code> sont réservés
     pour les besoins du système et ne peuvent être créés par les
     utilisateurs.
-   </p></div><div class="sect2" id="DDL-SCHEMAS-PUBLIC"><div class="titlepage"><div><div><h3 class="title">5.9.2. Le schéma public <a href="#DDL-SCHEMAS-PUBLIC" class="id_link">#</a></h3></div></div></div><a id="id-1.5.4.11.8.2" class="indexterm"></a><p>
+   </p></div>
+
+### 5\.9\.2\. Le schéma public { id="DDL-SCHEMAS-PUBLIC" }
+
+<div class="pgContent"><a id="id-1.5.4.11.8.2" class="indexterm"></a><p>
     Dans les sections précédentes, les tables sont créées sans qu'un nom de
     schéma soit indiqué. Par défaut, ces tables (et les autres objets) sont
     automatiquement placées dans un schéma nommé <span class="quote">« <span class="quote">public</span> »</span>. Toute
@@ -111,7 +126,11 @@
     et :
 
     </p><pre class="programlisting">CREATE TABLE public.produits ( ... );</pre><p>
-   </p></div><div class="sect2" id="DDL-SCHEMAS-PATH"><div class="titlepage"><div><div><h3 class="title">5.9.3. Chemin de parcours des schémas <a href="#DDL-SCHEMAS-PATH" class="id_link">#</a></h3></div></div></div><a id="id-1.5.4.11.9.2" class="indexterm"></a><a id="id-1.5.4.11.9.3" class="indexterm"></a><a id="id-1.5.4.11.9.4" class="indexterm"></a><p>
+   </p></div>
+
+### 5\.9\.3\. Chemin de parcours des schémas { id="DDL-SCHEMAS-PATH" }
+
+<div class="pgContent"><a id="id-1.5.4.11.9.2" class="indexterm"></a><a id="id-1.5.4.11.9.3" class="indexterm"></a><a id="id-1.5.4.11.9.4" class="indexterm"></a><p>
     Non seulement l'écriture de noms qualifiés est contraignante, mais il est,
     de toute façon, préférable de ne pas fixer un nom de schéma dans les
     applications. De ce fait, les tables sont souvent appelées par des
@@ -207,7 +226,11 @@
     En pratique, il est préférable de s'en remettre au chemin de recherche
     pour les opérateurs, afin de ne pas avoir à écrire quelque chose d'aussi
     étrange.
-   </p></div><div class="sect2" id="DDL-SCHEMAS-PRIV"><div class="titlepage"><div><div><h3 class="title">5.9.4. Schémas et droits <a href="#DDL-SCHEMAS-PRIV" class="id_link">#</a></h3></div></div></div><a id="id-1.5.4.11.10.2" class="indexterm"></a><p>
+   </p></div>
+
+### 5\.9\.4\. Schémas et droits { id="DDL-SCHEMAS-PRIV" }
+
+<div class="pgContent"><a id="id-1.5.4.11.10.2" class="indexterm"></a><p>
     Par défaut, les utilisateurs ne peuvent pas accéder aux objets présents dans
     les schémas qui ne leur appartiennent pas. Pour le permettre, le
     propriétaire du schéma doit donner le droit <code class="literal">USAGE</code> sur le
@@ -230,7 +253,11 @@
     <span class="quote">« <span class="quote">public</span> »</span> signifie <span class="quote">« <span class="quote">tout utilisateur</span> »</span>. Dans le
     premier cas, c'est un identifiant, dans le second, un mot-clé, d'où la
     casse différente. (Se reporter aux règles de la <a class="xref" href="sql-syntax-lexical.html#SQL-SYNTAX-IDENTIFIERS" title="4.1.1. identificateurs et mots-clés">Section 4.1.1</a>.)
-   </p></div><div class="sect2" id="DDL-SCHEMAS-CATALOG"><div class="titlepage"><div><div><h3 class="title">5.9.5. Le schéma du catalogue système <a href="#DDL-SCHEMAS-CATALOG" class="id_link">#</a></h3></div></div></div><a id="id-1.5.4.11.11.2" class="indexterm"></a><p>
+   </p></div>
+
+### 5\.9\.5\. Le schéma du catalogue système { id="DDL-SCHEMAS-CATALOG" }
+
+<div class="pgContent"><a id="id-1.5.4.11.11.2" class="indexterm"></a><p>
     En plus du schéma <code class="literal">public</code> et de ceux créés par les
     utilisateurs, chaque base de données contient un schéma
     <code class="literal">pg_catalog</code>. Celui-ci contient les tables système et
@@ -252,7 +279,11 @@
     par <code class="literal">pg_</code>. Il n'y a donc pas de conflit possible avec
     des noms de table utilisateur non qualifiés, sous réserve que les
     utilisateurs évitent le préfixe <code class="literal">pg_</code>.
-   </p></div><div class="sect2" id="DDL-SCHEMAS-PATTERNS"><div class="titlepage"><div><div><h3 class="title">5.9.6. Utilisation <a href="#DDL-SCHEMAS-PATTERNS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 5\.9\.6\. Utilisation { id="DDL-SCHEMAS-PATTERNS" }
+
+<div class="pgContent"><p>
     Les schémas peuvent être utilisés de différentes façons pour organiser les
     données. Un <em class="firstterm">modèle d'utilisation de schéma
     sécurisé</em> empêche tous les utilisateurs pour lesquels nous
@@ -325,7 +356,11 @@
     objets supplémentaires en les qualifiant avec le nom du schéma, ou bien
     ils peuvent placer les schémas supplémentaires dans leur chemin de
     recherche, suivant leur préférence.
-   </p></div><div class="sect2" id="DDL-SCHEMAS-PORTABILITY"><div class="titlepage"><div><div><h3 class="title">5.9.7. Portabilité <a href="#DDL-SCHEMAS-PORTABILITY" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 5\.9\.7\. Portabilité { id="DDL-SCHEMAS-PORTABILITY" }
+
+<div class="pgContent"><p>
     Dans le standard SQL, la notion d'objets d'un même schéma appartenant à
     des utilisateurs différents n'existe pas. De plus, certaines
     implantations ne permettent pas de créer des schémas de nom différent de
@@ -347,4 +382,4 @@
     <span class="foreignphrase"><em class="foreignphrase">namespace</em></span> en autorisant (peut-être de
     façon limitée) l'accès inter-bases de données. Dans ce cas, la
     portabilité maximale est obtenue en n'utilisant pas les schémas.
-   </p></div></div></div></body></html>
+   </p></div>

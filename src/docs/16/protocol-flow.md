@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>55.2. Flot de messages</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="protocol-overview.html" title="55.1. Aperçu" /><link rel="next" href="sasl-authentication.html" title="55.3. Authentification SASL" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="protocol.html">Protocole Frontend/Backend</a></span> » <span class="breadcrumb-node">Flot de messages</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="protocol-overview.html" title="55.1. Aperçu">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="protocol.html" title="Chapitre 55. Protocole Frontend/Backend">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sasl-authentication.html" title="55.3. Authentification SASL">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">55.1. Aperçu </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 55.3. Authentification SASL</td></tr></table></div><div class="sect1" id="PROTOCOL-FLOW"><div class="titlepage"><div><div><h2 class="title" style="clear: both">55.2. Flot de messages <a href="#PROTOCOL-FLOW" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="protocol-flow.html#PROTOCOL-FLOW-START-UP">55.2.1. Démarrage (Start-up)</a></span></dt><dt><span class="sect2"><a href="protocol-flow.html#PROTOCOL-FLOW-SIMPLE-QUERY">55.2.2. Requête simple</a></span></dt><dt><span class="sect2"><a href="protocol-flow.html#PROTOCOL-FLOW-EXT-QUERY">55.2.3. Requête étendue</a></span></dt><dt><span class="sect2"><a href="protocol-flow.html#PROTOCOL-FLOW-PIPELINING">55.2.4. Pipelines</a></span></dt><dt><span class="sect2"><a href="protocol-flow.html#PROTOCOL-FLOW-FUNCTION-CALL">55.2.5. Appel de fonction (<span class="foreignphrase"><em class="foreignphrase">Function Call</em></span>)</a></span></dt><dt><span class="sect2"><a href="protocol-flow.html#PROTOCOL-COPY">55.2.6. Opérations COPY</a></span></dt><dt><span class="sect2"><a href="protocol-flow.html#PROTOCOL-ASYNC">55.2.7. Opérations asynchrones</a></span></dt><dt><span class="sect2"><a href="protocol-flow.html#PROTOCOL-FLOW-CANCELING-REQUESTS">55.2.8. Annuler des requêtes en cours</a></span></dt><dt><span class="sect2"><a href="protocol-flow.html#PROTOCOL-FLOW-TERMINATION">55.2.9. Arrêt</a></span></dt><dt><span class="sect2"><a href="protocol-flow.html#PROTOCOL-FLOW-SSL">55.2.10. Chiffrement <acronym class="acronym">SSL</acronym> de la session</a></span></dt><dt><span class="sect2"><a href="protocol-flow.html#PROTOCOL-FLOW-GSSAPI">55.2.11. Chiffrement <acronym class="acronym">GSSAPI</acronym> des sessions</a></span></dt></dl></div><p>
+---
+title: "55.2. Flot de messages"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="protocol.html">Protocole Frontend/Backend</a></span> » <span class="breadcrumb-node">Flot de messages</span><div class="supported-versions">Supported Versions: <a href="../18/protocol-flow.html">18</a> / <a href="../17/protocol-flow.html">17</a> / <strong>16</strong> / <a href="../15/protocol-flow.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="protocol-overview.html" title="55.1. Aperçu">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="protocol.html" title="Chapitre 55. Protocole Frontend/Backend">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sasl-authentication.html" title="55.3. Authentification SASL">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">55.1. Aperçu </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 55.3. Authentification SASL</td></tr></table></div></div>
+
+## 55\.2\. Flot de messages { id="PROTOCOL-FLOW" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="protocol-flow.html#PROTOCOL-FLOW-START-UP">55.2.1. Démarrage (Start-up)</a></span></dt><dt><span class="sect2"><a href="protocol-flow.html#PROTOCOL-FLOW-SIMPLE-QUERY">55.2.2. Requête simple</a></span></dt><dt><span class="sect2"><a href="protocol-flow.html#PROTOCOL-FLOW-EXT-QUERY">55.2.3. Requête étendue</a></span></dt><dt><span class="sect2"><a href="protocol-flow.html#PROTOCOL-FLOW-PIPELINING">55.2.4. Pipelines</a></span></dt><dt><span class="sect2"><a href="protocol-flow.html#PROTOCOL-FLOW-FUNCTION-CALL">55.2.5. Appel de fonction (<span class="foreignphrase"><em class="foreignphrase">Function Call</em></span>)</a></span></dt><dt><span class="sect2"><a href="protocol-flow.html#PROTOCOL-COPY">55.2.6. Opérations COPY</a></span></dt><dt><span class="sect2"><a href="protocol-flow.html#PROTOCOL-ASYNC">55.2.7. Opérations asynchrones</a></span></dt><dt><span class="sect2"><a href="protocol-flow.html#PROTOCOL-FLOW-CANCELING-REQUESTS">55.2.8. Annuler des requêtes en cours</a></span></dt><dt><span class="sect2"><a href="protocol-flow.html#PROTOCOL-FLOW-TERMINATION">55.2.9. Arrêt</a></span></dt><dt><span class="sect2"><a href="protocol-flow.html#PROTOCOL-FLOW-SSL">55.2.10. Chiffrement <acronym class="acronym">SSL</acronym> de la session</a></span></dt><dt><span class="sect2"><a href="protocol-flow.html#PROTOCOL-FLOW-GSSAPI">55.2.11. Chiffrement <acronym class="acronym">GSSAPI</acronym> des sessions</a></span></dt></dl></div><p>
    Cette section décrit le flot de message et la sémantique de chaque type de
    message. (Les détails sur la représentation exacte de chaque message
    apparaît dans <a class="xref" href="protocol-message-formats.html" title="55.7. Formats de message">Section 55.7</a>.) Il existe
@@ -9,7 +16,11 @@
    les opérations asynchrones (incluant les réponses aux notifications et les
    annulations de commande), qui peuvent survenir à tout moment après la phase
    de démarrage.
-  </p><div class="sect2" id="PROTOCOL-FLOW-START-UP"><div class="titlepage"><div><div><h3 class="title">55.2.1. Démarrage (Start-up) <a href="#PROTOCOL-FLOW-START-UP" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 55\.2\.1\. Démarrage (Start\-up) { id="PROTOCOL-FLOW-START-UP" }
+
+<div class="pgContent"><p>
     Pour commencer une session, un client ouvre une connexion au serveur et
     envoie un message de démarrage. Ce message inclut les noms de l'utilisateur
     et de la base de données sur laquelle l'utilisateur souhaite se
@@ -162,7 +173,11 @@
     considérer le message ReadyForQuery comme débutant un cycle de commande ou
     de le considérer comme terminant la phase de démarrage et chaque cycle de
     commandes suivant.
-   </p></div><div class="sect2" id="PROTOCOL-FLOW-SIMPLE-QUERY"><div class="titlepage"><div><div><h3 class="title">55.2.2. Requête simple <a href="#PROTOCOL-FLOW-SIMPLE-QUERY" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 55\.2\.2\. Requête simple { id="PROTOCOL-FLOW-SIMPLE-QUERY" }
+
+<div class="pgContent"><p>
     Un cycle de requête simple est initié par le client envoyant un message
     Query au backend. The message inclut une commande SQL (ou des commandes)
     exprimée sous la forme d'une chaîne de caractères. Le backend envoie alors
@@ -250,7 +265,11 @@
     d'états qui acceptera tout type de message à tout moment où cela aurait du
     sens, plutôt que de coder des suppositions sur la séquence exacte des
     messages.
-   </p><div class="sect3" id="PROTOCOL-FLOW-MULTI-STATEMENT"><div class="titlepage"><div><div><h4 class="title">55.2.2.1. Plusieurs requêtes dans le mode requête simple <a href="#PROTOCOL-FLOW-MULTI-STATEMENT" class="id_link">#</a></h4></div></div></div><p>
+   </p></div>
+
+#### 55\.2\.2\.1\. Plusieurs requêtes dans le mode requête simple { id="PROTOCOL-FLOW-MULTI-STATEMENT" }
+
+<div class="pgContent"><p>
      Quand un message simple Query contient plus d'une requête SQL (séparé par
      des points-virgules), ces requêtes sont exécutées comme une seule
      transaction, sauf si des commandes de contrôle de transaction explicites
@@ -362,7 +381,11 @@ SELCT 1/0;
      <code class="function">transaction_timestamp()</code>, sauf dans les cas où la
      chaîne de requêtes finit avec une transaction précédemment démarrée et
      en commence une nouvelle.
-    </p></div></div><div class="sect2" id="PROTOCOL-FLOW-EXT-QUERY"><div class="titlepage"><div><div><h3 class="title">55.2.3. Requête étendue <a href="#PROTOCOL-FLOW-EXT-QUERY" class="id_link">#</a></h3></div></div></div><p>
+    </p></div>
+
+### 55\.2\.3\. Requête étendue { id="PROTOCOL-FLOW-EXT-QUERY" }
+
+<div class="pgContent"><p>
     Le protocole de requête étendue divise le protocole de requête simple décrit
     ci-dessus en plusieurs étapes.  Le résultat des étapes préparatoires peut
     être ré-utilisé plusieurs fois pour améliorer l'efficacité.  De plus, des
@@ -543,7 +566,11 @@ SELCT 1/0;
      chaque requête, les unes à la suite des autres.  Une autre différence est
      qu'il ne renvoie pas les messages ParseComplete, BindComplete,
      CloseComplete et NoData.
-    </p></div></div><div class="sect2" id="PROTOCOL-FLOW-PIPELINING"><div class="titlepage"><div><div><h3 class="title">55.2.4. Pipelines <a href="#PROTOCOL-FLOW-PIPELINING" class="id_link">#</a></h3></div></div></div><a id="id-1.10.6.7.6.2" class="indexterm"></a><p>
+    </p></div></div>
+
+### 55\.2\.4\. Pipelines { id="PROTOCOL-FLOW-PIPELINING" }
+
+<div class="pgContent"><a id="id-1.10.6.7.6.2" class="indexterm"></a><p>
     L'utilisation du protocole de requête étendue autorise les
     <em class="firstterm">pipelines</em>, autrement dit l'envoi d'une série de
     requêtes sans attendre que les premières se terminent. Ceci réduit le nombre
@@ -584,7 +611,11 @@ SELCT 1/0;
     atteigne le nombre de Sync envoyés. Compter les réponses de fin de commande
     n'est pas fiable car certaines commandes pourraient être ignorées et
     donc ne pas produire de message de fin.
-   </p></div><div class="sect2" id="PROTOCOL-FLOW-FUNCTION-CALL"><div class="titlepage"><div><div><h3 class="title">55.2.5. Appel de fonction (<span class="foreignphrase"><em class="foreignphrase">Function Call</em></span>) <a href="#PROTOCOL-FLOW-FUNCTION-CALL" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 55\.2\.5\. Appel de fonction (<span class="foreignphrase"><em class="foreignphrase">Function Call</em></span>) { id="PROTOCOL-FLOW-FUNCTION-CALL" }
+
+<div class="pgContent"><p>
     Le sous-protocole d'appel de fonction permet au client de demander un appel
     direct de toute fonction qui existe dans le catalogue système
     <code class="structname">pg_proc</code> de la base de données. Le client doit avoir
@@ -620,7 +651,11 @@ SELCT 1/0;
         fonction. Les notes sont en plus des autres réponses, autrement dit le
         backend continuera à traiter la commande.
        </p></dd></dl></div><p>
-   </p></div><div class="sect2" id="PROTOCOL-COPY"><div class="titlepage"><div><div><h3 class="title">55.2.6. Opérations COPY <a href="#PROTOCOL-COPY" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 55\.2\.6\. Opérations COPY { id="PROTOCOL-COPY" }
+
+<div class="pgContent"><p>
     La commande <code class="command">COPY</code> permet une transfert de données en masse
     très rapide du ou à partir du serveur. Les opérations de copie vers le
     serveur (<span class="foreignphrase"><em class="foreignphrase">copy-in</em></span>) ou à partir du serveur
@@ -714,7 +749,11 @@ SELCT 1/0;
     codes format utilisés pour chaque colonne. (Sur l'implémentation actuelle,
     toutes les colonnes d'une opération <code class="command">COPY</code> donnée
     utiliseront le même format, mais le design des messages ne le force pas.)
-   </p></div><div class="sect2" id="PROTOCOL-ASYNC"><div class="titlepage"><div><div><h3 class="title">55.2.7. Opérations asynchrones <a href="#PROTOCOL-ASYNC" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 55\.2\.7\. Opérations asynchrones { id="PROTOCOL-ASYNC" }
+
+<div class="pgContent"><p>
     Il existe différents cas où le backend enverra des messages qui ne sont pas
     spécifiquement demandés par le flux de commande du client. Les clients
     doivent être préparés à gérer aussi ces messages à tout moment, même quand
@@ -773,7 +812,11 @@ SELCT 1/0;
      ReadyForQuery. Il est déconseillé de concevoir la logique du client comme
      assumant cela. Une bonne pratique est d'être capable d'accepter un message
      NotificationResponse à tout moment dans le protocole.
-    </p></div></div><div class="sect2" id="PROTOCOL-FLOW-CANCELING-REQUESTS"><div class="titlepage"><div><div><h3 class="title">55.2.8. Annuler des requêtes en cours <a href="#PROTOCOL-FLOW-CANCELING-REQUESTS" class="id_link">#</a></h3></div></div></div><p>
+    </p></div></div>
+
+### 55\.2\.8\. Annuler des requêtes en cours { id="PROTOCOL-FLOW-CANCELING-REQUESTS" }
+
+<div class="pgContent"><p>
     Lors du traitement d'une requête, le client pourrait demander l'annulation
     de la requête. La demande d'annulation n'est pas envoyée directement sur la
     connexion ouverte sur le backend pour des raisons d'efficacité de
@@ -818,7 +861,11 @@ SELCT 1/0;
     des personnes non autorisées pourraient tenter d'annuler des requêtes. Le
     risque de sécurité est mitigé par le besoin d'une clé secrète générée
     dynamiquement, à fournir lors de demandes d'annulation.
-   </p></div><div class="sect2" id="PROTOCOL-FLOW-TERMINATION"><div class="titlepage"><div><div><h3 class="title">55.2.9. Arrêt <a href="#PROTOCOL-FLOW-TERMINATION" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 55\.2\.9\. Arrêt { id="PROTOCOL-FLOW-TERMINATION" }
+
+<div class="pgContent"><p>
     La procédure normale et propre d'arrêt est que le client envoie un message
     Terminate et ferme immédiatement la connexion. Sur réception de ce message,
     le backend ferme la connexion et quitte.
@@ -845,7 +892,11 @@ SELCT 1/0;
     transaction (séquence <code class="command">BEGIN</code> ...
     <code class="command">COMMIT</code>), alors ses résultats pourraient être validées
     avant que le backend ne s'aperçoive de la déconnexion.
-   </p></div><div class="sect2" id="PROTOCOL-FLOW-SSL"><div class="titlepage"><div><div><h3 class="title">55.2.10. Chiffrement <acronym class="acronym">SSL</acronym> de la session <a href="#PROTOCOL-FLOW-SSL" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 55\.2\.10\. Chiffrement <acronym class="acronym">SSL</acronym> de la session { id="PROTOCOL-FLOW-SSL" }
+
+<div class="pgContent"><p>
     Si <span class="productname">PostgreSQL</span> a été compilé avec le support de
     <acronym class="acronym">SSL</acronym>, les communications client/backend peuvent être
     chiffrés en utilisant <acronym class="acronym">SSL</acronym>. Cela fournit une sécurité sur
@@ -899,7 +950,11 @@ SELCT 1/0;
     force un chiffrement <acronym class="acronym">SSL</acronym>, l'administrateur peut
     configurer le serveur de telle façon qu'il rejette les sessions non
     chiffrées. Cela se fait pendant la vérification de l'authentification.
-   </p></div><div class="sect2" id="PROTOCOL-FLOW-GSSAPI"><div class="titlepage"><div><div><h3 class="title">55.2.11. Chiffrement <acronym class="acronym">GSSAPI</acronym> des sessions <a href="#PROTOCOL-FLOW-GSSAPI" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 55\.2\.11\. Chiffrement <acronym class="acronym">GSSAPI</acronym> des sessions { id="PROTOCOL-FLOW-GSSAPI" }
+
+<div class="pgContent"><p>
     Si <span class="productname">PostgreSQL</span> a été compilé avec le support de
     <acronym class="acronym">GSSAPI</acronym>, les communications client/backend peuvent être
     chiffrées en utilisant <acronym class="acronym">GSSAPI</acronym>. Ceci fournit une sécurité
@@ -973,4 +1028,4 @@ SELCT 1/0;
     force un chiffrement <acronym class="acronym">GSSAPI</acronym>, l'administrateur peut
     configurer le serveur de telle façon qu'il rejette les sessions non
     chiffrées. Cela se fait pendant la vérification de l'authentification.
-   </p></div></div></div></body></html>
+   </p></div>

@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>38.5. Fonctions en langage de requêtes (SQL)</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="xproc.html" title="38.4. Procédures utilisateur" /><link rel="next" href="xfunc-overload.html" title="38.6. Surcharge des fonctions" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="extend.html">Étendre <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Fonctions en langage de requêtes (<acronym class="acronym">SQL</acronym>)</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="xproc.html" title="38.4. Procédures utilisateur">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="extend.html" title="Chapitre 38. Étendre SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="xfunc-overload.html" title="38.6. Surcharge des fonctions">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">38.4. Procédures utilisateur </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 38.6. Surcharge des fonctions</td></tr></table></div><div class="sect1" id="XFUNC-SQL"><div class="titlepage"><div><div><h2 class="title" style="clear: both">38.5. Fonctions en langage de requêtes (<acronym class="acronym">SQL</acronym>) <a href="#XFUNC-SQL" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="xfunc-sql.html#XFUNC-SQL-FUNCTION-ARGUMENTS">38.5.1. Arguments pour les fonctions <acronym class="acronym">SQL</acronym></a></span></dt><dt><span class="sect2"><a href="xfunc-sql.html#XFUNC-SQL-BASE-FUNCTIONS">38.5.2. Fonctions <acronym class="acronym">SQL</acronym> sur les types de base</a></span></dt><dt><span class="sect2"><a href="xfunc-sql.html#XFUNC-SQL-COMPOSITE-FUNCTIONS">38.5.3. Fonctions <acronym class="acronym">SQL</acronym> sur les types composites</a></span></dt><dt><span class="sect2"><a href="xfunc-sql.html#XFUNC-OUTPUT-PARAMETERS">38.5.4. Fonctions <acronym class="acronym">SQL</acronym> avec des paramètres en sortie</a></span></dt><dt><span class="sect2"><a href="xfunc-sql.html#XFUNC-OUTPUT-PARAMETERS-PROC">38.5.5. <acronym class="acronym">SQL</acronym> Procedures with Output Parameters</a></span></dt><dt><span class="sect2"><a href="xfunc-sql.html#XFUNC-SQL-VARIADIC-FUNCTIONS">38.5.6. Fonctions <acronym class="acronym">SQL</acronym> avec un nombre variables d'arguments</a></span></dt><dt><span class="sect2"><a href="xfunc-sql.html#XFUNC-SQL-PARAMETER-DEFAULTS">38.5.7. Fonctions <acronym class="acronym">SQL</acronym> avec des valeurs par défaut
+---
+title: "38.5. Fonctions en langage de requêtes (SQL)"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="extend.html">Étendre <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Fonctions en langage de requêtes (<acronym class="acronym">SQL</acronym>)</span><div class="supported-versions">Supported Versions: <a href="../18/xfunc-sql.html">18</a> / <a href="../17/xfunc-sql.html">17</a> / <strong>16</strong> / <a href="../15/xfunc-sql.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="xproc.html" title="38.4. Procédures utilisateur">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="extend.html" title="Chapitre 38. Étendre SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="xfunc-overload.html" title="38.6. Surcharge des fonctions">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">38.4. Procédures utilisateur </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 38.6. Surcharge des fonctions</td></tr></table></div></div>
+
+## 38\.5\. Fonctions en langage de requêtes (<acronym class="acronym">SQL</acronym>) { id="XFUNC-SQL" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="xfunc-sql.html#XFUNC-SQL-FUNCTION-ARGUMENTS">38.5.1. Arguments pour les fonctions <acronym class="acronym">SQL</acronym></a></span></dt><dt><span class="sect2"><a href="xfunc-sql.html#XFUNC-SQL-BASE-FUNCTIONS">38.5.2. Fonctions <acronym class="acronym">SQL</acronym> sur les types de base</a></span></dt><dt><span class="sect2"><a href="xfunc-sql.html#XFUNC-SQL-COMPOSITE-FUNCTIONS">38.5.3. Fonctions <acronym class="acronym">SQL</acronym> sur les types composites</a></span></dt><dt><span class="sect2"><a href="xfunc-sql.html#XFUNC-OUTPUT-PARAMETERS">38.5.4. Fonctions <acronym class="acronym">SQL</acronym> avec des paramètres en sortie</a></span></dt><dt><span class="sect2"><a href="xfunc-sql.html#XFUNC-OUTPUT-PARAMETERS-PROC">38.5.5. <acronym class="acronym">SQL</acronym> Procedures with Output Parameters</a></span></dt><dt><span class="sect2"><a href="xfunc-sql.html#XFUNC-SQL-VARIADIC-FUNCTIONS">38.5.6. Fonctions <acronym class="acronym">SQL</acronym> avec un nombre variables d'arguments</a></span></dt><dt><span class="sect2"><a href="xfunc-sql.html#XFUNC-SQL-PARAMETER-DEFAULTS">38.5.7. Fonctions <acronym class="acronym">SQL</acronym> avec des valeurs par défaut
       pour les arguments</a></span></dt><dt><span class="sect2"><a href="xfunc-sql.html#XFUNC-SQL-TABLE-FUNCTIONS">38.5.8. Fonctions <acronym class="acronym">SQL</acronym> comme sources de table</a></span></dt><dt><span class="sect2"><a href="xfunc-sql.html#XFUNC-SQL-FUNCTIONS-RETURNING-SET">38.5.9. Fonctions <acronym class="acronym">SQL</acronym> renvoyant un ensemble </a></span></dt><dt><span class="sect2"><a href="xfunc-sql.html#XFUNC-SQL-FUNCTIONS-RETURNING-TABLE">38.5.10. Fonctions <acronym class="acronym">SQL</acronym> renvoyant <code class="literal">TABLE</code></a></span></dt><dt><span class="sect2"><a href="xfunc-sql.html#XFUNC-SQL-POLYMORPHIC-FUNCTIONS">38.5.11. Fonctions <acronym class="acronym">SQL</acronym> polymorphes</a></span></dt><dt><span class="sect2"><a href="xfunc-sql.html#XFUNC-SQL-COLLATIONS">38.5.12. Fonctions <acronym class="acronym">SQL</acronym> et collationnement</a></span></dt></dl></div><a id="id-1.8.3.8.2" class="indexterm"></a><p>
   Les fonctions SQL exécutent une liste arbitraire d'instructions SQL et
   renvoient le résultat de la dernière requête de cette liste. Dans le cas
@@ -91,7 +98,11 @@ CALL clean_emp();
   (<code class="literal">'</code>) et les antislashs (<code class="literal">\</code>), en supposant
   que vous utilisiez la syntaxe d'échappement de chaînes, utilisés dans le corps
   de la fonction (voir la <a class="xref" href="sql-syntax-lexical.html#SQL-SYNTAX-STRINGS" title="4.1.2.1. Constantes de chaînes">Section 4.1.2.1</a>).
- </p><div class="sect2" id="XFUNC-SQL-FUNCTION-ARGUMENTS"><div class="titlepage"><div><div><h3 class="title">38.5.1. Arguments pour les fonctions <acronym class="acronym">SQL</acronym> <a href="#XFUNC-SQL-FUNCTION-ARGUMENTS" class="id_link">#</a></h3></div></div></div><a id="id-1.8.3.8.10.2" class="indexterm"></a><p>
+ </p></div>
+
+### 38\.5\.1\. Arguments pour les fonctions <acronym class="acronym">SQL</acronym> { id="XFUNC-SQL-FUNCTION-ARGUMENTS" }
+
+<div class="pgContent"><a id="id-1.8.3.8.10.2" class="indexterm"></a><p>
    Les arguments d'une fonction SQL peuvent être référencés dans le corps de
    la fonction en utilisant soit les noms soit les numéros. Des exemples de
    chaque méthode se trouvent ci-dessous.
@@ -136,7 +147,11 @@ CALL clean_emp();
     fonction SQL a été ajoutée à <span class="productname">PostgreSQL</span> 9.2.
     Les fonctions devant être utilisées sur des versions antérieures doivent
     utiliser la notation <code class="literal">$<em class="replaceable"><code>n</code></em></code>.
-   </p></div></div><div class="sect2" id="XFUNC-SQL-BASE-FUNCTIONS"><div class="titlepage"><div><div><h3 class="title">38.5.2. Fonctions <acronym class="acronym">SQL</acronym> sur les types de base <a href="#XFUNC-SQL-BASE-FUNCTIONS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div></div>
+
+### 38\.5\.2\. Fonctions <acronym class="acronym">SQL</acronym> sur les types de base { id="XFUNC-SQL-BASE-FUNCTIONS" }
+
+<div class="pgContent"><p>
    La fonction <acronym class="acronym">SQL</acronym> la plus simple possible n'a pas
    d'argument et retourne un type de base tel que <code class="type">integer</code> :
    </p><pre class="screen">CREATE FUNCTION un() RETURNS integer AS $$
@@ -257,7 +272,11 @@ $$ LANGUAGE SQL;
    implicitement en <code class="type">float8</code> (voir <a class="xref" href="typeconv.html" title="Chapitre 10. Conversion de types">Chapitre 10</a> or
    <a class="xref" href="sql-createcast.html" title="CREATE CAST"><span class="refentrytitle">CREATE CAST</span></a> pour plus d'informations sur les
    conversions).
-  </p></div><div class="sect2" id="XFUNC-SQL-COMPOSITE-FUNCTIONS"><div class="titlepage"><div><div><h3 class="title">38.5.3. Fonctions <acronym class="acronym">SQL</acronym> sur les types composites <a href="#XFUNC-SQL-COMPOSITE-FUNCTIONS" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 38\.5\.3\. Fonctions <acronym class="acronym">SQL</acronym> sur les types composites { id="XFUNC-SQL-COMPOSITE-FUNCTIONS" }
+
+<div class="pgContent"><p>
    Quand nous écrivons une fonction avec des arguments de type composite,
    nous devons non seulement spécifier l'argument utilisé,
    mais aussi spécifier l'attribut désiré de cet argument (champ). Par
@@ -418,7 +437,11 @@ LINE 1: SELECT nouveau_emp().nom;
      </p><p>
       Comme expliqué dans <a class="xref" href="rowtypes.html#ROWTYPES-USAGE" title="8.16.5. Utiliser des types composites dans les requêtes">Section 8.16.5</a>, la notation avec des
       champs et la notation fonctionnelle sont équivalentes.
-     </p></div><div class="sect2" id="XFUNC-OUTPUT-PARAMETERS"><div class="titlepage"><div><div><h3 class="title">38.5.4. Fonctions <acronym class="acronym">SQL</acronym> avec des paramètres en sortie <a href="#XFUNC-OUTPUT-PARAMETERS" class="id_link">#</a></h3></div></div></div><a id="id-1.8.3.8.13.2" class="indexterm"></a><p>
+     </p></div>
+
+### 38\.5\.4\. Fonctions <acronym class="acronym">SQL</acronym> avec des paramètres en sortie { id="XFUNC-OUTPUT-PARAMETERS" }
+
+<div class="pgContent"><a id="id-1.8.3.8.13.2" class="indexterm"></a><p>
       Une autre façon de décrire les résultats d'une fonction est de la
       définir avec des <em class="firstterm">paramètres en sortie</em> comme dans cet
       exemple :
@@ -489,7 +512,11 @@ DROP FUNCTION ajoute_n_produit (int, int);
       type d'enregistrement résultat). Les paramètres
       <code class="literal">VARIADIC</code> sont des paramètres en entrées, mais sont
       traités spécifiquement comme indiqué ci-dessous.
-     </p></div><div class="sect2" id="XFUNC-OUTPUT-PARAMETERS-PROC"><div class="titlepage"><div><div><h3 class="title">38.5.5. <acronym class="acronym">SQL</acronym> Procedures with Output Parameters <a href="#XFUNC-OUTPUT-PARAMETERS-PROC" class="id_link">#</a></h3></div></div></div><a id="id-1.8.3.8.14.2" class="indexterm"></a><p>
+     </p></div>
+
+### 38\.5\.5\. <acronym class="acronym">SQL</acronym> Procedures with Output Parameters { id="XFUNC-OUTPUT-PARAMETERS-PROC" }
+
+<div class="pgContent"><a id="id-1.8.3.8.14.2" class="indexterm"></a><p>
      Les paramètres de sortie sont aussi utilisables dans les procédures mais
      leur fonctionnement est légèrement différent par rapport aux paramètres
      de sortie des fonctions. Dans les commandes <code class="command">CALL</code>,
@@ -518,7 +545,11 @@ CALL tp1(17, 100.0, NULL);
      <code class="literal">NULL</code>, vous devez écrire une variable qui recevra la
      sortie de la procédure. Voir <a class="xref" href="plpgsql-control-structures.html#PLPGSQL-STATEMENTS-CALLING-PROCEDURE" title="43.6.3. Appeler une procédure">Section 43.6.3</a> pour plus
      d'informations.
-    </p></div><div class="sect2" id="XFUNC-SQL-VARIADIC-FUNCTIONS"><div class="titlepage"><div><div><h3 class="title">38.5.6. Fonctions <acronym class="acronym">SQL</acronym> avec un nombre variables d'arguments <a href="#XFUNC-SQL-VARIADIC-FUNCTIONS" class="id_link">#</a></h3></div></div></div><a id="id-1.8.3.8.15.2" class="indexterm"></a><a id="id-1.8.3.8.15.3" class="indexterm"></a><p>
+    </p></div>
+
+### 38\.5\.6\. Fonctions <acronym class="acronym">SQL</acronym> avec un nombre variables d'arguments { id="XFUNC-SQL-VARIADIC-FUNCTIONS" }
+
+<div class="pgContent"><a id="id-1.8.3.8.15.2" class="indexterm"></a><a id="id-1.8.3.8.15.3" class="indexterm"></a><p>
       Les fonctions <acronym class="acronym">SQL</acronym> peuvent accepter un nombre variable
       d'arguments à condition que tous les arguments <span class="quote">« <span class="quote">optionnels</span> »</span>
       sont du même type. Les arguments optionnels seront passés à la fonction
@@ -601,8 +632,11 @@ SELECT mleast(VARIADIC arr =&gt; ARRAY[10, -1, 5, 4.4]);
 SELECT mleast(arr =&gt; 10);
 SELECT mleast(arr =&gt; ARRAY[10, -1, 5, 4.4]);
       </pre><p>
-     </p></div><div class="sect2" id="XFUNC-SQL-PARAMETER-DEFAULTS"><div class="titlepage"><div><div><h3 class="title">38.5.7. Fonctions <acronym class="acronym">SQL</acronym> avec des valeurs par défaut
-      pour les arguments <a href="#XFUNC-SQL-PARAMETER-DEFAULTS" class="id_link">#</a></h3></div></div></div><a id="id-1.8.3.8.16.2" class="indexterm"></a><p>
+     </p></div>
+
+### 38\.5\.7\. Fonctions <acronym class="acronym">SQL</acronym> avec des valeurs par défaut pour les arguments { id="XFUNC-SQL-PARAMETER-DEFAULTS" }
+
+<div class="pgContent"><a id="id-1.8.3.8.16.2" class="indexterm"></a><p>
       Les fonctions peuvent être déclarées avec des valeurs par défaut pour
       certains des paramètres en entrée ou pour tous. Les valeurs par défaut
       sont insérées quand la fonction est appelée avec moins d'arguments qu'à
@@ -649,7 +683,11 @@ ERROR:  function foo() does not exist
       </pre><p>
       Le signe <code class="literal">=</code> peut aussi être utilisé à la place du mot clé
       <code class="literal">DEFAULT</code>,
-     </p></div><div class="sect2" id="XFUNC-SQL-TABLE-FUNCTIONS"><div class="titlepage"><div><div><h3 class="title">38.5.8. Fonctions <acronym class="acronym">SQL</acronym> comme sources de table <a href="#XFUNC-SQL-TABLE-FUNCTIONS" class="id_link">#</a></h3></div></div></div><p>
+     </p></div>
+
+### 38\.5\.8\. Fonctions <acronym class="acronym">SQL</acronym> comme sources de table { id="XFUNC-SQL-TABLE-FUNCTIONS" }
+
+<div class="pgContent"><p>
       Toutes les fonctions SQL peuvent être utilisées dans la clause
       <code class="literal">FROM</code> d'une requête mais ceci est particulièrement utile pour les
       fonctions renvoyant des types composites. Si la fonction est définie pour
@@ -683,7 +721,11 @@ SELECT *, upper(foonom) FROM recupfoo(1) AS t1;
       Notez que nous n'obtenons qu'une ligne comme résultat de la fonction. Ceci
       parce que nous n'avons pas utilisé l'instruction <code class="literal">SETOF</code>. Cette
       instruction est décrite dans la prochaine section.
-     </p></div><div class="sect2" id="XFUNC-SQL-FUNCTIONS-RETURNING-SET"><div class="titlepage"><div><div><h3 class="title">38.5.9. Fonctions <acronym class="acronym">SQL</acronym> renvoyant un ensemble  <a href="#XFUNC-SQL-FUNCTIONS-RETURNING-SET" class="id_link">#</a></h3></div></div></div><a id="id-1.8.3.8.18.2" class="indexterm"></a><p>
+     </p></div>
+
+### 38\.5\.9\. Fonctions <acronym class="acronym">SQL</acronym> renvoyant un ensemble { id="XFUNC-SQL-FUNCTIONS-RETURNING-SET" }
+
+<div class="pgContent"><a id="id-1.8.3.8.18.2" class="indexterm"></a><p>
       Quand une fonction SQL est déclarée renvoyer un <code class="literal">SETOF
        <em class="replaceable"><code>un_type</code></em></code>, la requête finale de
       la fonction est complètement exécutée et chaque ligne extraite est renvoyée
@@ -938,7 +980,11 @@ SELECT x, case_generate_series(y &gt; 0, 1, z, 5) FROM tab;
        </pre><p>
        Cette formulation fonctionnera de la même façon sur toutes les versions
        de <span class="productname">PostgreSQL</span>.
-      </p></div></div><div class="sect2" id="XFUNC-SQL-FUNCTIONS-RETURNING-TABLE"><div class="titlepage"><div><div><h3 class="title">38.5.10. Fonctions <acronym class="acronym">SQL</acronym> renvoyant <code class="literal">TABLE</code> <a href="#XFUNC-SQL-FUNCTIONS-RETURNING-TABLE" class="id_link">#</a></h3></div></div></div><a id="id-1.8.3.8.19.2" class="indexterm"></a><p>
+      </p></div></div>
+
+### 38\.5\.10\. Fonctions <acronym class="acronym">SQL</acronym> renvoyant <code class="literal">TABLE</code> { id="XFUNC-SQL-FUNCTIONS-RETURNING-TABLE" }
+
+<div class="pgContent"><a id="id-1.8.3.8.19.2" class="indexterm"></a><p>
       Il existe une autre façon de déclarer une fonction comme renvoyant un
       ensemble de données. Cela passe par la syntaxe <code class="literal">RETURNS
        TABLE(<em class="replaceable"><code>colonnes</code></em>)</code>. C'est équivalent
@@ -962,7 +1008,11 @@ $$ LANGUAGE SQL;
       <code class="literal">OUT</code> ou <code class="literal">INOUT</code> avec la notation
       <code class="literal">RETURNS TABLE</code>  --  vous devez indiquer toutes les
       colonnes en sortie dans la liste <code class="literal">TABLE</code>.
-     </p></div><div class="sect2" id="XFUNC-SQL-POLYMORPHIC-FUNCTIONS"><div class="titlepage"><div><div><h3 class="title">38.5.11. Fonctions <acronym class="acronym">SQL</acronym> polymorphes <a href="#XFUNC-SQL-POLYMORPHIC-FUNCTIONS" class="id_link">#</a></h3></div></div></div><p>
+     </p></div>
+
+### 38\.5\.11\. Fonctions <acronym class="acronym">SQL</acronym> polymorphes { id="XFUNC-SQL-POLYMORPHIC-FUNCTIONS" }
+
+<div class="pgContent"><p>
       Les fonctions <acronym class="acronym">SQL</acronym> peuvent être déclarées pour accepter
       et renvoyer les types décrits dans <a class="xref" href="extend-type-system.html#EXTEND-TYPES-POLYMORPHIC" title="38.2.5. Types et fonctions polymorphes">Section 38.2.5</a>. Voici une fonction polymorphe
       <code class="function">cree_tableau</code> qui construit un tableau à partir de
@@ -1086,7 +1136,11 @@ SELECT concat_values('|', 1, 4, 2);
  1|4|2
 (1 row)
       </pre><p>
-     </p></div><div class="sect2" id="XFUNC-SQL-COLLATIONS"><div class="titlepage"><div><div><h3 class="title">38.5.12. Fonctions <acronym class="acronym">SQL</acronym> et collationnement <a href="#XFUNC-SQL-COLLATIONS" class="id_link">#</a></h3></div></div></div><a id="id-1.8.3.8.21.2" class="indexterm"></a><p>
+     </p></div>
+
+### 38\.5\.12\. Fonctions <acronym class="acronym">SQL</acronym> et collationnement { id="XFUNC-SQL-COLLATIONS" }
+
+<div class="pgContent"><a id="id-1.8.3.8.21.2" class="indexterm"></a><p>
       Lorsqu'une fonction SQL dispose d'un ou plusieurs paramètres d'un
       type de données collationnable, le collationnement applicable
       est déterminé pour chacun des appels à la fonction afin de
@@ -1139,4 +1193,4 @@ $$ LANGUAGE SQL;
       Le comportement des paramètres collationnables peut donc être
       assimilé à une forme limitée de polymorphisme, uniquement
       applicable aux types de données textuels.
-     </p></div></div></div></body></html>
+     </p></div>

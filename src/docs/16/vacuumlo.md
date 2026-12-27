@@ -1,6 +1,21 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>vacuumlo</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="oid2name.html" title="oid2name" /><link rel="next" href="contrib-prog-server.html" title="G.2. Applications serveurs" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib-prog.html">Programmes supplémentaires fournis</a></span> » <span class="breadcrumb-link"><a href="contrib-prog-client.html">Applications clients</a></span> » <span class="breadcrumb-node"><span class="application">vacuumlo</span></span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="oid2name.html" title="oid2name">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib-prog-client.html" title="G.1. Applications clients">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="contrib-prog-server.html" title="G.2. Applications serveurs">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">oid2name </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> G.2. Applications serveurs</td></tr></table></div><div class="refentry" id="VACUUMLO"><div class="titlepage"></div><a id="id-1.11.8.4.4.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle"><span class="application">vacuumlo</span></span></h2><p>vacuumlo — supprimer les Large Objects orphelins à partir d'une base de
-   données <span class="productname">PostgreSQL</span></p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p id="id-1.11.8.4.4.4.1"><code class="command">vacuumlo</code> [<em class="replaceable"><code>option</code></em>...]  <em class="replaceable"><code>nom_base</code></em>... </p></div></div><div class="refsect1" id="id-1.11.8.4.4.5"><h2>Description</h2><p>
+---
+title: "vacuumlo"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib-prog.html">Programmes supplémentaires fournis</a></span> » <span class="breadcrumb-link"><a href="contrib-prog-client.html">Applications clients</a></span> » <span class="breadcrumb-node"><span class="application">vacuumlo</span></span><div class="supported-versions">Supported Versions: <a href="../18/vacuumlo.html">18</a> / <a href="../17/vacuumlo.html">17</a> / <strong>16</strong> / <a href="../15/vacuumlo.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="oid2name.html" title="oid2name">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib-prog-client.html" title="G.1. Applications clients">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="contrib-prog-server.html" title="G.2. Applications serveurs">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">oid2name </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> G.2. Applications serveurs</td></tr></table></div><a id="VACUUMLO"></a><div class="titlepage"></div><a id="id-1.11.8.4.4.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle"><span class="application">vacuumlo</span></span>
+
+<div class="pgContent"><p>vacuumlo — supprimer les Large Objects orphelins à partir d'une base de
+   données <span class="productname">PostgreSQL</span></p></div>
+
+## Synopsis
+
+<div class="pgContent"><div class="cmdsynopsis"><p id="id-1.11.8.4.4.4.1"><code class="command">vacuumlo</code> [<em class="replaceable"><code>option</code></em>...]  <em class="replaceable"><code>nom_base</code></em>... </p></div></div>
+
+## Description { id="id-1.11.8.4.4.5" }
+
+<div class="pgContent"><p>
    <span class="application">vacuumlo</span> est un outil simple qui supprimera tous
    les « Large Objects » <span class="quote">« <span class="quote">orphelins</span> »</span> d'une base de
    données <span class="productname">PostgreSQL</span>. Un « Large
@@ -15,7 +30,11 @@
   </p><p>
    Toutes les bases de données indiquées sur la ligne de commande sont
    traitées.
-  </p></div><div class="refsect1" id="id-1.11.8.4.4.6"><h2>Options</h2><p>
+  </p></div>
+
+## Options { id="id-1.11.8.4.4.6" }
+
+<div class="pgContent"><p>
    <span class="application">vacuumlo</span> accepte les arguments suivants en ligne
    de commande :
 
@@ -54,7 +73,11 @@
        cas, il est préférable d'ajouter l'option <code class="option">-W</code> pour éviter
        la tentative de connexion.
       </p></dd></dl></div><p>
-  </p></div><div class="refsect1" id="id-1.11.8.4.4.7"><h2>Environnement</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="envar">PGHOST</code><br /></span><span class="term"><code class="envar">PGPORT</code><br /></span><span class="term"><code class="envar">PGUSER</code></span></dt><dd><p>
+  </p></div>
+
+## Environnement { id="id-1.11.8.4.4.7" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="envar">PGHOST</code><br /></span><span class="term"><code class="envar">PGPORT</code><br /></span><span class="term"><code class="envar">PGUSER</code></span></dt><dd><p>
       Paramètres de connexion par défaut.
      </p></dd></dl></div><p>
    Cet utilitaire, comme la plupart des autres utilitaires
@@ -66,7 +89,11 @@
    non, utiliser de la couleur dans les messages de diagnostic. Les valeurs
    possibles sont <code class="literal">always</code>, <code class="literal">auto</code> et
    <code class="literal">never</code>.
-  </p></div><div class="refsect1" id="id-1.11.8.4.4.8"><h2>Notes</h2><p>
+  </p></div>
+
+## Notes { id="id-1.11.8.4.4.8" }
+
+<div class="pgContent"><p>
    <span class="application">vacuumlo</span> fonctionne avec la méthode suivante.
    Tout d'abord, <span class="application">vacuumlo</span> construit une table
    temporaire contenant tous les OID des Large Objects se trouvant dans la base
@@ -77,6 +104,10 @@
    types ne sont pas pris en compte.)  Les enregistrements restants dans la
    table temporaire sont identifiés comme les Large Objects orphelins. Ils sont
    supprimés.
-  </p></div><div class="refsect1" id="id-1.11.8.4.4.9"><h2>Auteur</h2><p>
+  </p></div>
+
+## Auteur { id="id-1.11.8.4.4.9" }
+
+<div class="pgContent"><p>
    Peter Mount <code class="email">&lt;<a class="email" href="mailto:peter@retep.org.uk">peter@retep.org.uk</a>&gt;</code>
-  </p></div></div></div></body></html>
+  </p></div>

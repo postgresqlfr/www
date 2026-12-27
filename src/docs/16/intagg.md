@@ -1,11 +1,22 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>F.19. intagg -- agrégateur et énumérateur d'entiers</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="hstore.html" title="F.18. hstore -- type de données clé/valeur hstore" /><link rel="next" href="intarray.html" title="F.20. intarray -- manipuler des tableaux d'entiers" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">intagg  --  agrégateur et énumérateur d'entiers</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="hstore.html" title="F.18. hstore  --  type de données clé/valeur hstore">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="intarray.html" title="F.20. intarray  --  manipuler des tableaux d'entiers">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.18. hstore  --  type de données clé/valeur hstore </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.20. intarray  --  manipuler des tableaux d'entiers</td></tr></table></div><div class="sect1" id="INTAGG"><div class="titlepage"><div><div><h2 class="title" style="clear: both">F.19. intagg  --  agrégateur et énumérateur d'entiers <a href="#INTAGG" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="intagg.html#INTAGG-FUNCTIONS">F.19.1. Fonctions</a></span></dt><dt><span class="sect2"><a href="intagg.html#INTAGG-SAMPLES">F.19.2. Exemples d'utilisation</a></span></dt></dl></div><a id="id-1.11.7.30.2" class="indexterm"></a><p>
+---
+title: "F.19. intagg -- agrégateur et énumérateur d'entiers"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">intagg  --  agrégateur et énumérateur d'entiers</span><div class="supported-versions">Supported Versions: <a href="../18/intagg.html">18</a> / <a href="../17/intagg.html">17</a> / <strong>16</strong> / <a href="../15/intagg.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="hstore.html" title="F.18. hstore  --  type de données clé/valeur hstore">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="intarray.html" title="F.20. intarray  --  manipuler des tableaux d'entiers">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.18. hstore  --  type de données clé/valeur hstore </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.20. intarray  --  manipuler des tableaux d'entiers</td></tr></table></div></div>
+
+## F\.19\. intagg \-\- agrégateur et énumérateur d'entiers { id="INTAGG" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="intagg.html#INTAGG-FUNCTIONS">F.19.1. Fonctions</a></span></dt><dt><span class="sect2"><a href="intagg.html#INTAGG-SAMPLES">F.19.2. Exemples d'utilisation</a></span></dt></dl></div><a id="id-1.11.7.30.2" class="indexterm"></a><p>
   Le module <code class="filename">intagg</code> fournit un
   agrégateur d'entiers et un énumérateur. <code class="filename">intagg</code> est
   maintenant obsolète car il existe des fonctions natives qui fournissent
   les mêmes fonctionnalités et au-delà. Néanmoins, le module est toujours disponible
   pour la compatibilité et utilise ces fonctions natives.
- </p><div class="sect2" id="INTAGG-FUNCTIONS"><div class="titlepage"><div><div><h3 class="title">F.19.1. Fonctions <a href="#INTAGG-FUNCTIONS" class="id_link">#</a></h3></div></div></div><a id="id-1.11.7.30.4.2" class="indexterm"></a><a id="id-1.11.7.30.4.3" class="indexterm"></a><p>
+ </p></div>
+
+### F\.19\.1\. Fonctions { id="INTAGG-FUNCTIONS" }
+
+<div class="pgContent"><a id="id-1.11.7.30.4.2" class="indexterm"></a><a id="id-1.11.7.30.4.3" class="indexterm"></a><p>
    L'agrégateur est une fonction d'agrégat
    <code class="function">int_array_aggregate(integer)</code> qui produit un tableau
    d'entiers contenant exactement les entiers fournis en argument.
@@ -18,7 +29,11 @@
    l'agrégateur : elle développe un tableau d'entiers en un ensemble de
    lignes. Cette fonction utilise <code class="function">unnest</code>, qui fait la
    même chose pour n'importe quel type de tableau.
-  </p></div><div class="sect2" id="INTAGG-SAMPLES"><div class="titlepage"><div><div><h3 class="title">F.19.2. Exemples d'utilisation <a href="#INTAGG-SAMPLES" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### F\.19\.2\. Exemples d'utilisation { id="INTAGG-SAMPLES" }
+
+<div class="pgContent"><p>
    Un grand nombre de bases de données utilisent la notion de table <span class="quote">« <span class="quote">une vers
     plusieurs</span> »</span> (<span class="foreignphrase"><em class="foreignphrase">one to many</em></span>). Ce type de table
    se trouve habituellement entre deux tables indexées, par exemple :
@@ -78,4 +93,4 @@ SELECT right, count(right) FROM
   ) AS list
   GROUP BY right
   ORDER BY count DESC;
-  </pre></div></div></div></body></html>
+  </pre></div>

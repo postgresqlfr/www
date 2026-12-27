@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>SELECT</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-security-label.html" title="SECURITY LABEL" /><link rel="next" href="sql-selectinto.html" title="SELECT INTO" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">SELECT</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-security-label.html" title="SECURITY LABEL">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-selectinto.html" title="SELECT INTO">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">SECURITY LABEL </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> SELECT INTO</td></tr></table></div><div class="refentry" id="SQL-SELECT"><div class="titlepage"></div><a id="id-1.9.3.172.1" class="indexterm"></a><a id="id-1.9.3.172.2" class="indexterm"></a><a id="id-1.9.3.172.3" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">SELECT</span></h2><p>SELECT, TABLE, WITH — récupère des lignes d'une table ou d'une vue</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">[ WITH [ RECURSIVE ] <em class="replaceable"><code>requête_with</code></em> [, ...] ]
+---
+title: "SELECT"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">SELECT</span><div class="supported-versions">Supported Versions: <a href="../18/sql-select.html">18</a> / <a href="../17/sql-select.html">17</a> / <strong>16</strong> / <a href="../15/sql-select.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-security-label.html" title="SECURITY LABEL">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-selectinto.html" title="SELECT INTO">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">SECURITY LABEL </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> SELECT INTO</td></tr></table></div><a id="SQL-SELECT"></a><div class="titlepage"></div><a id="id-1.9.3.172.1" class="indexterm"></a><a id="id-1.9.3.172.2" class="indexterm"></a><a id="id-1.9.3.172.3" class="indexterm"></a></div>
+
+## <span class="refentrytitle">SELECT</span>
+
+<div class="pgContent"><p>SELECT, TABLE, WITH — récupère des lignes d'une table ou d'une vue</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">[ WITH [ RECURSIVE ] <em class="replaceable"><code>requête_with</code></em> [, ...] ]
 SELECT [ ALL | DISTINCT [ ON ( <em class="replaceable"><code>expression</code></em> [, ...] ) ] ]
     [ { * | <em class="replaceable"><code>expression</code></em> [ [ AS ] <em class="replaceable"><code>nom_sortie</code></em> ] } [, ...] ]
     [ FROM <em class="replaceable"><code>éléments_from</code></em> [, ...] ]
@@ -46,7 +57,11 @@ SELECT [ ALL | DISTINCT [ ON ( <em class="replaceable"><code>expression</code></
         [ CYCLE <em class="replaceable"><code>nom_colonne</code></em> [, ...] SET <em class="replaceable"><code>cycle_mark_col_name</code></em> [ TO <em class="replaceable"><code>cycle_mark_value</code></em> DEFAULT <em class="replaceable"><code>cycle_mark_default</code></em> ] USING <em class="replaceable"><code>cycle_path_col_name</code></em> ]
 
 TABLE [ ONLY ] <em class="replaceable"><code>nom_table</code></em> [ * ]
-  </pre></div><div class="refsect1" id="id-1.9.3.172.7"><h2>Description</h2><a id="id-1.9.3.172.7.2" class="indexterm"></a><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.172.7" }
+
+<div class="pgContent"><a id="id-1.9.3.172.7.2" class="indexterm"></a><p>
    <code class="command">SELECT</code> récupère des lignes de zéro ou plusieurs
    tables. Le traitement général de <code class="command">SELECT</code> est le
    suivant :
@@ -129,7 +144,13 @@ TABLE [ ONLY ] <em class="replaceable"><code>nom_table</code></em> [ * ]
    <code class="literal">FOR KEY SHARE</code> requiert en plus le droit
    <code class="literal">UPDATE</code> (pour au moins une colonne de chaque table
    sélectionnée).
-  </p></div><div class="refsect1" id="id-1.9.3.172.8"><h2>Paramètres</h2><div class="refsect2" id="SQL-WITH"><h3>Clause <code class="literal">WITH</code></h3><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.172.8" }
+
+### Clause <code class="literal">WITH</code> { id="SQL-WITH" }
+
+<div class="pgContent"><p>
     La clause <code class="literal">WITH</code> vous permet de spécifier une ou plusieurs
     sous-requêtes qui peuvent être utilisées par leur nom dans la requête
     principale.
@@ -268,7 +289,11 @@ TABLE [ ONLY ] <em class="replaceable"><code>nom_table</code></em> [ * ]
     d'optimisation.
    </p><p>
     Voir <a class="xref" href="queries-with.html" title="7.8. Requêtes WITH (Common Table Expressions)">Section 7.8</a> pour plus d'informations.
-   </p></div><div class="refsect2" id="SQL-FROM"><h3>Clause <code class="literal">FROM</code></h3><p>
+   </p></div>
+
+### Clause <code class="literal">FROM</code> { id="SQL-FROM" }
+
+<div class="pgContent"><p>
     La clause <code class="literal">FROM</code> spécifie une ou plusieurs tables source
     pour le <code class="command">SELECT</code>. Si plusieurs sources sont spécifiées, le
     résultat est un produit cartésien (jointure croisée) de toutes les sources.
@@ -535,7 +560,11 @@ TABLE [ ONLY ] <em class="replaceable"><code>nom_table</code></em> [ * ]
         syntaxiquement, il n'est pas permis à <em class="replaceable"><code>Y</code></em> de
         référencer <em class="replaceable"><code>X</code></em>.
        </p></dd></dl></div><p>
-   </p></div><div class="refsect2" id="SQL-WHERE"><h3>Clause <code class="literal">WHERE</code></h3><p>
+   </p></div>
+
+### Clause <code class="literal">WHERE</code> { id="SQL-WHERE" }
+
+<div class="pgContent"><p>
     La clause <code class="literal">WHERE</code> optionnelle a la forme générale
     </p><pre class="synopsis">WHERE <em class="replaceable"><code>condition</code></em>
     </pre><p>
@@ -544,7 +573,11 @@ TABLE [ ONLY ] <em class="replaceable"><code>nom_table</code></em> [ * ]
     satisfait pas cette condition est éliminée de la sortie. Une ligne
     satisfait la condition si elle retourne vrai quand les valeurs réelles
     de la ligne sont substituées à toute référence de variable.
-   </p></div><div class="refsect2" id="SQL-GROUPBY"><h3>Clause <code class="literal">GROUP BY</code></h3><p>
+   </p></div>
+
+### Clause <code class="literal">GROUP BY</code> { id="SQL-GROUPBY" }
+
+<div class="pgContent"><p>
     La clause <code class="literal">GROUP BY</code> optionnelle a la forme générale
     </p><pre class="synopsis">GROUP BY [ ALL | DISTINCT ] <em class="replaceable"><code>element_regroupement</code></em> [, ...]
     </pre><p>
@@ -604,7 +637,11 @@ TABLE [ ONLY ] <em class="replaceable"><code>nom_table</code></em> [ * ]
      UPDATE</code>, <code class="literal">FOR SHARE</code> et <code class="literal">FOR KEY
      SHARE</code> ne peuvent pas être spécifiées avec <code class="literal">GROUP
      BY</code>.
-   </p></div><div class="refsect2" id="SQL-HAVING"><h3>Clause <code class="literal">HAVING</code></h3><p>
+   </p></div>
+
+### Clause <code class="literal">HAVING</code> { id="SQL-HAVING" }
+
+<div class="pgContent"><p>
     La clause optionnelle <code class="literal">HAVING</code> a la forme générale
     </p><pre class="synopsis">HAVING <em class="replaceable"><code>condition</code></em>
     </pre><p>
@@ -635,7 +672,11 @@ TABLE [ ONLY ] <em class="replaceable"><code>nom_table</code></em> [ * ]
      UPDATE</code>, <code class="literal">FOR SHARE</code> et <code class="literal">FOR KEY
      SHARE</code> ne peuvent pas être spécifiées avec <code class="literal">GROUP
      BY</code>.
-   </p></div><div class="refsect2" id="SQL-WINDOW"><h3>Clause <code class="literal">WINDOW</code></h3><p>
+   </p></div>
+
+### Clause <code class="literal">WINDOW</code> { id="SQL-WINDOW" }
+
+<div class="pgContent"><p>
     La clause optionnelle <code class="literal">WINDOW</code> a la forme générale
     </p><pre class="synopsis">
 WINDOW <em class="replaceable"><code>nom_window</code></em> AS ( <em class="replaceable"><code>définition_window</code></em> ) [, ...]
@@ -807,7 +848,11 @@ EXCLUDE NO OTHERS
     <a class="xref" href="tutorial-window.html" title="3.5. Fonctions de fenêtrage">Section 3.5</a>,
     <a class="xref" href="sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS" title="4.2.8. Appels de fonction de fenêtrage">Section 4.2.8</a> et
     <a class="xref" href="queries-table-expressions.html#QUERIES-WINDOW" title="7.2.5. Traitement de fonctions Window">Section 7.2.5</a>.
-   </p></div><div class="refsect2" id="SQL-SELECT-LIST"><h3>Liste <code class="command">SELECT</code></h3><p>
+   </p></div>
+
+### Liste <code class="command">SELECT</code> { id="SQL-SELECT-LIST" }
+
+<div class="pgContent"><p>
     La liste <code class="command">SELECT</code> (entre les mots clés
     <code class="literal">SELECT</code> et <code class="literal">FROM</code>) spécifie les
     expressions qui forment les lignes en sortie de l'instruction
@@ -877,7 +922,11 @@ EXCLUDE NO OTHERS
      ne fournissaient pas de garantie sur la durée de l'évaluation des
      expressions en sortie par rapport aux tris et aux limites. Cela dépendait
      de la forme du plan d'exécution sélectionné.
-    </p></div></div><div class="refsect2" id="SQL-DISTINCT"><h3>Clause <code class="literal">DISTINCT</code></h3><p>
+    </p></div></div>
+
+### Clause <code class="literal">DISTINCT</code> { id="SQL-DISTINCT" }
+
+<div class="pgContent"><p>
     Si <code class="literal">SELECT DISTINCT</code> est spécifié, toutes les lignes en double sont
     supprimées de l'ensemble de résultats (une ligne est conservée pour chaque groupe
     de doublons).   <code class="literal">SELECT ALL</code> spécifie le contraire : toutes les lignes sont
@@ -907,7 +956,11 @@ SELECT DISTINCT ON (lieu) lieu, heure, rapport
      UPDATE</code>, <code class="literal">FOR SHARE</code> et <code class="literal">FOR KEY
      SHARE</code> ne peuvent pas être spécifiées avec
     <code class="literal">DISTINCT</code>.
-   </p></div><div class="refsect2" id="SQL-UNION"><h3>Clause <code class="literal">UNION</code></h3><p>
+   </p></div>
+
+### Clause <code class="literal">UNION</code> { id="SQL-UNION" }
+
+<div class="pgContent"><p>
     La clause <code class="literal">UNION</code> a la forme générale :
     </p><pre class="synopsis"><em class="replaceable"><code>instruction_select</code></em> UNION [ ALL | DISTINCT ] <em class="replaceable"><code>instruction_select</code></em>
     </pre><p>
@@ -943,7 +996,11 @@ SELECT DISTINCT ON (lieu) lieu, heure, rapport
     <code class="literal">FOR SHARE</code> et <code class="literal">FOR KEY SHARE</code> ne peuvent
     pas être spécifiés pour un résultat d'<code class="literal">UNION</code> ou pour toute entrée
     d'un <code class="literal">UNION</code>.
-   </p></div><div class="refsect2" id="SQL-INTERSECT"><h3>Clause <code class="literal">INTERSECT</code></h3><p>
+   </p></div>
+
+### Clause <code class="literal">INTERSECT</code> { id="SQL-INTERSECT" }
+
+<div class="pgContent"><p>
     La clause <code class="literal">INTERSECT</code> a la forme générale :
     </p><pre class="synopsis"><em class="replaceable"><code>instruction_select</code></em> INTERSECT [ ALL | DISTINCT ] <em class="replaceable"><code>instruction_select</code></em>
     </pre><p>
@@ -978,7 +1035,11 @@ SELECT DISTINCT ON (lieu) lieu, heure, rapport
     <code class="literal">FOR SHARE</code> et <code class="literal">FOR KEY SHARE</code> ne peuvent
     pas être spécifiés pour un résultat d'<code class="literal">INTERSECT</code> ou pour une
     entrée d'<code class="literal">INTERSECT</code>.
-   </p></div><div class="refsect2" id="SQL-EXCEPT"><h3>Clause <code class="literal">EXCEPT</code></h3><p>
+   </p></div>
+
+### Clause <code class="literal">EXCEPT</code> { id="SQL-EXCEPT" }
+
+<div class="pgContent"><p>
     La clause <code class="literal">EXCEPT</code> a la forme générale :
     </p><pre class="synopsis"><em class="replaceable"><code>instruction_select</code></em> EXCEPT [ ALL | DISTINCT ] <em class="replaceable"><code>instruction_select</code></em>
     </pre><p>
@@ -1011,7 +1072,11 @@ SELECT DISTINCT ON (lieu) lieu, heure, rapport
     <code class="literal">FOR SHARE</code> et <code class="literal">FOR KEY SHARE</code> ne peuvent
     pas être spécifiés dans un résultat <code class="literal">EXCEPT</code> ou pour une entrée
     d'un <code class="literal">EXCEPT</code>.
-   </p></div><div class="refsect2" id="SQL-ORDERBY"><h3>Clause <code class="literal">ORDER BY</code></h3><p>
+   </p></div>
+
+### Clause <code class="literal">ORDER BY</code> { id="SQL-ORDERBY" }
+
+<div class="pgContent"><p>
     La clause optionnelle <code class="literal">ORDER BY</code> a la forme
     générale :
     </p><pre class="synopsis">ORDER BY <em class="replaceable"><code>expression</code></em> [ ASC | DESC | USING <em class="replaceable"><code>opérateur</code></em> ] [ NULLS { FIRST | LAST } ] [, ...]
@@ -1087,7 +1152,11 @@ SELECT DISTINCT ON (lieu) lieu, heure, rapport
     exemple <code class="literal">ORDER BY mycolumn COLLATE "en_US"</code>.
     Pour plus d'informations, voir <a class="xref" href="sql-expressions.html#SQL-SYNTAX-COLLATE-EXPRS" title="4.2.10. Expressions de collationnement">Section 4.2.10</a>
     et <a class="xref" href="collation.html" title="24.2. Support des collations">Section 24.2</a>.
-   </p></div><div class="refsect2" id="SQL-LIMIT"><h3>Clause <code class="literal">LIMIT</code></h3><p>
+   </p></div>
+
+### Clause <code class="literal">LIMIT</code> { id="SQL-LIMIT" }
+
+<div class="pgContent"><p>
     La clause <code class="literal">LIMIT</code> est constituée de deux sous-clauses
     indépendantes :
     </p><pre class="synopsis">LIMIT { <em class="replaceable"><code>nombre</code></em> | ALL }
@@ -1151,7 +1220,11 @@ FETCH { FIRST | NEXT } [ <em class="replaceable"><code>compte</code></em> ] { RO
     la sélection d'un sous-ensemble déterministe. Encore une fois, ce n'est pas
     un bogue ; le déterminisme des résultats n'est tout simplement pas
     garanti dans un tel cas.
-   </p></div><div class="refsect2" id="SQL-FOR-UPDATE-SHARE"><h3>Clause de verrouillage</h3><p>
+   </p></div>
+
+### Clause de verrouillage { id="SQL-FOR-UPDATE-SHARE" }
+
+<div class="pgContent"><p>
     <code class="literal">FOR UPDATE</code>, <code class="literal">FOR NO KEY UPDATE</code>,
     <code class="literal">FOR SHARE</code> et <code class="literal">FOR KEY SHARE</code> sont des
     <em class="firstterm">clauses de verrouillage</em>. Elles affectent la façon
@@ -1286,7 +1359,11 @@ SELECT * FROM (SELECT * FROM matable FOR UPDATE) ss ORDER BY column1;
      sérialisation (avec un <code class="literal">SQLSTATE</code> valant
      <code class="literal">'40001'</code>), donc il n'est pas possible de recevoir
      des lignes non triées avec ces niveaux d'isolation.
-    </p></div></div><div class="refsect2" id="SQL-TABLE"><h3>Commande <code class="literal">TABLE</code></h3><p>
+    </p></div></div>
+
+### Commande <code class="literal">TABLE</code> { id="SQL-TABLE" }
+
+<div class="pgContent"><p>
     La commande
     </p><pre class="programlisting">
 TABLE <em class="replaceable"><code>nom</code></em>
@@ -1304,7 +1381,11 @@ SELECT * FROM <em class="replaceable"><code>nom</code></em>
     <code class="literal">FETCH</code> et <code class="literal">FOR</code> peuvent être utilisées
     avec <code class="command">TABLE</code> ; la clause <code class="literal">WHERE</code> et
     toute forme d'agrégation ne peuvent pas être utilisées.
-   </p></div></div><div class="refsect1" id="id-1.9.3.172.9"><h2>Exemples</h2><p>
+   </p></div>
+
+## Exemples { id="id-1.9.3.172.9" }
+
+<div class="pgContent"><p>
    Joindre la table <code class="literal">films</code> avec la table
    <code class="literal">distributeurs</code> :
 
@@ -1504,11 +1585,19 @@ FROM manufacturiers m, LATERAL recupere_nom_produits(m.id) pnom;
 SELECT m.name AS mnom, pnom
 FROM manufacturiers m LEFT JOIN LATERAL recupere_nom_produits(m.id) pnom ON true;
    </pre><p>
-  </p></div><div class="refsect1" id="id-1.9.3.172.10"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="id-1.9.3.172.10" }
+
+<div class="pgContent"><p>
    L'instruction <code class="command">SELECT</code> est évidemment compatible avec le
    standard SQL. Mais il y a des extensions et quelques fonctionnalités
    manquantes.
-  </p><div class="refsect2" id="id-1.9.3.172.10.3"><h3>Clauses <code class="literal">FROM</code> omises</h3><p>
+  </p></div>
+
+### Clauses <code class="literal">FROM</code> omises { id="id-1.9.3.172.10.3" }
+
+<div class="pgContent"><p>
     <span class="productname">PostgreSQL</span> autorise l'omission de la clause
     <code class="literal">FROM</code>. Cela permet par exemple de calculer le
     résultat d'expressions simples :
@@ -1521,14 +1610,22 @@ FROM manufacturiers m LEFT JOIN LATERAL recupere_nom_produits(m.id) pnom ON true
     D'autres bases de données <acronym class="acronym">SQL</acronym> interdisent ce comportement,
     sauf à introduire une table virtuelle d'une seule ligne sur laquelle exécuter
     la commande <code class="command">SELECT</code>.
-   </p></div><div class="refsect2" id="id-1.9.3.172.10.4"><h3>Listes <code class="literal">SELECT</code> vides</h3><p>
+   </p></div>
+
+### Listes <code class="literal">SELECT</code> vides { id="id-1.9.3.172.10.4" }
+
+<div class="pgContent"><p>
     La liste des expressions en sortie après <code class="literal">SELECT</code> peut
     être vide, produisant ainsi une table de résultats à zéro colonne. Ceci
     n'est pas une syntaxe valide suivant le standard SQL.
     <span class="productname">PostgreSQL</span> l'autorise pour être cohérent avec le
     fait qu'il accepte des tables à zéro colonne. Néanmoins, une liste vide
     n'est pas autorisé quand un <code class="literal">DISTINCT</code> est utilisé.
-   </p></div><div class="refsect2" id="id-1.9.3.172.10.5"><h3>Omettre le mot clé <code class="literal">AS</code></h3><p>
+   </p></div>
+
+### Omettre le mot clé <code class="literal">AS</code> { id="id-1.9.3.172.10.5" }
+
+<div class="pgContent"><p>
     Dans le standard SQL, le mot clé <code class="literal">AS</code> peut être omis
     devant une colonne de sortie à partir du moment où le nouveau nom de colonne
     est un nom valide de colonne (c'est-à-dire, différent d'un mot clé réservé).
@@ -1543,11 +1640,19 @@ FROM manufacturiers m LEFT JOIN LATERAL recupere_nom_produits(m.id) pnom ON true
     soit omis avant un alias qui n'est pas un mot clé réservé. Mais
     c'est peu pratique pour les noms de colonnes, à causes d'ambiguïtés
     syntaxiques.
-   </p></div><div class="refsect2" id="id-1.9.3.172.10.6"><h3>Omettre les alias pour les sous-<code class="command">SELECT</code> dans <code class="literal">FROM</code></h3><p>
+   </p></div>
+
+### Omettre les alias pour les sous\-<code class="command">SELECT</code> dans <code class="literal">FROM</code> { id="id-1.9.3.172.10.6" }
+
+<div class="pgContent"><p>
     D'après le standard SQL, un sous-<code class="command">SELECT</code> dans la liste
     <code class="literal">FROM</code> doit avoir un alias. Avec
     <span class="productname">PostgreSQL</span>, cet alias peut être omis.
-   </p></div><div class="refsect2" id="id-1.9.3.172.10.7"><h3><code class="literal">ONLY</code> et l'héritage</h3><p>
+   </p></div>
+
+### <code class="literal">ONLY</code> et l'héritage { id="id-1.9.3.172.10.7" }
+
+<div class="pgContent"><p>
     Le standard SQL impose des parenthèses autour du nom de table après la
     clause <code class="literal">ONLY</code>, comme dans <code class="literal">SELECT * FROM ONLY
      (tab1), ONLY (tab2) WHERE ...</code>.
@@ -1561,12 +1666,20 @@ FROM manufacturiers m LEFT JOIN LATERAL recupere_nom_produits(m.id) pnom ON true
    </p><p>
     (Ces points s'appliquent de la même façon à toutes les commandes SQL
     supportant l'option <code class="literal">ONLY</code>.)
-   </p></div><div class="refsect2" id="id-1.9.3.172.10.8"><h3>Restrictions de la clause <code class="literal">TABLESAMPLE</code></h3><p>
+   </p></div>
+
+### Restrictions de la clause <code class="literal">TABLESAMPLE</code> { id="id-1.9.3.172.10.8" }
+
+<div class="pgContent"><p>
     La clause <code class="literal">TABLESAMPLE</code> est actuellement seulement
     acceptée pour les tables standards et les vues matérialisées. D'après le
     standard SQL, il devrait être possible de l'appliquer à tout élément
     faisant partie de la clause <code class="literal">FROM</code>.
-   </p></div><div class="refsect2" id="id-1.9.3.172.10.9"><h3>Appels de fonction dans la clause <code class="literal">FROM</code></h3><p>
+   </p></div>
+
+### Appels de fonction dans la clause <code class="literal">FROM</code> { id="id-1.9.3.172.10.9" }
+
+<div class="pgContent"><p>
     <span class="productname">PostgreSQL</span> autorise un appel de fonction dans
     la liste <code class="literal">FROM</code>. Pour le standard SQL, il serait
     nécessaire de placer cet appel de fonction dans un
@@ -1580,8 +1693,11 @@ FROM manufacturiers m LEFT JOIN LATERAL recupere_nom_produits(m.id) pnom ON true
     la clause <code class="literal">FROM</code>.
     <span class="productname">PostgreSQL</span> traite <code class="literal">UNNEST()</code> de
     la même façon que les autres fonctions renvoyant des lignes.
-   </p></div><div class="refsect2" id="id-1.9.3.172.10.10"><h3>Espace logique disponible pour <code class="literal">GROUP BY</code> et
-    <code class="literal">ORDER BY</code></h3><p>
+   </p></div>
+
+### Espace logique disponible pour <code class="literal">GROUP BY</code> et <code class="literal">ORDER BY</code> { id="id-1.9.3.172.10.10" }
+
+<div class="pgContent"><p>
     Dans le standard SQL-92, une clause <code class="literal">ORDER BY</code>
     ne peut utiliser que les noms ou numéros des colonnes en sortie, une clause
     <code class="literal">GROUP BY</code> que des expressions fondées sur les noms de
@@ -1598,12 +1714,20 @@ FROM manufacturiers m LEFT JOIN LATERAL recupere_nom_produits(m.id) pnom ON true
     cas, <span class="productname">PostgreSQL</span> interprète une expression
     <code class="literal">ORDER BY</code> ou <code class="literal">GROUP BY</code> en suivant
     la norme SQL:1999.
-   </p></div><div class="refsect2" id="id-1.9.3.172.10.11"><h3>Dépendances fonctionnelles</h3><p>
+   </p></div>
+
+### Dépendances fonctionnelles { id="id-1.9.3.172.10.11" }
+
+<div class="pgContent"><p>
     <span class="productname">PostgreSQL</span> reconnaît les dépendances fonctionnelles
     (qui permettent que les nom des colonnes ne soient pas dans le <code class="literal">GROUP BY</code>) seulement lorsqu'une clé primaire
     est présente dans la liste du <code class="literal">GROUP BY</code>.
     Le standard SQL spécifie des configurations supplémentaires qui doivent être reconnues.
-   </p></div><div class="refsect2" id="id-1.9.3.172.10.12"><h3><code class="literal">LIMIT</code> et <code class="literal">OFFSET</code></h3><p>
+   </p></div>
+
+### <code class="literal">LIMIT</code> et <code class="literal">OFFSET</code> { id="id-1.9.3.172.10.12" }
+
+<div class="pgContent"><p>
     Les clauses <code class="literal">LIMIT</code> et <code class="literal">OFFSET</code>
     sont une syntaxe spécifique à <span class="productname">PostgreSQL</span>, aussi
     utilisée dans <span class="productname">MySQL</span>. La norme SQL:2008 a
@@ -1615,7 +1739,11 @@ FROM manufacturiers m LEFT JOIN LATERAL recupere_nom_produits(m.id) pnom ON true
     fréquemment le problème par l'utilisation de la colonne auto-générée
     <code class="literal">rownum</code> pour obtenir les effets de ces clauses, qui n'est
     pas disponible sous PostgreSQL).
-   </p></div><div class="refsect2" id="id-1.9.3.172.10.13"><h3><code class="literal">FOR NO KEY UPDATE</code>, <code class="literal">FOR UPDATE</code>, <code class="literal">FOR SHARE</code>, <code class="literal">FOR KEY SHARE</code></h3><p>
+   </p></div>
+
+### <code class="literal">FOR NO KEY UPDATE</code>, <code class="literal">FOR UPDATE</code>, <code class="literal">FOR SHARE</code>, <code class="literal">FOR KEY SHARE</code> { id="id-1.9.3.172.10.13" }
+
+<div class="pgContent"><p>
     Bien que <code class="literal">FOR UPDATE</code> soit présent dans le standard SQL, le standard
     ne l'autorise que comme une option de <code class="command">DECLARE CURSOR</code>.
     <span class="productname">PostgreSQL</span> l'autorise dans toute requête <code class="command">SELECT</code>
@@ -1624,11 +1752,19 @@ FROM manufacturiers m LEFT JOIN LATERAL recupere_nom_produits(m.id) pnom ON true
      SHARE</code> et <code class="literal">FOR KEY SHARE</code>, ainsi que
     <code class="literal">NOWAIT</code> et <code class="literal">SKIP LOCKED</code>,
     n'apparaissent pas dans le standard.
-   </p></div><div class="refsect2" id="id-1.9.3.172.10.14"><h3>Ordre de modification de données dans un <code class="literal">WITH</code></h3><p>
+   </p></div>
+
+### Ordre de modification de données dans un <code class="literal">WITH</code> { id="id-1.9.3.172.10.14" }
+
+<div class="pgContent"><p>
     <span class="productname">PostgreSQL</span> permet que les clauses <code class="command">INSERT</code>,
     <code class="command">UPDATE</code>, et <code class="command">DELETE</code> soient utilisées comme requêtes <code class="literal">WITH</code>.
     Ceci n'est pas présent dans le standard SQL.
-   </p></div><div class="refsect2" id="id-1.9.3.172.10.15"><h3>Clauses non standard</h3><p>
+   </p></div>
+
+### Clauses non standard { id="id-1.9.3.172.10.15" }
+
+<div class="pgContent"><p>
     La clause <code class="literal">DISTINCT ON</code> est une extension du standard
     SQL.
    </p><p>
@@ -1638,4 +1774,4 @@ FROM manufacturiers m LEFT JOIN LATERAL recupere_nom_produits(m.id) pnom ON true
     Les options <code class="literal">MATERIALIZED</code> et <code class="literal">NOT
      MATERIALIZED</code> de la clause <code class="literal">WITH</code> sont des
     extensions au standard SQL.
-   </p></div></div></div></div></body></html>
+   </p></div>

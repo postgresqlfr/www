@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>27.4. Hot Standby</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="warm-standby-failover.html" title="27.3. Bascule (Failover)" /><link rel="next" href="monitoring.html" title="Chapitre 28. Superviser l'activité de la base de données" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="high-availability.html">Haute disponibilité, répartition de charge et réplication</a></span> » <span class="breadcrumb-node">Hot Standby</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="warm-standby-failover.html" title="27.3. Bascule (Failover)">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="high-availability.html" title="Chapitre 27. Haute disponibilité, répartition de charge et réplication">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="monitoring.html" title="Chapitre 28. Superviser l'activité de la base de données">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">27.3. Bascule (<span class="foreignphrase"><em class="foreignphrase">Failover</em></span>) </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Chapitre 28. Superviser l'activité de la base de données</td></tr></table></div><div class="sect1" id="HOT-STANDBY"><div class="titlepage"><div><div><h2 class="title" style="clear: both">27.4. Hot Standby <a href="#HOT-STANDBY" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="hot-standby.html#HOT-STANDBY-USERS">27.4.1. Aperçu pour l'utilisateur</a></span></dt><dt><span class="sect2"><a href="hot-standby.html#HOT-STANDBY-CONFLICT">27.4.2. Gestion des conflits avec les requêtes</a></span></dt><dt><span class="sect2"><a href="hot-standby.html#HOT-STANDBY-ADMIN">27.4.3. Aperçu pour l'administrateur</a></span></dt><dt><span class="sect2"><a href="hot-standby.html#HOT-STANDBY-PARAMETERS">27.4.4. Référence des paramètres de Hot Standby</a></span></dt><dt><span class="sect2"><a href="hot-standby.html#HOT-STANDBY-CAVEATS">27.4.5. Avertissements</a></span></dt></dl></div><a id="id-1.6.14.19.2" class="indexterm"></a><p>
+---
+title: "27.4. Hot Standby"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="high-availability.html">Haute disponibilité, répartition de charge et réplication</a></span> » <span class="breadcrumb-node">Hot Standby</span><div class="supported-versions">Supported Versions: <a href="../18/hot-standby.html">18</a> / <a href="../17/hot-standby.html">17</a> / <strong>16</strong> / <a href="../15/hot-standby.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="warm-standby-failover.html" title="27.3. Bascule (Failover)">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="high-availability.html" title="Chapitre 27. Haute disponibilité, répartition de charge et réplication">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="monitoring.html" title="Chapitre 28. Superviser l'activité de la base de données">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">27.3. Bascule (<span class="foreignphrase"><em class="foreignphrase">Failover</em></span>) </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Chapitre 28. Superviser l'activité de la base de données</td></tr></table></div></div>
+
+## 27\.4\. Hot Standby { id="HOT-STANDBY" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="hot-standby.html#HOT-STANDBY-USERS">27.4.1. Aperçu pour l'utilisateur</a></span></dt><dt><span class="sect2"><a href="hot-standby.html#HOT-STANDBY-CONFLICT">27.4.2. Gestion des conflits avec les requêtes</a></span></dt><dt><span class="sect2"><a href="hot-standby.html#HOT-STANDBY-ADMIN">27.4.3. Aperçu pour l'administrateur</a></span></dt><dt><span class="sect2"><a href="hot-standby.html#HOT-STANDBY-PARAMETERS">27.4.4. Référence des paramètres de Hot Standby</a></span></dt><dt><span class="sect2"><a href="hot-standby.html#HOT-STANDBY-CAVEATS">27.4.5. Avertissements</a></span></dt></dl></div><a id="id-1.6.14.19.2" class="indexterm"></a><p>
    Hot Standby est le terme utilisé pour décrire la possibilité de se
    connecter et d'exécuter des requêtes en lecture seule alors que le
    serveur est en récupération d'archive ou mode standby. C'est
@@ -12,7 +19,11 @@
    Exécuter des requêtes en mode hot standby est similaire au fonctionnement
    normal des requêtes, bien qu'il y ait quelques différences d'utilisation
    et d'administration notées ci-dessous.
-  </p><div class="sect2" id="HOT-STANDBY-USERS"><div class="titlepage"><div><div><h3 class="title">27.4.1. Aperçu pour l'utilisateur <a href="#HOT-STANDBY-USERS" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 27\.4\.1\. Aperçu pour l'utilisateur { id="HOT-STANDBY-USERS" }
+
+<div class="pgContent"><p>
     Quand le paramètre <a class="xref" href="runtime-config-replication.html#GUC-HOT-STANDBY">hot_standby</a> est configuré à true
     sur un serveur en attente, le serveur commencera à accepter les connexions
     une fois que la restauration est parvenue à un état cohérent. Toutes les
@@ -145,7 +156,11 @@
     l'état actuel de la base. Vous pouvez vous en servir pour superviser
     l'avancement de la récupération, ou pour écrire des programmes complexes
     qui restaurent la base dans des états particuliers.
-   </p></div><div class="sect2" id="HOT-STANDBY-CONFLICT"><div class="titlepage"><div><div><h3 class="title">27.4.2. Gestion des conflits avec les requêtes <a href="#HOT-STANDBY-CONFLICT" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 27\.4\.2\. Gestion des conflits avec les requêtes { id="HOT-STANDBY-CONFLICT" }
+
+<div class="pgContent"><p>
     Les nœuds primaire et secondaire sont faiblement couplés à bien des égards. Des
     actions sur le primaire auront un effet sur le secondaire. Par conséquent, il y a
     un risque d'interactions négatives ou de conflits entre eux. Le conflit le
@@ -325,7 +340,11 @@
     conflit depuis plus longtemps que <code class="varname">deadlock_timeout</code>.
     Ce comportement est contrôlé par le paramètre
     <a class="xref" href="runtime-config-logging.html#GUC-LOG-RECOVERY-CONFLICT-WAITS">log_recovery_conflict_waits</a>.
-   </p></div><div class="sect2" id="HOT-STANDBY-ADMIN"><div class="titlepage"><div><div><h3 class="title">27.4.3. Aperçu pour l'administrateur <a href="#HOT-STANDBY-ADMIN" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 27\.4\.3\. Aperçu pour l'administrateur { id="HOT-STANDBY-ADMIN" }
+
+<div class="pgContent"><p>
     Si <code class="varname">hot_standby</code> est positionné à <code class="literal">on</code>
     dans <code class="filename">postgresql.conf</code> (valeur par défaut) et qu'un
     fichier <a class="link" href="warm-standby.html#FILE-STANDBY-SIGNAL"><code class="filename">standby.signal</code></a><a id="id-1.6.14.19.7.2.5" class="indexterm"></a> est présent, le serveur
@@ -565,7 +584,11 @@ HINT:  You can then restart the server after making the necessary configuration 
     information de hint bit des données du serveur secondaire. La commande
     <code class="command">CHECKPOINT</code> est acceptée pendant la récupération, bien
     qu'elle déclenche un restartpoint et non un checkpoint.
-   </p></div><div class="sect2" id="HOT-STANDBY-PARAMETERS"><div class="titlepage"><div><div><h3 class="title">27.4.4. Référence des paramètres de Hot Standby <a href="#HOT-STANDBY-PARAMETERS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 27\.4\.4\. Référence des paramètres de Hot Standby { id="HOT-STANDBY-PARAMETERS" }
+
+<div class="pgContent"><p>
     De nombreux paramètres ont été mentionnés ci-dessus dans
     <a class="xref" href="hot-standby.html#HOT-STANDBY-CONFLICT" title="27.4.2. Gestion des conflits avec les requêtes">Section 27.4.2</a>
     et <a class="xref" href="hot-standby.html#HOT-STANDBY-ADMIN" title="27.4.3. Aperçu pour l'administrateur">Section 27.4.3</a>.
@@ -576,7 +599,11 @@ HINT:  You can then restart the server after making the necessary configuration 
     Sur le serveur en attente, les paramètres <a class="xref" href="runtime-config-replication.html#GUC-HOT-STANDBY">hot_standby</a>,
     <a class="xref" href="runtime-config-replication.html#GUC-MAX-STANDBY-ARCHIVE-DELAY">max_standby_archive_delay</a> et
     <a class="xref" href="runtime-config-replication.html#GUC-MAX-STANDBY-STREAMING-DELAY">max_standby_streaming_delay</a> peuvent être utilisés.
-   </p></div><div class="sect2" id="HOT-STANDBY-CAVEATS"><div class="titlepage"><div><div><h3 class="title">27.4.5. Avertissements <a href="#HOT-STANDBY-CAVEATS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 27\.4\.5\. Avertissements { id="HOT-STANDBY-CAVEATS" }
+
+<div class="pgContent"><p>
     Il y a plusieurs limitations au Hot Standby.
     Elles peuvent et seront probablement résolues dans des versions ultérieures:
 
@@ -614,4 +641,4 @@ HINT:  You can then restart the server after making the necessary configuration 
        Une tentative de modification du niveau d'isolation d'une transaction à sérialisable
        en hot standby générera une erreur.
       </p></li></ul></div><p>
-   </p></div></div></div></body></html>
+   </p></div>

@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>CREATE OPERATOR</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-creatematerializedview.html" title="CREATE MATERIALIZED VIEW" /><link rel="next" href="sql-createopclass.html" title="CREATE OPERATOR CLASS" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE OPERATOR</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-creatematerializedview.html" title="CREATE MATERIALIZED VIEW">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createopclass.html" title="CREATE OPERATOR CLASS">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE MATERIALIZED VIEW </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE OPERATOR CLASS</td></tr></table></div><div class="refentry" id="SQL-CREATEOPERATOR"><div class="titlepage"></div><a id="id-1.9.3.72.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">CREATE OPERATOR</span></h2><p>CREATE OPERATOR — Définir un nouvel opérateur</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">CREATE OPERATOR <em class="replaceable"><code>nom</code></em> (
+---
+title: "CREATE OPERATOR"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE OPERATOR</span><div class="supported-versions">Supported Versions: <a href="../18/sql-createoperator.html">18</a> / <a href="../17/sql-createoperator.html">17</a> / <strong>16</strong> / <a href="../15/sql-createoperator.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-creatematerializedview.html" title="CREATE MATERIALIZED VIEW">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createopclass.html" title="CREATE OPERATOR CLASS">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE MATERIALIZED VIEW </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE OPERATOR CLASS</td></tr></table></div><a id="SQL-CREATEOPERATOR"></a><div class="titlepage"></div><a id="id-1.9.3.72.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">CREATE OPERATOR</span>
+
+<div class="pgContent"><p>CREATE OPERATOR — Définir un nouvel opérateur</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">CREATE OPERATOR <em class="replaceable"><code>nom</code></em> (
     {FUNCTION|PROCEDURE} = <em class="replaceable"><code>nom_fonction</code></em>
     [, LEFTARG = <em class="replaceable"><code>type_gauche</code></em> ]
     [, RIGHTARG = <em class="replaceable"><code>type_droit</code></em> ]
@@ -9,7 +20,11 @@
     [, JOIN = <em class="replaceable"><code>proc_join</code></em> ]
     [, HASHES ] [, MERGES ]
 )
-  </pre></div><div class="refsect1" id="id-1.9.3.72.5"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.72.5" }
+
+<div class="pgContent"><p>
    <code class="command">CREATE OPERATOR</code> définit un nouvel opérateur,
    <em class="replaceable"><code>nom</code></em>. L'utilisateur qui définit
    un opérateur en devient propriétaire. Si un nom de schéma est donné,
@@ -70,7 +85,11 @@
    droit <code class="literal">EXECUTE</code> sur la fonction sous-jacente. Si un opérateur de
    commutation ou de négation est spécifié, vous devez être le propriétaire de ces
    opérateurs.
-  </p></div><div class="refsect1" id="id-1.9.3.72.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.72.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
       Le nom de l'opérateur à définir. Voir ci-dessus pour les caractères
       autorisés. Le nom peut être qualifié du nom du schéma, par
       exemple <code class="literal">CREATE OPERATOR monschema.+ (...)</code>. Dans le cas contraire,
@@ -105,7 +124,11 @@
    Par exemple :
    </p><pre class="programlisting">COMMUTATOR = OPERATOR(mon_schema.===) ,
    </pre><p>
-  </p></div><div class="refsect1" id="id-1.9.3.72.7"><h2>Notes</h2><p>
+  </p></div>
+
+## Notes { id="id-1.9.3.72.7" }
+
+<div class="pgContent"><p>
    <a class="xref" href="xoper.html" title="38.14. Opérateurs définis par l'utilisateur">Section 38.14</a> fournit de plus amples informations.
   </p><p>
    Il n'est pas possible de spécifier la précédence lexicale d'un opérateur
@@ -126,7 +149,11 @@
    est utilisé pour supprimer les opérateurs utilisateur,
    <a class="link" href="sql-alteroperator.html" title="ALTER OPERATOR"><code class="command">ALTER OPERATOR</code></a>
    pour les modifier.
-  </p></div><div class="refsect1" id="id-1.9.3.72.8"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="id-1.9.3.72.8" }
+
+<div class="pgContent"><p>
    La commande suivante définit un nouvel opérateur,
    <span class="quote">« <span class="quote">area-equality</span> »</span>, pour le type de données <code class="type">box</code> :
    </p><pre class="programlisting">CREATE OPERATOR === (
@@ -140,7 +167,15 @@
     HASHES, MERGES
 );
    </pre><p>
-  </p></div><div class="refsect1" id="id-1.9.3.72.9"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="id-1.9.3.72.9" }
+
+<div class="pgContent"><p>
    <code class="command">CREATE OPERATOR</code> est une extension
    <span class="productname">PostgreSQL</span>. Il n'existe pas d'opérateurs utilisateur dans le standard SQL.
-  </p></div><div class="refsect1" id="id-1.9.3.72.10"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-alteroperator.html" title="ALTER OPERATOR"><span class="refentrytitle" id="SQL-ALTEROPERATOR-TITLE">ALTER OPERATOR</span></a>, <a class="xref" href="sql-createopclass.html" title="CREATE OPERATOR CLASS"><span class="refentrytitle">CREATE OPERATOR CLASS</span></a>, <a class="xref" href="sql-dropoperator.html" title="DROP OPERATOR"><span class="refentrytitle">DROP OPERATOR</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.72.10" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-alteroperator.html" title="ALTER OPERATOR"><span class="refentrytitle" id="SQL-ALTEROPERATOR-TITLE">ALTER OPERATOR</span></a>, <a class="xref" href="sql-createopclass.html" title="CREATE OPERATOR CLASS"><span class="refentrytitle">CREATE OPERATOR CLASS</span></a>, <a class="xref" href="sql-dropoperator.html" title="DROP OPERATOR"><span class="refentrytitle">DROP OPERATOR</span></a></span></div>

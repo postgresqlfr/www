@@ -1,6 +1,13 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>17.7. Notes spécifiques à des plateformes</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="supported-platforms.html" title="17.6. Plateformes supportées" /><link rel="next" href="install-windows.html" title="Chapitre 18. Installation à partir du code source sur Windows" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="installation.html">Procédure d'installation depuis le code source</a></span> » <span class="breadcrumb-node">Notes spécifiques à des plateformes</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="supported-platforms.html" title="17.6. Plateformes supportées">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="installation.html" title="Chapitre 17. Procédure d'installation depuis le code source">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="install-windows.html" title="Chapitre 18. Installation à partir du code source sur&#10;  Windows">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">17.6. Plateformes supportées </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Chapitre 18. Installation à partir du code source sur
-  <span class="productname">Windows</span></td></tr></table></div><div class="sect1" id="INSTALLATION-PLATFORM-NOTES"><div class="titlepage"><div><div><h2 class="title" style="clear: both">17.7. Notes spécifiques à des plateformes <a href="#INSTALLATION-PLATFORM-NOTES" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="installation-platform-notes.html#INSTALLATION-NOTES-AIX">17.7.1. AIX</a></span></dt><dt><span class="sect2"><a href="installation-platform-notes.html#INSTALLATION-NOTES-CYGWIN">17.7.2. Cygwin</a></span></dt><dt><span class="sect2"><a href="installation-platform-notes.html#INSTALLATION-NOTES-MACOS">17.7.3. macOS</a></span></dt><dt><span class="sect2"><a href="installation-platform-notes.html#INSTALLATION-NOTES-MINGW">17.7.4. MinGW/Windows Natif</a></span></dt><dt><span class="sect2"><a href="installation-platform-notes.html#INSTALLATION-NOTES-SOLARIS">17.7.5. Solaris</a></span></dt></dl></div><p>
+---
+title: "17.7. Notes spécifiques à des plateformes"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="installation.html">Procédure d'installation depuis le code source</a></span> » <span class="breadcrumb-node">Notes spécifiques à des plateformes</span><div class="supported-versions">Supported Versions: <a href="../18/installation-platform-notes.html">18</a> / <a href="../17/installation-platform-notes.html">17</a> / <strong>16</strong> / <a href="../15/installation-platform-notes.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="supported-platforms.html" title="17.6. Plateformes supportées">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="installation.html" title="Chapitre 17. Procédure d'installation depuis le code source">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="install-windows.html" title="Chapitre 18. Installation à partir du code source sur&#10;  Windows">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">17.6. Plateformes supportées </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Chapitre 18. Installation à partir du code source sur
+  <span class="productname">Windows</span></td></tr></table></div></div>
+
+## 17\.7\. Notes spécifiques à des plateformes { id="INSTALLATION-PLATFORM-NOTES" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="installation-platform-notes.html#INSTALLATION-NOTES-AIX">17.7.1. AIX</a></span></dt><dt><span class="sect2"><a href="installation-platform-notes.html#INSTALLATION-NOTES-CYGWIN">17.7.2. Cygwin</a></span></dt><dt><span class="sect2"><a href="installation-platform-notes.html#INSTALLATION-NOTES-MACOS">17.7.3. macOS</a></span></dt><dt><span class="sect2"><a href="installation-platform-notes.html#INSTALLATION-NOTES-MINGW">17.7.4. MinGW/Windows Natif</a></span></dt><dt><span class="sect2"><a href="installation-platform-notes.html#INSTALLATION-NOTES-SOLARIS">17.7.5. Solaris</a></span></dt></dl></div><p>
    Cette section documente des problèmes spécifiques additionnels liés à des
    plateformes, en ce qui concerne l'installation et le paramétrage de PostgreSQL.
    Assurez-vous de lire aussi les instructions d'installation, et en particulier
@@ -10,7 +17,11 @@
   </p><p>
    Les plateformes qui ne sont pas traitées ici n'ont pas de problèmes d'installation
    spécifiques connus.
- </p><div class="sect2" id="INSTALLATION-NOTES-AIX"><div class="titlepage"><div><div><h3 class="title">17.7.1. AIX <a href="#INSTALLATION-NOTES-AIX" class="id_link">#</a></h3></div></div></div><a id="id-1.6.4.11.4.2" class="indexterm"></a><p>
+ </p></div>
+
+### 17\.7\.1\. AIX { id="INSTALLATION-NOTES-AIX" }
+
+<div class="pgContent"><a id="id-1.6.4.11.4.2" class="indexterm"></a><p>
     Pour construire <span class="productname">PostgreSQL</span> à partir des sources
     sur <span class="productname">macOS</span>, vous aurez besoin d'installer les
     outils développeur en ligne de commande d'Apple, ce qui se fait en
@@ -28,7 +39,11 @@ xcode-select --install
     Les versions d'<span class="productname">AIX</span> avant la 7.1 ne sont plus
     testés et supportées par la communauté
     <span class="productname">PostgreSQL</span>.
-   </p><div class="sect3" id="INSTALLATION-NOTES-AIX-MEM-MANAGEMENT"><div class="titlepage"><div><div><h4 class="title">17.7.1.1. Gestion de la mémoire <a href="#INSTALLATION-NOTES-AIX-MEM-MANAGEMENT" class="id_link">#</a></h4></div></div></div><p>
+   </p></div>
+
+#### 17\.7\.1\.1\. Gestion de la mémoire { id="INSTALLATION-NOTES-AIX-MEM-MANAGEMENT" }
+
+<div class="pgContent"><p>
    AIX est particulier dans la façon dont il gère la mémoire. Vous pouvez avoir
    un serveur avec des gigaoctets de mémoire libre, et malgré tout
    avoir des erreurs de mémoire insuffisante ou des erreurs d'espace
@@ -106,7 +121,11 @@ ERROR:  could not load library "/opt/dbs/pgsql/lib/plperl.so": Bad address
    la méthode d'allocation de l'espace de pagination et l'arrêt suite à un
    « out-of-memory » sont configurables,
    soit pour le système, soit pour un processus, si cela devient un problème.
-  </p></div></div><div class="sect2" id="INSTALLATION-NOTES-CYGWIN"><div class="titlepage"><div><div><h3 class="title">17.7.2. Cygwin <a href="#INSTALLATION-NOTES-CYGWIN" class="id_link">#</a></h3></div></div></div><a id="id-1.6.4.11.5.2" class="indexterm"></a><p>
+  </p></div>
+
+### 17\.7\.2\. Cygwin { id="INSTALLATION-NOTES-CYGWIN" }
+
+<div class="pgContent"><a id="id-1.6.4.11.5.2" class="indexterm"></a><p>
   PostgreSQL peut être compilé avec Cygwin, un environnement similaire à
   Linux pour Windows, mais cette méthode est inférieure à la version native
   Windows (voir <a class="xref" href="install-windows.html" title="Chapitre 18. Installation à partir du code source sur Windows">Chapitre 18</a>) et
@@ -166,7 +185,11 @@ make MAX_CONNECTIONS=5 check
   comment le faire, veuillez vous référer au document <code class="filename">README</code>
   inclus avec le paquets binaire PostgreSQL sur Cygwin.
   Il est installé dans le répertoire <code class="filename">/usr/share/doc/Cygwin</code>.
- </p></div><div class="sect2" id="INSTALLATION-NOTES-MACOS"><div class="titlepage"><div><div><h3 class="title">17.7.3. macOS <a href="#INSTALLATION-NOTES-MACOS" class="id_link">#</a></h3></div></div></div><a id="id-1.6.4.11.6.2" class="indexterm"></a><p>
+ </p></div>
+
+### 17\.7\.3\. macOS { id="INSTALLATION-NOTES-MACOS" }
+
+<div class="pgContent"><a id="id-1.6.4.11.6.2" class="indexterm"></a><p>
   Sur les versions récentes de <span class="productname">macOS</span>, il est
   nécessaire d'embarquer le chemin <span class="quote">« <span class="quote">sysroot</span> »</span> dans les options
   d'inclusion utilisées pour trouver les fichiers d'en-tête système. Ceci a
@@ -217,7 +240,11 @@ xcrun --show-sdk-path
   tests. Vous pouvez contourner cela en exécutant <code class="literal">make
    install</code> avant <code class="literal">make check</code>. Ceci étant dit, la
   plupart des développeurs Postgres désactivent simplement SIP.
- </p></div><div class="sect2" id="INSTALLATION-NOTES-MINGW"><div class="titlepage"><div><div><h3 class="title">17.7.4. MinGW/Windows Natif <a href="#INSTALLATION-NOTES-MINGW" class="id_link">#</a></h3></div></div></div><a id="id-1.6.4.11.7.2" class="indexterm"></a><p>
+ </p></div>
+
+### 17\.7\.4\. MinGW/Windows Natif { id="INSTALLATION-NOTES-MINGW" }
+
+<div class="pgContent"><a id="id-1.6.4.11.7.2" class="indexterm"></a><p>
   PostgreSQL pour Windows peut être compilé en utilisant MinGW, un environnement
   de compilation similaire à celui disponible sous Unix pour les systèmes d'exploitation
   Microsoft, ou en utilisant la suite de compilation
@@ -244,7 +271,11 @@ xcrun --show-sdk-path
   Après que vous avez tout installé, il vous est conseillé de lancer
   <span class="application">psql</span> dans <code class="command">CMD.EXE</code>, car
   la console MSYS a des problèmes de tampons.
- </p><div class="sect3" id="WINDOWS-CRASH-DUMPS"><div class="titlepage"><div><div><h4 class="title">17.7.4.1. Récupérer des dumps suite aux plantages sous Windows <a href="#WINDOWS-CRASH-DUMPS" class="id_link">#</a></h4></div></div></div><p>
+ </p></div>
+
+#### 17\.7\.4\.1\. Récupérer des dumps suite aux plantages sous Windows { id="WINDOWS-CRASH-DUMPS" }
+
+<div class="pgContent"><p>
    Si PostgreSQL sous Windows plante, il peut générer des
    <span class="productname">minidumps</span> qui peuvent être utilisés pour dépister la cause du plantage ;
    ils sont semblables aux <span class="foreignphrase"><em class="foreignphrase">core dumps</em></span> d'Unix.
@@ -254,10 +285,18 @@ xcrun --show-sdk-path
    sous-répertoire nommé <code class="filename">crashdumps</code>
    dans le répertoire des données du cluster. Ainsi les dumps seront écrits dans ce répertoire
    avec un nom unique généré à partir de l'identifiant du processus planté et du moment du plantage.
-  </p></div></div><div class="sect2" id="INSTALLATION-NOTES-SOLARIS"><div class="titlepage"><div><div><h3 class="title">17.7.5. Solaris <a href="#INSTALLATION-NOTES-SOLARIS" class="id_link">#</a></h3></div></div></div><a id="id-1.6.4.11.8.2" class="indexterm"></a><p>
+  </p></div>
+
+### 17\.7\.5\. Solaris { id="INSTALLATION-NOTES-SOLARIS" }
+
+<div class="pgContent"><a id="id-1.6.4.11.8.2" class="indexterm"></a><p>
   PostgreSQL est bien supporté sous Solaris. Plus le système d'exploitation
   est à jour, moins vous aurez de problèmes.
- </p><div class="sect3" id="INSTALLATION-NOTES-SOLARIS-REQ-TOOLS"><div class="titlepage"><div><div><h4 class="title">17.7.5.1. Outils requis <a href="#INSTALLATION-NOTES-SOLARIS-REQ-TOOLS" class="id_link">#</a></h4></div></div></div><p>
+ </p></div>
+
+#### 17\.7\.5\.1\. Outils requis { id="INSTALLATION-NOTES-SOLARIS-REQ-TOOLS" }
+
+<div class="pgContent"><p>
    Vous pouvez compiler soit avec GCC, soit avec le compilateur de Sun.
    Pour une meilleure optimisation du code, le compilateur de Sun est
    fortement recommandé sur l'architecture SPARC. Si vous utilisez le compilateur de Sun,
@@ -270,7 +309,11 @@ xcrun --show-sdk-path
    versions plus anciennes de Solaris, vous pouvez trouver ces outils sur
    <a class="ulink" href="http://www.sunfreeware.com" target="_top">http://www.sunfreeware.com</a>. Si vous préférez les
    sources, allez sur <a class="ulink" href="https://www.gnu.org/order/ftp.html" target="_top">https://www.gnu.org/order/ftp.html</a>.
-  </p></div><div class="sect3" id="INSTALLATION-NOTES-SOLARIS-CONFIGURE-COMPLAINS"><div class="titlepage"><div><div><h4 class="title">17.7.5.2. configure se plaint d'un programme de test en échec <a href="#INSTALLATION-NOTES-SOLARIS-CONFIGURE-COMPLAINS" class="id_link">#</a></h4></div></div></div><p>
+  </p></div>
+
+#### 17\.7\.5\.2\. configure se plaint d'un programme de test en échec { id="INSTALLATION-NOTES-SOLARIS-CONFIGURE-COMPLAINS" }
+
+<div class="pgContent"><p>
    Si <code class="command">configure</code> se plaint d'un programme de test en échec,
    il s'agit probablement de l'éditeur de lien à l'exécution qui ne trouve
    pas une bibliothèque, probablement libz, libreadline ou une autre bibliothèque
@@ -283,7 +326,11 @@ configure ... LDFLAGS="-R /usr/sfw/lib:/opt/sfw/lib:/usr/local/lib"
    Voir la man page de
    <span class="citerefentry"><span class="refentrytitle">ld</span></span>
    pour plus d'informations.
-  </p></div><div class="sect3" id="INSTALLATION-NOTES-SOLARIS-COMP-OPT-PERF"><div class="titlepage"><div><div><h4 class="title">17.7.5.3. Compiler pour des performances optimales <a href="#INSTALLATION-NOTES-SOLARIS-COMP-OPT-PERF" class="id_link">#</a></h4></div></div></div><p>
+  </p></div>
+
+#### 17\.7\.5\.3\. Compiler pour des performances optimales { id="INSTALLATION-NOTES-SOLARIS-COMP-OPT-PERF" }
+
+<div class="pgContent"><p>
    Sur l'architecture SPARC, Sun Studio est fortement recommandé pour
    la compilation. Essayez d'utiliser l'option d'optimisation
    <code class="option">-xO5</code> pour générer des binaires sensiblement
@@ -297,7 +344,11 @@ configure ... LDFLAGS="-R /usr/sfw/lib:/opt/sfw/lib:/usr/local/lib"
    côté, le code 32 bits sur un processeur de la famille AMD64 n'est pas natif,
    donc le code 32 bits est significativement plus lent sur cette
    famille de processeurs.
-  </p></div><div class="sect3" id="INSTALLATION-NOTES-SOLARIS-USING-DTRACE"><div class="titlepage"><div><div><h4 class="title">17.7.5.4. Utiliser DTrace pour tracer PostgreSQL <a href="#INSTALLATION-NOTES-SOLARIS-USING-DTRACE" class="id_link">#</a></h4></div></div></div><p>
+  </p></div>
+
+#### 17\.7\.5\.4\. Utiliser DTrace pour tracer PostgreSQL { id="INSTALLATION-NOTES-SOLARIS-USING-DTRACE" }
+
+<div class="pgContent"><p>
    Oui, l'utilisation de DTrace est possible. Voir <a class="xref" href="dynamic-trace.html" title="28.5. Traces dynamiques">Section 28.5</a> pour davantage d'informations.
   </p><p>
    Si vous voyez l'édition de liens de l'exécutable <code class="command">postgres</code>
@@ -314,4 +365,4 @@ make: *** [postgres] Error 1
    l'installation DTrace est trop ancienne pour gérer les sondes dans les
    fonctions statiques. Solaris 10u4 ou plus récent est nécessaire pour
    utiliser DTrace.
-  </p></div></div></div></div></body></html>
+  </p></div>

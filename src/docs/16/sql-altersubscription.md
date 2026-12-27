@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>ALTER SUBSCRIPTION</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-alterstatistics.html" title="ALTER STATISTICS" /><link rel="next" href="sql-altersystem.html" title="ALTER SYSTEM" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">ALTER SUBSCRIPTION</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-alterstatistics.html" title="ALTER STATISTICS">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-altersystem.html" title="ALTER SYSTEM">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">ALTER STATISTICS </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> ALTER SYSTEM</td></tr></table></div><div class="refentry" id="SQL-ALTERSUBSCRIPTION"><div class="titlepage"></div><a id="id-1.9.3.33.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">ALTER SUBSCRIPTION</span></h2><p>ALTER SUBSCRIPTION — modifier la définition d'une souscription</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+---
+title: "ALTER SUBSCRIPTION"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">ALTER SUBSCRIPTION</span><div class="supported-versions">Supported Versions: <a href="../18/sql-altersubscription.html">18</a> / <a href="../17/sql-altersubscription.html">17</a> / <strong>16</strong> / <a href="../15/sql-altersubscription.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-alterstatistics.html" title="ALTER STATISTICS">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-altersystem.html" title="ALTER SYSTEM">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">ALTER STATISTICS </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> ALTER SYSTEM</td></tr></table></div><a id="SQL-ALTERSUBSCRIPTION"></a><div class="titlepage"></div><a id="id-1.9.3.33.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">ALTER SUBSCRIPTION</span>
+
+<div class="pgContent"><p>ALTER SUBSCRIPTION — modifier la définition d'une souscription</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">
 ALTER SUBSCRIPTION <em class="replaceable"><code>nom</code></em> CONNECTION '<em class="replaceable"><code>conninfo</code></em>'
 ALTER SUBSCRIPTION <em class="replaceable"><code>nom</code></em> SET PUBLICATION <em class="replaceable"><code>nom_publication</code></em> [, ...] [ WITH ( <em class="replaceable"><code>option_publication</code></em> [= <em class="replaceable"><code>valeur</code></em>] [, ... ] ) ]
 ALTER SUBSCRIPTION <em class="replaceable"><code>nom</code></em> ADD PUBLICATION <em class="replaceable"><code>nom_publication</code></em> [, ...] [ WITH ( <em class="replaceable"><code>option_publication</code></em> [= <em class="replaceable"><code>valeur</code></em>] [, ... ] ) ]
@@ -11,7 +22,11 @@ ALTER SUBSCRIPTION <em class="replaceable"><code>nom</code></em> SET ( <em class
 ALTER SUBSCRIPTION <em class="replaceable"><code>nom</code></em> SKIP ( <em class="replaceable"><code>option_ignore</code></em> = <em class="replaceable"><code>valeur</code></em> )
 ALTER SUBSCRIPTION <em class="replaceable"><code>nom</code></em> OWNER TO { <em class="replaceable"><code>nouveau_proprietaire</code></em> | CURRENT_ROLE | CURRENT_USER | SESSION_USER }
 ALTER SUBSCRIPTION <em class="replaceable"><code>nom</code></em> RENAME TO <em class="replaceable"><code>nouveau_nom</code></em>
-  </pre></div><div class="refsect1" id="id-1.9.3.33.5"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.33.5" }
+
+<div class="pgContent"><p>
    <code class="command">ALTER SUBSCRIPTION</code> peut changer la plupart des propriétés
    d'une souscription pouvant être spécifiées dans <a class="xref" href="sql-createsubscription.html" title="CREATE SUBSCRIPTION"><span class="refentrytitle">CREATE SUBSCRIPTION</span></a>.
   </p><p>
@@ -43,7 +58,11 @@ ALTER SUBSCRIPTION <em class="replaceable"><code>nom</code></em> RENAME TO <em c
    vaut <code class="literal">false</code>.
    Voir la colonne <code class="structfield">subtwophasestate</code> de <a class="link" href="catalog-pg-subscription.html" title="53.54. pg_subscription"><code class="structname">pg_subscription</code></a>
    pour connaître l'état actuel de la validation en deux phases.
-  </p></div><div class="refsect1" id="id-1.9.3.33.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.33.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
       Le nom de la souscription dont la propriété doit être modifiée.
      </p></dd><dt><span class="term"><code class="literal">CONNECTION '<em class="replaceable"><code>conninfo</code></em>'</code></span></dt><dd><p>
       Cette clause remplace la propriété de connexion positionnée à l'origine
@@ -152,7 +171,11 @@ ALTER SUBSCRIPTION <em class="replaceable"><code>nom</code></em> RENAME TO <em c
    Lors de l'utilisation d'un paramètre de type <code class="type">boolean</code>, la partie
    <code class="literal">=</code> <em class="replaceable"><code>valeur</code></em>
    peut être omise, ce qui est équivalent à indiquer <code class="literal">TRUE</code>.
-  </p></div><div class="refsect1" id="id-1.9.3.33.7"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="id-1.9.3.33.7" }
+
+<div class="pgContent"><p>
    Changer la publicatio souscrites par une publication en
    <code class="literal">insert_only</code> :
    </p><pre class="programlisting">
@@ -163,7 +186,15 @@ ALTER SUBSCRIPTION mysub SET PUBLICATION insert_only;
    </p><pre class="programlisting">
 ALTER SUBSCRIPTION mysub DISABLE;
    </pre><p>
-  </p></div><div class="refsect1" id="id-1.9.3.33.8"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="id-1.9.3.33.8" }
+
+<div class="pgContent"><p>
    <code class="command">ALTER SUBSCRIPTION</code> est une extension
    <span class="productname">PostgreSQL</span> au standard SQL.
-  </p></div><div class="refsect1" id="id-1.9.3.33.9"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-createsubscription.html" title="CREATE SUBSCRIPTION"><span class="refentrytitle">CREATE SUBSCRIPTION</span></a>, <a class="xref" href="sql-dropsubscription.html" title="DROP SUBSCRIPTION"><span class="refentrytitle">DROP SUBSCRIPTION</span></a>, <a class="xref" href="sql-createpublication.html" title="CREATE PUBLICATION"><span class="refentrytitle">CREATE PUBLICATION</span></a>, <a class="xref" href="sql-alterpublication.html" title="ALTER PUBLICATION"><span class="refentrytitle">ALTER PUBLICATION</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.33.9" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-createsubscription.html" title="CREATE SUBSCRIPTION"><span class="refentrytitle">CREATE SUBSCRIPTION</span></a>, <a class="xref" href="sql-dropsubscription.html" title="DROP SUBSCRIPTION"><span class="refentrytitle">DROP SUBSCRIPTION</span></a>, <a class="xref" href="sql-createpublication.html" title="CREATE PUBLICATION"><span class="refentrytitle">CREATE PUBLICATION</span></a>, <a class="xref" href="sql-alterpublication.html" title="ALTER PUBLICATION"><span class="refentrytitle">ALTER PUBLICATION</span></a></span></div>

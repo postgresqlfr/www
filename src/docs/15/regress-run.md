@@ -1,0 +1,296 @@
+---
+title: "33.1. Lancer les tests"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 15.19</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="regress.html">Tests de régression</a></span> » <span class="breadcrumb-node">Lancer les tests</span><div class="supported-versions">Supported Versions: <a href="../18/regress-run.html">18</a> / <a href="../17/regress-run.html">17</a> / <a href="../16/regress-run.html">16</a> / <strong>15</strong></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="regress.html" title="Chapitre 33. Tests de régression">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="regress.html" title="Chapitre 33. Tests de régression">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="regress-evaluation.html" title="33.2. Évaluation des tests">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 33. Tests de régression </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 15.19">Sommaire</a></td><td width="40%" align="right" valign="top"> 33.2. Évaluation des tests</td></tr></table></div></div>
+
+## 33\.1\. Lancer les tests { id="REGRESS-RUN" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="regress-run.html#id-1.6.20.5.3">33.1.1. Exécuter les tests sur une installation temporaire</a></span></dt><dt><span class="sect2"><a href="regress-run.html#id-1.6.20.5.4">33.1.2. Exécuter les tests sur une installation existante</a></span></dt><dt><span class="sect2"><a href="regress-run.html#id-1.6.20.5.5">33.1.3. Suites supplémentaires de tests</a></span></dt><dt><span class="sect2"><a href="regress-run.html#id-1.6.20.5.6">33.1.4. Locale et encodage</a></span></dt><dt><span class="sect2"><a href="regress-run.html#id-1.6.20.5.7">33.1.5. Paramétrages personnalisés du serveur</a></span></dt><dt><span class="sect2"><a href="regress-run.html#id-1.6.20.5.8">33.1.6. Tests supplémentaires</a></span></dt></dl></div><p>
+   Les tests de régression peuvent être lancés sur un serveur déjà installé et
+   fonctionnel ou en utilisant une installation temporaire à l'intérieur du
+   répertoire de construction. De plus, ils peuvent être lancés en mode
+   <span class="quote">« <span class="quote">parallèle</span> »</span> ou en mode <span class="quote">« <span class="quote">séquentiel</span> »</span>. Le mode
+   séquentiel lance les scripts de test en série, alors que le mode
+   parallèle lance plusieurs processus serveur pour paralléliser l'exécution des
+   groupes de tests. Les tests parallèles permettent de s'assurer du
+   bon fonctionnement des communications interprocessus et du verrouillage.
+  </p></div>
+
+### 33\.1\.1\. Exécuter les tests sur une installation temporaire { id="id-1.6.20.5.3" }
+
+<div class="pgContent"><p>
+    Pour lancer les tests de régression en parallèle après la construction, mais avant l'installation,
+    il suffit de saisir
+    </p><pre class="screen">make check</pre><p>
+   dans le répertoire de premier niveau (on peut aussi se placer dans le
+   répertoire <code class="filename">src/test/regress</code> et y lancer la commande).
+   Au final, la sortie devrait ressembler à quelque chose comme
+</p><pre class="screen"><code class="computeroutput">======================
+ All 193 tests passed.
+======================</code></pre><p>
+   ou une note indiquant l'échec des tests.  Voir la <a class="xref" href="regress-evaluation.html" title="33.2. Évaluation des tests">Section 33.2</a> avant de supposer qu'un <span class="quote">« <span class="quote">échec</span> »</span>
+   représente un problème sérieux.
+  </p><p>
+    Comme cette méthode de tests exécute un serveur temporaire, cela ne
+    fonctionnera pas si vous avez construit le serveur en tant que root, étant
+    donné que le serveur ne démarre pas en tant que root. La procédure
+    recommandée est de ne pas construire en tant que root ou de réaliser les
+    tests après avoir terminé l'installation.
+   </p><p>
+    Si vous avez configuré <span class="productname">PostgreSQL</span> pour qu'il
+    s'installe dans un emplacement où existe déjà une ancienne installation de
+    <span class="productname">PostgreSQL</span> et que vous lancez <code class="literal">make
+    check</code> avant d'installer la nouvelle version, vous pourriez trouver que
+    les tests échouent parce que les nouveaux programmes essaient d'utiliser les
+    bibliothèques partagées déjà installées (les symptômes typiques sont des
+    plaintes concernant des symboles non définis). Si vous souhaitez lancer les
+    tests avant d'écraser l'ancienne installation, vous devrez construire avec
+    <code class="literal">configure --disable-rpath</code>. Néanmoins, il n'est pas recommandé
+    d'utiliser cette option pour l'installation finale.
+   </p><p>
+    Les tests de régression en parallèle lancent quelques processus avec
+    votre utilisateur. Actuellement, le nombre maximum est de vingt scripts de
+    tests en parallèle, ce qui signifie 40 processus : il existe un
+    processus serveur, un <span class="application">psql</span> et habituellement un processus
+    parent pour le <span class="application">psql</span> de chaque script de tests. Si votre
+    système force une limite par utilisateur sur le nombre de processus,
+    assurez-vous que cette limite est d'au moins 50, sinon vous pourriez obtenir
+    des échecs hasardeux dans les tests en parallèle. Si vous ne pouvez pas
+    augmenter cette limite, vous pouvez diminuer le degré de parallélisme en
+    initialisant le paramètre <code class="literal">MAX_CONNECTIONS</code>. Par
+exemple,
+</p><pre class="screen">make MAX_CONNECTIONS=10 check</pre><p>
+    ne lance pas plus de dix tests en même temps.
+   </p></div>
+
+### 33\.1\.2\. Exécuter les tests sur une installation existante { id="id-1.6.20.5.4" }
+
+<div class="pgContent"><p>
+   Pour lancer les tests après l'installation<span class="phrase"> (voir le <a class="xref" href="installation.html" title="Chapitre 17. Procédure d'installation depuis le code source">Chapitre 17</a>)</span>, initialisez un répertoire de données et lancez le
+   serveur<span class="phrase"> comme expliqué dans le <a class="xref" href="runtime.html" title="Chapitre 19. Configuration du serveur et mise en place">Chapitre 19</a></span>,
+   puis lancez
+</p><pre class="screen">make installcheck</pre><p>
+ou pour un test parallèle
+</p><pre class="screen">make installcheck-parallel</pre><p>
+   Les tests s'attendront à contacter le serveur sur l'hôte local et avec le
+   numéro de port par défaut, sauf en cas d'indication contraire avec les
+   variables d'environnement <code class="envar">PGHOST</code> et <code class="envar">PGPORT</code>.
+   Les tests seront exécutés dans une base de données nommée
+   <code class="literal">regression</code> ; toute base de données existante de
+   même nom sera supprimée.
+  </p><p>
+   Les tests créent aussi de façon temporaire des objets globaux, comme les
+   rôles, les tablespaces et les abonnements. Ces objets auront des noms commençant avec
+   <code class="literal">regress_</code>. Attention à l'utilisation du mode
+   <code class="literal">installcheck</code> dans une installation qui a de vrais
+   objets globaux nommés de cette manière.
+  </p></div>
+
+### 33\.1\.3\. Suites supplémentaires de tests { id="id-1.6.20.5.5" }
+
+<div class="pgContent"><p>
+   Les commandes <code class="literal">make check</code> et <code class="literal">make
+   installcheck</code> exécutent seulement les tests de régression
+   internes qui testent des fonctionnalités internes du serveur
+   <span class="productname">PostgreSQL</span>. Les sources contiennent aussi
+   des suites supplémentaires de tests, la plupart ayant à voir avec
+   des fonctionnalités supplémentaires comme les langages optionnels de
+   procédures.
+   </p><p>
+   Pour exécuter toutes les suites de tests applicables aux modules qui ont
+   été sélectionnés à la construction, en incluant les tests internes, tapez
+   une des commandes suivantes dans le répertoire principal de
+   construction :
+ </p><pre class="screen">
+make check-world
+make installcheck-world
+    </pre><p>
+    Ces commandes exécutent les tests en utilisant, respectivement, un serveur
+    temporaire ou un serveur déjà installé, comme expliqué précédemment pour
+    <code class="literal">make check</code> et <code class="literal">make installcheck</code>.
+    Les autres considérations sont identiques à celles expliquées précédemment
+    pour chaque méthode. Notez que <code class="literal">make check-world</code> construit
+    une instance séparée (répertoire de données temporaire) pour chaque module
+    testé, donc cela réclame plus de temps et d'espace disque que
+    <code class="literal">make installcheck-world</code>.
+   </p><p>
+    Sur une machine moderne avec plusieurs CPU et sans limites au niveau du
+    système d'exploitation, il est possible d'aller bien plus vite avec le
+    parallélisme. La solution utilisée par de nombreux développeurs de
+    PostgreSQL revient en fait à exécuter tous les tests ainsi :
+    </p><pre class="screen">
+make check-world -j8 &gt;/dev/null
+    </pre><p>
+    avec une limite au niveau de la valeur de l'option <code class="option">-j</code> proche
+    du nombre de CPU disponibles. Supprimer <span class="systemitem">stdout</span>
+    élimine une sortie verbeuse qui n'est pas particulièrement intéressante
+    quand on veut simplement vérifier le succès de l'opération. (En cas d'échec,
+    les messages sur <span class="systemitem">stderr</span> sont généralement
+    suffisant pour déterminer ce qu'il faut vérifier avec précision.)
+   </p><p>
+    Autrement, vous pouvez exécuter les suites individuelles de tests en tapant
+    <code class="literal">make check</code> ou <code class="literal">make installcheck</code> dans
+    le sous-répertoire approprié du répertoire de construction. Gardez en tête
+    que <code class="literal">make installcheck</code> suppose que vous avez installé les
+    modules adéquats, pas seulement le serveur de base.
+   </p><p>
+    Les tests supplémentaires pouvant être demandés de cette façon incluent :
+   </p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
+      Les tests de régression pour les langages optionnels de procédures
+      stockées. Ils sont situés dans <code class="filename">src/pl</code>.
+     </p></li><li class="listitem"><p>
+      Les tests de régression pour les modules <code class="filename">contrib</code>,
+      situés dans <code class="filename">contrib</code>. Tous les modules
+      <code class="filename">contrib</code> n'ont pas forcément des suites de tests.
+     </p></li><li class="listitem"><p>
+      Les tests de régression pour les bibliothèques d'interface, situées
+      dans <code class="filename">src/interfaces/libpq/test</code> et
+      <code class="filename">src/interfaces/ecpg/test</code>.
+     </p></li><li class="listitem"><p>
+      Les tests pour les méthodes d'authentification supportés
+      nativement, situés dans <code class="filename">src/test/authentication</code>.
+      (Voir ci-dessous pour des tests supplémentaires relatifs à
+      l'authentification.)
+     </p></li><li class="listitem"><p>
+      Les tests simulant le comportement de sessions concurrentes, situés dans
+      <code class="filename">src/test/isolation</code>.
+     </p></li><li class="listitem"><p>
+      Les tests de la restauration après crash et de la réplication
+      physique, situés dans <code class="filename">src/test/recovery</code>.
+     </p></li><li class="listitem"><p>
+      Les tests pour la réplication logique, situés dans
+      <code class="filename">src/test/subscription</code>.
+     </p></li><li class="listitem"><p>
+      Les tests des programmes clients, situés dans <code class="filename">src/bin</code>.
+     </p></li></ul></div><p>
+    Lors de l'utilisation du mode <code class="literal">installcheck</code>, ces tests
+    créeront et supprimeront des bases de données de test dont les noms
+    contiennent <code class="literal">regression</code>, par exemple
+    <code class="literal">pl_regression</code> ou <code class="literal">contrib_regression</code>.
+    Il faut faire bien attention à ne pas utiliser le mode
+    <code class="literal">installcheck</code> avec une installation qui contient des bases
+    de données importantes nommées de cette façon.
+   </p><p>
+    Certains des suites de tests supplémentaires utilisent l'infrastructure TAP
+    expliquée dans <a class="xref" href="regress-tap.html" title="33.4. Tests TAP">Section 33.4</a>.
+    Les tests TAP sont seulement exécutés si PostgreSQL a été configuré
+    avec l'option <code class="option">--enable-tap-tests</code>. Cela est recommandé
+    pour le développement, mais peut être omis s'il n'y a pas d'installation
+    Perl appropriée.
+   </p><p>
+    Certains tests ne sont pas exécutés par défaut, soit parce qu'ils ne sont
+    pas sécurisés pour fonctionner sur un système multi-utilisateurs, soit
+    parce qu'ils nécessitent un logiciel spécifique. Vous pouvez décider quels
+    seront les suites de test à exécuter lors de l'execution de
+    <code class="command">make</code> par son paramètrage ou par l'affectation d'une
+    configuration à la variable d'environnement <code class="varname">PG_TEST_EXTRA</code>
+    dans une liste séparée par des espaces, par exemple :
+    </p><pre class="programlisting">
+make check-world PG_TEST_EXTRA='kerberos ldap ssl'
+    </pre><p>
+    Les valeurs suivantes sont actuellement prises en charge :
+    </p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">kerberos</code></span></dt><dd><p>
+        Exécute la suite de tests présent dans
+        <code class="filename">src/test/kerberos</code>. Cela nécessite une installation
+        de MIT Kerberos et ouvre les sockets d'écoute TCP/IP.
+       </p></dd><dt><span class="term"><code class="literal">ldap</code></span></dt><dd><p>
+        Exécute la suite de tests présent dans
+        <code class="filename">src/test/ldap</code>. Cela nécessite une installation de
+        <span class="productname">OpenLDAP</span> et ouvre les sockets d'écoute TCP/IP.
+       </p></dd><dt><span class="term"><code class="literal">ssl</code></span></dt><dd><p>
+        Exécute la suite de tests présent dans
+        <code class="filename">src/test/ssl</code>. Ceci ouvre les sockets d'écoute
+        TCP/IP.
+       </p></dd><dt><span class="term"><code class="literal">wal_consistency_checking</code></span></dt><dd><p>
+        Utilise <code class="literal">wal_consistency_checking=all</code> lors de
+        l'exécution de certains tests sous
+        <code class="filename">src/test/recovery</code>. Désactivé par défaut car il est
+        gourmand en ressources.
+       </p></dd></dl></div><p>
+
+    Les tests pour les fonctionnalités qui ne sont pas prises en charge par la
+    configuration de construction actuelle ne sont pas exécutés même si elles
+    sont mentionnées dans <code class="varname">PG_TEST_EXTRA</code>.
+   </p><p>
+    De plus, il existe des tests dans <code class="filename">src/test/modules</code>
+    qui seront exécutés par <code class="literal">make check-world</code> mais pas par
+    <code class="literal">make installcheck-world</code>. Ceci est dû au fait qu'ils
+    installent des extensions qui ne sont pas de production ou qui ont des
+    effets de bord considérés non désirables pour une installation en
+    production. Vous pouvez utiliser <code class="literal">make install</code> et
+    <code class="literal">make installcheck</code> dans un de ces sous-répertoires si
+    vous le souhaitez mais il n'est pas recommandé de la faire sur un serveur
+    autre qu'un serveur de tests.
+   </p></div>
+
+### 33\.1\.4\. Locale et encodage { id="id-1.6.20.5.6" }
+
+<div class="pgContent"><p>
+    Par défaut, les tests sur une installation temporaire utilisent la locale
+    définie dans l'environnement et l'encodage de la base de données
+    correspondante est déterminé par <code class="command">initdb</code>. Il peut être
+    utile de tester différentes locales en configurant les variables
+    d'environnement appropriées. Par exemple :
+    </p><pre class="screen">
+make check LANG=C
+make check LC_COLLATE=en_US.utf8 LC_CTYPE=fr_CA.utf8
+    </pre><p>
+    Pour des raisons d'implémentation, configurer <code class="envar">LC_ALL</code> ne
+    fonctionne pas dans ce cas. Toutes les autres variables d'environnement
+    liées à la locale fonctionnent.
+   </p><p>
+    Lors d'un test sur une installation existante, la locale est déterminée
+    par l'instance existante et ne peut pas être configurée séparément pour un
+    test.
+   </p><p>
+    Vous pouvez aussi choisir l'encodage de la base explicitement en
+    configurant la variable <code class="envar">ENCODING</code>. Par exemple :
+    </p><pre class="screen">
+make check LANG=C ENCODING=EUC_JP
+    </pre><p>
+    Configurer l'encodage de la base de cette façon n'a un sens que si la
+    locale est C. Dans les autres cas, l'encodage est choisi automatiquement à
+    partir de la locale. Spécifier un encodage qui ne correspond pas à la
+    locale donnera une erreur.
+   </p><p>
+    L'encodage de la base de données peut être configuré pour des tests sur
+    une installation temporaire ou existante, bien que, dans ce dernier cas,
+    il doit être compatible avec la locale d'installation.
+   </p></div>
+
+### 33\.1\.5\. Paramétrages personnalisés du serveur { id="id-1.6.20.5.7" }
+
+<div class="pgContent"><p>
+    Un paramétrage personnalisé du serveur peut être configuré dans la
+    variable d'environnement <code class="varname">PGOPTIONS</code> pour les tests qui
+    suivront (pour les paramètres qui le permettent) :
+</p><pre class="screen">
+make check PGOPTIONS="-c force_parallel_mode=regress -c work_mem=50MB"
+</pre><p>
+    Lors de l'exécution sur une installation temporaire, un paramétrage
+    personnalisé peut aussi être configuré en fournissant un fichier
+    <code class="filename">postgresql.conf</code> déjà configuré :
+</p><pre class="screen">
+echo 'log_checkpoints = on' &gt; test_postgresql.conf
+echo 'work_mem = 50MB' &gt;&gt; test_postgresql.conf
+make check EXTRA_REGRESS_OPTS="--temp-config=test_postgresql.conf"
+</pre><p>
+   </p><p>
+    Ceci peut être utile pour activer des traces supplémentaires, pour ajuster
+    les limites en ressource ou pour activer des vérifications
+    supplémentaires à l'exécution, telles que <a class="xref" href="runtime-config-developer.html#GUC-DEBUG-DISCARD-CACHES">debug_discard_caches</a>.
+   </p></div>
+
+### 33\.1\.6\. Tests supplémentaires { id="id-1.6.20.5.8" }
+
+<div class="pgContent"><p>
+    La suite interne de tests de régression contient quelques fichiers de tests qui ne
+    sont pas exécutés par défaut, car ils pourraient dépendre de la plateforme
+    ou prendre trop de temps pour s'exécuter. Vous pouvez les exécuter ou en
+    exécuter d'autres en configurant la variable <code class="envar">EXTRA_TESTS</code>.
+    Par exemple, pour exécuter le test <code class="literal">numeric_big</code> :
+    </p><pre class="screen">
+make check EXTRA_TESTS=numeric_big
+    </pre><p>
+   </p></div>

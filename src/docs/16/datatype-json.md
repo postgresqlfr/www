@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>8.14. Types JSON</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="datatype-xml.html" title="8.13. Type XML" /><link rel="next" href="arrays.html" title="8.15. Tableaux" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="datatype.html">Types de données</a></span> » <span class="breadcrumb-node">Types <acronym class="acronym">JSON</acronym></span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="datatype-xml.html" title="8.13. Type XML">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="datatype.html" title="Chapitre 8. Types de données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="arrays.html" title="8.15. Tableaux">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">8.13. Type <acronym class="acronym">XML</acronym> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 8.15. Tableaux</td></tr></table></div><div class="sect1" id="DATATYPE-JSON"><div class="titlepage"><div><div><h2 class="title" style="clear: both">8.14. Types <acronym class="acronym">JSON</acronym> <a href="#DATATYPE-JSON" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="datatype-json.html#JSON-KEYS-ELEMENTS">8.14.1. Syntaxe d'entrée et de sortie JSON</a></span></dt><dt><span class="sect2"><a href="datatype-json.html#JSON-DOC-DESIGN">8.14.2. Concevoir des documents JSON efficacement</a></span></dt><dt><span class="sect2"><a href="datatype-json.html#JSON-CONTAINMENT">8.14.3. Existence et inclusion <code class="type">jsonb</code></a></span></dt><dt><span class="sect2"><a href="datatype-json.html#JSON-INDEXING">8.14.4. Indexation <code class="type">jsonb</code></a></span></dt><dt><span class="sect2"><a href="datatype-json.html#JSONB-SUBSCRIPTING">8.14.5. Utiliser l'indiçage avec <code class="type">jsonb</code></a></span></dt><dt><span class="sect2"><a href="datatype-json.html#DATATYPE-JSON-TRANSFORMS">8.14.6. Transformations</a></span></dt><dt><span class="sect2"><a href="datatype-json.html#DATATYPE-JSONPATH">8.14.7. Type jsonpath</a></span></dt></dl></div><a id="id-1.5.7.22.2" class="indexterm"></a><a id="id-1.5.7.22.3" class="indexterm"></a><p>
+---
+title: "8.14. Types JSON"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="datatype.html">Types de données</a></span> » <span class="breadcrumb-node">Types <acronym class="acronym">JSON</acronym></span><div class="supported-versions">Supported Versions: <a href="../18/datatype-json.html">18</a> / <a href="../17/datatype-json.html">17</a> / <strong>16</strong> / <a href="../15/datatype-json.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="datatype-xml.html" title="8.13. Type XML">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="datatype.html" title="Chapitre 8. Types de données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="arrays.html" title="8.15. Tableaux">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">8.13. Type <acronym class="acronym">XML</acronym> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 8.15. Tableaux</td></tr></table></div></div>
+
+## 8\.14\. Types <acronym class="acronym">JSON</acronym> { id="DATATYPE-JSON" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="datatype-json.html#JSON-KEYS-ELEMENTS">8.14.1. Syntaxe d'entrée et de sortie JSON</a></span></dt><dt><span class="sect2"><a href="datatype-json.html#JSON-DOC-DESIGN">8.14.2. Concevoir des documents JSON efficacement</a></span></dt><dt><span class="sect2"><a href="datatype-json.html#JSON-CONTAINMENT">8.14.3. Existence et inclusion <code class="type">jsonb</code></a></span></dt><dt><span class="sect2"><a href="datatype-json.html#JSON-INDEXING">8.14.4. Indexation <code class="type">jsonb</code></a></span></dt><dt><span class="sect2"><a href="datatype-json.html#JSONB-SUBSCRIPTING">8.14.5. Utiliser l'indiçage avec <code class="type">jsonb</code></a></span></dt><dt><span class="sect2"><a href="datatype-json.html#DATATYPE-JSON-TRANSFORMS">8.14.6. Transformations</a></span></dt><dt><span class="sect2"><a href="datatype-json.html#DATATYPE-JSONPATH">8.14.7. Type jsonpath</a></span></dt></dl></div><a id="id-1.5.7.22.2" class="indexterm"></a><a id="id-1.5.7.22.3" class="indexterm"></a><p>
   Les types de données JSON sont faits pour stocker des données JSON (JavaScript
   Object Notation), comme spécifié dans la <a class="ulink" href="https://datatracker.ietf.org/doc/html/rfc7159" target="_top">RFC 7159</a>. De telles données
   peuvent également être stockées comme <code class="type">text </code>, mais les types de
@@ -101,7 +108,11 @@
   pas aux types <span class="productname">PostgreSQL</span> correspondants.
  </p><div class="table" id="JSON-TYPE-MAPPING-TABLE"><p class="title"><strong>Tableau 8.23. Types primitifs JSON et types <span class="productname">PostgreSQL</span> correspondants</strong></p><div class="table-contents"><table class="table" summary="Types primitifs JSON et types PostgreSQL correspondants" border="1"><colgroup><col class="col1" /><col class="col2" /><col class="col3" /></colgroup><thead><tr><th>Type primitif JSON</th><th>Type <span class="productname">PostgreSQL</span></th><th>Notes</th></tr></thead><tbody><tr><td><code class="type">string</code></td><td><code class="type">text</code></td><td><code class="literal">\u0000</code> est interdit, comme le sont les
       échappements Unicode représentant des caractères non disponibles dans
-      l'encodage de la base</td></tr><tr><td><code class="type">number</code></td><td><code class="type">numeric</code></td><td>Les valeurs <code class="literal">NaN</code> et <code class="literal">infinity</code> sont interdites</td></tr><tr><td><code class="type">boolean</code></td><td><code class="type">boolean</code></td><td>Seules les versions en minuscule de <code class="literal">true</code> et <code class="literal">false</code> sont acceptées</td></tr><tr><td><code class="type">null</code></td><td>(none)</td><td><code class="literal">NULL</code> dans SQL est un concept différent</td></tr></tbody></table></div></div><br class="table-break" /><div class="sect2" id="JSON-KEYS-ELEMENTS"><div class="titlepage"><div><div><h3 class="title">8.14.1. Syntaxe d'entrée et de sortie JSON <a href="#JSON-KEYS-ELEMENTS" class="id_link">#</a></h3></div></div></div><p>
+      l'encodage de la base</td></tr><tr><td><code class="type">number</code></td><td><code class="type">numeric</code></td><td>Les valeurs <code class="literal">NaN</code> et <code class="literal">infinity</code> sont interdites</td></tr><tr><td><code class="type">boolean</code></td><td><code class="type">boolean</code></td><td>Seules les versions en minuscule de <code class="literal">true</code> et <code class="literal">false</code> sont acceptées</td></tr><tr><td><code class="type">null</code></td><td>(none)</td><td><code class="literal">NULL</code> dans SQL est un concept différent</td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### 8\.14\.1\. Syntaxe d'entrée et de sortie JSON { id="JSON-KEYS-ELEMENTS" }
+
+<div class="pgContent"><p>
    La syntaxe d'entrée/sortie pour les types de données JSON est identique à celle spécifiée
    dans la <acronym class="acronym">RFC</acronym> 7159.
   </p><p>
@@ -160,7 +171,11 @@ SELECT '{"reading": 1.230e-5}'::json, '{"reading": 1.230e-5}'::jsonb;
   </p><p>
    Pour la liste de fonctions et opérateurs intégrés disponibles pour construire
    et traiter des valeurs JSON, voir <a class="xref" href="functions-json.html" title="9.16. Fonctions et opérateurs JSON">Section 9.16</a>.
-  </p></div><div class="sect2" id="JSON-DOC-DESIGN"><div class="titlepage"><div><div><h3 class="title">8.14.2. Concevoir des documents JSON efficacement <a href="#JSON-DOC-DESIGN" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 8\.14\.2\. Concevoir des documents JSON efficacement { id="JSON-DOC-DESIGN" }
+
+<div class="pgContent"><p>
    Représenter des données en JSON peut être considérablement plus flexible que
    le modèle de données relationnel traditionnel, qui est contraignant dans des
    environnements où les exigences sont souples.  Il est tout à fait possible
@@ -183,7 +198,11 @@ SELECT '{"reading": 1.230e-5}'::json, '{"reading": 1.230e-5}'::jsonb;
    une donnée atomique, que les règles métiers imposent de ne pas pouvoir
    subdiviser en données plus petites qui pourraient être modifiées
    séparément.
-  </p></div><div class="sect2" id="JSON-CONTAINMENT"><div class="titlepage"><div><div><h3 class="title">8.14.3. Existence et inclusion <code class="type">jsonb</code> <a href="#JSON-CONTAINMENT" class="id_link">#</a></h3></div></div></div><a id="id-1.5.7.22.17.2" class="indexterm"></a><a id="id-1.5.7.22.17.3" class="indexterm"></a><p>
+  </p></div>
+
+### 8\.14\.3\. Existence et inclusion <code class="type">jsonb</code> { id="JSON-CONTAINMENT" }
+
+<div class="pgContent"><a id="id-1.5.7.22.17.2" class="indexterm"></a><a id="id-1.5.7.22.17.3" class="indexterm"></a><p>
    Tester l'<em class="firstterm">inclusion</em> est une capacité importante de
    <code class="type">jsonb</code>. Il n'y a pas d'ensemble de fonctionnalités parallèles
    pour le type <code class="type">json</code>.  L'inclusion teste si un des documents
@@ -290,7 +309,11 @@ SELECT doc-&gt;'site_name' FROM websites
    Les différents opérateurs d'inclusion d'existence, avec tous les autres
    opérateurs et fonctions JSON, sont documentés dans
    <a class="xref" href="functions-json.html" title="9.16. Fonctions et opérateurs JSON">Section 9.16</a>.
-  </p></div><div class="sect2" id="JSON-INDEXING"><div class="titlepage"><div><div><h3 class="title">8.14.4. Indexation <code class="type">jsonb</code> <a href="#JSON-INDEXING" class="id_link">#</a></h3></div></div></div><a id="id-1.5.7.22.18.2" class="indexterm"></a><p>
+  </p></div>
+
+### 8\.14\.4\. Indexation <code class="type">jsonb</code> { id="JSON-INDEXING" }
+
+<div class="pgContent"><a id="id-1.5.7.22.18.2" class="indexterm"></a><p>
    Les index GIN peuvent être utilisés pour chercher efficacement des clés ou des
    paires clé/valeur se trouvant parmi un grand nombre de documents (datums)
    <code class="type">jsonb</code>.  Deux <span class="quote">« <span class="quote">classes d'opérateurs</span> »</span> GIN sont
@@ -479,7 +502,11 @@ SELECT jdoc-&gt;'guid', jdoc-&gt;'name' FROM api WHERE jdoc @? '$.tags[*] ? (@ =
    de comparaison que pour les types de données
    <span class="productname">PostgreSQL</span> sous-jacents. Les chaînes sont
    comparées en utilisant la collation par défaut de la base de données.
-  </p></div><div class="sect2" id="JSONB-SUBSCRIPTING"><div class="titlepage"><div><div><h3 class="title">8.14.5. Utiliser l'indiçage avec <code class="type">jsonb</code> <a href="#JSONB-SUBSCRIPTING" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 8\.14\.5\. Utiliser l'indiçage avec <code class="type">jsonb</code> { id="JSONB-SUBSCRIPTING" }
+
+<div class="pgContent"><p>
    Le type de données <code class="type">jsonb</code> accepte les expressions avec indice,
    du style tableau, pour extraire et modifier les éléments. Les valeurs
    imbriquées peuvent être indiquées en chaînant les expressions à indice, en
@@ -574,7 +601,11 @@ UPDATE table_name SET jsonb_field['a'][0]['b'] = '1';
 UPDATE table_name SET jsonb_field[1]['a'] = '1';
 </pre><p>
 
-  </p></div><div class="sect2" id="DATATYPE-JSON-TRANSFORMS"><div class="titlepage"><div><div><h3 class="title">8.14.6. Transformations <a href="#DATATYPE-JSON-TRANSFORMS" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 8\.14\.6\. Transformations { id="DATATYPE-JSON-TRANSFORMS" }
+
+<div class="pgContent"><p>
    Des extensions supplémentaires sont disponibles pour implémenter des
    transformations pour le type <code class="type">jsonb</code> pour différents langages de
    procédure stockée.
@@ -593,7 +624,11 @@ UPDATE table_name SET jsonb_field[1]['a'] = '1';
    des utilisateurs qui n'ont pas l'attribut <code class="literal">SUPERUSER</code> mais
    qui ont le droit <code class="literal">CREATE</code> sur la base actuelle. Le reste
    nécessite d'être superutilisateur pour être installé.
-  </p></div><div class="sect2" id="DATATYPE-JSONPATH"><div class="titlepage"><div><div><h3 class="title">8.14.7. Type jsonpath <a href="#DATATYPE-JSONPATH" class="id_link">#</a></h3></div></div></div><a id="id-1.5.7.22.21.2" class="indexterm"></a><p>
+  </p></div>
+
+### 8\.14\.7\. Type jsonpath { id="DATATYPE-JSONPATH" }
+
+<div class="pgContent"><a id="id-1.5.7.22.21.2" class="indexterm"></a><p>
    Le type <code class="type">jsonpath</code> implémente le support du langage
    SQL/JSONpath dans <span class="productname">PostgreSQL</span> de façon à requêter
    correctement dans les données JSON.
@@ -760,8 +795,8 @@ UPDATE table_name SET jsonb_field[1]['a'] = '1';
        <p>
         L'accès joker tableau qui renvoie toutes les valeurs du tableau.
        </p>
-      </td></tr></tbody></table></div></div><br class="table-break" /></div><div class="footnotes"><br /><hr style="width:100; text-align:left;margin-left: 0" /><div id="ftn.id-1.5.7.22.18.9.3" class="footnote"><p><a href="#id-1.5.7.22.18.9.3" class="para"><sup class="para">[7] </sup></a>
+      </td></tr></tbody></table></div></div><br class="table-break" /><div class="footnotes"><br /><hr style="width:100; text-align:left;margin-left: 0" /><div id="ftn.id-1.5.7.22.18.9.3" class="footnote"><p><a href="#id-1.5.7.22.18.9.3" class="para"><sup class="para">[7] </sup></a>
      Dans ce contexte, le terme <span class="quote">« <span class="quote">valeur</span> »</span> inclut les éléments de
      tableau, bien que la terminologie JSON considère parfois que les éléments
      de tableaux soient distincts des valeurs dans les objets.
-    </p></div></div></div></div></body></html>
+    </p></div></div></div>

@@ -1,0 +1,36 @@
+---
+title: "43.7. Triggers sur événements avec PL/Perl"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 17.11</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="plperl.html">PL/Perl  --  Langage de procédures Perl</a></span> » <span class="breadcrumb-node">Triggers sur événements avec PL/Perl</span><div class="supported-versions">Supported Versions: <a href="../18/plperl-event-triggers.html">18</a> / <strong>17</strong> / <a href="../16/plperl-event-triggers.html">16</a> / <a href="../15/plperl-event-triggers.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="plperl-triggers.html" title="43.6. Triggers PL/Perl">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="plperl.html" title="Chapitre 43. PL/Perl  --  Langage de procédures Perl">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="plperl-under-the-hood.html" title="43.8. PL/Perl sous le capot">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">43.6. Triggers PL/Perl </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 17.11">Sommaire</a></td><td width="40%" align="right" valign="top"> 43.8. PL/Perl sous le capot</td></tr></table></div></div>
+
+## 43\.7\. Triggers sur événements avec PL/Perl { id="PLPERL-EVENT-TRIGGERS" }
+
+<div class="pgContent"><p>
+   PL/Perl peut être utilisé pour écrire des fonctions trigger sur événement.
+   Dans ce type de fonctions, la référence hachée <code class="varname">$_TD</code>
+   contient des informations sur l'événement du trigger.
+   <code class="varname">$_TD</code> est une variable globale, qui obtient une valeur
+   locale séparée à chaque invocation du trigger. Les champs disponibles
+   via <code class="varname">$_TD</code> sont :
+
+   </p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">$_TD-&gt;{event}</code></span></dt><dd><p>
+       Le nom de l'événement pour lequel le trigger a été déclenché.
+      </p></dd><dt><span class="term"><code class="literal">$_TD-&gt;{tag}</code></span></dt><dd><p>
+       La balise de la commande pour laquelle le trigger a été déclenché.
+      </p></dd></dl></div><p>
+  </p><p>
+   Le code de retour de la fonction trigger est ignoré.
+  </p><p>
+   Voici un exemple de fonction trigger sur événement, illustrant certaines
+   des informations ci-dessus :
+</p><pre class="programlisting">
+CREATE OR REPLACE FUNCTION perlsnitch() RETURNS event_trigger AS $$
+  elog(NOTICE, "perlsnitch: " . $_TD-&gt;{event} . " " . $_TD-&gt;{tag} . " ");
+$$ LANGUAGE plperl;
+
+CREATE EVENT TRIGGER perl_a_snitch
+    ON ddl_command_start
+    EXECUTE FUNCTION perlsnitch();
+   </pre><p>
+  </p></div>

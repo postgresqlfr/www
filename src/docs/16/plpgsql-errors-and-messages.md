@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>43.9. Erreurs et messages</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="plpgsql-transactions.html" title="43.8. Gestion des transactions" /><link rel="next" href="plpgsql-trigger.html" title="43.10. Fonctions trigger" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="plpgsql.html"><span class="application">PL/pgSQL</span>  --  Langage de procédures <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Erreurs et messages</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="plpgsql-transactions.html" title="43.8. Gestion des transactions">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="plpgsql.html" title="Chapitre 43. PL/pgSQL  --  Langage de procédures SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="plpgsql-trigger.html" title="43.10. Fonctions trigger">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">43.8. Gestion des transactions </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 43.10. Fonctions trigger</td></tr></table></div><div class="sect1" id="PLPGSQL-ERRORS-AND-MESSAGES"><div class="titlepage"><div><div><h2 class="title" style="clear: both">43.9. Erreurs et messages <a href="#PLPGSQL-ERRORS-AND-MESSAGES" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="plpgsql-errors-and-messages.html#PLPGSQL-STATEMENTS-RAISE">43.9.1. Rapporter des erreurs et messages</a></span></dt><dt><span class="sect2"><a href="plpgsql-errors-and-messages.html#PLPGSQL-STATEMENTS-ASSERT">43.9.2. Vérification d'assertions</a></span></dt></dl></div><div class="sect2" id="PLPGSQL-STATEMENTS-RAISE"><div class="titlepage"><div><div><h3 class="title">43.9.1. Rapporter des erreurs et messages <a href="#PLPGSQL-STATEMENTS-RAISE" class="id_link">#</a></h3></div></div></div><a id="id-1.8.8.11.2.2" class="indexterm"></a><a id="id-1.8.8.11.2.3" class="indexterm"></a><p>
+---
+title: "43.9. Erreurs et messages"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="plpgsql.html"><span class="application">PL/pgSQL</span>  --  Langage de procédures <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Erreurs et messages</span><div class="supported-versions">Supported Versions: <a href="../18/plpgsql-errors-and-messages.html">18</a> / <a href="../17/plpgsql-errors-and-messages.html">17</a> / <strong>16</strong> / <a href="../15/plpgsql-errors-and-messages.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="plpgsql-transactions.html" title="43.8. Gestion des transactions">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="plpgsql.html" title="Chapitre 43. PL/pgSQL  --  Langage de procédures SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="plpgsql-trigger.html" title="43.10. Fonctions trigger">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">43.8. Gestion des transactions </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 43.10. Fonctions trigger</td></tr></table></div></div>
+
+## 43\.9\. Erreurs et messages { id="PLPGSQL-ERRORS-AND-MESSAGES" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="plpgsql-errors-and-messages.html#PLPGSQL-STATEMENTS-RAISE">43.9.1. Rapporter des erreurs et messages</a></span></dt><dt><span class="sect2"><a href="plpgsql-errors-and-messages.html#PLPGSQL-STATEMENTS-ASSERT">43.9.2. Vérification d'assertions</a></span></dt></dl></div></div>
+
+### 43\.9\.1\. Rapporter des erreurs et messages { id="PLPGSQL-STATEMENTS-RAISE" }
+
+<div class="pgContent"><a id="id-1.8.8.11.2.2" class="indexterm"></a><a id="id-1.8.8.11.2.3" class="indexterm"></a><p>
     Utilisez l'instruction <code class="command">RAISE</code> pour rapporter des messages et
     lever des erreurs.
 
@@ -110,7 +121,11 @@ RAISE unique_violation USING MESSAGE = 'Duplicate user ID: ' || user_id;
     d'envoyer des codes d'erreur qui se terminent avec trois zéros car il y a
     des codes de catégorie, et peuvent seulement être récupérés en filtrant
     la catégorie complète.
-   </p></div></div><div class="sect2" id="PLPGSQL-STATEMENTS-ASSERT"><div class="titlepage"><div><div><h3 class="title">43.9.2. Vérification d'assertions <a href="#PLPGSQL-STATEMENTS-ASSERT" class="id_link">#</a></h3></div></div></div><a id="id-1.8.8.11.3.2" class="indexterm"></a><a id="id-1.8.8.11.3.3" class="indexterm"></a><a id="id-1.8.8.11.3.4" class="indexterm"></a><p>
+   </p></div></div>
+
+### 43\.9\.2\. Vérification d'assertions { id="PLPGSQL-STATEMENTS-ASSERT" }
+
+<div class="pgContent"><a id="id-1.8.8.11.3.2" class="indexterm"></a><a id="id-1.8.8.11.3.3" class="indexterm"></a><a id="id-1.8.8.11.3.4" class="indexterm"></a><p>
    L'instruction <code class="command">ASSERT</code> est un moyen pratique
    d'insérer dans les fonctions <span class="application">PL/pgSQL</span>
    des vérifications d'assertions.
@@ -145,4 +160,4 @@ ASSERT <em class="replaceable"><code>condition</code></em> [<span class="optiona
    détecter des erreurs de programmation, pas à rapporter des
    erreurs ordinaires. Pour cela, veuillez utiliser l'instruction
    <code class="command">RAISE</code> décrite ci-dessus.
-  </p></div></div></div></body></html>
+  </p></div>

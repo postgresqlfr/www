@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>CREATE TRIGGER</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-createtransform.html" title="CREATE TRANSFORM" /><link rel="next" href="sql-createtype.html" title="CREATE TYPE" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE TRIGGER</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createtransform.html" title="CREATE TRANSFORM">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createtype.html" title="CREATE TYPE">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE TRANSFORM </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE TYPE</td></tr></table></div><div class="refentry" id="SQL-CREATETRIGGER"><div class="titlepage"></div><a id="id-1.9.3.93.1" class="indexterm"></a><a id="id-1.9.3.93.2" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">CREATE TRIGGER</span></h2><p>CREATE TRIGGER — Définir un nouveau trigger</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">CREATE [ OR REPLACE ] [ CONSTRAINT ] TRIGGER <em class="replaceable"><code>nom</code></em> { BEFORE | AFTER | INSTEAD OF } { <em class="replaceable"><code>événement</code></em> [ OR ... ] }
+---
+title: "CREATE TRIGGER"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE TRIGGER</span><div class="supported-versions">Supported Versions: <a href="../18/sql-createtrigger.html">18</a> / <a href="../17/sql-createtrigger.html">17</a> / <strong>16</strong> / <a href="../15/sql-createtrigger.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createtransform.html" title="CREATE TRANSFORM">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createtype.html" title="CREATE TYPE">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE TRANSFORM </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE TYPE</td></tr></table></div><a id="SQL-CREATETRIGGER"></a><div class="titlepage"></div><a id="id-1.9.3.93.1" class="indexterm"></a><a id="id-1.9.3.93.2" class="indexterm"></a></div>
+
+## <span class="refentrytitle">CREATE TRIGGER</span>
+
+<div class="pgContent"><p>CREATE TRIGGER — Définir un nouveau trigger</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">CREATE [ OR REPLACE ] [ CONSTRAINT ] TRIGGER <em class="replaceable"><code>nom</code></em> { BEFORE | AFTER | INSTEAD OF } { <em class="replaceable"><code>événement</code></em> [ OR ... ] }
     ON <em class="replaceable"><code>nom_table</code></em>
     [ FROM <em class="replaceable"><code>nom_table_referencee</code></em> ]
     [ NOT DEFERRABLE | [ DEFERRABLE ] [ INITIALLY IMMEDIATE | INITIALLY DEFERRED ] ]
@@ -14,7 +25,11 @@
     UPDATE [ OF <em class="replaceable"><code>nom_colonne</code></em> [, ... ] ]
     DELETE
     TRUNCATE
-  </pre></div><div class="refsect1" id="id-1.9.3.93.6"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.93.6" }
+
+<div class="pgContent"><p>
    <code class="command">CREATE TRIGGER</code> crée un nouveau trigger.
    <code class="command">CREATE OR REPLACE TRIGGER</code> va soit créer un nouveau
    trigger, soit remplacer un trigger existant. Le trigger est associé à
@@ -126,7 +141,11 @@
   </p><p>
    <a class="xref" href="triggers.html" title="Chapitre 39. Triggers (triggers)">Chapitre 39</a> présente de plus amples informations sur les
    triggers.
-  </p></div><div class="refsect1" id="id-1.9.3.93.7"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.93.7" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
       Le nom du nouveau trigger. Il doit être distinct du nom de
       tout autre trigger sur la table.
       Le nom ne peut pas être qualifié d'un nom de schéma, le trigger héritant
@@ -228,7 +247,11 @@ UPDATE OF <em class="replaceable"><code>nom_colonne_1</code></em> [, <em class="
       différer de l'accès aux arguments d'une fonction standard ; la consultation
       des caractéristiques d'implantation du langage de la fonction peut alors s'avérer
       utile.
-     </p></dd></dl></div></div><div class="refsect1" id="SQL-CREATETRIGGER-NOTES"><h2>Notes</h2><p>
+     </p></dd></dl></div></div>
+
+## Notes { id="SQL-CREATETRIGGER-NOTES" }
+
+<div class="pgContent"><p>
    Pour créer ou remplacer un trigger sur une table, l'utilisateur doit posséder le droit
    <code class="literal">TRIGGER</code> sur la table. L'utilisateur doit aussi avoir
    le droit <code class="literal">EXECUTE</code> sur la fonction trigger.
@@ -346,7 +369,11 @@ UPDATE OF <em class="replaceable"><code>nom_colonne_1</code></em> [, <em class="
    jour automatique, alors l'action est gérée en réécrivant automatiquement
    l'instruction en une action sur la table de base de la vue pour que les
    triggers niveau instruction de la table de base soient déclenchés.
-  </p></div><div class="refsect1" id="R1-SQL-CREATETRIGGER-EXAMPLES"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="R1-SQL-CREATETRIGGER-EXAMPLES" }
+
+<div class="pgContent"><p>
    Exécutez la fonction <code class="function">check_account_update</code> quand une
    ligne de la table <code class="literal">accounts</code> est sur le point d'être mise
    à jour :
@@ -427,7 +454,11 @@ CREATE TRIGGER paired_items_update
   </p><p>
    <a class="xref" href="trigger-example.html" title="39.4. Un exemple complet de trigger">Section 39.4</a> contient un exemple complet d'une
    fonction trigger écrit en C.
-  </p></div><div class="refsect1" id="SQL-CREATETRIGGER-COMPATIBILITY"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="SQL-CREATETRIGGER-COMPATIBILITY" }
+
+<div class="pgContent"><p>
    L'instruction <code class="command">CREATE TRIGGER</code> de
    <span class="productname">PostgreSQL</span> implante un sous-ensemble du standard
    <acronym class="acronym">SQL</acronym>. Les fonctionnalités manquantes sont :
@@ -484,4 +515,8 @@ CREATE TRIGGER paired_items_update
    <code class="command">CREATE CONSTRAINT TRIGGER</code> est une extension spécifique à
    <span class="productname">PostgreSQL</span> du standard <acronym class="acronym">SQL</acronym>.
    L'option <code class="literal">OR REPLACE</code> est aussi une extension.
-  </p></div><div class="refsect1" id="id-1.9.3.93.11"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-altertrigger.html" title="ALTER TRIGGER"><span class="refentrytitle">ALTER TRIGGER</span></a>, <a class="xref" href="sql-droptrigger.html" title="DROP TRIGGER"><span class="refentrytitle">DROP TRIGGER</span></a>, <a class="xref" href="sql-set-constraints.html" title="SET CONSTRAINTS"><span class="refentrytitle" id="SQL-SET-CONSTRAINTS-TITLE">SET CONSTRAINTS</span></a>, <a class="xref" href="sql-createfunction.html" title="CREATE FUNCTION"><span class="refentrytitle">CREATE FUNCTION</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.93.11" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-altertrigger.html" title="ALTER TRIGGER"><span class="refentrytitle">ALTER TRIGGER</span></a>, <a class="xref" href="sql-droptrigger.html" title="DROP TRIGGER"><span class="refentrytitle">DROP TRIGGER</span></a>, <a class="xref" href="sql-set-constraints.html" title="SET CONSTRAINTS"><span class="refentrytitle" id="SQL-SET-CONSTRAINTS-TITLE">SET CONSTRAINTS</span></a>, <a class="xref" href="sql-createfunction.html" title="CREATE FUNCTION"><span class="refentrytitle">CREATE FUNCTION</span></a></span></div>

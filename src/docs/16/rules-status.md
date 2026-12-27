@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>41.6. Règles et statut de commande</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="rules-privileges.html" title="41.5. Règles et droits" /><link rel="next" href="rules-triggers.html" title="41.7. Règles contre triggers" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="rules.html">Système de règles</a></span> » <span class="breadcrumb-node">Règles et statut de commande</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="rules-privileges.html" title="41.5. Règles et droits">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="rules.html" title="Chapitre 41. Système de règles">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="rules-triggers.html" title="41.7. Règles contre triggers">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">41.5. Règles et droits </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 41.7. Règles contre triggers</td></tr></table></div><div class="sect1" id="RULES-STATUS"><div class="titlepage"><div><div><h2 class="title" style="clear: both">41.6. Règles et statut de commande <a href="#RULES-STATUS" class="id_link">#</a></h2></div></div></div><p>
+---
+title: "41.6. Règles et statut de commande"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="rules.html">Système de règles</a></span> » <span class="breadcrumb-node">Règles et statut de commande</span><div class="supported-versions">Supported Versions: <a href="../18/rules-status.html">18</a> / <a href="../17/rules-status.html">17</a> / <strong>16</strong> / <a href="../15/rules-status.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="rules-privileges.html" title="41.5. Règles et droits">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="rules.html" title="Chapitre 41. Système de règles">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="rules-triggers.html" title="41.7. Règles contre triggers">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">41.5. Règles et droits </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 41.7. Règles contre triggers</td></tr></table></div></div>
+
+## 41\.6\. Règles et statut de commande { id="RULES-STATUS" }
+
+<div class="pgContent"><p>
    Le serveur <span class="productname">PostgreSQL</span> renvoie une chaîne de
    statut de commande, comme <code class="literal">insert 149592 1</code>, pour chaque commande
    qu'il reçoit. C'est assez simple lorsqu'il n'y a pas de règles impliquées.
@@ -32,4 +39,4 @@
    est celle qui initialise le statut de commande dans le deuxième cas en
    lui donnant un nom de règle étant le dernier en ordre alphabétique parmi les
    règles actives pour qu'elle soit appliquée en dernier.
-  </p></div></div></body></html>
+  </p></div>

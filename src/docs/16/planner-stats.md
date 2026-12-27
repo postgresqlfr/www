@@ -1,6 +1,17 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>14.2. Statistiques utilisées par le planificateur</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="using-explain.html" title="14.1. Utiliser EXPLAIN" /><link rel="next" href="explicit-joins.html" title="14.3. Contrôler le planificateur avec des clauses JOIN explicites" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="performance-tips.html">Conseils sur les performances</a></span> » <span class="breadcrumb-node">Statistiques utilisées par le planificateur</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="using-explain.html" title="14.1. Utiliser EXPLAIN">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="performance-tips.html" title="Chapitre 14. Conseils sur les performances">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="explicit-joins.html" title="14.3. Contrôler le planificateur avec des clauses JOIN&#10;   explicites">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">14.1. Utiliser <code class="command">EXPLAIN</code> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 14.3. Contrôler le planificateur avec des clauses <code class="literal">JOIN</code>
-   explicites</td></tr></table></div><div class="sect1" id="PLANNER-STATS"><div class="titlepage"><div><div><h2 class="title" style="clear: both">14.2. Statistiques utilisées par le planificateur <a href="#PLANNER-STATS" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="planner-stats.html#PLANNER-STATS-SINGLE-COLUMN">14.2.1. Statistiques mono-colonne</a></span></dt><dt><span class="sect2"><a href="planner-stats.html#PLANNER-STATS-EXTENDED">14.2.2. Statistiques étendues</a></span></dt></dl></div><a id="id-1.5.13.5.2" class="indexterm"></a><div class="sect2" id="PLANNER-STATS-SINGLE-COLUMN"><div class="titlepage"><div><div><h3 class="title">14.2.1. Statistiques mono-colonne <a href="#PLANNER-STATS-SINGLE-COLUMN" class="id_link">#</a></h3></div></div></div><p>
+---
+title: "14.2. Statistiques utilisées par le planificateur"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="performance-tips.html">Conseils sur les performances</a></span> » <span class="breadcrumb-node">Statistiques utilisées par le planificateur</span><div class="supported-versions">Supported Versions: <a href="../18/planner-stats.html">18</a> / <a href="../17/planner-stats.html">17</a> / <strong>16</strong> / <a href="../15/planner-stats.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="using-explain.html" title="14.1. Utiliser EXPLAIN">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="performance-tips.html" title="Chapitre 14. Conseils sur les performances">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="explicit-joins.html" title="14.3. Contrôler le planificateur avec des clauses JOIN&#10;   explicites">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">14.1. Utiliser <code class="command">EXPLAIN</code> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 14.3. Contrôler le planificateur avec des clauses <code class="literal">JOIN</code>
+   explicites</td></tr></table></div></div>
+
+## 14\.2\. Statistiques utilisées par le planificateur { id="PLANNER-STATS" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="planner-stats.html#PLANNER-STATS-SINGLE-COLUMN">14.2.1. Statistiques mono-colonne</a></span></dt><dt><span class="sect2"><a href="planner-stats.html#PLANNER-STATS-EXTENDED">14.2.2. Statistiques étendues</a></span></dt></dl></div><a id="id-1.5.13.5.2" class="indexterm"></a></div>
+
+### 14\.2\.1\. Statistiques mono\-colonne { id="PLANNER-STATS-SINGLE-COLUMN" }
+
+<div class="pgContent"><p>
     Comme nous l'avons vu dans la section précédente, le planificateur de
     requêtes a besoin d'estimer le nombre de lignes récupérées par une
     requête pour faire les bons choix dans ses plans de requêtes. Cette
@@ -118,7 +129,11 @@ WHERE tablename = 'road';
    </p><p>
     Le <a class="xref" href="planner-stats-details.html" title="Chapitre 76. Comment le planificateur utilise les statistiques">Chapitre 76</a> donne plus de détails sur
     l'utilisation des statistiques par le planificateur.
-   </p></div><div class="sect2" id="PLANNER-STATS-EXTENDED"><div class="titlepage"><div><div><h3 class="title">14.2.2. Statistiques étendues <a href="#PLANNER-STATS-EXTENDED" class="id_link">#</a></h3></div></div></div><a id="id-1.5.13.5.4.2" class="indexterm"></a><a id="id-1.5.13.5.4.3" class="indexterm"></a><a id="id-1.5.13.5.4.4" class="indexterm"></a><a id="id-1.5.13.5.4.5" class="indexterm"></a><p>
+   </p></div>
+
+### 14\.2\.2\. Statistiques étendues { id="PLANNER-STATS-EXTENDED" }
+
+<div class="pgContent"><a id="id-1.5.13.5.4.2" class="indexterm"></a><a id="id-1.5.13.5.4.3" class="indexterm"></a><a id="id-1.5.13.5.4.4" class="indexterm"></a><a id="id-1.5.13.5.4.5" class="indexterm"></a><p>
     Il est habituel de voir des requêtes lentes tourner avec de mauvais plans
     d'exécution, car plusieurs colonnes utilisées dans les clauses de la
     requête sont corrélées. L'optimiseur part normalement du principe que
@@ -156,7 +171,11 @@ WHERE tablename = 'road';
    </p><p>
     La section suivante décrit les types de statistiques étendues qui sont
     actuellement supportées.
-   </p><div class="sect3" id="PLANNER-STATS-EXTENDED-FUNCTIONAL-DEPS"><div class="titlepage"><div><div><h4 class="title">14.2.2.1. Dépendances fonctionnelles <a href="#PLANNER-STATS-EXTENDED-FUNCTIONAL-DEPS" class="id_link">#</a></h4></div></div></div><p>
+   </p></div>
+
+#### 14\.2\.2\.1\. Dépendances fonctionnelles { id="PLANNER-STATS-EXTENDED-FUNCTIONAL-DEPS" }
+
+<div class="pgContent"><p>
      Le type le plus simple de statistiques étendues trace les
      <em class="firstterm">dépendances fonctionnelles </em>, un concept utilisé
      dans les définitions des formes normales des bases de données. On dit
@@ -222,7 +241,11 @@ SELECT stxname, stxkeys, stxddependencies
      fonctionnellement dépendantes, le planificateur ajoute l'estimation de
      sélectivité par condition en utilisant les cœfficients de dépendance
      afin de ne pas produire de résultats sous-estimés.
-    </p><div class="sect4" id="PLANNER-STATS-EXTENDED-FUNCTIONAL-DEPS-LIMITS"><div class="titlepage"><div><div><h5 class="title">14.2.2.1.1. Limites des dépendances fonctionnelles <a href="#PLANNER-STATS-EXTENDED-FUNCTIONAL-DEPS-LIMITS" class="id_link">#</a></h5></div></div></div><p>
+    </p></div>
+
+##### 14\.2\.2\.1\.1\. Limites des dépendances fonctionnelles { id="PLANNER-STATS-EXTENDED-FUNCTIONAL-DEPS-LIMITS" }
+
+<div class="pgContent"><p>
       Les dépendances fonctionnelles sont pour le moment uniquement appliquées
       pour les conditions sur une simple égalité entre une colonne et une
       valeur constante et des clauses <code class="literal">IN</code> contenant des
@@ -256,7 +279,11 @@ SELECT stxname, stxkeys, stxddependencies
       villes et codes postaux compatibles pour l'utilisation dans une
       requête. Mais si ce n'est pas le cas, les dépendances fonctionnelles
       pourraient ne pas être une solution viable.
-     </p></div></div><div class="sect3" id="PLANNER-STATS-EXTENDED-N-DISTINCT-COUNTS"><div class="titlepage"><div><div><h4 class="title">14.2.2.2. Nombre N-Distinct multivarié <a href="#PLANNER-STATS-EXTENDED-N-DISTINCT-COUNTS" class="id_link">#</a></h4></div></div></div><p>
+     </p></div>
+
+#### 14\.2\.2\.2\. Nombre N\-Distinct multivarié { id="PLANNER-STATS-EXTENDED-N-DISTINCT-COUNTS" }
+
+<div class="pgContent"><p>
      Les statistiques sur une seule colonne stockent le nombre de valeurs
      distinctes pour chaque colonne. Les estimations du nombre de valeurs
      distinctes combinant plus d'une colonne (par exemple, pour
@@ -301,7 +328,11 @@ nd | {"1, 2": 33178, "1, 5": 33178, "2, 5": 27435, "1, 2, 5": 33178}
      mauvaises estimations du nombre de groupe a pour conséquence de mauvais
      plans. Sinon le temps consommé par <code class="command">ANALYZE</code> serait
      gaspillé.
-    </p></div><div class="sect3" id="PLANNER-STATS-EXTENDED-MCV-LISTS"><div class="titlepage"><div><div><h4 class="title">14.2.2.3. Listes multivariées MCV <a href="#PLANNER-STATS-EXTENDED-MCV-LISTS" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 14\.2\.2\.3\. Listes multivariées MCV { id="PLANNER-STATS-EXTENDED-MCV-LISTS" }
+
+<div class="pgContent"><p>
      Un autre type de statistiques enregistrées pour chaque colonne est les
      listes des valeurs les plus communes. Ceci permet des estimations très
      précises pour les colonnes individuelles, mais pourrait résulter en des
@@ -357,4 +388,4 @@ SELECT m.* FROM pg_statistic_ext join pg_statistic_ext_data on (oid = stxoid),
      nombre de groupes a pour conséquence de mauvais plans. Dans le cas
      contraire, le <code class="command">ANALYZE</code> et le temps de planification
      sont juste gâchés.
-    </p></div></div></div></div></body></html>
+    </p></div>

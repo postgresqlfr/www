@@ -123,8 +123,6 @@ attr_list = {}
 def_list = {}
 footnotes = {}
 md_in_html = {}
-# Strip <html>/<head>/<body> wrappers from the raw HTML docs (custom/scripts/pgdoc_html.py)
-pgdoc_html = {}
 toc.permalink = true
 pymdownx.arithmatex.generic = true
 pymdownx.betterem = {}
@@ -149,7 +147,6 @@ pymdownx.tabbed.alternate_style = true
 pymdownx.tabbed.combine_header_slug = true
 pymdownx.tasklist.custom_checkbox = true
 pymdownx.tilde = {}
-toc.toc_depth = 0
 
 # Blog: posts in src/blog/posts (migrated from blog.postgresql.fr, see design/blog.md)
 [project.plugins.blog]

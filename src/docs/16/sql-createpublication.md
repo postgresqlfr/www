@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>CREATE PUBLICATION</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-createprocedure.html" title="CREATE PROCEDURE" /><link rel="next" href="sql-createrole.html" title="CREATE ROLE" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE PUBLICATION</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createprocedure.html" title="CREATE PROCEDURE">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createrole.html" title="CREATE ROLE">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE PROCEDURE </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE ROLE</td></tr></table></div><div class="refentry" id="SQL-CREATEPUBLICATION"><div class="titlepage"></div><a id="id-1.9.3.77.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">CREATE PUBLICATION</span></h2><p>CREATE PUBLICATION — définir une nouvelle publication</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+---
+title: "CREATE PUBLICATION"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE PUBLICATION</span><div class="supported-versions">Supported Versions: <a href="../18/sql-createpublication.html">18</a> / <a href="../17/sql-createpublication.html">17</a> / <strong>16</strong> / <a href="../15/sql-createpublication.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createprocedure.html" title="CREATE PROCEDURE">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createrole.html" title="CREATE ROLE">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE PROCEDURE </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE ROLE</td></tr></table></div><a id="SQL-CREATEPUBLICATION"></a><div class="titlepage"></div><a id="id-1.9.3.77.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">CREATE PUBLICATION</span>
+
+<div class="pgContent"><p>CREATE PUBLICATION — définir une nouvelle publication</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">
 CREATE PUBLICATION <em class="replaceable"><code>nom</code></em>
     [ FOR ALL TABLES
       | FOR <em class="replaceable"><code>objet_publication</code></em> [, ... ] ]
@@ -13,7 +24,11 @@ CREATE PUBLICATION <em class="replaceable"><code>nom</code></em>
 <span class="phrase">et <em class="replaceable"><code>table_et_colonnes</code></em> vaut :</span>
 
     [ ONLY ] <em class="replaceable"><code>nom_table</code></em> [ * ] [ ( <em class="replaceable"><code>nom_colonne</code></em> [, ... ] ) ] [ WHERE ( <em class="replaceable"><code>expression</code></em> ) ]
-  </pre></div><div class="refsect1" id="id-1.9.3.77.5"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.77.5" }
+
+<div class="pgContent"><p>
    <code class="command">CREATE PUBLICATION</code> ajoute une nouvelle publication dans
    la base courante.  Le nom de la publication doit être différent du nom de
    toutes les autres publications existante au sein de la base courante.
@@ -23,7 +38,11 @@ CREATE PUBLICATION <em class="replaceable"><code>nom</code></em>
    Voir <a class="xref" href="logical-replication-publication.html" title="31.1. Publication">Section 31.1</a> pour les détails de
    comment les publications participent à la mise en place de la réplication
    logique.
-  </p></div><div class="refsect1" id="id-1.9.3.77.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt id="SQL-CREATEPUBLICATION-NAME"><span class="term"><em class="replaceable"><code>nom</code></em></span> <a href="#SQL-CREATEPUBLICATION-NAME" class="id_link">#</a></dt><dd><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.77.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt id="SQL-CREATEPUBLICATION-NAME"><span class="term"><em class="replaceable"><code>nom</code></em></span> <a href="#SQL-CREATEPUBLICATION-NAME" class="id_link">#</a></dt><dd><p>
       Le nom de la nouvelle publication.
      </p></dd><dt id="SQL-CREATEPUBLICATION-FOR-TABLE"><span class="term"><code class="literal">FOR TABLE</code></span> <a href="#SQL-CREATEPUBLICATION-FOR-TABLE" class="id_link">#</a></dt><dd><p>
       Spécifie une liste de tables à ajouter à la publication.  Si
@@ -140,7 +159,11 @@ CREATE PUBLICATION <em class="replaceable"><code>nom</code></em>
    partie <code class="literal">=</code> <em class="replaceable"><code>valeur</code></em>
    peut être omise, ce qui est équivalent à indiquer
    <code class="literal">TRUE</code>.
-  </p></div><div class="refsect1" id="id-1.9.3.77.7"><h2>Notes</h2><p>
+  </p></div>
+
+## Notes { id="id-1.9.3.77.7" }
+
+<div class="pgContent"><p>
    Si les clauses <code class="literal">FOR TABLE</code>, <code class="literal">FOR ALL
    TABLES</code> ou <code class="literal">FOR TABLES IN SCHEMA</code> ne sont pas
    passées, alors la publication commence avec un ensemble vide de tables. C'est
@@ -217,7 +240,11 @@ CREATE PUBLICATION <em class="replaceable"><code>nom</code></em>
   </p><p>
    L'expression de la clause <code class="literal">WHERE</code> est exécutée avec le rôle
    utilisé pour la connexion de réplication.
-  </p></div><div class="refsect1" id="id-1.9.3.77.8"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="id-1.9.3.77.8" }
+
+<div class="pgContent"><p>
    Créer une publication qui publie tous les changements sur deux tables :
    </p><pre class="programlisting">
 CREATE PUBLICATION mypublication FOR TABLE users, departments;
@@ -262,7 +289,15 @@ CREATE PUBLICATION sales_publication FOR TABLES IN SCHEMA marketing, sales;
 </p><pre class="programlisting">
 CREATE PUBLICATION users_filtered FOR TABLE users (user_id, firstname);
    </pre><p>
-  </p></div><div class="refsect1" id="id-1.9.3.77.9"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="id-1.9.3.77.9" }
+
+<div class="pgContent"><p>
    <code class="command">CREATE PUBLICATION</code> est une extension
    <span class="productname">PostgreSQL</span> au langage SQL.
-  </p></div><div class="refsect1" id="id-1.9.3.77.10"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-alterpublication.html" title="ALTER PUBLICATION"><span class="refentrytitle">ALTER PUBLICATION</span></a>, <a class="xref" href="sql-droppublication.html" title="DROP PUBLICATION"><span class="refentrytitle">DROP PUBLICATION</span></a>, <a class="xref" href="sql-createsubscription.html" title="CREATE SUBSCRIPTION"><span class="refentrytitle">CREATE SUBSCRIPTION</span></a>, <a class="xref" href="sql-altersubscription.html" title="ALTER SUBSCRIPTION"><span class="refentrytitle">ALTER SUBSCRIPTION</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.77.10" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-alterpublication.html" title="ALTER PUBLICATION"><span class="refentrytitle">ALTER PUBLICATION</span></a>, <a class="xref" href="sql-droppublication.html" title="DROP PUBLICATION"><span class="refentrytitle">DROP PUBLICATION</span></a>, <a class="xref" href="sql-createsubscription.html" title="CREATE SUBSCRIPTION"><span class="refentrytitle">CREATE SUBSCRIPTION</span></a>, <a class="xref" href="sql-altersubscription.html" title="ALTER SUBSCRIPTION"><span class="refentrytitle">ALTER SUBSCRIPTION</span></a></span></div>

@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>F.2. amcheck -- outils pour vérifier la cohérence des tables et index</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="adminpack.html" title="F.1. adminpack -- outils pour pgAdmin" /><link rel="next" href="auth-delay.html" title="F.3. auth_delay" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">amcheck  --  outils pour vérifier la cohérence des tables et index</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="adminpack.html" title="F.1. adminpack  --  outils pour pgAdmin">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="auth-delay.html" title="F.3. auth_delay">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.1. adminpack  --  outils pour pgAdmin </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.3. auth_delay</td></tr></table></div><div class="sect1" id="AMCHECK"><div class="titlepage"><div><div><h2 class="title" style="clear: both">F.2. amcheck  --  outils pour vérifier la cohérence des tables et index <a href="#AMCHECK" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="amcheck.html#AMCHECK-FUNCTIONS">F.2.1. Fonctions</a></span></dt><dt><span class="sect2"><a href="amcheck.html#AMCHECK-OPTIONAL-HEAPALLINDEXED-VERIFICATION">F.2.2. Vérification optionnelle <em class="parameter"><code>heapallindexed</code></em></a></span></dt><dt><span class="sect2"><a href="amcheck.html#AMCHECK-USING-AMCHECK-EFFECTIVELY">F.2.3. Utiliser <code class="filename">amcheck</code> efficacement</a></span></dt><dt><span class="sect2"><a href="amcheck.html#AMCHECK-REPAIRING-CORRUPTION">F.2.4. Réparer une corruption</a></span></dt></dl></div><a id="id-1.11.7.13.2" class="indexterm"></a><p>
+---
+title: "F.2. amcheck -- outils pour vérifier la cohérence des tables et index"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">amcheck  --  outils pour vérifier la cohérence des tables et index</span><div class="supported-versions">Supported Versions: <a href="../18/amcheck.html">18</a> / <a href="../17/amcheck.html">17</a> / <strong>16</strong> / <a href="../15/amcheck.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="adminpack.html" title="F.1. adminpack  --  outils pour pgAdmin">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="auth-delay.html" title="F.3. auth_delay">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.1. adminpack  --  outils pour pgAdmin </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.3. auth_delay</td></tr></table></div></div>
+
+## F\.2\. amcheck \-\- outils pour vérifier la cohérence des tables et index { id="AMCHECK" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="amcheck.html#AMCHECK-FUNCTIONS">F.2.1. Fonctions</a></span></dt><dt><span class="sect2"><a href="amcheck.html#AMCHECK-OPTIONAL-HEAPALLINDEXED-VERIFICATION">F.2.2. Vérification optionnelle <em class="parameter"><code>heapallindexed</code></em></a></span></dt><dt><span class="sect2"><a href="amcheck.html#AMCHECK-USING-AMCHECK-EFFECTIVELY">F.2.3. Utiliser <code class="filename">amcheck</code> efficacement</a></span></dt><dt><span class="sect2"><a href="amcheck.html#AMCHECK-REPAIRING-CORRUPTION">F.2.4. Réparer une corruption</a></span></dt></dl></div><a id="id-1.11.7.13.2" class="indexterm"></a><p>
   Le module <code class="filename">amcheck</code> fournit des fonctions vous permettant
   de vérifier la cohérence logique de la structure des relations.
  </p><p>
@@ -44,7 +51,11 @@
   d'exécuter ces fonctions, tout particulièrement si l'attaquant peut aussi
   causer de la corruption, pourrait être capable de déduire quelque chose des
   données elles-mêmes dans les messages.
- </p><div class="sect2" id="AMCHECK-FUNCTIONS"><div class="titlepage"><div><div><h3 class="title">F.2.1. Fonctions <a href="#AMCHECK-FUNCTIONS" class="id_link">#</a></h3></div></div></div><div class="variablelist"><dl class="variablelist"><dt><span class="term">
+ </p></div>
+
+### F\.2\.1\. Fonctions { id="AMCHECK-FUNCTIONS" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term">
      <code class="function">bt_index_check(index regclass, heapallindexed boolean) returns void</code>
      <a id="id-1.11.7.13.8.2.1.1.2" class="indexterm"></a>
     </span></dt><dd><p>
@@ -242,7 +253,11 @@ SET client_min_messages = DEBUG1;
          entier.
         </p></dd><dt><span class="term"><code class="literal">msg</code></span></dt><dd><p>
          Un message décrivant le problème détecté.
-        </p></dd></dl></div></dd></dl></div></div><div class="sect2" id="AMCHECK-OPTIONAL-HEAPALLINDEXED-VERIFICATION"><div class="titlepage"><div><div><h3 class="title">F.2.2. Vérification optionnelle <em class="parameter"><code>heapallindexed</code></em> <a href="#AMCHECK-OPTIONAL-HEAPALLINDEXED-VERIFICATION" class="id_link">#</a></h3></div></div></div><p>
+        </p></dd></dl></div></dd></dl></div></div>
+
+### F\.2\.2\. Vérification optionnelle <em class="parameter"><code>heapallindexed</code></em> { id="AMCHECK-OPTIONAL-HEAPALLINDEXED-VERIFICATION" }
+
+<div class="pgContent"><p>
    Quand l'argument <em class="parameter"><code>heapallindexed</code></em> des fonctions de
    vérification des B-Tree est à <code class="literal">true</code>, une phase de
    vérification supplémentaire est opérée sur la table associée à l'index
@@ -275,7 +290,11 @@ SET client_min_messages = DEBUG1;
    comme une opération de maintenance de routine. Tout enregistrement absent
    ou déformé a une nouvelle chance d'être détecté avec chaque lancement de
    la vérification.
-  </p></div><div class="sect2" id="AMCHECK-USING-AMCHECK-EFFECTIVELY"><div class="titlepage"><div><div><h3 class="title">F.2.3. Utiliser <code class="filename">amcheck</code> efficacement <a href="#AMCHECK-USING-AMCHECK-EFFECTIVELY" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### F\.2\.3\. Utiliser <code class="filename">amcheck</code> efficacement { id="AMCHECK-USING-AMCHECK-EFFECTIVELY" }
+
+<div class="pgContent"><p>
    <code class="filename">amcheck</code> peut être efficace pour détecter différents
    types de modes d'échec que les <a class="link" href="app-initdb.html#APP-INITDB-DATA-CHECKSUMS"><span class="application">sommes de
    contrôle</span></a> n'arriveront jamais à détecter. Cela
@@ -399,7 +418,11 @@ SET client_min_messages = DEBUG1;
   </p><p>
    De manière générale, <code class="filename">amcheck</code> ne peut que prouver la
    présence d'une corruption ; il ne peut pas en prouver l'absence.
-  </p></div><div class="sect2" id="AMCHECK-REPAIRING-CORRUPTION"><div class="titlepage"><div><div><h3 class="title">F.2.4. Réparer une corruption <a href="#AMCHECK-REPAIRING-CORRUPTION" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### F\.2\.4\. Réparer une corruption { id="AMCHECK-REPAIRING-CORRUPTION" }
+
+<div class="pgContent"><p>
    Aucune erreur concernant une corruption remontée par
    <code class="filename">amcheck</code> ne devrait être un faux positif.
    <code class="filename">amcheck</code> remonte des erreurs dans le cas où des
@@ -413,4 +436,4 @@ SET client_min_messages = DEBUG1;
    être étudiée. <a class="xref" href="pageinspect.html" title="F.25. pageinspect -- inspection bas niveau des blocs d'une base de données">pageinspect</a> peut jouer un rôle utile dans
    le diagnostic de la corruption qu'<code class="filename">amcheck</code> détecte. Un
    <code class="command">REINDEX</code> peut échouer à réparer la corruption.
-  </p></div></div></div></body></html>
+  </p></div>

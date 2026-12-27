@@ -1,7 +1,22 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>DECLARE</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-deallocate.html" title="DEALLOCATE" /><link rel="next" href="sql-delete.html" title="DELETE" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">DECLARE</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-deallocate.html" title="DEALLOCATE">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-delete.html" title="DELETE">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">DEALLOCATE </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> DELETE</td></tr></table></div><div class="refentry" id="SQL-DECLARE"><div class="titlepage"></div><a id="id-1.9.3.99.1" class="indexterm"></a><a id="id-1.9.3.99.2" class="indexterm"></a><a id="id-1.9.3.99.3" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">DECLARE</span></h2><p>DECLARE — Définir un curseur</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">DECLARE <em class="replaceable"><code>nom</code></em> [ BINARY ] [ ASENSITIVE | INSENSITIVE ] [ [ NO ] SCROLL ]
+---
+title: "DECLARE"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">DECLARE</span><div class="supported-versions">Supported Versions: <a href="../18/sql-declare.html">18</a> / <a href="../17/sql-declare.html">17</a> / <strong>16</strong> / <a href="../15/sql-declare.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-deallocate.html" title="DEALLOCATE">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-delete.html" title="DELETE">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">DEALLOCATE </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> DELETE</td></tr></table></div><a id="SQL-DECLARE"></a><div class="titlepage"></div><a id="id-1.9.3.99.1" class="indexterm"></a><a id="id-1.9.3.99.2" class="indexterm"></a><a id="id-1.9.3.99.3" class="indexterm"></a></div>
+
+## <span class="refentrytitle">DECLARE</span>
+
+<div class="pgContent"><p>DECLARE — Définir un curseur</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">DECLARE <em class="replaceable"><code>nom</code></em> [ BINARY ] [ ASENSITIVE | INSENSITIVE ] [ [ NO ] SCROLL ]
     CURSOR [ { WITH | WITHOUT } HOLD ] FOR <em class="replaceable"><code>requête</code></em>
-  </pre></div><div class="refsect1" id="id-1.9.3.99.7"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.99.7" }
+
+<div class="pgContent"><p>
    <code class="command">DECLARE</code> permet à un utilisateur de créer des curseurs.
    Ils peuvent être utilisés pour récupérer un petit nombre de lignes à la
    fois à partir d'une requête plus importante.
@@ -12,7 +27,11 @@
     Si vous voulez utiliser des curseurs dans une fonction
     <span class="application">PL/pgSQL</span>, les règles sont différentes  -- 
     voir <a class="xref" href="plpgsql-cursors.html" title="43.7. Curseurs">Section 43.7</a>.
-   </p></div></div><div class="refsect1" id="id-1.9.3.99.8"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
+   </p></div></div>
+
+## Paramètres { id="id-1.9.3.99.8" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
       Le nom du curseur à créer.
       Il doit être différent de tout autre nom de curseur actif dans la session.
      </p></dd><dt><span class="term"><code class="literal">BINARY</code></span></dt><dd><p>
@@ -59,7 +78,11 @@
    Les mots clés <code class="literal">ASENSITIVE</code>, <code class="literal">BINARY</code>,
    <code class="literal">INSENSITIVE</code> et <code class="literal">SCROLL</code> peuvent
    apparaître dans n'importe quel ordre.
-  </p></div><div class="refsect1" id="SQL-DECLARE-NOTES"><h2>Notes</h2><p>
+  </p></div>
+
+## Notes { id="SQL-DECLARE-NOTES" }
+
+<div class="pgContent"><p>
    Les curseurs normaux renvoient les données au format texte, le même que
    produirait un <code class="command">SELECT</code>. L'option <code class="literal">BINARY</code>
    spécifie que le curseur doit renvoyer les données au format binaire. Ceci
@@ -193,13 +216,21 @@
   </p><p>
    Vous pouvez voir tous les curseurs disponibles en exécutant une requête sur
    la vue système <a class="link" href="view-pg-cursors.html" title="54.6. pg_cursors"><code class="structname">pg_cursors</code></a>.
-  </p></div><div class="refsect1" id="id-1.9.3.99.10"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="id-1.9.3.99.10" }
+
+<div class="pgContent"><p>
    Déclarer un curseur :
    </p><pre class="programlisting">DECLARE liahona CURSOR FOR SELECT * FROM films;
    </pre><p>
    Voir <a class="xref" href="sql-fetch.html" title="FETCH"><span class="refentrytitle">FETCH</span></a> pour plus
    d'exemples sur l'utilisation des curseurs.
-  </p></div><div class="refsect1" id="id-1.9.3.99.11"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="id-1.9.3.99.11" }
+
+<div class="pgContent"><p>
    Le standard SQL n'autorise les curseurs que dans le
    <acronym class="acronym">SQL</acronym> embarqué et dans les modules.
    <span class="productname">PostgreSQL</span> permet une utilisation
@@ -219,4 +250,8 @@
   </p><p>
    Les curseurs binaires sont une extension de
    <span class="productname">PostgreSQL</span>.
-  </p></div><div class="refsect1" id="id-1.9.3.99.12"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-close.html" title="CLOSE"><span class="refentrytitle">CLOSE</span></a>, <a class="xref" href="sql-fetch.html" title="FETCH"><span class="refentrytitle">FETCH</span></a>, <a class="xref" href="sql-move.html" title="MOVE"><span class="refentrytitle">MOVE</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.99.12" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-close.html" title="CLOSE"><span class="refentrytitle">CLOSE</span></a>, <a class="xref" href="sql-fetch.html" title="FETCH"><span class="refentrytitle">FETCH</span></a>, <a class="xref" href="sql-move.html" title="MOVE"><span class="refentrytitle">MOVE</span></a></span></div>

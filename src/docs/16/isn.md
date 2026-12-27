@@ -1,7 +1,13 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>F.21. isn -- types de données pour les nombres du standard international (ISBN, EAN, UPC, etc.)</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="intarray.html" title="F.20. intarray -- manipuler des tableaux d'entiers" /><link rel="next" href="lo.html" title="F.22. lo -- gérer les Large Objects" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">isn  --  types de données pour les nombres du standard international
-  (ISBN, EAN, UPC, etc.)</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="intarray.html" title="F.20. intarray  --  manipuler des tableaux d'entiers">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="lo.html" title="F.22. lo  --  gérer les Large Objects">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.20. intarray  --  manipuler des tableaux d'entiers </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.22. lo  --  gérer les Large Objects</td></tr></table></div><div class="sect1" id="ISN"><div class="titlepage"><div><div><h2 class="title" style="clear: both">F.21. isn  --  types de données pour les nombres du standard international
-  (ISBN, EAN, UPC, etc.) <a href="#ISN" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="isn.html#ISN-DATA-TYPES">F.21.1. Types de données</a></span></dt><dt><span class="sect2"><a href="isn.html#ISN-CASTS">F.21.2. Conversions</a></span></dt><dt><span class="sect2"><a href="isn.html#ISN-FUNCS-OPS">F.21.3. Fonctions et opérateurs</a></span></dt><dt><span class="sect2"><a href="isn.html#ISN-EXAMPLES">F.21.4. Exemples</a></span></dt><dt><span class="sect2"><a href="isn.html#ISN-BIBLIOGRAPHY">F.21.5. Bibliographie</a></span></dt><dt><span class="sect2"><a href="isn.html#ISN-AUTHOR">F.21.6. Auteur</a></span></dt></dl></div><a id="id-1.11.7.32.2" class="indexterm"></a><p>
+---
+title: "F.21. isn -- types de données pour les nombres du standard international (ISBN, EAN, UPC, etc.)"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">isn  --  types de données pour les nombres du standard international
+  (ISBN, EAN, UPC, etc.)</span><div class="supported-versions">Supported Versions: <a href="../18/isn.html">18</a> / <a href="../17/isn.html">17</a> / <strong>16</strong> / <a href="../15/isn.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="intarray.html" title="F.20. intarray  --  manipuler des tableaux d'entiers">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="lo.html" title="F.22. lo  --  gérer les Large Objects">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.20. intarray  --  manipuler des tableaux d'entiers </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.22. lo  --  gérer les Large Objects</td></tr></table></div></div>
+
+## F\.21\. isn \-\- types de données pour les nombres du standard international (ISBN, EAN, UPC, etc\.) { id="ISN" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="isn.html#ISN-DATA-TYPES">F.21.1. Types de données</a></span></dt><dt><span class="sect2"><a href="isn.html#ISN-CASTS">F.21.2. Conversions</a></span></dt><dt><span class="sect2"><a href="isn.html#ISN-FUNCS-OPS">F.21.3. Fonctions et opérateurs</a></span></dt><dt><span class="sect2"><a href="isn.html#ISN-EXAMPLES">F.21.4. Exemples</a></span></dt><dt><span class="sect2"><a href="isn.html#ISN-BIBLIOGRAPHY">F.21.5. Bibliographie</a></span></dt><dt><span class="sect2"><a href="isn.html#ISN-AUTHOR">F.21.6. Auteur</a></span></dt></dl></div><a id="id-1.11.7.32.2" class="indexterm"></a><p>
   Le module <code class="filename">isn</code> fournit des types de données pour les
   standards internationaux de numérotation suivants : EAN13, UPC, ISBN
   (livres), ISMN (musique) et ISSN (numéro de série). Les nombres sont validés
@@ -20,7 +26,11 @@
   peut être installé par des utilisateurs simples (sans attribut
   <code class="literal">SUPERUSER</code>) et qui ont l'attribut <code class="literal">CREATE</code>
   sur la base de données courante.
- </p><div class="sect2" id="ISN-DATA-TYPES"><div class="titlepage"><div><div><h3 class="title">F.21.1. Types de données <a href="#ISN-DATA-TYPES" class="id_link">#</a></h3></div></div></div><p>
+ </p></div>
+
+### F\.21\.1\. Types de données { id="ISN-DATA-TYPES" }
+
+<div class="pgContent"><p>
    <a class="xref" href="isn.html#ISN-DATATYPES" title="Tableau F.11. Types de données isn">Tableau F.11</a> affiche les types de données fournis par le
    module <code class="filename">isn</code>.
   </p><div class="table" id="ISN-DATATYPES"><p class="title"><strong>Tableau F.11. Types de données <code class="filename">isn</code></strong></p><div class="table-contents"><table class="table" summary="Types de données isn" border="1"><colgroup><col class="col1" /><col class="col2" /></colgroup><thead><tr><th>Type de données</th><th>Description</th></tr></thead><tbody><tr><td><code class="type">EAN13</code></td><td>
@@ -71,7 +81,11 @@
    pas dans la version courte. Les types <code class="type">EAN13</code>,
    <code class="type">ISBN13</code>, <code class="type">ISMN13</code> et <code class="type">ISSN13</code> afficheront
    toujours la version longue de l'ISxN (EAN13).
-  </p></div><div class="sect2" id="ISN-CASTS"><div class="titlepage"><div><div><h3 class="title">F.21.2. Conversions <a href="#ISN-CASTS" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### F\.21\.2\. Conversions { id="ISN-CASTS" }
+
+<div class="pgContent"><p>
    Le module <code class="filename">isn</code> fournit les paires suivantes pour les
    conversions de types :
   </p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
@@ -99,7 +113,11 @@
    vérification à l'exécution que la valeur est dans le domaine de l'autre
    type et une erreur est renvoyée dans le cas contraire. Les autres
    conversions sont simplement un renommage qui succèdera à chaque fois.
-  </p></div><div class="sect2" id="ISN-FUNCS-OPS"><div class="titlepage"><div><div><h3 class="title">F.21.3. Fonctions et opérateurs <a href="#ISN-FUNCS-OPS" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### F\.21\.3\. Fonctions et opérateurs { id="ISN-FUNCS-OPS" }
+
+<div class="pgContent"><p>
    Le module <code class="filename">isn</code> fournit des opérateurs de comparaison
    standard, plus un support des index B-Tree et hachés pour tous les types de
    données. De plus, il existe plusieurs fonctions spécialisées, listées dans
@@ -165,7 +183,11 @@
    Une autre fonctionnalité spéciale est que, durant la saisie, vous pouvez
    écrire <code class="literal">?</code> à la place du chiffre de vérification. Ce
    dernier sera calculé et inséré automatiquement.
-  </p></div><div class="sect2" id="ISN-EXAMPLES"><div class="titlepage"><div><div><h3 class="title">F.21.4. Exemples <a href="#ISN-EXAMPLES" class="id_link">#</a></h3></div></div></div><pre class="programlisting">
+  </p></div>
+
+### F\.21\.4\. Exemples { id="ISN-EXAMPLES" }
+
+<div class="pgContent"><pre class="programlisting">
 --Using the types directly:
 SELECT isbn('978-0-393-04002-9');
 SELECT isbn13('0901690546');
@@ -203,7 +225,11 @@ UPDATE test SET id = make_valid(id) WHERE id = '2-205-00876-X!';
 SELECT * FROM test;
 
 SELECT isbn13(id) FROM test;
-  </pre></div><div class="sect2" id="ISN-BIBLIOGRAPHY"><div class="titlepage"><div><div><h3 class="title">F.21.5. Bibliographie <a href="#ISN-BIBLIOGRAPHY" class="id_link">#</a></h3></div></div></div><p>
+  </pre></div>
+
+### F\.21\.5\. Bibliographie { id="ISN-BIBLIOGRAPHY" }
+
+<div class="pgContent"><p>
    Les informations qui ont permis l'implémentation de ce module ont été
    récupérées sur plusieurs sites, dont :
   </p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p><a class="ulink" href="https://www.isbn-international.org/" target="_top">https://www.isbn-international.org/</a></p></li><li class="listitem"><p><a class="ulink" href="https://www.issn.org/" target="_top">https://www.issn.org/</a></p></li><li class="listitem"><p><a class="ulink" href="https://www.ismn-international.org/" target="_top">https://www.ismn-international.org/</a></p></li><li class="listitem"><p><a class="ulink" href="https://www.wikipedia.org/" target="_top">https://www.wikipedia.org/</a></p></li></ul></div><p>
@@ -213,9 +239,13 @@ SELECT isbn13(id) FROM test;
    Nous avons porté une grande attention lors de la création des algorithmes
    et ils ont été vérifiés méticuleusement par rapport aux algorithmes
    suggérés dans les manuels utilisateurs officiels ISBN, ISMN et ISSN.
-  </p></div><div class="sect2" id="ISN-AUTHOR"><div class="titlepage"><div><div><h3 class="title">F.21.6. Auteur <a href="#ISN-AUTHOR" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### F\.21\.6\. Auteur { id="ISN-AUTHOR" }
+
+<div class="pgContent"><p>
    Germán Méndez Bravo (Kronuz), 2004–2006
   </p><p>
    Ce module est inspiré du code <code class="filename">isbn_issn</code> de Garrett A.
    Wollman.
-  </p></div></div></div></body></html>
+  </p></div>

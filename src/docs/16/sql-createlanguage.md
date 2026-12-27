@@ -1,7 +1,22 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>CREATE LANGUAGE</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-createindex.html" title="CREATE INDEX" /><link rel="next" href="sql-creatematerializedview.html" title="CREATE MATERIALIZED VIEW" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE LANGUAGE</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createindex.html" title="CREATE INDEX">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-creatematerializedview.html" title="CREATE MATERIALIZED VIEW">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE INDEX </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE MATERIALIZED VIEW</td></tr></table></div><div class="refentry" id="SQL-CREATELANGUAGE"><div class="titlepage"></div><a id="id-1.9.3.70.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">CREATE LANGUAGE</span></h2><p>CREATE LANGUAGE — Définir un nouveau langage procédural</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">CREATE [ OR REPLACE ] [ TRUSTED ] [ PROCEDURAL ] LANGUAGE <em class="replaceable"><code>nom</code></em>
+---
+title: "CREATE LANGUAGE"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE LANGUAGE</span><div class="supported-versions">Supported Versions: <a href="../18/sql-createlanguage.html">18</a> / <a href="../17/sql-createlanguage.html">17</a> / <strong>16</strong> / <a href="../15/sql-createlanguage.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createindex.html" title="CREATE INDEX">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-creatematerializedview.html" title="CREATE MATERIALIZED VIEW">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE INDEX </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE MATERIALIZED VIEW</td></tr></table></div><a id="SQL-CREATELANGUAGE"></a><div class="titlepage"></div><a id="id-1.9.3.70.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">CREATE LANGUAGE</span>
+
+<div class="pgContent"><p>CREATE LANGUAGE — Définir un nouveau langage procédural</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">CREATE [ OR REPLACE ] [ TRUSTED ] [ PROCEDURAL ] LANGUAGE <em class="replaceable"><code>nom</code></em>
     HANDLER <em class="replaceable"><code>gestionnaire_appel</code></em> [ VALIDATOR <em class="replaceable"><code>fonction_validation</code></em> ]
-CREATE [ OR REPLACE ] [ TRUSTED ] [ PROCEDURAL ] LANGUAGE <em class="replaceable"><code>nom</code></em></pre></div><div class="refsect1" id="SQL-CREATELANGUAGE-DESCRIPTION"><h2>Description</h2><p>
+CREATE [ OR REPLACE ] [ TRUSTED ] [ PROCEDURAL ] LANGUAGE <em class="replaceable"><code>nom</code></em></pre></div>
+
+## Description { id="SQL-CREATELANGUAGE-DESCRIPTION" }
+
+<div class="pgContent"><p>
    <code class="command">CREATE LANGUAGE</code> enregistre un nouveau langage
    procédural à une base de données <span class="productname">PostgreSQL</span>. En
    conséquence, les fonctions et procédures peuvent être
@@ -34,7 +49,11 @@ CREATE [ OR REPLACE ] [ TRUSTED ] [ PROCEDURAL ] LANGUAGE <em class="replaceable
    si le langage a été préparé sous la forme d'une extension de même
    nom, ce qui est la façon conventionnelle de configurer les langages
    de procédures.
-  </p></div><div class="refsect1" id="SQL-CREATELANGUAGE-PARAMETERS"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">TRUSTED</code></span></dt><dd><p>
+  </p></div>
+
+## Paramètres { id="SQL-CREATELANGUAGE-PARAMETERS" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">TRUSTED</code></span></dt><dd><p>
       <code class="literal">TRUSTED</code> indique que le langage ne donne pas accès
       aux données auquel l'utilisateur n'a pas normalement accès. Si ce mot
       clé est omis à l'enregistrement du langage, seuls les superutilisateurs
@@ -80,7 +99,11 @@ CREATE [ OR REPLACE ] [ TRUSTED ] [ PROCEDURAL ] LANGUAGE <em class="replaceable
       à gérer certains types d'argument, par exemple). Le signalement d'erreur
       se fait à l'aide de la fonction <code class="function">ereport()</code>.
       La valeur de retour de la fonction est ignorée.
-     </p></dd></dl></div></div><div class="refsect1" id="SQL-CREATELANGUAGE-NOTES"><h2>Notes</h2><p>
+     </p></dd></dl></div></div>
+
+## Notes { id="SQL-CREATELANGUAGE-NOTES" }
+
+<div class="pgContent"><p>
    Utiliser <a class="link" href="sql-droplanguage.html" title="DROP LANGUAGE"><code class="command">DROP LANGUAGE</code></a>
    pour supprimer un langage procédural.
   </p><p>
@@ -98,7 +121,11 @@ CREATE [ OR REPLACE ] [ TRUSTED ] [ PROCEDURAL ] LANGUAGE <em class="replaceable
    langage peut être installé dans la base de données
    <code class="literal">template1</code>, ce qui le rend automatiquement disponible
    dans toutes les bases de données créées par la suite.
-  </p></div><div class="refsect1" id="SQL-CREATELANGUAGE-EXAMPLES"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="SQL-CREATELANGUAGE-EXAMPLES" }
+
+<div class="pgContent"><p>
    Voici une séquence minimale pour créer un langage de procédures :
    </p><pre class="programlisting">CREATE FUNCTION plsample_call_handler() RETURNS language_handler
     AS '$libdir/plsample'
@@ -112,7 +139,15 @@ CREATE LANGUAGE plsample
   </p><pre class="programlisting">
 CREATE EXTENSION plsample;
   </pre><p>
- </p></div><div class="refsect1" id="SQL-CREATELANGUAGE-COMPAT"><h2>Compatibilité</h2><p>
+ </p></div>
+
+## Compatibilité { id="SQL-CREATELANGUAGE-COMPAT" }
+
+<div class="pgContent"><p>
   <code class="command">CREATE LANGUAGE</code> est une extension de
   <span class="productname">PostgreSQL</span>.
- </p></div><div class="refsect1" id="id-1.9.3.70.10"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-alterlanguage.html" title="ALTER LANGUAGE"><span class="refentrytitle">ALTER LANGUAGE</span></a>, <a class="xref" href="sql-createfunction.html" title="CREATE FUNCTION"><span class="refentrytitle">CREATE FUNCTION</span></a>, <a class="xref" href="sql-droplanguage.html" title="DROP LANGUAGE"><span class="refentrytitle">DROP LANGUAGE</span></a>, <a class="xref" href="sql-grant.html" title="GRANT"><span class="refentrytitle" id="SQL-GRANT-TITLE">GRANT</span></a>, <a class="xref" href="sql-revoke.html" title="REVOKE"><span class="refentrytitle">REVOKE</span></a></span></div></div></div></body></html>
+ </p></div>
+
+## Voir aussi { id="id-1.9.3.70.10" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-alterlanguage.html" title="ALTER LANGUAGE"><span class="refentrytitle">ALTER LANGUAGE</span></a>, <a class="xref" href="sql-createfunction.html" title="CREATE FUNCTION"><span class="refentrytitle">CREATE FUNCTION</span></a>, <a class="xref" href="sql-droplanguage.html" title="DROP LANGUAGE"><span class="refentrytitle">DROP LANGUAGE</span></a>, <a class="xref" href="sql-grant.html" title="GRANT"><span class="refentrytitle" id="SQL-GRANT-TITLE">GRANT</span></a>, <a class="xref" href="sql-revoke.html" title="REVOKE"><span class="refentrytitle">REVOKE</span></a></span></div>

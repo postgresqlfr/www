@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>41.2. Vues et système de règles</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="querytree.html" title="41.1. Arbre de requêtes" /><link rel="next" href="rules-materializedviews.html" title="41.3. Vues matérialisées" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="rules.html">Système de règles</a></span> » <span class="breadcrumb-node">Vues et système de règles</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="querytree.html" title="41.1. Arbre de requêtes">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="rules.html" title="Chapitre 41. Système de règles">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="rules-materializedviews.html" title="41.3. Vues matérialisées">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">41.1. Arbre de requêtes </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 41.3. Vues matérialisées</td></tr></table></div><div class="sect1" id="RULES-VIEWS"><div class="titlepage"><div><div><h2 class="title" style="clear: both">41.2. Vues et système de règles <a href="#RULES-VIEWS" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="rules-views.html#RULES-SELECT">41.2.1. Fonctionnement des règles <code class="command">select</code></a></span></dt><dt><span class="sect2"><a href="rules-views.html#RULES-VIEWS-NON-SELECT">41.2.2. Règles de vue dans des instructions autres que <code class="command">select</code></a></span></dt><dt><span class="sect2"><a href="rules-views.html#RULES-VIEWS-POWER">41.2.3. Puissance des vues dans <span class="productname">PostgreSQL</span></a></span></dt><dt><span class="sect2"><a href="rules-views.html#RULES-VIEWS-UPDATE">41.2.4. Mise à jour d'une vue</a></span></dt></dl></div><a id="id-1.8.6.7.2" class="indexterm"></a><a id="id-1.8.6.7.3" class="indexterm"></a><p>
+---
+title: "41.2. Vues et système de règles"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="rules.html">Système de règles</a></span> » <span class="breadcrumb-node">Vues et système de règles</span><div class="supported-versions">Supported Versions: <a href="../18/rules-views.html">18</a> / <a href="../17/rules-views.html">17</a> / <strong>16</strong> / <a href="../15/rules-views.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="querytree.html" title="41.1. Arbre de requêtes">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="rules.html" title="Chapitre 41. Système de règles">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="rules-materializedviews.html" title="41.3. Vues matérialisées">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">41.1. Arbre de requêtes </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 41.3. Vues matérialisées</td></tr></table></div></div>
+
+## 41\.2\. Vues et système de règles { id="RULES-VIEWS" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="rules-views.html#RULES-SELECT">41.2.1. Fonctionnement des règles <code class="command">select</code></a></span></dt><dt><span class="sect2"><a href="rules-views.html#RULES-VIEWS-NON-SELECT">41.2.2. Règles de vue dans des instructions autres que <code class="command">select</code></a></span></dt><dt><span class="sect2"><a href="rules-views.html#RULES-VIEWS-POWER">41.2.3. Puissance des vues dans <span class="productname">PostgreSQL</span></a></span></dt><dt><span class="sect2"><a href="rules-views.html#RULES-VIEWS-UPDATE">41.2.4. Mise à jour d'une vue</a></span></dt></dl></div><a id="id-1.8.6.7.2" class="indexterm"></a><a id="id-1.8.6.7.3" class="indexterm"></a><p>
    Avec <span class="productname">PostgreSQL</span>, les vues sont implémentées en
    utilisant le système de règles. Une vue est de manière basique une table
    vide (sans données stockées) avec une règle <code class="literal">ON SELECT DO
@@ -26,7 +33,11 @@ CREATE RULE "_RETURN" AS ON SELECT TO ma_vue DO INSTEAD
    <code class="command">DELETE</code> sur la vue malgré qu'elle ne stocke
    pas de données. Ceci est discuté plus bas, dans
    <a class="xref" href="rules-views.html#RULES-VIEWS-UPDATE" title="41.2.4. Mise à jour d'une vue">Section 41.2.4</a>.
-  </p><div class="sect2" id="RULES-SELECT"><div class="titlepage"><div><div><h3 class="title">41.2.1. Fonctionnement des règles <code class="command">select</code> <a href="#RULES-SELECT" class="id_link">#</a></h3></div></div></div><a id="id-1.8.6.7.6.2" class="indexterm"></a><p>
+  </p></div>
+
+### 41\.2\.1\. Fonctionnement des règles <code class="command">select</code> { id="RULES-SELECT" }
+
+<div class="pgContent"><a id="id-1.8.6.7.6.2" class="indexterm"></a><p>
     Les règles <code class="literal">on select</code> sont appliquées à toutes les requêtes comme
     la dernière étape, même si la commande donnée est un
     <code class="command">insert</code>, <code class="command">update</code> ou
@@ -323,7 +334,11 @@ SELECT * FROM lacet;
     sous-requêtes, puis il planifiera les jointures comme si nous les avions
     écrites manuellement. Donc remonter l'arbre de requête est une
     optimisation dont le système de réécriture n'a pas à se soucier lui-même.
-   </p></div><div class="sect2" id="RULES-VIEWS-NON-SELECT"><div class="titlepage"><div><div><h3 class="title">41.2.2. Règles de vue dans des instructions autres que <code class="command">select</code> <a href="#RULES-VIEWS-NON-SELECT" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 41\.2\.2\. Règles de vue dans des instructions autres que <code class="command">select</code> { id="RULES-VIEWS-NON-SELECT" }
+
+<div class="pgContent"><p>
     Deux détails de l'arbre de requête n'ont pas été abordés dans la
     description des règles de vue ci-dessus. Ce sont le type de commande et la
     relation résultante. En fait, le type de commande n'est pas nécessaire
@@ -413,7 +428,11 @@ UPDATE t1 SET b = t2.b FROM t2 WHERE t1.a = t2.a;
    </p><p>
     Connaissant tout ceci, nous pouvons simplement appliquer les règles de vues
     de la même façon que toute autre commande. Il n'y a pas de différence.
-   </p></div><div class="sect2" id="RULES-VIEWS-POWER"><div class="titlepage"><div><div><h3 class="title">41.2.3. Puissance des vues dans <span class="productname">PostgreSQL</span> <a href="#RULES-VIEWS-POWER" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 41\.2\.3\. Puissance des vues dans <span class="productname">PostgreSQL</span> { id="RULES-VIEWS-POWER" }
+
+<div class="pgContent"><p>
     L'exemple ci-dessus démontre l'incorporation des définitions de
     vues par le système de règles dans l'arbre de requête original. Dans le
     deuxième exemple, un simple <code class="command">select</code> d'une vue a créé un
@@ -430,7 +449,11 @@ UPDATE t1 SET b = t2.b FROM t2 WHERE t1.a = t2.a;
     d'informations, meilleure sera la décision. Le système de règles implémenté
     dans <span class="productname">PostgreSQL</span> s'en assure, c'est toute
     l'information disponible sur la requête à ce moment.
-   </p></div><div class="sect2" id="RULES-VIEWS-UPDATE"><div class="titlepage"><div><div><h3 class="title">41.2.4. Mise à jour d'une vue <a href="#RULES-VIEWS-UPDATE" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 41\.2\.4\. Mise à jour d'une vue { id="RULES-VIEWS-UPDATE" }
+
+<div class="pgContent"><p>
     Qu'arrive-t'il si une vue est nommée comme la relation cible d'un
     <code class="command">insert</code>, <code class="command">update</code> ou
     <code class="command">delete</code> ? Faire simplement les substitutions
@@ -504,4 +527,4 @@ UPDATE t1 SET b = t2.b FROM t2 WHERE t1.a = t2.a;
     réécriture ne peut pas réécrire automatiquement la requête sous la forme
     d'une mise à jour de la relation sous-jacente, une erreur sera renvoyée
     car l'exécuteur ne peut pas modifier une vue.
-   </p></div></div></div></body></html>
+   </p></div>

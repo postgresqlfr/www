@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>38.15. Informations sur l'optimisation d'un opérateur</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="xoper.html" title="38.14. Opérateurs définis par l'utilisateur" /><link rel="next" href="xindex.html" title="38.16. Interfacer des extensions d'index" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="extend.html">Étendre <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Informations sur l'optimisation d'un opérateur</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="xoper.html" title="38.14. Opérateurs définis par l'utilisateur">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="extend.html" title="Chapitre 38. Étendre SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="xindex.html" title="38.16. Interfacer des extensions d'index">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">38.14. Opérateurs définis par l'utilisateur </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 38.16. Interfacer des extensions d'index</td></tr></table></div><div class="sect1" id="XOPER-OPTIMIZATION"><div class="titlepage"><div><div><h2 class="title" style="clear: both">38.15. Informations sur l'optimisation d'un opérateur <a href="#XOPER-OPTIMIZATION" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="xoper-optimization.html#XOPER-COMMUTATOR">38.15.1. <code class="literal">COMMUTATOR</code></a></span></dt><dt><span class="sect2"><a href="xoper-optimization.html#XOPER-NEGATOR">38.15.2. <code class="literal">NEGATOR</code></a></span></dt><dt><span class="sect2"><a href="xoper-optimization.html#XOPER-RESTRICT">38.15.3. <code class="literal">RESTRICT</code></a></span></dt><dt><span class="sect2"><a href="xoper-optimization.html#XOPER-JOIN">38.15.4. <code class="literal">JOIN</code></a></span></dt><dt><span class="sect2"><a href="xoper-optimization.html#XOPER-HASHES">38.15.5. <code class="literal">HASHES</code></a></span></dt><dt><span class="sect2"><a href="xoper-optimization.html#XOPER-MERGES">38.15.6. <code class="literal">MERGES</code></a></span></dt></dl></div><a id="id-1.8.3.18.2" class="indexterm"></a><p>
+---
+title: "38.15. Informations sur l'optimisation d'un opérateur"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="extend.html">Étendre <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Informations sur l'optimisation d'un opérateur</span><div class="supported-versions">Supported Versions: <a href="../18/xoper-optimization.html">18</a> / <a href="../17/xoper-optimization.html">17</a> / <strong>16</strong> / <a href="../15/xoper-optimization.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="xoper.html" title="38.14. Opérateurs définis par l'utilisateur">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="extend.html" title="Chapitre 38. Étendre SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="xindex.html" title="38.16. Interfacer des extensions d'index">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">38.14. Opérateurs définis par l'utilisateur </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 38.16. Interfacer des extensions d'index</td></tr></table></div></div>
+
+## 38\.15\. Informations sur l'optimisation d'un opérateur { id="XOPER-OPTIMIZATION" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="xoper-optimization.html#XOPER-COMMUTATOR">38.15.1. <code class="literal">COMMUTATOR</code></a></span></dt><dt><span class="sect2"><a href="xoper-optimization.html#XOPER-NEGATOR">38.15.2. <code class="literal">NEGATOR</code></a></span></dt><dt><span class="sect2"><a href="xoper-optimization.html#XOPER-RESTRICT">38.15.3. <code class="literal">RESTRICT</code></a></span></dt><dt><span class="sect2"><a href="xoper-optimization.html#XOPER-JOIN">38.15.4. <code class="literal">JOIN</code></a></span></dt><dt><span class="sect2"><a href="xoper-optimization.html#XOPER-HASHES">38.15.5. <code class="literal">HASHES</code></a></span></dt><dt><span class="sect2"><a href="xoper-optimization.html#XOPER-MERGES">38.15.6. <code class="literal">MERGES</code></a></span></dt></dl></div><a id="id-1.8.3.18.2" class="indexterm"></a><p>
   Une définition d'opérateur <span class="productname">PostgreSQL</span> peut
   inclure plusieurs clauses optionnelles qui donnent au système des
   informations utiles sur le comportement de l'opérateur. Ces clauses
@@ -20,7 +27,11 @@
   à la fonction sous-jacente d'un opérateur, fournissant une autre façon de
   dire au système la façon dont se comporte l'opérateur.
   Voir <a class="xref" href="xfunc-optimization.html" title="38.11. Informations d'optimisation de fonction">Section 38.11</a> pour plus d'informations.
- </p><div class="sect2" id="XOPER-COMMUTATOR"><div class="titlepage"><div><div><h3 class="title">38.15.1. <code class="literal">COMMUTATOR</code> <a href="#XOPER-COMMUTATOR" class="id_link">#</a></h3></div></div></div><p>
+ </p></div>
+
+### 38\.15\.1\. <code class="literal">COMMUTATOR</code> { id="XOPER-COMMUTATOR" }
+
+<div class="pgContent"><p>
    Si elle est fournie, la clause <code class="literal">commutator</code> désigne un opérateur
    qui est le commutateur de l'opérateur en cours de définition. Nous disons
    qu'un opérateur A est le commutateur de l'opérateur B si (x A y) est égal à
@@ -68,7 +79,11 @@
       d'utiliser l'opérateur provisoire avant qu'il ne soit complété, vous
       aurez juste un message d'erreur.
      </p></li></ul></div><p>
-  </p></div><div class="sect2" id="XOPER-NEGATOR"><div class="titlepage"><div><div><h3 class="title">38.15.2. <code class="literal">NEGATOR</code> <a href="#XOPER-NEGATOR" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 38\.15\.2\. <code class="literal">NEGATOR</code> { id="XOPER-NEGATOR" }
+
+<div class="pgContent"><p>
    La clause <code class="literal">negator</code> dénomme un opérateur qui est l'opérateur de
    négation de l'opérateur en cours de définition. Nous disons qu'un opérateur
    A est l'opérateur de négation de l'opérateur B si tous les deux renvoient
@@ -95,7 +110,11 @@
   </p><p>
    Des paires d'opérateurs de négation peuvent être définies en utilisant la
    même méthode que pour les commutateurs.
-  </p></div><div class="sect2" id="XOPER-RESTRICT"><div class="titlepage"><div><div><h3 class="title">38.15.3. <code class="literal">RESTRICT</code> <a href="#XOPER-RESTRICT" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 38\.15\.3\. <code class="literal">RESTRICT</code> { id="XOPER-RESTRICT" }
+
+<div class="pgContent"><p>
    La clause <code class="literal">restrict</code>, si elle est invoquée, nomme une fonction
    d'estimation de sélectivité de restriction pour cet opérateur (notez que
    c'est un nom de fonction, et non pas un nom d'opérateur). Les clauses
@@ -157,7 +176,11 @@
    <code class="function">contsel</code>. lors de cette rédaction, ce sont seulement
    des fragments mais vous pouvez vouloir les utiliser (ou mieux les
    améliorer).
-  </p></div><div class="sect2" id="XOPER-JOIN"><div class="titlepage"><div><div><h3 class="title">38.15.4. <code class="literal">JOIN</code> <a href="#XOPER-JOIN" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 38\.15\.4\. <code class="literal">JOIN</code> { id="XOPER-JOIN" }
+
+<div class="pgContent"><p>
    La clause <code class="literal">join</code>, si elle est invoquée, nomme une fonction
    d'estimation de sélectivité de jointure pour l'opérateur (notez que c'est
    un nom de fonction, et non pas un nom d'opérateur). Les clauses
@@ -178,7 +201,11 @@
    simplement d'utiliser un des estimateurs standard s'il est
    applicable :
    </p><table border="0" summary="Simple list" class="simplelist"><tr><td><code class="function">eqjoinsel</code> pour <code class="literal">=</code></td></tr><tr><td><code class="function">neqjoinsel</code> pour <code class="literal">&lt;&gt;</code></td></tr><tr><td><code class="function">scalarltjoinsel</code> pour <code class="literal">&lt;</code></td></tr><tr><td><code class="function">scalarlejoinsel</code> pour <code class="literal">&lt;=</code></td></tr><tr><td><code class="function">scalargtjoinsel</code> pour <code class="literal">&gt;</code></td></tr><tr><td><code class="function">scalargejoinsel</code> pour <code class="literal">&gt;=</code></td></tr><tr><td><code class="function">matchingjoinsel</code> for generic matching operators</td></tr><tr><td><code class="function">areajoinsel</code> pour des comparaisons basées sur une aire 2D</td></tr><tr><td><code class="function">positionjoinsel</code> pour des comparaisons basées sur des positions 2D</td></tr><tr><td><code class="function">contjoinsel</code> pour des comparaisons basées sur un appartenance 2D</td></tr></table><p>
-  </p></div><div class="sect2" id="XOPER-HASHES"><div class="titlepage"><div><div><h3 class="title">38.15.5. <code class="literal">HASHES</code> <a href="#XOPER-HASHES" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 38\.15\.5\. <code class="literal">HASHES</code> { id="XOPER-HASHES" }
+
+<div class="pgContent"><p>
    La clause <code class="literal">hashes</code> indique au système qu'il est permis
    d'utiliser la méthode de jointure-découpage pour une jointure basée sur cet
    opérateur. <code class="literal">hashes</code> n'a de sens que pour un opérateur binaire qui
@@ -250,7 +277,11 @@
     faux (spécifiquement, <code class="literal">in</code> devrait renvoyer false quand la
     réponse correcte devrait être NULL ; ou bien il devrait renvoyer une
     erreur indiquant qu'il ne s'attendait pas à un résultat NULL).
-   </p></div></div><div class="sect2" id="XOPER-MERGES"><div class="titlepage"><div><div><h3 class="title">38.15.6. <code class="literal">MERGES</code> <a href="#XOPER-MERGES" class="id_link">#</a></h3></div></div></div><p> La clause <code class="literal">merges</code>, si elle est présente, indique au
+   </p></div></div>
+
+### 38\.15\.6\. <code class="literal">MERGES</code> { id="XOPER-MERGES" }
+
+<div class="pgContent"><p> La clause <code class="literal">merges</code>, si elle est présente, indique au
    système qu'il est permis d'utiliser la méthode de jointure-union pour une
    jointure basée sur cet opérateur. <code class="literal">merges</code> n'a de sens que pour un
    opérateur binaire qui renvoie un <code class="literal">boolean</code> et, en pratique, cet
@@ -292,4 +323,4 @@
     La fonction sous-jacente à un opérateur de jointure-union doit être marquée
     immuable ou stable. Si elle est volatile, le système n'essaiera jamais
     d'utiliser l'opérateur pour une jointure union.
-   </p></div></div></div></div></body></html>
+   </p></div></div>

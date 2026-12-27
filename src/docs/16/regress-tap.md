@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>33.4. Tests TAP</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="regress-variant.html" title="33.3. Fichiers de comparaison de variants" /><link rel="next" href="regress-coverage.html" title="33.5. Examen de la couverture des tests" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="regress.html">Tests de régression</a></span> » <span class="breadcrumb-node">Tests TAP</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="regress-variant.html" title="33.3. Fichiers de comparaison de variants">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="regress.html" title="Chapitre 33. Tests de régression">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="regress-coverage.html" title="33.5. Examen de la couverture des tests">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">33.3. Fichiers de comparaison de variants </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 33.5. Examen de la couverture des tests</td></tr></table></div><div class="sect1" id="REGRESS-TAP"><div class="titlepage"><div><div><h2 class="title" style="clear: both">33.4. Tests TAP <a href="#REGRESS-TAP" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="regress-tap.html#REGRESS-TAP-VARS">33.4.1. Variables d'environnement</a></span></dt></dl></div><p>
+---
+title: "33.4. Tests TAP"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="regress.html">Tests de régression</a></span> » <span class="breadcrumb-node">Tests TAP</span><div class="supported-versions">Supported Versions: <a href="../18/regress-tap.html">18</a> / <a href="../17/regress-tap.html">17</a> / <strong>16</strong> / <a href="../15/regress-tap.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="regress-variant.html" title="33.3. Fichiers de comparaison de variants">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="regress.html" title="Chapitre 33. Tests de régression">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="regress-coverage.html" title="33.5. Examen de la couverture des tests">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">33.3. Fichiers de comparaison de variants </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 33.5. Examen de la couverture des tests</td></tr></table></div></div>
+
+## 33\.4\. Tests TAP { id="REGRESS-TAP" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="regress-tap.html#REGRESS-TAP-VARS">33.4.1. Variables d'environnement</a></span></dt></dl></div><p>
     Différents tests, en particulier les tests des programmes clients sous
     <code class="filename">src/bin</code>, utilisent les outils TAP de Perl et sont
     exécutés en utilisant le programme de tests Perl appelé
@@ -48,7 +55,11 @@ make check PROVE_TESTS='t/001_test1.pl t/003_test3.pl'
       d'autres dans le style TAP, ceci signifiant que <code class="literal">make
        installcheck</code> produira un mix de résultats provenant de
       serveurs temporaires et d'un serveur de tests déjà en cours d'exécution.
-     </p><div class="sect2" id="REGRESS-TAP-VARS"><div class="titlepage"><div><div><h3 class="title">33.4.1. Variables d'environnement <a href="#REGRESS-TAP-VARS" class="id_link">#</a></h3></div></div></div><p>
+     </p></div>
+
+### 33\.4\.1\. Variables d'environnement { id="REGRESS-TAP-VARS" }
+
+<div class="pgContent"><p>
        Les répertoires de données sont nommés en accord avec le nom du fichier
        de test. Si la variable d'environnement
        <code class="varname">PG_TEST_NOCLEAN</code> est configuré, les répertoires de
@@ -67,4 +78,4 @@ make check PROVE_TESTS='t/001_test1.pl t/003_test3.pl'
        Configurer la variable d'environnement
        <code class="varname">PG_TEST_TIMEOUT_DEFAULT</code> à une valeur plus haute
        évitera cela.
-      </p></div></div></div></body></html>
+      </p></div>

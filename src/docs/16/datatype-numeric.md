@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>8.1. Types numériques</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="datatype.html" title="Chapitre 8. Types de données" /><link rel="next" href="datatype-money.html" title="8.2. Types monétaires" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="datatype.html">Types de données</a></span> » <span class="breadcrumb-node">Types numériques</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="datatype.html" title="Chapitre 8. Types de données">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="datatype.html" title="Chapitre 8. Types de données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="datatype-money.html" title="8.2. Types monétaires">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 8. Types de données </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 8.2. Types monétaires</td></tr></table></div><div class="sect1" id="DATATYPE-NUMERIC"><div class="titlepage"><div><div><h2 class="title" style="clear: both">8.1. Types numériques <a href="#DATATYPE-NUMERIC" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="datatype-numeric.html#DATATYPE-INT">8.1.1. Types entiers</a></span></dt><dt><span class="sect2"><a href="datatype-numeric.html#DATATYPE-NUMERIC-DECIMAL">8.1.2. Nombres à précision arbitraire</a></span></dt><dt><span class="sect2"><a href="datatype-numeric.html#DATATYPE-FLOAT">8.1.3. Types à virgule flottante</a></span></dt><dt><span class="sect2"><a href="datatype-numeric.html#DATATYPE-SERIAL">8.1.4. Types seriés</a></span></dt></dl></div><a id="id-1.5.7.9.2" class="indexterm"></a><p>
+---
+title: "8.1. Types numériques"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="datatype.html">Types de données</a></span> » <span class="breadcrumb-node">Types numériques</span><div class="supported-versions">Supported Versions: <a href="../18/datatype-numeric.html">18</a> / <a href="../17/datatype-numeric.html">17</a> / <strong>16</strong> / <a href="../15/datatype-numeric.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="datatype.html" title="Chapitre 8. Types de données">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="datatype.html" title="Chapitre 8. Types de données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="datatype-money.html" title="8.2. Types monétaires">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 8. Types de données </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 8.2. Types monétaires</td></tr></table></div></div>
+
+## 8\.1\. Types numériques { id="DATATYPE-NUMERIC" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="datatype-numeric.html#DATATYPE-INT">8.1.1. Types entiers</a></span></dt><dt><span class="sect2"><a href="datatype-numeric.html#DATATYPE-NUMERIC-DECIMAL">8.1.2. Nombres à précision arbitraire</a></span></dt><dt><span class="sect2"><a href="datatype-numeric.html#DATATYPE-FLOAT">8.1.3. Types à virgule flottante</a></span></dt><dt><span class="sect2"><a href="datatype-numeric.html#DATATYPE-SERIAL">8.1.4. Types seriés</a></span></dt></dl></div><a id="id-1.5.7.9.2" class="indexterm"></a><p>
    Les types numériques sont constitués d'entiers de deux, quatre ou huit
    octets, de nombres à virgule flottante de quatre ou huit octets et de
    décimaux dont la précision peut être indiquée. Le <a class="xref" href="datatype-numeric.html#DATATYPE-NUMERIC-TABLE" title="Tableau 8.2. Types numériques">Tableau 8.2</a> précise les types disponibles.
@@ -11,7 +18,11 @@
    ensemble complet d'opérateurs arithmétiques et de fonctions. On peut se
    référer au <a class="xref" href="functions.html" title="Chapitre 9. Fonctions et opérateurs">Chapitre 9</a> pour plus d'informations. Les
    sections suivantes décrivent ces types en détail.
-  </p><div class="sect2" id="DATATYPE-INT"><div class="titlepage"><div><div><h3 class="title">8.1.1. Types entiers <a href="#DATATYPE-INT" class="id_link">#</a></h3></div></div></div><a id="id-1.5.7.9.6.2" class="indexterm"></a><a id="id-1.5.7.9.6.3" class="indexterm"></a><a id="id-1.5.7.9.6.4" class="indexterm"></a><a id="id-1.5.7.9.6.5" class="indexterm"></a><a id="id-1.5.7.9.6.6" class="indexterm"></a><a id="id-1.5.7.9.6.7" class="indexterm"></a><p>
+  </p></div>
+
+### 8\.1\.1\. Types entiers { id="DATATYPE-INT" }
+
+<div class="pgContent"><a id="id-1.5.7.9.6.2" class="indexterm"></a><a id="id-1.5.7.9.6.3" class="indexterm"></a><a id="id-1.5.7.9.6.4" class="indexterm"></a><a id="id-1.5.7.9.6.5" class="indexterm"></a><a id="id-1.5.7.9.6.6" class="indexterm"></a><a id="id-1.5.7.9.6.7" class="indexterm"></a><p>
     Les types <code class="type">smallint</code>, <code class="type">integer</code> et
     <code class="type">bigint</code> stockent des nombres entiers, c'est-à-dire sans
     décimale, de différentes étendues. Toute tentative d'y stocker une valeur
@@ -29,7 +40,11 @@
     <code class="type">bigint</code>. Les noms de types <code class="type">int2</code>,
     <code class="type">int4</code>, et <code class="type">int8</code> sont des extensions, partagées par
     d'autres systèmes de bases de données <acronym class="acronym">SQL</acronym>.
-   </p></div><div class="sect2" id="DATATYPE-NUMERIC-DECIMAL"><div class="titlepage"><div><div><h3 class="title">8.1.2. Nombres à précision arbitraire <a href="#DATATYPE-NUMERIC-DECIMAL" class="id_link">#</a></h3></div></div></div><a id="id-1.5.7.9.7.2" class="indexterm"></a><a id="id-1.5.7.9.7.3" class="indexterm"></a><a id="id-1.5.7.9.7.4" class="indexterm"></a><p>
+   </p></div>
+
+### 8\.1\.2\. Nombres à précision arbitraire { id="DATATYPE-NUMERIC-DECIMAL" }
+
+<div class="pgContent"><a id="id-1.5.7.9.7.2" class="indexterm"></a><a id="id-1.5.7.9.7.3" class="indexterm"></a><a id="id-1.5.7.9.7.4" class="indexterm"></a><p>
     Le type <code class="type">numeric</code> peut stocker des nombres contenant un très
     grand nombre de chiffres. Il est spécialement recommandé pour stocker les
     montants financiers et autres quantités pour lesquels l'exactitude est
@@ -191,7 +206,11 @@ FROM generate_series(-3.5, 3.5, 1) as x;
   3.5 |         4 |         4
 (8 rows)
     </pre><p>
-   </p></div><div class="sect2" id="DATATYPE-FLOAT"><div class="titlepage"><div><div><h3 class="title">8.1.3. Types à virgule flottante <a href="#DATATYPE-FLOAT" class="id_link">#</a></h3></div></div></div><a id="id-1.5.7.9.8.2" class="indexterm"></a><a id="id-1.5.7.9.8.3" class="indexterm"></a><a id="id-1.5.7.9.8.4" class="indexterm"></a><a id="id-1.5.7.9.8.5" class="indexterm"></a><a id="id-1.5.7.9.8.6" class="indexterm"></a><p>
+   </p></div>
+
+### 8\.1\.3\. Types à virgule flottante { id="DATATYPE-FLOAT" }
+
+<div class="pgContent"><a id="id-1.5.7.9.8.2" class="indexterm"></a><a id="id-1.5.7.9.8.3" class="indexterm"></a><a id="id-1.5.7.9.8.4" class="indexterm"></a><a id="id-1.5.7.9.8.5" class="indexterm"></a><a id="id-1.5.7.9.8.6" class="indexterm"></a><p>
     Les types de données <code class="type">real</code> et <code class="type">double precision</code>
     sont des types numériques inexacts de précision variable. Sur toutes les
     plateformes actuellement supportées, ces types sont une implémentation du
@@ -304,7 +323,11 @@ FROM generate_series(-3.5, 3.5, 1) as x;
     <em class="replaceable"><code>p</code></em> hors de la zone des valeurs possibles
     produit une erreur. <code class="type">float</code> sans précision est compris comme
     <code class="type">double precision</code>.
-   </p></div><div class="sect2" id="DATATYPE-SERIAL"><div class="titlepage"><div><div><h3 class="title">8.1.4. Types seriés <a href="#DATATYPE-SERIAL" class="id_link">#</a></h3></div></div></div><a id="id-1.5.7.9.9.2" class="indexterm"></a><a id="id-1.5.7.9.9.3" class="indexterm"></a><a id="id-1.5.7.9.9.4" class="indexterm"></a><a id="id-1.5.7.9.9.5" class="indexterm"></a><a id="id-1.5.7.9.9.6" class="indexterm"></a><a id="id-1.5.7.9.9.7" class="indexterm"></a><a id="id-1.5.7.9.9.8" class="indexterm"></a><a id="id-1.5.7.9.9.9" class="indexterm"></a><div class="note"><h3 class="title">Note</h3><p>
+   </p></div>
+
+### 8\.1\.4\. Types seriés { id="DATATYPE-SERIAL" }
+
+<div class="pgContent"><a id="id-1.5.7.9.9.2" class="indexterm"></a><a id="id-1.5.7.9.9.3" class="indexterm"></a><a id="id-1.5.7.9.9.4" class="indexterm"></a><a id="id-1.5.7.9.9.5" class="indexterm"></a><a id="id-1.5.7.9.9.6" class="indexterm"></a><a id="id-1.5.7.9.9.7" class="indexterm"></a><a id="id-1.5.7.9.9.8" class="indexterm"></a><a id="id-1.5.7.9.9.9" class="indexterm"></a><div class="note"><h3 class="title">Note</h3><p>
      Cette section décrit une façon spécifique à PostgreSQL de créer une
      colonne autoincrémentée. Une autre façon revient à utiliser les colonnes
      d'identité, décrite sur <a class="xref" href="sql-createtable.html" title="CREATE TABLE"><span class="refentrytitle">CREATE TABLE</span></a>.
@@ -368,4 +391,4 @@ ALTER SEQUENCE <em class="replaceable"><code>nom_de_table</code></em>_<em class=
      automatiquement supprimée quand la colonne correspondante est supprimée.
      La séquence peut être détruite sans supprimer la colonne, mais la valeur
      par défaut de la colonne est alors également supprimée.
-    </p></div></div></div></body></html>
+    </p></div>

@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>CREATE MATERIALIZED VIEW</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-createlanguage.html" title="CREATE LANGUAGE" /><link rel="next" href="sql-createoperator.html" title="CREATE OPERATOR" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE MATERIALIZED VIEW</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createlanguage.html" title="CREATE LANGUAGE">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createoperator.html" title="CREATE OPERATOR">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE LANGUAGE </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE OPERATOR</td></tr></table></div><div class="refentry" id="SQL-CREATEMATERIALIZEDVIEW"><div class="titlepage"></div><a id="id-1.9.3.71.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">CREATE MATERIALIZED VIEW</span></h2><p>CREATE MATERIALIZED VIEW — définir une nouvelle vue matérialisée</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+---
+title: "CREATE MATERIALIZED VIEW"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE MATERIALIZED VIEW</span><div class="supported-versions">Supported Versions: <a href="../18/sql-creatematerializedview.html">18</a> / <a href="../17/sql-creatematerializedview.html">17</a> / <strong>16</strong> / <a href="../15/sql-creatematerializedview.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createlanguage.html" title="CREATE LANGUAGE">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createoperator.html" title="CREATE OPERATOR">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE LANGUAGE </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE OPERATOR</td></tr></table></div><a id="SQL-CREATEMATERIALIZEDVIEW"></a><div class="titlepage"></div><a id="id-1.9.3.71.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">CREATE MATERIALIZED VIEW</span>
+
+<div class="pgContent"><p>CREATE MATERIALIZED VIEW — définir une nouvelle vue matérialisée</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">
 CREATE MATERIALIZED VIEW [ IF NOT EXISTS ] <em class="replaceable"><code>nom_table</code></em>
     [ (<em class="replaceable"><code>nom_colonne</code></em> [, ...] ) ]
     [ USING <em class="replaceable"><code>méthode</code></em> ]
@@ -7,7 +18,11 @@ CREATE MATERIALIZED VIEW [ IF NOT EXISTS ] <em class="replaceable"><code>nom_tab
     [ TABLESPACE <em class="replaceable"><code>nom_tablespace</code></em> ]
     AS <em class="replaceable"><code>requête</code></em>
     [ WITH [ NO ] DATA ]
-  </pre></div><div class="refsect1" id="id-1.9.3.71.5"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.71.5" }
+
+<div class="pgContent"><p>
    <code class="command">CREATE MATERIALIZED VIEW</code> définit une vue matérialisée à
    partir d'une requête. La requête est exécutée et utilisée pour peupler la
    vue à l'exécution de la commande (sauf si la clause <code class="command">WITH NO DATA</code>
@@ -23,7 +38,11 @@ CREATE MATERIALIZED VIEW [ IF NOT EXISTS ] <em class="replaceable"><code>nom_tab
   </p><p>
    <code class="command">CREATE MATERIALIZED VIEW</code> nécessite le droit
    <code class="literal">CREATE</code> sur le schéma utilisé par la vue matérialisée.
-  </p></div><div class="refsect1" id="id-1.9.3.71.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">IF NOT EXISTS</code></span></dt><dd><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.71.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">IF NOT EXISTS</code></span></dt><dd><p>
       Ne renvoie pas une erreur si une vue matérialisée portant le même nom
       existe déjà. Un message d'avertissement est renvoyé dans ce cas. Notez
       qu'il n'y a aucune garantie que la vue matérialisée existante ressemble
@@ -67,7 +86,15 @@ CREATE MATERIALIZED VIEW [ IF NOT EXISTS ] <em class="replaceable"><code>nom_tab
       de sa création. Si elle ne l'est pas, la vue matérialisée sera marquée
       comme non parcourable et ne pourra pas être lu jusqu'à ce que
       <code class="command">REFRESH MATERIALIZED VIEW</code> soit utilisé.
-     </p></dd></dl></div></div><div class="refsect1" id="id-1.9.3.71.7"><h2>Compatibilité</h2><p>
+     </p></dd></dl></div></div>
+
+## Compatibilité { id="id-1.9.3.71.7" }
+
+<div class="pgContent"><p>
    <code class="command">CREATE MATERIALIZED VIEW</code> est une extension
    <span class="productname">PostgreSQL</span>.
-  </p></div><div class="refsect1" id="id-1.9.3.71.8"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-altermaterializedview.html" title="ALTER MATERIALIZED VIEW"><span class="refentrytitle">ALTER MATERIALIZED VIEW</span></a>, <a class="xref" href="sql-createtableas.html" title="CREATE TABLE AS"><span class="refentrytitle">CREATE TABLE AS</span></a>, <a class="xref" href="sql-createview.html" title="CREATE VIEW"><span class="refentrytitle">CREATE VIEW</span></a>, <a class="xref" href="sql-dropmaterializedview.html" title="DROP MATERIALIZED VIEW"><span class="refentrytitle">DROP MATERIALIZED VIEW</span></a>, <a class="xref" href="sql-refreshmaterializedview.html" title="REFRESH MATERIALIZED VIEW"><span class="refentrytitle">REFRESH MATERIALIZED VIEW</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.71.8" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-altermaterializedview.html" title="ALTER MATERIALIZED VIEW"><span class="refentrytitle">ALTER MATERIALIZED VIEW</span></a>, <a class="xref" href="sql-createtableas.html" title="CREATE TABLE AS"><span class="refentrytitle">CREATE TABLE AS</span></a>, <a class="xref" href="sql-createview.html" title="CREATE VIEW"><span class="refentrytitle">CREATE VIEW</span></a>, <a class="xref" href="sql-dropmaterializedview.html" title="DROP MATERIALIZED VIEW"><span class="refentrytitle">DROP MATERIALIZED VIEW</span></a>, <a class="xref" href="sql-refreshmaterializedview.html" title="REFRESH MATERIALIZED VIEW"><span class="refentrytitle">REFRESH MATERIALIZED VIEW</span></a></span></div>

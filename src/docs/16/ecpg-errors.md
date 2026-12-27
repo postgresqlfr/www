@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>36.8. Gestion des Erreurs</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="ecpg-descriptors.html" title="36.7. Utiliser les Zones de Descripteur" /><link rel="next" href="ecpg-preproc.html" title="36.9. Directives de Préprocesseur" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="ecpg.html"><span class="application">ECPG</span>  --  <acronym class="acronym">SQL</acronym> embarqué en C</a></span> » <span class="breadcrumb-node">Gestion des Erreurs</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ecpg-descriptors.html" title="36.7. Utiliser les Zones de Descripteur">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="ecpg.html" title="Chapitre 36. ECPG  --  SQL embarqué en C">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="ecpg-preproc.html" title="36.9. Directives de Préprocesseur">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">36.7. Utiliser les Zones de Descripteur </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 36.9. Directives de Préprocesseur</td></tr></table></div><div class="sect1" id="ECPG-ERRORS"><div class="titlepage"><div><div><h2 class="title" style="clear: both">36.8. Gestion des Erreurs <a href="#ECPG-ERRORS" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="ecpg-errors.html#ECPG-WHENEVER">36.8.1. Mettre en Place des Callbacks</a></span></dt><dt><span class="sect2"><a href="ecpg-errors.html#ECPG-SQLCA">36.8.2. sqlca</a></span></dt><dt><span class="sect2"><a href="ecpg-errors.html#ECPG-SQLSTATE-SQLCODE">36.8.3. <code class="literal">SQLSTATE</code> contre <code class="literal">SQLCODE</code></a></span></dt></dl></div><p>
+---
+title: "36.8. Gestion des Erreurs"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="ecpg.html"><span class="application">ECPG</span>  --  <acronym class="acronym">SQL</acronym> embarqué en C</a></span> » <span class="breadcrumb-node">Gestion des Erreurs</span><div class="supported-versions">Supported Versions: <a href="../18/ecpg-errors.html">18</a> / <a href="../17/ecpg-errors.html">17</a> / <strong>16</strong> / <a href="../15/ecpg-errors.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ecpg-descriptors.html" title="36.7. Utiliser les Zones de Descripteur">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="ecpg.html" title="Chapitre 36. ECPG  --  SQL embarqué en C">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="ecpg-preproc.html" title="36.9. Directives de Préprocesseur">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">36.7. Utiliser les Zones de Descripteur </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 36.9. Directives de Préprocesseur</td></tr></table></div></div>
+
+## 36\.8\. Gestion des Erreurs { id="ECPG-ERRORS" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="ecpg-errors.html#ECPG-WHENEVER">36.8.1. Mettre en Place des Callbacks</a></span></dt><dt><span class="sect2"><a href="ecpg-errors.html#ECPG-SQLCA">36.8.2. sqlca</a></span></dt><dt><span class="sect2"><a href="ecpg-errors.html#ECPG-SQLSTATE-SQLCODE">36.8.3. <code class="literal">SQLSTATE</code> contre <code class="literal">SQLCODE</code></a></span></dt></dl></div><p>
    Cett section explique comment vous pouvez traiter des conditions
    d'exception et des avertissements dans un programme SQL embarqué.
    Il y a deux fonctionnalités non-exclusives pour cela.
@@ -12,7 +19,11 @@
       Des informations détaillées à propos de l'erreur ou de l'avertissement
       peuvent être obtenues de la variable <code class="varname">sqlca</code>.
      </li></ul></div><p>
-  </p><div class="sect2" id="ECPG-WHENEVER"><div class="titlepage"><div><div><h3 class="title">36.8.1. Mettre en Place des Callbacks <a href="#ECPG-WHENEVER" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 36\.8\.1\. Mettre en Place des Callbacks { id="ECPG-WHENEVER" }
+
+<div class="pgContent"><p>
     Une méthode simple pour intercepter des erreurs et des avertissements
     est de paramétrer des actions spécifiques à exécuter dès qu'une condition
     particulière se produit. En général :
@@ -118,7 +129,11 @@ static void set_error_handler(void)
     EXEC SQL WHENEVER SQLERROR STOP;
 }
     </pre><p>
-   </p></div><div class="sect2" id="ECPG-SQLCA"><div class="titlepage"><div><div><h3 class="title">36.8.2. sqlca <a href="#ECPG-SQLCA" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 36\.8\.2\. sqlca { id="ECPG-SQLCA" }
+
+<div class="pgContent"><p>
     Pour une gestion plus approfondie des erreurs, l'interface SQL
     embarquée fournit une variable globale appelée <code class="varname">sqlca</code>
     (SQL communication area, ou zone de communication SQL)
@@ -242,7 +257,11 @@ sqlwarn: 0 0 0 0 0 0 0 0
 sqlstate: 42P01
 ===============
     </pre><p>
-   </p></div><div class="sect2" id="ECPG-SQLSTATE-SQLCODE"><div class="titlepage"><div><div><h3 class="title">36.8.3. <code class="literal">SQLSTATE</code> contre <code class="literal">SQLCODE</code> <a href="#ECPG-SQLSTATE-SQLCODE" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 36\.8\.3\. <code class="literal">SQLSTATE</code> contre <code class="literal">SQLCODE</code> { id="ECPG-SQLSTATE-SQLCODE" }
+
+<div class="pgContent"><p>
     Les champs <code class="literal">sqlca.sqlstate</code> et
     <code class="literal">sqlca.sqlcode</code> sont deux schémas qui fournissent
     des codes d'erreurs. Les deux sont dérivés du standard SQL, mais
@@ -444,4 +463,4 @@ while (1)
        </p></dd><dt id="ECPG-SQLSTATE-SQLCODE-ECPG-WARNING-PORTAL-EXISTS"><span class="term">-605 (<code class="symbol">ECPG_WARNING_PORTAL_EXISTS</code>)</span> <a href="#ECPG-SQLSTATE-SQLCODE-ECPG-WARNING-PORTAL-EXISTS" class="id_link">#</a></dt><dd><p>
         Un nom de curseur existant a été spécifié.  (SQLSTATE 42P03)
        </p></dd></dl></div><p>
-   </p></div></div></div></body></html>
+   </p></div>

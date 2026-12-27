@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>38.12. Agrégats utilisateur</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="xfunc-optimization.html" title="38.11. Informations d'optimisation de fonction" /><link rel="next" href="xtypes.html" title="38.13. Types utilisateur" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="extend.html">Étendre <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Agrégats utilisateur</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="xfunc-optimization.html" title="38.11. Informations d'optimisation de fonction">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="extend.html" title="Chapitre 38. Étendre SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="xtypes.html" title="38.13. Types utilisateur">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">38.11. Informations d'optimisation de fonction </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 38.13. Types utilisateur</td></tr></table></div><div class="sect1" id="XAGGR"><div class="titlepage"><div><div><h2 class="title" style="clear: both">38.12. Agrégats utilisateur <a href="#XAGGR" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="xaggr.html#XAGGR-MOVING-AGGREGATES">38.12.1. Mode d'agrégat en déplacement</a></span></dt><dt><span class="sect2"><a href="xaggr.html#XAGGR-POLYMORPHIC-AGGREGATES">38.12.2. Agrégats polymorphiques et variadiques</a></span></dt><dt><span class="sect2"><a href="xaggr.html#XAGGR-ORDERED-SET-AGGREGATES">38.12.3. Agrégats d'ensemble trié</a></span></dt><dt><span class="sect2"><a href="xaggr.html#XAGGR-PARTIAL-AGGREGATES">38.12.4. Agrégation partielle</a></span></dt><dt><span class="sect2"><a href="xaggr.html#XAGGR-SUPPORT-FUNCTIONS">38.12.5. Fonctions de support pour les agrégats</a></span></dt></dl></div><a id="id-1.8.3.15.2" class="indexterm"></a><p>
+---
+title: "38.12. Agrégats utilisateur"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="extend.html">Étendre <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Agrégats utilisateur</span><div class="supported-versions">Supported Versions: <a href="../18/xaggr.html">18</a> / <a href="../17/xaggr.html">17</a> / <strong>16</strong> / <a href="../15/xaggr.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="xfunc-optimization.html" title="38.11. Informations d'optimisation de fonction">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="extend.html" title="Chapitre 38. Étendre SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="xtypes.html" title="38.13. Types utilisateur">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">38.11. Informations d'optimisation de fonction </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 38.13. Types utilisateur</td></tr></table></div></div>
+
+## 38\.12\. Agrégats utilisateur { id="XAGGR" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="xaggr.html#XAGGR-MOVING-AGGREGATES">38.12.1. Mode d'agrégat en déplacement</a></span></dt><dt><span class="sect2"><a href="xaggr.html#XAGGR-POLYMORPHIC-AGGREGATES">38.12.2. Agrégats polymorphiques et variadiques</a></span></dt><dt><span class="sect2"><a href="xaggr.html#XAGGR-ORDERED-SET-AGGREGATES">38.12.3. Agrégats d'ensemble trié</a></span></dt><dt><span class="sect2"><a href="xaggr.html#XAGGR-PARTIAL-AGGREGATES">38.12.4. Agrégation partielle</a></span></dt><dt><span class="sect2"><a href="xaggr.html#XAGGR-SUPPORT-FUNCTIONS">38.12.5. Fonctions de support pour les agrégats</a></span></dt></dl></div><a id="id-1.8.3.15.2" class="indexterm"></a><p>
   Dans <span class="productname">PostgreSQL</span>, les fonctions d'agrégat sont
   exprimées comme des <em class="firstterm">valeurs d'état</em> et des
   <em class="firstterm">fonctions de transition d'état</em>. C'est-à-dire qu'un
@@ -105,7 +112,11 @@ SELECT somme(a) FROM test_complexe;
   fonctions de support de l'agrégat.
  </p><p>
   Pour plus de détails, voir la commande <a class="xref" href="sql-createaggregate.html" title="CREATE AGGREGATE"><span class="refentrytitle">CREATE AGGREGATE</span></a>.
- </p><div class="sect2" id="XAGGR-MOVING-AGGREGATES"><div class="titlepage"><div><div><h3 class="title">38.12.1. Mode d'agrégat en déplacement <a href="#XAGGR-MOVING-AGGREGATES" class="id_link">#</a></h3></div></div></div><a id="id-1.8.3.15.12.2" class="indexterm"></a><a id="id-1.8.3.15.12.3" class="indexterm"></a><p>
+ </p></div>
+
+### 38\.12\.1\. Mode d'agrégat en déplacement { id="XAGGR-MOVING-AGGREGATES" }
+
+<div class="pgContent"><a id="id-1.8.3.15.12.2" class="indexterm"></a><a id="id-1.8.3.15.12.3" class="indexterm"></a><p>
    Les fonctions d'agrégat peuvent accepter en option un <em class="firstterm">mode
     d'agrégat en déplacement</em>, qui autorise une exécution bien plus
    rapide des fonctions d'agrégats pour les fenêtres dont le point de démarrage
@@ -215,7 +226,11 @@ FROM (VALUES (1, 1.0e20::float8),
    non pas <code class="literal">1</code>. Notez que c'est une limitation générale des
    opérations de calcul sur des nombres en virgule flottante, pas une limitation
    spécifique de <span class="productname">PostgreSQL</span>.
-  </p></div><div class="sect2" id="XAGGR-POLYMORPHIC-AGGREGATES"><div class="titlepage"><div><div><h3 class="title">38.12.2. Agrégats polymorphiques et variadiques <a href="#XAGGR-POLYMORPHIC-AGGREGATES" class="id_link">#</a></h3></div></div></div><a id="id-1.8.3.15.13.2" class="indexterm"></a><a id="id-1.8.3.15.13.3" class="indexterm"></a><p>
+  </p></div>
+
+### 38\.12\.2\. Agrégats polymorphiques et variadiques { id="XAGGR-POLYMORPHIC-AGGREGATES" }
+
+<div class="pgContent"><a id="id-1.8.3.15.13.2" class="indexterm"></a><a id="id-1.8.3.15.13.3" class="indexterm"></a><p>
    Les fonctions d'agrégat peuvent utiliser des fonctions d'état transitionnelles
    ou des fonctions finales polymorphes. De cette façon, les mêmes fonctions
    peuvent être utilisées pour de multiples agrégats. Voir la <a class="xref" href="extend-type-system.html#EXTEND-TYPES-POLYMORPHIC" title="38.2.5. Types et fonctions polymorphes">Section 38.2.5</a> pour une explication des fonctions polymorphes.
@@ -327,7 +342,11 @@ SELECT myaggregate(a, b, c ORDER BY a) FROM ...
     Pour la même raison, il est conseillé d'y réfléchir à deux fois avant de créer
     des fonctions d'agrégat avec les mêmes noms et différents nombres d'arguments
     standards.
-   </p></div></div><div class="sect2" id="XAGGR-ORDERED-SET-AGGREGATES"><div class="titlepage"><div><div><h3 class="title">38.12.3. Agrégats d'ensemble trié <a href="#XAGGR-ORDERED-SET-AGGREGATES" class="id_link">#</a></h3></div></div></div><a id="id-1.8.3.15.14.2" class="indexterm"></a><p>
+   </p></div></div>
+
+### 38\.12\.3\. Agrégats d'ensemble trié { id="XAGGR-ORDERED-SET-AGGREGATES" }
+
+<div class="pgContent"><a id="id-1.8.3.15.14.2" class="indexterm"></a><p>
    Les agrégats que nous avons décrit jusqu'à maintenant sont des agrégats
    <span class="quote">« <span class="quote">normaux</span> »</span>. <span class="productname">PostgreSQL</span> accepte aussi
    les <em class="firstterm">agrégats d'ensemble trié</em>, qui diffèrent des
@@ -413,7 +432,11 @@ SELECT percentile_disc(0.5) WITHIN GROUP (ORDER BY revenu) FROM menages;
    Actuellement, les agrégats d'ensemble trié ne peuvent pas être utilisé comme
    fonctions de fenêtrage, et du coup, il n'est pas nécessaire qu'ils supportent
    le mode d'agrégat en déplacement.
-  </p></div><div class="sect2" id="XAGGR-PARTIAL-AGGREGATES"><div class="titlepage"><div><div><h3 class="title">38.12.4. Agrégation partielle <a href="#XAGGR-PARTIAL-AGGREGATES" class="id_link">#</a></h3></div></div></div><a id="id-1.8.3.15.15.2" class="indexterm"></a><p>
+  </p></div>
+
+### 38\.12\.4\. Agrégation partielle { id="XAGGR-PARTIAL-AGGREGATES" }
+
+<div class="pgContent"><a id="id-1.8.3.15.15.2" class="indexterm"></a><p>
    En option, une fonction d'agrégat peut supporter une <em class="firstterm">agrégation
     partielle</em>. L'idée d'agrégation partielle est d'exécuter la
    fonction de transition d'état de l'agrégat sur différents sous-ensembles
@@ -491,7 +514,11 @@ SELECT percentile_disc(0.5) WITHIN GROUP (ORDER BY revenu) FROM menages;
    parallèle, l'agrégat lui-même doit être marqué <code class="literal">PARALLEL
     SAFE</code>. Les marques de parallélisation sur les fonctions de support
    ne sont pas consultées.
-  </p></div><div class="sect2" id="XAGGR-SUPPORT-FUNCTIONS"><div class="titlepage"><div><div><h3 class="title">38.12.5. Fonctions de support pour les agrégats <a href="#XAGGR-SUPPORT-FUNCTIONS" class="id_link">#</a></h3></div></div></div><a id="id-1.8.3.15.16.2" class="indexterm"></a><p>
+  </p></div>
+
+### 38\.12\.5\. Fonctions de support pour les agrégats { id="XAGGR-SUPPORT-FUNCTIONS" }
+
+<div class="pgContent"><a id="id-1.8.3.15.16.2" class="indexterm"></a><p>
    Une fonction écrite en C peut détecter si elle est appelée en tant que
    fonction de support d'un agrégat en
    appelant <code class="function">AggCheckCallContext</code>, par exemple :
@@ -531,4 +558,4 @@ SELECT percentile_disc(0.5) WITHIN GROUP (ORDER BY revenu) FROM menages;
    l'ordre de tri qu'elles sont supposées implémenter. Des exemples sont
    disponibles dans le fichier <code class="filename">orderedsetaggs.c</code> du code
    source de <span class="productname">PostgreSQL</span>.
-  </p></div></div></div></body></html>
+  </p></div>

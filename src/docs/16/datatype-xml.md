@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>8.13. Type XML</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="datatype-uuid.html" title="8.12. Type UUID" /><link rel="next" href="datatype-json.html" title="8.14. Types JSON" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="datatype.html">Types de données</a></span> » <span class="breadcrumb-node">Type <acronym class="acronym">XML</acronym></span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="datatype-uuid.html" title="8.12. Type UUID">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="datatype.html" title="Chapitre 8. Types de données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="datatype-json.html" title="8.14. Types JSON">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">8.12. Type <acronym class="acronym">UUID</acronym> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 8.14. Types <acronym class="acronym">JSON</acronym></td></tr></table></div><div class="sect1" id="DATATYPE-XML"><div class="titlepage"><div><div><h2 class="title" style="clear: both">8.13. Type <acronym class="acronym">XML</acronym> <a href="#DATATYPE-XML" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="datatype-xml.html#DATATYPE-XML-CREATING">8.13.1. Créer des valeurs XML</a></span></dt><dt><span class="sect2"><a href="datatype-xml.html#DATATYPE-XML-ENCODING-HANDLING">8.13.2. Gestion de l'encodage</a></span></dt><dt><span class="sect2"><a href="datatype-xml.html#DATATYPE-XML-ACCESSING-XML-VALUES">8.13.3. Accéder aux valeurs XML</a></span></dt></dl></div><a id="id-1.5.7.21.2" class="indexterm"></a><p>
+---
+title: "8.13. Type XML"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="datatype.html">Types de données</a></span> » <span class="breadcrumb-node">Type <acronym class="acronym">XML</acronym></span><div class="supported-versions">Supported Versions: <a href="../18/datatype-xml.html">18</a> / <a href="../17/datatype-xml.html">17</a> / <strong>16</strong> / <a href="../15/datatype-xml.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="datatype-uuid.html" title="8.12. Type UUID">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="datatype.html" title="Chapitre 8. Types de données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="datatype-json.html" title="8.14. Types JSON">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">8.12. Type <acronym class="acronym">UUID</acronym> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 8.14. Types <acronym class="acronym">JSON</acronym></td></tr></table></div></div>
+
+## 8\.13\. Type <acronym class="acronym">XML</acronym> { id="DATATYPE-XML" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="datatype-xml.html#DATATYPE-XML-CREATING">8.13.1. Créer des valeurs XML</a></span></dt><dt><span class="sect2"><a href="datatype-xml.html#DATATYPE-XML-ENCODING-HANDLING">8.13.2. Gestion de l'encodage</a></span></dt><dt><span class="sect2"><a href="datatype-xml.html#DATATYPE-XML-ACCESSING-XML-VALUES">8.13.3. Accéder aux valeurs XML</a></span></dt></dl></div><a id="id-1.5.7.21.2" class="indexterm"></a><p>
       Le type de données <code class="type">xml</code> est utilisé pour stocker des données
       au format XML. Son avantage sur un champ de type <code class="type">text</code> est
       qu'il vérifie que les valeurs sont bien formées. De plus, il existe de
@@ -20,7 +27,11 @@
      </p><p>
       Les limites et notes de compatibilité pour le type de données
       <code class="type">xml</code> sont disponibles dans <a class="xref" href="xml-limits-conformance.html" title="D.3. Limitations XML et conformité à SQL/XML">Section D.3</a>.
-     </p><div class="sect2" id="DATATYPE-XML-CREATING"><div class="titlepage"><div><div><h3 class="title">8.13.1. Créer des valeurs XML <a href="#DATATYPE-XML-CREATING" class="id_link">#</a></h3></div></div></div><p>
+     </p></div>
+
+### 8\.13\.1\. Créer des valeurs XML { id="DATATYPE-XML-CREATING" }
+
+<div class="pgContent"><p>
        Pour produire une valeur de type <code class="type">xml</code> à partir d'une donnée de
        type caractère, utilisez la fonction <code class="function">xmlparse</code> :
        <a id="id-1.5.7.21.6.2.3" class="indexterm"></a>
@@ -82,7 +93,11 @@ SET xmloption TO { DOCUMENT | CONTENT };
        </pre><p>
        La valeur par défaut est <code class="literal">CONTENT</code>, donc toutes les formes
        de données XML sont autorisées.
-      </p></div><div class="sect2" id="DATATYPE-XML-ENCODING-HANDLING"><div class="titlepage"><div><div><h3 class="title">8.13.2. Gestion de l'encodage <a href="#DATATYPE-XML-ENCODING-HANDLING" class="id_link">#</a></h3></div></div></div><p>
+      </p></div>
+
+### 8\.13\.2\. Gestion de l'encodage { id="DATATYPE-XML-ENCODING-HANDLING" }
+
+<div class="pgContent"><p>
        Une grande attention doit prévaloir lors de la gestion de plusieurs
        encodages sur le client, le serveur ou dans les données XML qui
        passent entre eux. Lors de l'utilisation du mode texte pour passer
@@ -128,7 +143,11 @@ SET xmloption TO { DOCUMENT | CONTENT };
         sur des données non ASCII quand l'encodage du serveur n'est pas UTF-8. C'est
         un problème connu pour <code class="function">xmltable()</code> et
         <code class="function">xpath()</code> en particulier.
-       </p></div></div><div class="sect2" id="DATATYPE-XML-ACCESSING-XML-VALUES"><div class="titlepage"><div><div><h3 class="title">8.13.3. Accéder aux valeurs XML <a href="#DATATYPE-XML-ACCESSING-XML-VALUES" class="id_link">#</a></h3></div></div></div><p>
+       </p></div></div>
+
+### 8\.13\.3\. Accéder aux valeurs XML { id="DATATYPE-XML-ACCESSING-XML-VALUES" }
+
+<div class="pgContent"><p>
        Le type de données <code class="type">xml</code> est inhabituel dans le sens où il ne
        dispose pas d'opérateurs de comparaison. Ceci est dû au fait qu'il n'existe
        pas d'algorithme de comparaison bien défini et utile pour des données XML.
@@ -151,4 +170,4 @@ SET xmloption TO { DOCUMENT | CONTENT };
        La fonctionnalité de recherche plein texte peut aussi être utilisée pour
        accélérer les recherches dans des données XML. Le support du prétraitement
        nécessaire n'est cependant pas disponible dans la distribution PostgreSQL.
-      </p></div></div></div></body></html>
+      </p></div>

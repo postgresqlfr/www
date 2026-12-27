@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>61.1. Créer des parcours de chemin personnalisés</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="custom-scan.html" title="Chapitre 61. Écrire un module de parcours personnalisé" /><link rel="next" href="custom-scan-plan.html" title="61.2. Créer des parcours de plans personnalisés" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="custom-scan.html">Écrire un module de parcours personnalisé</a></span> » <span class="breadcrumb-node">Créer des parcours de chemin personnalisés</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="custom-scan.html" title="Chapitre 61. Écrire un module de parcours personnalisé">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="custom-scan.html" title="Chapitre 61. Écrire un module de parcours personnalisé">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="custom-scan-plan.html" title="61.2. Créer des parcours de plans personnalisés">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 61. Écrire un module de parcours personnalisé </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 61.2. Créer des parcours de plans personnalisés</td></tr></table></div><div class="sect1" id="CUSTOM-SCAN-PATH"><div class="titlepage"><div><div><h2 class="title" style="clear: both">61.1. Créer des parcours de chemin personnalisés <a href="#CUSTOM-SCAN-PATH" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="custom-scan-path.html#CUSTOM-SCAN-PATH-CALLBACKS">61.1.1. Fonctions callbacks d'un parcours de chemin personnalisé</a></span></dt></dl></div><p>
+---
+title: "61.1. Créer des parcours de chemin personnalisés"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="custom-scan.html">Écrire un module de parcours personnalisé</a></span> » <span class="breadcrumb-node">Créer des parcours de chemin personnalisés</span><div class="supported-versions">Supported Versions: <a href="../18/custom-scan-path.html">18</a> / <a href="../17/custom-scan-path.html">17</a> / <strong>16</strong> / <a href="../15/custom-scan-path.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="custom-scan.html" title="Chapitre 61. Écrire un module de parcours personnalisé">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="custom-scan.html" title="Chapitre 61. Écrire un module de parcours personnalisé">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="custom-scan-plan.html" title="61.2. Créer des parcours de plans personnalisés">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 61. Écrire un module de parcours personnalisé </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 61.2. Créer des parcours de plans personnalisés</td></tr></table></div></div>
+
+## 61\.1\. Créer des parcours de chemin personnalisés { id="CUSTOM-SCAN-PATH" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="custom-scan-path.html#CUSTOM-SCAN-PATH-CALLBACKS">61.1.1. Fonctions callbacks d'un parcours de chemin personnalisé</a></span></dt></dl></div><p>
    Un module de parcours personnalisé ajoutera habituellement des chemins pour
    une relation de base en mettant en place le hook suivant, qui est appelé
    après que le code de base ait généré tous les chemins d'accès possibles
@@ -83,7 +90,11 @@ extern PGDLLIMPORT set_join_pathlist_hook_type set_join_pathlist_hook;
    relation de jointure, avec différentes combinaisons de relations
    internes ou externes ; la fonction a la charge de minimiser la
    duplication des travaux.
-  </p><div class="sect2" id="CUSTOM-SCAN-PATH-CALLBACKS"><div class="titlepage"><div><div><h3 class="title">61.1.1. Fonctions callbacks d'un parcours de chemin personnalisé <a href="#CUSTOM-SCAN-PATH-CALLBACKS" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 61\.1\.1\. Fonctions callbacks d'un parcours de chemin personnalisé { id="CUSTOM-SCAN-PATH-CALLBACKS" }
+
+<div class="pgContent"><p>
     </p><pre class="programlisting">
 Plan *(*PlanCustomPath) (PlannerInfo *root,
                          RelOptInfo *rel,
@@ -111,4 +122,4 @@ List *(*ReparameterizeCustomPathByChild) (PlannerInfo *root,
     utiliser <code class="literal">reparameterize_path_by_child</code>,
     <code class="literal">adjust_appendrel_attrs</code> ou
     <code class="literal">adjust_appendrel_attrs_multilevel</code> comme requis.
-   </p></div></div></div></body></html>
+   </p></div>

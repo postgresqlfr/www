@@ -1,8 +1,14 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>F.17. fuzzystrmatch -- déterminer les similarités et les distances sur des chaînes de caractères</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="file-fdw.html" title="F.16. file_fdw -- accéder aux fichiers de données sur le système de fichiers du serveur" /><link rel="next" href="hstore.html" title="F.18. hstore -- type de données clé/valeur hstore" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">fuzzystrmatch  --  déterminer les similarités et les distances
- sur des chaînes de caractères</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="file-fdw.html" title="F.16. file_fdw  --  accéder aux fichiers de données sur le système de&#10;  fichiers du serveur">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="hstore.html" title="F.18. hstore  --  type de données clé/valeur hstore">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.16. file_fdw  --  accéder aux fichiers de données sur le système de
-  fichiers du serveur </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.18. hstore  --  type de données clé/valeur hstore</td></tr></table></div><div class="sect1" id="FUZZYSTRMATCH"><div class="titlepage"><div><div><h2 class="title" style="clear: both">F.17. fuzzystrmatch  --  déterminer les similarités et les distances
- sur des chaînes de caractères <a href="#FUZZYSTRMATCH" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="fuzzystrmatch.html#FUZZYSTRMATCH-SOUNDEX">F.17.1. Soundex</a></span></dt><dt><span class="sect2"><a href="fuzzystrmatch.html#FUZZYSTRMATCH-DAITCH-MOKOTOFF">F.17.2. Daitch-Mokotoff Soundex</a></span></dt><dt><span class="sect2"><a href="fuzzystrmatch.html#FUZZYSTRMATCH-LEVENSHTEIN">F.17.3. Levenshtein</a></span></dt><dt><span class="sect2"><a href="fuzzystrmatch.html#FUZZYSTRMATCH-METAPHONE">F.17.4. Metaphone</a></span></dt><dt><span class="sect2"><a href="fuzzystrmatch.html#FUZZYSTRMATCH-DOUBLE-METAPHONE">F.17.5. Double Metaphone</a></span></dt></dl></div><a id="id-1.11.7.28.2" class="indexterm"></a><p>
+---
+title: "F.17. fuzzystrmatch -- déterminer les similarités et les distances sur des chaînes de caractères"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">fuzzystrmatch  --  déterminer les similarités et les distances
+ sur des chaînes de caractères</span><div class="supported-versions">Supported Versions: <a href="../18/fuzzystrmatch.html">18</a> / <a href="../17/fuzzystrmatch.html">17</a> / <strong>16</strong> / <a href="../15/fuzzystrmatch.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="file-fdw.html" title="F.16. file_fdw  --  accéder aux fichiers de données sur le système de&#10;  fichiers du serveur">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="hstore.html" title="F.18. hstore  --  type de données clé/valeur hstore">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.16. file_fdw  --  accéder aux fichiers de données sur le système de
+  fichiers du serveur </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.18. hstore  --  type de données clé/valeur hstore</td></tr></table></div></div>
+
+## F\.17\. fuzzystrmatch \-\- déterminer les similarités et les distances sur des chaînes de caractères { id="FUZZYSTRMATCH" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="fuzzystrmatch.html#FUZZYSTRMATCH-SOUNDEX">F.17.1. Soundex</a></span></dt><dt><span class="sect2"><a href="fuzzystrmatch.html#FUZZYSTRMATCH-DAITCH-MOKOTOFF">F.17.2. Daitch-Mokotoff Soundex</a></span></dt><dt><span class="sect2"><a href="fuzzystrmatch.html#FUZZYSTRMATCH-LEVENSHTEIN">F.17.3. Levenshtein</a></span></dt><dt><span class="sect2"><a href="fuzzystrmatch.html#FUZZYSTRMATCH-METAPHONE">F.17.4. Metaphone</a></span></dt><dt><span class="sect2"><a href="fuzzystrmatch.html#FUZZYSTRMATCH-DOUBLE-METAPHONE">F.17.5. Double Metaphone</a></span></dt></dl></div><a id="id-1.11.7.28.2" class="indexterm"></a><p>
   Le module <code class="filename">fuzzystrmatch</code> fournit diverses fonctions qui
   permettent de déterminer les similarités et la distance entre des chaînes.
  </p><div class="caution"><h3 class="title">Attention</h3><p>
@@ -17,7 +23,11 @@
   peut être installé par des utilisateurs simples (sans attribut
   <code class="literal">SUPERUSER</code>) et qui ont l'attribut <code class="literal">CREATE</code>
   sur la base de données courante.
- </p><div class="sect2" id="FUZZYSTRMATCH-SOUNDEX"><div class="titlepage"><div><div><h3 class="title">F.17.1. Soundex <a href="#FUZZYSTRMATCH-SOUNDEX" class="id_link">#</a></h3></div></div></div><p>
+ </p></div>
+
+### F\.17\.1\. Soundex { id="FUZZYSTRMATCH-SOUNDEX" }
+
+<div class="pgContent"><p>
    Le système Soundex est une méthode qui permet d'associer des noms (ou des
    mots) dont la prononciation est proche en les convertissant dans le même
    code. Elle a été utilisée à l'origine par le « United States
@@ -56,7 +66,11 @@ INSERT INTO s VALUES ('jack');
 SELECT * FROM s WHERE soundex(nm) = soundex('john');
 
 SELECT * FROM s WHERE difference(s.nm, 'john') &gt; 2;
-  </pre></div><div class="sect2" id="FUZZYSTRMATCH-DAITCH-MOKOTOFF"><div class="titlepage"><div><div><h3 class="title">F.17.2. Daitch-Mokotoff Soundex <a href="#FUZZYSTRMATCH-DAITCH-MOKOTOFF" class="id_link">#</a></h3></div></div></div><p>
+  </pre></div>
+
+### F\.17\.2\. Daitch\-Mokotoff Soundex { id="FUZZYSTRMATCH-DAITCH-MOKOTOFF" }
+
+<div class="pgContent"><p>
    Tout comme le système original Soundex, Daitch-Mokotoff Soundex fait
    correspondre des noms se ressemblant en les convertissant vers le même
    code. Néanmoins, Daitch-Mokotoff Soundex est significativement plus utile
@@ -168,7 +182,11 @@ SELECT * FROM s WHERE soundex_tsvector(nm) @@ soundex_tsquery('Jameson John');
    à la place d'un index sur une expression. Une colonne stockée automatiquement
    générée peut être utilisée pour cela ; voir
    <a class="xref" href="ddl-generated-columns.html" title="5.3. Colonnes générées">Section 5.3</a>.
-  </p></div><div class="sect2" id="FUZZYSTRMATCH-LEVENSHTEIN"><div class="titlepage"><div><div><h3 class="title">F.17.3. Levenshtein <a href="#FUZZYSTRMATCH-LEVENSHTEIN" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### F\.17\.3\. Levenshtein { id="FUZZYSTRMATCH-LEVENSHTEIN" }
+
+<div class="pgContent"><p>
    Cette fonction calcule la distance de Levenshtein entre deux chaînes :
   </p><a id="id-1.11.7.28.8.3" class="indexterm"></a><a id="id-1.11.7.28.8.4" class="indexterm"></a><pre class="synopsis">
 levenshtein(source text, target text, ins_cost int, del_cost int, sub_cost int) returns int
@@ -216,7 +234,11 @@ test=# SELECT levenshtein_less_equal('extensive', 'exhaustive',4);
 ------------------------
                       4
 (1 row)
-  </pre></div><div class="sect2" id="FUZZYSTRMATCH-METAPHONE"><div class="titlepage"><div><div><h3 class="title">F.17.4. Metaphone <a href="#FUZZYSTRMATCH-METAPHONE" class="id_link">#</a></h3></div></div></div><p>
+  </pre></div>
+
+### F\.17\.4\. Metaphone { id="FUZZYSTRMATCH-METAPHONE" }
+
+<div class="pgContent"><p>
    Metaphone, comme Soundex, construit un code
    représentatif de la chaîne en entrée. Deux chaînes sont considérées
    similaires si elles ont le même code.
@@ -235,7 +257,11 @@ test=# SELECT metaphone('GUMBO', 4);
 -----------
  KM
 (1 row)
-  </pre></div><div class="sect2" id="FUZZYSTRMATCH-DOUBLE-METAPHONE"><div class="titlepage"><div><div><h3 class="title">F.17.5. Double Metaphone <a href="#FUZZYSTRMATCH-DOUBLE-METAPHONE" class="id_link">#</a></h3></div></div></div><p>
+  </pre></div>
+
+### F\.17\.5\. Double Metaphone { id="FUZZYSTRMATCH-DOUBLE-METAPHONE" }
+
+<div class="pgContent"><p>
    Le système <span class="quote">« <span class="quote">Double Metaphone</span> »</span> calcule deux chaînes
    <span class="quote">« <span class="quote">qui se ressemblent</span> »</span> pour une chaîne en entrée  --  une <span class="quote">« <span class="quote">primaire</span> »</span>
    et une <span class="quote">« <span class="quote">alternative</span> »</span>. Dans la plupart des cas, elles sont
@@ -255,4 +281,4 @@ test=# select dmetaphone('gumbo');
 ------------
  KMP
 (1 row)
-  </pre></div></div></div></body></html>
+  </pre></div>

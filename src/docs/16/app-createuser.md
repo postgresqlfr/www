@@ -1,6 +1,21 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>createuser</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="app-createdb.html" title="createdb" /><link rel="next" href="app-dropdb.html" title="dropdb" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="reference-client.html">Applications client de PostgreSQL</a></span> » <span class="breadcrumb-node"><span class="application">createuser</span></span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="app-createdb.html" title="createdb">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="reference-client.html" title="Applications client de PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="app-dropdb.html" title="dropdb">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top"><span class="application">createdb</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> <span class="application">dropdb</span></td></tr></table></div><div class="refentry" id="APP-CREATEUSER"><div class="titlepage"></div><a id="id-1.9.4.5.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle"><span class="application">createuser</span></span></h2><p>createuser — Définir un nouveau compte utilisateur
-   <span class="productname">PostgreSQL</span></p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p id="id-1.9.4.5.4.1"><code class="command">createuser</code> [<em class="replaceable"><code>option_connexion</code></em>...] [<em class="replaceable"><code>option</code></em>...] [<em class="replaceable"><code>nom_utilisateur</code></em>]</p></div></div><div class="refsect1" id="id-1.9.4.5.5"><h2>Description</h2><p>
+---
+title: "createuser"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="reference-client.html">Applications client de PostgreSQL</a></span> » <span class="breadcrumb-node"><span class="application">createuser</span></span><div class="supported-versions">Supported Versions: <a href="../18/app-createuser.html">18</a> / <a href="../17/app-createuser.html">17</a> / <strong>16</strong> / <a href="../15/app-createuser.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="app-createdb.html" title="createdb">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="reference-client.html" title="Applications client de PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="app-dropdb.html" title="dropdb">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top"><span class="application">createdb</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> <span class="application">dropdb</span></td></tr></table></div><a id="APP-CREATEUSER"></a><div class="titlepage"></div><a id="id-1.9.4.5.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle"><span class="application">createuser</span></span>
+
+<div class="pgContent"><p>createuser — Définir un nouveau compte utilisateur
+   <span class="productname">PostgreSQL</span></p></div>
+
+## Synopsis
+
+<div class="pgContent"><div class="cmdsynopsis"><p id="id-1.9.4.5.4.1"><code class="command">createuser</code> [<em class="replaceable"><code>option_connexion</code></em>...] [<em class="replaceable"><code>option</code></em>...] [<em class="replaceable"><code>nom_utilisateur</code></em>]</p></div></div>
+
+## Description { id="id-1.9.4.5.5" }
+
+<div class="pgContent"><p>
    <span class="application">createuser</span> crée un nouvel utilisateur
    <span class="productname">PostgreSQL</span> (ou, plus précisément, un rôle).
    Seuls les superutilisateurs et les utilisateurs disposant du droit
@@ -23,7 +38,11 @@
    ROLE</code></a>. Il n'y a pas de
    différence réelle entre la création d'utilisateurs par cet outil ou au
    travers d'autres méthodes d'accès au serveur.
-  </p></div><div class="refsect1" id="id-1.9.4.5.6"><h2>Options</h2><p>
+  </p></div>
+
+## Options { id="id-1.9.4.5.6" }
+
+<div class="pgContent"><p>
    <span class="application">createuser</span> accepte les arguments suivant en
    ligne de commande 
 
@@ -152,7 +171,11 @@
        certains cas, il est préférable d'ajouter l'option <code class="option">-W</code>
        pour éviter la tentative de connexion.
       </p></dd></dl></div><p>
-  </p></div><div class="refsect1" id="id-1.9.4.5.7"><h2>Environnement</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="envar">PGHOST</code><br /></span><span class="term"><code class="envar">PGPORT</code><br /></span><span class="term"><code class="envar">PGUSER</code></span></dt><dd><p>
+  </p></div>
+
+## Environnement { id="id-1.9.4.5.7" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="envar">PGHOST</code><br /></span><span class="term"><code class="envar">PGPORT</code><br /></span><span class="term"><code class="envar">PGUSER</code></span></dt><dd><p>
       Paramètres de connexion par défaut
      </p></dd><dt><span class="term"><code class="envar">PG_COLOR</code></span></dt><dd><p>
       Indique s'il faut utiliser la couleur dans les messages de diagnostic.
@@ -163,7 +186,11 @@
    <span class="productname">PostgreSQL</span>, utilise aussi les variables
    d'environnement supportées par la bibliothèque
    <span class="application">libpq</span> (voir <a class="xref" href="libpq-envars.html" title="34.15. Variables d'environnement">Section 34.15</a>).
-  </p></div><div class="refsect1" id="id-1.9.4.5.8"><h2>Diagnostics</h2><p>
+  </p></div>
+
+## Diagnostics { id="id-1.9.4.5.8" }
+
+<div class="pgContent"><p>
    En cas de problèmes, on peut consulter <a class="xref" href="sql-createrole.html" title="CREATE ROLE"><span class="refentrytitle">CREATE ROLE</span></a> et
    <a class="xref" href="app-psql.html" title="psql"><span class="refentrytitle" id="APP-PSQL-TITLE"><span class="application">psql</span></span></a> qui fournissent des informations sur les
    problèmes potentiels et les messages d'erreur. Le serveur de la base de
@@ -171,7 +198,11 @@
    paramétrage de connexion par défaut et toute variable d'environnement
    utilisée par le client de la bibliothèque <span class="application">libpq</span>
    s'applique.
-  </p></div><div class="refsect1" id="id-1.9.4.5.9"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="id-1.9.4.5.9" }
+
+<div class="pgContent"><p>
    Créer un utilisateur <code class="literal">joe</code> sur le serveur de bases de
    données par défaut :
    </p><pre class="screen"><code class="prompt">$ </code><strong class="userinput"><code>createuser joe</code></strong>
@@ -203,4 +234,8 @@
    Dans l'exemple ci-dessus, le nouveau mot de passe n'est pas affiché
    lorsqu'il est saisi. Il ne l'est ici que pour plus de clareté. Comme vous
    le voyez, le mot de passe est chiffré avant d'être envoyé au client.
-  </p></div><div class="refsect1" id="id-1.9.4.5.10"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="app-dropuser.html" title="dropuser"><span class="refentrytitle"><span class="application">dropuser</span></span></a>, <a class="xref" href="sql-createrole.html" title="CREATE ROLE"><span class="refentrytitle">CREATE ROLE</span></a>, <a class="xref" href="runtime-config-client.html#GUC-CREATEROLE-SELF-GRANT">createrole_self_grant</a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.4.5.10" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="app-dropuser.html" title="dropuser"><span class="refentrytitle"><span class="application">dropuser</span></span></a>, <a class="xref" href="sql-createrole.html" title="CREATE ROLE"><span class="refentrytitle">CREATE ROLE</span></a>, <a class="xref" href="runtime-config-client.html#GUC-CREATEROLE-SELF-GRANT">createrole_self_grant</a></span></div>

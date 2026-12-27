@@ -1,6 +1,13 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>F.18. hstore -- type de données clé/valeur hstore</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="fuzzystrmatch.html" title="F.17. fuzzystrmatch -- déterminer les similarités et les distances sur des chaînes de caractères" /><link rel="next" href="intagg.html" title="F.19. intagg -- agrégateur et énumérateur d'entiers" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">hstore  --  type de données clé/valeur hstore</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="fuzzystrmatch.html" title="F.17. fuzzystrmatch  --  déterminer les similarités et les distances&#10; sur des chaînes de caractères">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="intagg.html" title="F.19. intagg  --  agrégateur et énumérateur d'entiers">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.17. fuzzystrmatch  --  déterminer les similarités et les distances
- sur des chaînes de caractères </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.19. intagg  --  agrégateur et énumérateur d'entiers</td></tr></table></div><div class="sect1" id="HSTORE"><div class="titlepage"><div><div><h2 class="title" style="clear: both">F.18. hstore  --  type de données clé/valeur hstore <a href="#HSTORE" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="hstore.html#HSTORE-EXTERNAL-REP">F.18.1. Représentation externe de <code class="type">hstore</code></a></span></dt><dt><span class="sect2"><a href="hstore.html#HSTORE-OPS-FUNCS">F.18.2. Opérateurs et fonctions <code class="type">hstore</code></a></span></dt><dt><span class="sect2"><a href="hstore.html#HSTORE-INDEXES">F.18.3. Index</a></span></dt><dt><span class="sect2"><a href="hstore.html#HSTORE-EXAMPLES">F.18.4. Exemples</a></span></dt><dt><span class="sect2"><a href="hstore.html#HSTORE-STATISTICS">F.18.5. Statistiques</a></span></dt><dt><span class="sect2"><a href="hstore.html#HSTORE-COMPATIBILITY">F.18.6. Compatibilité</a></span></dt><dt><span class="sect2"><a href="hstore.html#HSTORE-TRANSFORMS">F.18.7. Transformations</a></span></dt><dt><span class="sect2"><a href="hstore.html#HSTORE-AUTHORS">F.18.8. Auteurs</a></span></dt></dl></div><a id="id-1.11.7.29.2" class="indexterm"></a><p>
+---
+title: "F.18. hstore -- type de données clé/valeur hstore"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">hstore  --  type de données clé/valeur hstore</span><div class="supported-versions">Supported Versions: <a href="../18/hstore.html">18</a> / <a href="../17/hstore.html">17</a> / <strong>16</strong> / <a href="../15/hstore.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="fuzzystrmatch.html" title="F.17. fuzzystrmatch  --  déterminer les similarités et les distances&#10; sur des chaînes de caractères">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="intagg.html" title="F.19. intagg  --  agrégateur et énumérateur d'entiers">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.17. fuzzystrmatch  --  déterminer les similarités et les distances
+ sur des chaînes de caractères </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.19. intagg  --  agrégateur et énumérateur d'entiers</td></tr></table></div></div>
+
+## F\.18\. hstore \-\- type de données clé/valeur hstore { id="HSTORE" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="hstore.html#HSTORE-EXTERNAL-REP">F.18.1. Représentation externe de <code class="type">hstore</code></a></span></dt><dt><span class="sect2"><a href="hstore.html#HSTORE-OPS-FUNCS">F.18.2. Opérateurs et fonctions <code class="type">hstore</code></a></span></dt><dt><span class="sect2"><a href="hstore.html#HSTORE-INDEXES">F.18.3. Index</a></span></dt><dt><span class="sect2"><a href="hstore.html#HSTORE-EXAMPLES">F.18.4. Exemples</a></span></dt><dt><span class="sect2"><a href="hstore.html#HSTORE-STATISTICS">F.18.5. Statistiques</a></span></dt><dt><span class="sect2"><a href="hstore.html#HSTORE-COMPATIBILITY">F.18.6. Compatibilité</a></span></dt><dt><span class="sect2"><a href="hstore.html#HSTORE-TRANSFORMS">F.18.7. Transformations</a></span></dt><dt><span class="sect2"><a href="hstore.html#HSTORE-AUTHORS">F.18.8. Auteurs</a></span></dt></dl></div><a id="id-1.11.7.29.2" class="indexterm"></a><p>
   Ce module code le type de données <code class="type">hstore</code>, qui permet de stocker
   des ensembles de paires clé/valeur dans une simple valeur
   <span class="productname">PostgreSQL</span>. Ce peut être utile dans divers
@@ -11,7 +18,11 @@
   être installé par des utilisateurs simples (sans attribut
   <code class="literal">SUPERUSER</code>) ayant le droit <code class="literal">CREATE</code> sur la
   base de données courante.
- </p><div class="sect2" id="HSTORE-EXTERNAL-REP"><div class="titlepage"><div><div><h3 class="title">F.18.1. Représentation externe de <code class="type">hstore</code> <a href="#HSTORE-EXTERNAL-REP" class="id_link">#</a></h3></div></div></div><p>
+ </p></div>
+
+### F\.18\.1\. Représentation externe de <code class="type">hstore</code> { id="HSTORE-EXTERNAL-REP" }
+
+<div class="pgContent"><p>
    La représentation textuelle d'une valeur <code class="type">hstore</code>, utilisée en
    entrée et en sortie, inclut zéro ou plusieurs paires
    <em class="replaceable"><code>clé</code></em>
@@ -66,7 +77,11 @@ SELECT 'a=&gt;1,a=&gt;2'::hstore;
    </p></div><p>
    En sortie, mettez toujours des guillemets doubles autour des clés et valeurs,
    même quand cela n'est pas strictement nécessaire.
-  </p></div><div class="sect2" id="HSTORE-OPS-FUNCS"><div class="titlepage"><div><div><h3 class="title">F.18.2. Opérateurs et fonctions <code class="type">hstore</code> <a href="#HSTORE-OPS-FUNCS" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### F\.18\.2\. Opérateurs et fonctions <code class="type">hstore</code> { id="HSTORE-OPS-FUNCS" }
+
+<div class="pgContent"><p>
    Les opérateurs fournis par le module <code class="literal">hstore</code> sont
    montrés dans <a class="xref" href="hstore.html#HSTORE-OP-TABLE" title="Tableau F.7. Opérateurshstore">Tableau F.7</a> et les fonctions
    dans <a class="xref" href="hstore.html#HSTORE-FUNC-TABLE" title="Tableau F.8. hstore Functions">Tableau F.8</a>.
@@ -545,7 +560,11 @@ SELECT h FROM mytable;
    jour par indice échoue si l'indice est <code class="literal">NULL</code> ;
    sinon elle remplace la valeur pour cette clé, ajoutant une entrée au
    <code class="type">hstore</code> si la clé n'existe pas déjà.
-  </p></div><div class="sect2" id="HSTORE-INDEXES"><div class="titlepage"><div><div><h3 class="title">F.18.3. Index <a href="#HSTORE-INDEXES" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### F\.18\.3\. Index { id="HSTORE-INDEXES" }
+
+<div class="pgContent"><p>
    <code class="type">hstore</code> est supporté par les index GiST et GIN pour les
    opérateurs <code class="literal">@&gt;</code>, <code class="literal">?</code>,
    <code class="literal">?&amp;</code> et <code class="literal">?|</code>. Par exemple :
@@ -582,7 +601,11 @@ CREATE INDEX hidx ON testhstore USING GIST (h gist_hstore_ops(siglen=32));
 CREATE INDEX hidx ON testhstore USING BTREE (h);
 
 CREATE INDEX hidx ON testhstore USING HASH (h);
-  </pre></div><div class="sect2" id="HSTORE-EXAMPLES"><div class="titlepage"><div><div><h3 class="title">F.18.4. Exemples <a href="#HSTORE-EXAMPLES" class="id_link">#</a></h3></div></div></div><p>
+  </pre></div>
+
+### F\.18\.4\. Exemples { id="HSTORE-EXAMPLES" }
+
+<div class="pgContent"><p>
    Ajouter une clé, ou mettre à jour une clé existante avec une nouvelle
    valeur :
    </p><pre class="programlisting">
@@ -634,7 +657,11 @@ SELECT (r).* FROM (SELECT t #= '"col3"=&gt;"baz"' AS r FROM test t) s;
 ------+------+------
   123 | foo  | baz
 (1 row)
-  </pre></div><div class="sect2" id="HSTORE-STATISTICS"><div class="titlepage"><div><div><h3 class="title">F.18.5. Statistiques <a href="#HSTORE-STATISTICS" class="id_link">#</a></h3></div></div></div><p>
+  </pre></div>
+
+### F\.18\.5\. Statistiques { id="HSTORE-STATISTICS" }
+
+<div class="pgContent"><p>
    Le type <code class="type">hstore</code>, du fait de sa libéralité intrinsèque, peut
    contenir beaucoup de clés différentes. C'est à l'application de vérifier
    la validité des clés. Les exemples ci-dessous présentent plusieurs
@@ -666,7 +693,11 @@ SELECT key, count(*) FROM
  title     |   190
  org       |   189
 ...................
-  </pre></div><div class="sect2" id="HSTORE-COMPATIBILITY"><div class="titlepage"><div><div><h3 class="title">F.18.6. Compatibilité <a href="#HSTORE-COMPATIBILITY" class="id_link">#</a></h3></div></div></div><p>
+  </pre></div>
+
+### F\.18\.6\. Compatibilité { id="HSTORE-COMPATIBILITY" }
+
+<div class="pgContent"><p>
    À partir de PostgreSQL 9.0, <code class="type">hstore</code> utilise une représentation
    interne différente des anciennes versions. Cela ne présente aucun obstacle
    pour les mises à jour par sauvegarde/restauration car la représentation
@@ -690,7 +721,11 @@ ALTER TABLE nom_table ALTER col_hstore TYPE col_hstore USING hstorecol || '';
    <code class="literal">ACCESS EXCLUSIVE</code> sur
    la table, mais n'a pas pour résultat un gonflement de la table à cause
    d'anciennes versions des lignes.
-  </p></div><div class="sect2" id="HSTORE-TRANSFORMS"><div class="titlepage"><div><div><h3 class="title">F.18.7. Transformations <a href="#HSTORE-TRANSFORMS" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### F\.18\.7\. Transformations { id="HSTORE-TRANSFORMS" }
+
+<div class="pgContent"><p>
    Des extensions supplémentaires sont disponibles, qui implémentent des
    transformations pour le type <code class="type">hstore</code> pour les langages PL/Perl et
    PL/Python. Les extensions pour PL/Perl sont appelées
@@ -708,7 +743,11 @@ ALTER TABLE nom_table ALTER col_hstore TYPE col_hstore USING hstorecol || '';
     installées dans le même schéma que <code class="filename">hstore</code>. Sinon, il
     existe un risque de sécurité si le schéma d'une extension de
     transformation contient des objets définis par un utilisateur hostile.
-   </p></div></div><div class="sect2" id="HSTORE-AUTHORS"><div class="titlepage"><div><div><h3 class="title">F.18.8. Auteurs <a href="#HSTORE-AUTHORS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div></div>
+
+### F\.18\.8\. Auteurs { id="HSTORE-AUTHORS" }
+
+<div class="pgContent"><p>
    Oleg Bartunov <code class="email">&lt;<a class="email" href="mailto:oleg@sai.msu.su">oleg@sai.msu.su</a>&gt;</code>, Moscou, Université de Moscou,
    Russie
   </p><p>
@@ -717,4 +756,4 @@ ALTER TABLE nom_table ALTER col_hstore TYPE col_hstore USING hstorecol || '';
   </p><p>
    Améliorations supplémentaires par Andrew Gierth <code class="email">&lt;<a class="email" href="mailto:andrew@tao11.riddles.org.uk">andrew@tao11.riddles.org.uk</a>&gt;</code>,
    Royaume Uni
-  </p></div></div></div></body></html>
+  </p></div>

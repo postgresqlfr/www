@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>26.3. Archivage continu et récupération d'un instantané (PITR)</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="backup-file.html" title="26.2. Sauvegarde de niveau système de fichiers" /><link rel="next" href="high-availability.html" title="Chapitre 27. Haute disponibilité, répartition de charge et réplication" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="backup.html">Sauvegardes et restaurations</a></span> » <span class="breadcrumb-node">Archivage continu et récupération d'un instantané (PITR)</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="backup-file.html" title="26.2. Sauvegarde de niveau système de fichiers">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="backup.html" title="Chapitre 26. Sauvegardes et restaurations">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="high-availability.html" title="Chapitre 27. Haute disponibilité, répartition de charge et réplication">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">26.2. Sauvegarde de niveau système de fichiers </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Chapitre 27. Haute disponibilité, répartition de charge et réplication</td></tr></table></div><div class="sect1" id="CONTINUOUS-ARCHIVING"><div class="titlepage"><div><div><h2 class="title" style="clear: both">26.3. Archivage continu et récupération d'un instantané (PITR) <a href="#CONTINUOUS-ARCHIVING" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="continuous-archiving.html#BACKUP-ARCHIVING-WAL">26.3.1. Configurer l'archivage des journaux de transactions</a></span></dt><dt><span class="sect2"><a href="continuous-archiving.html#BACKUP-BASE-BACKUP">26.3.2. Réaliser une sauvegarde de base</a></span></dt><dt><span class="sect2"><a href="continuous-archiving.html#BACKUP-LOWLEVEL-BASE-BACKUP">26.3.3. Effectuer une sauvegarde de base avec l'API bas niveau</a></span></dt><dt><span class="sect2"><a href="continuous-archiving.html#BACKUP-PITR-RECOVERY">26.3.4. Restauration à partir d'un archivage continu</a></span></dt><dt><span class="sect2"><a href="continuous-archiving.html#BACKUP-TIMELINES">26.3.5. Lignes temporelles (<span class="foreignphrase"><em class="foreignphrase">Timelines</em></span>)</a></span></dt><dt><span class="sect2"><a href="continuous-archiving.html#BACKUP-TIPS">26.3.6. Conseils et exemples</a></span></dt><dt><span class="sect2"><a href="continuous-archiving.html#CONTINUOUS-ARCHIVING-CAVEATS">26.3.7. Restrictions</a></span></dt></dl></div><a id="id-1.6.13.7.2" class="indexterm"></a><a id="id-1.6.13.7.3" class="indexterm"></a><a id="id-1.6.13.7.4" class="indexterm"></a><p>
+---
+title: "26.3. Archivage continu et récupération d'un instantané (PITR)"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="backup.html">Sauvegardes et restaurations</a></span> » <span class="breadcrumb-node">Archivage continu et récupération d'un instantané (PITR)</span><div class="supported-versions">Supported Versions: <a href="../18/continuous-archiving.html">18</a> / <a href="../17/continuous-archiving.html">17</a> / <strong>16</strong> / <a href="../15/continuous-archiving.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="backup-file.html" title="26.2. Sauvegarde de niveau système de fichiers">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="backup.html" title="Chapitre 26. Sauvegardes et restaurations">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="high-availability.html" title="Chapitre 27. Haute disponibilité, répartition de charge et réplication">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">26.2. Sauvegarde de niveau système de fichiers </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Chapitre 27. Haute disponibilité, répartition de charge et réplication</td></tr></table></div></div>
+
+## 26\.3\. Archivage continu et récupération d'un instantané (PITR) { id="CONTINUOUS-ARCHIVING" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="continuous-archiving.html#BACKUP-ARCHIVING-WAL">26.3.1. Configurer l'archivage des journaux de transactions</a></span></dt><dt><span class="sect2"><a href="continuous-archiving.html#BACKUP-BASE-BACKUP">26.3.2. Réaliser une sauvegarde de base</a></span></dt><dt><span class="sect2"><a href="continuous-archiving.html#BACKUP-LOWLEVEL-BASE-BACKUP">26.3.3. Effectuer une sauvegarde de base avec l'API bas niveau</a></span></dt><dt><span class="sect2"><a href="continuous-archiving.html#BACKUP-PITR-RECOVERY">26.3.4. Restauration à partir d'un archivage continu</a></span></dt><dt><span class="sect2"><a href="continuous-archiving.html#BACKUP-TIMELINES">26.3.5. Lignes temporelles (<span class="foreignphrase"><em class="foreignphrase">Timelines</em></span>)</a></span></dt><dt><span class="sect2"><a href="continuous-archiving.html#BACKUP-TIPS">26.3.6. Conseils et exemples</a></span></dt><dt><span class="sect2"><a href="continuous-archiving.html#CONTINUOUS-ARCHIVING-CAVEATS">26.3.7. Restrictions</a></span></dt></dl></div><a id="id-1.6.13.7.2" class="indexterm"></a><a id="id-1.6.13.7.3" class="indexterm"></a><a id="id-1.6.13.7.4" class="indexterm"></a><p>
    <span class="productname">PostgreSQL</span> maintient en permanence des journaux
    de transactions(<em class="firstterm">Write Ahead Log</em> ou
    <acronym class="acronym">WAL</acronym>) dans le sous-répertoire
@@ -74,7 +81,11 @@
    journaux de transactions <span class="emphasis"><em>avant</em></span> d'effectuer la
    première sauvegarde de base. C'est pourquoi la suite du document commence
    par présenter les mécanismes d'archivage des journaux de transactions.
-  </p><div class="sect2" id="BACKUP-ARCHIVING-WAL"><div class="titlepage"><div><div><h3 class="title">26.3.1. Configurer l'archivage des journaux de transactions <a href="#BACKUP-ARCHIVING-WAL" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 26\.3\.1\. Configurer l'archivage des journaux de transactions { id="BACKUP-ARCHIVING-WAL" }
+
+<div class="pgContent"><p>
     Au sens abstrait, un système <span class="productname">PostgreSQL</span>
     fonctionnel produit une séquence infinie d'enregistrements de journaux de
     transactions. Le système divise physiquement cette séquence en
@@ -285,7 +296,11 @@
     dans <code class="varname">archive_command</code>.  Les journaux de transactions sont
     alors accumulés dans <code class="filename">pg_wal/</code> jusqu'au rétablissement
     d'un paramètre <code class="varname">archive_command</code> fonctionnel.
-   </p></div><div class="sect2" id="BACKUP-BASE-BACKUP"><div class="titlepage"><div><div><h3 class="title">26.3.2. Réaliser une sauvegarde de base <a href="#BACKUP-BASE-BACKUP" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 26\.3\.2\. Réaliser une sauvegarde de base { id="BACKUP-BASE-BACKUP" }
+
+<div class="pgContent"><p>
     La manière la plus simple pour effectuer une sauvegarde revient à utiliser
     l'outil <a class="xref" href="app-pgbasebackup.html" title="pg_basebackup"><span class="refentrytitle"><span class="application">pg_basebackup</span></span></a>. Il peut créer une sauvegarde
     de base sous la forme soit de fichiers standards, soit d'une archive tar.
@@ -333,7 +348,11 @@
     prendre en compte le temps de restauration (le système devra rejouer tous
     les fichiers segments WAL, cela prendra un certain temps si la sauvegarde
     de base est ancienne).
-   </p></div><div class="sect2" id="BACKUP-LOWLEVEL-BASE-BACKUP"><div class="titlepage"><div><div><h3 class="title">26.3.3. Effectuer une sauvegarde de base avec l'API bas niveau <a href="#BACKUP-LOWLEVEL-BASE-BACKUP" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 26\.3\.3\. Effectuer une sauvegarde de base avec l'API bas niveau { id="BACKUP-LOWLEVEL-BASE-BACKUP" }
+
+<div class="pgContent"><p>
     La procédure pour créer une sauvegarde de base en utilisant l'API bas
     niveau contient plus d'étapes que la méthode <a class="xref" href="app-pgbasebackup.html" title="pg_basebackup"><span class="refentrytitle"><span class="application">pg_basebackup</span></span></a> mais elle est relativement simple. Il est
     très important que ces étapes soient exécutées séquentiellement et de
@@ -443,7 +462,11 @@
         pourrait ne pas inclure tous les fichiers segments WAL, et serait
         donc incomplète et impossible à restaurer.
        </p></li></ol></div><p>
-    </p><div class="sect3" id="BACKUP-LOWLEVEL-BASE-BACKUP-DATA"><div class="titlepage"><div><div><h4 class="title">26.3.3.1. Sauvegarder le répertoire de données <a href="#BACKUP-LOWLEVEL-BASE-BACKUP-DATA" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 26\.3\.3\.1\. Sauvegarder le répertoire de données { id="BACKUP-LOWLEVEL-BASE-BACKUP-DATA" }
+
+<div class="pgContent"><p>
      Certains outils de sauvegarde de fichiers émettent des messages
      d'avertissement ou d'erreur si les fichiers qu'ils essaient de copier
      sont modifiés au cours de la copie. Cette situation, normale lors de la
@@ -541,7 +564,11 @@
      sauvegarde et déterminer jusqu'où remonter avec les fichiers segments
      WAL associés. Il est généralement préférable de suivre la procédure
      d'archivage continu décrite ci-dessus.
-    </p></div></div><div class="sect2" id="BACKUP-PITR-RECOVERY"><div class="titlepage"><div><div><h3 class="title">26.3.4. Restauration à partir d'un archivage continu <a href="#BACKUP-PITR-RECOVERY" class="id_link">#</a></h3></div></div></div><p>
+    </p></div>
+
+### 26\.3\.4\. Restauration à partir d'un archivage continu { id="BACKUP-PITR-RECOVERY" }
+
+<div class="pgContent"><p>
     Le pire est arrivé et il faut maintenant repartir d'une sauvegarde. Voici
     la procédure :
 
@@ -695,7 +722,11 @@
     état sur les disques et actualise alors le fichier
     <code class="filename">pg_control</code> pour indiquer que les données déjà
     traitées des journaux de transactions n'ont plus à être parcourues.
-   </p></div><div class="sect2" id="BACKUP-TIMELINES"><div class="titlepage"><div><div><h3 class="title">26.3.5. Lignes temporelles (<span class="foreignphrase"><em class="foreignphrase">Timelines</em></span>) <a href="#BACKUP-TIMELINES" class="id_link">#</a></h3></div></div></div><a id="id-1.6.13.7.13.2" class="indexterm"></a><a id="id-1.6.13.7.13.3" class="indexterm"></a><p>
+   </p></div>
+
+### 26\.3\.5\. Lignes temporelles (<span class="foreignphrase"><em class="foreignphrase">Timelines</em></span>) { id="BACKUP-TIMELINES" }
+
+<div class="pgContent"><a id="id-1.6.13.7.13.2" class="indexterm"></a><a id="id-1.6.13.7.13.3" class="indexterm"></a><p>
     La possibilité de restaurer la base de données à partir d'un instantané
     crée une complexité digne des histoires de science-fiction traitant du
     voyage dans le temps et des univers parallèles.
@@ -761,10 +792,18 @@
     de restauration), il faut préciser <code class="literal">current</code> ou
     l'identifiant de la timeline cible dans <a class="xref" href="runtime-config-wal.html#GUC-RECOVERY-TARGET-TIMELINE">recovery_target_timeline</a>. Il n'est pas possible de
     restaurer dans des timelines antérieures à la sauvegarde.
-   </p></div><div class="sect2" id="BACKUP-TIPS"><div class="titlepage"><div><div><h3 class="title">26.3.6. Conseils et exemples <a href="#BACKUP-TIPS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 26\.3\.6\. Conseils et exemples { id="BACKUP-TIPS" }
+
+<div class="pgContent"><p>
     Quelques conseils de configuration de l'archivage continu sont donnés
     ici.
-   </p><div class="sect3" id="BACKUP-STANDALONE"><div class="titlepage"><div><div><h4 class="title">26.3.6.1. Configuration de la récupération <a href="#BACKUP-STANDALONE" class="id_link">#</a></h4></div></div></div><p>
+   </p></div>
+
+#### 26\.3\.6\.1\. Configuration de la récupération { id="BACKUP-STANDALONE" }
+
+<div class="pgContent"><p>
      Il est possible d'utiliser les capacités de sauvegarde de
      <span class="productname">PostgreSQL</span> pour produire des sauvegardes
      autonomes à chaud. Ce sont des sauvegardes qui ne peuvent pas être
@@ -781,7 +820,11 @@
      des transactions nécessaire sera inclus automatiquement dans la
      sauvegarde et vous n'aurez pas d'action supplémentaire à effectuer pour
      restaurer votre sauvegarde.
-    </p></div><div class="sect3" id="COMPRESSED-ARCHIVE-LOGS"><div class="titlepage"><div><div><h4 class="title">26.3.6.2. Compression des fichiers archives <a href="#COMPRESSED-ARCHIVE-LOGS" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 26\.3\.6\.2\. Compression des fichiers archives { id="COMPRESSED-ARCHIVE-LOGS" }
+
+<div class="pgContent"><p>
      Si la taille du stockage des archives est un problème, vous pouvez
      utiliser <span class="application">gzip</span> pour compresser les fichiers
      archives :
@@ -792,7 +835,11 @@
      pendant la restauration :
 
      </p><pre class="programlisting">restore_command = 'gunzip &lt; /mnt/server/archivedir/%f.gz &gt; %p'</pre><p>
-    </p></div><div class="sect3" id="BACKUP-SCRIPTS"><div class="titlepage"><div><div><h4 class="title">26.3.6.3. Scripts <code class="varname">archive_command</code> <a href="#BACKUP-SCRIPTS" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 26\.3\.6\.3\. Scripts <code class="varname">archive\_command</code> { id="BACKUP-SCRIPTS" }
+
+<div class="pgContent"><p>
 
      Nombreux sont ceux qui choisissent d'utiliser des scripts pour définir
      leur <code class="varname">archive_command</code>, de sorte que leur
@@ -825,7 +872,11 @@
       <span class="systemitem">stderr</span> à partir du script apparaîtra ensuite
       dans les traces du serveur, permettant un diagnostic facilité de
       configurations complexes en cas de problème.
-     </p></div></div></div><div class="sect2" id="CONTINUOUS-ARCHIVING-CAVEATS"><div class="titlepage"><div><div><h3 class="title">26.3.7. Restrictions <a href="#CONTINUOUS-ARCHIVING-CAVEATS" class="id_link">#</a></h3></div></div></div><p>
+     </p></div></div>
+
+### 26\.3\.7\. Restrictions { id="CONTINUOUS-ARCHIVING-CAVEATS" }
+
+<div class="pgContent"><p>
     Au moment où ces lignes sont écrites, plusieurs limitations de la
     technique d'archivage en continu sont connues. Elles seront probablement
     corrigées dans une prochaine version :
@@ -872,4 +923,4 @@
     les administrateurs peuvent souhaiter réduire le nombre d'images de blocs
     inclus dans les journaux de transactions en augmentant autant que
     possible les paramètres d'intervalle entre les checkpoints.
-   </p></div></div></div></body></html>
+   </p></div>

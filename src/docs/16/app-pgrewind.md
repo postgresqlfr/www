@@ -1,7 +1,22 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>pg_rewind</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="app-pgresetwal.html" title="pg_resetwal" /><link rel="next" href="pgtestfsync.html" title="pg_test_fsync" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="reference-server.html">Applications relatives au serveur PostgreSQL</a></span> » <span class="breadcrumb-node"><span class="application">pg_rewind</span></span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="app-pgresetwal.html" title="pg_resetwal">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="reference-server.html" title="Applications relatives au serveur PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="pgtestfsync.html" title="pg_test_fsync">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top"><span class="application">pg_resetwal</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> <span class="application">pg_test_fsync</span></td></tr></table></div><div class="refentry" id="APP-PGREWIND"><div class="titlepage"></div><a id="id-1.9.5.9.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle"><span class="application">pg_rewind</span></span></h2><p>pg_rewind — synchronise le répertoire des données de
+---
+title: "pg_rewind"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="reference-server.html">Applications relatives au serveur PostgreSQL</a></span> » <span class="breadcrumb-node"><span class="application">pg_rewind</span></span><div class="supported-versions">Supported Versions: <a href="../18/app-pgrewind.html">18</a> / <a href="../17/app-pgrewind.html">17</a> / <strong>16</strong> / <a href="../15/app-pgrewind.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="app-pgresetwal.html" title="pg_resetwal">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="reference-server.html" title="Applications relatives au serveur PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="pgtestfsync.html" title="pg_test_fsync">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top"><span class="application">pg_resetwal</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> <span class="application">pg_test_fsync</span></td></tr></table></div><a id="APP-PGREWIND"></a><div class="titlepage"></div><a id="id-1.9.5.9.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle"><span class="application">pg\_rewind</span></span>
+
+<div class="pgContent"><p>pg_rewind — synchronise le répertoire des données de
    <span class="productname">PostgreSQL</span> avec un autre répertoire de données
-  </p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p id="id-1.9.5.9.4.1"><code class="command">pg_rewind</code> [<em class="replaceable"><code>option</code></em>...]  { <code class="option">-D</code>  |   <code class="option">--target-pgdata</code> }<em class="replaceable"><code> répertoire</code></em> { <code class="option">--source-pgdata=<em class="replaceable"><code>répertoire</code></em></code>  |   <code class="option">--source-server=<em class="replaceable"><code>chaine_de_connexion</code></em></code> } </p></div></div><div class="refsect1" id="id-1.9.5.9.5"><h2>Description</h2><p>
+  </p></div>
+
+## Synopsis
+
+<div class="pgContent"><div class="cmdsynopsis"><p id="id-1.9.5.9.4.1"><code class="command">pg_rewind</code> [<em class="replaceable"><code>option</code></em>...]  { <code class="option">-D</code>  |   <code class="option">--target-pgdata</code> }<em class="replaceable"><code> répertoire</code></em> { <code class="option">--source-pgdata=<em class="replaceable"><code>répertoire</code></em></code>  |   <code class="option">--source-server=<em class="replaceable"><code>chaine_de_connexion</code></em></code> } </p></div></div>
+
+## Description { id="id-1.9.5.9.5" }
+
+<div class="pgContent"><p>
    <span class="application">pg_rewind</span> est un outil qui permet de
    synchroniser une instance PostgreSQL avec une copie de cette même instance,
    a postériori de la séparation des timelines. Le scénario classique consiste
@@ -85,7 +100,11 @@
     la source, auquel cas il pourrait être nécessaire de supprimer les données
     copiées et de restaurer l'ensemble des liens utilisés avant l'exécution de
     l'outil.
-   </p></div></div><div class="refsect1" id="id-1.9.5.9.6"><h2>Options</h2><p>
+   </p></div></div>
+
+## Options { id="id-1.9.5.9.6" }
+
+<div class="pgContent"><p>
    <span class="application">pg_rewind</span> accepte les arguments suivants en
    ligne de commande :
 
@@ -157,7 +176,11 @@
       </p></dd><dt><span class="term"><code class="option">-?</code><br /></span><span class="term"><code class="option">--help</code></span></dt><dd><p>
        Affiche l'aide, puis quitte.
       </p></dd></dl></div><p>
-  </p></div><div class="refsect1" id="id-1.9.5.9.7"><h2>Environnement</h2><p>
+  </p></div>
+
+## Environnement { id="id-1.9.5.9.7" }
+
+<div class="pgContent"><p>
    Lorsque l'option <code class="option">--source-server</code> est utilisée,
    <span class="application">pg_rewind</span> utilise aussi les variables
    d'environnement supportées par la bibliothèque
@@ -167,7 +190,11 @@
    utiliser les couleurs dans les messages de diagnotiques. Les valeurs
    possibles sont <code class="literal">always</code>, <code class="literal">auto</code>,
    <code class="literal">never</code>.
-  </p></div><div class="refsect1" id="id-1.9.5.9.8"><h2>Notes</h2><p>
+  </p></div>
+
+## Notes { id="id-1.9.5.9.8" }
+
+<div class="pgContent"><p>
    Lors de l'exécution de <span class="application">pg_rewind</span> sur une
    instance en ligne comme source, un rôle doté des droits suffisants pour
    exécuter les fonctions utilisées par <span class="application">pg_rewind</span>
@@ -196,7 +223,11 @@ GRANT EXECUTE ON function pg_catalog.pg_read_binary_file(text, bigint, bigint, b
    reflète des informations à jour sur la timeline, informations qui sont
    utilisées par <span class="application">pg_rewind</span> pour vérifier si
    l'instance cible peut être traitée en utilisant l'instance source désignée.
-  </p><div class="refsect2" id="id-1.9.5.9.8.5"><h3>Fonctionnement</h3><p>
+  </p></div>
+
+### Fonctionnement { id="id-1.9.5.9.8.5" }
+
+<div class="pgContent"><p>
     L'idée de base est de copier toutes les modifications de fichiers au
     niveau système de fichiers de l'instance source vers l'instance
     cible :
@@ -249,4 +280,4 @@ GRANT EXECUTE ON function pg_catalog.pg_read_binary_file(text, bigint, bigint, b
       Quand la cible est démarrée, <span class="productname">PostgreSQL</span>
       reprend tous les WAL nécessaires, donnant ainsi un répertoire de données
       à un état cohérent.
-     </p></li></ol></div></div></div></div></div></body></html>
+     </p></li></ol></div></div>

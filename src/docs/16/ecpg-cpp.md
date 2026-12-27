@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>36.13. Applications C++</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="ecpg-lo.html" title="36.12. Large Objects" /><link rel="next" href="ecpg-sql-commands.html" title="36.14. Commandes SQL Embarquées" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="ecpg.html"><span class="application">ECPG</span>  --  <acronym class="acronym">SQL</acronym> embarqué en C</a></span> » <span class="breadcrumb-node">Applications <acronym class="acronym">C++</acronym></span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ecpg-lo.html" title="36.12. Large Objects">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="ecpg.html" title="Chapitre 36. ECPG  --  SQL embarqué en C">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="ecpg-sql-commands.html" title="36.14. Commandes SQL Embarquées">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">36.12. Large Objects </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 36.14. Commandes SQL Embarquées</td></tr></table></div><div class="sect1" id="ECPG-CPP"><div class="titlepage"><div><div><h2 class="title" style="clear: both">36.13. Applications <acronym class="acronym">C++</acronym> <a href="#ECPG-CPP" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="ecpg-cpp.html#ECPG-CPP-SCOPE">36.13.1. Portée des Variable Hôtes</a></span></dt><dt><span class="sect2"><a href="ecpg-cpp.html#ECPG-CPP-AND-C">36.13.2. Développement d'application C++ avec un Module Externe en C</a></span></dt></dl></div><p>
+---
+title: "36.13. Applications C++"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="ecpg.html"><span class="application">ECPG</span>  --  <acronym class="acronym">SQL</acronym> embarqué en C</a></span> » <span class="breadcrumb-node">Applications <acronym class="acronym">C++</acronym></span><div class="supported-versions">Supported Versions: <a href="../18/ecpg-cpp.html">18</a> / <a href="../17/ecpg-cpp.html">17</a> / <strong>16</strong> / <a href="../15/ecpg-cpp.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ecpg-lo.html" title="36.12. Large Objects">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="ecpg.html" title="Chapitre 36. ECPG  --  SQL embarqué en C">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="ecpg-sql-commands.html" title="36.14. Commandes SQL Embarquées">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">36.12. Large Objects </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 36.14. Commandes SQL Embarquées</td></tr></table></div></div>
+
+## 36\.13\. Applications <acronym class="acronym">C\+\+</acronym> { id="ECPG-CPP" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="ecpg-cpp.html#ECPG-CPP-SCOPE">36.13.1. Portée des Variable Hôtes</a></span></dt><dt><span class="sect2"><a href="ecpg-cpp.html#ECPG-CPP-AND-C">36.13.2. Développement d'application C++ avec un Module Externe en C</a></span></dt></dl></div><p>
    ECPG a un support limité pour les applications C++. Cette
    section décrit certains pièges.
   </p><p>
@@ -26,7 +33,11 @@
    C++ de l'application appelle pour accéder à la base, et lier ce module
    avec le reste du code C++. Voyez <a class="xref" href="ecpg-cpp.html#ECPG-CPP-AND-C" title="36.13.2. Développement d'application C++ avec un Module Externe en C">Section 36.13.2</a>
    à ce sujet.
-  </p><div class="sect2" id="ECPG-CPP-SCOPE"><div class="titlepage"><div><div><h3 class="title">36.13.1. Portée des Variable Hôtes <a href="#ECPG-CPP-SCOPE" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 36\.13\.1\. Portée des Variable Hôtes { id="ECPG-CPP-SCOPE" }
+
+<div class="pgContent"><p>
     Le préprocesseur <code class="command">ecpg</code> comprend la porté des
     variables C. Dans le langage C, c'est plutôt simple parce que la
     portée des variables ne dépend que du bloc de code dans lequel
@@ -94,7 +105,11 @@ void TestCpp::test()
     printf("current_database = %s\n", dbname);
 }
    </pre><p>
-  </p></div><div class="sect2" id="ECPG-CPP-AND-C"><div class="titlepage"><div><div><h3 class="title">36.13.2. Développement d'application C++ avec un Module Externe en C <a href="#ECPG-CPP-AND-C" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 36\.13\.2\. Développement d'application C\+\+ avec un Module Externe en C { id="ECPG-CPP-AND-C" }
+
+<div class="pgContent"><p>
    Si vous comprenez ces limitations techniques du préprocesseur
    <code class="command">ecpg</code> en C++, vous arriverez peut-être à la conclusion
    que lier des objets C et C++ au moment du link pour permettre à des
@@ -225,4 +240,4 @@ c++ -c test_cpp.cpp -o test_cpp.o
    </p><pre class="programlisting">
 c++ test_cpp.o test_mod.o -lecpg -o test_cpp
    </pre><p>
-  </p></div></div></div></body></html>
+  </p></div>

@@ -1,11 +1,26 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>CREATE OPERATOR CLASS</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-createoperator.html" title="CREATE OPERATOR" /><link rel="next" href="sql-createopfamily.html" title="CREATE OPERATOR FAMILY" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE OPERATOR CLASS</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createoperator.html" title="CREATE OPERATOR">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createopfamily.html" title="CREATE OPERATOR FAMILY">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE OPERATOR </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE OPERATOR FAMILY</td></tr></table></div><div class="refentry" id="SQL-CREATEOPCLASS"><div class="titlepage"></div><a id="id-1.9.3.73.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">CREATE OPERATOR CLASS</span></h2><p>CREATE OPERATOR CLASS — Définir une nouvelle classe d'opérateurs</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">CREATE OPERATOR CLASS <em class="replaceable"><code>nom</code></em> [ DEFAULT ] FOR TYPE <em class="replaceable"><code>type_donnee</code></em>
+---
+title: "CREATE OPERATOR CLASS"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE OPERATOR CLASS</span><div class="supported-versions">Supported Versions: <a href="../18/sql-createopclass.html">18</a> / <a href="../17/sql-createopclass.html">17</a> / <strong>16</strong> / <a href="../15/sql-createopclass.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createoperator.html" title="CREATE OPERATOR">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createopfamily.html" title="CREATE OPERATOR FAMILY">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE OPERATOR </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE OPERATOR FAMILY</td></tr></table></div><a id="SQL-CREATEOPCLASS"></a><div class="titlepage"></div><a id="id-1.9.3.73.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">CREATE OPERATOR CLASS</span>
+
+<div class="pgContent"><p>CREATE OPERATOR CLASS — Définir une nouvelle classe d'opérateurs</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">CREATE OPERATOR CLASS <em class="replaceable"><code>nom</code></em> [ DEFAULT ] FOR TYPE <em class="replaceable"><code>type_donnee</code></em>
   USING <em class="replaceable"><code>methode_indexage</code></em> [ FAMILY <em class="replaceable"><code>nom_famille</code></em> ] AS
   {  OPERATOR <em class="replaceable"><code>numero_strategie</code></em> <em class="replaceable"><code>nom_operateur</code></em> [ ( <em class="replaceable"><code>type_op</code></em>, <em class="replaceable"><code>type_op</code></em> ) ] [ FOR SEARCH | FOR ORDER BY <em class="replaceable"><code>nom_famille_tri</code></em> ]
   | FUNCTION <em class="replaceable"><code>numero_support</code></em> [ ( <em class="replaceable"><code>type_op</code></em> [ , <em class="replaceable"><code>type_op</code></em> ] ) ] <em class="replaceable"><code>nom_fonction</code></em> ( <em class="replaceable"><code>type_argument</code></em> [, ...] )
    | STORAGE <em class="replaceable"><code>type_stockage</code></em>
   } [, ... ]
-  </pre></div><div class="refsect1" id="id-1.9.3.73.5"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.73.5" }
+
+<div class="pgContent"><p>
    <code class="command">CREATE OPERATOR CLASS</code> crée une nouvelle classe
    d'opérateur. Une classe d'opérateurs définit la façon dont un type de
    données particulier peut être utilisé avec un index. La classe d'opérateurs spécifie
@@ -41,7 +56,11 @@
    famille de même nom (créant la famille si elle n'existe pas).
   </p><p>
    <a class="xref" href="xindex.html" title="38.16. Interfacer des extensions d'index">Section 38.16</a> fournit de plus amples informations.
-  </p></div><div class="refsect1" id="id-1.9.3.73.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.73.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
       Le nom (éventuellement qualifié du nom du schéma) de la classe d'opérateurs à créer.
      </p></dd><dt><span class="term"><code class="literal">DEFAULT</code></span></dt><dd><p>
       La classe d'opérateurs est celle par défaut pour son type de données.
@@ -110,7 +129,11 @@
      </p></dd></dl></div><p>
    L'ordre des clauses <code class="literal">OPERATOR</code>, <code class="literal">FUNCTION</code> et <code class="literal">STORAGE</code>
    n'a aucune importance.
-  </p></div><div class="refsect1" id="id-1.9.3.73.7"><h2>Notes</h2><p>
+  </p></div>
+
+## Notes { id="id-1.9.3.73.7" }
+
+<div class="pgContent"><p>
    Comme toute la partie d'indexage ne vérifie pas les droits d'accès aux
    fonctions avant de les utiliser, inclure une fonction ou un opérateur dans
    une classe d'opérateurs est équivalent à donner les droits d'exécution à
@@ -127,7 +150,11 @@
    soit <span class="quote">« <span class="quote">à perte</span> »</span> est maintenant déterminé à l'exécution. Ceci
    permet une gestion plus efficace des cas où l'opérateur pourrait ou non être
    à perte.
-  </p></div><div class="refsect1" id="id-1.9.3.73.8"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="id-1.9.3.73.8" }
+
+<div class="pgContent"><p>
    La commande issue de l'exemple suivant définit une classe d'opérateurs
    d'indexation GiST pour le type de données <code class="literal">_int4</code> (tableau de
    <code class="type">int4</code>). Voir le module <a class="xref" href="intarray.html" title="F.20. intarray -- manipuler des tableaux d'entiers">intarray</a> pour l'exemple
@@ -146,8 +173,16 @@
         FUNCTION        5       g_int_penalty (internal, internal, internal),
         FUNCTION        6       g_int_picksplit (internal, internal),
         FUNCTION        7       g_int_same (_int4, _int4, internal);
-  </pre></div><div class="refsect1" id="id-1.9.3.73.9"><h2>Compatibilité</h2><p>
+  </pre></div>
+
+## Compatibilité { id="id-1.9.3.73.9" }
+
+<div class="pgContent"><p>
    <code class="command">CREATE OPERATOR CLASS</code> est une extension
    <span class="productname">PostgreSQL</span>. Il n'existe pas d'instruction
    <code class="command">CREATE OPERATOR CLASS</code> dans le standard SQL.
-  </p></div><div class="refsect1" id="id-1.9.3.73.10"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-alteropclass.html" title="ALTER OPERATOR CLASS"><span class="refentrytitle">ALTER OPERATOR CLASS</span></a>, <a class="xref" href="sql-dropopclass.html" title="DROP OPERATOR CLASS"><span class="refentrytitle">DROP OPERATOR CLASS</span></a>, <a class="xref" href="sql-createopfamily.html" title="CREATE OPERATOR FAMILY"><span class="refentrytitle">CREATE OPERATOR FAMILY</span></a>, <a class="xref" href="sql-alteropfamily.html" title="ALTER OPERATOR FAMILY"><span class="refentrytitle">ALTER OPERATOR FAMILY</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.73.10" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-alteropclass.html" title="ALTER OPERATOR CLASS"><span class="refentrytitle">ALTER OPERATOR CLASS</span></a>, <a class="xref" href="sql-dropopclass.html" title="DROP OPERATOR CLASS"><span class="refentrytitle">DROP OPERATOR CLASS</span></a>, <a class="xref" href="sql-createopfamily.html" title="CREATE OPERATOR FAMILY"><span class="refentrytitle">CREATE OPERATOR FAMILY</span></a>, <a class="xref" href="sql-alteropfamily.html" title="ALTER OPERATOR FAMILY"><span class="refentrytitle">ALTER OPERATOR FAMILY</span></a></span></div>

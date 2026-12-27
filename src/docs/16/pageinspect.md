@@ -1,10 +1,21 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>F.25. pageinspect -- inspection bas niveau des blocs d'une base de données</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="oldsnapshot.html" title="F.24. old_snapshot -- inspecter l'état de old_snapshot_threshold" /><link rel="next" href="passwordcheck.html" title="F.26. passwordcheck -- vérifier la solidité des mots de passe" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">pageinspect  --  inspection bas niveau des blocs d'une base de données</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="oldsnapshot.html" title="F.24. old_snapshot  --  inspecter l'état de old_snapshot_threshold">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="passwordcheck.html" title="F.26. passwordcheck  --  vérifier la solidité des mots de passe">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.24. old_snapshot  --  inspecter l'état de <code class="literal">old_snapshot_threshold</code> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.26. passwordcheck  --  vérifier la solidité des mots de passe</td></tr></table></div><div class="sect1" id="PAGEINSPECT"><div class="titlepage"><div><div><h2 class="title" style="clear: both">F.25. pageinspect  --  inspection bas niveau des blocs d'une base de données <a href="#PAGEINSPECT" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="pageinspect.html#PAGEINSPECT-GENERAL-FUNCS">F.25.1. Fonctions générales</a></span></dt><dt><span class="sect2"><a href="pageinspect.html#PAGEINSPECT-HEAP-FUNCS">F.25.2. Fonctions Heap</a></span></dt><dt><span class="sect2"><a href="pageinspect.html#PAGEINSPECT-B-TREE-FUNCS">F.25.3. Fonctions B-tree</a></span></dt><dt><span class="sect2"><a href="pageinspect.html#PAGEINSPECT-BRIN-FUNCS">F.25.4. Fonctions BRIN</a></span></dt><dt><span class="sect2"><a href="pageinspect.html#PAGEINSPECT-GIN-FUNCS">F.25.5. Fonctions GIN</a></span></dt><dt><span class="sect2"><a href="pageinspect.html#PAGEINSPECT-GIST-FUNCS">F.25.6. Fonctions GiST</a></span></dt><dt><span class="sect2"><a href="pageinspect.html#PAGEINSPECT-HASH-FUNCS">F.25.7. Fonctions Hash</a></span></dt></dl></div><a id="id-1.11.7.36.2" class="indexterm"></a><p>
+---
+title: "F.25. pageinspect -- inspection bas niveau des blocs d'une base de données"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">pageinspect  --  inspection bas niveau des blocs d'une base de données</span><div class="supported-versions">Supported Versions: <a href="../18/pageinspect.html">18</a> / <a href="../17/pageinspect.html">17</a> / <strong>16</strong> / <a href="../15/pageinspect.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="oldsnapshot.html" title="F.24. old_snapshot  --  inspecter l'état de old_snapshot_threshold">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="passwordcheck.html" title="F.26. passwordcheck  --  vérifier la solidité des mots de passe">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.24. old_snapshot  --  inspecter l'état de <code class="literal">old_snapshot_threshold</code> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.26. passwordcheck  --  vérifier la solidité des mots de passe</td></tr></table></div></div>
+
+## F\.25\. pageinspect \-\- inspection bas niveau des blocs d'une base de données { id="PAGEINSPECT" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="pageinspect.html#PAGEINSPECT-GENERAL-FUNCS">F.25.1. Fonctions générales</a></span></dt><dt><span class="sect2"><a href="pageinspect.html#PAGEINSPECT-HEAP-FUNCS">F.25.2. Fonctions Heap</a></span></dt><dt><span class="sect2"><a href="pageinspect.html#PAGEINSPECT-B-TREE-FUNCS">F.25.3. Fonctions B-tree</a></span></dt><dt><span class="sect2"><a href="pageinspect.html#PAGEINSPECT-BRIN-FUNCS">F.25.4. Fonctions BRIN</a></span></dt><dt><span class="sect2"><a href="pageinspect.html#PAGEINSPECT-GIN-FUNCS">F.25.5. Fonctions GIN</a></span></dt><dt><span class="sect2"><a href="pageinspect.html#PAGEINSPECT-GIST-FUNCS">F.25.6. Fonctions GiST</a></span></dt><dt><span class="sect2"><a href="pageinspect.html#PAGEINSPECT-HASH-FUNCS">F.25.7. Fonctions Hash</a></span></dt></dl></div><a id="id-1.11.7.36.2" class="indexterm"></a><p>
   Le module <code class="filename">pageinspect</code> fournit des fonctions qui vous
   permettent d'inspecter le contenu des pages de la base de données à un bas
   niveau, ce qui est utile pour le débogage. Toutes ces fonctions ne sont
   utilisables que par les superutilisateurs.
- </p><div class="sect2" id="PAGEINSPECT-GENERAL-FUNCS"><div class="titlepage"><div><div><h3 class="title">F.25.1. Fonctions générales <a href="#PAGEINSPECT-GENERAL-FUNCS" class="id_link">#</a></h3></div></div></div><div class="variablelist"><dl class="variablelist"><dt><span class="term">
+ </p></div>
+
+### F\.25\.1\. Fonctions générales { id="PAGEINSPECT-GENERAL-FUNCS" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term">
      <code class="function">get_raw_page(relname text, fork text, blkno bigint) returns bytea</code>
      <a id="id-1.11.7.36.4.2.1.1.2" class="indexterm"></a>
     </span></dt><dd><p>
@@ -88,7 +99,11 @@ test=# SELECT fsm_page_contents(get_raw_page('pg_class', 'fsm', 0));
      </p><p>
       Voir <code class="filename">src/backend/storage/freespace/README</code> pour plus
       d'information sur la structure d'une page <acronym class="acronym">FSM</acronym>.
-     </p></dd></dl></div></div><div class="sect2" id="PAGEINSPECT-HEAP-FUNCS"><div class="titlepage"><div><div><h3 class="title">F.25.2. Fonctions Heap <a href="#PAGEINSPECT-HEAP-FUNCS" class="id_link">#</a></h3></div></div></div><div class="variablelist"><dl class="variablelist"><dt><span class="term">
+     </p></dd></dl></div></div>
+
+### F\.25\.2\. Fonctions Heap { id="PAGEINSPECT-HEAP-FUNCS" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term">
      <code class="function">heap_page_items(page bytea) returns setof record</code>
      <a id="id-1.11.7.36.5.2.1.1.2" class="indexterm"></a>
     </span></dt><dd><p>
@@ -168,7 +183,11 @@ test=# SELECT t_ctid, raw_flags, combined_flags
      </p><p>
       Voir <code class="filename">src/include/access/htup_details.h</code> pour des
       explications sur les noms des drapeaux renvoyés.
-     </p></dd></dl></div></div><div class="sect2" id="PAGEINSPECT-B-TREE-FUNCS"><div class="titlepage"><div><div><h3 class="title">F.25.3. Fonctions B-tree <a href="#PAGEINSPECT-B-TREE-FUNCS" class="id_link">#</a></h3></div></div></div><div class="variablelist"><dl class="variablelist"><dt><span class="term">
+     </p></dd></dl></div></div>
+
+### F\.25\.3\. Fonctions B\-tree { id="PAGEINSPECT-B-TREE-FUNCS" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term">
      <code class="function">bt_metap(relname text) returns record</code>
      <a id="id-1.11.7.36.6.2.1.1.2" class="indexterm"></a>
     </span></dt><dd><p>
@@ -346,7 +365,11 @@ test=# SELECT itemoffset, ctid, itemlen, nulls, vars, data, dead, htid, tids[0:2
 (13 rows)
       </pre><p>
       Tous les autres détails sont les même qu'expliqué au point précédent.
-     </p></dd></dl></div></div><div class="sect2" id="PAGEINSPECT-BRIN-FUNCS"><div class="titlepage"><div><div><h3 class="title">F.25.4. Fonctions BRIN <a href="#PAGEINSPECT-BRIN-FUNCS" class="id_link">#</a></h3></div></div></div><div class="variablelist"><dl class="variablelist"><dt><span class="term">
+     </p></dd></dl></div></div>
+
+### F\.25\.4\. Fonctions BRIN { id="PAGEINSPECT-BRIN-FUNCS" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term">
      <code class="function">brin_page_type(page bytea) returns text</code>
      <a id="id-1.11.7.36.7.2.1.1.2" class="indexterm"></a>
     </span></dt><dd><p>
@@ -414,7 +437,11 @@ test=# SELECT * FROM brin_page_items(get_raw_page('brinidx', 5),
       <code class="structname">BrinValues</code>. Voir
       <code class="filename">src/include/access/brin_tuple.h</code> pour plus de
       détails.
-     </p></dd></dl></div></div><div class="sect2" id="PAGEINSPECT-GIN-FUNCS"><div class="titlepage"><div><div><h3 class="title">F.25.5. Fonctions GIN <a href="#PAGEINSPECT-GIN-FUNCS" class="id_link">#</a></h3></div></div></div><div class="variablelist"><dl class="variablelist"><dt><span class="term">
+     </p></dd></dl></div></div>
+
+### F\.25\.5\. Fonctions GIN { id="PAGEINSPECT-GIN-FUNCS" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term">
      <code class="function">gin_metapage_info(page bytea) returns record</code>
      <a id="id-1.11.7.36.8.2.1.1.2" class="indexterm"></a>
     </span></dt><dd><p>
@@ -470,7 +497,11 @@ test=# SELECT first_tid, nbytes, tids[0:5] AS some_tids
  (173,44)  |    197 | {"(173,44)","(173,45)","(173,46)","(173,47)","(173,48)"}
 (7 rows)
       </pre><p>
-     </p></dd></dl></div></div><div class="sect2" id="PAGEINSPECT-GIST-FUNCS"><div class="titlepage"><div><div><h3 class="title">F.25.6. Fonctions GiST <a href="#PAGEINSPECT-GIST-FUNCS" class="id_link">#</a></h3></div></div></div><div class="variablelist"><dl class="variablelist"><dt><span class="term">
+     </p></dd></dl></div></div>
+
+### F\.25\.6\. Fonctions GiST { id="PAGEINSPECT-GIST-FUNCS" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term">
      <code class="function">gist_page_opaque_info(page bytea) returns record</code>
      <a id="id-1.11.7.36.9.2.1.1.2" class="indexterm"></a>
     </span></dt><dd><p>
@@ -526,7 +557,11 @@ test=# SELECT * FROM gist_page_items_bytea(get_raw_page('test_gist_idx', 0));
           7 | (7,65535) |      40 | f    | \x00000700ffff28000000000000408f4000000000​00408f400000000000288f400000000000288f40
 (7 rows)
 </pre><p>
-     </p></dd></dl></div></div><div class="sect2" id="PAGEINSPECT-HASH-FUNCS"><div class="titlepage"><div><div><h3 class="title">F.25.7. Fonctions Hash <a href="#PAGEINSPECT-HASH-FUNCS" class="id_link">#</a></h3></div></div></div><div class="variablelist"><dl class="variablelist"><dt><span class="term">
+     </p></dd></dl></div></div>
+
+### F\.25\.7\. Fonctions Hash { id="PAGEINSPECT-HASH-FUNCS" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term">
      <code class="function">hash_page_type(page bytea) returns text</code>
      <a id="id-1.11.7.36.10.2.1.1.2" class="indexterm"></a>
     </span></dt><dd><p>
@@ -619,4 +654,4 @@ procid    | 450
 spares    | {0,0,0,0,0,0,1,1,1,1,1,1,1,1,3,4,4,4,45,55,58,59,508,567,628,704,1193,1202,1204}
 mapp      | {65}
       </pre><p>
-     </p></dd></dl></div></div></div></div></body></html>
+     </p></dd></dl></div></div>

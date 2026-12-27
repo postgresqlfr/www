@@ -1,7 +1,20 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>initdb</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="reference-server.html" title="Applications relatives au serveur PostgreSQL" /><link rel="next" href="pgarchivecleanup.html" title="pg_archivecleanup" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="reference-server.html">Applications relatives au serveur PostgreSQL</a></span> » <span class="breadcrumb-node"><span class="application">initdb</span></span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="reference-server.html" title="Applications relatives au serveur PostgreSQL">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="reference-server.html" title="Applications relatives au serveur PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="pgarchivecleanup.html" title="pg_archivecleanup">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Applications relatives au serveur PostgreSQL </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> <span class="application">pg_archivecleanup</span></td></tr></table></div><div class="refentry" id="APP-INITDB"><div class="titlepage"></div><a id="id-1.9.5.3.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle"><span class="application">initdb</span></span></h2><p>initdb — Créer un nouveau « cluster / instance »</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p id="id-1.9.5.3.4.1"><code class="command">initdb</code> [<em class="replaceable"><code>option</code></em>...]  [ <code class="option">--pgdata</code>  |   <code class="option">-D</code> ]<em class="replaceable"><code> répertoire</code></em> </p></div></div><div class="refsect1" id="R1-APP-INITDB-1"><h2>
-   Description
-  </h2><p>
+---
+title: "initdb"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="reference-server.html">Applications relatives au serveur PostgreSQL</a></span> » <span class="breadcrumb-node"><span class="application">initdb</span></span><div class="supported-versions">Supported Versions: <a href="../18/app-initdb.html">18</a> / <a href="../17/app-initdb.html">17</a> / <strong>16</strong> / <a href="../15/app-initdb.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="reference-server.html" title="Applications relatives au serveur PostgreSQL">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="reference-server.html" title="Applications relatives au serveur PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="pgarchivecleanup.html" title="pg_archivecleanup">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Applications relatives au serveur PostgreSQL </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> <span class="application">pg_archivecleanup</span></td></tr></table></div><a id="APP-INITDB"></a><div class="titlepage"></div><a id="id-1.9.5.3.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle"><span class="application">initdb</span></span>
+
+<div class="pgContent"><p>initdb — Créer un nouveau « cluster / instance »</p></div>
+
+## Synopsis
+
+<div class="pgContent"><div class="cmdsynopsis"><p id="id-1.9.5.3.4.1"><code class="command">initdb</code> [<em class="replaceable"><code>option</code></em>...]  [ <code class="option">--pgdata</code>  |   <code class="option">-D</code> ]<em class="replaceable"><code> répertoire</code></em> </p></div></div>
+
+## Description { id="R1-APP-INITDB-1" }
+
+<div class="pgContent"><p>
    <code class="command">initdb</code> crée une nouvelle <a class="glossterm" href="glossary.html#GLOSSARY-DB-CLUSTER"><em class="glossterm"><a class="glossterm" href="glossary.html#GLOSSARY-DB-CLUSTER" title="Instance (Database cluster)">instance de bases de données</a></em></a>,
    ou « cluster », <span class="productname">PostgreSQL</span>.
   </p><p>
@@ -81,7 +94,11 @@
    Pour modifier l'encodage par défaut, utilisez l'option
    <code class="option">--encoding</code>. <a class="xref" href="multibyte.html" title="24.3. Support des jeux de caractères">Section 24.3</a> propose plus
    d'options.
-  </p></div><div class="refsect1" id="id-1.9.5.3.6"><h2>Options</h2><p>
+  </p></div>
+
+## Options { id="id-1.9.5.3.6" }
+
+<div class="pgContent"><p>
    </p><div class="variablelist"><dl class="variablelist"><dt id="APP-INITDB-OPTION-AUTH"><span class="term"><code class="option">-A <em class="replaceable"><code>méthode_auth</code></em></code><br /></span><span class="term"><code class="option">--auth=<em class="replaceable"><code>méthode_auth</code></em></code></span> <a href="#APP-INITDB-OPTION-AUTH" class="id_link">#</a></dt><dd><p>
        Cette option spécifie la méthode d'authentification par défaut pour
        les utilisateurs locaux utilisée dans <code class="filename">pg_hba.conf</code>
@@ -265,7 +282,11 @@
        Affiche l'aide sur les arguments en ligne de commande de
        <span class="application">initdb</span>, puis quitte
       </p></dd></dl></div><p>
-  </p></div><div class="refsect1" id="id-1.9.5.3.7"><h2>Environnement</h2><div class="variablelist"><dl class="variablelist"><dt id="APP-INITDB-ENVIRONMENT-PGDATA"><span class="term"><code class="envar">PGDATA</code></span> <a href="#APP-INITDB-ENVIRONMENT-PGDATA" class="id_link">#</a></dt><dd><p>
+  </p></div>
+
+## Environnement { id="id-1.9.5.3.7" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt id="APP-INITDB-ENVIRONMENT-PGDATA"><span class="term"><code class="envar">PGDATA</code></span> <a href="#APP-INITDB-ENVIRONMENT-PGDATA" class="id_link">#</a></dt><dd><p>
       Indique le répertoire de stockage de la grappe de bases de
       données ; peut être surchargé avec l'option <code class="option">-D</code>.
      </p></dd><dt id="APP-INITDB-ENVIRONMENT-PG-COLOR"><span class="term"><code class="envar">PG_COLOR</code></span> <a href="#APP-INITDB-ENVIRONMENT-PG-COLOR" class="id_link">#</a></dt><dd><p>
@@ -275,7 +296,15 @@
      </p></dd><dt id="APP-INITDB-ENVIRONMENT-TZ"><span class="term"><code class="envar">TZ</code></span> <a href="#APP-INITDB-ENVIRONMENT-TZ" class="id_link">#</a></dt><dd><p>
       Précise le fuseau horaire par défaut de l'instance. Cette valeur doit
       être un nom complet de fuseau horaire (voir <a class="xref" href="datatype-datetime.html#DATATYPE-TIMEZONES" title="8.5.3. Fuseaux horaires">Section 8.5.3</a>).
-     </p></dd></dl></div></div><div class="refsect1" id="id-1.9.5.3.8"><h2>Notes</h2><p>
+     </p></dd></dl></div></div>
+
+## Notes { id="id-1.9.5.3.8" }
+
+<div class="pgContent"><p>
    <code class="command">initdb</code> peut aussi être appelé avec <code class="command">pg_ctl
     initdb</code>.
-  </p></div><div class="refsect1" id="id-1.9.5.3.9"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="app-pg-ctl.html" title="pg_ctl"><span class="refentrytitle"><span class="application">pg_ctl</span></span></a>, <a class="xref" href="app-postgres.html" title="postgres"><span class="refentrytitle"><span class="application">postgres</span></span></a>, <a class="xref" href="auth-pg-hba-conf.html" title="21.1. Le fichier pg_hba.conf">Section 21.1</a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.5.3.9" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="app-pg-ctl.html" title="pg_ctl"><span class="refentrytitle"><span class="application">pg_ctl</span></span></a>, <a class="xref" href="app-postgres.html" title="postgres"><span class="refentrytitle"><span class="application">postgres</span></span></a>, <a class="xref" href="auth-pg-hba-conf.html" title="21.1. Le fichier pg_hba.conf">Section 21.1</a></span></div>

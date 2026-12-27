@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>38.16. Interfacer des extensions d'index</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="xoper-optimization.html" title="38.15. Informations sur l'optimisation d'un opérateur" /><link rel="next" href="extend-extensions.html" title="38.17. Empaqueter des objets dans une extension" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="extend.html">Étendre <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Interfacer des extensions d'index</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="xoper-optimization.html" title="38.15. Informations sur l'optimisation d'un opérateur">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="extend.html" title="Chapitre 38. Étendre SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="extend-extensions.html" title="38.17. Empaqueter des objets dans une extension">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">38.15. Informations sur l'optimisation d'un opérateur </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 38.17. Empaqueter des objets dans une extension</td></tr></table></div><div class="sect1" id="XINDEX"><div class="titlepage"><div><div><h2 class="title" style="clear: both">38.16. Interfacer des extensions d'index <a href="#XINDEX" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="xindex.html#XINDEX-OPCLASS">38.16.1. Méthodes d'indexation et classes d'opérateurs</a></span></dt><dt><span class="sect2"><a href="xindex.html#XINDEX-STRATEGIES">38.16.2. Stratégies des méthode d'indexation</a></span></dt><dt><span class="sect2"><a href="xindex.html#XINDEX-SUPPORT">38.16.3. Routines d'appui des méthodes d'indexation</a></span></dt><dt><span class="sect2"><a href="xindex.html#XINDEX-EXAMPLE">38.16.4. Exemple</a></span></dt><dt><span class="sect2"><a href="xindex.html#XINDEX-OPFAMILY">38.16.5. Classes et familles d'opérateur</a></span></dt><dt><span class="sect2"><a href="xindex.html#XINDEX-OPCLASS-DEPENDENCIES">38.16.6. Dépendances du système pour les classes d'opérateurs</a></span></dt><dt><span class="sect2"><a href="xindex.html#XINDEX-ORDERING-OPS">38.16.7. Opérateurs de tri</a></span></dt><dt><span class="sect2"><a href="xindex.html#XINDEX-OPCLASS-FEATURES">38.16.8. Caractéristiques spéciales des classes d'opérateurs</a></span></dt></dl></div><p>
+---
+title: "38.16. Interfacer des extensions d'index"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="extend.html">Étendre <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Interfacer des extensions d'index</span><div class="supported-versions">Supported Versions: <a href="../18/xindex.html">18</a> / <a href="../17/xindex.html">17</a> / <strong>16</strong> / <a href="../15/xindex.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="xoper-optimization.html" title="38.15. Informations sur l'optimisation d'un opérateur">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="extend.html" title="Chapitre 38. Étendre SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="extend-extensions.html" title="38.17. Empaqueter des objets dans une extension">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">38.15. Informations sur l'optimisation d'un opérateur </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 38.17. Empaqueter des objets dans une extension</td></tr></table></div></div>
+
+## 38\.16\. Interfacer des extensions d'index { id="XINDEX" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="xindex.html#XINDEX-OPCLASS">38.16.1. Méthodes d'indexation et classes d'opérateurs</a></span></dt><dt><span class="sect2"><a href="xindex.html#XINDEX-STRATEGIES">38.16.2. Stratégies des méthode d'indexation</a></span></dt><dt><span class="sect2"><a href="xindex.html#XINDEX-SUPPORT">38.16.3. Routines d'appui des méthodes d'indexation</a></span></dt><dt><span class="sect2"><a href="xindex.html#XINDEX-EXAMPLE">38.16.4. Exemple</a></span></dt><dt><span class="sect2"><a href="xindex.html#XINDEX-OPFAMILY">38.16.5. Classes et familles d'opérateur</a></span></dt><dt><span class="sect2"><a href="xindex.html#XINDEX-OPCLASS-DEPENDENCIES">38.16.6. Dépendances du système pour les classes d'opérateurs</a></span></dt><dt><span class="sect2"><a href="xindex.html#XINDEX-ORDERING-OPS">38.16.7. Opérateurs de tri</a></span></dt><dt><span class="sect2"><a href="xindex.html#XINDEX-OPCLASS-FEATURES">38.16.8. Caractéristiques spéciales des classes d'opérateurs</a></span></dt></dl></div><p>
   Les procédures décrites jusqu'à maintenant permettent de définir de nouveaux
   types, de nouvelles fonctions et de nouveaux opérateurs. Néanmoins, nous ne
   pouvons pas encore définir un index sur une colonne d'un nouveau type de
@@ -14,7 +21,11 @@
   compatibles sémantiquement.  Quand un seul type de données est impliqué,
   une classe d'opérateur est suffisant, donc nous allons nous fixer sur ce
   cas en premier puis retourner aux familles d'opérateur.
- </p><div class="sect2" id="XINDEX-OPCLASS"><div class="titlepage"><div><div><h3 class="title">38.16.1. Méthodes d'indexation et classes d'opérateurs <a href="#XINDEX-OPCLASS" class="id_link">#</a></h3></div></div></div><p>
+ </p></div>
+
+### 38\.16\.1\. Méthodes d'indexation et classes d'opérateurs { id="XINDEX-OPCLASS" }
+
+<div class="pgContent"><p>
    La table <code class="classname">pg_am</code> contient une ligne pour chaque méthode
    d'indexation (connue en interne comme méthode d'accès). Le support pour l'accès
    normal aux tables est implémenté dans <span class="productname">PostgreSQL</span>
@@ -53,7 +64,11 @@
    toutes les deux des classes d'opérateur nommées <code class="literal">int4_ops</code>)
    mais chacune de ces classes est une entité indépendante et doit être définie
    séparément.
-  </p></div><div class="sect2" id="XINDEX-STRATEGIES"><div class="titlepage"><div><div><h3 class="title">38.16.2. Stratégies des méthode d'indexation <a href="#XINDEX-STRATEGIES" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 38\.16\.2\. Stratégies des méthode d'indexation { id="XINDEX-STRATEGIES" }
+
+<div class="pgContent"><p>
    Les opérateurs associés à une classe d'opérateur sont identifiés par des
    <span class="quote">« <span class="quote">numéros de stratégie</span> »</span>, servant à identifier la sémantique de
    chaque opérateur dans le contexte de sa classe d'opérateur. Par exemple, les
@@ -116,7 +131,11 @@
    <em class="firstterm">opérateurs de tri</em>, qui ne renvoient généralement pas
    de valeurs booléennes ; cette fonctionnalité est discutée dans
    <a class="xref" href="xindex.html#XINDEX-ORDERING-OPS" title="38.16.7. Opérateurs de tri">Section 38.16.7</a>.)
-  </p></div><div class="sect2" id="XINDEX-SUPPORT"><div class="titlepage"><div><div><h3 class="title">38.16.3. Routines d'appui des méthodes d'indexation <a href="#XINDEX-SUPPORT" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 38\.16\.3\. Routines d'appui des méthodes d'indexation { id="XINDEX-SUPPORT" }
+
+<div class="pgContent"><p>
    Généralement, les stratégies n'apportent pas assez d'informations au système
    pour indiquer comment utiliser un index. Dans la pratique, les méthodes
    d'indexation demandent des routines d'appui additionnelles pour fonctionner. Par
@@ -247,7 +266,11 @@
    prennent les mêmes types de données en entrée que les opérateurs inclus
    dans la classe d'opérateurs, mais ce n'est pas le cas pour la plupart des
    fonctions de support GiST, SP-GiST, GIN et BRIN.
-  </p></div><div class="sect2" id="XINDEX-EXAMPLE"><div class="titlepage"><div><div><h3 class="title">38.16.4. Exemple <a href="#XINDEX-EXAMPLE" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 38\.16\.4\. Exemple { id="XINDEX-EXAMPLE" }
+
+<div class="pgContent"><p>
    Maintenant que nous avons vu les idées, voici l'exemple promis de création
    d'une nouvelle classe d'opérateurs. Cette classe d'opérateurs encapsule les
    opérateurs qui trient les nombres complexes selon l'ordre de la valeur
@@ -386,7 +409,11 @@ CREATE OPERATOR CLASS complex_abs_ops
    d'opérateur soit la classe d'opérateurs B-tree par défaut pour le type de
    donnée <code class="type">complex</code>. Si vous ne voulez pas, supprimez simplement le
    mot <code class="literal">DEFAULT</code>.
-  </p></div><div class="sect2" id="XINDEX-OPFAMILY"><div class="titlepage"><div><div><h3 class="title">38.16.5. Classes et familles d'opérateur <a href="#XINDEX-OPFAMILY" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 38\.16\.5\. Classes et familles d'opérateur { id="XINDEX-OPFAMILY" }
+
+<div class="pgContent"><p>
    Jusqu'à maintenant, nous avons supposé implicitement qu'une classe d'opérateurs
    s'occupe d'un seul type de données. Bien qu'il ne puisse y avoir qu'un seul
    type de données dans une colonne d'index particulière, il est souvent utile
@@ -596,7 +623,11 @@ ALTER OPERATOR FAMILY integer_ops USING btree ADD
     et parce que le planificateur peut gérer des comparaisons inter-type avec
     plus d'efficacité que quand les typdes de données ont des opérateurs dans la
     même famille d'opérateur.
-   </p></div></div><div class="sect2" id="XINDEX-OPCLASS-DEPENDENCIES"><div class="titlepage"><div><div><h3 class="title">38.16.6. Dépendances du système pour les classes d'opérateurs <a href="#XINDEX-OPCLASS-DEPENDENCIES" class="id_link">#</a></h3></div></div></div><a id="id-1.8.3.19.9.2" class="indexterm"></a><p>
+   </p></div></div>
+
+### 38\.16\.6\. Dépendances du système pour les classes d'opérateurs { id="XINDEX-OPCLASS-DEPENDENCIES" }
+
+<div class="pgContent"><a id="id-1.8.3.19.9.2" class="indexterm"></a><p>
    <span class="productname">PostgreSQL</span> utilise les classes d'opérateurs pour
    inférer les propriétés des opérateurs de plusieurs autres façons que le seul
    usage avec les index. Donc, vous pouvez créer des classes
@@ -685,7 +716,11 @@ SELECT sum(x) OVER (ORDER BY x RANGE BETWEEN 5 PRECEDING AND 10 FOLLOWING)
    agrégations de hachage et les optimisations relatives. La famille
    d'opérateur de hachage est essentiel ici car elle identifie le(s)
    fonction(s) de hachage à utiliser.
-  </p></div><div class="sect2" id="XINDEX-ORDERING-OPS"><div class="titlepage"><div><div><h3 class="title">38.16.7. Opérateurs de tri <a href="#XINDEX-ORDERING-OPS" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 38\.16\.7\. Opérateurs de tri { id="XINDEX-ORDERING-OPS" }
+
+<div class="pgContent"><p>
    Certaines méthodes d'accès aux index (actuellement seulement GiST et SP-GiST)
    supportent le concept d'<em class="firstterm">opérateurs de tri</em>. Nous
    avons discuté jusqu'à maintenant d'<em class="firstterm">opérateurs de
@@ -731,7 +766,11 @@ OPERATOR 15    &lt;-&gt; (point, point) FOR ORDER BY float_ops
    inclut les opérations sur <code class="type">float8</code>. Cette déclaration indique
    que l'index est capable de renvoyer des lignes dans l'ordre de valeurs de
    plus en plus hautes de l'opérateur <code class="literal">&lt;-&gt;</code>.
-  </p></div><div class="sect2" id="XINDEX-OPCLASS-FEATURES"><div class="titlepage"><div><div><h3 class="title">38.16.8. Caractéristiques spéciales des classes d'opérateurs <a href="#XINDEX-OPCLASS-FEATURES" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 38\.16\.8\. Caractéristiques spéciales des classes d'opérateurs { id="XINDEX-OPCLASS-FEATURES" }
+
+<div class="pgContent"><p>
    Il y a deux caractéristiques spéciales des classes d'opérateurs dont nous
    n'avons pas encore parlé, essentiellement parce qu'elles ne sont pas utiles
    avec les méthodes d'index les plus communément utilisées.
@@ -799,4 +838,4 @@ OPERATOR 15    &lt;-&gt; (point, point) FOR ORDER BY float_ops
    type <code class="literal">STORAGE</code> identifie le type de valeurs résumées
    stockées, et les procédures de support des classes d'opérateurs sont
    responsables de l'interprétation correcte des valeurs résumées.
-  </p></div></div></div></body></html>
+  </p></div>

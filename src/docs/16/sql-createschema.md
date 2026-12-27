@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>CREATE SCHEMA</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-createrule.html" title="CREATE RULE" /><link rel="next" href="sql-createsequence.html" title="CREATE SEQUENCE" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE SCHEMA</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createrule.html" title="CREATE RULE">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createsequence.html" title="CREATE SEQUENCE">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE RULE </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE SEQUENCE</td></tr></table></div><div class="refentry" id="SQL-CREATESCHEMA"><div class="titlepage"></div><a id="id-1.9.3.80.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">CREATE SCHEMA</span></h2><p>CREATE SCHEMA — Définir un nouveau schéma</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">CREATE SCHEMA <em class="replaceable"><code>nom_schéma</code></em> [ AUTHORIZATION <em class="replaceable"><code>spécification_rôle</code></em> ] [ <em class="replaceable"><code>élément_schéma</code></em> [ ... ] ]
+---
+title: "CREATE SCHEMA"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE SCHEMA</span><div class="supported-versions">Supported Versions: <a href="../18/sql-createschema.html">18</a> / <a href="../17/sql-createschema.html">17</a> / <strong>16</strong> / <a href="../15/sql-createschema.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createrule.html" title="CREATE RULE">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createsequence.html" title="CREATE SEQUENCE">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE RULE </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE SEQUENCE</td></tr></table></div><a id="SQL-CREATESCHEMA"></a><div class="titlepage"></div><a id="id-1.9.3.80.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">CREATE SCHEMA</span>
+
+<div class="pgContent"><p>CREATE SCHEMA — Définir un nouveau schéma</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">CREATE SCHEMA <em class="replaceable"><code>nom_schéma</code></em> [ AUTHORIZATION <em class="replaceable"><code>spécification_rôle</code></em> ] [ <em class="replaceable"><code>élément_schéma</code></em> [ ... ] ]
 CREATE SCHEMA AUTHORIZATION <em class="replaceable"><code>spécification_rôle</code></em> [ <em class="replaceable"><code>élément_schéma</code></em> [ ... ] ]
 CREATE SCHEMA IF NOT EXISTS <em class="replaceable"><code>nom_schéma</code></em> [ AUTHORIZATION <em class="replaceable"><code>spécification_rôle</code></em> ]
 CREATE SCHEMA IF NOT EXISTS AUTHORIZATION <em class="replaceable"><code>spécification_rôle</code></em>
@@ -9,7 +20,11 @@ CREATE SCHEMA IF NOT EXISTS AUTHORIZATION <em class="replaceable"><code>spécifi
     <em class="replaceable"><code>user_name</code></em>
   | CURRENT_ROLE
   | CURRENT_USER
-  | SESSION_USER</pre></div><div class="refsect1" id="id-1.9.3.80.5"><h2>Description</h2><p>
+  | SESSION_USER</pre></div>
+
+## Description { id="id-1.9.3.80.5" }
+
+<div class="pgContent"><p>
    <code class="command">CREATE SCHEMA</code> crée un nouveau schéma dans la base de
    données. Le nom du schéma doit être unique au sein de la base de données.
   </p><p>
@@ -30,7 +45,11 @@ CREATE SCHEMA IF NOT EXISTS AUTHORIZATION <em class="replaceable"><code>spécifi
    séparées lancées après la création du schéma. La différence réside dans l'utilisation
    de la clause <code class="literal">AUTHORIZATION</code>. Dans ce cas, l'utilisateur est
    propriétaire de tous les objets créés.
-  </p></div><div class="refsect1" id="id-1.9.3.80.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom_schéma</code></em></span></dt><dd><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.80.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom_schéma</code></em></span></dt><dd><p>
       Le nom du schéma à créer. S'il est oublié, le paramètre <em class="replaceable"><code>nomutilisateur</code></em> est utilisé comme nom
       de schéma. Le nom ne peut pas débuter par <code class="literal">pg_</code>, ces
       noms étant réservés aux schémas du système.
@@ -51,11 +70,19 @@ CREATE SCHEMA IF NOT EXISTS AUTHORIZATION <em class="replaceable"><code>spécifi
       Ne rien faire (en dehors de l'envoi d'un message d'avertissement) si un
       schéma de même nom existe déjà. Les sous-commandes <em class="replaceable"><code>élément_schéma</code></em> ne peuvent pas être
       utilisées quand cette option est indiquée.
-     </p></dd></dl></div></div><div class="refsect1" id="id-1.9.3.80.7"><h2>Notes</h2><p>
+     </p></dd></dl></div></div>
+
+## Notes { id="id-1.9.3.80.7" }
+
+<div class="pgContent"><p>
    Pour créer un schéma, l'utilisateur doit avoir le droit
    <code class="literal">CREATE</code> sur la base de données. (Les
    superutilisateurs contournent cette vérification.)
-  </p></div><div class="refsect1" id="id-1.9.3.80.8"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="id-1.9.3.80.8" }
+
+<div class="pgContent"><p>
    Créer un schéma :
    </p><pre class="programlisting">CREATE SCHEMA mon_schema;
   </pre><p>
@@ -87,7 +114,11 @@ CREATE TABLE hollywood.films (titre text, sortie date, recompenses text[]);
 CREATE VIEW hollywood.gagnants AS
     SELECT titre, sortie FROM hollywood.films WHERE recompenses IS NOT NULL;
   </pre><p>
- </p></div><div class="refsect1" id="id-1.9.3.80.9"><h2>Compatibilité</h2><p>
+ </p></div>
+
+## Compatibilité { id="id-1.9.3.80.9" }
+
+<div class="pgContent"><p>
   Le standard SQL autorise une clause <code class="literal">DEFAULT CHARACTER SET</code> dans
   <code class="command">CREATE SCHEMA</code>, et des types de sous-commandes
   en plus grand nombre que ceux supportés actuellement par <span class="productname">PostgreSQL</span>.
@@ -109,4 +140,8 @@ CREATE VIEW hollywood.gagnants AS
  </p><p>
   La clause <code class="literal">IF NOT EXISTS</code> est une extension
   <span class="productname">PostgreSQL</span>.
- </p></div><div class="refsect1" id="id-1.9.3.80.10"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-alterschema.html" title="ALTER SCHEMA"><span class="refentrytitle">ALTER SCHEMA</span></a>, <a class="xref" href="sql-dropschema.html" title="DROP SCHEMA"><span class="refentrytitle">DROP SCHEMA</span></a></span></div></div></div></body></html>
+ </p></div>
+
+## Voir aussi { id="id-1.9.3.80.10" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-alterschema.html" title="ALTER SCHEMA"><span class="refentrytitle">ALTER SCHEMA</span></a>, <a class="xref" href="sql-dropschema.html" title="DROP SCHEMA"><span class="refentrytitle">DROP SCHEMA</span></a></span></div>

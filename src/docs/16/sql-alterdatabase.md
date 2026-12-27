@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>ALTER DATABASE</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-alterconversion.html" title="ALTER CONVERSION" /><link rel="next" href="sql-alterdefaultprivileges.html" title="ALTER DEFAULT PRIVILEGES" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">ALTER DATABASE</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-alterconversion.html" title="ALTER CONVERSION">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-alterdefaultprivileges.html" title="ALTER DEFAULT PRIVILEGES">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">ALTER CONVERSION </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> ALTER DEFAULT PRIVILEGES</td></tr></table></div><div class="refentry" id="SQL-ALTERDATABASE"><div class="titlepage"></div><a id="id-1.9.3.7.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">ALTER DATABASE</span></h2><p>ALTER DATABASE — Modifier une base de données</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">ALTER DATABASE <em class="replaceable"><code>nom</code></em> [ [ WITH ] <em class="replaceable"><code>option</code></em> [ ... ] ]
+---
+title: "ALTER DATABASE"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">ALTER DATABASE</span><div class="supported-versions">Supported Versions: <a href="../18/sql-alterdatabase.html">18</a> / <a href="../17/sql-alterdatabase.html">17</a> / <strong>16</strong> / <a href="../15/sql-alterdatabase.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-alterconversion.html" title="ALTER CONVERSION">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-alterdefaultprivileges.html" title="ALTER DEFAULT PRIVILEGES">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">ALTER CONVERSION </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> ALTER DEFAULT PRIVILEGES</td></tr></table></div><a id="SQL-ALTERDATABASE"></a><div class="titlepage"></div><a id="id-1.9.3.7.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">ALTER DATABASE</span>
+
+<div class="pgContent"><p>ALTER DATABASE — Modifier une base de données</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">ALTER DATABASE <em class="replaceable"><code>nom</code></em> [ [ WITH ] <em class="replaceable"><code>option</code></em> [ ... ] ]
 
 <span class="phrase">où <em class="replaceable"><code>option</code></em> peut être :</span>
 
@@ -18,7 +29,11 @@ ALTER DATABASE <em class="replaceable"><code>nom</code></em> SET <em class="repl
 ALTER DATABASE <em class="replaceable"><code>nom</code></em> SET <em class="replaceable"><code>paramètre</code></em> FROM CURRENT
 ALTER DATABASE <em class="replaceable"><code>nom</code></em> RESET <em class="replaceable"><code>paramètre</code></em>
 ALTER DATABASE <em class="replaceable"><code>nom</code></em> RESET ALL
-  </pre></div><div class="refsect1" id="id-1.9.3.7.5"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.7.5" }
+
+<div class="pgContent"><p>
    <code class="command">ALTER DATABASE</code> modifie la définition d'une base de
    données.
   </p><p>
@@ -59,7 +74,11 @@ ALTER DATABASE <em class="replaceable"><code>nom</code></em> RESET ALL
    défaut de la session pour une base. Certaines variables ne peuvent pas être
    configurées de cette façon pour une base de données ou peuvent seulement être
    configurées par un superutilisateur.
-  </p></div><div class="refsect1" id="id-1.9.3.7.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.7.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
       Le nom de la base dont les attributs sont à modifier.
      </p></dd><dt><span class="term"><em class="replaceable"><code>connexions_autorisées</code></em></span></dt><dd><p>
       Personne ne peut se connecter à cette base de données lorsque cette option
@@ -95,18 +114,34 @@ ALTER DATABASE <em class="replaceable"><code>nom</code></em> RESET ALL
      </p><p>
       Voir <a class="xref" href="sql-set.html" title="SET"><span class="refentrytitle">SET</span></a> et <a class="xref" href="runtime-config.html" title="Chapitre 20. Configuration du serveur">Chapitre 20</a> pour
       plus d'informations sur les noms de paramètres et valeurs autorisées.
-     </p></dd></dl></div></div><div class="refsect1" id="id-1.9.3.7.7"><h2>Notes</h2><p>
+     </p></dd></dl></div></div>
+
+## Notes { id="id-1.9.3.7.7" }
+
+<div class="pgContent"><p>
    Il est possible de lier une valeur de session par défaut à un rôle plutôt
    qu'à une base. Voir <a class="xref" href="sql-alterrole.html" title="ALTER ROLE"><span class="refentrytitle">ALTER ROLE</span></a> à ce propos. En cas de
    conflit, les configurations spécifiques au rôle l'emportent sur celles
    spécifiques à la base.
-  </p></div><div class="refsect1" id="id-1.9.3.7.8"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="id-1.9.3.7.8" }
+
+<div class="pgContent"><p>
    Désactiver les parcours d'index par défaut de la base
    <code class="literal">test</code> ::
 
    </p><pre class="programlisting">ALTER DATABASE test SET enable_indexscan TO off;
    </pre><p>
-  </p></div><div class="refsect1" id="id-1.9.3.7.9"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="id-1.9.3.7.9" }
+
+<div class="pgContent"><p>
    La commande <code class="command">ALTER DATABASE</code> est une extension
    <span class="productname">PostgreSQL</span>.
-  </p></div><div class="refsect1" id="id-1.9.3.7.10"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-createdatabase.html" title="CREATE DATABASE"><span class="refentrytitle">CREATE DATABASE</span></a>, <a class="xref" href="sql-dropdatabase.html" title="DROP DATABASE"><span class="refentrytitle">DROP DATABASE</span></a>, <a class="xref" href="sql-set.html" title="SET"><span class="refentrytitle">SET</span></a>, <a class="xref" href="sql-createtablespace.html" title="CREATE TABLESPACE"><span class="refentrytitle">CREATE TABLESPACE</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.7.10" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-createdatabase.html" title="CREATE DATABASE"><span class="refentrytitle">CREATE DATABASE</span></a>, <a class="xref" href="sql-dropdatabase.html" title="DROP DATABASE"><span class="refentrytitle">DROP DATABASE</span></a>, <a class="xref" href="sql-set.html" title="SET"><span class="refentrytitle">SET</span></a>, <a class="xref" href="sql-createtablespace.html" title="CREATE TABLESPACE"><span class="refentrytitle">CREATE TABLESPACE</span></a></span></div>

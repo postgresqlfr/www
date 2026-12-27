@@ -1,5 +1,14 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>56.4. Conventions diverses de codage</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="error-style-guide.html" title="56.3. Guide de style des messages d'erreur" /><link rel="next" href="nls.html" title="Chapitre 57. Support natif des langues" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="source.html">Conventions de codage pour PostgreSQL</a></span> » <span class="breadcrumb-node">Conventions diverses de codage</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="error-style-guide.html" title="56.3. Guide de style des messages d'erreur">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="source.html" title="Chapitre 56. Conventions de codage pour PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="nls.html" title="Chapitre 57. Support natif des langues">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">56.3. Guide de style des messages d'erreur </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Chapitre 57. Support natif des langues</td></tr></table></div><div class="sect1" id="SOURCE-CONVENTIONS"><div class="titlepage"><div><div><h2 class="title" style="clear: both">56.4. Conventions diverses de codage <a href="#SOURCE-CONVENTIONS" class="id_link">#</a></h2></div></div></div><div class="simplesect" id="SOURCE-CONVENTIONS-C-STANDARD"><div class="titlepage"><div><div><h3 class="title">Standard C <a href="#SOURCE-CONVENTIONS-C-STANDARD" class="id_link">#</a></h3></div></div></div><p>
+---
+title: "56.4. Conventions diverses de codage"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="source.html">Conventions de codage pour PostgreSQL</a></span> » <span class="breadcrumb-node">Conventions diverses de codage</span><div class="supported-versions">Supported Versions: <a href="../18/source-conventions.html">18</a> / <a href="../17/source-conventions.html">17</a> / <strong>16</strong> / <a href="../15/source-conventions.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="error-style-guide.html" title="56.3. Guide de style des messages d'erreur">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="source.html" title="Chapitre 56. Conventions de codage pour PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="nls.html" title="Chapitre 57. Support natif des langues">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">56.3. Guide de style des messages d'erreur </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Chapitre 57. Support natif des langues</td></tr></table></div></div>
+
+## 56\.4\. Conventions diverses de codage { id="SOURCE-CONVENTIONS" }
+
+### Standard C { id="SOURCE-CONVENTIONS-C-STANDARD" }
+
+<div class="pgContent"><p>
      Le code dans <span class="productname">PostgreSQL</span> devrait seulement se
      baser sur les fonctionnalités disponibles dans le standard C99. Ceci
      signifie qu'un compilateur se conformant au standard C99 doit être
@@ -25,7 +34,11 @@
      d'un remplacement C99 compatible réalisant les mêmes vérifications, mais
      émet des messages plutôt incompréhensibles et nous n'utilisons pas
      <code class="literal">__builtin_constant_p</code>.
-    </p></div><div class="simplesect" id="SOURCE-CONVENTIONS-MACROS-INLINE"><div class="titlepage"><div><div><h3 class="title">Macros du style fonctions et fonctions inline <a href="#SOURCE-CONVENTIONS-MACROS-INLINE" class="id_link">#</a></h3></div></div></div><p>
+    </p></div>
+
+### Macros du style fonctions et fonctions inline { id="SOURCE-CONVENTIONS-MACROS-INLINE" }
+
+<div class="pgContent"><p>
      Les macros avec arguments et les fonctions <code class="literal">static inline</code>
      peuvent être utilisés. Ces dernières sont préférables s'il y a un risque
      de multiples évaluations si elles sont écrites en tant que macro, comme le
@@ -59,7 +72,11 @@ MemoryContextSwitchTo(MemoryContext context)
    est donc cachée avec un <code class="literal">#ifndef FRONTEND</code>. Cette règle
    existe parce que certains compilateurs émettent des références aux symboles
    contenus dans les fonctions inline même si la fonction n'est pas utilisée.
-  </p></div><div class="simplesect" id="SOURCE-CONVENTIONS-SIGNAL-HANDLERS"><div class="titlepage"><div><div><h3 class="title">Écrire des gestionnaires de signaux <a href="#SOURCE-CONVENTIONS-SIGNAL-HANDLERS" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### Écrire des gestionnaires de signaux { id="SOURCE-CONVENTIONS-SIGNAL-HANDLERS" }
+
+<div class="pgContent"><p>
    Pour pouvoir être exécuté à l'intérieur d'un gestionnaire de signal, le
    code doit être écrit avec beaucoup d'attention. Le problème fondamental
    est qu'une gestion de signal peut interrompre le code à tout moment, sauf
@@ -96,7 +113,11 @@ handle_sighup(SIGNAL_ARGS)
    <code class="function">SetLatch()</code> pourrait le modifier. Si cela n'était pas
    fait, le code interrompi qui était en train d'inspecter
    <code class="varname">errno</code> pourrait voir la mauvaise valeur.
-  </p></div><div class="simplesect" id="SOURCE-CONVENTIONS-FUNCTION-POINTERS"><div class="titlepage"><div><div><h3 class="title">Appeler des pointeurs de fonction <a href="#SOURCE-CONVENTIONS-FUNCTION-POINTERS" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### Appeler des pointeurs de fonction { id="SOURCE-CONVENTIONS-FUNCTION-POINTERS" }
+
+<div class="pgContent"><p>
    Pour plus de clarté, il est préféré de déréférencer explicitement un
    pointeur de fonction lors de l'appel de cette fonction si le pointeur est
    une simple variable, par exemple :
@@ -110,4 +131,4 @@ handle_sighup(SIGNAL_ARGS)
    </p><pre class="programlisting">
 paramInfo-&gt;paramFetch(paramInfo, paramId);
    </pre><p>
-  </p></div></div></div></body></html>
+  </p></div>

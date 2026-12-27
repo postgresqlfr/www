@@ -1,7 +1,13 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>7.8. Requêtes WITH (Common Table Expressions)</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="queries-values.html" title="7.7. Listes VALUES" /><link rel="next" href="datatype.html" title="Chapitre 8. Types de données" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="queries.html">Requêtes</a></span> » <span class="breadcrumb-node">Requêtes <code class="literal">WITH</code> (<span class="foreignphrase"><em class="foreignphrase">Common Table
-      Expressions</em></span>)</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="queries-values.html" title="7.7. Listes VALUES">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="queries.html" title="Chapitre 7. Requêtes">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="datatype.html" title="Chapitre 8. Types de données">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">7.7. Listes <code class="literal">VALUES</code> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Chapitre 8. Types de données</td></tr></table></div><div class="sect1" id="QUERIES-WITH"><div class="titlepage"><div><div><h2 class="title" style="clear: both">7.8. Requêtes <code class="literal">WITH</code> (<span class="foreignphrase"><em class="foreignphrase">Common Table
-      Expressions</em></span>) <a href="#QUERIES-WITH" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="queries-with.html#QUERIES-WITH-SELECT">7.8.1. <code class="command">SELECT</code> dans <code class="literal">WITH</code></a></span></dt><dt><span class="sect2"><a href="queries-with.html#QUERIES-WITH-RECURSIVE">7.8.2. Requêtes récursives</a></span></dt><dt><span class="sect2"><a href="queries-with.html#QUERIES-WITH-CTE-MATERIALIZATION">7.8.3. Matérialisation des CTE</a></span></dt><dt><span class="sect2"><a href="queries-with.html#QUERIES-WITH-MODIFYING">7.8.4. Ordres de modification de données avec <code class="literal">WITH</code></a></span></dt></dl></div><a id="id-1.5.6.12.2" class="indexterm"></a><a id="id-1.5.6.12.3" class="indexterm"></a><p>
+---
+title: "7.8. Requêtes WITH (Common Table Expressions)"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="queries.html">Requêtes</a></span> » <span class="breadcrumb-node">Requêtes <code class="literal">WITH</code> (<span class="foreignphrase"><em class="foreignphrase">Common Table
+      Expressions</em></span>)</span><div class="supported-versions">Supported Versions: <a href="../18/queries-with.html">18</a> / <a href="../17/queries-with.html">17</a> / <strong>16</strong> / <a href="../15/queries-with.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="queries-values.html" title="7.7. Listes VALUES">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="queries.html" title="Chapitre 7. Requêtes">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="datatype.html" title="Chapitre 8. Types de données">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">7.7. Listes <code class="literal">VALUES</code> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Chapitre 8. Types de données</td></tr></table></div></div>
+
+## 7\.8\. Requêtes <code class="literal">WITH</code> (<span class="foreignphrase"><em class="foreignphrase">Common Table Expressions</em></span>) { id="QUERIES-WITH" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="queries-with.html#QUERIES-WITH-SELECT">7.8.1. <code class="command">SELECT</code> dans <code class="literal">WITH</code></a></span></dt><dt><span class="sect2"><a href="queries-with.html#QUERIES-WITH-RECURSIVE">7.8.2. Requêtes récursives</a></span></dt><dt><span class="sect2"><a href="queries-with.html#QUERIES-WITH-CTE-MATERIALIZATION">7.8.3. Matérialisation des CTE</a></span></dt><dt><span class="sect2"><a href="queries-with.html#QUERIES-WITH-MODIFYING">7.8.4. Ordres de modification de données avec <code class="literal">WITH</code></a></span></dt></dl></div><a id="id-1.5.6.12.2" class="indexterm"></a><a id="id-1.5.6.12.3" class="indexterm"></a><p>
      <code class="literal">WITH</code> fournit un moyen d'écrire des ordres
      auxiliaires pour les utiliser dans des requêtes plus importantes. Ces
      requêtes, qui sont souvent appelées Common Table Expressions ou
@@ -14,7 +20,11 @@
      être un <code class="command">SELECT</code>, <code class="command">INSERT</code>,
      <code class="command">UPDATE</code>, <code class="command">DELETE</code> ou
      <code class="command">MERGE</code>.
-    </p><div class="sect2" id="QUERIES-WITH-SELECT"><div class="titlepage"><div><div><h3 class="title">7.8.1. <code class="command">SELECT</code> dans <code class="literal">WITH</code> <a href="#QUERIES-WITH-SELECT" class="id_link">#</a></h3></div></div></div><p>
+    </p></div>
+
+### 7\.8\.1\. <code class="command">SELECT</code> dans <code class="literal">WITH</code> { id="QUERIES-WITH-SELECT" }
+
+<div class="pgContent"><p>
       L'intérêt de <code class="command">SELECT</code> dans <code class="literal">WITH</code> est de
       diviser des requêtes complexes en parties plus simples. Un exemple est:
 
@@ -48,7 +58,11 @@ GROUP BY region, produit;</pre><p>
    <code class="literal">WITH</code>, mais aurait alors nécessité deux niveaux de
    sous-<code class="command">SELECT</code> imbriqués. Les choses sont un peu plus faciles à suivre de cette
    façon.
-  </p></div><div class="sect2" id="QUERIES-WITH-RECURSIVE"><div class="titlepage"><div><div><h3 class="title">7.8.2. Requêtes récursives <a href="#QUERIES-WITH-RECURSIVE" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 7\.8\.2\. Requêtes récursives { id="QUERIES-WITH-RECURSIVE" }
+
+<div class="pgContent"><p>
    <a id="id-1.5.6.12.6.2.1" class="indexterm"></a>
    Le modificateur optionnel <code class="literal">RECURSIVE</code> fait passer
    <code class="literal">WITH</code> du statut de simple aide syntaxique à celui de
@@ -112,7 +126,11 @@ SELECT sum(n) FROM t;</pre><p>
 SELECT sous_partie, SUM(quantite) as quantite_totale
 FROM parties_incluses
 GROUP BY sous_partie</pre><p>
-  </p><div class="sect3" id="QUERIES-WITH-SEARCH"><div class="titlepage"><div><div><h4 class="title">7.8.2.1. Ordre de recherche <a href="#QUERIES-WITH-SEARCH" class="id_link">#</a></h4></div></div></div><p>
+  </p></div>
+
+#### 7\.8\.2\.1\. Ordre de recherche { id="QUERIES-WITH-SEARCH" }
+
+<div class="pgContent"><p>
     Lors du calcul d'un parcours d'arbre en utilisant une requête récursive,
     vous pourriez vouloir trier les résultats soit en
     <span class="foreignphrase"><em class="foreignphrase">depth-first</em></span> soit en
@@ -238,7 +256,11 @@ SELECT * FROM search_tree ORDER BY ordercol;
     des colonnes à tracer pour le tri et un nom de colonnes qui contiendra
     les données résults pouvant être utilisée pour le tri. Cette colonne sera
     ajoutée implicitement aux lignes en sortie de la CTE.
-   </p></div><div class="sect3" id="QUERIES-WITH-CYCLE"><div class="titlepage"><div><div><h4 class="title">7.8.2.2. Détection de cycles <a href="#QUERIES-WITH-CYCLE" class="id_link">#</a></h4></div></div></div><p>
+   </p></div>
+
+#### 7\.8\.2\.2\. Détection de cycles { id="QUERIES-WITH-CYCLE" }
+
+<div class="pgContent"><p>
    Quand on travaille avec des requêtes récursives, il est important d'être sûr
    que la partie récursive de la requête finira par ne retourner aucun enregistrement,
    au risque sinon de voir la requête boucler indéfiniment. Quelquefois, utiliser
@@ -374,7 +396,11 @@ SELECT n FROM t <span class="emphasis"><strong>LIMIT 100</strong></span>;
       de trier les résultats de la requête récursive, ou si vous les joignez à une
       autre table, parce dans ces cas, la requête extérieure essaiera habituellement
       de récupérer toute la sortie de la requête <code class="literal">WITH</code> de toute façon.
-     </p></div></div><div class="sect2" id="QUERIES-WITH-CTE-MATERIALIZATION"><div class="titlepage"><div><div><h3 class="title">7.8.3. Matérialisation des CTE <a href="#QUERIES-WITH-CTE-MATERIALIZATION" class="id_link">#</a></h3></div></div></div><p>
+     </p></div>
+
+### 7\.8\.3\. Matérialisation des CTE { id="QUERIES-WITH-CTE-MATERIALIZATION" }
+
+<div class="pgContent"><p>
       Une propriété intéressante des requêtes <code class="literal">WITH</code> est qu'elles
       ne sont évaluées qu'une seule fois par exécution de la requête parente ou
       des requêtes <code class="literal">WITH</code> sœurs.
@@ -464,7 +490,11 @@ SELECT * FROM w AS w1 JOIN w AS w2 ON w1.f = w2.f;
       ou <code class="command">MERGE</code>.
       Dans chaque cas, le mécanisme fournit en fait des tables temporaires auxquelles on
       peut faire référence dans la commande principale.
-     </p></div><div class="sect2" id="QUERIES-WITH-MODIFYING"><div class="titlepage"><div><div><h3 class="title">7.8.4. Ordres de modification de données avec <code class="literal">WITH</code> <a href="#QUERIES-WITH-MODIFYING" class="id_link">#</a></h3></div></div></div><p>
+     </p></div>
+
+### 7\.8\.4\. Ordres de modification de données avec <code class="literal">WITH</code> { id="QUERIES-WITH-MODIFYING" }
+
+<div class="pgContent"><p>
       Vous pouvez utiliser des ordres de modification de données (<code class="command">INSERT</code>,
       <code class="command">UPDATE</code> ou <code class="command">DELETE</code>, mais pas <code class="command">MERGE</code>)
       dans <code class="literal">WITH</code>. Cela
@@ -586,4 +616,4 @@ SELECT * FROM t;
       À l'heure actuelle, les tables utilisées comme cibles d'un ordre modifiant les données
       dans un <code class="literal">WITH</code> ne doivent avoir ni règle conditionnelle, ni règle
       <code class="literal">ALSO</code>, ni une règle <code class="literal">INSTEAD</code> qui génère plusieurs ordres.
-     </p></div></div></div></body></html>
+     </p></div>

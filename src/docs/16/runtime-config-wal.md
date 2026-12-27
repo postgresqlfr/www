@@ -1,8 +1,19 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>20.5. Write Ahead Log</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="runtime-config-resource.html" title="20.4. Consommation des ressources" /><link rel="next" href="runtime-config-replication.html" title="20.6. Réplication" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="runtime-config.html">Configuration du serveur</a></span> » <span class="breadcrumb-node">Write Ahead Log</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="runtime-config-resource.html" title="20.4. Consommation des ressources">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="runtime-config.html" title="Chapitre 20. Configuration du serveur">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="runtime-config-replication.html" title="20.6. Réplication">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">20.4. Consommation des ressources </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 20.6. Réplication</td></tr></table></div><div class="sect1" id="RUNTIME-CONFIG-WAL"><div class="titlepage"><div><div><h2 class="title" style="clear: both">20.5. Write Ahead Log <a href="#RUNTIME-CONFIG-WAL" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="runtime-config-wal.html#RUNTIME-CONFIG-WAL-SETTINGS">20.5.1. Paramètres</a></span></dt><dt><span class="sect2"><a href="runtime-config-wal.html#RUNTIME-CONFIG-WAL-CHECKPOINTS">20.5.2. Points de vérification</a></span></dt><dt><span class="sect2"><a href="runtime-config-wal.html#RUNTIME-CONFIG-WAL-ARCHIVING">20.5.3. Archivage</a></span></dt><dt><span class="sect2"><a href="runtime-config-wal.html#RUNTIME-CONFIG-WAL-RECOVERY">20.5.4. Restauration</a></span></dt><dt><span class="sect2"><a href="runtime-config-wal.html#RUNTIME-CONFIG-WAL-ARCHIVE-RECOVERY">20.5.5. Restauration des archives</a></span></dt><dt><span class="sect2"><a href="runtime-config-wal.html#RUNTIME-CONFIG-WAL-RECOVERY-TARGET">20.5.6. Cible de restauration</a></span></dt></dl></div><p>
+---
+title: "20.5. Write Ahead Log"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="runtime-config.html">Configuration du serveur</a></span> » <span class="breadcrumb-node">Write Ahead Log</span><div class="supported-versions">Supported Versions: <a href="../18/runtime-config-wal.html">18</a> / <a href="../17/runtime-config-wal.html">17</a> / <strong>16</strong> / <a href="../15/runtime-config-wal.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="runtime-config-resource.html" title="20.4. Consommation des ressources">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="runtime-config.html" title="Chapitre 20. Configuration du serveur">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="runtime-config-replication.html" title="20.6. Réplication">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">20.4. Consommation des ressources </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 20.6. Réplication</td></tr></table></div></div>
+
+## 20\.5\. Write Ahead Log { id="RUNTIME-CONFIG-WAL" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="runtime-config-wal.html#RUNTIME-CONFIG-WAL-SETTINGS">20.5.1. Paramètres</a></span></dt><dt><span class="sect2"><a href="runtime-config-wal.html#RUNTIME-CONFIG-WAL-CHECKPOINTS">20.5.2. Points de vérification</a></span></dt><dt><span class="sect2"><a href="runtime-config-wal.html#RUNTIME-CONFIG-WAL-ARCHIVING">20.5.3. Archivage</a></span></dt><dt><span class="sect2"><a href="runtime-config-wal.html#RUNTIME-CONFIG-WAL-RECOVERY">20.5.4. Restauration</a></span></dt><dt><span class="sect2"><a href="runtime-config-wal.html#RUNTIME-CONFIG-WAL-ARCHIVE-RECOVERY">20.5.5. Restauration des archives</a></span></dt><dt><span class="sect2"><a href="runtime-config-wal.html#RUNTIME-CONFIG-WAL-RECOVERY-TARGET">20.5.6. Cible de restauration</a></span></dt></dl></div><p>
  Voir aussi la <a class="xref" href="wal-configuration.html" title="30.5. Configuration des journaux de transaction">Section 30.5</a> pour plus d'informations
  sur la configuration de ces paramètres.
-</p><div class="sect2" id="RUNTIME-CONFIG-WAL-SETTINGS"><div class="titlepage"><div><div><h3 class="title">20.5.1. Paramètres <a href="#RUNTIME-CONFIG-WAL-SETTINGS" class="id_link">#</a></h3></div></div></div><div class="variablelist"><dl class="variablelist"><dt id="GUC-WAL-LEVEL"><span class="term"><code class="varname">wal_level</code> (<code class="type">enum</code>)</span> <a href="#GUC-WAL-LEVEL" class="id_link">#</a></dt><dd><a id="id-1.6.7.8.3.2.1.2.1" class="indexterm"></a><p>
+</p></div>
+
+### 20\.5\.1\. Paramètres { id="RUNTIME-CONFIG-WAL-SETTINGS" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt id="GUC-WAL-LEVEL"><span class="term"><code class="varname">wal_level</code> (<code class="type">enum</code>)</span> <a href="#GUC-WAL-LEVEL" class="id_link">#</a></dt><dd><a id="id-1.6.7.8.3.2.1.2.1" class="indexterm"></a><p>
      <code class="varname">wal_level</code> détermine la quantité d'informations
      écrite dans les journaux de transactions.
      <code class="varname">wal_level</code> détermine la quantité d'informations qui sera
@@ -398,7 +409,11 @@
      importante rend plus probable le fait qu'au moins une autre
      transaction soit prête à valider pendant le délai. La
      valeur par défaut est de cinq transactions.
-    </p></dd></dl></div></div><div class="sect2" id="RUNTIME-CONFIG-WAL-CHECKPOINTS"><div class="titlepage"><div><div><h3 class="title">20.5.2. Points de vérification <a href="#RUNTIME-CONFIG-WAL-CHECKPOINTS" class="id_link">#</a></h3></div></div></div><div class="variablelist"><dl class="variablelist"><dt id="GUC-CHECKPOINT-TIMEOUT"><span class="term"><code class="varname">checkpoint_timeout</code> (<code class="type">integer</code>)</span> <a href="#GUC-CHECKPOINT-TIMEOUT" class="id_link">#</a></dt><dd><a id="id-1.6.7.8.4.2.1.2.1" class="indexterm"></a><p>
+    </p></dd></dl></div></div>
+
+### 20\.5\.2\. Points de vérification { id="RUNTIME-CONFIG-WAL-CHECKPOINTS" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt id="GUC-CHECKPOINT-TIMEOUT"><span class="term"><code class="varname">checkpoint_timeout</code> (<code class="type">integer</code>)</span> <a href="#GUC-CHECKPOINT-TIMEOUT" class="id_link">#</a></dt><dd><a id="id-1.6.7.8.4.2.1.2.1" class="indexterm"></a><p>
      Temps maximum entre deux points de vérification automatique des WAL.
      Si cette valeur est indiquée sans unité, elle est considérée comme un nombre
      de secondes. L'intervalle valide se situe entre 30 secondes et un jour. La
@@ -483,7 +498,11 @@
      considérée être un nombre de Mo. La valeur par défaut est 80 Mo. Ce
      paramètre ne peut être configuré que dans le fichier
      <code class="filename">postgresql.conf</code> ou indiqué sur la ligne de commande.
-    </p></dd></dl></div></div><div class="sect2" id="RUNTIME-CONFIG-WAL-ARCHIVING"><div class="titlepage"><div><div><h3 class="title">20.5.3. Archivage <a href="#RUNTIME-CONFIG-WAL-ARCHIVING" class="id_link">#</a></h3></div></div></div><div class="variablelist"><dl class="variablelist"><dt id="GUC-ARCHIVE-MODE"><span class="term"><code class="varname">archive_mode</code> (<code class="type">enum</code>)</span> <a href="#GUC-ARCHIVE-MODE" class="id_link">#</a></dt><dd><a id="id-1.6.7.8.5.2.1.2.1" class="indexterm"></a><p>
+    </p></dd></dl></div></div>
+
+### 20\.5\.3\. Archivage { id="RUNTIME-CONFIG-WAL-ARCHIVING" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt id="GUC-ARCHIVE-MODE"><span class="term"><code class="varname">archive_mode</code> (<code class="type">enum</code>)</span> <a href="#GUC-ARCHIVE-MODE" class="id_link">#</a></dt><dd><a id="id-1.6.7.8.5.2.1.2.1" class="indexterm"></a><p>
      Quand <code class="varname">archive_mode</code> est activé, les segments WAL remplis
      peuvent être archivés en configurant <a class="xref" href="runtime-config-wal.html#GUC-ARCHIVE-COMMAND">archive_command</a>
      ou <a class="xref" href="runtime-config-wal.html#GUC-ARCHIVE-LIBRARY">archive_library</a>. En plus de
@@ -576,7 +595,11 @@
      comme un nombre de secondes. Ce paramètre ne peut être configuré que dans
      le fichier <code class="filename">postgresql.conf</code> ou indiqué sur la ligne de
      commande.
-    </p></dd></dl></div></div><div class="sect2" id="RUNTIME-CONFIG-WAL-RECOVERY"><div class="titlepage"><div><div><h3 class="title">20.5.4. Restauration <a href="#RUNTIME-CONFIG-WAL-RECOVERY" class="id_link">#</a></h3></div></div></div><a id="id-1.6.7.8.6.2" class="indexterm"></a><p>
+    </p></dd></dl></div></div>
+
+### 20\.5\.4\. Restauration { id="RUNTIME-CONFIG-WAL-RECOVERY" }
+
+<div class="pgContent"><a id="id-1.6.7.8.6.2" class="indexterm"></a><p>
   Cette section décrit les paramètres s'appliquant à la restauration en général,
   affectant donc la restauration après un crash, la réplication en flux et la
   réplication à partir des archives.
@@ -606,7 +629,11 @@
      trouver les blocs à récupérer en avance. Si cette valeur n'a pas d'unité,
      elle sera considérée comme un nombre d'octets. La valeur par défaut est de
      512 Ko.
-    </p></dd></dl></div></div><div class="sect2" id="RUNTIME-CONFIG-WAL-ARCHIVE-RECOVERY"><div class="titlepage"><div><div><h3 class="title">20.5.5. Restauration des archives <a href="#RUNTIME-CONFIG-WAL-ARCHIVE-RECOVERY" class="id_link">#</a></h3></div></div></div><a id="id-1.6.7.8.7.2" class="indexterm"></a><p>
+    </p></dd></dl></div></div>
+
+### 20\.5\.5\. Restauration des archives { id="RUNTIME-CONFIG-WAL-ARCHIVE-RECOVERY" }
+
+<div class="pgContent"><a id="id-1.6.7.8.7.2" class="indexterm"></a><p>
   Cette section décrit la configuration s'appliquant uniquement pendant la
   durée d'une restauration. Les paramètres doivent être reconfigurés pour
   toute restauration que vous souhaitez réaliser.
@@ -729,7 +756,11 @@ restore_command = 'copy "C:\\server\\archivedir\\%f" "%p"'  # Windows
         Ce paramètre peut seulement être configuré dans le fichier
         <code class="filename">postgresql.conf</code> ou sur la ligne de commande du
         serveur.
-       </p></dd></dl></div></div><div class="sect2" id="RUNTIME-CONFIG-WAL-RECOVERY-TARGET"><div class="titlepage"><div><div><h3 class="title">20.5.6. Cible de restauration <a href="#RUNTIME-CONFIG-WAL-RECOVERY-TARGET" class="id_link">#</a></h3></div></div></div><p>
+       </p></dd></dl></div></div>
+
+### 20\.5\.6\. Cible de restauration { id="RUNTIME-CONFIG-WAL-RECOVERY-TARGET" }
+
+<div class="pgContent"><p>
       Par défaut, la restauration continuera jusqu'à la fin des WAL. Les
       paramètres suivants peuvent être utilisés pour indiquer un point d'arrêt
       précédent. Au moins un des paramètres parmi
@@ -870,4 +901,4 @@ restore_command = 'copy "C:\\server\\archivedir\\%f" "%p"'  # Windows
         Dans tous les cas, si une cible de restauration est configurée mais
         que la restauration d'archive se termine avant d'avoir atteint la
         cible, le serveur s'arrêtera avec une erreur fatale.
-       </p></dd></dl></div></div></div></div></body></html>
+       </p></dd></dl></div></div>

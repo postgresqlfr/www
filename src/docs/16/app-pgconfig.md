@@ -1,12 +1,31 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>pg_config</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="pgbench.html" title="pgbench" /><link rel="next" href="app-pgdump.html" title="pg_dump" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="reference-client.html">Applications client de PostgreSQL</a></span> » <span class="breadcrumb-node"><span class="application">pg_config</span></span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="pgbench.html" title="pgbench">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="reference-client.html" title="Applications client de PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="app-pgdump.html" title="pg_dump">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top"><span class="application">pgbench</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> <span class="application">pg_dump</span></td></tr></table></div><div class="refentry" id="APP-PGCONFIG"><div class="titlepage"></div><a id="id-1.9.4.12.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle"><span class="application">pg_config</span></span></h2><p>pg_config — récupèrer des informations sur la version installée de
-   <span class="productname">PostgreSQL</span></p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p id="id-1.9.4.12.4.1"><code class="command">pg_config</code> [<em class="replaceable"><code>option</code></em>...]</p></div></div><div class="refsect1" id="id-1.9.4.12.5"><h2>Description</h2><p>
+---
+title: "pg_config"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="reference-client.html">Applications client de PostgreSQL</a></span> » <span class="breadcrumb-node"><span class="application">pg_config</span></span><div class="supported-versions">Supported Versions: <a href="../18/app-pgconfig.html">18</a> / <a href="../17/app-pgconfig.html">17</a> / <strong>16</strong> / <a href="../15/app-pgconfig.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="pgbench.html" title="pgbench">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="reference-client.html" title="Applications client de PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="app-pgdump.html" title="pg_dump">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top"><span class="application">pgbench</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> <span class="application">pg_dump</span></td></tr></table></div><a id="APP-PGCONFIG"></a><div class="titlepage"></div><a id="id-1.9.4.12.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle"><span class="application">pg\_config</span></span>
+
+<div class="pgContent"><p>pg_config — récupèrer des informations sur la version installée de
+   <span class="productname">PostgreSQL</span></p></div>
+
+## Synopsis
+
+<div class="pgContent"><div class="cmdsynopsis"><p id="id-1.9.4.12.4.1"><code class="command">pg_config</code> [<em class="replaceable"><code>option</code></em>...]</p></div></div>
+
+## Description { id="id-1.9.4.12.5" }
+
+<div class="pgContent"><p>
    L'outil <span class="application">pg_config</span> affiche les paramètres de configuration de
    la version installée de <span class="productname">PostgreSQL</span>. Il peut, par
    exemple, d'être utilisé par des paquets logiciels qui souhaitent s'interfacer
    avec <span class="productname">PostgreSQL</span> pour faciliter la recherche des fichiers
    d'entêtes requis et des bibliothèques.
-  </p></div><div class="refsect1" id="id-1.9.4.12.6"><h2>Options</h2><p>
+  </p></div>
+
+## Options { id="id-1.9.4.12.6" }
+
+<div class="pgContent"><p>
    Pour utiliser <span class="application">pg_config</span>, une ou plusieurs des
    options suivantes doivent être fournies :
    </p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="option">--bindir</code></span></dt><dd><p>
@@ -99,7 +118,11 @@
    Si plusieurs options sont données, l'information est affichée dans cet ordre,
    un élément par ligne. Si aucune option n'est donnée, toutes les informations
    disponibles sont affichées avec des étiquettes.
-  </p></div><div class="refsect1" id="id-1.9.4.12.7"><h2>Notes</h2><p>
+  </p></div>
+
+## Notes { id="id-1.9.4.12.7" }
+
+<div class="pgContent"><p>
    Les options <code class="option">--docdir</code>, <code class="option">--pkgincludedir</code>,
    <code class="option">--localedir</code>, <code class="option">--mandir</code>,
    <code class="option">--sharedir</code>, <code class="option">--sysconfdir</code>,
@@ -111,7 +134,11 @@
    L'option <code class="option">--htmldir</code> n'est disponible qu'à partir de
    <span class="productname">PostgreSQL</span> 8.4.
    The option <code class="option">--ldflags_ex</code> was added in <span class="productname">PostgreSQL</span> 9.0.
-  </p></div><div class="refsect1" id="id-1.9.4.12.8"><h2>Exemple</h2><p>
+  </p></div>
+
+## Exemple { id="id-1.9.4.12.8" }
+
+<div class="pgContent"><p>
    Reproduire la configuration de construction de l'installation actuelle
    de PostgreSQL :
    </p><pre class="programlisting">eval ./configure `pg_config --configure`
@@ -120,4 +147,4 @@
    du shell de sorte que les arguments contenant des espaces soient
    représentés correctement. Du coup, il est nécessaire d'utiliser
    <code class="literal">eval</code> pour obtenir des résultats corrects.
-  </p></div></div></div></body></html>
+  </p></div>

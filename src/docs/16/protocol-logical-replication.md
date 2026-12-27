@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>55.5. Logical Streaming Replication Protocol</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="protocol-replication.html" title="55.4. Protocole de réplication en flux" /><link rel="next" href="protocol-message-types.html" title="55.6. Types de données des messages" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="protocol.html">Protocole Frontend/Backend</a></span> » <span class="breadcrumb-node">Logical Streaming Replication Protocol</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="protocol-replication.html" title="55.4. Protocole de réplication en flux">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="protocol.html" title="Chapitre 55. Protocole Frontend/Backend">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="protocol-message-types.html" title="55.6. Types de données des messages">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">55.4. Protocole de réplication en flux </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 55.6. Types de données des messages</td></tr></table></div><div class="sect1" id="PROTOCOL-LOGICAL-REPLICATION"><div class="titlepage"><div><div><h2 class="title" style="clear: both">55.5. Logical Streaming Replication Protocol <a href="#PROTOCOL-LOGICAL-REPLICATION" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="protocol-logical-replication.html#PROTOCOL-LOGICAL-REPLICATION-PARAMS">55.5.1. Paramètres de la réplication logique en flux</a></span></dt><dt><span class="sect2"><a href="protocol-logical-replication.html#PROTOCOL-LOGICAL-MESSAGES">55.5.2. Messages du protocole de réplication logique</a></span></dt><dt><span class="sect2"><a href="protocol-logical-replication.html#PROTOCOL-LOGICAL-MESSAGES-FLOW">55.5.3. Flot des messages du protocole de réplication logique</a></span></dt></dl></div><p>
+---
+title: "55.5. Logical Streaming Replication Protocol"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="protocol.html">Protocole Frontend/Backend</a></span> » <span class="breadcrumb-node">Logical Streaming Replication Protocol</span><div class="supported-versions">Supported Versions: <a href="../18/protocol-logical-replication.html">18</a> / <a href="../17/protocol-logical-replication.html">17</a> / <strong>16</strong> / <a href="../15/protocol-logical-replication.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="protocol-replication.html" title="55.4. Protocole de réplication en flux">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="protocol.html" title="Chapitre 55. Protocole Frontend/Backend">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="protocol-message-types.html" title="55.6. Types de données des messages">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">55.4. Protocole de réplication en flux </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 55.6. Types de données des messages</td></tr></table></div></div>
+
+## 55\.5\. Logical Streaming Replication Protocol { id="PROTOCOL-LOGICAL-REPLICATION" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="protocol-logical-replication.html#PROTOCOL-LOGICAL-REPLICATION-PARAMS">55.5.1. Paramètres de la réplication logique en flux</a></span></dt><dt><span class="sect2"><a href="protocol-logical-replication.html#PROTOCOL-LOGICAL-MESSAGES">55.5.2. Messages du protocole de réplication logique</a></span></dt><dt><span class="sect2"><a href="protocol-logical-replication.html#PROTOCOL-LOGICAL-MESSAGES-FLOW">55.5.3. Flot des messages du protocole de réplication logique</a></span></dt></dl></div><p>
   Cette section décrit le protocole de réplication logique qui consiste en un
   flux de message démarré par la commande  <code class="literal">START_REPLICATION</code>
   <code class="literal">SLOT</code> <em class="replaceable"><code>nom_slot</code></em>
@@ -11,7 +18,11 @@
   Le décodage logique <span class="productname">PostgreSQL</span> accepte des plugins
   de sortie. <code class="literal">pgoutput</code> est le plugin standard utilisé par la
   réplication logique native.
- </p><div class="sect2" id="PROTOCOL-LOGICAL-REPLICATION-PARAMS"><div class="titlepage"><div><div><h3 class="title">55.5.1. Paramètres de la réplication logique en flux <a href="#PROTOCOL-LOGICAL-REPLICATION-PARAMS" class="id_link">#</a></h3></div></div></div><p>
+ </p></div>
+
+### 55\.5\.1\. Paramètres de la réplication logique en flux { id="PROTOCOL-LOGICAL-REPLICATION-PARAMS" }
+
+<div class="pgContent"><p>
    En utilisant la commande de réplication logique
    <code class="literal">START_REPLICATION</code>, le plugin <code class="literal">pgoutput</code>
    accepte les options suivantes :
@@ -78,7 +89,11 @@
        parmi les nœuds de réplication.
       </p></dd></dl></div><p>
 
-  </p></div><div class="sect2" id="PROTOCOL-LOGICAL-MESSAGES"><div class="titlepage"><div><div><h3 class="title">55.5.2. Messages du protocole de réplication logique <a href="#PROTOCOL-LOGICAL-MESSAGES" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 55\.5\.2\. Messages du protocole de réplication logique { id="PROTOCOL-LOGICAL-MESSAGES" }
+
+<div class="pgContent"><p>
    Les messages individuels du protocole sont discutés dans les sous-sections
    suivantes. Les messages individuels sont décrits dans
    <a class="xref" href="protocol-logicalrep-message-formats.html" title="55.9. Formats des messages de la réplication logique">Section 55.9</a>.
@@ -90,7 +105,11 @@
    Comme le protocole de réplication en flux fournit une longueur de message,
    il n'est pas nécessaire que les messages haut niveau du protocole embarquent
    une longueur dans leur en-tête.
-  </p></div><div class="sect2" id="PROTOCOL-LOGICAL-MESSAGES-FLOW"><div class="titlepage"><div><div><h3 class="title">55.5.3. Flot des messages du protocole de réplication logique <a href="#PROTOCOL-LOGICAL-MESSAGES-FLOW" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 55\.5\.3\. Flot des messages du protocole de réplication logique { id="PROTOCOL-LOGICAL-MESSAGES-FLOW" }
+
+<div class="pgContent"><p>
    À l'exception de la commande <code class="literal">START_REPLICATION</code> et des
    messages de progression du rejeu, toutes les informations se déplacent
    uniquement du backend vers le client.
@@ -130,4 +149,4 @@
    relation devrait placer en cache le contenu des messages Type, et consulter
    ce cache pour vérifier si l'OID du type y est défini. Dans le cas contraire,
    il sera possible de rechercher localement l'OID du type.
-  </p></div></div></div></body></html>
+  </p></div>

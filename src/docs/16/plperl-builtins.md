@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>45.3. Fonctions incluses</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="plperl-data.html" title="45.2. Valeurs en PL/Perl" /><link rel="next" href="plperl-global.html" title="45.4. Valeurs globales dans PL/Perl" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="plperl.html">PL/Perl  --  Langage de procédures Perl</a></span> » <span class="breadcrumb-node">Fonctions incluses</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="plperl-data.html" title="45.2. Valeurs en PL/Perl">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="plperl.html" title="Chapitre 45. PL/Perl  --  Langage de procédures Perl">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="plperl-global.html" title="45.4. Valeurs globales dans PL/Perl">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">45.2. Valeurs en PL/Perl </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 45.4. Valeurs globales dans PL/Perl</td></tr></table></div><div class="sect1" id="PLPERL-BUILTINS"><div class="titlepage"><div><div><h2 class="title" style="clear: both">45.3. Fonctions incluses <a href="#PLPERL-BUILTINS" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="plperl-builtins.html#PLPERL-DATABASE">45.3.1. Accès à la base de données depuis PL/Perl</a></span></dt><dt><span class="sect2"><a href="plperl-builtins.html#PLPERL-UTILITY-FUNCTIONS">45.3.2. Fonctions utiles en PL/Perl</a></span></dt></dl></div><div class="sect2" id="PLPERL-DATABASE"><div class="titlepage"><div><div><h3 class="title">45.3.1. Accès à la base de données depuis PL/Perl <a href="#PLPERL-DATABASE" class="id_link">#</a></h3></div></div></div><p>
+---
+title: "45.3. Fonctions incluses"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="plperl.html">PL/Perl  --  Langage de procédures Perl</a></span> » <span class="breadcrumb-node">Fonctions incluses</span><div class="supported-versions">Supported Versions: <a href="../18/plperl-builtins.html">18</a> / <a href="../17/plperl-builtins.html">17</a> / <strong>16</strong> / <a href="../15/plperl-builtins.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="plperl-data.html" title="45.2. Valeurs en PL/Perl">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="plperl.html" title="Chapitre 45. PL/Perl  --  Langage de procédures Perl">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="plperl-global.html" title="45.4. Valeurs globales dans PL/Perl">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">45.2. Valeurs en PL/Perl </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 45.4. Valeurs globales dans PL/Perl</td></tr></table></div></div>
+
+## 45\.3\. Fonctions incluses { id="PLPERL-BUILTINS" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="plperl-builtins.html#PLPERL-DATABASE">45.3.1. Accès à la base de données depuis PL/Perl</a></span></dt><dt><span class="sect2"><a href="plperl-builtins.html#PLPERL-UTILITY-FUNCTIONS">45.3.2. Fonctions utiles en PL/Perl</a></span></dt></dl></div></div>
+
+### 45\.3\.1\. Accès à la base de données depuis PL/Perl { id="PLPERL-DATABASE" }
+
+<div class="pgContent"><p>
     L'accès à la base de données à l'intérieur de vos fonctions écrites en Perl
     peut se faire à partir des fonctions suivantes :
    </p><div class="variablelist"><dl class="variablelist"><dt><span class="term">
@@ -255,7 +266,11 @@ $$;
 
 CALL transaction_test1();
        </pre><p>
-      </p></dd></dl></div></div><div class="sect2" id="PLPERL-UTILITY-FUNCTIONS"><div class="titlepage"><div><div><h3 class="title">45.3.2. Fonctions utiles en PL/Perl <a href="#PLPERL-UTILITY-FUNCTIONS" class="id_link">#</a></h3></div></div></div><div class="variablelist"><dl class="variablelist"><dt><span class="term">
+      </p></dd></dl></div></div>
+
+### 45\.3\.2\. Fonctions utiles en PL/Perl { id="PLPERL-UTILITY-FUNCTIONS" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term">
       <code class="literal"><code class="function">elog(<em class="replaceable"><code>level</code></em>, <em class="replaceable"><code>msg</code></em>)</code></code>
       <a id="id-1.8.10.11.3.2.1.1.2" class="indexterm"></a>
      </span></dt><dd><p>
@@ -351,4 +366,4 @@ CALL transaction_test1();
        référence de tableau, c'est-à-dire si la référence de l'argument est
        <code class="literal">ARRAY</code> ou <code class="literal">PostgreSQL::InServer::ARRAY</code>.
        Renvoie false sinon.
-      </p></dd></dl></div></div></div></div></body></html>
+      </p></dd></dl></div></div>

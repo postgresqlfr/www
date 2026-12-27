@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>8.8. Types géométriques</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="datatype-enum.html" title="8.7. Types énumération" /><link rel="next" href="datatype-net-types.html" title="8.9. Types adresses réseau" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="datatype.html">Types de données</a></span> » <span class="breadcrumb-node">Types géométriques</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="datatype-enum.html" title="8.7. Types énumération">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="datatype.html" title="Chapitre 8. Types de données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="datatype-net-types.html" title="8.9. Types adresses réseau">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">8.7. Types énumération </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 8.9. Types adresses réseau</td></tr></table></div><div class="sect1" id="DATATYPE-GEOMETRIC"><div class="titlepage"><div><div><h2 class="title" style="clear: both">8.8. Types géométriques <a href="#DATATYPE-GEOMETRIC" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="datatype-geometric.html#DATATYPE-GEOMETRIC-POINTS">8.8.1. Points</a></span></dt><dt><span class="sect2"><a href="datatype-geometric.html#DATATYPE-LINE">8.8.2. Lines</a></span></dt><dt><span class="sect2"><a href="datatype-geometric.html#DATATYPE-LSEG">8.8.3. Segments de droite</a></span></dt><dt><span class="sect2"><a href="datatype-geometric.html#DATATYPE-GEOMETRIC-BOXES">8.8.4. Boîtes</a></span></dt><dt><span class="sect2"><a href="datatype-geometric.html#DATATYPE-GEOMETRIC-PATHS">8.8.5. Chemins</a></span></dt><dt><span class="sect2"><a href="datatype-geometric.html#DATATYPE-POLYGON">8.8.6. Polygones</a></span></dt><dt><span class="sect2"><a href="datatype-geometric.html#DATATYPE-CIRCLE">8.8.7. Cercles</a></span></dt></dl></div><p>
+---
+title: "8.8. Types géométriques"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="datatype.html">Types de données</a></span> » <span class="breadcrumb-node">Types géométriques</span><div class="supported-versions">Supported Versions: <a href="../18/datatype-geometric.html">18</a> / <a href="../17/datatype-geometric.html">17</a> / <strong>16</strong> / <a href="../15/datatype-geometric.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="datatype-enum.html" title="8.7. Types énumération">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="datatype.html" title="Chapitre 8. Types de données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="datatype-net-types.html" title="8.9. Types adresses réseau">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">8.7. Types énumération </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 8.9. Types adresses réseau</td></tr></table></div></div>
+
+## 8\.8\. Types géométriques { id="DATATYPE-GEOMETRIC" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="datatype-geometric.html#DATATYPE-GEOMETRIC-POINTS">8.8.1. Points</a></span></dt><dt><span class="sect2"><a href="datatype-geometric.html#DATATYPE-LINE">8.8.2. Lines</a></span></dt><dt><span class="sect2"><a href="datatype-geometric.html#DATATYPE-LSEG">8.8.3. Segments de droite</a></span></dt><dt><span class="sect2"><a href="datatype-geometric.html#DATATYPE-GEOMETRIC-BOXES">8.8.4. Boîtes</a></span></dt><dt><span class="sect2"><a href="datatype-geometric.html#DATATYPE-GEOMETRIC-PATHS">8.8.5. Chemins</a></span></dt><dt><span class="sect2"><a href="datatype-geometric.html#DATATYPE-POLYGON">8.8.6. Polygones</a></span></dt><dt><span class="sect2"><a href="datatype-geometric.html#DATATYPE-CIRCLE">8.8.7. Cercles</a></span></dt></dl></div><p>
    Les types de données géométriques représentent des objets à deux
    dimensions. Le <a class="xref" href="datatype-geometric.html#DATATYPE-GEO-TABLE" title="Tableau 8.20. Types géométriques">Tableau 8.20</a> liste les types
    disponibles dans <span class="productname">PostgreSQL</span>.
@@ -11,7 +18,11 @@
    différentes opérations géométriques, comme l'échelonnage, la translation,
    la rotation, la détermination des intersections. Elles sont expliquées dans
    la <a class="xref" href="functions-geometry.html" title="9.11. Fonctions et opérateurs de géométrie">Section 9.11</a>.
-  </p><div class="sect2" id="DATATYPE-GEOMETRIC-POINTS"><div class="titlepage"><div><div><h3 class="title">8.8.1. Points <a href="#DATATYPE-GEOMETRIC-POINTS" class="id_link">#</a></h3></div></div></div><a id="id-1.5.7.16.6.2" class="indexterm"></a><p>
+  </p></div>
+
+### 8\.8\.1\. Points { id="DATATYPE-GEOMETRIC-POINTS" }
+
+<div class="pgContent"><a id="id-1.5.7.16.6.2" class="indexterm"></a><p>
     Les points sont les briques fondamentales des types géométriques.
     Les valeurs de type <code class="type">point</code> sont indiquées à l'aide d'une des
     syntaxes suivantes :
@@ -22,7 +33,11 @@
      sous forme de nombre à virgule flottante.
     </p><p>
      Les points sont affichés en utilisant la première syntaxe.
-    </p></div><div class="sect2" id="DATATYPE-LINE"><div class="titlepage"><div><div><h3 class="title">8.8.2. Lines <a href="#DATATYPE-LINE" class="id_link">#</a></h3></div></div></div><a id="id-1.5.7.16.7.2" class="indexterm"></a><p>
+    </p></div>
+
+### 8\.8\.2\. Lines { id="DATATYPE-LINE" }
+
+<div class="pgContent"><a id="id-1.5.7.16.7.2" class="indexterm"></a><p>
      Les lignes sont représentées par l'équation linéaire
      <em class="replaceable"><code>A</code></em>x + <em class="replaceable"><code>B</code></em>y + <em class="replaceable"><code>C</code></em> = 0,
      où <em class="replaceable"><code>A</code></em> et <em class="replaceable"><code>B</code></em> ne valent
@@ -47,7 +62,11 @@
     et
     <code class="literal">(<em class="replaceable"><code>x2</code></em>,<em class="replaceable"><code>y2</code></em>)</code>
     sont deux points différents sur la ligne.
-   </p></div><div class="sect2" id="DATATYPE-LSEG"><div class="titlepage"><div><div><h3 class="title">8.8.3. Segments de droite <a href="#DATATYPE-LSEG" class="id_link">#</a></h3></div></div></div><a id="id-1.5.7.16.8.2" class="indexterm"></a><a id="id-1.5.7.16.8.3" class="indexterm"></a><p>
+   </p></div>
+
+### 8\.8\.3\. Segments de droite { id="DATATYPE-LSEG" }
+
+<div class="pgContent"><a id="id-1.5.7.16.8.2" class="indexterm"></a><a id="id-1.5.7.16.8.3" class="indexterm"></a><p>
     Les segments de ligne sont représentés par des paires de points qui sont
     les points finaux du segment. Les valeurs de type <code class="type">lseg</code> sont
     précisées en utilisant une des syntaxes suivantes :
@@ -64,7 +83,11 @@
      sont les points aux extrémités du segment.
     </p><p>
      Les segments de ligne sont affichés en utilisant la première syntaxe.
-    </p></div><div class="sect2" id="DATATYPE-GEOMETRIC-BOXES"><div class="titlepage"><div><div><h3 class="title">8.8.4. Boîtes <a href="#DATATYPE-GEOMETRIC-BOXES" class="id_link">#</a></h3></div></div></div><a id="id-1.5.7.16.9.2" class="indexterm"></a><a id="id-1.5.7.16.9.3" class="indexterm"></a><p>
+    </p></div>
+
+### 8\.8\.4\. Boîtes { id="DATATYPE-GEOMETRIC-BOXES" }
+
+<div class="pgContent"><a id="id-1.5.7.16.9.2" class="indexterm"></a><a id="id-1.5.7.16.9.3" class="indexterm"></a><p>
       Les boîtes (rectangles) sont représentées par les paires de points des coins
       opposés de la boîte selon une des syntaxes suivantes :
 
@@ -83,7 +106,11 @@
      Les deux coins
      opposés peuvent être fournis en entrée, mais les valeurs seront réordonnées
      pour stocker les coins en haut à droite et en bas à gauche, dans cet ordre.
-    </p></div><div class="sect2" id="DATATYPE-GEOMETRIC-PATHS"><div class="titlepage"><div><div><h3 class="title">8.8.5. Chemins <a href="#DATATYPE-GEOMETRIC-PATHS" class="id_link">#</a></h3></div></div></div><a id="id-1.5.7.16.10.2" class="indexterm"></a><p>
+    </p></div>
+
+### 8\.8\.5\. Chemins { id="DATATYPE-GEOMETRIC-PATHS" }
+
+<div class="pgContent"><a id="id-1.5.7.16.10.2" class="indexterm"></a><p>
      Les chemins ( type <code class="type">path</code> )
      sont représentés par des listes de points connectés.
      Ils peuvent être <em class="firstterm">ouverts</em>, si le premier et
@@ -107,7 +134,11 @@
     à cinq, un chemin fermé est utilisé.
     </p><p>
      Les chemins sont affichés selon la première ou la seconde syntaxe appropriée.
-    </p></div><div class="sect2" id="DATATYPE-POLYGON"><div class="titlepage"><div><div><h3 class="title">8.8.6. Polygones <a href="#DATATYPE-POLYGON" class="id_link">#</a></h3></div></div></div><a id="id-1.5.7.16.11.2" class="indexterm"></a><p>
+    </p></div>
+
+### 8\.8\.6\. Polygones { id="DATATYPE-POLYGON" }
+
+<div class="pgContent"><a id="id-1.5.7.16.11.2" class="indexterm"></a><p>
      Les polygones (type <code class="type">polygon</code>) sont représentés par des
      listes de points (les vertex du polygone). Ils sont très similaires à
      des chemins fermés ; la différence sémantique essentielle est qu'un
@@ -132,7 +163,11 @@
      qui forment les limites du polygone.
     </p><p>
      Les polygones sont affichés selon la première syntaxe.
-    </p></div><div class="sect2" id="DATATYPE-CIRCLE"><div class="titlepage"><div><div><h3 class="title">8.8.7. Cercles <a href="#DATATYPE-CIRCLE" class="id_link">#</a></h3></div></div></div><a id="id-1.5.7.16.12.2" class="indexterm"></a><p>
+    </p></div>
+
+### 8\.8\.7\. Cercles { id="DATATYPE-CIRCLE" }
+
+<div class="pgContent"><a id="id-1.5.7.16.12.2" class="indexterm"></a><p>
      Les cercles (type <code class="type">circle</code>) sont représentés par un point
      central et un rayon. Les valeurs de type <code class="type">circle</code> sont saisies
      selon une des syntaxes suivantes :
@@ -147,4 +182,4 @@
      est le point central et <em class="replaceable"><code>r</code></em> le rayon du cercle.
     </p><p>
      Les cercles sont affichés selon la première syntaxe.
-    </p></div></div></div></body></html>
+    </p></div>

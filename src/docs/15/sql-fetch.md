@@ -1,0 +1,236 @@
+---
+title: "FETCH"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 15.19</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">FETCH</span><div class="supported-versions">Supported Versions: <a href="../18/sql-fetch.html">18</a> / <a href="../17/sql-fetch.html">17</a> / <a href="../16/sql-fetch.html">16</a> / <strong>15</strong></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-explain.html" title="EXPLAIN">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-grant.html" title="GRANT">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">EXPLAIN </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 15.19">Sommaire</a></td><td width="40%" align="right" valign="top"> GRANT</td></tr></table></div><a id="SQL-FETCH"></a><div class="titlepage"></div><a id="id-1.9.3.149.1" class="indexterm"></a><a id="id-1.9.3.149.2" class="indexterm"></a></div>
+
+## <span class="refentrytitle">FETCH</span>
+
+<div class="pgContent"><p>FETCH — Récupérer les lignes d'une requête à l'aide d'un curseur</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">FETCH [ <em class="replaceable"><code>direction</code></em> ] [ FROM | IN ] <em class="replaceable"><code>nom_curseur</code></em>
+
+<span class="phrase">où <em class="replaceable"><code>direction</code></em> fait partie
+de :</span>
+
+    NEXT
+    PRIOR
+    FIRST
+    LAST
+    ABSOLUTE <em class="replaceable"><code>nombre</code></em>
+    RELATIVE <em class="replaceable"><code>nombre</code></em>
+    <em class="replaceable"><code>nombre</code></em>
+    ALL
+    FORWARD
+    FORWARD <em class="replaceable"><code>nombre</code></em>
+    FORWARD ALL
+    BACKWARD
+    BACKWARD <em class="replaceable"><code>nombre</code></em>
+    BACKWARD ALL
+  </pre></div>
+
+## Description { id="id-1.9.3.149.6" }
+
+<div class="pgContent"><p>
+   <code class="command">FETCH</code> récupère des lignes en utilisant un curseur précédemment
+   ouvert.
+  </p><p>
+   À un curseur est associée une position associée utilisée par <code class="command">FETCH</code>.
+   Le curseur peut être positionné avant la première ligne du résultat de la
+   requête, sur une ligne particulière du résultat ou après la dernière ligne du
+   résultat. À sa création, le curseur est positionné avant la première ligne.
+   Après récupération de lignes, le curseur est positionné sur la ligne la plus
+   récemment récupérée. Si <code class="command">FETCH</code> atteint la fin des lignes
+   disponibles, il est positionné après la dernière
+   ligne ou avant la première ligne dans le cas d'une récupération remontante.
+   <code class="command">FETCH ALL</code> ou <code class="command">FETCH BACKWARD ALL</code> positionne toujours le
+   curseur après la dernière ligne ou avant la première ligne.
+  </p><p>
+   Les formes <code class="literal">NEXT</code>, <code class="literal">PRIOR</code>, <code class="literal">FIRST</code>,
+   <code class="literal">LAST</code>, <code class="literal">ABSOLUTE</code>, <code class="literal">RELATIVE</code> récupèrent une
+   seule ligne après déplacement approprié du curseur. Si cette ligne
+   n'existe pas, un résultat vide est renvoyé et le curseur est positionné
+   avant la première ligne ou après la dernière ligne, en fonction du sens de
+   la progression.
+  </p><p>
+   Les formes utilisant <code class="literal">FORWARD</code> et <code class="literal">BACKWARD</code> récupèrent
+   le nombre de lignes indiqué en se déplaçant en avant ou en arrière, laissant
+   le curseur positionné sur la dernière ligne renvoyée (ou après/avant toutes
+   les lignes si <em class="replaceable"><code>nombre</code></em> dépasse le
+   nombre de lignes disponibles).
+  </p><p>
+   <code class="literal">RELATIVE 0</code>, <code class="literal">FORWARD 0</code> et
+   <code class="literal">BACKWARD 0</code> récupèrent tous la ligne actuelle sans
+   déplacer le curseur, c'est-à-dire qu'ils effectuent une nouvelle récupération de la ligne
+   dernièrement récupérée. La commande réussit sauf si le curseur est positionné
+   avant la première ligne ou après la dernière ligne ; dans ce cas, aucune
+   ligne n'est renvoyée.
+  </p><div class="note"><h3 class="title">Note</h3><p>
+    Cette page décrit l'utilisation des curseurs au niveau de la commande SQL.
+    Si vous voulez utiliser des curseurs dans une fonction
+    <span class="application">PL/pgSQL</span>, les règles sont différentes  -- 
+    voir <a class="xref" href="plpgsql-cursors.html#PLPGSQL-CURSOR-USING" title="43.7.3. Utilisation des curseurs">Section 43.7.3</a>.
+   </p></div></div>
+
+## Paramètres { id="id-1.9.3.149.7" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>direction</code></em></span></dt><dd><p>
+      La direction et le nombre de lignes à récupérer. Ce paramètre
+      peut prendre les valeurs suivantes :
+
+      </p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">NEXT</code></span></dt><dd><p>
+          La ligne suivante est récupérée. C'est le comportement par défaut si
+          <em class="replaceable"><code>direction</code></em> est omis.
+         </p></dd><dt><span class="term"><code class="literal">PRIOR</code></span></dt><dd><p>
+          La ligne précédente est récupérée.
+         </p></dd><dt><span class="term"><code class="literal">FIRST</code></span></dt><dd><p>
+          La première ligne de la requête est récupérée. C'est identique à
+          <code class="literal">ABSOLUTE 1</code>.
+         </p></dd><dt><span class="term"><code class="literal">LAST</code></span></dt><dd><p>
+          La dernière ligne de la requête est récupérée. C'est identique à
+          <code class="literal">ABSOLUTE -1</code>.
+         </p></dd><dt><span class="term"><code class="literal">ABSOLUTE <em class="replaceable"><code>nombre</code></em></code></span></dt><dd><p>
+          La <em class="replaceable"><code>nombre</code></em>-ième ligne de la requête est récupérée, ou la
+          <code class="literal">abs(<em class="replaceable"><code>nombre</code></em>)</code>-ième ligne à partir
+          de la fin si <em class="replaceable"><code>nombre</code></em> est négatif.
+          Le curseur est positionné avant
+          la première ligne ou après la dernière si <em class="replaceable"><code>nombre</code></em> est en dehors des
+          bornes ; en particulier, <code class="literal">ABSOLUTE 0</code> le
+          positionne avant la première ligne.
+         </p></dd><dt><span class="term"><code class="literal">RELATIVE <em class="replaceable"><code>nombre</code></em></code></span></dt><dd><p>
+          La <em class="replaceable"><code>nombre</code></em>-ième ligne suivante est récupérée, ou la
+          <code class="literal">abs(<em class="replaceable"><code>nombre</code></em>)</code>-ième ligne précédente
+          si <em class="replaceable"><code>nombre</code></em> est négatif.
+          <code class="literal">RELATIVE 0</code> récupère de nouveau la ligne courante, si elle existe.
+         </p></dd><dt><span class="term"><em class="replaceable"><code>nombre</code></em></span></dt><dd><p>
+          Les <em class="replaceable"><code>nombre</code></em> lignes suivantes sont récupérées.
+          C'est identique à <code class="literal">FORWARD <em class="replaceable"><code>nombre</code></em></code>.
+         </p></dd><dt><span class="term"><code class="literal">ALL</code></span></dt><dd><p>
+          Toutes les lignes restantes sont récupérées. C'est identique à <code class="literal">FORWARD ALL</code>).
+         </p></dd><dt><span class="term"><code class="literal">FORWARD</code></span></dt><dd><p>
+          La ligne suivante est récupérée. C'est identique à <code class="literal">NEXT</code>.
+         </p></dd><dt><span class="term"><code class="literal">FORWARD <em class="replaceable"><code>nombre</code></em></code></span></dt><dd><p>
+          Les <em class="replaceable"><code>nombre</code></em> lignes suivantes sont récupérées.
+          <code class="literal">FORWARD 0</code> récupère de nouveau la ligne courante.
+         </p></dd><dt><span class="term"><code class="literal">FORWARD ALL</code></span></dt><dd><p>
+          Toutes les lignes restantes sont récupérées.
+         </p></dd><dt><span class="term"><code class="literal">BACKWARD</code></span></dt><dd><p>
+          La ligne précédente est récupérée. C'est identique à <code class="literal">PRIOR</code>.
+         </p></dd><dt><span class="term"><code class="literal">BACKWARD <em class="replaceable"><code>nombre</code></em></code></span></dt><dd><p>
+          Les <em class="replaceable"><code>nombre</code></em> lignes précédentes sont récupérées
+          (parcours inverse). <code class="literal">BACKWARD 0</code> récupère de nouveau la ligne
+          courante.
+         </p></dd><dt><span class="term"><code class="literal">BACKWARD ALL</code></span></dt><dd><p>
+          Toutes les lignes précédentes sont récupérées (parcours inverse).
+         </p></dd></dl></div><p>
+     </p></dd><dt><span class="term"><em class="replaceable"><code>nombre</code></em></span></dt><dd><p>
+      Constante de type entier éventuellement signé, qui précise l'emplacement ou le nombre
+      de lignes à récupérer. Dans le cas de <code class="literal">FORWARD</code> et
+      <code class="literal">BACKWARD</code>, préciser une valeur négative pour
+      <em class="replaceable"><code>nombre</code></em> est équivalent à modifier le sens
+      de <code class="literal">FORWARD</code> et <code class="literal">BACKWARD</code>.
+     </p></dd><dt><span class="term"><em class="replaceable"><code>nom_curseur</code></em></span></dt><dd><p>
+      Le nom d'un curseur ouvert.
+     </p></dd></dl></div></div>
+
+## Sorties { id="id-1.9.3.149.8" }
+
+<div class="pgContent"><p>
+   En cas de succès, une commande <code class="command">FETCH</code> renvoie une balise de
+   commande de la forme
+   </p><pre class="screen">FETCH <em class="replaceable"><code>nombre</code></em>
+   </pre><p>
+   Le <em class="replaceable"><code>nombre</code></em> est le nombre de
+   lignes récupérées (éventuellement zéro). Dans
+   <span class="application">psql</span>, la balise de commande n'est pas
+   réellement affichée car <span class="application">psql</span> affiche à la place
+   les lignes récupérées.
+  </p></div>
+
+## Notes { id="id-1.9.3.149.9" }
+
+<div class="pgContent"><p>
+   Le curseur doit être déclaré avec l'option <code class="literal">SCROLL</code> si
+   les variantes de <code class="command">FETCH</code> autres que
+   <code class="command">FETCH NEXT</code> ou <code class="command">FETCH FORWARD</code> avec un nombre positif
+   sont utilisées.
+   Pour les requêtes simples, <span class="productname">PostgreSQL</span> autorise
+   les parcours inverses à partir de curseurs non déclarés avec
+   <code class="literal">SCROLL</code>. il est toutefois préférable de ne pas se fonder
+   sur ce comportement. Si le curseur
+   est déclaré avec <code class="literal">NO SCROLL</code>, aucun parcours inverse n'est
+   autorisé.
+  </p><p>
+   Les récupérations <code class="literal">ABSOLUTE</code> ne sont pas plus rapides que
+   la navigation vers la ligne désirée par déplacement relatif : de toute
+   façon, l'implantation sous-jacente doit parcourir toutes les lignes
+   intermédiaires. Les récupérations absolues négatives font même pis :
+   la requête doit être lue jusqu'à la fin pour trouver la dernière ligne, puis relue
+   en sens inverse à partir de là. Néanmoins, remonter vers le début de la requête
+   (comme avec <code class="literal">FETCH ABSOLUTE 0</code>) est rapide.
+  </p><p>
+   <a class="link" href="sql-declare.html" title="DECLARE"><code class="command">DECLARE</code></a> est utilisé pour
+   définir un curseur. <a class="link" href="sql-move.html" title="MOVE"><code class="command">MOVE</code></a>
+   est utilisé pour modifier la position du curseur sans récupérer les données.
+  </p></div>
+
+## Exemples { id="id-1.9.3.149.10" }
+
+<div class="pgContent"><p>
+   Parcourir une table à l'aide d'un curseur :
+
+   </p><pre class="programlisting">BEGIN WORK;
+
+-- Initialiser le curseur :
+DECLARE liahona SCROLL CURSOR FOR SELECT * FROM films;
+
+-- Récupèrer les 5 premières lignes du curseur liahona :
+FETCH FORWARD 5 FROM liahona;
+
+ code  |          titre          | did | date_prod  |   genre  |  longueur
+-------+-------------------------+-----+------------+----------+-----------
+ BL101 | The Third Man           | 101 | 1949-12-23 | Drama    | 01:44
+ BL102 | The African Queen       | 101 | 1951-08-11 | Romantic | 01:43
+ JL201 | Une Femme est une Femme | 102 | 1961-03-12 | Romantic | 01:25
+ P_301 | Vertigo                 | 103 | 1958-11-14 | Action   | 02:08
+ P_302 | Becket                  | 103 | 1964-02-03 | Drama    | 02:28
+
+-- Récupèrer la ligne précédente :
+FETCH PRIOR FROM liahona;
+
+ code  |  titre  | did | date_prod  |  genre |  longueur
+-------+---------+-----+------------+--------+-----------
+ P_301 | Vertigo | 103 | 1958-11-14 | Action | 02:08
+
+-- Fermer le curseur et terminer la transaction:
+CLOSE liahona;
+COMMIT WORK;
+   </pre><p>
+  </p></div>
+
+## Compatibilité { id="id-1.9.3.149.11" }
+
+<div class="pgContent"><p>
+   Le standard SQL ne définit <code class="command">FETCH</code> que pour une utilisation
+   en SQL embarqué. La variante de <code class="command">FETCH</code>
+   décrite ici renvoie les données comme s'il s'agissait du
+   résultat d'un <code class="command">SELECT</code> plutôt que de le placer dans des variables
+   hôtes. À part cela, <code class="command">FETCH</code> est totalement
+   compatible avec le standard SQL.
+  </p><p>
+   Les formes de <code class="command">FETCH</code> qui impliquent <code class="literal">FORWARD</code> et
+   <code class="literal">BACKWARD</code>, ainsi que les formes
+   <code class="literal">FETCH <em class="replaceable"><code>nombre</code></em></code> et
+   <code class="literal">FETCH ALL</code>, dans lesquelles <code class="literal">FORWARD</code> est implicite, sont
+   des extensions <span class="productname">PostgreSQL</span>.
+  </p><p>
+   Le standard SQL n'autorise que <code class="literal">FROM</code> devant le nom du
+   curseur ; la possibilité d'utiliser <code class="literal">IN</code>, ou de les
+   laisser, est une extension.
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.149.12" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-close.html" title="CLOSE"><span class="refentrytitle">CLOSE</span></a>, <a class="xref" href="sql-declare.html" title="DECLARE"><span class="refentrytitle">DECLARE</span></a>, <a class="xref" href="sql-move.html" title="MOVE"><span class="refentrytitle">MOVE</span></a></span></div>

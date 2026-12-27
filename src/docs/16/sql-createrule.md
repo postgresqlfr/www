@@ -1,12 +1,27 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>CREATE RULE</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-createrole.html" title="CREATE ROLE" /><link rel="next" href="sql-createschema.html" title="CREATE SCHEMA" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE RULE</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createrole.html" title="CREATE ROLE">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createschema.html" title="CREATE SCHEMA">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE ROLE </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE SCHEMA</td></tr></table></div><div class="refentry" id="SQL-CREATERULE"><div class="titlepage"></div><a id="id-1.9.3.79.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">CREATE RULE</span></h2><p>CREATE RULE — Définir une nouvelle règle de réécriture</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">CREATE [ OR REPLACE ] RULE <em class="replaceable"><code>nom</code></em> AS ON <em class="replaceable"><code>événement</code></em>
+---
+title: "CREATE RULE"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE RULE</span><div class="supported-versions">Supported Versions: <a href="../18/sql-createrule.html">18</a> / <a href="../17/sql-createrule.html">17</a> / <strong>16</strong> / <a href="../15/sql-createrule.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createrole.html" title="CREATE ROLE">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createschema.html" title="CREATE SCHEMA">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE ROLE </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE SCHEMA</td></tr></table></div><a id="SQL-CREATERULE"></a><div class="titlepage"></div><a id="id-1.9.3.79.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">CREATE RULE</span>
+
+<div class="pgContent"><p>CREATE RULE — Définir une nouvelle règle de réécriture</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">CREATE [ OR REPLACE ] RULE <em class="replaceable"><code>nom</code></em> AS ON <em class="replaceable"><code>événement</code></em>
     TO <em class="replaceable"><code>nom_table</code></em> [ WHERE <em class="replaceable"><code>condition</code></em> ]
     DO [ ALSO | INSTEAD ] { NOTHING | <em class="replaceable"><code>commande</code></em> | ( <em class="replaceable"><code>commande</code></em> ; <em class="replaceable"><code>commande</code></em> ... ) }
 
 <span class="phrase">où <em class="replaceable"><code>événement</code></em> fait partie de :</span>
 
     SELECT | INSERT | UPDATE | DELETE
-  </pre></div><div class="refsect1" id="id-1.9.3.79.5"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.79.5" }
+
+<div class="pgContent"><p>
    <code class="command">CREATE RULE</code> définit une nouvelle règle sur une
    table ou une vue. <code class="command">CREATE OR REPLACE RULE</code> crée une nouvelle
    règle ou remplace la règle si elle existe déjà.
@@ -72,7 +87,11 @@
     Une autre alternative à considérer est l'utilisateur des triggers
     <code class="literal">INSTEAD OF</code> (voir <a class="xref" href="sql-createtrigger.html" title="CREATE TRIGGER"><span class="refentrytitle">CREATE TRIGGER</span></a>) à
     la place des règles.
-   </p></div></div><div class="refsect1" id="id-1.9.3.79.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
+   </p></div></div>
+
+## Paramètres { id="id-1.9.3.79.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
       Le nom de la règle à créer. Elle doit être distincte du nom de toute autre
       règle sur la même table. Les règles multiples sur la même table et le même
       type d'événement sont appliquées dans l'ordre alphabétique des noms.
@@ -117,7 +136,11 @@
    utilisé dans les règles <code class="literal">ON UPDATE</code> et <code class="literal">ON
     DELETE</code> pour référencer la ligne existant avant modification
    ou suppression.
-  </p></div><div class="refsect1" id="id-1.9.3.79.7"><h2>Notes</h2><p>
+  </p></div>
+
+## Notes { id="id-1.9.3.79.7" }
+
+<div class="pgContent"><p>
    Vous devez être le propriétaire de la table à créer ou sur laquelle vous
    ajoutez des règles.
   </p><p>
@@ -170,8 +193,16 @@ UPDATE matable SET name = 'foo' WHERE id = 42;
    <code class="command">UPDATE</code>, qu'il y ait ou non des lignes satisfaisant la
    condition <code class="literal">id = 42</code>. Cette restriction
    pourrait être corrigée dans les prochaines versions.
-  </p></div><div class="refsect1" id="id-1.9.3.79.8"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="id-1.9.3.79.8" }
+
+<div class="pgContent"><p>
    <code class="command">CREATE RULE</code> est une extension
    <span class="productname">PostgreSQL</span>, tout comme l'est le système
    complet de réécriture de requêtes.
-  </p></div><div class="refsect1" id="id-1.9.3.79.9"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-alterrule.html" title="ALTER RULE"><span class="refentrytitle">ALTER RULE</span></a>, <a class="xref" href="sql-droprule.html" title="DROP RULE"><span class="refentrytitle">DROP RULE</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.79.9" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-alterrule.html" title="ALTER RULE"><span class="refentrytitle">ALTER RULE</span></a>, <a class="xref" href="sql-droprule.html" title="DROP RULE"><span class="refentrytitle">DROP RULE</span></a></span></div>

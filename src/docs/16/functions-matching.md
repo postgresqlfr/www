@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>9.7. Correspondance de motif</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="functions-bitstring.html" title="9.6. Fonctions et opérateurs pour les chaînes de bit" /><link rel="next" href="functions-formatting.html" title="9.8. Fonctions de formatage de type de données" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="functions.html">Fonctions et opérateurs</a></span> » <span class="breadcrumb-node">Correspondance de motif</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="functions-bitstring.html" title="9.6. Fonctions et opérateurs pour les chaînes de bit">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="functions.html" title="Chapitre 9. Fonctions et opérateurs">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="functions-formatting.html" title="9.8. Fonctions de formatage de type de données">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">9.6. Fonctions et opérateurs pour les chaînes de bit </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 9.8. Fonctions de formatage de type de données</td></tr></table></div><div class="sect1" id="FUNCTIONS-MATCHING"><div class="titlepage"><div><div><h2 class="title" style="clear: both">9.7. Correspondance de motif <a href="#FUNCTIONS-MATCHING" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="functions-matching.html#FUNCTIONS-LIKE">9.7.1. <code class="function">LIKE</code></a></span></dt><dt><span class="sect2"><a href="functions-matching.html#FUNCTIONS-SIMILARTO-REGEXP">9.7.2. Expressions rationnelles pour <code class="function">SIMILAR TO</code></a></span></dt><dt><span class="sect2"><a href="functions-matching.html#FUNCTIONS-POSIX-REGEXP">9.7.3. Expressions rationnelles <acronym class="acronym">POSIX</acronym></a></span></dt></dl></div><a id="id-1.5.8.13.2" class="indexterm"></a><p>
+---
+title: "9.7. Correspondance de motif"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="functions.html">Fonctions et opérateurs</a></span> » <span class="breadcrumb-node">Correspondance de motif</span><div class="supported-versions">Supported Versions: <a href="../18/functions-matching.html">18</a> / <a href="../17/functions-matching.html">17</a> / <strong>16</strong> / <a href="../15/functions-matching.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="functions-bitstring.html" title="9.6. Fonctions et opérateurs pour les chaînes de bit">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="functions.html" title="Chapitre 9. Fonctions et opérateurs">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="functions-formatting.html" title="9.8. Fonctions de formatage de type de données">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">9.6. Fonctions et opérateurs pour les chaînes de bit </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 9.8. Fonctions de formatage de type de données</td></tr></table></div></div>
+
+## 9\.7\. Correspondance de motif { id="FUNCTIONS-MATCHING" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="functions-matching.html#FUNCTIONS-LIKE">9.7.1. <code class="function">LIKE</code></a></span></dt><dt><span class="sect2"><a href="functions-matching.html#FUNCTIONS-SIMILARTO-REGEXP">9.7.2. Expressions rationnelles pour <code class="function">SIMILAR TO</code></a></span></dt><dt><span class="sect2"><a href="functions-matching.html#FUNCTIONS-POSIX-REGEXP">9.7.3. Expressions rationnelles <acronym class="acronym">POSIX</acronym></a></span></dt></dl></div><a id="id-1.5.8.13.2" class="indexterm"></a><p>
   Il existe trois approches séparées concernant la correspondance de motif
   fournies par <span class="productname">PostgreSQL</span> : l'opérateur
   <acronym class="acronym">SQL</acronym> <code class="function">LIKE</code> habituel, l'opérateur
@@ -34,7 +41,11 @@
   Les opérateurs de correspondance de motifs des trois types ne supportent
   pas les collations non déterministes. Si nécessaire, appliquez une
   collation différente à l'expression pour contourner cette limitation.
- </p><div class="sect2" id="FUNCTIONS-LIKE"><div class="titlepage"><div><div><h3 class="title">9.7.1. <code class="function">LIKE</code> <a href="#FUNCTIONS-LIKE" class="id_link">#</a></h3></div></div></div><a id="id-1.5.8.13.7.2" class="indexterm"></a><pre class="synopsis">
+ </p></div>
+
+### 9\.7\.1\. <code class="function">LIKE</code> { id="FUNCTIONS-LIKE" }
+
+<div class="pgContent"><a id="id-1.5.8.13.7.2" class="indexterm"></a><pre class="synopsis">
 <em class="replaceable"><code>string</code></em> LIKE <em class="replaceable"><code>pattern</code></em> [<span class="optional">ESCAPE <em class="replaceable"><code>escape-character</code></em></span>]
 <em class="replaceable"><code>string</code></em> NOT LIKE <em class="replaceable"><code>pattern</code></em> [<span class="optional">ESCAPE <em class="replaceable"><code>escape-character</code></em></span>]
   </pre><p>
@@ -125,7 +136,11 @@
    correspondante <code class="function">starts_with</code>, qui sont utiles dans les
    cas où une simple correspondance avec le début d'une chaîne est
    nécessaire.
-  </p></div><div class="sect2" id="FUNCTIONS-SIMILARTO-REGEXP"><div class="titlepage"><div><div><h3 class="title">9.7.2. Expressions rationnelles pour <code class="function">SIMILAR TO</code> <a href="#FUNCTIONS-SIMILARTO-REGEXP" class="id_link">#</a></h3></div></div></div><a id="id-1.5.8.13.8.2" class="indexterm"></a><a id="id-1.5.8.13.8.3" class="indexterm"></a><a id="id-1.5.8.13.8.4" class="indexterm"></a><pre class="synopsis">
+  </p></div>
+
+### 9\.7\.2\. Expressions rationnelles pour <code class="function">SIMILAR TO</code> { id="FUNCTIONS-SIMILARTO-REGEXP" }
+
+<div class="pgContent"><a id="id-1.5.8.13.8.2" class="indexterm"></a><a id="id-1.5.8.13.8.3" class="indexterm"></a><a id="id-1.5.8.13.8.4" class="indexterm"></a><pre class="synopsis">
 <em class="replaceable"><code>string</code></em> SIMILAR TO <em class="replaceable"><code>pattern</code></em> [<span class="optional">ESCAPE <em class="replaceable"><code>escape-character</code></em></span>]
 <em class="replaceable"><code>string</code></em> NOT SIMILAR TO <em class="replaceable"><code>pattern</code></em> [<span class="optional">ESCAPE <em class="replaceable"><code>escape-character</code></em></span>]
   </pre><p>
@@ -266,7 +281,11 @@ substring(<em class="replaceable"><code>string</code></em>, <em class="replaceab
 substring('foobar' similar '%#"o_b#"%' escape '#')   <em class="lineannotation"><span class="lineannotation">oob</span></em>
 substring('foobar' similar '#"o_b#"%' escape '#')    <em class="lineannotation"><span class="lineannotation">NULL</span></em>
    </pre><p>
-  </p></div><div class="sect2" id="FUNCTIONS-POSIX-REGEXP"><div class="titlepage"><div><div><h3 class="title">9.7.3. Expressions rationnelles <acronym class="acronym">POSIX</acronym> <a href="#FUNCTIONS-POSIX-REGEXP" class="id_link">#</a></h3></div></div></div><a id="id-1.5.8.13.9.2" class="indexterm"></a><a id="id-1.5.8.13.9.3" class="indexterm"></a><a id="id-1.5.8.13.9.4" class="indexterm"></a><a id="id-1.5.8.13.9.5" class="indexterm"></a><a id="id-1.5.8.13.9.6" class="indexterm"></a><a id="id-1.5.8.13.9.7" class="indexterm"></a><a id="id-1.5.8.13.9.8" class="indexterm"></a><a id="id-1.5.8.13.9.9" class="indexterm"></a><a id="id-1.5.8.13.9.10" class="indexterm"></a><a id="id-1.5.8.13.9.11" class="indexterm"></a><a id="id-1.5.8.13.9.12" class="indexterm"></a><p>
+  </p></div>
+
+### 9\.7\.3\. Expressions rationnelles <acronym class="acronym">POSIX</acronym> { id="FUNCTIONS-POSIX-REGEXP" }
+
+<div class="pgContent"><a id="id-1.5.8.13.9.2" class="indexterm"></a><a id="id-1.5.8.13.9.3" class="indexterm"></a><a id="id-1.5.8.13.9.4" class="indexterm"></a><a id="id-1.5.8.13.9.5" class="indexterm"></a><a id="id-1.5.8.13.9.6" class="indexterm"></a><a id="id-1.5.8.13.9.7" class="indexterm"></a><a id="id-1.5.8.13.9.8" class="indexterm"></a><a id="id-1.5.8.13.9.9" class="indexterm"></a><a id="id-1.5.8.13.9.10" class="indexterm"></a><a id="id-1.5.8.13.9.11" class="indexterm"></a><a id="id-1.5.8.13.9.12" class="indexterm"></a><p>
    <a class="xref" href="functions-matching.html#FUNCTIONS-POSIX-TABLE" title="Tableau 9.16. Opérateurs de correspondance d'expressions rationnelles">Tableau 9.16</a> liste les opérateurs disponibles
    pour faire de la correspondance de motif en utilisant les expressions
    rationnelles.
@@ -738,7 +757,11 @@ regexp_substr('number of your street, town zip, FR', '[^,]+', 1, 2)
 regexp_substr('ABCDEFGHI', '(c..)(...)', 1, 1, 'i', 2)
                                    <em class="lineannotation"><span class="lineannotation">FGH</span></em>
 </pre><p>
-    </p><div class="sect3" id="POSIX-SYNTAX-DETAILS"><div class="titlepage"><div><div><h4 class="title">9.7.3.1. Détails sur les expressions rationnelles <a href="#POSIX-SYNTAX-DETAILS" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 9\.7\.3\.1\. Détails sur les expressions rationnelles { id="POSIX-SYNTAX-DETAILS" }
+
+<div class="pgContent"><p>
     Les expressions rationnelles de <span class="productname">PostgreSQL</span> sont
     implémentées en utilisant un paquet logiciel écrit par Henry Spencer. La
     plupart des descriptions d'expressions rationnelles ci-dessous est copiée
@@ -858,7 +881,11 @@ regexp_substr('ABCDEFGHI', '(c..)(...)', 1, 1, 'i', 2)
     peuvent pas contenir des <em class="firstterm">références arrières</em> (voir
     <a class="xref" href="functions-matching.html#POSIX-ESCAPE-SEQUENCES" title="9.7.3.3. Échappements d'expression rationnelle">Section 9.7.3.3</a>), et toutes les parenthèses
     comprises en elles sont considérées comme non capturantes.
-   </p></div><div class="sect3" id="POSIX-BRACKET-EXPRESSIONS"><div class="titlepage"><div><div><h4 class="title">9.7.3.2. Expressions entre crochets <a href="#POSIX-BRACKET-EXPRESSIONS" class="id_link">#</a></h4></div></div></div><p>
+   </p></div>
+
+#### 9\.7\.3\.2\. Expressions entre crochets { id="POSIX-BRACKET-EXPRESSIONS" }
+
+<div class="pgContent"><p>
     Une <em class="firstterm">expression entre crochets</em> est une liste de
     caractères compris dans <code class="literal">[]</code>. Cela établit habituellement
     une correspondance avec tout caractère seul à partir de la liste (mais
@@ -964,7 +991,11 @@ regexp_substr('ABCDEFGHI', '(c..)(...)', 1, 1, 'i', 2)
     échappements de contrainte décrits ci-dessous sont généralement
     préférables ; ils ne sont pas plus standards, mais plus simples à
     écrire.
-   </p></div><div class="sect3" id="POSIX-ESCAPE-SEQUENCES"><div class="titlepage"><div><div><h4 class="title">9.7.3.3. Échappements d'expression rationnelle <a href="#POSIX-ESCAPE-SEQUENCES" class="id_link">#</a></h4></div></div></div><p>
+   </p></div>
+
+#### 9\.7\.3\.3\. Échappements d'expression rationnelle { id="POSIX-ESCAPE-SEQUENCES" }
+
+<div class="pgContent"><p>
     Les <em class="firstterm">échappements</em> sont des séquences spéciales
     commençant avec <code class="literal">\</code> et suivies par un caractère
     alphanumérique. Les échappements sont de différents types : entrée de
@@ -1090,7 +1121,11 @@ regexp_substr('ABCDEFGHI', '(c..)(...)', 1, 1, 'i', 2)
      zéro est pris pour une référence si elle survient après une
      sous-expression acceptable (c'est-à-dire que le numéro est dans
      l'intervalle légal pour une référence), et sinon est pris pour un octal.
-    </p></div></div><div class="sect3" id="POSIX-METASYNTAX"><div class="titlepage"><div><div><h4 class="title">9.7.3.4. Méta-syntaxe des expressions rationnelles <a href="#POSIX-METASYNTAX" class="id_link">#</a></h4></div></div></div><p>
+    </p></div></div>
+
+#### 9\.7\.3\.4\. Méta\-syntaxe des expressions rationnelles { id="POSIX-METASYNTAX" }
+
+<div class="pgContent"><p>
     En plus de la syntaxe principale décrite ci-dessus, il existe des formes
     spéciales et des fonctionnalités syntaxiques diverses disponibles.
    </p><p>
@@ -1166,7 +1201,11 @@ regexp_substr('ABCDEFGHI', '(c..)(...)', 1, 1, 'i', 2)
     disponible si un directeur <code class="literal">***=</code> initial n'a spécifié
     que l'entrée de l'utilisateur doit être traitée comme une chaîne littérale
     plutôt que comme une RE.
-   </p></div><div class="sect3" id="POSIX-MATCHING-RULES"><div class="titlepage"><div><div><h4 class="title">9.7.3.5. Règles de correspondance des expressions rationnelles <a href="#POSIX-MATCHING-RULES" class="id_link">#</a></h4></div></div></div><p>
+   </p></div>
+
+#### 9\.7\.3\.5\. Règles de correspondance des expressions rationnelles { id="POSIX-MATCHING-RULES" }
+
+<div class="pgContent"><p>
     Dans le cas où une RE correspond à plus d'une sous-chaîne d'une chaîne
     donnée, la RE établit une correspondance avec la sous-chaîne la plus
     proche du début de la chaîne. Si la RE correspond à plus d'une sous-chaîne
@@ -1330,7 +1369,11 @@ SELECT regexp_match('abc01234xyz', '(?:(.*?)(\d+)(.*)){1,1}');
     avec la correspondance sensible aux nouvelles lignes, mais pas à
     <code class="literal">.</code> et aux expressions entre crochets. Ceci n'est pas
     très utile mais est fourni pour la symétrie.
-   </p></div><div class="sect3" id="POSIX-LIMITS-COMPATIBILITY"><div class="titlepage"><div><div><h4 class="title">9.7.3.6. Limites et Compatibilités <a href="#POSIX-LIMITS-COMPATIBILITY" class="id_link">#</a></h4></div></div></div><p>
+   </p></div>
+
+#### 9\.7\.3\.6\. Limites et Compatibilités { id="POSIX-LIMITS-COMPATIBILITY" }
+
+<div class="pgContent"><p>
     Aucune limite particulière n'est imposée sur la longueur des RE dans cette
     implémentation. Néanmoins, les programmes hautement portablees ne
     devraient pas employer des RE plus longs que 256 octets, car une
@@ -1353,7 +1396,11 @@ SELECT regexp_match('abc01234xyz', '(?:(.*?)(\d+)(.*)){1,1}');
     contraintes lookahead/lookbehind et les sémantiques de correspondance pour
     la correspondance la plus longue/courte (plutôt que la première
     correspondance).
-   </p></div><div class="sect3" id="POSIX-BASIC-REGEXES"><div class="titlepage"><div><div><h4 class="title">9.7.3.7. Expressions rationnelles basiques <a href="#POSIX-BASIC-REGEXES" class="id_link">#</a></h4></div></div></div><p>
+   </p></div>
+
+#### 9\.7\.3\.7\. Expressions rationnelles basiques { id="POSIX-BASIC-REGEXES" }
+
+<div class="pgContent"><p>
     Les BRE diffèrent des ERE dans différents aspects. Dans les BRE,
     <code class="literal">|</code>, <code class="literal">+</code> et <code class="literal">?</code> sont
     des caractères ordinaires et il n'existe pas d'équivalent à leur
@@ -1375,7 +1422,11 @@ SELECT regexp_match('abc01234xyz', '(?:(.*?)(\d+)(.*)){1,1}');
     sont des synonymes pour, respectivement, <code class="literal">[[:&lt;:]]</code> and
     <code class="literal">[[:&gt;:]]</code>  aucun autre échappement n'est
     dispn,ible dans le BRE.
-   </p></div><div class="sect3" id="POSIX-VS-XQUERY"><div class="titlepage"><div><div><h4 class="title">9.7.3.8. Differences avec le standard SQL et XQuery <a href="#POSIX-VS-XQUERY" class="id_link">#</a></h4></div></div></div><a id="id-1.5.8.13.9.48.2" class="indexterm"></a><a id="id-1.5.8.13.9.48.3" class="indexterm"></a><a id="id-1.5.8.13.9.48.4" class="indexterm"></a><a id="id-1.5.8.13.9.48.5" class="indexterm"></a><a id="id-1.5.8.13.9.48.6" class="indexterm"></a><a id="id-1.5.8.13.9.48.7" class="indexterm"></a><p>
+   </p></div>
+
+#### 9\.7\.3\.8\. Differences avec le standard SQL et XQuery { id="POSIX-VS-XQUERY" }
+
+<div class="pgContent"><a id="id-1.5.8.13.9.48.2" class="indexterm"></a><a id="id-1.5.8.13.9.48.3" class="indexterm"></a><a id="id-1.5.8.13.9.48.4" class="indexterm"></a><a id="id-1.5.8.13.9.48.5" class="indexterm"></a><a id="id-1.5.8.13.9.48.6" class="indexterm"></a><a id="id-1.5.8.13.9.48.7" class="indexterm"></a><p>
     Depuis SQL:2008, le standard SQL inclut des fonctions et opérateurs pour les
     expressions rationnelles qui réalise de la correspondance de motif suivant
     le standard d'expression rationnelle XQuery.
@@ -1470,4 +1521,4 @@ SELECT regexp_match('abc01234xyz', '(?:(.*?)(\d+)(.*)){1,1}');
           POSIX n'ignorera pas un caractère espace blanc après un antislash.
          </p></li></ul></div><p>
       </p></li></ul></div><p>
-   </p></div></div></div></div></body></html>
+   </p></div>

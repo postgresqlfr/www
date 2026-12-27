@@ -7,6 +7,6 @@ le dépot.
 
 * [home](./home.md)
 * [blog](./blog.md)
-* [doc](./doc.md)
+* [docs](./docs.md)
 * [generateur](./generateur.md)
 * [planete](./planete.md)

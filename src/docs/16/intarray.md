@@ -1,6 +1,13 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>F.20. intarray -- manipuler des tableaux d'entiers</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="intagg.html" title="F.19. intagg -- agrégateur et énumérateur d'entiers" /><link rel="next" href="isn.html" title="F.21. isn -- types de données pour les nombres du standard international (ISBN, EAN, UPC, etc.)" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">intarray  --  manipuler des tableaux d'entiers</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="intagg.html" title="F.19. intagg  --  agrégateur et énumérateur d'entiers">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="isn.html" title="F.21. isn  --  types de données pour les nombres du standard international&#10;  (ISBN, EAN, UPC, etc.)">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.19. intagg  --  agrégateur et énumérateur d'entiers </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.21. isn  --  types de données pour les nombres du standard international
-  (ISBN, EAN, UPC, etc.)</td></tr></table></div><div class="sect1" id="INTARRAY"><div class="titlepage"><div><div><h2 class="title" style="clear: both">F.20. intarray  --  manipuler des tableaux d'entiers <a href="#INTARRAY" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="intarray.html#INTARRAY-FUNCS-OPS">F.20.1. Fonctions et opérateurs d'<code class="filename">intarray</code></a></span></dt><dt><span class="sect2"><a href="intarray.html#INTARRAY-INDEX">F.20.2. Support des index</a></span></dt><dt><span class="sect2"><a href="intarray.html#INTARRAY-EXAMPLE">F.20.3. Exemple</a></span></dt><dt><span class="sect2"><a href="intarray.html#INTARRAY-BENCHMARK">F.20.4. Tests de performance</a></span></dt><dt><span class="sect2"><a href="intarray.html#INTARRAY-AUTHORS">F.20.5. Auteurs</a></span></dt></dl></div><a id="id-1.11.7.31.2" class="indexterm"></a><p>
+---
+title: "F.20. intarray -- manipuler des tableaux d'entiers"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">intarray  --  manipuler des tableaux d'entiers</span><div class="supported-versions">Supported Versions: <a href="../18/intarray.html">18</a> / <a href="../17/intarray.html">17</a> / <strong>16</strong> / <a href="../15/intarray.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="intagg.html" title="F.19. intagg  --  agrégateur et énumérateur d'entiers">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="isn.html" title="F.21. isn  --  types de données pour les nombres du standard international&#10;  (ISBN, EAN, UPC, etc.)">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.19. intagg  --  agrégateur et énumérateur d'entiers </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.21. isn  --  types de données pour les nombres du standard international
+  (ISBN, EAN, UPC, etc.)</td></tr></table></div></div>
+
+## F\.20\. intarray \-\- manipuler des tableaux d'entiers { id="INTARRAY" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="intarray.html#INTARRAY-FUNCS-OPS">F.20.1. Fonctions et opérateurs d'<code class="filename">intarray</code></a></span></dt><dt><span class="sect2"><a href="intarray.html#INTARRAY-INDEX">F.20.2. Support des index</a></span></dt><dt><span class="sect2"><a href="intarray.html#INTARRAY-EXAMPLE">F.20.3. Exemple</a></span></dt><dt><span class="sect2"><a href="intarray.html#INTARRAY-BENCHMARK">F.20.4. Tests de performance</a></span></dt><dt><span class="sect2"><a href="intarray.html#INTARRAY-AUTHORS">F.20.5. Auteurs</a></span></dt></dl></div><a id="id-1.11.7.31.2" class="indexterm"></a><p>
   Le module <code class="filename">intarray</code> fournit un certain nombre de
   fonctions et d'opérateurs utiles pour manipuler des tableaux d'entiers sans
   valeurs NULL. Il y a aussi un support pour les recherches par index en
@@ -17,7 +24,11 @@
   peut être installé par des utilisateurs simples (sans attribut
   <code class="literal">SUPERUSER</code>) et qui ont l'attribut <code class="literal">CREATE</code>
   sur la base de données courante.
- </p><div class="sect2" id="INTARRAY-FUNCS-OPS"><div class="titlepage"><div><div><h3 class="title">F.20.1. Fonctions et opérateurs d'<code class="filename">intarray</code> <a href="#INTARRAY-FUNCS-OPS" class="id_link">#</a></h3></div></div></div><p>
+ </p></div>
+
+### F\.20\.1\. Fonctions et opérateurs d'<code class="filename">intarray</code> { id="INTARRAY-FUNCS-OPS" }
+
+<div class="pgContent"><p>
    Les fonctions fournies par le module <code class="filename">intarray</code>
    sont affichées dans <a class="xref" href="intarray.html#INTARRAY-FUNC-TABLE" title="Tableau F.9. Fonctions intarray">Tableau F.9</a> alors que
    les opérateurs sont indiqués dans <a class="xref" href="intarray.html#INTARRAY-OP-TABLE" title="Tableau F.10. Opérateurs d'intarray">Tableau F.10</a>.
@@ -250,7 +261,11 @@
    nécessaire. Par exemple, la requête <code class="literal">1&amp;(2|3)</code> établit
    une correspondance avec les tableaux qui contiennent 1 et aussi soit 2 soit
    3.
-  </p></div><div class="sect2" id="INTARRAY-INDEX"><div class="titlepage"><div><div><h3 class="title">F.20.2. Support des index <a href="#INTARRAY-INDEX" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### F\.20\.2\. Support des index { id="INTARRAY-INDEX" }
+
+<div class="pgContent"><p>
    <code class="filename">intarray</code> fournit un support d'index pour les opérateurs
    <code class="literal">&amp;&amp;</code>, <code class="literal">@&gt;</code>
    et <code class="literal">@@</code>, ainsi que pour l'égalité de tableaux.
@@ -288,7 +303,11 @@
   </p><p>
    Le choix d'un indexage GiST ou IN dépend des caractéristiques relatives
    de performance qui sont discutées ailleurs.
-  </p></div><div class="sect2" id="INTARRAY-EXAMPLE"><div class="titlepage"><div><div><h3 class="title">F.20.3. Exemple <a href="#INTARRAY-EXAMPLE" class="id_link">#</a></h3></div></div></div><pre class="programlisting">
+  </p></div>
+
+### F\.20\.3\. Exemple { id="INTARRAY-EXAMPLE" }
+
+<div class="pgContent"><pre class="programlisting">
 -- un message peut être dans un ou plusieurs <span class="quote">« <span class="quote">sections</span> »</span>
 CREATE TABLE message (mid INT PRIMARY KEY, sections INT[], ...);
 
@@ -303,7 +322,11 @@ SELECT message.mid FROM message WHERE message.sections @&gt; '{1,2}';
 
 -- idem, en utilisant l'opérateur QUERY
 SELECT message.mid FROM message WHERE message.sections @@ '1&amp;2'::query_int;
-  </pre></div><div class="sect2" id="INTARRAY-BENCHMARK"><div class="titlepage"><div><div><h3 class="title">F.20.4. Tests de performance <a href="#INTARRAY-BENCHMARK" class="id_link">#</a></h3></div></div></div><p>
+  </pre></div>
+
+### F\.20\.4\. Tests de performance { id="INTARRAY-BENCHMARK" }
+
+<div class="pgContent"><p>
    Le répertoire des sources (<code class="filename">contrib/intarray/bench</code>)
    contient une suite de tests de performance, qui peut être exécutée sur un
    serveur <span class="productname">PostgreSQL</span> déjà installé. (Cela
@@ -318,10 +341,14 @@ SELECT message.mid FROM message WHERE message.sections @@ '1&amp;2'::query_int;
   </pre><p>
    Le script <code class="filename">bench.pl</code> contient un grand nombre d'options.
    Elles sont affichées quand il est exécuté sans arguments.
-  </p></div><div class="sect2" id="INTARRAY-AUTHORS"><div class="titlepage"><div><div><h3 class="title">F.20.5. Auteurs <a href="#INTARRAY-AUTHORS" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### F\.20\.5\. Auteurs { id="INTARRAY-AUTHORS" }
+
+<div class="pgContent"><p>
    Ce travail a été réalisé par Teodor Sigaev (<code class="email">&lt;<a class="email" href="mailto:teodor@sigaev.ru">teodor@sigaev.ru</a>&gt;</code>)
    et Oleg Bartunov (<code class="email">&lt;<a class="email" href="mailto:oleg@sai.msu.su">oleg@sai.msu.su</a>&gt;</code>). Voir le
    <a class="ulink" href="http://www.sai.msu.su/~megera/postgres/gist" target="_top">site de
     GiST</a> pour des informations supplémentaires. Andrey Oktyabrski a fait
    un gros travail en ajoutant de nouvelles fonctions et opérateurs.
-  </p></div></div></div></body></html>
+  </p></div>

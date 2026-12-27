@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>10.2. Opérateurs</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="typeconv-overview.html" title="10.1. Aperçu" /><link rel="next" href="typeconv-func.html" title="10.3. Fonctions" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="typeconv.html">Conversion de types</a></span> » <span class="breadcrumb-node">Opérateurs</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="typeconv-overview.html" title="10.1. Aperçu">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="typeconv.html" title="Chapitre 10. Conversion de types">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="typeconv-func.html" title="10.3. Fonctions">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">10.1. Aperçu </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 10.3. Fonctions</td></tr></table></div><div class="sect1" id="TYPECONV-OPER"><div class="titlepage"><div><div><h2 class="title" style="clear: both">10.2. Opérateurs <a href="#TYPECONV-OPER" class="id_link">#</a></h2></div></div></div><a id="id-1.5.9.7.2" class="indexterm"></a><p>
+---
+title: "10.2. Opérateurs"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="typeconv.html">Conversion de types</a></span> » <span class="breadcrumb-node">Opérateurs</span><div class="supported-versions">Supported Versions: <a href="../18/typeconv-oper.html">18</a> / <a href="../17/typeconv-oper.html">17</a> / <strong>16</strong> / <a href="../15/typeconv-oper.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="typeconv-overview.html" title="10.1. Aperçu">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="typeconv.html" title="Chapitre 10. Conversion de types">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="typeconv-func.html" title="10.3. Fonctions">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">10.1. Aperçu </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 10.3. Fonctions</td></tr></table></div></div>
+
+## 10\.2\. Opérateurs { id="TYPECONV-OPER" }
+
+<div class="pgContent"><a id="id-1.5.9.7.2" class="indexterm"></a><p>
    L'opérateur spécifique qui est référencé par une expression d'opérateur
    est déterminé par la procédure ci-dessous. Notez que cette procédure est
    indirectement affectée par l'ordre d'insertion des opérateurs, car cela va
@@ -249,4 +256,4 @@ SELECT * FROM ma_table WHERE val = text 'foo';
     chemin de recherche contenant des schémas permettant à des utilisateurs
     sans confiance de créer des objets n'est pas un <a class="link" href="ddl-schemas.html#DDL-SCHEMAS-PATTERNS" title="5.9.6. Utilisation">modèle d'utilisation sécurisée des
      schémas</a>.
-   </p></div></div></div></div></body></html>
+   </p></div></div></div>

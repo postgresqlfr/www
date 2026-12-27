@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>CREATE ROLE</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-createpublication.html" title="CREATE PUBLICATION" /><link rel="next" href="sql-createrule.html" title="CREATE RULE" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE ROLE</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createpublication.html" title="CREATE PUBLICATION">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createrule.html" title="CREATE RULE">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE PUBLICATION </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE RULE</td></tr></table></div><div class="refentry" id="SQL-CREATEROLE"><div class="titlepage"></div><a id="id-1.9.3.78.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">CREATE ROLE</span></h2><p>CREATE ROLE — Définir un nouveau rôle de base de données</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">CREATE ROLE <em class="replaceable"><code>nom</code></em> [ [ WITH ] <em class="replaceable"><code>option</code></em> [ ... ] ]
+---
+title: "CREATE ROLE"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE ROLE</span><div class="supported-versions">Supported Versions: <a href="../18/sql-createrole.html">18</a> / <a href="../17/sql-createrole.html">17</a> / <strong>16</strong> / <a href="../15/sql-createrole.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createpublication.html" title="CREATE PUBLICATION">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createrule.html" title="CREATE RULE">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE PUBLICATION </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE RULE</td></tr></table></div><a id="SQL-CREATEROLE"></a><div class="titlepage"></div><a id="id-1.9.3.78.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">CREATE ROLE</span>
+
+<div class="pgContent"><p>CREATE ROLE — Définir un nouveau rôle de base de données</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">CREATE ROLE <em class="replaceable"><code>nom</code></em> [ [ WITH ] <em class="replaceable"><code>option</code></em> [ ... ] ]
 
 <span class="phrase">où <em class="replaceable"><code>option</code></em> peut être :</span>
 
@@ -20,7 +31,11 @@
     | ADMIN <em class="replaceable"><code>nom_role</code></em> [, ...]
     | USER <em class="replaceable"><code>nom_role</code></em> [, ...]
     | SYSID <em class="replaceable"><code>uid</code></em>
-  </pre></div><div class="refsect1" id="id-1.9.3.78.5"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.78.5" }
+
+<div class="pgContent"><p>
    <code class="command">CREATE ROLE</code> ajoute un nouveau rôle dans une instance
    <span class="productname">PostgreSQL</span>. Un rôle est une entité qui peut
    posséder des objets de la base de données et avoir des droits sur la base
@@ -43,7 +58,11 @@
    <code class="literal">ADMIN</code>. La commande <a class="xref" href="sql-grant.html" title="GRANT"><span class="refentrytitle" id="SQL-GRANT-TITLE">GRANT</span></a> a
    un contrôle plus fin lors de l'ajout de membres et la possibilité de
    modifier ces options une fois le rôle créé.
-  </p></div><div class="refsect1" id="id-1.9.3.78.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.78.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
       Le nom du nouveau rôle.
      </p></dd><dt><span class="term"><code class="literal">SUPERUSER</code><br /></span><span class="term"><code class="literal">NOSUPERUSER</code></span></dt><dd><p>
       Ces clauses définissent si le nouveau rôle est un
@@ -180,7 +199,11 @@
      </p></dd><dt><span class="term"><code class="literal">SYSID</code> <em class="replaceable"><code>uid</code></em></span></dt><dd><p>
       La clause <code class="literal">SYSID</code> est ignorée, mais toujours acceptée
       pour des raisons de compatibilité.
-     </p></dd></dl></div></div><div class="refsect1" id="id-1.9.3.78.7"><h2>Notes</h2><p>
+     </p></dd></dl></div></div>
+
+## Notes { id="id-1.9.3.78.7" }
+
+<div class="pgContent"><p>
    <a class="link" href="sql-alterrole.html" title="ALTER ROLE"><code class="command">ALTER ROLE</code></a>
    est utilisé pour modifier les attributs d'un rôle, et <a class="link" href="sql-droprole.html" title="DROP ROLE"><code class="command">DROP ROLE</code></a> pour supprimer
    un rôle. Tous
@@ -234,7 +257,11 @@
    transmet le mot de passe chiffré. De plus, <a class="xref" href="app-psql.html" title="psql"><span class="refentrytitle" id="APP-PSQL-TITLE"><span class="application">psql</span></span></a>
    contient une commande <code class="command">\password</code> que vous pouvez utiliser
    pour modifier en toute sécurité votre mot de passe.
-  </p></div><div class="refsect1" id="id-1.9.3.78.8"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="id-1.9.3.78.8" }
+
+<div class="pgContent"><p>
    Créer un rôle qui peut se connecter mais sans lui donner de mot de
    passe :
    </p><pre class="programlisting">CREATE ROLE jonathan LOGIN;</pre><p>
@@ -250,7 +277,11 @@
   </p><p>
    Créer un rôle qui peut créer des bases de données et gérer des rôles :
    </p><pre class="programlisting">CREATE ROLE admin WITH CREATEDB CREATEROLE;</pre><p>
-  </p></div><div class="refsect1" id="id-1.9.3.78.9"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="id-1.9.3.78.9" }
+
+<div class="pgContent"><p>
    L'instruction <code class="command">CREATE ROLE</code> est définie dans le standard
    SQL. Ce dernier n'impose que la syntaxe
    </p><pre class="synopsis">CREATE ROLE <em class="replaceable"><code>nom</code></em> [ WITH ADMIN <em class="replaceable"><code>nom_role</code></em> ]</pre><p>
@@ -271,4 +302,8 @@
    <code class="literal">NOINHERIT</code>, et les rôles du standard SQL comme des rôles
    <span class="productname">PostgreSQL</span> avec l'option
    <code class="literal">INHERIT</code>.
-  </p></div><div class="refsect1" id="id-1.9.3.78.10"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-set-role.html" title="SET ROLE"><span class="refentrytitle">SET ROLE</span></a>, <a class="xref" href="sql-alterrole.html" title="ALTER ROLE"><span class="refentrytitle">ALTER ROLE</span></a>, <a class="xref" href="sql-droprole.html" title="DROP ROLE"><span class="refentrytitle">DROP ROLE</span></a>, <a class="xref" href="sql-grant.html" title="GRANT"><span class="refentrytitle" id="SQL-GRANT-TITLE">GRANT</span></a>, <a class="xref" href="sql-revoke.html" title="REVOKE"><span class="refentrytitle">REVOKE</span></a>, <a class="xref" href="app-createuser.html" title="createuser"><span class="refentrytitle"><span class="application">createuser</span></span></a>, <a class="xref" href="runtime-config-client.html#GUC-CREATEROLE-SELF-GRANT">createrole_self_grant</a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.78.10" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-set-role.html" title="SET ROLE"><span class="refentrytitle">SET ROLE</span></a>, <a class="xref" href="sql-alterrole.html" title="ALTER ROLE"><span class="refentrytitle">ALTER ROLE</span></a>, <a class="xref" href="sql-droprole.html" title="DROP ROLE"><span class="refentrytitle">DROP ROLE</span></a>, <a class="xref" href="sql-grant.html" title="GRANT"><span class="refentrytitle" id="SQL-GRANT-TITLE">GRANT</span></a>, <a class="xref" href="sql-revoke.html" title="REVOKE"><span class="refentrytitle">REVOKE</span></a>, <a class="xref" href="app-createuser.html" title="createuser"><span class="refentrytitle"><span class="application">createuser</span></span></a>, <a class="xref" href="runtime-config-client.html#GUC-CREATEROLE-SELF-GRANT">createrole_self_grant</a></span></div>

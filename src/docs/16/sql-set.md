@@ -1,7 +1,22 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>SET</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-selectinto.html" title="SELECT INTO" /><link rel="next" href="sql-set-constraints.html" title="SET CONSTRAINTS" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">SET</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-selectinto.html" title="SELECT INTO">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-set-constraints.html" title="SET CONSTRAINTS">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">SELECT INTO </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> SET CONSTRAINTS</td></tr></table></div><div class="refentry" id="SQL-SET"><div class="titlepage"></div><a id="id-1.9.3.174.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">SET</span></h2><p>SET — change un paramètre d'exécution</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">SET [ SESSION | LOCAL ] <em class="replaceable"><code>paramètre_configuration</code></em> { TO | = } { <em class="replaceable"><code>valeur</code></em> | '<em class="replaceable"><code>valeur</code></em>' | DEFAULT }
+---
+title: "SET"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">SET</span><div class="supported-versions">Supported Versions: <a href="../18/sql-set.html">18</a> / <a href="../17/sql-set.html">17</a> / <strong>16</strong> / <a href="../15/sql-set.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-selectinto.html" title="SELECT INTO">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-set-constraints.html" title="SET CONSTRAINTS">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">SELECT INTO </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> SET CONSTRAINTS</td></tr></table></div><a id="SQL-SET"></a><div class="titlepage"></div><a id="id-1.9.3.174.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">SET</span>
+
+<div class="pgContent"><p>SET — change un paramètre d'exécution</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">SET [ SESSION | LOCAL ] <em class="replaceable"><code>paramètre_configuration</code></em> { TO | = } { <em class="replaceable"><code>valeur</code></em> | '<em class="replaceable"><code>valeur</code></em>' | DEFAULT }
 SET [ SESSION | LOCAL ] TIME ZONE { <em class="replaceable"><code>valeur</code></em> | '<em class="replaceable"><code>valeur</code></em>' | LOCAL | DEFAULT }
-  </pre></div><div class="refsect1" id="id-1.9.3.174.5"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.174.5" }
+
+<div class="pgContent"><p>
    La commande <code class="command">SET</code> permet de modifier les paramètres
    d'exécution. Un grand nombre de paramètres d'exécution, listés dans <a class="xref" href="runtime-config.html" title="Chapitre 20. Configuration du serveur">Chapitre 20</a>, peuvent être modifiés à la volée avec la commande
    <code class="command">SET</code>.  (Certains paramètres peuvent être modifiés
@@ -52,7 +67,11 @@ SET [ SESSION | LOCAL ] TIME ZONE { <em class="replaceable"><code>valeur</code><
     de sauvegarde précédent, ou par une sortie avec succès d'un bloc d'exception
     <span class="application">PL/pgSQL</span>. Ce comportement a été modifié car
     il n'était pas du tout intuitif.
-   </p></div></div><div class="refsect1" id="id-1.9.3.174.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">SESSION</code></span></dt><dd><p>
+   </p></div></div>
+
+## Paramètres { id="id-1.9.3.174.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">SESSION</code></span></dt><dd><p>
       Indique que la commande prend effet pour la session courante.
       C'est la valeur par défaut lorsque <code class="literal">SESSION</code> et
       <code class="literal">LOCAL</code> sont omis.
@@ -127,13 +146,21 @@ SET [ SESSION | LOCAL ] TIME ZONE { <em class="replaceable"><code>valeur</code><
        <code class="command">SET</code> ; voir <a class="xref" href="datatype-datetime.html#DATATYPE-TIMEZONES" title="8.5.3. Fuseaux horaires">Section 8.5.3</a>
        pour de plus amples informations sur les fuseaux horaires.
       </p></dd></dl></div><p>
-  </p></div><div class="refsect1" id="id-1.9.3.174.7"><h2>Notes</h2><p>
+  </p></div>
+
+## Notes { id="id-1.9.3.174.7" }
+
+<div class="pgContent"><p>
    La fonction <code class="function">set_config</code> propose des fonctionnalités
    équivalentes. Voir <a class="xref" href="functions-admin.html#FUNCTIONS-ADMIN-SET" title="9.27.1. Fonctions de configuration">Section 9.27.1</a>.
    De plus, il est possible de mettre à jour (via UPDATE) la vue système
    <a class="link" href="view-pg-settings.html" title="54.24. pg_settings"><code class="structname">pg_settings</code></a>
    pour réaliser l'équivalent de <code class="command">SET</code>.
-  </p></div><div class="refsect1" id="id-1.9.3.174.8"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="id-1.9.3.174.8" }
+
+<div class="pgContent"><p>
    Mettre à jour le chemin de recherche :
    </p><pre class="programlisting">SET search_path TO my_schema, public;
    </pre><p>
@@ -151,11 +178,19 @@ SET [ SESSION | LOCAL ] TIME ZONE { <em class="replaceable"><code>valeur</code><
    Utiliser le fuseau horaire de l'Italie :
    </p><pre class="screen">SET TIME ZONE 'Europe/Rome';
    </pre><p>
-  </p></div><div class="refsect1" id="id-1.9.3.174.9"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="id-1.9.3.174.9" }
+
+<div class="pgContent"><p>
    <code class="literal">SET TIME ZONE</code> étend la syntaxe définie dans le standard
    SQL. Le standard ne permet que des fuseaux horaires numériques alors que
    <span class="productname">PostgreSQL</span> est plus souple dans les syntaxes
    acceptées.
    Toutes les autres fonctionnalités de <code class="literal">SET</code> sont des
    extensions de <span class="productname">PostgreSQL</span>.
-  </p></div><div class="refsect1" id="id-1.9.3.174.10"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-reset.html" title="RESET"><span class="refentrytitle">RESET</span></a>, <a class="xref" href="sql-show.html" title="SHOW"><span class="refentrytitle">SHOW</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.174.10" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-reset.html" title="RESET"><span class="refentrytitle">RESET</span></a>, <a class="xref" href="sql-show.html" title="SHOW"><span class="refentrytitle">SHOW</span></a></span></div>

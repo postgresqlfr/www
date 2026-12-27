@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>8.9. Types adresses réseau</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="datatype-geometric.html" title="8.8. Types géométriques" /><link rel="next" href="datatype-bit.html" title="8.10. Type chaîne de bits" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="datatype.html">Types de données</a></span> » <span class="breadcrumb-node">Types adresses réseau</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="datatype-geometric.html" title="8.8. Types géométriques">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="datatype.html" title="Chapitre 8. Types de données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="datatype-bit.html" title="8.10. Type chaîne de bits">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">8.8. Types géométriques </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 8.10. Type chaîne de bits</td></tr></table></div><div class="sect1" id="DATATYPE-NET-TYPES"><div class="titlepage"><div><div><h2 class="title" style="clear: both">8.9. Types adresses réseau <a href="#DATATYPE-NET-TYPES" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="datatype-net-types.html#DATATYPE-INET">8.9.1. <code class="type">inet</code></a></span></dt><dt><span class="sect2"><a href="datatype-net-types.html#DATATYPE-CIDR">8.9.2. <code class="type">cidr</code></a></span></dt><dt><span class="sect2"><a href="datatype-net-types.html#DATATYPE-INET-VS-CIDR">8.9.3. <code class="type">inet</code> vs <code class="type">cidr</code></a></span></dt><dt><span class="sect2"><a href="datatype-net-types.html#DATATYPE-MACADDR">8.9.4. <code class="type">macaddr</code></a></span></dt><dt><span class="sect2"><a href="datatype-net-types.html#DATATYPE-MACADDR8">8.9.5. <code class="type">macaddr8</code></a></span></dt></dl></div><a id="id-1.5.7.17.2" class="indexterm"></a><p>
+---
+title: "8.9. Types adresses réseau"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="datatype.html">Types de données</a></span> » <span class="breadcrumb-node">Types adresses réseau</span><div class="supported-versions">Supported Versions: <a href="../18/datatype-net-types.html">18</a> / <a href="../17/datatype-net-types.html">17</a> / <strong>16</strong> / <a href="../15/datatype-net-types.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="datatype-geometric.html" title="8.8. Types géométriques">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="datatype.html" title="Chapitre 8. Types de données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="datatype-bit.html" title="8.10. Type chaîne de bits">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">8.8. Types géométriques </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 8.10. Type chaîne de bits</td></tr></table></div></div>
+
+## 8\.9\. Types adresses réseau { id="DATATYPE-NET-TYPES" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="datatype-net-types.html#DATATYPE-INET">8.9.1. <code class="type">inet</code></a></span></dt><dt><span class="sect2"><a href="datatype-net-types.html#DATATYPE-CIDR">8.9.2. <code class="type">cidr</code></a></span></dt><dt><span class="sect2"><a href="datatype-net-types.html#DATATYPE-INET-VS-CIDR">8.9.3. <code class="type">inet</code> vs <code class="type">cidr</code></a></span></dt><dt><span class="sect2"><a href="datatype-net-types.html#DATATYPE-MACADDR">8.9.4. <code class="type">macaddr</code></a></span></dt><dt><span class="sect2"><a href="datatype-net-types.html#DATATYPE-MACADDR8">8.9.5. <code class="type">macaddr8</code></a></span></dt></dl></div><a id="id-1.5.7.17.2" class="indexterm"></a><p>
     <span class="productname">PostgreSQL</span> propose des types de données pour stocker des
     adresses IPv4, IPv6 et MAC. Ceux-ci sont décrits dans le
     <a class="xref" href="datatype-net-types.html#DATATYPE-NET-TYPES-TABLE" title="Tableau 8.21. Types d'adresses réseau">Tableau 8.21</a>.
@@ -12,7 +19,11 @@
     les adresses IPv4 apparaissent toujours avant les adresses IPv6,
     y compris les adresses IPv4 encapsulées, comme
     ::10.2.3.4 ou ::ffff:10.4.3.2.
-   </p><div class="sect2" id="DATATYPE-INET"><div class="titlepage"><div><div><h3 class="title">8.9.1. <code class="type">inet</code> <a href="#DATATYPE-INET" class="id_link">#</a></h3></div></div></div><a id="id-1.5.7.17.6.2" class="indexterm"></a><p>
+   </p></div>
+
+### 8\.9\.1\. <code class="type">inet</code> { id="DATATYPE-INET" }
+
+<div class="pgContent"><a id="id-1.5.7.17.6.2" class="indexterm"></a><p>
      Le type <code class="type">inet</code> stocke une adresse d'hôte IPv4 ou IPv6 et,
      optionnellement, son sous-réseau, le tout dans un seul champ. Le
      sous-réseau est représenté par le nombre de bits de l'adresse hôte
@@ -37,7 +48,11 @@
       À l'affichage, la portion
       <em class="replaceable"><code>/y</code></em>
       est supprimée si le masque réseau indique un hôte unique.
-    </p></div><div class="sect2" id="DATATYPE-CIDR"><div class="titlepage"><div><div><h3 class="title">8.9.2. <code class="type">cidr</code> <a href="#DATATYPE-CIDR" class="id_link">#</a></h3></div></div></div><a id="id-1.5.7.17.7.2" class="indexterm"></a><p>
+    </p></div>
+
+### 8\.9\.2\. <code class="type">cidr</code> { id="DATATYPE-CIDR" }
+
+<div class="pgContent"><a id="id-1.5.7.17.7.2" class="indexterm"></a><p>
      Le type <code class="type">cidr</code> stocke une définition de réseau
      IPv4 ou IPv6. La saisie et l'affichage suivent les conventions
      Classless Internet Domain Routing.
@@ -53,7 +68,11 @@
      avec des bits positionnés à droite du masque indiqué est une erreur.
     </p><p>
      <a class="xref" href="datatype-net-types.html#DATATYPE-NET-CIDR-TABLE" title="Tableau 8.22. Exemples de saisie de types cidr">Tableau 8.22</a> présente quelques exemples.
-    </p><div class="table" id="DATATYPE-NET-CIDR-TABLE"><p class="title"><strong>Tableau 8.22. Exemples de saisie de types <code class="type">cidr</code></strong></p><div class="table-contents"><table class="table" summary="Exemples de saisie de types cidr" border="1"><colgroup><col /><col /><col /></colgroup><thead><tr><th>Saisie <code class="type">cidr</code></th><th>Affichage <code class="type">cidr</code></th><th><code class="literal"><code class="function">abbrev(<code class="type">cidr</code>)</code></code></th></tr></thead><tbody><tr><td>192.168.100.128/25</td><td>192.168.100.128/25</td><td>192.168.100.128/25</td></tr><tr><td>192.168/24</td><td>192.168.0.0/24</td><td>192.168.0/24</td></tr><tr><td>192.168/25</td><td>192.168.0.0/25</td><td>192.168.0.0/25</td></tr><tr><td>192.168.1</td><td>192.168.1.0/24</td><td>192.168.1/24</td></tr><tr><td>192.168</td><td>192.168.0.0/24</td><td>192.168.0/24</td></tr><tr><td>128.1</td><td>128.1.0.0/16</td><td>128.1/16</td></tr><tr><td>128</td><td>128.0.0.0/16</td><td>128.0/16</td></tr><tr><td>128.1.2</td><td>128.1.2.0/24</td><td>128.1.2/24</td></tr><tr><td>10.1.2</td><td>10.1.2.0/24</td><td>10.1.2/24</td></tr><tr><td>10.1</td><td>10.1.0.0/16</td><td>10.1/16</td></tr><tr><td>10</td><td>10.0.0.0/8</td><td>10/8</td></tr><tr><td>10.1.2.3/32</td><td>10.1.2.3/32</td><td>10.1.2.3/32</td></tr><tr><td>2001:4f8:3:ba::/64</td><td>2001:4f8:3:ba::/64</td><td>2001:4f8:3:ba/64</td></tr><tr><td>2001:4f8:3:ba:​2e0:81ff:fe22:d1f1/128</td><td>2001:4f8:3:ba:​2e0:81ff:fe22:d1f1/128</td><td>2001:4f8:3:ba:​2e0:81ff:fe22:d1f1/128</td></tr><tr><td>::ffff:1.2.3.0/120</td><td>::ffff:1.2.3.0/120</td><td>::ffff:1.2.3/120</td></tr><tr><td>::ffff:1.2.3.0/128</td><td>::ffff:1.2.3.0/128</td><td>::ffff:1.2.3.0/128</td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="DATATYPE-INET-VS-CIDR"><div class="titlepage"><div><div><h3 class="title">8.9.3. <code class="type">inet</code> vs <code class="type">cidr</code> <a href="#DATATYPE-INET-VS-CIDR" class="id_link">#</a></h3></div></div></div><p>
+    </p><div class="table" id="DATATYPE-NET-CIDR-TABLE"><p class="title"><strong>Tableau 8.22. Exemples de saisie de types <code class="type">cidr</code></strong></p><div class="table-contents"><table class="table" summary="Exemples de saisie de types cidr" border="1"><colgroup><col /><col /><col /></colgroup><thead><tr><th>Saisie <code class="type">cidr</code></th><th>Affichage <code class="type">cidr</code></th><th><code class="literal"><code class="function">abbrev(<code class="type">cidr</code>)</code></code></th></tr></thead><tbody><tr><td>192.168.100.128/25</td><td>192.168.100.128/25</td><td>192.168.100.128/25</td></tr><tr><td>192.168/24</td><td>192.168.0.0/24</td><td>192.168.0/24</td></tr><tr><td>192.168/25</td><td>192.168.0.0/25</td><td>192.168.0.0/25</td></tr><tr><td>192.168.1</td><td>192.168.1.0/24</td><td>192.168.1/24</td></tr><tr><td>192.168</td><td>192.168.0.0/24</td><td>192.168.0/24</td></tr><tr><td>128.1</td><td>128.1.0.0/16</td><td>128.1/16</td></tr><tr><td>128</td><td>128.0.0.0/16</td><td>128.0/16</td></tr><tr><td>128.1.2</td><td>128.1.2.0/24</td><td>128.1.2/24</td></tr><tr><td>10.1.2</td><td>10.1.2.0/24</td><td>10.1.2/24</td></tr><tr><td>10.1</td><td>10.1.0.0/16</td><td>10.1/16</td></tr><tr><td>10</td><td>10.0.0.0/8</td><td>10/8</td></tr><tr><td>10.1.2.3/32</td><td>10.1.2.3/32</td><td>10.1.2.3/32</td></tr><tr><td>2001:4f8:3:ba::/64</td><td>2001:4f8:3:ba::/64</td><td>2001:4f8:3:ba/64</td></tr><tr><td>2001:4f8:3:ba:​2e0:81ff:fe22:d1f1/128</td><td>2001:4f8:3:ba:​2e0:81ff:fe22:d1f1/128</td><td>2001:4f8:3:ba:​2e0:81ff:fe22:d1f1/128</td></tr><tr><td>::ffff:1.2.3.0/120</td><td>::ffff:1.2.3.0/120</td><td>::ffff:1.2.3/120</td></tr><tr><td>::ffff:1.2.3.0/128</td><td>::ffff:1.2.3.0/128</td><td>::ffff:1.2.3.0/128</td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### 8\.9\.3\. <code class="type">inet</code> vs <code class="type">cidr</code> { id="DATATYPE-INET-VS-CIDR" }
+
+<div class="pgContent"><p>
         La différence principale entre les types de données <code class="type">inet</code>
         et <code class="type">cidr</code> réside dans le fait que <code class="type">inet</code> accepte
         des valeurs avec des bits non nuls à droite du masque de réseau, alors
@@ -64,7 +83,11 @@
          Les fonctions <code class="function">host</code>, <code class="function">text</code> et
          <code class="function">abbrev</code> permettent de modifier le format
          d'affichage des valeurs <code class="type">inet</code> et <code class="type">cidr</code>.
-        </p></div></div><div class="sect2" id="DATATYPE-MACADDR"><div class="titlepage"><div><div><h3 class="title">8.9.4. <code class="type">macaddr</code> <a href="#DATATYPE-MACADDR" class="id_link">#</a></h3></div></div></div><a id="id-1.5.7.17.9.2" class="indexterm"></a><a id="id-1.5.7.17.9.3" class="indexterm"></a><p>
+        </p></div></div>
+
+### 8\.9\.4\. <code class="type">macaddr</code> { id="DATATYPE-MACADDR" }
+
+<div class="pgContent"><a id="id-1.5.7.17.9.2" class="indexterm"></a><a id="id-1.5.7.17.9.3" class="indexterm"></a><p>
         Le type <code class="type">macaddr</code> stocke des adresses MAC, connues par exemple
         pour les adresses de cartes réseau Ethernet (mais les adresses MAC sont
         aussi utilisées dans d'autres cas). Les saisies sont acceptées dans les
@@ -87,7 +110,11 @@
         les formats acceptés utilisent l'ordre canonique LSB.
        </p><p>
         Les cinq derniers formats ne font partie d'aucun standard.
-       </p></div><div class="sect2" id="DATATYPE-MACADDR8"><div class="titlepage"><div><div><h3 class="title">8.9.5. <code class="type">macaddr8</code> <a href="#DATATYPE-MACADDR8" class="id_link">#</a></h3></div></div></div><a id="id-1.5.7.17.10.2" class="indexterm"></a><a id="id-1.5.7.17.10.3" class="indexterm"></a><p>
+       </p></div>
+
+### 8\.9\.5\. <code class="type">macaddr8</code> { id="DATATYPE-MACADDR8" }
+
+<div class="pgContent"><a id="id-1.5.7.17.10.2" class="indexterm"></a><a id="id-1.5.7.17.10.3" class="indexterm"></a><p>
         Le type <code class="type">macaddr8</code> stocke des adresses MAC au format EUI-64,
         connu par exemple pour les adresses de cartes réseau Ethernet (mais
         les adresses MAC sont aussi utilisées dans d'autres cas).
@@ -136,4 +163,4 @@ SELECT macaddr8_set7bit('08:00:2b:01:02:03');
 </code>
         </pre><p>
 
-       </p></div></div></div></body></html>
+       </p></div>

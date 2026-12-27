@@ -1,6 +1,13 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>F.10. citext -- un type chaîne de caractères insensible à la casse</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="btree-gist.html" title="F.9. btree_gist -- classes d'opérateurs GiST pour un comportement de type B-tree" /><link rel="next" href="cube.html" title="F.11. cube -- un type de données cube multidimensionnel" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">citext  --  un type chaîne de caractères insensible à la casse</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="btree-gist.html" title="F.9. btree_gist  --  classes d'opérateurs GiST pour un comportement de type&#10;  B-tree">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="cube.html" title="F.11. cube  --  un type de données cube multidimensionnel">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.9. btree_gist  --  classes d'opérateurs GiST pour un comportement de type
-  B-tree </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.11. cube  --  un type de données cube multidimensionnel</td></tr></table></div><div class="sect1" id="CITEXT"><div class="titlepage"><div><div><h2 class="title" style="clear: both">F.10. citext  --  un type chaîne de caractères insensible à la casse <a href="#CITEXT" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="citext.html#CITEXT-RATIONALE">F.10.1. Intérêt</a></span></dt><dt><span class="sect2"><a href="citext.html#CITEXT-HOW-TO-USE-IT">F.10.2. Comment l'utiliser</a></span></dt><dt><span class="sect2"><a href="citext.html#CITEXT-STRING-COMPARISON-BEHAVIOR">F.10.3. Comportement des comparaisons de chaînes</a></span></dt><dt><span class="sect2"><a href="citext.html#CITEXT-LIMITATIONS">F.10.4. Limitations</a></span></dt><dt><span class="sect2"><a href="citext.html#CITEXT-AUTHOR">F.10.5. Auteur</a></span></dt></dl></div><a id="id-1.11.7.21.2" class="indexterm"></a><p>
+---
+title: "F.10. citext -- un type chaîne de caractères insensible à la casse"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">citext  --  un type chaîne de caractères insensible à la casse</span><div class="supported-versions">Supported Versions: <a href="../18/citext.html">18</a> / <a href="../17/citext.html">17</a> / <strong>16</strong> / <a href="../15/citext.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="btree-gist.html" title="F.9. btree_gist  --  classes d'opérateurs GiST pour un comportement de type&#10;  B-tree">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="cube.html" title="F.11. cube  --  un type de données cube multidimensionnel">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.9. btree_gist  --  classes d'opérateurs GiST pour un comportement de type
+  B-tree </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.11. cube  --  un type de données cube multidimensionnel</td></tr></table></div></div>
+
+## F\.10\. citext \-\- un type chaîne de caractères insensible à la casse { id="CITEXT" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="citext.html#CITEXT-RATIONALE">F.10.1. Intérêt</a></span></dt><dt><span class="sect2"><a href="citext.html#CITEXT-HOW-TO-USE-IT">F.10.2. Comment l'utiliser</a></span></dt><dt><span class="sect2"><a href="citext.html#CITEXT-STRING-COMPARISON-BEHAVIOR">F.10.3. Comportement des comparaisons de chaînes</a></span></dt><dt><span class="sect2"><a href="citext.html#CITEXT-LIMITATIONS">F.10.4. Limitations</a></span></dt><dt><span class="sect2"><a href="citext.html#CITEXT-AUTHOR">F.10.5. Auteur</a></span></dt></dl></div><a id="id-1.11.7.21.2" class="indexterm"></a><p>
   Le module <code class="filename">citext</code> fournit un type chaîne de caractères
   insensible à la casse, <code class="type">citext</code>. En réalité, il appelle en interne
   la fonction <code class="function">lower</code> lorsqu'il compare des valeurs. Dans
@@ -17,7 +24,11 @@
   peut être installé par des utilisateurs simples (sans attribut
   <code class="literal">SUPERUSER</code>) et qui ont l'attribut
   <code class="literal">CREATE</code> sur la base de données courante.
- </p><div class="sect2" id="CITEXT-RATIONALE"><div class="titlepage"><div><div><h3 class="title">F.10.1. Intérêt <a href="#CITEXT-RATIONALE" class="id_link">#</a></h3></div></div></div><p>
+ </p></div>
+
+### F\.10\.1\. Intérêt { id="CITEXT-RATIONALE" }
+
+<div class="pgContent"><p>
    L'approche standard pour effectuer des rapprochements insensibles à
    la casse avec <span class="productname">PostgreSQL</span> était d'utiliser la fonction
    <code class="function">lower</code> pour comparer des valeurs. Par exemple :
@@ -50,7 +61,11 @@
    fonction <code class="function">lower</code> dans les requêtes. Mais comme cela est fait de
    manière transparente par le type de données, vous n'avez pas à vous souvenir
    de faire quelque chose de particulier dans vos requêtes.
-  </p></div><div class="sect2" id="CITEXT-HOW-TO-USE-IT"><div class="titlepage"><div><div><h3 class="title">F.10.2. Comment l'utiliser <a href="#CITEXT-HOW-TO-USE-IT" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### F\.10\.2\. Comment l'utiliser { id="CITEXT-HOW-TO-USE-IT" }
+
+<div class="pgContent"><p>
    Voici un exemple simple d'utilisation :
 
    </p><pre class="programlisting">
@@ -72,7 +87,11 @@
    la colonne <code class="structfield">nick</code> ait été positionnée à
    <code class="literal">larry</code> et que la requête soit pour
    <code class="literal">Larry</code>.
-  </p></div><div class="sect2" id="CITEXT-STRING-COMPARISON-BEHAVIOR"><div class="titlepage"><div><div><h3 class="title">F.10.3. Comportement des comparaisons de chaînes <a href="#CITEXT-STRING-COMPARISON-BEHAVIOR" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### F\.10\.3\. Comportement des comparaisons de chaînes { id="CITEXT-STRING-COMPARISON-BEHAVIOR" }
+
+<div class="pgContent"><p>
    <code class="type">citext</code> réalise des comparaisons en convertissant chaque chaîne
    en minuscule (comme si <code class="function">lower</code> avait été appelé) puis en
    comparant normalement les résultats. Du coup, deux chaînes sont considérées
@@ -120,7 +139,11 @@
    pour forcer une comparaison sensible à la casse.  Sinon, si vous souhaitez
    un comportement sensible à la casse, vous devez convertir dans un type
    <code class="type">text</code> avant d'utiliser une de ces fonctions.
-  </p></div><div class="sect2" id="CITEXT-LIMITATIONS"><div class="titlepage"><div><div><h3 class="title">F.10.4. Limitations <a href="#CITEXT-LIMITATIONS" class="id_link">#</a></h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
+  </p></div>
+
+### F\.10\.4\. Limitations { id="CITEXT-LIMITATIONS" }
+
+<div class="pgContent"><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
      Le comportement de <code class="type">citext</code> sur la sensibilité à la
      casse dépend du paramètre
      <code class="literal">LC_CTYPE</code> de votre base de données. Par conséquent,
@@ -180,8 +203,12 @@
      du <em class="firstterm">pli de casse</em> pour cette raison.
      Utilisez les collations non déterministes au lieu de <code class="type">citext</code>
      pour gérer ça correctement.
-    </p></li></ul></div></div><div class="sect2" id="CITEXT-AUTHOR"><div class="titlepage"><div><div><h3 class="title">F.10.5. Auteur <a href="#CITEXT-AUTHOR" class="id_link">#</a></h3></div></div></div><p>
+    </p></li></ul></div></div>
+
+### F\.10\.5\. Auteur { id="CITEXT-AUTHOR" }
+
+<div class="pgContent"><p>
    David E. Wheeler <code class="email">&lt;<a class="email" href="mailto:david@kineticode.com">david@kineticode.com</a>&gt;</code>
   </p><p>
    Inspiré par le module original <code class="type">citext</code> par Donald Fraser.
-  </p></div></div></div></body></html>
+  </p></div>

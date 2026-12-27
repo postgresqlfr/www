@@ -1,9 +1,20 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>75.2. Données initiales du catalogue système</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="system-catalog-declarations.html" title="75.1. Règles de déclaration de catalogue système" /><link rel="next" href="bki-format.html" title="75.3. Format des fichiers BKI" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="bki.html">Déclaration du catalogue système et contenu initial</a></span> » <span class="breadcrumb-node">Données initiales du catalogue système</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="system-catalog-declarations.html" title="75.1. Règles de déclaration de catalogue système">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="bki.html" title="Chapitre 75. Déclaration du catalogue système et contenu initial">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="bki-format.html" title="75.3. Format des fichiers BKI">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">75.1. Règles de déclaration de catalogue système </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 75.3. Format des fichiers <acronym class="acronym">BKI</acronym></td></tr></table></div><div class="sect1" id="SYSTEM-CATALOG-INITIAL-DATA"><div class="titlepage"><div><div><h2 class="title" style="clear: both">75.2. Données initiales du catalogue système <a href="#SYSTEM-CATALOG-INITIAL-DATA" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="system-catalog-initial-data.html#SYSTEM-CATALOG-INITIAL-DATA-FORMAT">75.2.1. Format de fichier de données</a></span></dt><dt><span class="sect2"><a href="system-catalog-initial-data.html#SYSTEM-CATALOG-OID-ASSIGNMENT">75.2.2. Affectation d'OID</a></span></dt><dt><span class="sect2"><a href="system-catalog-initial-data.html#SYSTEM-CATALOG-OID-REFERENCES">75.2.3. Recherche de référence d'OID</a></span></dt><dt><span class="sect2"><a href="system-catalog-initial-data.html#SYSTEM-CATALOG-AUTO-ARRAY-TYPES">75.2.4. Création automatique des types de tableau</a></span></dt><dt><span class="sect2"><a href="system-catalog-initial-data.html#SYSTEM-CATALOG-RECIPES">75.2.5. Recettes pour éditer les fichiers de données</a></span></dt></dl></div><p>
+---
+title: "75.2. Données initiales du catalogue système"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="bki.html">Déclaration du catalogue système et contenu initial</a></span> » <span class="breadcrumb-node">Données initiales du catalogue système</span><div class="supported-versions">Supported Versions: <a href="../18/system-catalog-initial-data.html">18</a> / <a href="../17/system-catalog-initial-data.html">17</a> / <strong>16</strong> / <a href="../15/system-catalog-initial-data.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="system-catalog-declarations.html" title="75.1. Règles de déclaration de catalogue système">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="bki.html" title="Chapitre 75. Déclaration du catalogue système et contenu initial">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="bki-format.html" title="75.3. Format des fichiers BKI">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">75.1. Règles de déclaration de catalogue système </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 75.3. Format des fichiers <acronym class="acronym">BKI</acronym></td></tr></table></div></div>
+
+## 75\.2\. Données initiales du catalogue système { id="SYSTEM-CATALOG-INITIAL-DATA" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="system-catalog-initial-data.html#SYSTEM-CATALOG-INITIAL-DATA-FORMAT">75.2.1. Format de fichier de données</a></span></dt><dt><span class="sect2"><a href="system-catalog-initial-data.html#SYSTEM-CATALOG-OID-ASSIGNMENT">75.2.2. Affectation d'OID</a></span></dt><dt><span class="sect2"><a href="system-catalog-initial-data.html#SYSTEM-CATALOG-OID-REFERENCES">75.2.3. Recherche de référence d'OID</a></span></dt><dt><span class="sect2"><a href="system-catalog-initial-data.html#SYSTEM-CATALOG-AUTO-ARRAY-TYPES">75.2.4. Création automatique des types de tableau</a></span></dt><dt><span class="sect2"><a href="system-catalog-initial-data.html#SYSTEM-CATALOG-RECIPES">75.2.5. Recettes pour éditer les fichiers de données</a></span></dt></dl></div><p>
    Chaque catalogue qui a des données initiales créées manuellement (certains
    n'en ont pas) a un fichier <code class="literal">.dat</code> correspondant qui contient
    ses données initiales dans un format éditable.
-  </p><div class="sect2" id="SYSTEM-CATALOG-INITIAL-DATA-FORMAT"><div class="titlepage"><div><div><h3 class="title">75.2.1. Format de fichier de données <a href="#SYSTEM-CATALOG-INITIAL-DATA-FORMAT" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 75\.2\.1\. Format de fichier de données { id="SYSTEM-CATALOG-INITIAL-DATA-FORMAT" }
+
+<div class="pgContent"><p>
     Chaque fichier <code class="literal">.dat</code> contient des structures de données
     Perl littérales qui sont simplement évaluées pour produire une structure
     de données en mémoire qui consiste en un tableau de références de hash, un
@@ -117,7 +128,11 @@
       <code class="filename">reformat_dat_file.pl</code> et également apprendre à
       <code class="function">Catalog::ParseData()</code> comment remettre les données
       dans leur représentation complète.
-     </p></li></ul></div></div><div class="sect2" id="SYSTEM-CATALOG-OID-ASSIGNMENT"><div class="titlepage"><div><div><h3 class="title">75.2.2. Affectation d'OID <a href="#SYSTEM-CATALOG-OID-ASSIGNMENT" class="id_link">#</a></h3></div></div></div><p>
+     </p></li></ul></div></div>
+
+### 75\.2\.2\. Affectation d'OID { id="SYSTEM-CATALOG-OID-ASSIGNMENT" }
+
+<div class="pgContent"><p>
     Il est possible de donner un OID manuellement assigné à une ligne de
     catalogue apparaissant dans les données initiales en écrivant un champ de
     métadonnées <code class="literal">oid =&gt; <em class="replaceable"><code>nnnn</code></em></code>.
@@ -212,7 +227,11 @@
     <code class="filename">genbki.pl</code> ou durant l'<span class="quote">« <span class="quote">initdb</span> »</span>. Ces
     OID assignés automatiquement ne sont pas considérés comme stables, et
     peuvent changer d'une installation à l'autre.
-   </p></div><div class="sect2" id="SYSTEM-CATALOG-OID-REFERENCES"><div class="titlepage"><div><div><h3 class="title">75.2.3. Recherche de référence d'OID <a href="#SYSTEM-CATALOG-OID-REFERENCES" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 75\.2\.3\. Recherche de référence d'OID { id="SYSTEM-CATALOG-OID-REFERENCES" }
+
+<div class="pgContent"><p>
     En principe, la référence d'une ligne de catalogue vers une autre pourrait
     être écrite juste en se servant de l'OID pré-assigné de la ligne à
     référencer dans le champ la référençant. Cependant, cela va à l'encontre
@@ -301,7 +320,11 @@
     déclarer les clés étrangères des relations qui sont trop complexes pour
     <code class="literal">BKI_LOOKUP</code> (typiquement, des clés étrangères
     multi-colonnes).
-   </p></div><div class="sect2" id="SYSTEM-CATALOG-AUTO-ARRAY-TYPES"><div class="titlepage"><div><div><h3 class="title">75.2.4. Création automatique des types de tableau <a href="#SYSTEM-CATALOG-AUTO-ARRAY-TYPES" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 75\.2\.4\. Création automatique des types de tableau { id="SYSTEM-CATALOG-AUTO-ARRAY-TYPES" }
+
+<div class="pgContent"><p>
     La plupart des types de données scalaires devraient avoir un type tableau
     correspondant (en fait, un type de tableau <span class="quote">« <span class="quote">varlena</span> »</span> standard,
     dont le type d'élément est un scalaire référencé par le champ
@@ -325,7 +348,11 @@
     Ensuite, les champs <code class="structfield">typelem</code> et
     <code class="structfield">typarray</code> des deux enregistrements sont
     positionnés afin de se référencer l'un et l'autre.
-   </p></div><div class="sect2" id="SYSTEM-CATALOG-RECIPES"><div class="titlepage"><div><div><h3 class="title">75.2.5. Recettes pour éditer les fichiers de données <a href="#SYSTEM-CATALOG-RECIPES" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 75\.2\.5\. Recettes pour éditer les fichiers de données { id="SYSTEM-CATALOG-RECIPES" }
+
+<div class="pgContent"><p>
     Voici quelques suggestions pour les moyens les plus simples d'effectuer
     des tâches communes lors de la mise à jour de fichiers de données du
     catalogue.
@@ -421,4 +448,4 @@ $ perl  rewrite_dat_with_prokind.pl  pg_proc.dat
      et <code class="filename">remove_pg_type_oid_symbols.pl</code> joints au message
      suivant :
      <a class="ulink" href="https://www.postgresql.org/message-id/CAJVSVGVX8gXnPm+Xa=DxR7kFYprcQ1tNcCT5D0O3ShfnM6jehA@mail.gmail.com" target="_top">https://www.postgresql.org/message-id/CAJVSVGVX8gXnPm+Xa=DxR7kFYprcQ1tNcCT5D0O3ShfnM6jehA@mail.gmail.com</a>
-    </p></div></div></div></body></html>
+    </p></div>

@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>3.6. Héritage</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="tutorial-window.html" title="3.5. Fonctions de fenêtrage" /><link rel="next" href="tutorial-conclusion.html" title="3.7. Conclusion" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="tutorial.html">Tutoriel</a></span> » <span class="breadcrumb-link"><a href="tutorial-advanced.html">Fonctionnalités avancées</a></span> » <span class="breadcrumb-node">Héritage</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="tutorial-window.html" title="3.5. Fonctions de fenêtrage">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="tutorial-advanced.html" title="Chapitre 3. Fonctionnalités avancées">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="tutorial-conclusion.html" title="3.7. Conclusion">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">3.5. Fonctions de fenêtrage </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 3.7. Conclusion</td></tr></table></div><div class="sect1" id="TUTORIAL-INHERITANCE"><div class="titlepage"><div><div><h2 class="title" style="clear: both">3.6. Héritage <a href="#TUTORIAL-INHERITANCE" class="id_link">#</a></h2></div></div></div><a id="id-1.4.5.7.2" class="indexterm"></a><p>
+---
+title: "3.6. Héritage"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="tutorial.html">Tutoriel</a></span> » <span class="breadcrumb-link"><a href="tutorial-advanced.html">Fonctionnalités avancées</a></span> » <span class="breadcrumb-node">Héritage</span><div class="supported-versions">Supported Versions: <a href="../18/tutorial-inheritance.html">18</a> / <a href="../17/tutorial-inheritance.html">17</a> / <strong>16</strong> / <a href="../15/tutorial-inheritance.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="tutorial-window.html" title="3.5. Fonctions de fenêtrage">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="tutorial-advanced.html" title="Chapitre 3. Fonctionnalités avancées">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="tutorial-conclusion.html" title="3.7. Conclusion">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">3.5. Fonctions de fenêtrage </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 3.7. Conclusion</td></tr></table></div></div>
+
+## 3\.6\. Héritage { id="TUTORIAL-INHERITANCE" }
+
+<div class="pgContent"><a id="id-1.4.5.7.2" class="indexterm"></a><p>
    L'héritage est un concept issu des bases de données orientées objet. Il
    ouvre de nouvelles possibilités intéressantes en conception de bases de
    données.
@@ -96,4 +103,4 @@ CREATE TABLE capitales (
      Bien que l'héritage soit fréquemment utile, il n'a pas été intégré avec
      les contraintes d'unicité et les clés étrangères, ce qui limite son
      utilité. Voir la <a class="xref" href="ddl-inherit.html" title="5.10. L'héritage">Section 5.10</a> pour plus de détails.
-    </p></div></div></div></body></html>
+    </p></div></div>

@@ -1,9 +1,20 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>12.2. Tables et index</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="textsearch-intro.html" title="12.1. Introduction" /><link rel="next" href="textsearch-controls.html" title="12.3. Contrôler la recherche plein texte" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="textsearch.html">Recherche plein texte</a></span> » <span class="breadcrumb-node">Tables et index</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="textsearch-intro.html" title="12.1. Introduction">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="textsearch.html" title="Chapitre 12. Recherche plein texte">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="textsearch-controls.html" title="12.3. Contrôler la recherche plein texte">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">12.1. Introduction </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 12.3. Contrôler la recherche plein texte</td></tr></table></div><div class="sect1" id="TEXTSEARCH-TABLES"><div class="titlepage"><div><div><h2 class="title" style="clear: both">12.2. Tables et index <a href="#TEXTSEARCH-TABLES" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="textsearch-tables.html#TEXTSEARCH-TABLES-SEARCH">12.2.1. Rechercher dans une table</a></span></dt><dt><span class="sect2"><a href="textsearch-tables.html#TEXTSEARCH-TABLES-INDEX">12.2.2. Créer des index</a></span></dt></dl></div><p>
+---
+title: "12.2. Tables et index"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="textsearch.html">Recherche plein texte</a></span> » <span class="breadcrumb-node">Tables et index</span><div class="supported-versions">Supported Versions: <a href="../18/textsearch-tables.html">18</a> / <a href="../17/textsearch-tables.html">17</a> / <strong>16</strong> / <a href="../15/textsearch-tables.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="textsearch-intro.html" title="12.1. Introduction">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="textsearch.html" title="Chapitre 12. Recherche plein texte">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="textsearch-controls.html" title="12.3. Contrôler la recherche plein texte">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">12.1. Introduction </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 12.3. Contrôler la recherche plein texte</td></tr></table></div></div>
+
+## 12\.2\. Tables et index { id="TEXTSEARCH-TABLES" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="textsearch-tables.html#TEXTSEARCH-TABLES-SEARCH">12.2.1. Rechercher dans une table</a></span></dt><dt><span class="sect2"><a href="textsearch-tables.html#TEXTSEARCH-TABLES-INDEX">12.2.2. Créer des index</a></span></dt></dl></div><p>
    Les exemples de la section précédente illustrent la correspondance plein
    texte en utilisant des chaînes simples. Cette section montre comment
    rechercher les données de la table, parfois en utilisant des index.
-  </p><div class="sect2" id="TEXTSEARCH-TABLES-SEARCH"><div class="titlepage"><div><div><h3 class="title">12.2.1. Rechercher dans une table <a href="#TEXTSEARCH-TABLES-SEARCH" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 12\.2\.1\. Rechercher dans une table { id="TEXTSEARCH-TABLES-SEARCH" }
+
+<div class="pgContent"><p>
     Il est possible de faire des recherches plein texte sans index. Une requête
     qui ne fait qu'afficher le champ <code class="structname">title</code> de chaque
     ligne contenant le mot <code class="literal">friend</code> dans son champ
@@ -52,7 +63,11 @@ ORDER BY last_mod_date DESC LIMIT 10;
     trouvent cette approche trop lente, sauf peut-être pour des recherches
     occasionnelles. Une utilisation pratique de la recherche plein texte réclame
     habituellement la création d'un index.
-   </p></div><div class="sect2" id="TEXTSEARCH-TABLES-INDEX"><div class="titlepage"><div><div><h3 class="title">12.2.2. Créer des index <a href="#TEXTSEARCH-TABLES-INDEX" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 12\.2\.2\. Créer des index { id="TEXTSEARCH-TABLES-INDEX" }
+
+<div class="pgContent"><p>
     Nous pouvons créer un index <acronym class="acronym">GIN</acronym> (<a class="xref" href="textsearch-indexes.html" title="12.9. Types d'index préférés pour la recherche plein texte">Section 12.9</a>) pour accélérer les recherches plein
     texte :
 
@@ -148,4 +163,4 @@ LIMIT 10;
     Néanmoins, l'approche de l'index par expression est plus simple à
     configurer et elle réclame moins d'espace disque, car la représentation
     <code class="type">tsvector</code> n'est pas réellement stockée.
-   </p></div></div></div></body></html>
+   </p></div>

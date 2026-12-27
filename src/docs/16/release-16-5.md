@@ -1,9 +1,20 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>E.11. Release 16.5</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="release-16-6.html" title="E.10. Release 16.6" /><link rel="next" href="release-16-4.html" title="E.12. Release 16.4" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="release.html">Notes de version</a></span> » <span class="breadcrumb-node">Release 16.5</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="release-16-6.html" title="E.10. Release 16.6">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="release.html" title="Annexe E. Notes de version">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="release-16-4.html" title="E.12. Release 16.4">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">E.10. Release 16.6 </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> E.12. Release 16.4</td></tr></table></div><div class="sect1" id="RELEASE-16-5"><div class="titlepage"><div><div><h2 class="title" style="clear: both">E.11. Release 16.5 <a href="#RELEASE-16-5" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="release-16-5.html#RELEASE-16-5-MIGRATION">E.11.1. Migration to Version 16.5</a></span></dt><dt><span class="sect2"><a href="release-16-5.html#RELEASE-16-5-CHANGES">E.11.2. Changes</a></span></dt></dl></div><p><strong>Release date: </strong>2024-11-14</p><p>
+---
+title: "E.11. Release 16.5"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="release.html">Notes de version</a></span> » <span class="breadcrumb-node">Release 16.5</span><div class="supported-versions">Supported Versions: <strong>16</strong></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="release-16-6.html" title="E.10. Release 16.6">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="release.html" title="Annexe E. Notes de version">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="release-16-4.html" title="E.12. Release 16.4">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">E.10. Release 16.6 </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> E.12. Release 16.4</td></tr></table></div></div>
+
+## E\.11\. Release 16\.5 { id="RELEASE-16-5" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="release-16-5.html#RELEASE-16-5-MIGRATION">E.11.1. Migration to Version 16.5</a></span></dt><dt><span class="sect2"><a href="release-16-5.html#RELEASE-16-5-CHANGES">E.11.2. Changes</a></span></dt></dl></div><p><strong>Release date: </strong>2024-11-14</p><p>
    This release contains a variety of fixes from 16.4.
    For information about new features in major release 16, see
    <a class="xref" href="release-16.html" title="E.16. Release 16">Section E.16</a>.
-  </p><div class="sect2" id="RELEASE-16-5-MIGRATION"><div class="titlepage"><div><div><h3 class="title">E.11.1. Migration to Version 16.5 <a href="#RELEASE-16-5-MIGRATION" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### E\.11\.1\. Migration to Version 16\.5 { id="RELEASE-16-5-MIGRATION" }
+
+<div class="pgContent"><p>
     A dump/restore is not required for those running 16.X.
    </p><p>
     However, if you have ever detached a partition from a partitioned
@@ -14,7 +25,11 @@
    </p><p>
     Also, if you are upgrading from a version earlier than 16.3,
     see <a class="xref" href="release-16-3.html" title="E.13. Release 16.3">Section E.13</a>.
-   </p></div><div class="sect2" id="RELEASE-16-5-CHANGES"><div class="titlepage"><div><div><h3 class="title">E.11.2. Changes <a href="#RELEASE-16-5-CHANGES" class="id_link">#</a></h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
+   </p></div>
+
+### E\.11\.2\. Changes { id="RELEASE-16-5-CHANGES" }
+
+<div class="pgContent"><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
       Ensure cached plans are marked as dependent on the calling role when
       RLS applies to a non-top-level table reference (Nathan Bossart)
       <a class="ulink" href="https://postgr.es/c/562289460" target="_top">§</a>
@@ -591,4 +606,4 @@ WHERE contype = 'f' AND conparentid = 0 AND
       for <code class="literal">Asia/Ulaanbaatar</code> rather than being a separate
       zone, mainly because the differences between those zones were found to
       be based on untrustworthy data.
-     </p></li></ul></div></div></div></div></body></html>
+     </p></li></ul></div></div>

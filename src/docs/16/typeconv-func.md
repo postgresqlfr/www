@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>10.3. Fonctions</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="typeconv-oper.html" title="10.2. Opérateurs" /><link rel="next" href="typeconv-query.html" title="10.4. Stockage de valeurs" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="typeconv.html">Conversion de types</a></span> » <span class="breadcrumb-node">Fonctions</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="typeconv-oper.html" title="10.2. Opérateurs">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="typeconv.html" title="Chapitre 10. Conversion de types">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="typeconv-query.html" title="10.4. Stockage de valeurs">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">10.2. Opérateurs </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 10.4. Stockage de valeurs</td></tr></table></div><div class="sect1" id="TYPECONV-FUNC"><div class="titlepage"><div><div><h2 class="title" style="clear: both">10.3. Fonctions <a href="#TYPECONV-FUNC" class="id_link">#</a></h2></div></div></div><a id="id-1.5.9.8.2" class="indexterm"></a><p>
+---
+title: "10.3. Fonctions"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="typeconv.html">Conversion de types</a></span> » <span class="breadcrumb-node">Fonctions</span><div class="supported-versions">Supported Versions: <a href="../18/typeconv-func.html">18</a> / <a href="../17/typeconv-func.html">17</a> / <strong>16</strong> / <a href="../15/typeconv-func.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="typeconv-oper.html" title="10.2. Opérateurs">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="typeconv.html" title="Chapitre 10. Conversion de types">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="typeconv-query.html" title="10.4. Stockage de valeurs">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">10.2. Opérateurs </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 10.4. Stockage de valeurs</td></tr></table></div></div>
+
+## 10\.3\. Fonctions { id="TYPECONV-FUNC" }
+
+<div class="pgContent"><a id="id-1.5.9.8.2" class="indexterm"></a><p>
 La fonction spécifique référencée par un appel de fonction
 est déterminée selon les étapes suivantes.
 </p><div class="procedure" id="id-1.5.9.8.4"><p class="title"><strong>Résolution de types pour les fonctions</strong></p><ol class="procedure" type="1"><li class="step"><p>
@@ -276,4 +283,4 @@ SELECT substr(CAST (1234 AS text), 3);
     habituellement nommée suivant le nom du type en sortie et donc il n'est
     pas nécessaire d'avoir un cas spécial. Pour plus d'informations, voir
     <a class="xref" href="sql-createcast.html" title="CREATE CAST"><span class="refentrytitle">CREATE CAST</span></a>.
-   </p></div></div></div></div></body></html>
+   </p></div></div></div>

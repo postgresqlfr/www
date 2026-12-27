@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>33.1. Lancer les tests</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="regress.html" title="Chapitre 33. Tests de régression" /><link rel="next" href="regress-evaluation.html" title="33.2. Évaluation des tests" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="regress.html">Tests de régression</a></span> » <span class="breadcrumb-node">Lancer les tests</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="regress.html" title="Chapitre 33. Tests de régression">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="regress.html" title="Chapitre 33. Tests de régression">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="regress-evaluation.html" title="33.2. Évaluation des tests">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 33. Tests de régression </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 33.2. Évaluation des tests</td></tr></table></div><div class="sect1" id="REGRESS-RUN"><div class="titlepage"><div><div><h2 class="title" style="clear: both">33.1. Lancer les tests <a href="#REGRESS-RUN" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="regress-run.html#REGRESS-RUN-TEMP-INST">33.1.1. Exécuter les tests sur une installation temporaire</a></span></dt><dt><span class="sect2"><a href="regress-run.html#REGRESS-RUN-EXISTING-INST">33.1.2. Exécuter les tests sur une installation existante</a></span></dt><dt><span class="sect2"><a href="regress-run.html#REGRESS-ADDITIONAL">33.1.3. Suites supplémentaires de tests</a></span></dt><dt><span class="sect2"><a href="regress-run.html#REGRESS-RUN-LOCALE">33.1.4. Locale et encodage</a></span></dt><dt><span class="sect2"><a href="regress-run.html#REGRESS-RUN-CUSTOM-SETTINGS">33.1.5. Paramétrages personnalisés du serveur</a></span></dt><dt><span class="sect2"><a href="regress-run.html#REGRESS-RUN-EXTRA-TESTS">33.1.6. Tests supplémentaires</a></span></dt></dl></div><p>
+---
+title: "33.1. Lancer les tests"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="regress.html">Tests de régression</a></span> » <span class="breadcrumb-node">Lancer les tests</span><div class="supported-versions">Supported Versions: <a href="../18/regress-run.html">18</a> / <a href="../17/regress-run.html">17</a> / <strong>16</strong> / <a href="../15/regress-run.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="regress.html" title="Chapitre 33. Tests de régression">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="regress.html" title="Chapitre 33. Tests de régression">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="regress-evaluation.html" title="33.2. Évaluation des tests">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 33. Tests de régression </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 33.2. Évaluation des tests</td></tr></table></div></div>
+
+## 33\.1\. Lancer les tests { id="REGRESS-RUN" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="regress-run.html#REGRESS-RUN-TEMP-INST">33.1.1. Exécuter les tests sur une installation temporaire</a></span></dt><dt><span class="sect2"><a href="regress-run.html#REGRESS-RUN-EXISTING-INST">33.1.2. Exécuter les tests sur une installation existante</a></span></dt><dt><span class="sect2"><a href="regress-run.html#REGRESS-ADDITIONAL">33.1.3. Suites supplémentaires de tests</a></span></dt><dt><span class="sect2"><a href="regress-run.html#REGRESS-RUN-LOCALE">33.1.4. Locale et encodage</a></span></dt><dt><span class="sect2"><a href="regress-run.html#REGRESS-RUN-CUSTOM-SETTINGS">33.1.5. Paramétrages personnalisés du serveur</a></span></dt><dt><span class="sect2"><a href="regress-run.html#REGRESS-RUN-EXTRA-TESTS">33.1.6. Tests supplémentaires</a></span></dt></dl></div><p>
    Les tests de régression peuvent être lancés sur un serveur déjà installé et
    fonctionnel ou en utilisant une installation temporaire à l'intérieur du
    répertoire de construction. De plus, ils peuvent être lancés en mode
@@ -10,7 +17,11 @@
    bon fonctionnement des communications interprocessus et du verrouillage.
    Certains tests peuvent être exécutés séquentiellement même dans le mode
    <span class="quote">« <span class="quote">parallel</span> »</span> dans le cas où c'est nécessaire pour le test.
-  </p><div class="sect2" id="REGRESS-RUN-TEMP-INST"><div class="titlepage"><div><div><h3 class="title">33.1.1. Exécuter les tests sur une installation temporaire <a href="#REGRESS-RUN-TEMP-INST" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 33\.1\.1\. Exécuter les tests sur une installation temporaire { id="REGRESS-RUN-TEMP-INST" }
+
+<div class="pgContent"><p>
     Pour lancer les tests de régression en parallèle après la construction, mais avant l'installation,
     il suffit de saisir
     </p><pre class="screen">make check</pre><p>
@@ -55,7 +66,11 @@
 exemple,
 </p><pre class="screen">make MAX_CONNECTIONS=10 check</pre><p>
     ne lance pas plus de dix tests en même temps.
-   </p></div><div class="sect2" id="REGRESS-RUN-EXISTING-INST"><div class="titlepage"><div><div><h3 class="title">33.1.2. Exécuter les tests sur une installation existante <a href="#REGRESS-RUN-EXISTING-INST" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 33\.1\.2\. Exécuter les tests sur une installation existante { id="REGRESS-RUN-EXISTING-INST" }
+
+<div class="pgContent"><p>
    Pour lancer les tests après l'installation<span class="phrase"> (voir le <a class="xref" href="installation.html" title="Chapitre 17. Procédure d'installation depuis le code source">Chapitre 17</a>)</span>, initialisez un répertoire de données et lancez le
    serveur<span class="phrase"> comme expliqué dans le <a class="xref" href="runtime.html" title="Chapitre 19. Configuration du serveur et mise en place">Chapitre 19</a></span>,
    puis lancez
@@ -74,7 +89,11 @@ ou pour un test parallèle
    <code class="literal">regress_</code>. Attention à l'utilisation du mode
    <code class="literal">installcheck</code> dans une installation qui a de vrais
    objets globaux nommés de cette manière.
-  </p></div><div class="sect2" id="REGRESS-ADDITIONAL"><div class="titlepage"><div><div><h3 class="title">33.1.3. Suites supplémentaires de tests <a href="#REGRESS-ADDITIONAL" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 33\.1\.3\. Suites supplémentaires de tests { id="REGRESS-ADDITIONAL" }
+
+<div class="pgContent"><p>
    Les commandes <code class="literal">make check</code> et <code class="literal">make
    installcheck</code> exécutent seulement les tests de régression
    internes qui testent des fonctionnalités internes du serveur
@@ -212,7 +231,11 @@ make check-world PG_TEST_EXTRA='kerberos ldap ssl load_balance'
     <code class="literal">make installcheck</code> dans un de ces sous-répertoires si
     vous le souhaitez mais il n'est pas recommandé de la faire sur un serveur
     autre qu'un serveur de tests.
-   </p></div><div class="sect2" id="REGRESS-RUN-LOCALE"><div class="titlepage"><div><div><h3 class="title">33.1.4. Locale et encodage <a href="#REGRESS-RUN-LOCALE" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 33\.1\.4\. Locale et encodage { id="REGRESS-RUN-LOCALE" }
+
+<div class="pgContent"><p>
     Par défaut, les tests sur une installation temporaire utilisent la locale
     définie dans l'environnement et l'encodage de la base de données
     correspondante est déterminé par <code class="command">initdb</code>. Il peut être
@@ -243,7 +266,11 @@ make check LANG=C ENCODING=EUC_JP
     L'encodage de la base de données peut être configuré pour des tests sur
     une installation temporaire ou existante, bien que, dans ce dernier cas,
     il doit être compatible avec la locale d'installation.
-   </p></div><div class="sect2" id="REGRESS-RUN-CUSTOM-SETTINGS"><div class="titlepage"><div><div><h3 class="title">33.1.5. Paramétrages personnalisés du serveur <a href="#REGRESS-RUN-CUSTOM-SETTINGS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 33\.1\.5\. Paramétrages personnalisés du serveur { id="REGRESS-RUN-CUSTOM-SETTINGS" }
+
+<div class="pgContent"><p>
     Un paramétrage personnalisé du serveur peut être configuré dans la
     variable d'environnement <code class="varname">PGOPTIONS</code> pour les tests qui
     suivront (pour les paramètres qui le permettent) :
@@ -262,7 +289,11 @@ make check EXTRA_REGRESS_OPTS="--temp-config=test_postgresql.conf"
     Ceci peut être utile pour activer des traces supplémentaires, pour ajuster
     les limites en ressource ou pour activer des vérifications
     supplémentaires à l'exécution, telles que <a class="xref" href="runtime-config-developer.html#GUC-DEBUG-DISCARD-CACHES">debug_discard_caches</a>.
-   </p></div><div class="sect2" id="REGRESS-RUN-EXTRA-TESTS"><div class="titlepage"><div><div><h3 class="title">33.1.6. Tests supplémentaires <a href="#REGRESS-RUN-EXTRA-TESTS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 33\.1\.6\. Tests supplémentaires { id="REGRESS-RUN-EXTRA-TESTS" }
+
+<div class="pgContent"><p>
     La suite interne de tests de régression contient quelques fichiers de tests qui ne
     sont pas exécutés par défaut, car ils pourraient dépendre de la plateforme
     ou prendre trop de temps pour s'exécuter. Vous pouvez les exécuter ou en
@@ -271,4 +302,4 @@ make check EXTRA_REGRESS_OPTS="--temp-config=test_postgresql.conf"
     </p><pre class="screen">
 make check EXTRA_TESTS=numeric_big
     </pre><p>
-   </p></div></div></div></body></html>
+   </p></div>

@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>20.1. Paramètres de configuration</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="runtime-config.html" title="Chapitre 20. Configuration du serveur" /><link rel="next" href="runtime-config-file-locations.html" title="20.2. Emplacement des fichiers" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="runtime-config.html">Configuration du serveur</a></span> » <span class="breadcrumb-node">Paramètres de configuration</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="runtime-config.html" title="Chapitre 20. Configuration du serveur">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="runtime-config.html" title="Chapitre 20. Configuration du serveur">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="runtime-config-file-locations.html" title="20.2. Emplacement des fichiers">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 20. Configuration du serveur </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 20.2. Emplacement des fichiers</td></tr></table></div><div class="sect1" id="CONFIG-SETTING"><div class="titlepage"><div><div><h2 class="title" style="clear: both">20.1. Paramètres de configuration <a href="#CONFIG-SETTING" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="config-setting.html#CONFIG-SETTING-NAMES-VALUES">20.1.1. Noms et valeurs des paramètres</a></span></dt><dt><span class="sect2"><a href="config-setting.html#CONFIG-SETTING-CONFIGURATION-FILE">20.1.2. Interaction avec les paramètres via le fichier de configuration</a></span></dt><dt><span class="sect2"><a href="config-setting.html#CONFIG-SETTING-SQL">20.1.3. Interaction avec les paramètres via SQL</a></span></dt><dt><span class="sect2"><a href="config-setting.html#CONFIG-SETTING-SHELL">20.1.4. Interaction avec les paramètre via le shell</a></span></dt><dt><span class="sect2"><a href="config-setting.html#CONFIG-INCLUDES">20.1.5. Gestion du contenu des fichiers de configuration</a></span></dt></dl></div><div class="sect2" id="CONFIG-SETTING-NAMES-VALUES"><div class="titlepage"><div><div><h3 class="title">20.1.1. Noms et valeurs des paramètres <a href="#CONFIG-SETTING-NAMES-VALUES" class="id_link">#</a></h3></div></div></div><p>
+---
+title: "20.1. Paramètres de configuration"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="runtime-config.html">Configuration du serveur</a></span> » <span class="breadcrumb-node">Paramètres de configuration</span><div class="supported-versions">Supported Versions: <a href="../18/config-setting.html">18</a> / <a href="../17/config-setting.html">17</a> / <strong>16</strong> / <a href="../15/config-setting.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="runtime-config.html" title="Chapitre 20. Configuration du serveur">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="runtime-config.html" title="Chapitre 20. Configuration du serveur">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="runtime-config-file-locations.html" title="20.2. Emplacement des fichiers">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 20. Configuration du serveur </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 20.2. Emplacement des fichiers</td></tr></table></div></div>
+
+## 20\.1\. Paramètres de configuration { id="CONFIG-SETTING" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="config-setting.html#CONFIG-SETTING-NAMES-VALUES">20.1.1. Noms et valeurs des paramètres</a></span></dt><dt><span class="sect2"><a href="config-setting.html#CONFIG-SETTING-CONFIGURATION-FILE">20.1.2. Interaction avec les paramètres via le fichier de configuration</a></span></dt><dt><span class="sect2"><a href="config-setting.html#CONFIG-SETTING-SQL">20.1.3. Interaction avec les paramètres via SQL</a></span></dt><dt><span class="sect2"><a href="config-setting.html#CONFIG-SETTING-SHELL">20.1.4. Interaction avec les paramètre via le shell</a></span></dt><dt><span class="sect2"><a href="config-setting.html#CONFIG-INCLUDES">20.1.5. Gestion du contenu des fichiers de configuration</a></span></dt></dl></div></div>
+
+### 20\.1\.1\. Noms et valeurs des paramètres { id="CONFIG-SETTING-NAMES-VALUES" }
+
+<div class="pgContent"><p>
     Tous les noms de paramètres sont insensibles à la casse. Chaque
     paramètre prend une valeur d'un de ces cinq types : booléen, chaîne
     de caractères, entier, nombre à virgule flottante ou énumération(enum).
@@ -80,7 +91,11 @@
       <code class="structname">pg_settings</code>.<code class="structfield">enumvals</code>.
       Les valeurs des paramètres de type énuméré ne sont pas sensibles à la
       casse.
-     </p></li></ul></div></div><div class="sect2" id="CONFIG-SETTING-CONFIGURATION-FILE"><div class="titlepage"><div><div><h3 class="title">20.1.2. Interaction avec les paramètres via le fichier de configuration <a href="#CONFIG-SETTING-CONFIGURATION-FILE" class="id_link">#</a></h3></div></div></div><p>
+     </p></li></ul></div></div>
+
+### 20\.1\.2\. Interaction avec les paramètres via le fichier de configuration { id="CONFIG-SETTING-CONFIGURATION-FILE" }
+
+<div class="pgContent"><p>
     La façon fondamentale de configurer les paramètres est d'éditer le fichier
     <code class="filename">postgresql.conf</code><a id="id-1.6.7.4.3.2.2" class="indexterm"></a>,
     qui est normalement conservé dans le répertoire des données. Une copie par
@@ -162,7 +177,11 @@ shared_buffers = 128MB</pre><p>
      fichiers de configuration, ou pour diagnostiquer des problèmes si
      un signal <span class="systemitem">SIGHUP</span> n'a pas eu les effets
      désirés.
-    </p></div><div class="sect2" id="CONFIG-SETTING-SQL"><div class="titlepage"><div><div><h3 class="title">20.1.3. Interaction avec les paramètres via SQL <a href="#CONFIG-SETTING-SQL" class="id_link">#</a></h3></div></div></div><p>
+    </p></div>
+
+### 20\.1\.3\. Interaction avec les paramètres via SQL { id="CONFIG-SETTING-SQL" }
+
+<div class="pgContent"><p>
       <span class="productname">PostgreSQL</span> fournit trois commandes SQL pour
       établir les valeurs par défaut de la configuration. La première, déjà
       mentionnée, est la commande <code class="command">ALTER SYSTEM</code>. Elle
@@ -228,7 +247,11 @@ shared_buffers = 128MB</pre><p>
     </p><pre class="programlisting">
  UPDATE pg_settings SET setting = reset_val WHERE name = 'paramètre_configuration';
     </pre><p>
-   </p></li></ul></div></div><div class="sect2" id="CONFIG-SETTING-SHELL"><div class="titlepage"><div><div><h3 class="title">20.1.4. Interaction avec les paramètre via le shell <a href="#CONFIG-SETTING-SHELL" class="id_link">#</a></h3></div></div></div><p>
+   </p></li></ul></div></div>
+
+### 20\.1\.4\. Interaction avec les paramètre via le shell { id="CONFIG-SETTING-SHELL" }
+
+<div class="pgContent"><p>
   En plus de pouvoir configurer les valeurs globales des paramètres et
   d'attacher une configuration spécifique aux bases et aux rôles, vous
   pouvez fournir un paramétrage à <span class="productname">PostgreSQL</span> via
@@ -263,7 +286,11 @@ env PGOPTIONS="-c geqo=off -c statement_timeout=5min" psql
     mécanismes via la shell ou autrement, pour permettre à l'utilisateur de
     modifier le paramétrage de la session sans avoir à utiliser des commandes
     SQL.
-   </p></li></ul></div></div><div class="sect2" id="CONFIG-INCLUDES"><div class="titlepage"><div><div><h3 class="title">20.1.5. Gestion du contenu des fichiers de configuration <a href="#CONFIG-INCLUDES" class="id_link">#</a></h3></div></div></div><p>
+   </p></li></ul></div></div>
+
+### 20\.1\.5\. Gestion du contenu des fichiers de configuration { id="CONFIG-INCLUDES" }
+
+<div class="pgContent"><p>
   <span class="productname">PostgreSQL</span> fournit plusieurs fonctionnalités
   pour diviser le fichier de configuration
   <code class="filename">postgresql.conf</code> en plusieurs sous-fichiers. Ces
@@ -374,4 +401,4 @@ include 'nom_fichier'
   par exemple dans un dépôt de contrôle de version. (Stocker les fichiers
   de configuration de la base avec un outil de contrôle de version est
   une autre bonne pratique à considérer.)
- </p></div></div></div></body></html>
+ </p></div>

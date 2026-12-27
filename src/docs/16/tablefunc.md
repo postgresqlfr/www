@@ -1,6 +1,13 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>F.43. tablefunc -- fonctions qui renvoient des tables (crosstab et autres)</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sslinfo.html" title="F.42. sslinfo -- obtenir des informations SSL du client" /><link rel="next" href="tcn.html" title="F.44. tcn -- une fonction trigger pour notifier les processus en écoute de modifications sur le contenu de la table" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">tablefunc  --  fonctions qui renvoient des tables (<code class="function">crosstab</code> et autres)</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sslinfo.html" title="F.42. sslinfo  --  obtenir des informations SSL du client">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="tcn.html" title="F.44. tcn  --  une fonction trigger pour notifier les processus en écoute&#10;  de modifications sur le contenu de la table">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.42. sslinfo  --  obtenir des informations SSL du client </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.44. tcn  --  une fonction trigger pour notifier les processus en écoute
-  de modifications sur le contenu de la table</td></tr></table></div><div class="sect1" id="TABLEFUNC"><div class="titlepage"><div><div><h2 class="title" style="clear: both">F.43. tablefunc  --  fonctions qui renvoient des tables (<code class="function">crosstab</code> et autres) <a href="#TABLEFUNC" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="tablefunc.html#TABLEFUNC-FUNCTIONS-SECT">F.43.1. Fonctions</a></span></dt><dt><span class="sect2"><a href="tablefunc.html#TABLEFUNC-AUTHOR">F.43.2. Auteur</a></span></dt></dl></div><a id="id-1.11.7.54.2" class="indexterm"></a><p>
+---
+title: "F.43. tablefunc -- fonctions qui renvoient des tables (crosstab et autres)"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">tablefunc  --  fonctions qui renvoient des tables (<code class="function">crosstab</code> et autres)</span><div class="supported-versions">Supported Versions: <a href="../18/tablefunc.html">18</a> / <a href="../17/tablefunc.html">17</a> / <strong>16</strong> / <a href="../15/tablefunc.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sslinfo.html" title="F.42. sslinfo  --  obtenir des informations SSL du client">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="tcn.html" title="F.44. tcn  --  une fonction trigger pour notifier les processus en écoute&#10;  de modifications sur le contenu de la table">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.42. sslinfo  --  obtenir des informations SSL du client </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.44. tcn  --  une fonction trigger pour notifier les processus en écoute
+  de modifications sur le contenu de la table</td></tr></table></div></div>
+
+## F\.43\. tablefunc \-\- fonctions qui renvoient des tables (<code class="function">crosstab</code> et autres) { id="TABLEFUNC" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="tablefunc.html#TABLEFUNC-FUNCTIONS-SECT">F.43.1. Fonctions</a></span></dt><dt><span class="sect2"><a href="tablefunc.html#TABLEFUNC-AUTHOR">F.43.2. Auteur</a></span></dt></dl></div><a id="id-1.11.7.54.2" class="indexterm"></a><p>
   Le module <code class="filename">tablefunc</code> inclut plusieurs fonctions
   permettant de renvoyer des tables (c'est-à-dire plusieurs lignes). Ces
   fonctions sont utiles directement et comme exemples sur la façon d'écrire
@@ -10,7 +17,11 @@
   peut être installé par des utilisateurs simples (sans attribut
   <code class="literal">SUPERUSER</code>) et qui ont l'attribut <code class="literal">CREATE</code>
   sur la base de données courante.
- </p><div class="sect2" id="TABLEFUNC-FUNCTIONS-SECT"><div class="titlepage"><div><div><h3 class="title">F.43.1. Fonctions <a href="#TABLEFUNC-FUNCTIONS-SECT" class="id_link">#</a></h3></div></div></div><p>
+ </p></div>
+
+### F\.43\.1\. Fonctions { id="TABLEFUNC-FUNCTIONS-SECT" }
+
+<div class="pgContent"><p>
    <a class="xref" href="tablefunc.html#TABLEFUNC-FUNCTIONS" title="Tableau F.32. Fonctions tablefunc">Tableau F.32</a> résume les fonctions fournies par le
    module <code class="filename">tablefunc</code>.
   </p><div class="table" id="TABLEFUNC-FUNCTIONS"><p class="title"><strong>Tableau F.32. Fonctions <code class="filename">tablefunc</code></strong></p><div class="table-contents"><table class="table" summary="Fonctions tablefunc" border="1"><colgroup><col /></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
@@ -69,7 +80,11 @@
        </p>
        <p>
         Produit une représentation d'une structure d'arbre hiérarchique.
-       </p></td></tr></tbody></table></div></div><br class="table-break" /><div class="sect3" id="TABLEFUNC-FUNCTIONS-NORMAL-RAND"><div class="titlepage"><div><div><h4 class="title">F.43.1.1. <code class="function">normal_rand</code> <a href="#TABLEFUNC-FUNCTIONS-NORMAL-RAND" class="id_link">#</a></h4></div></div></div><a id="id-1.11.7.54.5.4.2" class="indexterm"></a><pre class="synopsis">
+       </p></td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+#### F\.43\.1\.1\. <code class="function">normal\_rand</code> { id="TABLEFUNC-FUNCTIONS-NORMAL-RAND" }
+
+<div class="pgContent"><a id="id-1.11.7.54.5.4.2" class="indexterm"></a><pre class="synopsis">
 normal_rand(int numvals, float8 mean, float8 stddev) returns setof float8
    </pre><p>
     <code class="function">normal_rand</code> produit un ensemble de valeurs
@@ -98,7 +113,11 @@ test=# SELECT * FROM normal_rand(1000, 5, 3);
      9.71308014517282
      2.49639286969028
 (1000 rows)
-   </pre></div><div class="sect3" id="TABLEFUNC-FUNCTIONS-CROSSTAB-TEXT"><div class="titlepage"><div><div><h4 class="title">F.43.1.2. <code class="function">crosstab(text)</code> <a href="#TABLEFUNC-FUNCTIONS-CROSSTAB-TEXT" class="id_link">#</a></h4></div></div></div><a id="id-1.11.7.54.5.5.2" class="indexterm"></a><pre class="synopsis">
+   </pre></div>
+
+#### F\.43\.1\.2\. <code class="function">crosstab(text)</code> { id="TABLEFUNC-FUNCTIONS-CROSSTAB-TEXT" }
+
+<div class="pgContent"><a id="id-1.11.7.54.5.5.2" class="indexterm"></a><pre class="synopsis">
 crosstab(text sql)
 crosstab(text sql, int N)
    </pre><p>
@@ -227,7 +246,11 @@ AS ct(row_name text, category_1 text, category_2 text, category_3 text);
      Voir aussi la commande <code class="command"><a class="link" href="app-psql.html#APP-PSQL-META-COMMANDS-CROSSTABVIEW">\crosstabview</a></code>
      dans <span class="application">psql</span>. Elle fournit des fonctionnalités
      similaires à <code class="function">crosstab()</code>.
-    </p></div></div><div class="sect3" id="TABLEFUNC-FUNCTIONS-CROSSTAB-N-TEXT"><div class="titlepage"><div><div><h4 class="title">F.43.1.3. <code class="function">crosstab<em class="replaceable"><code>N</code></em>(text)</code> <a href="#TABLEFUNC-FUNCTIONS-CROSSTAB-N-TEXT" class="id_link">#</a></h4></div></div></div><a id="id-1.11.7.54.5.6.2" class="indexterm"></a><pre class="synopsis">
+    </p></div></div>
+
+#### F\.43\.1\.3\. <code class="function">crosstab<em class="replaceable"><code>N</code></em>(text)</code> { id="TABLEFUNC-FUNCTIONS-CROSSTAB-N-TEXT" }
+
+<div class="pgContent"><a id="id-1.11.7.54.5.6.2" class="indexterm"></a><pre class="synopsis">
 crosstab<em class="replaceable"><code>N</code></em>(text sql)
    </pre><p>
     Les fonctions <code class="function">crosstab<em class="replaceable"><code>N</code></em></code>
@@ -307,7 +330,11 @@ FROM crosstab3(
           OUT my_category_5 float8)
         RETURNS setof record
         AS '$libdir/tablefunc','crosstab' LANGUAGE C STABLE STRICT;
-     </pre></li></ul></div></div><div class="sect3" id="TABLEFUNC-FUNCTIONS-CROSSTAB-TEXT-2"><div class="titlepage"><div><div><h4 class="title">F.43.1.4. <code class="function">crosstab(text, text)</code> <a href="#TABLEFUNC-FUNCTIONS-CROSSTAB-TEXT-2" class="id_link">#</a></h4></div></div></div><a id="id-1.11.7.54.5.7.2" class="indexterm"></a><pre class="synopsis">
+     </pre></li></ul></div></div>
+
+#### F\.43\.1\.4\. <code class="function">crosstab(text, text)</code> { id="TABLEFUNC-FUNCTIONS-CROSSTAB-TEXT-2" }
+
+<div class="pgContent"><a id="id-1.11.7.54.5.7.2" class="indexterm"></a><pre class="synopsis">
 crosstab(text source_sql, text category_sql)
    </pre><p>
     La limite principale de la forme à un paramètre de
@@ -479,7 +506,11 @@ AS
     exemples dans la section précédente. La fonction C sous-jacente pour cette
     forme de <code class="function">crosstab</code> est appelée
     <code class="literal">crosstab_hash</code>.
-   </p></div><div class="sect3" id="TABLEFUNC-FUNCTIONS-CONNECTBY"><div class="titlepage"><div><div><h4 class="title">F.43.1.5. <code class="function">connectby</code> <a href="#TABLEFUNC-FUNCTIONS-CONNECTBY" class="id_link">#</a></h4></div></div></div><a id="id-1.11.7.54.5.8.2" class="indexterm"></a><pre class="synopsis">
+   </p></div>
+
+#### F\.43\.1\.5\. <code class="function">connectby</code> { id="TABLEFUNC-FUNCTIONS-CONNECTBY" }
+
+<div class="pgContent"><a id="id-1.11.7.54.5.8.2" class="indexterm"></a><pre class="synopsis">
 connectby(text relname, text keyid_fld, text parent_keyid_fld
           [, text orderby_fld ], text start_with, int max_depth
           [, text branch_delim ])
@@ -614,6 +645,10 @@ SELECT * FROM connectby('connectby_tree', 'keyid', 'parent_keyid', 'pos', 'row2'
  row6  | row4         |     2 |   5
  row8  | row6         |     3 |   6
 (6 rows)
-   </pre></div></div><div class="sect2" id="TABLEFUNC-AUTHOR"><div class="titlepage"><div><div><h3 class="title">F.43.2. Auteur <a href="#TABLEFUNC-AUTHOR" class="id_link">#</a></h3></div></div></div><p>
+   </pre></div>
+
+### F\.43\.2\. Auteur { id="TABLEFUNC-AUTHOR" }
+
+<div class="pgContent"><p>
    Joe Conway
-  </p></div></div></div></body></html>
+  </p></div>

@@ -1,6 +1,21 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>pg_receivewal</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="app-pg-isready.html" title="pg_isready" /><link rel="next" href="app-pgrecvlogical.html" title="pg_recvlogical" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="reference-client.html">Applications client de PostgreSQL</a></span> » <span class="breadcrumb-node"><span class="application">pg_receivewal</span></span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="app-pg-isready.html" title="pg_isready">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="reference-client.html" title="Applications client de PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="app-pgrecvlogical.html" title="pg_recvlogical">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top"><span class="application">pg_isready</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> <span class="application">pg_recvlogical</span></td></tr></table></div><div class="refentry" id="APP-PGRECEIVEWAL"><div class="titlepage"></div><a id="id-1.9.4.16.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle"><span class="application">pg_receivewal</span></span></h2><p>pg_receivewal — suit le flux des journaux de transactions d'un serveur
-   <span class="productname">PostgreSQL</span></p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p id="id-1.9.4.16.4.1"><code class="command">pg_receivewal</code> [<em class="replaceable"><code>option</code></em>...]</p></div></div><div class="refsect1" id="id-1.9.4.16.5"><h2>Description</h2><p>
+---
+title: "pg_receivewal"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="reference-client.html">Applications client de PostgreSQL</a></span> » <span class="breadcrumb-node"><span class="application">pg_receivewal</span></span><div class="supported-versions">Supported Versions: <a href="../18/app-pgreceivewal.html">18</a> / <a href="../17/app-pgreceivewal.html">17</a> / <strong>16</strong> / <a href="../15/app-pgreceivewal.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="app-pg-isready.html" title="pg_isready">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="reference-client.html" title="Applications client de PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="app-pgrecvlogical.html" title="pg_recvlogical">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top"><span class="application">pg_isready</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> <span class="application">pg_recvlogical</span></td></tr></table></div><a id="APP-PGRECEIVEWAL"></a><div class="titlepage"></div><a id="id-1.9.4.16.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle"><span class="application">pg\_receivewal</span></span>
+
+<div class="pgContent"><p>pg_receivewal — suit le flux des journaux de transactions d'un serveur
+   <span class="productname">PostgreSQL</span></p></div>
+
+## Synopsis
+
+<div class="pgContent"><div class="cmdsynopsis"><p id="id-1.9.4.16.4.1"><code class="command">pg_receivewal</code> [<em class="replaceable"><code>option</code></em>...]</p></div></div>
+
+## Description { id="id-1.9.4.16.5" }
+
+<div class="pgContent"><p>
    <span class="application">pg_receivewal</span> est utilisé pour suivre le flux
    des journaux de transactions d'une instance de
    <span class="productname">PostgreSQL</span> en cours d'activité. Les journaux de
@@ -77,7 +92,11 @@
    s'exécutera jusqu'à recevoir le signal <span class="systemitem">SIGINT</span>
    (<span class="keycap"><strong>Control</strong></span>+<span class="keycap"><strong>C</strong></span>)
    ou <span class="systemitem">SIGTERM</span>.
-  </p></div><div class="refsect1" id="id-1.9.4.16.6"><h2>Options</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="option">-D <em class="replaceable"><code>répertoire</code></em></code><br /></span><span class="term"><code class="option">--directory=<em class="replaceable"><code>répertoire</code></em></code></span></dt><dd><p>
+  </p></div>
+
+## Options { id="id-1.9.4.16.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="option">-D <em class="replaceable"><code>répertoire</code></em></code><br /></span><span class="term"><code class="option">--directory=<em class="replaceable"><code>répertoire</code></em></code></span></dt><dd><p>
       Répertoire dans lequel écrire le résultat.
      </p><p>
       Ce paramètre est obligatoire.
@@ -233,14 +252,22 @@
        Affiche l'aide concernant les arguments en ligne de commande de
        <span class="application">pg_receivewal</span>, et quitte le programme.
       </p></dd></dl></div><p>
-  </p></div><div class="refsect1" id="id-1.9.4.16.7"><h2>Code de sortie</h2><p>
+  </p></div>
+
+## Code de sortie { id="id-1.9.4.16.7" }
+
+<div class="pgContent"><p>
    <span class="application">pg_receivewal</span> sortira avec un code 0 quand il
    est terminé par le signal <span class="systemitem">SIGINT</span> ou
    <span class="systemitem">SIGTERM</span>. (C'est la façon
    normale de l'arrêter, d'où le fait qu'il ne s'agit pas d'une erreur.) Pour
    les erreurs fatales ou pour tout autre signal, le code de sortie sera
    différent de zéro.
-  </p></div><div class="refsect1" id="id-1.9.4.16.8"><h2>Environnement</h2><p>
+  </p></div>
+
+## Environnement { id="id-1.9.4.16.8" }
+
+<div class="pgContent"><p>
    Cet outil, comme la plupart des autres outils
    <span class="productname">PostgreSQL</span>, utilise les variables
    d'environnement supportées par <span class="application">libpq</span> (voir <a class="xref" href="libpq-envars.html" title="34.15. Variables d'environnement">Section 34.15</a>).
@@ -249,7 +276,11 @@
    utiliser les couleurs dans les messages de diagnostic. Les valeurs
    possibles sont <code class="literal">always</code>, <code class="literal">auto</code>,
    <code class="literal">never</code>.
-  </p></div><div class="refsect1" id="id-1.9.4.16.9"><h2>Notes</h2><p>
+  </p></div>
+
+## Notes { id="id-1.9.4.16.9" }
+
+<div class="pgContent"><p>
    Lorsque vous utilisez <span class="application">pg_receivewal</span> à la place
    de <a class="xref" href="runtime-config-wal.html#GUC-ARCHIVE-COMMAND">archive_command</a> ou
    <a class="xref" href="runtime-config-wal.html#GUC-ARCHIVE-LIBRARY">archive_library</a> comme méthode principale de
@@ -264,10 +295,18 @@
    <span class="application">pg_receivewal</span> conservera les droits sur le
    groupe pour les fichiers WAL reçus si les droits du groupe sont activés sur
    l'instance source.
-  </p></div><div class="refsect1" id="id-1.9.4.16.10"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="id-1.9.4.16.10" }
+
+<div class="pgContent"><p>
    Pour suivre le flux des journaux de transactions du serveur
    <code class="literal">mon-serveur-de-donnees</code> et les stocker dans le répertoire
    local <code class="filename">/usr/local/pgsql/archive</code> :
    </p><pre class="screen">
 <code class="prompt">$</code> <strong class="userinput"><code>pg_receivewal -h mon-serveur-de-donnees -D /usr/local/pgsql/archive</code></strong>
-   </pre></div><div class="refsect1" id="id-1.9.4.16.11"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="app-pgbasebackup.html" title="pg_basebackup"><span class="refentrytitle"><span class="application">pg_basebackup</span></span></a></span></div></div></div></body></html>
+   </pre></div>
+
+## Voir aussi { id="id-1.9.4.16.11" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="app-pgbasebackup.html" title="pg_basebackup"><span class="refentrytitle"><span class="application">pg_basebackup</span></span></a></span></div>

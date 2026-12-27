@@ -1,5 +1,20 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>pg_upgrade</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="pgtesttiming.html" title="pg_test_timing" /><link rel="next" href="pgwaldump.html" title="pg_waldump" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="reference-server.html">Applications relatives au serveur PostgreSQL</a></span> » <span class="breadcrumb-node"><span class="application">pg_upgrade</span></span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="pgtesttiming.html" title="pg_test_timing">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="reference-server.html" title="Applications relatives au serveur PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="pgwaldump.html" title="pg_waldump">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top"><span class="application">pg_test_timing</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> <span class="application">pg_waldump</span></td></tr></table></div><div class="refentry" id="PGUPGRADE"><div class="titlepage"></div><a id="id-1.9.5.12.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle"><span class="application">pg_upgrade</span></span></h2><p>pg_upgrade — met à jour une instance du serveur <span class="productname">PostgreSQL</span></p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p id="id-1.9.5.12.4.1"><code class="command">pg_upgrade</code>  <code class="option">-b</code>   <em class="replaceable"><code>ancien_repertoire_executables</code></em>  [<code class="option">-B</code> <em class="replaceable"><code>nouveau_repertoire_executables</code></em>]  <code class="option">-d</code>   <em class="replaceable"><code>ancien_repertoire_configuration</code></em>   <code class="option">-D</code>   <em class="replaceable"><code>nouveau_repertoire_configuration</code></em>  [<em class="replaceable"><code>option</code></em>...]</p></div></div><div class="refsect1" id="id-1.9.5.12.5"><h2>Description</h2><p>
+---
+title: "pg_upgrade"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="reference-server.html">Applications relatives au serveur PostgreSQL</a></span> » <span class="breadcrumb-node"><span class="application">pg_upgrade</span></span><div class="supported-versions">Supported Versions: <a href="../18/pgupgrade.html">18</a> / <a href="../17/pgupgrade.html">17</a> / <strong>16</strong> / <a href="../15/pgupgrade.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="pgtesttiming.html" title="pg_test_timing">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="reference-server.html" title="Applications relatives au serveur PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="pgwaldump.html" title="pg_waldump">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top"><span class="application">pg_test_timing</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> <span class="application">pg_waldump</span></td></tr></table></div><a id="PGUPGRADE"></a><div class="titlepage"></div><a id="id-1.9.5.12.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle"><span class="application">pg\_upgrade</span></span>
+
+<div class="pgContent"><p>pg_upgrade — met à jour une instance du serveur <span class="productname">PostgreSQL</span></p></div>
+
+## Synopsis
+
+<div class="pgContent"><div class="cmdsynopsis"><p id="id-1.9.5.12.4.1"><code class="command">pg_upgrade</code>  <code class="option">-b</code>   <em class="replaceable"><code>ancien_repertoire_executables</code></em>  [<code class="option">-B</code> <em class="replaceable"><code>nouveau_repertoire_executables</code></em>]  <code class="option">-d</code>   <em class="replaceable"><code>ancien_repertoire_configuration</code></em>   <code class="option">-D</code>   <em class="replaceable"><code>nouveau_repertoire_configuration</code></em>  [<em class="replaceable"><code>option</code></em>...]</p></div></div>
+
+## Description { id="id-1.9.5.12.5" }
+
+<div class="pgContent"><p>
    <span class="application">pg_upgrade</span> (antérieurement connu
    sous le nom <span class="application">pg_migrator</span>) permet
    de mettre à jour les fichiers de données vers une version
@@ -38,7 +53,11 @@
     Mettre à jour une instance fait que la destination exécute du code arbitraire
     au choix des superutilisateurs de la source. Assurez-vous que les
     superutilisateurs de la source sont de confiance avant de mettre à jour.
-   </p></div></div><div class="refsect1" id="id-1.9.5.12.6"><h2>Options</h2><p>
+   </p></div></div>
+
+## Options { id="id-1.9.5.12.6" }
+
+<div class="pgContent"><p>
    <span class="application">pg_upgrade</span> accepte les arguments de ligne de
    commande suivants :
 
@@ -89,7 +108,11 @@
        par défaut. (Voir aussi
        <code class="option">--link</code> et <code class="option">--clone</code>.)
       </p></dd><dt><span class="term"><code class="option">-?</code><br /></span><span class="term"><code class="option">--help</code></span></dt><dd><p>afficher l'aide, puis quitter</p></dd></dl></div><p>
-  </p></div><div class="refsect1" id="id-1.9.5.12.7"><h2>Usage</h2><p>
+  </p></div>
+
+## Usage { id="id-1.9.5.12.7" }
+
+<div class="pgContent"><p>
    Ci-dessous les étapes pour effectuer une mise à jour avec
    <span class="application">pg_upgrade</span> :
   </p><div class="procedure"><ol class="procedure" type="1"><li class="step"><p class="title"><strong>Si nécessaire, déplacez l'ancienne instance</strong></p><p>
@@ -468,7 +491,11 @@ psql --username=postgres --file=script.sql postgres
            ce cas.
           </p></li></ul></div><p>
        </p></li></ul></div><p>
-    </p></li></ol></div></div><div class="refsect1" id="id-1.9.5.12.8"><h2>Notes</h2><p>
+    </p></li></ol></div></div>
+
+## Notes { id="id-1.9.5.12.8" }
+
+<div class="pgContent"><p>
    <span class="application">pg_upgrade</span> crée différents fichiers de travail,
    tel que des sauvegardes de schémas, enregistré dans le sous-répertoire
    <code class="filename">pg_upgrade_output.d</code> du répertoire principal de la nouvelle
@@ -532,4 +559,8 @@ psql --username=postgres --file=script.sql postgres
    fonctionnalités pour faire une sauvegarde de l'ancienne instance et
    des tablespaces, bien que l'image et les copies doivent être créées
    simultanément ou lorsque le serveur de bases de données est éteint.
-  </p></div><div class="refsect1" id="id-1.9.5.12.9"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="app-initdb.html" title="initdb"><span class="refentrytitle"><span class="application">initdb</span></span></a>, <a class="xref" href="app-pg-ctl.html" title="pg_ctl"><span class="refentrytitle"><span class="application">pg_ctl</span></span></a>, <a class="xref" href="app-pgdump.html" title="pg_dump"><span class="refentrytitle"><span class="application">pg_dump</span></span></a>, <a class="xref" href="app-postgres.html" title="postgres"><span class="refentrytitle"><span class="application">postgres</span></span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.5.12.9" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="app-initdb.html" title="initdb"><span class="refentrytitle"><span class="application">initdb</span></span></a>, <a class="xref" href="app-pg-ctl.html" title="pg_ctl"><span class="refentrytitle"><span class="application">pg_ctl</span></span></a>, <a class="xref" href="app-pgdump.html" title="pg_dump"><span class="refentrytitle"><span class="application">pg_dump</span></span></a>, <a class="xref" href="app-postgres.html" title="postgres"><span class="refentrytitle"><span class="application">postgres</span></span></a></span></div>

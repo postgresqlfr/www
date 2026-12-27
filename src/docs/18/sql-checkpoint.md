@@ -1,0 +1,43 @@
+---
+title: "CHECKPOINT"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 18.6</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CHECKPOINT</span><div class="supported-versions">Supported Versions: <strong>18</strong> / <a href="../17/sql-checkpoint.html">17</a> / <a href="../16/sql-checkpoint.html">16</a> / <a href="../15/sql-checkpoint.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-call.html" title="CALL">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-close.html" title="CLOSE">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CALL </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 18.6">Sommaire</a></td><td width="40%" align="right" valign="top"> CLOSE</td></tr></table></div><a id="SQL-CHECKPOINT"></a><div class="titlepage"></div><a id="id-1.9.3.49.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">CHECKPOINT</span>
+
+<div class="pgContent"><p>CHECKPOINT — Forcer un checkpoint dans le journal des transactions</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">CHECKPOINT
+  </pre></div>
+
+## Description { id="id-1.9.3.49.5" }
+
+<div class="pgContent"><p>
+   Un checkpoint est un point dans la séquence du journal des transactions pour
+   lequel tous les fichiers de données ont été mis à jour pour refléter
+   l'information des journaux. Tous les fichiers de données sont écrits sur le
+   disque. Il convient de se référer à <a class="xref" href="wal.html" title="Chapitre 28. Fiabilité et journaux de transaction">Chapitre 28</a> pour plus
+   d'informations sur ce qui se produit lors d'un checkpoint.
+  </p><p>
+   La commande <code class="command">CHECKPOINT</code> force un checkpoint immédiat, sans
+   attendre le checkpoint régulier planifié par le système et contrôlé par les
+   paramètres de <a class="xref" href="runtime-config-wal.html#RUNTIME-CONFIG-WAL-CHECKPOINTS" title="19.5.2. Points de vérification">Section 19.5.2</a>.
+   <code class="command">CHECKPOINT</code> n'est généralement pas utilisé en temps normal.
+  </p><p>
+   S'il est exécuté lors d'une restauration, la commande
+   <code class="command">CHECKPOINT</code> forcera un restartpoint (voir <a class="xref" href="wal-configuration.html" title="28.5. Configuration des journaux de transaction">Section 28.5</a>) plutôt que l'écriture d'un nouveau checkpoint.
+  </p><p>
+   Seuls les superutilisateurs et les utilisateurs disposant des droits du rôle
+   <a class="xref" href="predefined-roles.html#PREDEFINED-ROLE-PG-CHECKPOINT">pg_checkpoint</a> peuvent exécuter
+   <code class="command">CHECKPOINT</code>.
+  </p></div>
+
+## Compatibilité { id="id-1.9.3.49.6" }
+
+<div class="pgContent"><p>
+   La commande <code class="command">CHECKPOINT</code> est une extension
+   <span class="productname">PostgreSQL</span>.
+  </p></div>

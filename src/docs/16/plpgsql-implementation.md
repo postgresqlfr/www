@@ -1,8 +1,19 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>43.11. Les dessous de PL/pgSQL</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="plpgsql-trigger.html" title="43.10. Fonctions trigger" /><link rel="next" href="plpgsql-development-tips.html" title="43.12. Astuces pour développer en PL/pgSQL" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="plpgsql.html"><span class="application">PL/pgSQL</span>  --  Langage de procédures <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Les dessous de <span class="application">PL/pgSQL</span></span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="plpgsql-trigger.html" title="43.10. Fonctions trigger">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="plpgsql.html" title="Chapitre 43. PL/pgSQL  --  Langage de procédures SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="plpgsql-development-tips.html" title="43.12. Astuces pour développer en PL/pgSQL">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">43.10. Fonctions trigger </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 43.12. Astuces pour développer en <span class="application">PL/pgSQL</span></td></tr></table></div><div class="sect1" id="PLPGSQL-IMPLEMENTATION"><div class="titlepage"><div><div><h2 class="title" style="clear: both">43.11. Les dessous de <span class="application">PL/pgSQL</span> <a href="#PLPGSQL-IMPLEMENTATION" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="plpgsql-implementation.html#PLPGSQL-VAR-SUBST">43.11.1. Substitution de variables</a></span></dt><dt><span class="sect2"><a href="plpgsql-implementation.html#PLPGSQL-PLAN-CACHING">43.11.2. Mise en cache du plan</a></span></dt></dl></div><p>
+---
+title: "43.11. Les dessous de PL/pgSQL"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="plpgsql.html"><span class="application">PL/pgSQL</span>  --  Langage de procédures <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Les dessous de <span class="application">PL/pgSQL</span></span><div class="supported-versions">Supported Versions: <a href="../18/plpgsql-implementation.html">18</a> / <a href="../17/plpgsql-implementation.html">17</a> / <strong>16</strong> / <a href="../15/plpgsql-implementation.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="plpgsql-trigger.html" title="43.10. Fonctions trigger">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="plpgsql.html" title="Chapitre 43. PL/pgSQL  --  Langage de procédures SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="plpgsql-development-tips.html" title="43.12. Astuces pour développer en PL/pgSQL">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">43.10. Fonctions trigger </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 43.12. Astuces pour développer en <span class="application">PL/pgSQL</span></td></tr></table></div></div>
+
+## 43\.11\. Les dessous de <span class="application">PL/pgSQL</span> { id="PLPGSQL-IMPLEMENTATION" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="plpgsql-implementation.html#PLPGSQL-VAR-SUBST">43.11.1. Substitution de variables</a></span></dt><dt><span class="sect2"><a href="plpgsql-implementation.html#PLPGSQL-PLAN-CACHING">43.11.2. Mise en cache du plan</a></span></dt></dl></div><p>
   Cette section discute des détails d'implémentation les plus importants
   à connaître pour les utilisateurs de <span class="application">PL/pgSQL</span>.
- </p><div class="sect2" id="PLPGSQL-VAR-SUBST"><div class="titlepage"><div><div><h3 class="title">43.11.1. Substitution de variables <a href="#PLPGSQL-VAR-SUBST" class="id_link">#</a></h3></div></div></div><p>
+ </p></div>
+
+### 43\.11\.1\. Substitution de variables { id="PLPGSQL-VAR-SUBST" }
+
+<div class="pgContent"><p>
    Les instructions et expressions SQL au sein d'une fonction
    <span class="application">PL/pgSQL</span> peuvent faire appel aux variables et
    paramètres d'une fonction. En coulisses,
@@ -151,7 +162,11 @@ $$ LANGUAGE plpgsql;
    nom variable ou une valeur dans les autres types d'instructions (généralement
    appelées des instructions utilitaires), vous devez construire l'instruction
    en question comme une chaîne et l'exécuter via <code class="command">EXECUTE</code>.
-  </p></div><div class="sect2" id="PLPGSQL-PLAN-CACHING"><div class="titlepage"><div><div><h3 class="title">43.11.2. Mise en cache du plan <a href="#PLPGSQL-PLAN-CACHING" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 43\.11\.2\. Mise en cache du plan { id="PLPGSQL-PLAN-CACHING" }
+
+<div class="pgContent"><p>
    L'interpréteur <span class="application">PL/pgSQL</span> analyse le source d'une
    fonction et produit un arbre binaire interne d'instructions la première fois
    que la fonction est appelée (à l'intérieur de chaque session). L'arbre des
@@ -278,4 +293,4 @@ $$ LANGUAGE plpgsql;
    Même s'il arrive que ça fonctionne ainsi, ce n'est pas très efficace, donc
    l'utilisation de la fonction <code class="literal">now()</code> sera encore une fois
    une meilleur idée.
-  </p></div></div></div></body></html>
+  </p></div>

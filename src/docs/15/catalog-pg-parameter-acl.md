@@ -1,0 +1,41 @@
+---
+title: "53.36. pg_parameter_acl"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 15.19</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="catalogs.html">Catalogues système</a></span> » <span class="breadcrumb-node"><code class="structname">pg_parameter_acl</code></span><div class="supported-versions">Supported Versions: <a href="../18/catalog-pg-parameter-acl.html">18</a> / <a href="../17/catalog-pg-parameter-acl.html">17</a> / <a href="../16/catalog-pg-parameter-acl.html">16</a> / <strong>15</strong></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="catalog-pg-opfamily.html" title="53.35. pg_opfamily">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="catalogs.html" title="Chapitre 53. Catalogues système">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="catalog-pg-partitioned-table.html" title="53.37. pg_partitioned_table">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">53.35. <code class="structname">pg_opfamily</code> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 15.19">Sommaire</a></td><td width="40%" align="right" valign="top"> 53.37. <code class="structname">pg_partitioned_table</code></td></tr></table></div></div>
+
+## 53\.36\. <code class="structname">pg\_parameter\_acl</code> { id="CATALOG-PG-PARAMETER-ACL" }
+
+<div class="pgContent"><a id="id-1.10.4.38.2" class="indexterm"></a><p>
+   Le catalogue <code class="structname">pg_parameter_acl</code> enregistre les
+   paramètres de configuration pour lesquels des droits ont été donnés pour un
+   ou plusieurs rôles.  Aucun enregistrement n'est fait pour les paramètres qui
+   ont les droits par défaut.
+  </p><p>
+   Contrairement aux autres catalogues systèmes,
+   <code class="structname">pg_parameter_acl</code> est partagé parmi toutes les bases
+   de données d'une instance : il n'existe qu'une copie de
+   <code class="structname">pg_parameter_acl</code> par instance, et non pas par base
+   de données.
+  </p><div class="table" id="id-1.10.4.38.5"><p class="title"><strong>Tableau 53.36. <code class="structname">pg_parameter_acl</code> Columns</strong></p><div class="table-contents"><table class="table" summary="pg_parameter_acl Columns" border="1"><colgroup><col /></colgroup><thead><tr><th class="catalog_table_entry"><p class="column_definition">
+       Type
+      </p>
+      <p>
+       Description
+      </p></th></tr></thead><tbody><tr><td class="catalog_table_entry"><p class="column_definition">
+       <code class="structfield">oid</code> <code class="type">oid</code>
+      </p>
+      <p>
+       Identifiant de ligne
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+       <code class="structfield">parname</code> <code class="type">text</code>
+      </p>
+      <p>
+       Nom d'un paramètre de configuration pour lequel des droits ont été
+       donnés
+      </p></td></tr><tr><td class="catalog_table_entry"><p class="column_definition">
+       <code class="structfield">paracl</code> <code class="type">aclitem[]</code>
+      </p>
+      <p>
+       Droits d'accès ; voir <a class="xref" href="ddl-priv.html" title="5.7. Droits">Section 5.7</a> pour les détails
+      </p></td></tr></tbody></table></div></div><br class="table-break" /></div>

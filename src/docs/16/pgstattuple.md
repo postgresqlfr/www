@@ -1,7 +1,14 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>F.33. pgstattuple -- obtenir des statistiques au niveau ligne</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="pgstatstatements.html" title="F.32. pg_stat_statements -- récupérer les statistiques de planification et d'exécution de requêtes SQL" /><link rel="next" href="pgsurgery.html" title="F.34. pg_surgery -- réaliser des opérations bas niveau sur les données des relations" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">pgstattuple  --  obtenir des statistiques au niveau ligne</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="pgstatstatements.html" title="F.32. pg_stat_statements  --  récupérer les statistiques de planification&#10;  et d'exécution de requêtes SQL">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="pgsurgery.html" title="F.34. pg_surgery  --  réaliser des opérations bas niveau sur les données&#10;  des relations">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.32. pg_stat_statements  --  récupérer les statistiques de planification
+---
+title: "F.33. pgstattuple -- obtenir des statistiques au niveau ligne"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">pgstattuple  --  obtenir des statistiques au niveau ligne</span><div class="supported-versions">Supported Versions: <a href="../18/pgstattuple.html">18</a> / <a href="../17/pgstattuple.html">17</a> / <strong>16</strong> / <a href="../15/pgstattuple.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="pgstatstatements.html" title="F.32. pg_stat_statements  --  récupérer les statistiques de planification&#10;  et d'exécution de requêtes SQL">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="pgsurgery.html" title="F.34. pg_surgery  --  réaliser des opérations bas niveau sur les données&#10;  des relations">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.32. pg_stat_statements  --  récupérer les statistiques de planification
   et d'exécution de requêtes SQL </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.34. pg_surgery  --  réaliser des opérations bas niveau sur les données
-  des relations</td></tr></table></div><div class="sect1" id="PGSTATTUPLE"><div class="titlepage"><div><div><h2 class="title" style="clear: both">F.33. pgstattuple  --  obtenir des statistiques au niveau ligne <a href="#PGSTATTUPLE" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="pgstattuple.html#PGSTATTUPLE-FUNCS">F.33.1. Fonctions</a></span></dt><dt><span class="sect2"><a href="pgstattuple.html#PGSTATTUPLE-AUTHORS">F.33.2. Auteurs</a></span></dt></dl></div><p>
+  des relations</td></tr></table></div></div>
+
+## F\.33\. pgstattuple \-\- obtenir des statistiques au niveau ligne { id="PGSTATTUPLE" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="pgstattuple.html#PGSTATTUPLE-FUNCS">F.33.1. Fonctions</a></span></dt><dt><span class="sect2"><a href="pgstattuple.html#PGSTATTUPLE-AUTHORS">F.33.2. Auteurs</a></span></dt></dl></div><p>
   Le module <code class="filename">pgstattuple</code> fournit plusieurs fonctions pour
   obtenir des statistiques au niveau ligne.
  </p><p>
@@ -14,7 +21,11 @@
   droits sur les fonctions, pour permettre à d'autres rôles de les exécuter.
   Néanmoins, il serait préférable d'ajouter ces utilisateurs au rôle
   <code class="literal">pg_stat_scan_tables</code>.
- </p><div class="sect2" id="PGSTATTUPLE-FUNCS"><div class="titlepage"><div><div><h3 class="title">F.33.1. Fonctions <a href="#PGSTATTUPLE-FUNCS" class="id_link">#</a></h3></div></div></div><div class="variablelist"><dl class="variablelist"><dt><span class="term">
+ </p></div>
+
+### F\.33\.1\. Fonctions { id="PGSTATTUPLE-FUNCS" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term">
      <code class="function">pgstattuple(regclass) returns record</code>
      <a id="id-1.11.7.44.4.2.1.1.2" class="indexterm"></a>
     </span></dt><dd><p>
@@ -203,6 +214,10 @@ approx_free_percent  | 2.09
       peut ne pas correspondre exactement à la sortie de
       <code class="function">pgstattuple</code> car la carte des espaces libres
       donne un chiffre exact mais pas à l'octet près.
-     </p></dd></dl></div></div><div class="sect2" id="PGSTATTUPLE-AUTHORS"><div class="titlepage"><div><div><h3 class="title">F.33.2. Auteurs <a href="#PGSTATTUPLE-AUTHORS" class="id_link">#</a></h3></div></div></div><p>
+     </p></dd></dl></div></div>
+
+### F\.33\.2\. Auteurs { id="PGSTATTUPLE-AUTHORS" }
+
+<div class="pgContent"><p>
    Tatsuo Ishii, Satoshi Nagayasu et Abhijit Menon-Sen
-  </p></div></div></div></body></html>
+  </p></div>

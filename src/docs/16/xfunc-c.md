@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>38.10. Fonctions en langage C</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="xfunc-internal.html" title="38.9. Fonctions internes" /><link rel="next" href="xfunc-optimization.html" title="38.11. Informations d'optimisation de fonction" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="extend.html">Étendre <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Fonctions en langage C</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="xfunc-internal.html" title="38.9. Fonctions internes">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="extend.html" title="Chapitre 38. Étendre SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="xfunc-optimization.html" title="38.11. Informations d'optimisation de fonction">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">38.9. Fonctions internes </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 38.11. Informations d'optimisation de fonction</td></tr></table></div><div class="sect1" id="XFUNC-C"><div class="titlepage"><div><div><h2 class="title" style="clear: both">38.10. Fonctions en langage C <a href="#XFUNC-C" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="xfunc-c.html#XFUNC-C-DYNLOAD">38.10.1. Chargement dynamique</a></span></dt><dt><span class="sect2"><a href="xfunc-c.html#XFUNC-C-BASETYPE">38.10.2. Types de base dans les fonctions en langage C</a></span></dt><dt><span class="sect2"><a href="xfunc-c.html#XFUNC-C-V1-CALL-CONV">38.10.3. Conventions d'appel de la version 1</a></span></dt><dt><span class="sect2"><a href="xfunc-c.html#XFUNC-C-CODE">38.10.4. Écriture du code</a></span></dt><dt><span class="sect2"><a href="xfunc-c.html#DFUNC">38.10.5. Compiler et lier des fonctions chargées dynamiquement</a></span></dt><dt><span class="sect2"><a href="xfunc-c.html#XFUNC-C-COMPOSITE-TYPE-ARGS">38.10.6. Arguments de type composite</a></span></dt><dt><span class="sect2"><a href="xfunc-c.html#XFUNC-C-RETURNING-ROWS">38.10.7. Renvoi de lignes (types composites)</a></span></dt><dt><span class="sect2"><a href="xfunc-c.html#XFUNC-C-RETURN-SET">38.10.8. Renvoi d'ensembles</a></span></dt><dt><span class="sect2"><a href="xfunc-c.html#XFUNC-C-POLYMORPHIC">38.10.9. Arguments polymorphes et types renvoyés</a></span></dt><dt><span class="sect2"><a href="xfunc-c.html#XFUNC-SHARED-ADDIN">38.10.10. Mémoire partagée et LWLocks</a></span></dt><dt><span class="sect2"><a href="xfunc-c.html#EXTEND-CPP">38.10.11. Coder des extensions en C++</a></span></dt></dl></div><a id="id-1.8.3.13.2" class="indexterm"></a><p>
+---
+title: "38.10. Fonctions en langage C"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="extend.html">Étendre <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Fonctions en langage C</span><div class="supported-versions">Supported Versions: <a href="../18/xfunc-c.html">18</a> / <a href="../17/xfunc-c.html">17</a> / <strong>16</strong> / <a href="../15/xfunc-c.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="xfunc-internal.html" title="38.9. Fonctions internes">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="extend.html" title="Chapitre 38. Étendre SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="xfunc-optimization.html" title="38.11. Informations d'optimisation de fonction">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">38.9. Fonctions internes </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 38.11. Informations d'optimisation de fonction</td></tr></table></div></div>
+
+## 38\.10\. Fonctions en langage C { id="XFUNC-C" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="xfunc-c.html#XFUNC-C-DYNLOAD">38.10.1. Chargement dynamique</a></span></dt><dt><span class="sect2"><a href="xfunc-c.html#XFUNC-C-BASETYPE">38.10.2. Types de base dans les fonctions en langage C</a></span></dt><dt><span class="sect2"><a href="xfunc-c.html#XFUNC-C-V1-CALL-CONV">38.10.3. Conventions d'appel de la version 1</a></span></dt><dt><span class="sect2"><a href="xfunc-c.html#XFUNC-C-CODE">38.10.4. Écriture du code</a></span></dt><dt><span class="sect2"><a href="xfunc-c.html#DFUNC">38.10.5. Compiler et lier des fonctions chargées dynamiquement</a></span></dt><dt><span class="sect2"><a href="xfunc-c.html#XFUNC-C-COMPOSITE-TYPE-ARGS">38.10.6. Arguments de type composite</a></span></dt><dt><span class="sect2"><a href="xfunc-c.html#XFUNC-C-RETURNING-ROWS">38.10.7. Renvoi de lignes (types composites)</a></span></dt><dt><span class="sect2"><a href="xfunc-c.html#XFUNC-C-RETURN-SET">38.10.8. Renvoi d'ensembles</a></span></dt><dt><span class="sect2"><a href="xfunc-c.html#XFUNC-C-POLYMORPHIC">38.10.9. Arguments polymorphes et types renvoyés</a></span></dt><dt><span class="sect2"><a href="xfunc-c.html#XFUNC-SHARED-ADDIN">38.10.10. Mémoire partagée et LWLocks</a></span></dt><dt><span class="sect2"><a href="xfunc-c.html#EXTEND-CPP">38.10.11. Coder des extensions en C++</a></span></dt></dl></div><a id="id-1.8.3.13.2" class="indexterm"></a><p>
      Les fonctions définies par l'utilisateur peuvent être écrites en C (ou dans
      un langage pouvant être rendu compatible avec C, comme le C++). Ces fonctions
      sont compilées en objets dynamiques chargeables (encore appelés
@@ -16,7 +23,11 @@
      d'appel est indiqué en ajoutant un appel à la macro
      <code class="literal">PG_FUNCTION_INFO_V1()</code> pour la fonction, comme illustré
      ci-dessous.
-    </p><div class="sect2" id="XFUNC-C-DYNLOAD"><div class="titlepage"><div><div><h3 class="title">38.10.1. Chargement dynamique <a href="#XFUNC-C-DYNLOAD" class="id_link">#</a></h3></div></div></div><a id="id-1.8.3.13.5.2" class="indexterm"></a><p>
+    </p></div>
+
+### 38\.10\.1\. Chargement dynamique { id="XFUNC-C-DYNLOAD" }
+
+<div class="pgContent"><a id="id-1.8.3.13.5.2" class="indexterm"></a><p>
       La première fois qu'une fonction définie par l'utilisateur dans un fichier
       objet particulier chargeable est appelée dans une session, le chargeur
       dynamique charge ce fichier objet en mémoire de telle sorte que la fonction
@@ -102,7 +113,11 @@
       après le chargement du fichier. La fonction ne reçoit aucun paramètre et
       doit renvoyer void.  Il n'existe actuellement aucun moyen de décharger un
       fichier chargé dynamiquement.
-     </p></div><div class="sect2" id="XFUNC-C-BASETYPE"><div class="titlepage"><div><div><h3 class="title">38.10.2. Types de base dans les fonctions en langage C <a href="#XFUNC-C-BASETYPE" class="id_link">#</a></h3></div></div></div><a id="id-1.8.3.13.6.2" class="indexterm"></a><p>
+     </p></div>
+
+### 38\.10\.2\. Types de base dans les fonctions en langage C { id="XFUNC-C-BASETYPE" }
+
+<div class="pgContent"><a id="id-1.8.3.13.6.2" class="indexterm"></a><p>
       Pour savoir comment écrire des fonctions en langage C, vous devez savoir
       comment <span class="productname">PostgreSQL</span> représente en interne les
       types de données de base et comment elles peuvent être passés vers et
@@ -246,7 +261,11 @@ memcpy(destination-&gt;data, buffer, 40);
      Maintenant que nous avons passé en revue toutes les structures possibles
      pour les types de base, nous pouvons donner quelques exemples de vraies
      fonctions.
- </p></div><div class="sect2" id="XFUNC-C-V1-CALL-CONV"><div class="titlepage"><div><div><h3 class="title">38.10.3. Conventions d'appel de la version 1 <a href="#XFUNC-C-V1-CALL-CONV" class="id_link">#</a></h3></div></div></div><p>
+ </p></div>
+
+### 38\.10\.3\. Conventions d'appel de la version 1 { id="XFUNC-C-V1-CALL-CONV" }
+
+<div class="pgContent"><p>
       La convention d'appel version-1 repose sur des macros pour supprimer la
       plus grande partie de la complexité du passage d'arguments et de résultats.
       La déclaration C d'une fonction en version-1 est toujours :
@@ -467,7 +486,11 @@ CREATE FUNCTION concat_text(text, text) RETURNS text
       l'implémentation de fonctions triggers (<a class="xref" href="triggers.html" title="Chapitre 39. Triggers (triggers)">Chapitre 39</a>) et d'opérateurs d'appel de langage procédural (<a class="xref" href="plhandler.html" title="Chapitre 58. Écrire un gestionnaire de langage procédural">Chapitre 58</a>). Pour plus de détails, voir
       <code class="filename">src/backend/utils/fmgr/README</code> dans les fichiers
       sources de la distribution.
-     </p></div><div class="sect2" id="XFUNC-C-CODE"><div class="titlepage"><div><div><h3 class="title">38.10.4. Écriture du code <a href="#XFUNC-C-CODE" class="id_link">#</a></h3></div></div></div><p>
+     </p></div>
+
+### 38\.10\.4\. Écriture du code { id="XFUNC-C-CODE" }
+
+<div class="pgContent"><p>
       Avant de nous intéresser à des sujets plus avancés, nous devons discuter de
       quelques règles de codage des fonctions en langage C de
       <span class="productname">PostgreSQL</span>.  Bien qu'il soit possible de charger
@@ -537,7 +560,11 @@ CREATE FUNCTION concat_text(text, text) RETURNS text
          serveur <span class="productname">PostgreSQL</span>. Vous aurez à renommer vos
          fonctions ou variables si vous recevez un message d'erreur à cet effet.
         </p></li></ul></div><p>
-     </p></div><div class="sect2" id="DFUNC"><div class="titlepage"><div><div><h3 class="title">38.10.5. Compiler et lier des fonctions chargées dynamiquement <a href="#DFUNC" class="id_link">#</a></h3></div></div></div><p>
+     </p></div>
+
+### 38\.10\.5\. Compiler et lier des fonctions chargées dynamiquement { id="DFUNC" }
+
+<div class="pgContent"><p>
   Avant de pouvoir être utilisées dans <span class="productname">PostgreSQL</span>,
   les fonctions d'extension écrites en C doivent être compilées et liées
   d'une certaine façon, ceci afin de produire un fichier
@@ -663,7 +690,11 @@ gcc -G -o foo.so foo.o
  </p><p>
   La <a class="xref" href="xfunc-c.html#XFUNC-C-DYNLOAD" title="38.10.1. Chargement dynamique">Section 38.10.1</a> indique l'endroit où
   le serveur s'attend à trouver les fichiers de bibliothèques partagées.
- </p></div><div class="sect2" id="XFUNC-C-COMPOSITE-TYPE-ARGS"><div class="titlepage"><div><div><h3 class="title">38.10.6. Arguments de type composite <a href="#XFUNC-C-COMPOSITE-TYPE-ARGS" class="id_link">#</a></h3></div></div></div><p>
+ </p></div>
+
+### 38\.10\.6\. Arguments de type composite { id="XFUNC-C-COMPOSITE-TYPE-ARGS" }
+
+<div class="pgContent"><p>
       Les types composites n'ont pas une organisation fixe comme les structures
       en C. Des instances d'un type composite peuvent contenir des champs NULL.
       De plus, les types composites faisant partie d'une hiérarchie d'héritage
@@ -733,7 +764,11 @@ c_surpaye(PG_FUNCTION_ARGS)
 
       Notez que nous avons utilisé <code class="literal">STRICT</code> pour que nous n'ayons pas à
       vérifier si les arguments en entrée sont NULL.
-     </p></div><div class="sect2" id="XFUNC-C-RETURNING-ROWS"><div class="titlepage"><div><div><h3 class="title">38.10.7. Renvoi de lignes (types composites) <a href="#XFUNC-C-RETURNING-ROWS" class="id_link">#</a></h3></div></div></div><p>
+     </p></div>
+
+### 38\.10\.7\. Renvoi de lignes (types composites) { id="XFUNC-C-RETURNING-ROWS" }
+
+<div class="pgContent"><p>
       Pour renvoyer une ligne ou une valeur de type composite à partir d'une
       fonction en langage C, vous pouvez utiliser une API spéciale qui fournit
       les macros et les fonctions dissimulant en grande partie la complexité
@@ -852,7 +887,11 @@ c_surpaye(PG_FUNCTION_ARGS)
       la valeur courante dans une fonction renvoyant un ensemble.
      </p><p>
       Un exemple figure dans la section suivante.
-     </p></div><div class="sect2" id="XFUNC-C-RETURN-SET"><div class="titlepage"><div><div><h3 class="title">38.10.8. Renvoi d'ensembles <a href="#XFUNC-C-RETURN-SET" class="id_link">#</a></h3></div></div></div><p>
+     </p></div>
+
+### 38\.10\.8\. Renvoi d'ensembles { id="XFUNC-C-RETURN-SET" }
+
+<div class="pgContent"><p>
       Les fonctions en langage C ont deux options pour renvoyer des ensembles
       (plusieurs lignes). Dans la première méthode, appelée mode
       <em class="firstterm">ValuePerCall</em>,  une fonction renvoyant un ensemble
@@ -1168,7 +1207,11 @@ CREATE OR REPLACE FUNCTION retcomposite(integer, integer)
       </pre><p>
       Notez que dans cette méthode le type en sortie de la fonction est du type
       <code class="structname">record</code> anonyme.
-     </p></div><div class="sect2" id="XFUNC-C-POLYMORPHIC"><div class="titlepage"><div><div><h3 class="title">38.10.9. Arguments polymorphes et types renvoyés <a href="#XFUNC-C-POLYMORPHIC" class="id_link">#</a></h3></div></div></div><p>
+     </p></div>
+
+### 38\.10\.9\. Arguments polymorphes et types renvoyés { id="XFUNC-C-POLYMORPHIC" }
+
+<div class="pgContent"><p>
       Les fonctions en langage C peuvent être déclarées pour accepter et renvoyer
       les types <span class="quote">« <span class="quote">polymorphes</span> »</span> décrits dans <a class="xref" href="extend-type-system.html#EXTEND-TYPES-POLYMORPHIC" title="38.2.5. Types et fonctions polymorphes">Section 38.2.5</a>. Si les types des
       arguments ou du renvoi de la fonction sont définis comme polymorphes,
@@ -1274,7 +1317,11 @@ make_array(PG_FUNCTION_ARGS)
       implémenter ce comportement si nécessaire, après avoir utilisé
       <code class="function">get_fn_expr_variadic</code> pour savoir si les arguments
       actuels ont été marqués avec <code class="literal">VARIADIC</code>.
-     </p></div><div class="sect2" id="XFUNC-SHARED-ADDIN"><div class="titlepage"><div><div><h3 class="title">38.10.10. Mémoire partagée et LWLocks <a href="#XFUNC-SHARED-ADDIN" class="id_link">#</a></h3></div></div></div><p>
+     </p></div>
+
+### 38\.10\.10\. Mémoire partagée et LWLocks { id="XFUNC-SHARED-ADDIN" }
+
+<div class="pgContent"><p>
       Les modules peuvent réserver des LWLocks et allouer de la mémoire partagée
       au lancement du serveur. La bibliothèque partagée du module doit être
       préchargée en l'ajoutant <a class="xref" href="runtime-config-client.html#GUC-SHARED-PRELOAD-LIBRARIES">shared_preload_libraries</a><a id="id-1.8.3.13.14.2.2" class="indexterm"></a>.
@@ -1322,7 +1369,11 @@ void RequestNamedLWLockTranche(const char *tranche_name, int num_lwlocks)
                 LWLockRelease(AddinShmemInitLock);
         }
       </pre><p>
-     </p></div><div class="sect2" id="EXTEND-CPP"><div class="titlepage"><div><div><h3 class="title">38.10.11. Coder des extensions en C++ <a href="#EXTEND-CPP" class="id_link">#</a></h3></div></div></div><a id="id-1.8.3.13.15.2" class="indexterm"></a><p>
+     </p></div>
+
+### 38\.10\.11\. Coder des extensions en C\+\+ { id="EXTEND-CPP" }
+
+<div class="pgContent"><a id="id-1.8.3.13.15.2" class="indexterm"></a><p>
       Bien que le moteur <span class="productname">PostgreSQL</span> soit écrit en
       C, il est possible de coder des extensions en C++ si les lignes de conduite suivantes sont
       respectées :
@@ -1366,4 +1417,4 @@ void RequestNamedLWLockTranche(const char *tranche_name, int num_lwlocks)
       <code class="literal">extern C</code> qui fourniront l'interface avec le serveur, et devront éviter
       toute fuite de mécanismes propres au C++ (exceptions, allocation/libération de mémoire
       et objets non-POD dans la pile).
-     </p></div></div></div></body></html>
+     </p></div>

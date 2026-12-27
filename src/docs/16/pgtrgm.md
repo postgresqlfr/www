@@ -1,8 +1,14 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>F.35. pg_trgm -- support de la similarité de texte en utilisant la correspondance de trigrammes</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="pgsurgery.html" title="F.34. pg_surgery -- réaliser des opérations bas niveau sur les données des relations" /><link rel="next" href="pgvisibility.html" title="F.36. pg_visibility -- informations et outils sur la carte de visibilité" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">pg_trgm  -- 
-  support de la similarité de texte en utilisant la correspondance de trigrammes</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="pgsurgery.html" title="F.34. pg_surgery  --  réaliser des opérations bas niveau sur les données&#10;  des relations">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="pgvisibility.html" title="F.36. pg_visibility  --  informations et outils sur la carte de visibilité">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.34. pg_surgery  --  réaliser des opérations bas niveau sur les données
-  des relations </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.36. pg_visibility  --  informations et outils sur la carte de visibilité</td></tr></table></div><div class="sect1" id="PGTRGM"><div class="titlepage"><div><div><h2 class="title" style="clear: both">F.35. pg_trgm  -- 
-  support de la similarité de texte en utilisant la correspondance de trigrammes <a href="#PGTRGM" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="pgtrgm.html#PGTRGM-CONCEPTS">F.35.1. Concepts du trigramme (ou trigraphe)</a></span></dt><dt><span class="sect2"><a href="pgtrgm.html#PGTRGM-FUNCS-OPS">F.35.2. Fonctions et opérateurs</a></span></dt><dt><span class="sect2"><a href="pgtrgm.html#PGTRGM-GUC">F.35.3. Paramètres GUC</a></span></dt><dt><span class="sect2"><a href="pgtrgm.html#PGTRGM-INDEX">F.35.4. Support des index</a></span></dt><dt><span class="sect2"><a href="pgtrgm.html#PGTRGM-TEXT-SEARCH">F.35.5. Intégration à la recherche plein texte</a></span></dt><dt><span class="sect2"><a href="pgtrgm.html#PGTRGM-REFERENCES">F.35.6. Références</a></span></dt><dt><span class="sect2"><a href="pgtrgm.html#PGTRGM-AUTHORS">F.35.7. Auteurs</a></span></dt></dl></div><a id="id-1.11.7.46.2" class="indexterm"></a><p>
+---
+title: "F.35. pg_trgm -- support de la similarité de texte en utilisant la correspondance de trigrammes"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">pg_trgm  -- 
+  support de la similarité de texte en utilisant la correspondance de trigrammes</span><div class="supported-versions">Supported Versions: <a href="../18/pgtrgm.html">18</a> / <a href="../17/pgtrgm.html">17</a> / <strong>16</strong> / <a href="../15/pgtrgm.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="pgsurgery.html" title="F.34. pg_surgery  --  réaliser des opérations bas niveau sur les données&#10;  des relations">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="pgvisibility.html" title="F.36. pg_visibility  --  informations et outils sur la carte de visibilité">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.34. pg_surgery  --  réaliser des opérations bas niveau sur les données
+  des relations </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.36. pg_visibility  --  informations et outils sur la carte de visibilité</td></tr></table></div></div>
+
+## F\.35\. pg\_trgm \-\- support de la similarité de texte en utilisant la correspondance de trigrammes { id="PGTRGM" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="pgtrgm.html#PGTRGM-CONCEPTS">F.35.1. Concepts du trigramme (ou trigraphe)</a></span></dt><dt><span class="sect2"><a href="pgtrgm.html#PGTRGM-FUNCS-OPS">F.35.2. Fonctions et opérateurs</a></span></dt><dt><span class="sect2"><a href="pgtrgm.html#PGTRGM-GUC">F.35.3. Paramètres GUC</a></span></dt><dt><span class="sect2"><a href="pgtrgm.html#PGTRGM-INDEX">F.35.4. Support des index</a></span></dt><dt><span class="sect2"><a href="pgtrgm.html#PGTRGM-TEXT-SEARCH">F.35.5. Intégration à la recherche plein texte</a></span></dt><dt><span class="sect2"><a href="pgtrgm.html#PGTRGM-REFERENCES">F.35.6. Références</a></span></dt><dt><span class="sect2"><a href="pgtrgm.html#PGTRGM-AUTHORS">F.35.7. Auteurs</a></span></dt></dl></div><a id="id-1.11.7.46.2" class="indexterm"></a><p>
   Le module <code class="filename">pg_trgm</code> fournit des fonctions et
   opérateurs qui permettent de déterminer des similarités de textes
   alphanumériques en fonction de correspondances de trigrammes. Il
@@ -13,7 +19,11 @@
   peut être installé par des utilisateurs simples (sans attribut
   <code class="literal">SUPERUSER</code>) possédant l'attribut <code class="literal">CREATE</code>
   sur la base de données courante.
- </p><div class="sect2" id="PGTRGM-CONCEPTS"><div class="titlepage"><div><div><h3 class="title">F.35.1. Concepts du trigramme (ou trigraphe) <a href="#PGTRGM-CONCEPTS" class="id_link">#</a></h3></div></div></div><p>
+ </p></div>
+
+### F\.35\.1\. Concepts du trigramme (ou trigraphe) { id="PGTRGM-CONCEPTS" }
+
+<div class="pgContent"><p>
    Un trigramme est un groupe de trois caractères consécutifs pris dans une
    chaîne. Nous pouvons mesurer la similarité de deux chaînes en comptant le
    nombre de trigrammes qu'elles partagent. Cette idée simple est
@@ -42,7 +52,11 @@
     <span class="quote">« <span class="quote"><code class="literal">bar</code></span> »</span> et
     <span class="quote">« <span class="quote"><code class="literal">ar </code></span> »</span>.
 
-   </p></div></div><div class="sect2" id="PGTRGM-FUNCS-OPS"><div class="titlepage"><div><div><h3 class="title">F.35.2. Fonctions et opérateurs <a href="#PGTRGM-FUNCS-OPS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div></div>
+
+### F\.35\.2\. Fonctions et opérateurs { id="PGTRGM-FUNCS-OPS" }
+
+<div class="pgContent"><p>
    Les fonctions fournies par le module <code class="filename">pg_trgm</code>
    sont affichées dans <a class="xref" href="pgtrgm.html#PGTRGM-FUNC-TABLE" title="Tableau F.26. Fonctions de pg_trgm">Tableau F.26</a> alors que
    les opérateurs sont indiqués dans <a class="xref" href="pgtrgm.html#PGTRGM-OP-TABLE" title="Tableau F.27. Opérateurs de pg_trgm">Tableau F.27</a>.
@@ -240,7 +254,11 @@
        </p>
        <p>
         Inverse de l'opérateur <code class="literal">&lt;&lt;&lt;-&gt;</code>.
-       </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="PGTRGM-GUC"><div class="titlepage"><div><div><h3 class="title">F.35.3. Paramètres GUC <a href="#PGTRGM-GUC" class="id_link">#</a></h3></div></div></div><div class="variablelist"><dl class="variablelist"><dt id="GUC-PGTRGM-SIMILARITY-THRESHOLD"><span class="term">
+       </p></td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### F\.35\.3\. Paramètres GUC { id="PGTRGM-GUC" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt id="GUC-PGTRGM-SIMILARITY-THRESHOLD"><span class="term">
      <code class="varname">pg_trgm.similarity_threshold</code> (<code class="type">real</code>)
      <a id="id-1.11.7.46.7.2.1.1.3" class="indexterm"></a>
     </span> <a href="#GUC-PGTRGM-SIMILARITY-THRESHOLD" class="id_link">#</a></dt><dd><p>
@@ -261,7 +279,11 @@
       Configure la limite de similarité de mot stricte utilisée par les opérateurs
       <code class="literal">&lt;&lt;%</code> et <code class="literal">%&gt;&gt;</code>. La limite doit être
       comprise entre 0 et 1 (la valeur par défaut est 0,5).
-     </p></dd></dl></div></div><div class="sect2" id="PGTRGM-INDEX"><div class="titlepage"><div><div><h3 class="title">F.35.4. Support des index <a href="#PGTRGM-INDEX" class="id_link">#</a></h3></div></div></div><p>
+     </p></dd></dl></div></div>
+
+### F\.35\.4\. Support des index { id="PGTRGM-INDEX" }
+
+<div class="pgContent"><p>
    Le module <code class="filename">pg_trgm</code> fournit des classes d'opérateurs
    pour les index GiST et GIN qui vous permettent de créer un index sur une
    colonne de type text dans le but d'accélérer les recherches de similarité.
@@ -396,7 +418,11 @@ SELECT * FROM test_trgm WHERE t ~ '(foo|bar)';
   </p><p>
    Le choix d'un indexage GiST ou GIN dépend de leurs caractéristiques
    de performance relatives, qui sont discutées ailleurs.
-  </p></div><div class="sect2" id="PGTRGM-TEXT-SEARCH"><div class="titlepage"><div><div><h3 class="title">F.35.5. Intégration à la recherche plein texte <a href="#PGTRGM-TEXT-SEARCH" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### F\.35\.5\. Intégration à la recherche plein texte { id="PGTRGM-TEXT-SEARCH" }
+
+<div class="pgContent"><p>
    La correspondance de trigrammes est un outil très utile lorsqu'il est
    utilisé en conjonction avec un index plein texte. En particulier, il peut
    aider à la reconnaissance des mots mal orthographiés,
@@ -432,13 +458,21 @@ CREATE INDEX words_idx ON words USING GIN(word gin_trgm_ops);
     afin qu'elle reste raisonnablement à jour avec la collection des
     documents. Il n'est pas nécessaire, généralement, qu'elle soit
     en permanence totalement à jour.
-   </p></div></div><div class="sect2" id="PGTRGM-REFERENCES"><div class="titlepage"><div><div><h3 class="title">F.35.6. Références <a href="#PGTRGM-REFERENCES" class="id_link">#</a></h3></div></div></div><p>
+   </p></div></div>
+
+### F\.35\.6\. Références { id="PGTRGM-REFERENCES" }
+
+<div class="pgContent"><p>
    <a class="ulink" href="http://www.sai.msu.su/~megera/postgres/gist/" target="_top">Site de
     développement de GiST</a>
   </p><p>
    <a class="ulink" href="http://www.sai.msu.su/~megera/postgres/gist/tsearch/V2/" target="_top">Site de
     développement de TSearch2</a>
-  </p></div><div class="sect2" id="PGTRGM-AUTHORS"><div class="titlepage"><div><div><h3 class="title">F.35.7. Auteurs <a href="#PGTRGM-AUTHORS" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### F\.35\.7\. Auteurs { id="PGTRGM-AUTHORS" }
+
+<div class="pgContent"><p>
    Oleg Bartunov <code class="email">&lt;<a class="email" href="mailto:oleg@sai.msu.su">oleg@sai.msu.su</a>&gt;</code>, Moscou, Université de Moscou,
    Russie
   </p><p>
@@ -450,4 +484,4 @@ CREATE INDEX words_idx ON words USING GIN(word gin_trgm_ops);
    Documentation : Christopher Kings-Lynne
   </p><p>
    Ce module est sponsorisé par Delta-Soft Ltd., Moscou, Russie.
-  </p></div></div></div></body></html>
+  </p></div>

@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>38.4. Procédures utilisateur</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="xfunc.html" title="38.3. Fonctions utilisateur" /><link rel="next" href="xfunc-sql.html" title="38.5. Fonctions en langage de requêtes (SQL)" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="extend.html">Étendre <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Procédures utilisateur</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="xfunc.html" title="38.3. Fonctions utilisateur">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="extend.html" title="Chapitre 38. Étendre SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="xfunc-sql.html" title="38.5. Fonctions en langage de requêtes (SQL)">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">38.3. Fonctions utilisateur </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 38.5. Fonctions en langage de requêtes (<acronym class="acronym">SQL</acronym>)</td></tr></table></div><div class="sect1" id="XPROC"><div class="titlepage"><div><div><h2 class="title" style="clear: both">38.4. Procédures utilisateur <a href="#XPROC" class="id_link">#</a></h2></div></div></div><a id="id-1.8.3.7.2" class="indexterm"></a><p>
+---
+title: "38.4. Procédures utilisateur"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="extend.html">Étendre <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Procédures utilisateur</span><div class="supported-versions">Supported Versions: <a href="../18/xproc.html">18</a> / <a href="../17/xproc.html">17</a> / <strong>16</strong> / <a href="../15/xproc.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="xfunc.html" title="38.3. Fonctions utilisateur">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="extend.html" title="Chapitre 38. Étendre SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="xfunc-sql.html" title="38.5. Fonctions en langage de requêtes (SQL)">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">38.3. Fonctions utilisateur </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 38.5. Fonctions en langage de requêtes (<acronym class="acronym">SQL</acronym>)</td></tr></table></div></div>
+
+## 38\.4\. Procédures utilisateur { id="XPROC" }
+
+<div class="pgContent"><a id="id-1.8.3.7.2" class="indexterm"></a><p>
   Les différences clés sont :
 
   </p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
@@ -39,4 +46,4 @@
   ou des procédures sans avoir besoin de savoir de quel type il s'agit.
   Veuillez noter, toutefois, qu'il n'y a pas de commande
   <code class="literal">CREATE ROUTINE</code>.
- </p></div></div></body></html>
+ </p></div>

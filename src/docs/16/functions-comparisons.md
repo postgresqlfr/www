@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>9.24. Comparaisons de ligne et de tableau</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="functions-subquery.html" title="9.23. Expressions de sous-requêtes" /><link rel="next" href="functions-srf.html" title="9.25. Fonctions renvoyant des ensembles" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="functions.html">Fonctions et opérateurs</a></span> » <span class="breadcrumb-node">Comparaisons de ligne et de tableau</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="functions-subquery.html" title="9.23. Expressions de sous-requêtes">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="functions.html" title="Chapitre 9. Fonctions et opérateurs">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="functions-srf.html" title="9.25. Fonctions renvoyant des ensembles">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">9.23. Expressions de sous-requêtes </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 9.25. Fonctions renvoyant des ensembles</td></tr></table></div><div class="sect1" id="FUNCTIONS-COMPARISONS"><div class="titlepage"><div><div><h2 class="title" style="clear: both">9.24. Comparaisons de ligne et de tableau <a href="#FUNCTIONS-COMPARISONS" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="functions-comparisons.html#FUNCTIONS-COMPARISONS-IN-SCALAR">9.24.1. <code class="literal">IN</code></a></span></dt><dt><span class="sect2"><a href="functions-comparisons.html#FUNCTIONS-COMPARISONS-NOT-IN">9.24.2. <code class="literal">NOT IN</code></a></span></dt><dt><span class="sect2"><a href="functions-comparisons.html#FUNCTIONS-COMPARISONS-ANY-SOME">9.24.3. <code class="literal">ANY</code>/<code class="literal">SOME</code> (array)</a></span></dt><dt><span class="sect2"><a href="functions-comparisons.html#FUNCTIONS-COMPARISONS-ALL">9.24.4. <code class="literal">ALL</code> (array)</a></span></dt><dt><span class="sect2"><a href="functions-comparisons.html#ROW-WISE-COMPARISON">9.24.5. Comparaison de constructeur de lignes</a></span></dt><dt><span class="sect2"><a href="functions-comparisons.html#COMPOSITE-TYPE-COMPARISON">9.24.6. Comparaison de type composite</a></span></dt></dl></div><a id="id-1.5.8.30.2" class="indexterm"></a><a id="id-1.5.8.30.3" class="indexterm"></a><a id="id-1.5.8.30.4" class="indexterm"></a><a id="id-1.5.8.30.5" class="indexterm"></a><a id="id-1.5.8.30.6" class="indexterm"></a><a id="id-1.5.8.30.7" class="indexterm"></a><a id="id-1.5.8.30.8" class="indexterm"></a><a id="id-1.5.8.30.9" class="indexterm"></a><a id="id-1.5.8.30.10" class="indexterm"></a><a id="id-1.5.8.30.11" class="indexterm"></a><a id="id-1.5.8.30.12" class="indexterm"></a><p>
+---
+title: "9.24. Comparaisons de ligne et de tableau"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="functions.html">Fonctions et opérateurs</a></span> » <span class="breadcrumb-node">Comparaisons de ligne et de tableau</span><div class="supported-versions">Supported Versions: <a href="../18/functions-comparisons.html">18</a> / <a href="../17/functions-comparisons.html">17</a> / <strong>16</strong> / <a href="../15/functions-comparisons.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="functions-subquery.html" title="9.23. Expressions de sous-requêtes">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="functions.html" title="Chapitre 9. Fonctions et opérateurs">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="functions-srf.html" title="9.25. Fonctions renvoyant des ensembles">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">9.23. Expressions de sous-requêtes </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 9.25. Fonctions renvoyant des ensembles</td></tr></table></div></div>
+
+## 9\.24\. Comparaisons de ligne et de tableau { id="FUNCTIONS-COMPARISONS" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="functions-comparisons.html#FUNCTIONS-COMPARISONS-IN-SCALAR">9.24.1. <code class="literal">IN</code></a></span></dt><dt><span class="sect2"><a href="functions-comparisons.html#FUNCTIONS-COMPARISONS-NOT-IN">9.24.2. <code class="literal">NOT IN</code></a></span></dt><dt><span class="sect2"><a href="functions-comparisons.html#FUNCTIONS-COMPARISONS-ANY-SOME">9.24.3. <code class="literal">ANY</code>/<code class="literal">SOME</code> (array)</a></span></dt><dt><span class="sect2"><a href="functions-comparisons.html#FUNCTIONS-COMPARISONS-ALL">9.24.4. <code class="literal">ALL</code> (array)</a></span></dt><dt><span class="sect2"><a href="functions-comparisons.html#ROW-WISE-COMPARISON">9.24.5. Comparaison de constructeur de lignes</a></span></dt><dt><span class="sect2"><a href="functions-comparisons.html#COMPOSITE-TYPE-COMPARISON">9.24.6. Comparaison de type composite</a></span></dt></dl></div><a id="id-1.5.8.30.2" class="indexterm"></a><a id="id-1.5.8.30.3" class="indexterm"></a><a id="id-1.5.8.30.4" class="indexterm"></a><a id="id-1.5.8.30.5" class="indexterm"></a><a id="id-1.5.8.30.6" class="indexterm"></a><a id="id-1.5.8.30.7" class="indexterm"></a><a id="id-1.5.8.30.8" class="indexterm"></a><a id="id-1.5.8.30.9" class="indexterm"></a><a id="id-1.5.8.30.10" class="indexterm"></a><a id="id-1.5.8.30.11" class="indexterm"></a><a id="id-1.5.8.30.12" class="indexterm"></a><p>
 Cette section décrit plusieurs constructions spécialisées pour réaliser
 plusieurs comparaisons entre des groupes de valeurs. Ces formes sont
 syntaxiquement en relation avec les formes de sous-requêtes de la section
@@ -8,7 +15,11 @@ impliquent des sous-expressions de tableau sont des extensions
 <span class="productname">PostgreSQL</span> ; le reste est compatible avec
 la norme <acronym class="acronym">SQL</acronym>. Toutes les formes d'expression documentées
 dans cette section renvoient des résultats booléens (true/false).
-</p><div class="sect2" id="FUNCTIONS-COMPARISONS-IN-SCALAR"><div class="titlepage"><div><div><h3 class="title">9.24.1. <code class="literal">IN</code> <a href="#FUNCTIONS-COMPARISONS-IN-SCALAR" class="id_link">#</a></h3></div></div></div><pre class="synopsis">
+</p></div>
+
+### 9\.24\.1\. <code class="literal">IN</code> { id="FUNCTIONS-COMPARISONS-IN-SCALAR" }
+
+<div class="pgContent"><pre class="synopsis">
 <em class="replaceable"><code>expression</code></em> IN (<em class="replaceable"><code>value</code></em> [<span class="optional">, ...</span>])
 </pre><p>
  Le côté droit est une liste entre parenthèses d'expressions. Le
@@ -29,7 +40,11 @@ OR
  renvoie NULL, le résultat de la construction <code class="token">IN</code> sera NULL,
  et non pas false. Ceci est en accord avec les règles SQL habituelles pour
  les combinaisons booléennes de valeurs NULL.
-</p></div><div class="sect2" id="FUNCTIONS-COMPARISONS-NOT-IN"><div class="titlepage"><div><div><h3 class="title">9.24.2. <code class="literal">NOT IN</code> <a href="#FUNCTIONS-COMPARISONS-NOT-IN" class="id_link">#</a></h3></div></div></div><pre class="synopsis">
+</p></div>
+
+### 9\.24\.2\. <code class="literal">NOT IN</code> { id="FUNCTIONS-COMPARISONS-NOT-IN" }
+
+<div class="pgContent"><pre class="synopsis">
 <em class="replaceable"><code>expression</code></em> NOT IN (<em class="replaceable"><code>value</code></em> [<span class="optional">, ...</span>])
 </pre><p>
  Le côté droit est une liste entre parenthèses d'expressions. Le
@@ -57,7 +72,11 @@ AND
   plus souvent de tromper le novice lorsqu'il travaille avec <code class="token">NOT
    IN</code> que quand il travaille avec <code class="token">IN</code>. Il est préférable
   d'exprimer votre condition de façon positive si possible.
- </p></div></div><div class="sect2" id="FUNCTIONS-COMPARISONS-ANY-SOME"><div class="titlepage"><div><div><h3 class="title">9.24.3. <code class="literal">ANY</code>/<code class="literal">SOME</code> (array) <a href="#FUNCTIONS-COMPARISONS-ANY-SOME" class="id_link">#</a></h3></div></div></div><pre class="synopsis">
+ </p></div></div>
+
+### 9\.24\.3\. <code class="literal">ANY</code>/<code class="literal">SOME</code> (array) { id="FUNCTIONS-COMPARISONS-ANY-SOME" }
+
+<div class="pgContent"><pre class="synopsis">
 <em class="replaceable"><code>expression</code></em> <em class="replaceable"><code>operator</code></em> ANY (<em class="replaceable"><code>array expression</code></em>)
 <em class="replaceable"><code>expression</code></em> <em class="replaceable"><code>operator</code></em> SOME (<em class="replaceable"><code>array expression</code></em>)
 </pre><p>
@@ -81,7 +100,11 @@ AND
  règles SQL habituelles pour la combinaison booléenne de valeurs NULL.
 </p><p>
  <code class="token">SOME</code> est un synonyme pour <code class="token">ANY</code>.
-</p></div><div class="sect2" id="FUNCTIONS-COMPARISONS-ALL"><div class="titlepage"><div><div><h3 class="title">9.24.4. <code class="literal">ALL</code> (array) <a href="#FUNCTIONS-COMPARISONS-ALL" class="id_link">#</a></h3></div></div></div><pre class="synopsis">
+</p></div>
+
+### 9\.24\.4\. <code class="literal">ALL</code> (array) { id="FUNCTIONS-COMPARISONS-ALL" }
+
+<div class="pgContent"><pre class="synopsis">
 <em class="replaceable"><code>expression</code></em> <em class="replaceable"><code>operator</code></em> ALL (<em class="replaceable"><code>array expression</code></em>)
 </pre><p>
  Le côté droit est une expression entre parenthèses, qui doit renvoyer une
@@ -102,7 +125,11 @@ AND
  de <code class="token">ALL</code> sera NULL, et non pas true (encore une fois, en
  supposant un opérateur de comparaison strict). Ceci est en accord avec les
  règles SQL habituelles pour la combinaison booléenne de valeurs NULL.
-</p></div><div class="sect2" id="ROW-WISE-COMPARISON"><div class="titlepage"><div><div><h3 class="title">9.24.5. Comparaison de constructeur de lignes <a href="#ROW-WISE-COMPARISON" class="id_link">#</a></h3></div></div></div><pre class="synopsis">
+</p></div>
+
+### 9\.24\.5\. Comparaison de constructeur de lignes { id="ROW-WISE-COMPARISON" }
+
+<div class="pgContent"><pre class="synopsis">
 <em class="replaceable"><code>row_constructor</code></em> <em class="replaceable"><code>operator</code></em> <em class="replaceable"><code>row_constructor</code></em>
 </pre><p>
  Chaque côté est un constructeur de lignes, comme décrit dans <a class="xref" href="sql-expressions.html#SQL-SYNTAX-ROW-CONSTRUCTORS" title="4.2.13. Constructeurs de lignes">Section 4.2.13</a>. Les deux constructeurs de lignes
@@ -153,7 +180,11 @@ AND
  valeur non NULL, et deux valeurs NULL sont considérés égales (non
  distinctes). De ce fait, le résultat sera toujours soit true soit false,
  mais jamais NULL.
-</p></div><div class="sect2" id="COMPOSITE-TYPE-COMPARISON"><div class="titlepage"><div><div><h3 class="title">9.24.6. Comparaison de type composite <a href="#COMPOSITE-TYPE-COMPARISON" class="id_link">#</a></h3></div></div></div><pre class="synopsis">
+</p></div>
+
+### 9\.24\.6\. Comparaison de type composite { id="COMPOSITE-TYPE-COMPARISON" }
+
+<div class="pgContent"><pre class="synopsis">
 <em class="replaceable"><code>record</code></em> <em class="replaceable"><code>operator</code></em> <em class="replaceable"><code>record</code></em>
 </pre><p>
  La spécification SQL requiert que la comparaison de lignes renvoie NULL si
@@ -200,4 +231,4 @@ AND
  matérialisées et peuvent se révéler utile pour d'autres buts spécialisés
  tels que la réplication et la déduplication de B-Tree (voir <a class="xref" href="btree-implementation.html#BTREE-DEDUPLICATION" title="67.4.3. Dédoublement">Section 67.4.3</a>). Ils n'ont pas pour but d'être utilisés
  dans l'écriture de requêtes.
-</p></div></div></div></body></html>
+</p></div>

@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>7.2. Expressions de table</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="queries-overview.html" title="7.1. Aperçu" /><link rel="next" href="queries-select-lists.html" title="7.3. Listes de sélection" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="queries.html">Requêtes</a></span> » <span class="breadcrumb-node">Expressions de table</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="queries-overview.html" title="7.1. Aperçu">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="queries.html" title="Chapitre 7. Requêtes">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="queries-select-lists.html" title="7.3. Listes de sélection">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">7.1. Aperçu </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 7.3. Listes de sélection</td></tr></table></div><div class="sect1" id="QUERIES-TABLE-EXPRESSIONS"><div class="titlepage"><div><div><h2 class="title" style="clear: both">7.2. Expressions de table <a href="#QUERIES-TABLE-EXPRESSIONS" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="queries-table-expressions.html#QUERIES-FROM">7.2.1. Clause <code class="literal">FROM</code></a></span></dt><dt><span class="sect2"><a href="queries-table-expressions.html#QUERIES-WHERE">7.2.2. Clause <code class="literal">WHERE</code></a></span></dt><dt><span class="sect2"><a href="queries-table-expressions.html#QUERIES-GROUP">7.2.3. Clauses <code class="literal">GROUP BY</code> et
+---
+title: "7.2. Expressions de table"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="queries.html">Requêtes</a></span> » <span class="breadcrumb-node">Expressions de table</span><div class="supported-versions">Supported Versions: <a href="../18/queries-table-expressions.html">18</a> / <a href="../17/queries-table-expressions.html">17</a> / <strong>16</strong> / <a href="../15/queries-table-expressions.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="queries-overview.html" title="7.1. Aperçu">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="queries.html" title="Chapitre 7. Requêtes">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="queries-select-lists.html" title="7.3. Listes de sélection">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">7.1. Aperçu </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 7.3. Listes de sélection</td></tr></table></div></div>
+
+## 7\.2\. Expressions de table { id="QUERIES-TABLE-EXPRESSIONS" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="queries-table-expressions.html#QUERIES-FROM">7.2.1. Clause <code class="literal">FROM</code></a></span></dt><dt><span class="sect2"><a href="queries-table-expressions.html#QUERIES-WHERE">7.2.2. Clause <code class="literal">WHERE</code></a></span></dt><dt><span class="sect2"><a href="queries-table-expressions.html#QUERIES-GROUP">7.2.3. Clauses <code class="literal">GROUP BY</code> et
 <code class="literal">HAVING</code></a></span></dt><dt><span class="sect2"><a href="queries-table-expressions.html#QUERIES-GROUPING-SETS">7.2.4. <code class="literal">GROUPING SETS</code>, <code class="literal">CUBE</code> et <code class="literal">ROLLUP</code></a></span></dt><dt><span class="sect2"><a href="queries-table-expressions.html#QUERIES-WINDOW">7.2.5. Traitement de fonctions Window</a></span></dt></dl></div><a id="id-1.5.6.6.2" class="indexterm"></a><p>
    Une <em class="firstterm">expression de table</em> calcule une table.
    L'expression de table contient une clause <code class="literal">FROM</code> qui peut être
@@ -15,7 +22,11 @@
    clause <code class="literal">FROM</code>. Toutes ces transformations produisent une table
    virtuelle fournissant les lignes à passer à la liste de sélection qui
    choisira les lignes à afficher de la requête.
-  </p><div class="sect2" id="QUERIES-FROM"><div class="titlepage"><div><div><h3 class="title">7.2.1. Clause <code class="literal">FROM</code> <a href="#QUERIES-FROM" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 7\.2\.1\. Clause <code class="literal">FROM</code> { id="QUERIES-FROM" }
+
+<div class="pgContent"><p>
     La clause <a class="link" href="sql-select.html#SQL-FROM" title="Clause FROM"><code class="literal">FROM</code></a> dérive une
     table à partir d'une ou plusieurs tables données dans une liste de
     référence dont les tables sont séparées par des virgules.
@@ -46,7 +57,11 @@
     raison pour encore utiliser cette syntaxe, car chercher dans les tables
     descendantes est maintenant le comportement par défaut.  C'est toutefois
     supporté pour compatibilité avec des versions plus anciennes.
-   </p><div class="sect3" id="QUERIES-JOIN"><div class="titlepage"><div><div><h4 class="title">7.2.1.1. Tables jointes <a href="#QUERIES-JOIN" class="id_link">#</a></h4></div></div></div><a id="id-1.5.6.6.5.6.2" class="indexterm"></a><p>
+   </p></div>
+
+#### 7\.2\.1\.1\. Tables jointes { id="QUERIES-JOIN" }
+
+<div class="pgContent"><a id="id-1.5.6.6.5.6.2" class="indexterm"></a><p>
      Une table jointe est une table dérivée de deux autres tables (réelles ou
      dérivées) suivant les règles du type de jointure particulier. Les
      jointures internes (inner), externes (outer) et croisées (cross) sont
@@ -290,7 +305,11 @@
      est traitée <span class="emphasis"><em>après</em></span> la jointure.
      Ceci n'a pas d'importance avec les jointures internes, mais en a une grande
      avec les jointures externes.
-    </p></div><div class="sect3" id="QUERIES-TABLE-ALIASES"><div class="titlepage"><div><div><h4 class="title">7.2.1.2. Alias de table et de colonne <a href="#QUERIES-TABLE-ALIASES" class="id_link">#</a></h4></div></div></div><a id="id-1.5.6.6.5.7.2" class="indexterm"></a><a id="id-1.5.6.6.5.7.3" class="indexterm"></a><p>
+    </p></div>
+
+#### 7\.2\.1\.2\. Alias de table et de colonne { id="QUERIES-TABLE-ALIASES" }
+
+<div class="pgContent"><a id="id-1.5.6.6.5.7.2" class="indexterm"></a><a id="id-1.5.6.6.5.7.3" class="indexterm"></a><p>
      Un nom temporaire peut être donné aux tables et aux références de tables
      complexes, nom qui sera ensuite utilisé pour référencer la table dérivée dans la
      suite de la requête. Cela s'appelle un <em class="firstterm">alias de
@@ -346,7 +365,11 @@ SELECT * FROM (ma_table AS a CROSS JOIN ma_table) AS b ...</pre><p>
 </p><pre class="programlisting">SELECT a.* FROM (ma_table AS a JOIN ta_table AS b ON ...) AS c</pre><p>
      n'est pas valide ; l'alias de table <code class="literal">a</code> n'est pas visible
      en dehors de l'alias <code class="literal">c</code>.
-    </p></div><div class="sect3" id="QUERIES-SUBQUERIES"><div class="titlepage"><div><div><h4 class="title">7.2.1.3. Sous-requêtes <a href="#QUERIES-SUBQUERIES" class="id_link">#</a></h4></div></div></div><a id="id-1.5.6.6.5.8.2" class="indexterm"></a><p>
+    </p></div>
+
+#### 7\.2\.1\.3\. Sous\-requêtes { id="QUERIES-SUBQUERIES" }
+
+<div class="pgContent"><a id="id-1.5.6.6.5.8.2" class="indexterm"></a><p>
      Une sous-requête spécifiant une table dérivée doit être enfermée
      dans des parenthèses. Elles peuvent se voir affecter un nom d'alias de
      table ainsi que des noms d'alias de colonnes (comme dans <a class="xref" href="queries-table-expressions.html#QUERIES-TABLE-ALIASES" title="7.2.1.2. Alias de table et de colonne">Section 7.2.1.2</a>). Par exemple :
@@ -372,7 +395,11 @@ FROM (VALUES ('anne', 'smith'), ('bob', 'jones'), ('joe', 'blow'))
      permet d'omettre <code class="literal">AS</code> et l'alias, mais en écrire
      un est une bonne pratique pour le code SQL qui pourrait être porté
      sur d'autres systèmes.
-    </p></div><div class="sect3" id="QUERIES-TABLEFUNCTIONS"><div class="titlepage"><div><div><h4 class="title">7.2.1.4. Fonctions de table <a href="#QUERIES-TABLEFUNCTIONS" class="id_link">#</a></h4></div></div></div><a id="id-1.5.6.6.5.9.2" class="indexterm"></a><a id="id-1.5.6.6.5.9.3" class="indexterm"></a><p>
+    </p></div>
+
+#### 7\.2\.1\.4\. Fonctions de table { id="QUERIES-TABLEFUNCTIONS" }
+
+<div class="pgContent"><a id="id-1.5.6.6.5.9.2" class="indexterm"></a><a id="id-1.5.6.6.5.9.3" class="indexterm"></a><p>
      Les fonctions de table sont des fonctions produisant un ensemble de
      lignes composées de types de données de base (types scalaires) ou de types
      de données composites (lignes de table). Elles sont utilisées comme une
@@ -497,7 +524,11 @@ ORDER BY p;
       <code class="type">text</code>. Le résultat de <code class="function">generate_series()</code>
       est utilisé directement. La clause <code class="literal">ORDER BY</code> trie les
       valeurs de la colonne en tant qu'entiers.
-     </p></div><div class="sect3" id="QUERIES-LATERAL"><div class="titlepage"><div><div><h4 class="title">7.2.1.5. Sous-requêtes <code class="literal">LATERAL</code> <a href="#QUERIES-LATERAL" class="id_link">#</a></h4></div></div></div><a id="id-1.5.6.6.5.10.2" class="indexterm"></a><p>
+     </p></div>
+
+#### 7\.2\.1\.5\. Sous\-requêtes <code class="literal">LATERAL</code> { id="QUERIES-LATERAL" }
+
+<div class="pgContent"><a id="id-1.5.6.6.5.10.2" class="indexterm"></a><p>
       Les sous-requêtes apparaissant dans la clause <code class="literal">FROM</code> peuvent
       être précédées du mot-clé <code class="literal">LATERAL</code>. Ceci leur permet de
       référencer les colonnes fournies par les éléments précédents dans le
@@ -574,7 +605,11 @@ SELECT m.name
 FROM manufacturers m LEFT JOIN LATERAL get_product_names(m.id) pname ON true
 WHERE pname IS NULL;
       </pre><p>
-     </p></div></div><div class="sect2" id="QUERIES-WHERE"><div class="titlepage"><div><div><h3 class="title">7.2.2. Clause <code class="literal">WHERE</code> <a href="#QUERIES-WHERE" class="id_link">#</a></h3></div></div></div><a id="id-1.5.6.6.6.2" class="indexterm"></a><p>
+     </p></div>
+
+### 7\.2\.2\. Clause <code class="literal">WHERE</code> { id="QUERIES-WHERE" }
+
+<div class="pgContent"><a id="id-1.5.6.6.6.2" class="indexterm"></a><p>
      La syntaxe de la clause <a class="link" href="sql-select.html#SQL-WHERE" title="Clause WHERE"><code class="literal">WHERE</code></a> est
      </p><pre class="synopsis">WHERE <em class="replaceable"><code>condition_recherche</code></em></pre><p>
     où <em class="replaceable"><code>condition_recherche</code></em> est toute expression de
@@ -635,8 +670,11 @@ SELECT ... FROM fdt WHERE EXISTS (SELECT c1 FROM t2 WHERE c2 &gt; fdt.c1)</pre><
     clarté même lorsque cela n'est pas nécessaire. Cet exemple montre comment
     le nom de colonne d'une requête externe est étendu dans les requêtes
     internes.
-   </p></div><div class="sect2" id="QUERIES-GROUP"><div class="titlepage"><div><div><h3 class="title">7.2.3. Clauses <code class="literal">GROUP BY</code> et
-<code class="literal">HAVING</code> <a href="#QUERIES-GROUP" class="id_link">#</a></h3></div></div></div><a id="id-1.5.6.6.7.2" class="indexterm"></a><a id="id-1.5.6.6.7.3" class="indexterm"></a><p>
+   </p></div>
+
+### 7\.2\.3\. Clauses <code class="literal">GROUP BY</code> et <code class="literal">HAVING</code> { id="QUERIES-GROUP" }
+
+<div class="pgContent"><a id="id-1.5.6.6.7.2" class="indexterm"></a><a id="id-1.5.6.6.7.3" class="indexterm"></a><p>
     Après avoir passé le filtre <code class="literal">WHERE</code>, la table d'entrée dérivée
     peut être sujette à un regroupement en utilisant la clause <code class="literal">GROUP
     BY</code> et à une élimination de groupe de lignes avec la clause
@@ -769,7 +807,11 @@ SELECT ... FROM fdt WHERE EXISTS (SELECT c1 FROM t2 WHERE c2 &gt; fdt.c1)</pre><
     <code class="literal">HAVING</code>).
     Ceci est vrai aussi si elle comporte une clause <code class="literal">HAVING</code>,
     même sans fonction d'agrégat ou <code class="literal">GROUP BY</code>.
-   </p></div><div class="sect2" id="QUERIES-GROUPING-SETS"><div class="titlepage"><div><div><h3 class="title">7.2.4. <code class="literal">GROUPING SETS</code>, <code class="literal">CUBE</code> et <code class="literal">ROLLUP</code> <a href="#QUERIES-GROUPING-SETS" class="id_link">#</a></h3></div></div></div><a id="id-1.5.6.6.8.2" class="indexterm"></a><a id="id-1.5.6.6.8.3" class="indexterm"></a><a id="id-1.5.6.6.8.4" class="indexterm"></a><p>
+   </p></div>
+
+### 7\.2\.4\. <code class="literal">GROUPING SETS</code>, <code class="literal">CUBE</code> et <code class="literal">ROLLUP</code> { id="QUERIES-GROUPING-SETS" }
+
+<div class="pgContent"><a id="id-1.5.6.6.8.2" class="indexterm"></a><a id="id-1.5.6.6.8.3" class="indexterm"></a><a id="id-1.5.6.6.8.4" class="indexterm"></a><p>
     Des opérations de regroupements plus complexes que celles décrites
     ci-dessus sont possibles en utilisant la notion d'<em class="firstterm">ensembles
     de regroupement</em>. Les données sélectionnées par
@@ -967,7 +1009,11 @@ GROUP BY GROUPING SETS (
       ci-dessus. Si pour une quelconque raison vous avez
       <span class="emphasis"><em>besoin</em></span> d'un constructeur de ligne dans une expression
       de regroupement, utilisez <code class="literal">ROW(a, b)</code>.
-     </p></div></div><div class="sect2" id="QUERIES-WINDOW"><div class="titlepage"><div><div><h3 class="title">7.2.5. Traitement de fonctions Window <a href="#QUERIES-WINDOW" class="id_link">#</a></h3></div></div></div><a id="id-1.5.6.6.9.2" class="indexterm"></a><p>
+     </p></div></div>
+
+### 7\.2\.5\. Traitement de fonctions Window { id="QUERIES-WINDOW" }
+
+<div class="pgContent"><a id="id-1.5.6.6.9.2" class="indexterm"></a><p>
      Si la requête contient une des fonctions Window (voir
      <a class="xref" href="tutorial-window.html" title="3.5. Fonctions de fenêtrage">Section 3.5</a>, <a class="xref" href="functions-window.html" title="9.22. Fonctions de fenêtrage">Section 9.22</a> et
      <a class="xref" href="sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS" title="4.2.8. Appels de fonction de fenêtrage">Section 4.2.8</a>),
@@ -998,4 +1044,4 @@ GROUP BY GROUPING SETS (
      Il n'est toutefois pas recommandé de s'en servir. Utilisez une clause
      <code class="literal">ORDER BY</code> au plus haut niveau de la requête si vous
      voulez être sûr que vos résultats soient triés d'une certaine façon.
-    </p></div></div></div></body></html>
+    </p></div>

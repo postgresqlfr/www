@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>33.2. Évaluation des tests</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="regress-run.html" title="33.1. Lancer les tests" /><link rel="next" href="regress-variant.html" title="33.3. Fichiers de comparaison de variants" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="regress.html">Tests de régression</a></span> » <span class="breadcrumb-node">Évaluation des tests</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="regress-run.html" title="33.1. Lancer les tests">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="regress.html" title="Chapitre 33. Tests de régression">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="regress-variant.html" title="33.3. Fichiers de comparaison de variants">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">33.1. Lancer les tests </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 33.3. Fichiers de comparaison de variants</td></tr></table></div><div class="sect1" id="REGRESS-EVALUATION"><div class="titlepage"><div><div><h2 class="title" style="clear: both">33.2. Évaluation des tests <a href="#REGRESS-EVALUATION" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="regress-evaluation.html#REGRESS-EVALUATION-MESSAGE-DIFFERENCES">33.2.1. Différences dans les messages d'erreurs</a></span></dt><dt><span class="sect2"><a href="regress-evaluation.html#REGRESS-EVALUATION-LOCALE-DIFFERENCES">33.2.2. Différences au niveau des locales</a></span></dt><dt><span class="sect2"><a href="regress-evaluation.html#REGRESS-EVALUATION-DATE-TIME-DIFFERENCES">33.2.3. Différences au niveau des dates/heures</a></span></dt><dt><span class="sect2"><a href="regress-evaluation.html#REGRESS-EVALUATION-FLOAT-DIFFERENCES">33.2.4. Différences sur les nombres à virgules flottantes</a></span></dt><dt><span class="sect2"><a href="regress-evaluation.html#REGRESS-EVALUATION-ORDERING-DIFFERENCES">33.2.5. Différences dans l'ordre des lignes</a></span></dt><dt><span class="sect2"><a href="regress-evaluation.html#REGRESS-EVALUATION-STACK-DEPTH">33.2.6. Profondeur insuffisante de la pile</a></span></dt><dt><span class="sect2"><a href="regress-evaluation.html#REGRESS-EVALUATION-RANDOM-TEST">33.2.7. Test <span class="quote">« <span class="quote">random</span> »</span></a></span></dt><dt><span class="sect2"><a href="regress-evaluation.html#REGRESS-EVALUATION-CONFIG-PARAMS">33.2.8. Paramètres de configuration</a></span></dt></dl></div><p>
+---
+title: "33.2. Évaluation des tests"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="regress.html">Tests de régression</a></span> » <span class="breadcrumb-node">Évaluation des tests</span><div class="supported-versions">Supported Versions: <a href="../18/regress-evaluation.html">18</a> / <a href="../17/regress-evaluation.html">17</a> / <strong>16</strong> / <a href="../15/regress-evaluation.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="regress-run.html" title="33.1. Lancer les tests">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="regress.html" title="Chapitre 33. Tests de régression">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="regress-variant.html" title="33.3. Fichiers de comparaison de variants">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">33.1. Lancer les tests </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 33.3. Fichiers de comparaison de variants</td></tr></table></div></div>
+
+## 33\.2\. Évaluation des tests { id="REGRESS-EVALUATION" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="regress-evaluation.html#REGRESS-EVALUATION-MESSAGE-DIFFERENCES">33.2.1. Différences dans les messages d'erreurs</a></span></dt><dt><span class="sect2"><a href="regress-evaluation.html#REGRESS-EVALUATION-LOCALE-DIFFERENCES">33.2.2. Différences au niveau des locales</a></span></dt><dt><span class="sect2"><a href="regress-evaluation.html#REGRESS-EVALUATION-DATE-TIME-DIFFERENCES">33.2.3. Différences au niveau des dates/heures</a></span></dt><dt><span class="sect2"><a href="regress-evaluation.html#REGRESS-EVALUATION-FLOAT-DIFFERENCES">33.2.4. Différences sur les nombres à virgules flottantes</a></span></dt><dt><span class="sect2"><a href="regress-evaluation.html#REGRESS-EVALUATION-ORDERING-DIFFERENCES">33.2.5. Différences dans l'ordre des lignes</a></span></dt><dt><span class="sect2"><a href="regress-evaluation.html#REGRESS-EVALUATION-STACK-DEPTH">33.2.6. Profondeur insuffisante de la pile</a></span></dt><dt><span class="sect2"><a href="regress-evaluation.html#REGRESS-EVALUATION-RANDOM-TEST">33.2.7. Test <span class="quote">« <span class="quote">random</span> »</span></a></span></dt><dt><span class="sect2"><a href="regress-evaluation.html#REGRESS-EVALUATION-CONFIG-PARAMS">33.2.8. Paramètres de configuration</a></span></dt></dl></div><p>
    Quelques installations de <span class="productname">PostgreSQL</span>
    proprement installées et totalement fonctionnelles peuvent
    <span class="quote">« <span class="quote">échouer</span> »</span> sur certains des tests de régression à cause de
@@ -37,7 +44,11 @@
    convaint que le résultat est valide, vous pouvez ajouter un nouveau fichier
    de comparaison pour annuler le rapport d'échec pour les prochains lancements
    du test. Voir la <a class="xref" href="regress-variant.html" title="33.3. Fichiers de comparaison de variants">Section 33.3</a> pour les détails.
-  </p><div class="sect2" id="REGRESS-EVALUATION-MESSAGE-DIFFERENCES"><div class="titlepage"><div><div><h3 class="title">33.2.1. Différences dans les messages d'erreurs <a href="#REGRESS-EVALUATION-MESSAGE-DIFFERENCES" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 33\.2\.1\. Différences dans les messages d'erreurs { id="REGRESS-EVALUATION-MESSAGE-DIFFERENCES" }
+
+<div class="pgContent"><p>
     Certains des tests de régression impliquent des valeurs en
     entrée intentionnellement invalides. Les messages d'erreur peuvent
     provenir soit du code de <span class="productname">PostgreSQL</span> soit des
@@ -45,7 +56,11 @@
     pourraient varier entre plateformes mais devraient toujours refléter des
     informations similaires. Ces différences dans les messages résulteront en
     un échec du test de régression qui pourrait être validé après vérification.
-   </p></div><div class="sect2" id="REGRESS-EVALUATION-LOCALE-DIFFERENCES"><div class="titlepage"><div><div><h3 class="title">33.2.2. Différences au niveau des locales <a href="#REGRESS-EVALUATION-LOCALE-DIFFERENCES" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 33\.2\.2\. Différences au niveau des locales { id="REGRESS-EVALUATION-LOCALE-DIFFERENCES" }
+
+<div class="pgContent"><p>
     Si vous lancez des tests sur un serveur initialisé avec
     une locale autre que C, alors il pourrait y avoir des différences dans les
     ordres de tris. La suite de tests de régression est initialisée pour gérer
@@ -79,7 +94,11 @@ make check NO_LOCALE=1
     du système d'exploitation, vous pourrez obtenir des échecs, mais vous saurez
     au moins le comportement à attendre sur la locale lorsque vous utiliserez
     vos vraies applications.
-   </p></div><div class="sect2" id="REGRESS-EVALUATION-DATE-TIME-DIFFERENCES"><div class="titlepage"><div><div><h3 class="title">33.2.3. Différences au niveau des dates/heures <a href="#REGRESS-EVALUATION-DATE-TIME-DIFFERENCES" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 33\.2\.3\. Différences au niveau des dates/heures { id="REGRESS-EVALUATION-DATE-TIME-DIFFERENCES" }
+
+<div class="pgContent"><p>
     La plupart des résultats date/heure sont dépendants de l'environnement
     de zone horaire. Les fichiers de référence sont générés pour la zone
     horaire <code class="literal">America/Los_Angeles</code>, et il y aura
@@ -87,7 +106,11 @@ make check NO_LOCALE=1
     fuseau horaire. Le pilote des tests de régression initialise la variable
     d'environnement <code class="envar">PGTZ</code> à <code class="literal">America/Los_Angeles</code>
     ce qui nous assure normalement de bons résultats.
-   </p></div><div class="sect2" id="REGRESS-EVALUATION-FLOAT-DIFFERENCES"><div class="titlepage"><div><div><h3 class="title">33.2.4. Différences sur les nombres à virgules flottantes <a href="#REGRESS-EVALUATION-FLOAT-DIFFERENCES" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 33\.2\.4\. Différences sur les nombres à virgules flottantes { id="REGRESS-EVALUATION-FLOAT-DIFFERENCES" }
+
+<div class="pgContent"><p>
     Quelques tests impliquent des calculs sur des nombres flottants à 64 bits
     (<code class="type">double precision</code>) à partir de colonnes de tables. Des
     différences dans les résultats appliquant des fonctions mathématiques à des
@@ -104,7 +127,11 @@ make check NO_LOCALE=1
     Certains systèmes signalent des erreurs avec <code class="function">pow()</code> et
     <code class="function">exp()</code> différemment suivant le mécanisme attendu du
     code de <span class="productname">PostgreSQL</span>.
-   </p></div><div class="sect2" id="REGRESS-EVALUATION-ORDERING-DIFFERENCES"><div class="titlepage"><div><div><h3 class="title">33.2.5. Différences dans l'ordre des lignes <a href="#REGRESS-EVALUATION-ORDERING-DIFFERENCES" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 33\.2\.5\. Différences dans l'ordre des lignes { id="REGRESS-EVALUATION-ORDERING-DIFFERENCES" }
+
+<div class="pgContent"><p>
     Vous pourriez voir des différences dans lesquelles les mêmes lignes sont
     affichées dans un ordre différent de celui qui apparaît dans le fichier de
     référence. Dans la plupart des cas, ce n'est pas à strictement parlé un
@@ -133,7 +160,11 @@ make check NO_LOCALE=1
     régression moins utiles car ils tendraient à exercer des types de plans de
     requêtes produisant des résultats ordonnés à l'exclusion de celles qui ne
     le font pas.
-   </p></div><div class="sect2" id="REGRESS-EVALUATION-STACK-DEPTH"><div class="titlepage"><div><div><h3 class="title">33.2.6. Profondeur insuffisante de la pile <a href="#REGRESS-EVALUATION-STACK-DEPTH" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 33\.2\.6\. Profondeur insuffisante de la pile { id="REGRESS-EVALUATION-STACK-DEPTH" }
+
+<div class="pgContent"><p>
     Si les tests d'<code class="literal">erreurs</code> se terminent avec un arrêt
     brutal du serveur pendant la commande <code class="literal">select
      infinite_recurse()</code>, cela signifie que la limite de la plateforme pour
@@ -149,7 +180,11 @@ make check NO_LOCALE=1
     devrait choisir automatiquement une valeur sûre pour
     <code class="varname">max_stack_depth</code> ; donc, à moins de surcharger
     manuellement ce paramètre, un échec de ce type est un bug à reporter.
-   </p></div><div class="sect2" id="REGRESS-EVALUATION-RANDOM-TEST"><div class="titlepage"><div><div><h3 class="title">33.2.7. Test <span class="quote">« <span class="quote">random</span> »</span> <a href="#REGRESS-EVALUATION-RANDOM-TEST" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 33\.2\.7\. Test <span class="quote">« <span class="quote">random</span> »</span> { id="REGRESS-EVALUATION-RANDOM-TEST" }
+
+<div class="pgContent"><p>
     Le script de tests <code class="literal">random</code> a pour but de produire
     des résultats aléatoires. Dans de très rares cas, ceci fait échouer random
     aux tests de régression. Saisir :
@@ -157,11 +192,15 @@ make check NO_LOCALE=1
 ne devrait produire au plus que quelques lignes différentes. Cela est normal
      et ne devient préoccupant que si les tests random échouent en permanence
      lors de tests répétés
-    </p></div><div class="sect2" id="REGRESS-EVALUATION-CONFIG-PARAMS"><div class="titlepage"><div><div><h3 class="title">33.2.8. Paramètres de configuration <a href="#REGRESS-EVALUATION-CONFIG-PARAMS" class="id_link">#</a></h3></div></div></div><p>
+    </p></div>
+
+### 33\.2\.8\. Paramètres de configuration { id="REGRESS-EVALUATION-CONFIG-PARAMS" }
+
+<div class="pgContent"><p>
      Lors de l'exécution de tests contre une installation existante, certains
      paramètres configurés à des valeurs spécifiques pourraient causer l'échec
      des tests. Par exemple, modifier des paramètres comme
      <code class="varname">enable_seqscan</code> ou <code class="varname">enable_indexscan</code>
      pourrait être la cause de changements de plan affectant le résultat des
      tests qui utilisent <code class="command">EXPLAIN</code>.
-    </p></div></div></div></body></html>
+    </p></div>

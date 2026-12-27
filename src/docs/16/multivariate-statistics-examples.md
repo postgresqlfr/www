@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>76.2. Exemples de statistiques multivariées</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="row-estimation-examples.html" title="76.1. Exemples d'estimation des lignes" /><link rel="next" href="planner-stats-security.html" title="76.3. Statistiques de l'optimiseur et sécurité" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="planner-stats-details.html">Comment le planificateur utilise les statistiques</a></span> » <span class="breadcrumb-node">Exemples de statistiques multivariées</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="row-estimation-examples.html" title="76.1. Exemples d'estimation des lignes">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="planner-stats-details.html" title="Chapitre 76. Comment le planificateur utilise les statistiques">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="planner-stats-security.html" title="76.3. Statistiques de l'optimiseur et sécurité">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">76.1. Exemples d'estimation des lignes </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 76.3. Statistiques de l'optimiseur et sécurité</td></tr></table></div><div class="sect1" id="MULTIVARIATE-STATISTICS-EXAMPLES"><div class="titlepage"><div><div><h2 class="title" style="clear: both">76.2. Exemples de statistiques multivariées <a href="#MULTIVARIATE-STATISTICS-EXAMPLES" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="multivariate-statistics-examples.html#FUNCTIONAL-DEPENDENCIES">76.2.1. Dépendances fonctionnelles</a></span></dt><dt><span class="sect2"><a href="multivariate-statistics-examples.html#MULTIVARIATE-NDISTINCT-COUNTS">76.2.2. Nombre N-Distinct Multivarié</a></span></dt><dt><span class="sect2"><a href="multivariate-statistics-examples.html#MCV-LISTS">76.2.3. Listes MCV</a></span></dt></dl></div><a id="id-1.10.27.5.2" class="indexterm"></a><div class="sect2" id="FUNCTIONAL-DEPENDENCIES"><div class="titlepage"><div><div><h3 class="title">76.2.1. Dépendances fonctionnelles <a href="#FUNCTIONAL-DEPENDENCIES" class="id_link">#</a></h3></div></div></div><p>
+---
+title: "76.2. Exemples de statistiques multivariées"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="planner-stats-details.html">Comment le planificateur utilise les statistiques</a></span> » <span class="breadcrumb-node">Exemples de statistiques multivariées</span><div class="supported-versions">Supported Versions: <a href="../18/multivariate-statistics-examples.html">18</a> / <a href="../17/multivariate-statistics-examples.html">17</a> / <strong>16</strong> / <a href="../15/multivariate-statistics-examples.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="row-estimation-examples.html" title="76.1. Exemples d'estimation des lignes">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="planner-stats-details.html" title="Chapitre 76. Comment le planificateur utilise les statistiques">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="planner-stats-security.html" title="76.3. Statistiques de l'optimiseur et sécurité">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">76.1. Exemples d'estimation des lignes </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 76.3. Statistiques de l'optimiseur et sécurité</td></tr></table></div></div>
+
+## 76\.2\. Exemples de statistiques multivariées { id="MULTIVARIATE-STATISTICS-EXAMPLES" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="multivariate-statistics-examples.html#FUNCTIONAL-DEPENDENCIES">76.2.1. Dépendances fonctionnelles</a></span></dt><dt><span class="sect2"><a href="multivariate-statistics-examples.html#MULTIVARIATE-NDISTINCT-COUNTS">76.2.2. Nombre N-Distinct Multivarié</a></span></dt><dt><span class="sect2"><a href="multivariate-statistics-examples.html#MCV-LISTS">76.2.3. Listes MCV</a></span></dt></dl></div><a id="id-1.10.27.5.2" class="indexterm"></a></div>
+
+### 76\.2\.1\. Dépendances fonctionnelles { id="FUNCTIONAL-DEPENDENCIES" }
+
+<div class="pgContent"><p>
     La corrélation multivariée peut être démontrée avec un jeu de test très
     simple  --  une table avec deux colonnes, chacune contenant les mêmes
     valeurs :
@@ -78,7 +89,11 @@ EXPLAIN (ANALYZE, TIMING OFF) SELECT * FROM t WHERE a = 1 AND b = 1;
    Filter: ((a = 1) AND (b = 1))
    Rows Removed by Filter: 9900
     </pre><p>
-   </p></div><div class="sect2" id="MULTIVARIATE-NDISTINCT-COUNTS"><div class="titlepage"><div><div><h3 class="title">76.2.2. Nombre N-Distinct Multivarié <a href="#MULTIVARIATE-NDISTINCT-COUNTS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 76\.2\.2\. Nombre N\-Distinct Multivarié { id="MULTIVARIATE-NDISTINCT-COUNTS" }
+
+<div class="pgContent"><p>
     Un problème similaire apparaît avec l'estimation de la cardinalité d'un
     ensemble de plusieurs colonnes, tel que le nombre de groupes qu'une clause
     <code class="command">GROUP BY</code> générerait.  Quand <code class="command">GROUP BY</code>
@@ -116,7 +131,11 @@ EXPLAIN (ANALYZE, TIMING OFF) SELECT COUNT(*) FROM t GROUP BY a, b;
    Group Key: a, b
    -&gt;  Seq Scan on t  (cost=0.00..145.00 rows=10000 width=8) (actual rows=10000 loops=1)
     </pre><p>
-   </p></div><div class="sect2" id="MCV-LISTS"><div class="titlepage"><div><div><h3 class="title">76.2.3. Listes MCV <a href="#MCV-LISTS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 76\.2\.3\. Listes MCV { id="MCV-LISTS" }
+
+<div class="pgContent"><p>
     Comme expliqué dans <a class="xref" href="multivariate-statistics-examples.html#FUNCTIONAL-DEPENDENCIES" title="76.2.1. Dépendances fonctionnelles">Section 76.2.1</a>, les
     dépendances fonctionnelles sont un type de statistiques peu coûteux et
     très efficace, mais leur limitation principale est leur nature globale
@@ -215,4 +234,4 @@ EXPLAIN (ANALYZE, TIMING OFF) SELECT * FROM t WHERE a &lt;= 49 AND b &gt; 49;
    Rows Removed by Filter: 10000
     </pre><p>
 
-   </p></div></div></div></body></html>
+   </p></div>

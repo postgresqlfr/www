@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>CREATE TYPE</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-createtrigger.html" title="CREATE TRIGGER" /><link rel="next" href="sql-createuser.html" title="CREATE USER" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE TYPE</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createtrigger.html" title="CREATE TRIGGER">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createuser.html" title="CREATE USER">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE TRIGGER </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE USER</td></tr></table></div><div class="refentry" id="SQL-CREATETYPE"><div class="titlepage"></div><a id="id-1.9.3.94.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">CREATE TYPE</span></h2><p>CREATE TYPE — Définir un nouveau type de données</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">CREATE TYPE <em class="replaceable"><code>nom</code></em> AS
+---
+title: "CREATE TYPE"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE TYPE</span><div class="supported-versions">Supported Versions: <a href="../18/sql-createtype.html">18</a> / <a href="../17/sql-createtype.html">17</a> / <strong>16</strong> / <a href="../15/sql-createtype.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createtrigger.html" title="CREATE TRIGGER">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createuser.html" title="CREATE USER">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE TRIGGER </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE USER</td></tr></table></div><a id="SQL-CREATETYPE"></a><div class="titlepage"></div><a id="id-1.9.3.94.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">CREATE TYPE</span>
+
+<div class="pgContent"><p>CREATE TYPE — Définir un nouveau type de données</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">CREATE TYPE <em class="replaceable"><code>nom</code></em> AS
     ( <em class="replaceable"><code>nom_attribut</code></em> <em class="replaceable"><code>type_donnée</code></em> [ COLLATE <em class="replaceable"><code>collation</code></em> ] [, ... ] )
 
 CREATE TYPE <em class="replaceable"><code>nom</code></em> AS ENUM
@@ -37,7 +48,11 @@ CREATE TYPE <em class="replaceable"><code>nom</code></em> (
 )
 
 CREATE TYPE <em class="replaceable"><code>nom</code></em>
-  </pre></div><div class="refsect1" id="id-1.9.3.94.5"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.94.5" }
+
+<div class="pgContent"><p>
    <code class="command">CREATE TYPE</code> enregistre un nouveau type de données
    utilisable dans la base courante. L'utilisateur qui définit un type
    en devient le propriétaire.
@@ -58,7 +73,11 @@ CREATE TYPE <em class="replaceable"><code>nom</code></em>
     TYPE</code> sans paramètre en dehors de son nom. Les types shell sont
    nécessaires comme référence lors de la création de types intervalles et de types
    de base, comme indiqué dans ces sections.
-  </p><div class="refsect2" id="id-1.9.3.94.5.5"><h3>Types composites</h3><p>
+  </p></div>
+
+### Types composites { id="id-1.9.3.94.5.5" }
+
+<div class="pgContent"><p>
     La première forme de <code class="command">CREATE TYPE</code> crée un type composite. Le
     type composite est défini par une liste de noms d'attributs et de types de
     données. Un collationnement d'attribute peut aussi être spécifié si son
@@ -72,7 +91,11 @@ CREATE TYPE <em class="replaceable"><code>nom</code></em>
    </p><p>
     Pour pouvoir créer un type composite, vous devez avoir le droit
     <code class="literal">USAGE</code> sur les types de tous les attributs.
-   </p></div><div class="refsect2" id="SQL-CREATETYPE-ENUM"><h3>Types énumérés</h3><p>
+   </p></div>
+
+### Types énumérés { id="SQL-CREATETYPE-ENUM" }
+
+<div class="pgContent"><p>
     La seconde forme de <code class="command">CREATE TYPE</code> crée un type énuméré
     (enum), comme décrit dans <a class="xref" href="datatype-enum.html" title="8.7. Types énumération">Section 8.7</a>. Les types enum
     prennent une liste de plusieurs labels entre guillemets, chacun devant
@@ -81,7 +104,11 @@ CREATE TYPE <em class="replaceable"><code>nom</code></em>
     possible de créer un type énuméré avec zéro label, mais un tel type ne
     peut pas être utilisé pour contenir des valeurs avant qu'au moins un label
     soit ajouté en utilisant <a class="link" href="sql-altertype.html" title="ALTER TYPE"><code class="command">ALTER TYPE</code></a>.)
-   </p></div><div class="refsect2" id="SQL-CREATETYPE-RANGE"><h3>Types intervalles</h3><p>
+   </p></div>
+
+### Types intervalles { id="SQL-CREATETYPE-RANGE" }
+
+<div class="pgContent"><p>
     La troisième forme de <code class="command">CREATE TYPE</code> crée un type intervalle,
     comme décrit dans <a class="xref" href="rangetypes.html" title="8.17. Types intervalle de valeurs">Section 8.17</a>.
    </p><p>
@@ -129,7 +156,11 @@ CREATE TYPE <em class="replaceable"><code>nom</code></em>
    </p><p>
     Pour être capable de créer un type range, vous devez avoir le droit
     <code class="literal">USAGE</code> sur le sous-type.
-   </p></div><div class="refsect2" id="id-1.9.3.94.5.8"><h3>Types de base</h3><p>
+   </p></div>
+
+### Types de base { id="id-1.9.3.94.5.8" }
+
+<div class="pgContent"><p>
     La quatrième forme de <code class="command">CREATE TYPE</code> crée un nouveau type de base
     (type scalaire). Pour créer un nouveau type de base, il faut être superutilisateur.
     (Cette restriction est imposée parce qu'une définition de type erronée pourrait
@@ -397,7 +428,11 @@ CREATE TYPE <em class="replaceable"><code>nom</code></em>
     implémentations des fonctions du type de faire bon usage de cette
     information. Cela n'arrive pas automatiquement en marquant le type
     collationnable.
-   </p></div><div class="refsect2" id="SQL-CREATETYPE-ARRAY"><h3>Types tableau</h3><p>
+   </p></div>
+
+### Types tableau { id="SQL-CREATETYPE-ARRAY" }
+
+<div class="pgContent"><p>
     À chaque fois qu'un type défini par un utilisateur est créé,
     <span class="productname">PostgreSQL</span> crée automatiquement un type tableau
     associé dont le nom est composé à partir du type de base préfixé d'un tiret
@@ -446,7 +481,11 @@ CREATE TYPE <em class="replaceable"><code>nom</code></em>
     que le nouveau type contient ou est quelque part physiquement dépendant,
     du type élément ; de ce fait, changer par exemple les propriétés du
     type élément n'est pas autorisé s'il y a des colonnes du type dépendant.
-   </p></div></div><div class="refsect1" id="id-1.9.3.94.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
+   </p></div>
+
+## Paramètres { id="id-1.9.3.94.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
       Le nom (éventuellement qualifié du nom du schéma) du type à créer.
      </p></dd><dt><span class="term"><em class="replaceable"><code>nom_attribut</code></em></span></dt><dd><p>
       Le nom d'un attribut (colonne) du type composite.
@@ -535,7 +574,11 @@ CREATE TYPE <em class="replaceable"><code>nom</code></em>
      </p></dd><dt><span class="term"><em class="replaceable"><code>collatable</code></em></span></dt><dd><p>
       Vrai si les opérations de ce type peuvent utiliser les informations de
       collationnement. Par défaut, à faux.
-     </p></dd></dl></div></div><div class="refsect1" id="SQL-CREATETYPE-NOTES"><h2>Notes</h2><p>
+     </p></dd></dl></div></div>
+
+## Notes { id="SQL-CREATETYPE-NOTES" }
+
+<div class="pgContent"><p>
    Comme il n'y a pas de restrictions à l'utilisation d'un type de données
    une fois qu'il a été créé, créer un type de base ou un type range est équivalent à donner les
    droits d'exécution sur les fonctions mentionnées dans la définition du
@@ -586,7 +629,11 @@ CREATE TYPE <em class="replaceable"><code>nom</code></em>
    comme dans les versions précédentes. Voir
    <code class="filename">src/backend/utils/fmgr/README</code> pour plus
    d'informations.
-  </p></div><div class="refsect1" id="id-1.9.3.94.8"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="id-1.9.3.94.8" }
+
+<div class="pgContent"><p>
    Créer un type composite utilisé dans la définition d'une
    fonction :
    </p><pre class="programlisting">CREATE TYPE compfoo AS (f1 int, f2 text);
@@ -657,7 +704,11 @@ CREATE TABLE big_objs (
   </p><p>
    D'autres exemples, intégrant des fonctions utiles
    d'entrée et de sortie, peuvent être consultés dans <a class="xref" href="xtypes.html" title="38.13. Types utilisateur">Section 38.13</a>.
-  </p></div><div class="refsect1" id="SQL-CREATETYPE-COMPATIBILITY"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="SQL-CREATETYPE-COMPATIBILITY" }
+
+<div class="pgContent"><p>
    La première forme de la commande <code class="command">CREATE TYPE</code>, qui crée
    un type composite, est conforme au standard <acronym class="acronym">SQL</acronym>. Les
    autres formes sont des extensions de <span class="productname">PostgreSQL</span>.
@@ -668,4 +719,8 @@ CREATE TABLE big_objs (
    La possibilité de créer un type composite sans attributs est une différence
    spécifique de <span class="productname">PostgreSQL</span> que le standard ne
    propose pas (de façon analogue au <code class="command">CREATE TABLE</code>).
-  </p></div><div class="refsect1" id="SQL-CREATETYPE-SEE-ALSO"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-altertype.html" title="ALTER TYPE"><span class="refentrytitle">ALTER TYPE</span></a>, <a class="xref" href="sql-createdomain.html" title="CREATE DOMAIN"><span class="refentrytitle">CREATE DOMAIN</span></a>, <a class="xref" href="sql-createfunction.html" title="CREATE FUNCTION"><span class="refentrytitle">CREATE FUNCTION</span></a>, <a class="xref" href="sql-droptype.html" title="DROP TYPE"><span class="refentrytitle">DROP TYPE</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="SQL-CREATETYPE-SEE-ALSO" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-altertype.html" title="ALTER TYPE"><span class="refentrytitle">ALTER TYPE</span></a>, <a class="xref" href="sql-createdomain.html" title="CREATE DOMAIN"><span class="refentrytitle">CREATE DOMAIN</span></a>, <a class="xref" href="sql-createfunction.html" title="CREATE FUNCTION"><span class="refentrytitle">CREATE FUNCTION</span></a>, <a class="xref" href="sql-droptype.html" title="DROP TYPE"><span class="refentrytitle">DROP TYPE</span></a></span></div>

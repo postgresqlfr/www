@@ -1,12 +1,27 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>CREATE POLICY</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-createopfamily.html" title="CREATE OPERATOR FAMILY" /><link rel="next" href="sql-createprocedure.html" title="CREATE PROCEDURE" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE POLICY</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createopfamily.html" title="CREATE OPERATOR FAMILY">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createprocedure.html" title="CREATE PROCEDURE">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE OPERATOR FAMILY </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE PROCEDURE</td></tr></table></div><div class="refentry" id="SQL-CREATEPOLICY"><div class="titlepage"></div><a id="id-1.9.3.75.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">CREATE POLICY</span></h2><p>CREATE POLICY — définir un niveau de politique de sécurité pour une table</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+---
+title: "CREATE POLICY"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE POLICY</span><div class="supported-versions">Supported Versions: <a href="../18/sql-createpolicy.html">18</a> / <a href="../17/sql-createpolicy.html">17</a> / <strong>16</strong> / <a href="../15/sql-createpolicy.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createopfamily.html" title="CREATE OPERATOR FAMILY">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createprocedure.html" title="CREATE PROCEDURE">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE OPERATOR FAMILY </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE PROCEDURE</td></tr></table></div><a id="SQL-CREATEPOLICY"></a><div class="titlepage"></div><a id="id-1.9.3.75.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">CREATE POLICY</span>
+
+<div class="pgContent"><p>CREATE POLICY — définir un niveau de politique de sécurité pour une table</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">
 CREATE POLICY <em class="replaceable"><code>nom</code></em> ON <em class="replaceable"><code>nom_table</code></em>
     [ AS { PERMISSIVE | RESTRICTIVE } ]
     [ FOR { ALL | SELECT | INSERT | UPDATE | DELETE } ]
     [ TO { <em class="replaceable"><code>nom_role</code></em> | PUBLIC | CURRENT_ROLE | CURRENT_USER | SESSION_USER } [, ...] ]
     [ USING ( <em class="replaceable"><code>expression_USING</code></em> ) ]
     [ WITH CHECK ( <em class="replaceable"><code>expression_CHECK</code></em> ) ]
-  </pre></div><div class="refsect1" id="id-1.9.3.75.5"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.75.5" }
+
+<div class="pgContent"><p>
    La commande <code class="command">CREATE POLICY</code> définit un nouveau niveau
    de politique de sécurité pour une table.
    Notez que le niveau de politique de sécurité doit être actif pour la
@@ -76,7 +91,11 @@ CREATE POLICY <em class="replaceable"><code>nom</code></em> ON <em class="replac
    politique (policy) n'est applicable, une politique <span class="quote">« <span class="quote">default
     deny</span> »</span> est utilisée, plus aucune ligne n'est alors visible ou
    modifiable.
-  </p></div><div class="refsect1" id="id-1.9.3.75.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.75.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
       Nom de la politique à créer. Chaque nom de politique doit
       être unique au sein d'une table.
      </p></dd><dt><span class="term"><em class="replaceable"><code>nom_table</code></em></span></dt><dd><p>
@@ -150,7 +169,11 @@ CREATE POLICY <em class="replaceable"><code>nom</code></em> ON <em class="replac
       Notez que <em class="replaceable"><code>expression_CHECK</code></em>
       est évaluée sur le futur contenu de la ligne, et non pas sur le contenu
       d'origine.
-     </p></dd></dl></div><div class="refsect2" id="id-1.9.3.75.6.3"><h3>Politique par commande</h3><div class="variablelist"><dl class="variablelist"><dt id="SQL-CREATEPOLICY-ALL"><span class="term"><code class="literal">ALL</code></span> <a href="#SQL-CREATEPOLICY-ALL" class="id_link">#</a></dt><dd><p>
+     </p></dd></dl></div></div>
+
+### Politique par commande { id="id-1.9.3.75.6.3" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt id="SQL-CREATEPOLICY-ALL"><span class="term"><code class="literal">ALL</code></span> <a href="#SQL-CREATEPOLICY-ALL" class="id_link">#</a></dt><dd><p>
        Utiliser <code class="literal">ALL</code> pour une politique signifie qu'elle
        s'appliquera pour toutes les commandes, peu importe le type de
        commande. Si une politique <code class="literal">ALL</code> existe et que des
@@ -383,7 +406,11 @@ CREATE POLICY <em class="replaceable"><code>nom</code></em> ON <em class="replac
           La nouvelle ligne d'un <code class="command">UPDATE</code> auxiliaire, qui
           pourrait être différente de la nouvelle ligne d'une commande
           <code class="command">INSERT</code> originale.
-         </p></div></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="refsect2" id="id-1.9.3.75.6.4"><h3>Application de plusieurs politiques</h3><p>
+         </p></div></td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### Application de plusieurs politiques { id="id-1.9.3.75.6.4" }
+
+<div class="pgContent"><p>
     Quand plusieurs politiques de différents types de commande s'appliquent à
     la même commande (par exemple, des politiques <code class="literal">SELECT</code> et
     <code class="literal">UPDATE</code> appliquées à une commande
@@ -442,7 +469,11 @@ AND
   ...
 )
     </pre><p>
-   </p></div></div><div class="refsect1" id="id-1.9.3.75.7"><h2>Notes</h2><p>
+   </p></div>
+
+## Notes { id="id-1.9.3.75.7" }
+
+<div class="pgContent"><p>
    Vous devez être le propriétaire de la table pour laquelle vous souhaitez
    creéer ou modifier des politiques.
   </p><p>
@@ -506,7 +537,15 @@ AND
   </p><p>
    Des commentaires supplémentaires et des exemples pratiques peuvent
    être trouvés ici : <a class="xref" href="ddl-rowsecurity.html" title="5.8. Politiques de sécurité niveau ligne">Section 5.8</a>.
-  </p></div><div class="refsect1" id="id-1.9.3.75.8"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="id-1.9.3.75.8" }
+
+<div class="pgContent"><p>
    <code class="command">CREATE POLICY</code> est une extension
    <span class="productname">PostgreSQL</span>.
-  </p></div><div class="refsect1" id="id-1.9.3.75.9"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-alterpolicy.html" title="ALTER POLICY"><span class="refentrytitle">ALTER POLICY</span></a>, <a class="xref" href="sql-droppolicy.html" title="DROP POLICY"><span class="refentrytitle">DROP POLICY</span></a>, <a class="xref" href="sql-altertable.html" title="ALTER TABLE"><span class="refentrytitle">ALTER TABLE</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.75.9" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-alterpolicy.html" title="ALTER POLICY"><span class="refentrytitle">ALTER POLICY</span></a>, <a class="xref" href="sql-droppolicy.html" title="DROP POLICY"><span class="refentrytitle">DROP POLICY</span></a>, <a class="xref" href="sql-altertable.html" title="ALTER TABLE"><span class="refentrytitle">ALTER TABLE</span></a></span></div>

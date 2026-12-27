@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>28.4. Rapporter la progression</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="monitoring-locks.html" title="28.3. Visualiser les verrous" /><link rel="next" href="dynamic-trace.html" title="28.5. Traces dynamiques" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="monitoring.html">Superviser l'activité de la base de données</a></span> » <span class="breadcrumb-node">Rapporter la progression</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="monitoring-locks.html" title="28.3. Visualiser les verrous">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="monitoring.html" title="Chapitre 28. Superviser l'activité de la base de données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="dynamic-trace.html" title="28.5. Traces dynamiques">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">28.3. Visualiser les verrous </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 28.5. Traces dynamiques</td></tr></table></div><div class="sect1" id="PROGRESS-REPORTING"><div class="titlepage"><div><div><h2 class="title" style="clear: both">28.4. Rapporter la progression <a href="#PROGRESS-REPORTING" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="progress-reporting.html#ANALYZE-PROGRESS-REPORTING">28.4.1. Rapporter la progression d'ANALYZE</a></span></dt><dt><span class="sect2"><a href="progress-reporting.html#CLUSTER-PROGRESS-REPORTING">28.4.2. Rapporter la progression de CLUSTER</a></span></dt><dt><span class="sect2"><a href="progress-reporting.html#COPY-PROGRESS-REPORTING">28.4.3. Rapporter la progression de COPY</a></span></dt><dt><span class="sect2"><a href="progress-reporting.html#CREATE-INDEX-PROGRESS-REPORTING">28.4.4. Rapporter la progression du CREATE INDEX</a></span></dt><dt><span class="sect2"><a href="progress-reporting.html#VACUUM-PROGRESS-REPORTING">28.4.5. Rapporter la progression du VACUUM</a></span></dt><dt><span class="sect2"><a href="progress-reporting.html#BASEBACKUP-PROGRESS-REPORTING">28.4.6. Rapporter la progression de la sauvegarde de base</a></span></dt></dl></div><p>
+---
+title: "28.4. Rapporter la progression"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="monitoring.html">Superviser l'activité de la base de données</a></span> » <span class="breadcrumb-node">Rapporter la progression</span><div class="supported-versions">Supported Versions: <a href="../18/progress-reporting.html">18</a> / <a href="../17/progress-reporting.html">17</a> / <strong>16</strong> / <a href="../15/progress-reporting.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="monitoring-locks.html" title="28.3. Visualiser les verrous">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="monitoring.html" title="Chapitre 28. Superviser l'activité de la base de données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="dynamic-trace.html" title="28.5. Traces dynamiques">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">28.3. Visualiser les verrous </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 28.5. Traces dynamiques</td></tr></table></div></div>
+
+## 28\.4\. Rapporter la progression { id="PROGRESS-REPORTING" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="progress-reporting.html#ANALYZE-PROGRESS-REPORTING">28.4.1. Rapporter la progression d'ANALYZE</a></span></dt><dt><span class="sect2"><a href="progress-reporting.html#CLUSTER-PROGRESS-REPORTING">28.4.2. Rapporter la progression de CLUSTER</a></span></dt><dt><span class="sect2"><a href="progress-reporting.html#COPY-PROGRESS-REPORTING">28.4.3. Rapporter la progression de COPY</a></span></dt><dt><span class="sect2"><a href="progress-reporting.html#CREATE-INDEX-PROGRESS-REPORTING">28.4.4. Rapporter la progression du CREATE INDEX</a></span></dt><dt><span class="sect2"><a href="progress-reporting.html#VACUUM-PROGRESS-REPORTING">28.4.5. Rapporter la progression du VACUUM</a></span></dt><dt><span class="sect2"><a href="progress-reporting.html#BASEBACKUP-PROGRESS-REPORTING">28.4.6. Rapporter la progression de la sauvegarde de base</a></span></dt></dl></div><p>
    <span class="productname">PostgreSQL</span> a la possibilité de rapporter la
    progression de certaines commandes lors de leur exécution. Actuellement,
    les seules commandes supportant un rapport de progression sont
@@ -7,7 +14,11 @@
     INDEX</code>, <code class="command">VACUUM</code>, <code class="command">COPY</code>, et <a class="xref" href="protocol-replication.html#PROTOCOL-REPLICATION-BASE-BACKUP">base_backup</a> (i.e., commande de réplication
    que <a class="xref" href="app-pgbasebackup.html" title="pg_basebackup"><span class="refentrytitle"><span class="application">pg_basebackup</span></span></a> exécute pour réaliser une sauvegarde
    de base). Ceci pourrait être étendu dans le futur.
-  </p><div class="sect2" id="ANALYZE-PROGRESS-REPORTING"><div class="titlepage"><div><div><h3 class="title">28.4.1. Rapporter la progression d'ANALYZE <a href="#ANALYZE-PROGRESS-REPORTING" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.9.3.2" class="indexterm"></a><p>
+  </p></div>
+
+### 28\.4\.1\. Rapporter la progression d'ANALYZE { id="ANALYZE-PROGRESS-REPORTING" }
+
+<div class="pgContent"><a id="id-1.6.15.9.3.2" class="indexterm"></a><p>
     Quand <code class="command">ANALYZE</code> est en cours d'exécution, la vue
     <code class="structname">pg_stat_progress_analyze</code> contiendra une ligne
     pour chaque processus qui exécute actuellement cette commande. Les tables
@@ -111,7 +122,11 @@
      progression d'<code class="command">ANALYZE</code> est rapportée tout d'abord pour
      la table parent alors que les statistiques d'héritage sont récupérées,
      suivies par celles de chaque partition.
-    </p></div></div><div class="sect2" id="CLUSTER-PROGRESS-REPORTING"><div class="titlepage"><div><div><h3 class="title">28.4.2. Rapporter la progression de CLUSTER <a href="#CLUSTER-PROGRESS-REPORTING" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.9.4.2" class="indexterm"></a><p>
+    </p></div></div>
+
+### 28\.4\.2\. Rapporter la progression de CLUSTER { id="CLUSTER-PROGRESS-REPORTING" }
+
+<div class="pgContent"><a id="id-1.6.15.9.4.2" class="indexterm"></a><p>
     Quand <code class="command">CLUSTER</code> ou <code class="command">VACUUM FULL</code> est en
     cours d'exécution, la vue <code class="structname">pg_stat_progress_cluster</code>
     contiendra une ligne pour chaque processus serveur en train d'exécuter une
@@ -214,7 +229,11 @@
        </td></tr><tr><td><code class="literal">performing final cleanup</code></td><td>
         La commande réalise le nettoyage final. Quand cette phase est terminée,
         <code class="command">CLUSTER</code> ou <code class="command">VACUUM FULL</code> terminera.
-       </td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="COPY-PROGRESS-REPORTING"><div class="titlepage"><div><div><h3 class="title">28.4.3. Rapporter la progression de COPY <a href="#COPY-PROGRESS-REPORTING" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.9.5.2" class="indexterm"></a><p>
+       </td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### 28\.4\.3\. Rapporter la progression de COPY { id="COPY-PROGRESS-REPORTING" }
+
+<div class="pgContent"><a id="id-1.6.15.9.5.2" class="indexterm"></a><p>
    Lorsque <code class="command">COPY</code> est en cours d'exécution, la vue
    <code class="structname">pg_stat_progress_copy</code> contient alors une ligne
    pour chaque processus serveur qui exécute à l'instant une commande <code class="command">COPY</code>.
@@ -286,7 +305,11 @@
       <p>
        Nombre de lignes non traitées car exclues par la clause
        <code class="command">WHERE</code> de la commande <code class="command">COPY</code>.
-      </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="CREATE-INDEX-PROGRESS-REPORTING"><div class="titlepage"><div><div><h3 class="title">28.4.4. Rapporter la progression du CREATE INDEX <a href="#CREATE-INDEX-PROGRESS-REPORTING" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.9.6.2" class="indexterm"></a><p>
+      </p></td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### 28\.4\.4\. Rapporter la progression du CREATE INDEX { id="CREATE-INDEX-PROGRESS-REPORTING" }
+
+<div class="pgContent"><a id="id-1.6.15.9.6.2" class="indexterm"></a><p>
     Quand un <code class="command">CREATE INDEX</code> ou un <code class="command">REINDEX</code>
     est en cours d'exécution, la vue
     <code class="structname">pg_stat_progress_create_index</code> contient une ligne
@@ -460,7 +483,11 @@
         <code class="structname">lockers_done</code> et
         <code class="structname">current_locker_pid</code> contiennent les
         informations de progression pour cette phase.
-       </td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="VACUUM-PROGRESS-REPORTING"><div class="titlepage"><div><div><h3 class="title">28.4.5. Rapporter la progression du VACUUM <a href="#VACUUM-PROGRESS-REPORTING" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.9.7.2" class="indexterm"></a><p>
+       </td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### 28\.4\.5\. Rapporter la progression du VACUUM { id="VACUUM-PROGRESS-REPORTING" }
+
+<div class="pgContent"><a id="id-1.6.15.9.7.2" class="indexterm"></a><p>
     La vue <code class="structname">pg_stat_progress_vacuum</code> contient une ligne
     pour chaque processus serveur (incluant les processus autovacuum worker) en
     train d'exécuter un <code class="command">VACUUM</code>. Les tableaux ci-dessous
@@ -585,7 +612,11 @@
         mettra à jour les statistiques dans <code class="literal">pg_class</code>, et
         rapportera les statistiques au système de statistiques cumulatives. Une
         fois cette phase terminée, <code class="command">VACUUM</code> se terminera.
-       </td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="BASEBACKUP-PROGRESS-REPORTING"><div class="titlepage"><div><div><h3 class="title">28.4.6. Rapporter la progression de la sauvegarde de base <a href="#BASEBACKUP-PROGRESS-REPORTING" class="id_link">#</a></h3></div></div></div><a id="id-1.6.15.9.8.2" class="indexterm"></a><p>
+       </td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### 28\.4\.6\. Rapporter la progression de la sauvegarde de base { id="BASEBACKUP-PROGRESS-REPORTING" }
+
+<div class="pgContent"><a id="id-1.6.15.9.8.2" class="indexterm"></a><p>
     Quand une application comme <span class="application">pg_basebackup</span>
     réalise une sauvegarde de base, la vue
     <code class="structname">pg_stat_progress_basebackup</code> contiendra une ligne
@@ -672,4 +703,4 @@
         l'option <code class="literal">--wal-method=fetch</code> est indiquée à
         <span class="application">pg_basebackup</span>. La sauvegarde se terminera
         quand cette phase sera terminée.
-       </td></tr></tbody></table></div></div><br class="table-break" /></div></div></div></body></html>
+       </td></tr></tbody></table></div></div><br class="table-break" /></div>

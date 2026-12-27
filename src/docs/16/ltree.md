@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>F.23. ltree -- type de données hiérarchique style arbre</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="lo.html" title="F.22. lo -- gérer les Large Objects" /><link rel="next" href="oldsnapshot.html" title="F.24. old_snapshot -- inspecter l'état de old_snapshot_threshold" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">ltree  --  type de données hiérarchique style arbre</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="lo.html" title="F.22. lo  --  gérer les Large Objects">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="oldsnapshot.html" title="F.24. old_snapshot  --  inspecter l'état de old_snapshot_threshold">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.22. lo  --  gérer les Large Objects </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.24. old_snapshot  --  inspecter l'état de <code class="literal">old_snapshot_threshold</code></td></tr></table></div><div class="sect1" id="LTREE"><div class="titlepage"><div><div><h2 class="title" style="clear: both">F.23. ltree  --  type de données hiérarchique style arbre <a href="#LTREE" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="ltree.html#LTREE-DEFINITIONS">F.23.1. Définitions</a></span></dt><dt><span class="sect2"><a href="ltree.html#LTREE-OPS-FUNCS">F.23.2. Opérateurs et fonctions</a></span></dt><dt><span class="sect2"><a href="ltree.html#LTREE-INDEXES">F.23.3. Index</a></span></dt><dt><span class="sect2"><a href="ltree.html#LTREE-EXAMPLE">F.23.4. Exemple</a></span></dt><dt><span class="sect2"><a href="ltree.html#LTREE-TRANSFORMS">F.23.5. Transformations</a></span></dt><dt><span class="sect2"><a href="ltree.html#LTREE-AUTHORS">F.23.6. Auteurs</a></span></dt></dl></div><a id="id-1.11.7.34.2" class="indexterm"></a><p>
+---
+title: "F.23. ltree -- type de données hiérarchique style arbre"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">ltree  --  type de données hiérarchique style arbre</span><div class="supported-versions">Supported Versions: <a href="../18/ltree.html">18</a> / <a href="../17/ltree.html">17</a> / <strong>16</strong> / <a href="../15/ltree.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="lo.html" title="F.22. lo  --  gérer les Large Objects">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="oldsnapshot.html" title="F.24. old_snapshot  --  inspecter l'état de old_snapshot_threshold">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.22. lo  --  gérer les Large Objects </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.24. old_snapshot  --  inspecter l'état de <code class="literal">old_snapshot_threshold</code></td></tr></table></div></div>
+
+## F\.23\. ltree \-\- type de données hiérarchique style arbre { id="LTREE" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="ltree.html#LTREE-DEFINITIONS">F.23.1. Définitions</a></span></dt><dt><span class="sect2"><a href="ltree.html#LTREE-OPS-FUNCS">F.23.2. Opérateurs et fonctions</a></span></dt><dt><span class="sect2"><a href="ltree.html#LTREE-INDEXES">F.23.3. Index</a></span></dt><dt><span class="sect2"><a href="ltree.html#LTREE-EXAMPLE">F.23.4. Exemple</a></span></dt><dt><span class="sect2"><a href="ltree.html#LTREE-TRANSFORMS">F.23.5. Transformations</a></span></dt><dt><span class="sect2"><a href="ltree.html#LTREE-AUTHORS">F.23.6. Auteurs</a></span></dt></dl></div><a id="id-1.11.7.34.2" class="indexterm"></a><p>
   Ce module implémente le type de données <code class="type">ltree</code> pour représenter
   des labels de données stockés dans une structure hiérarchique de type arbre.
   Des fonctionnalités étendues de recherche sont fournies.
@@ -8,7 +15,11 @@
   peut être installé par des utilisateurs simples (sans attribut
   <code class="literal">SUPERUSER</code>) et qui ont l'attribut <code class="literal">CREATE</code>
   sur la base de données courante.
- </p><div class="sect2" id="LTREE-DEFINITIONS"><div class="titlepage"><div><div><h3 class="title">F.23.1. Définitions <a href="#LTREE-DEFINITIONS" class="id_link">#</a></h3></div></div></div><p>
+ </p></div>
+
+### F\.23\.1\. Définitions { id="LTREE-DEFINITIONS" }
+
+<div class="pgContent"><p>
    Un <em class="firstterm">label</em> est une séquence de caractères alphanumériques,
    tirets bas, et traits d'union. L'ensemble des caractères alphanumériques
    valides est dépendant de la locale de la base. Par exemple, dans la locale C,
@@ -134,7 +145,11 @@ a.  b.     c.      d.                   e.
    Note : <code class="type">ltxtquery</code> autorise un espace blanc entre des
    symboles mais <code class="type">ltree</code> et <code class="type">lquery</code> ne le permettent
    pas.
-  </p></div><div class="sect2" id="LTREE-OPS-FUNCS"><div class="titlepage"><div><div><h3 class="title">F.23.2. Opérateurs et fonctions <a href="#LTREE-OPS-FUNCS" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### F\.23\.2\. Opérateurs et fonctions { id="LTREE-OPS-FUNCS" }
+
+<div class="pgContent"><p>
    Le type <code class="type">ltree</code> dispose des opérateurs de comparaison habituels
    <code class="literal">=</code>, <code class="literal">&lt;&gt;</code>, <code class="literal">&lt;</code>,
    <code class="literal">&gt;</code>, <code class="literal">&lt;=</code>, <code class="literal">&gt;=</code>.
@@ -424,7 +439,11 @@ a.  b.     c.      d.                   e.
        <p>
         <code class="literal">lca(array['1.2.3'::ltree, '1.2.3.4'])</code>
         → <code class="returnvalue">1.2</code>
-       </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="LTREE-INDEXES"><div class="titlepage"><div><div><h3 class="title">F.23.3. Index <a href="#LTREE-INDEXES" class="id_link">#</a></h3></div></div></div><p>
+       </p></td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### F\.23\.3\. Index { id="LTREE-INDEXES" }
+
+<div class="pgContent"><p>
    <code class="filename">ltree</code> accepte différents types d'index pouvant
    améliorer les performances des opérateurs indiqués :
   </p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
@@ -475,7 +494,11 @@ CREATE INDEX path_gist_idx ON test USING GIST (path gist_ltree_ops(siglen=100));
      CREATE INDEX path_gist_idx ON test USING GIST (array_path);
     </pre><p>
      Note : ce type d'index est à perte.
-    </p></li></ul></div></div><div class="sect2" id="LTREE-EXAMPLE"><div class="titlepage"><div><div><h3 class="title">F.23.4. Exemple <a href="#LTREE-EXAMPLE" class="id_link">#</a></h3></div></div></div><p>
+    </p></li></ul></div></div>
+
+### F\.23\.4\. Exemple { id="LTREE-EXAMPLE" }
+
+<div class="pgContent"><p>
    Cet exemple utilise les données suivantes (disponibles dans le fichier
    <code class="filename">contrib/ltree/ltreetest.sql</code> des sources) :
   </p><pre class="programlisting">
@@ -585,7 +608,11 @@ ltreetest=&gt; SELECT ins_label(path,2,'Space') FROM test WHERE path &lt;@ 'Top.
  Top.Science.Space.Astronomy.Astrophysics
  Top.Science.Space.Astronomy.Cosmology
 (3 rows)
-  </pre></div><div class="sect2" id="LTREE-TRANSFORMS"><div class="titlepage"><div><div><h3 class="title">F.23.5. Transformations <a href="#LTREE-TRANSFORMS" class="id_link">#</a></h3></div></div></div><p>
+  </pre></div>
+
+### F\.23\.5\. Transformations { id="LTREE-TRANSFORMS" }
+
+<div class="pgContent"><p>
    L'extension <code class="literal">ltree_plpython3u</code> implémente les
    transformations du type <code class="type">ltree</code> pour PL/Python. Si elle est
    installée et indiquée lors de la création d'une fonction, les valeurs
@@ -596,7 +623,11 @@ ltreetest=&gt; SELECT ins_label(path,2,'Space') FROM test WHERE path &lt;@ 'Top.
     installée dans le même schéma que <code class="filename">ltree</code>. Sinon il
     existe un risque au moment de l'installation si le schéma de l'extension de
     transformation contient des objets définis par un utilisateur hostile.
-   </p></div></div><div class="sect2" id="LTREE-AUTHORS"><div class="titlepage"><div><div><h3 class="title">F.23.6. Auteurs <a href="#LTREE-AUTHORS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div></div>
+
+### F\.23\.6\. Auteurs { id="LTREE-AUTHORS" }
+
+<div class="pgContent"><p>
    Tout le travail a été réalisé par Teodor Sigaev
    (<code class="email">&lt;<a class="email" href="mailto:teodor@stack.net">teodor@stack.net</a>&gt;</code>) et Oleg Bartunov
    (<code class="email">&lt;<a class="email" href="mailto:oleg@sai.msu.su">oleg@sai.msu.su</a>&gt;</code>). Voir
@@ -604,4 +635,4 @@ ltreetest=&gt; SELECT ins_label(path,2,'Space') FROM test WHERE path &lt;@ 'Top.
    informations supplémentaires. Les auteurs voudraient remercier Eugeny
    Rodichev pour son aide. Commentaires et rapports de bogue sont les
    bienvenus.
-  </p></div></div></div></body></html>
+  </p></div>

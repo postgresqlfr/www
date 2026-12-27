@@ -1,8 +1,19 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>F.50. xml2 -- fonctionnalités de requêtage XPath et XSLT</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="uuid-ossp.html" title="F.49. uuid-ossp -- un générateur d'UUID" /><link rel="next" href="contrib-prog.html" title="Annexe G. Programmes supplémentaires fournis" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">xml2  --  fonctionnalités de requêtage XPath et XSLT</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="uuid-ossp.html" title="F.49. uuid-ossp  --  un générateur d'UUID">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="contrib-prog.html" title="Annexe G. Programmes supplémentaires fournis">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.49. uuid-ossp  --  un générateur d'UUID </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Annexe G. Programmes supplémentaires fournis</td></tr></table></div><div class="sect1" id="XML2"><div class="titlepage"><div><div><h2 class="title" style="clear: both">F.50. xml2  --  fonctionnalités de requêtage XPath et XSLT <a href="#XML2" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="xml2.html#XML2-DEPRECATION">F.50.1. Notice d'obsolescence</a></span></dt><dt><span class="sect2"><a href="xml2.html#XML2-FUNCTIONS">F.50.2. Description des fonctions</a></span></dt><dt><span class="sect2"><a href="xml2.html#XML2-XPATH-TABLE">F.50.3. <code class="literal">xpath_table</code></a></span></dt><dt><span class="sect2"><a href="xml2.html#XML2-XSLT">F.50.4. Fonctions XSLT</a></span></dt><dt><span class="sect2"><a href="xml2.html#XML2-AUTHOR">F.50.5. Auteur</a></span></dt></dl></div><a id="id-1.11.7.61.2" class="indexterm"></a><p>
+---
+title: "F.50. xml2 -- fonctionnalités de requêtage XPath et XSLT"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">xml2  --  fonctionnalités de requêtage XPath et XSLT</span><div class="supported-versions">Supported Versions: <a href="../18/xml2.html">18</a> / <a href="../17/xml2.html">17</a> / <strong>16</strong> / <a href="../15/xml2.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="uuid-ossp.html" title="F.49. uuid-ossp  --  un générateur d'UUID">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="contrib-prog.html" title="Annexe G. Programmes supplémentaires fournis">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.49. uuid-ossp  --  un générateur d'UUID </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Annexe G. Programmes supplémentaires fournis</td></tr></table></div></div>
+
+## F\.50\. xml2 \-\- fonctionnalités de requêtage XPath et XSLT { id="XML2" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="xml2.html#XML2-DEPRECATION">F.50.1. Notice d'obsolescence</a></span></dt><dt><span class="sect2"><a href="xml2.html#XML2-FUNCTIONS">F.50.2. Description des fonctions</a></span></dt><dt><span class="sect2"><a href="xml2.html#XML2-XPATH-TABLE">F.50.3. <code class="literal">xpath_table</code></a></span></dt><dt><span class="sect2"><a href="xml2.html#XML2-XSLT">F.50.4. Fonctions XSLT</a></span></dt><dt><span class="sect2"><a href="xml2.html#XML2-AUTHOR">F.50.5. Auteur</a></span></dt></dl></div><a id="id-1.11.7.61.2" class="indexterm"></a><p>
   Le module <code class="filename">xml2</code> fournit des fonctionnalités pour les
   requêtes XPath et pour XSLT.
- </p><div class="sect2" id="XML2-DEPRECATION"><div class="titlepage"><div><div><h3 class="title">F.50.1. Notice d'obsolescence <a href="#XML2-DEPRECATION" class="id_link">#</a></h3></div></div></div><p>
+ </p></div>
+
+### F\.50\.1\. Notice d'obsolescence { id="XML2-DEPRECATION" }
+
+<div class="pgContent"><p>
    À partir de <span class="productname">PostgreSQL</span> 8.3, les fonctionnalités
    XML basées sur le standard SQL/XML sont dans le cœur du serveur. Cela couvre
    la vérification de la syntaxe XML et les requêtes XPath, ce que fait aussi
@@ -14,7 +25,11 @@
    module ne sont pas disponibles dans un format adéquat avec la nouvelle API,
    merci d'expliquer votre problème sur la liste <code class="email">&lt;<a class="email" href="mailto:pgsql-hackers@lists.postgresql.org">pgsql-hackers@lists.postgresql.org</a>&gt;</code>
    pour que ce problème soit corrigé.
-  </p></div><div class="sect2" id="XML2-FUNCTIONS"><div class="titlepage"><div><div><h3 class="title">F.50.2. Description des fonctions <a href="#XML2-FUNCTIONS" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### F\.50\.2\. Description des fonctions { id="XML2-FUNCTIONS" }
+
+<div class="pgContent"><p>
    <a class="xref" href="xml2.html#XML2-FUNCTIONS-TABLE" title="Tableau F.36. Fonctions xml2">Tableau F.36</a> montre les fonctions fournies par ce
    module. Ces fonctions fournissent une analyse XML et les requêtes XPath.
   </p><div class="table" id="XML2-FUNCTIONS-TABLE"><p class="title"><strong>Tableau F.36. Fonctions <code class="filename">xml2</code></strong></p><div class="table-contents"><table class="table" summary="Fonctions xml2" border="1"><colgroup><col /></colgroup><thead><tr><th class="func_table_entry"><p class="func_signature">
@@ -100,7 +115,11 @@
        <p>
         Ceci est un emballage pour la fonction ci-dessus qui utilise la
         virgule (<code class="literal">,</code>) comme séparateur.
-       </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="XML2-XPATH-TABLE"><div class="titlepage"><div><div><h3 class="title">F.50.3. <code class="literal">xpath_table</code> <a href="#XML2-XPATH-TABLE" class="id_link">#</a></h3></div></div></div><a id="id-1.11.7.61.6.2" class="indexterm"></a><pre class="synopsis">
+       </p></td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### F\.50\.3\. <code class="literal">xpath\_table</code> { id="XML2-XPATH-TABLE" }
+
+<div class="pgContent"><a id="id-1.11.7.61.6.2" class="indexterm"></a><pre class="synopsis">
    xpath_table(text key, text document, text relation, text xpaths, text criteria) returns setof record
   </pre><p>
    <code class="function">xpath_table</code> est une fonction <acronym class="acronym">SRF</acronym>
@@ -199,7 +218,11 @@ WHERE t.author_id = p.person_id;
   </pre><p>
    comme exemple plus compliqué. Bien sûr, vous pouvez placer tout ceci dans
    une vue pour une utilisation plus simple.
-  </p><div class="sect3" id="XML2-XPATH-TABLE-MULTIVALUED-RESULTS"><div class="titlepage"><div><div><h4 class="title">F.50.3.1. Résultats à plusieurs valeurs <a href="#XML2-XPATH-TABLE-MULTIVALUED-RESULTS" class="id_link">#</a></h4></div></div></div><p>
+  </p></div>
+
+#### F\.50\.3\.1\. Résultats à plusieurs valeurs { id="XML2-XPATH-TABLE-MULTIVALUED-RESULTS" }
+
+<div class="pgContent"><p>
     La fonction <code class="function">xpath_table</code> suppose que les résultats de
     chaque requête XPath ramènent plusieurs valeurs, donc le nombre de lignes
     renvoyées par la fonction pourrait ne pas être le même que le nombre de
@@ -260,9 +283,17 @@ WHERE t.author_id = p.person_id;
      1 | L1       |    1 |    2 |    3 | C1
      1 | L2       |   11 |   22 |   33 | C1
    (2 rows)
-   </pre></div></div><div class="sect2" id="XML2-XSLT"><div class="titlepage"><div><div><h3 class="title">F.50.4. Fonctions XSLT <a href="#XML2-XSLT" class="id_link">#</a></h3></div></div></div><p>
+   </pre></div>
+
+### F\.50\.4\. Fonctions XSLT { id="XML2-XSLT" }
+
+<div class="pgContent"><p>
    Les fonctions suivantes sont disponibles si libxslt est installé.
-  </p><div class="sect3" id="XML2-XSLT-XSLT-PROCESS"><div class="titlepage"><div><div><h4 class="title">F.50.4.1. <code class="literal">xslt_process</code> <a href="#XML2-XSLT-XSLT-PROCESS" class="id_link">#</a></h4></div></div></div><a id="id-1.11.7.61.7.3.2" class="indexterm"></a><pre class="synopsis">
+  </p></div>
+
+#### F\.50\.4\.1\. <code class="literal">xslt\_process</code> { id="XML2-XSLT-XSLT-PROCESS" }
+
+<div class="pgContent"><a id="id-1.11.7.61.7.3.2" class="indexterm"></a><pre class="synopsis">
     xslt_process(text document, text stylesheet, text paramlist) returns text
    </pre><p>
     Cette fonction applique la feuille de style XSLT au document et renvoie
@@ -274,10 +305,14 @@ WHERE t.author_id = p.person_id;
    </p><p>
     Il existe aussi une version de <code class="function">xslt_process</code> à deux
     paramètres qui ne passe pas de paramètres pour la transformation.
-   </p></div></div><div class="sect2" id="XML2-AUTHOR"><div class="titlepage"><div><div><h3 class="title">F.50.5. Auteur <a href="#XML2-AUTHOR" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### F\.50\.5\. Auteur { id="XML2-AUTHOR" }
+
+<div class="pgContent"><p>
    John Gray <code class="email">&lt;<a class="email" href="mailto:jgray@azuli.co.uk">jgray@azuli.co.uk</a>&gt;</code>
   </p><p>
    Le développement de ce module a été sponsorisé par Torchbox Ltd.
    (www.torchbox.com)
    Il utilise la même licence BSD que PostgreSQL.
-  </p></div></div></div></body></html>
+  </p></div>

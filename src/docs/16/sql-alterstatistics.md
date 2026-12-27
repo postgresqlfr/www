@@ -1,12 +1,27 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>ALTER STATISTICS</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-alterserver.html" title="ALTER SERVER" /><link rel="next" href="sql-altersubscription.html" title="ALTER SUBSCRIPTION" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">ALTER STATISTICS</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-alterserver.html" title="ALTER SERVER">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-altersubscription.html" title="ALTER SUBSCRIPTION">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">ALTER SERVER </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> ALTER SUBSCRIPTION</td></tr></table></div><div class="refentry" id="SQL-ALTERSTATISTICS"><div class="titlepage"></div><a id="id-1.9.3.32.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">ALTER STATISTICS</span></h2><p>ALTER STATISTICS — 
+---
+title: "ALTER STATISTICS"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">ALTER STATISTICS</span><div class="supported-versions">Supported Versions: <a href="../18/sql-alterstatistics.html">18</a> / <a href="../17/sql-alterstatistics.html">17</a> / <strong>16</strong> / <a href="../15/sql-alterstatistics.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-alterserver.html" title="ALTER SERVER">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-altersubscription.html" title="ALTER SUBSCRIPTION">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">ALTER SERVER </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> ALTER SUBSCRIPTION</td></tr></table></div><a id="SQL-ALTERSTATISTICS"></a><div class="titlepage"></div><a id="id-1.9.3.32.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">ALTER STATISTICS</span>
+
+<div class="pgContent"><p>ALTER STATISTICS — 
    Modifier la définition d'un objet statistique étendu
-  </p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+  </p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">
 ALTER STATISTICS <em class="replaceable"><code>nom</code></em> OWNER TO { <em class="replaceable"><code>nouveau_propriétaire</code></em> | CURRENT_ROLE | CURRENT_USER | SESSION_USER }
 ALTER STATISTICS <em class="replaceable"><code>nom</code></em> RENAME TO <em class="replaceable"><code>nouveau_nom</code></em>
 ALTER STATISTICS <em class="replaceable"><code>nom</code></em> SET SCHEMA <em class="replaceable"><code>nouveau_schéma</code></em>
 ALTER STATISTICS <em class="replaceable"><code>name</code></em> SET STATISTICS <em class="replaceable"><code>nouvelle_cible</code></em>
-  </pre></div><div class="refsect1" id="id-1.9.3.32.5"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.32.5" }
+
+<div class="pgContent"><p>
    <code class="command">ALTER STATISTICS</code> change les paramètres d'un objet
    statistiques étendu existant. Tous les paramètres qui n'ont pas été
    spécifiquement positionnés dans la commande <code class="command">ALTER
@@ -23,7 +38,11 @@ ALTER STATISTICS <em class="replaceable"><code>name</code></em> SET STATISTICS <
    ne fasse rien que vous ne pourriez faire en supprimant et recréant l'objet
    statistiques. Néanmoins, un superutilisateur peut de toute façon modifier
    le propriétaire de n'importe quel objet statistique.)
-  </p></div><div class="refsect1" id="id-1.9.3.32.6"><h2>Paramètres</h2><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.32.6" }
+
+<div class="pgContent"><p>
    </p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
        Le nom (éventuellement qualifié du nom du schéma) de l'objet statistique
        devant être modifié.
@@ -43,7 +62,15 @@ ALTER STATISTICS <em class="replaceable"><code>name</code></em> SET STATISTICS <
        l'utilisation des statistiques par l'optimiseur de
        <span class="productname">PostgreSQL</span>, référez-vous à <a class="xref" href="planner-stats.html" title="14.2. Statistiques utilisées par le planificateur">Section 14.2</a>.
       </p></dd></dl></div><p>
-  </p></div><div class="refsect1" id="id-1.9.3.32.7"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="id-1.9.3.32.7" }
+
+<div class="pgContent"><p>
    Il n'y a pas de commande <code class="command">ALTER STATISTICS</code> dans le standard
    SQL.
-  </p></div><div class="refsect1" id="id-1.9.3.32.8"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-createstatistics.html" title="CREATE STATISTICS"><span class="refentrytitle">CREATE STATISTICS</span></a>, <a class="xref" href="sql-dropstatistics.html" title="DROP STATISTICS"><span class="refentrytitle">DROP STATISTICS</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.32.8" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-createstatistics.html" title="CREATE STATISTICS"><span class="refentrytitle">CREATE STATISTICS</span></a>, <a class="xref" href="sql-dropstatistics.html" title="DROP STATISTICS"><span class="refentrytitle">DROP STATISTICS</span></a></span></div>

@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>36.2. Gérer les Connexions à la Base de Données</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="ecpg-concept.html" title="36.1. Le Concept" /><link rel="next" href="ecpg-commands.html" title="36.3. Exécuter des Commandes SQL" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="ecpg.html"><span class="application">ECPG</span>  --  <acronym class="acronym">SQL</acronym> embarqué en C</a></span> » <span class="breadcrumb-node">Gérer les Connexions à la Base de Données</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ecpg-concept.html" title="36.1. Le Concept">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="ecpg.html" title="Chapitre 36. ECPG  --  SQL embarqué en C">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="ecpg-commands.html" title="36.3. Exécuter des Commandes SQL">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">36.1. Le Concept </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 36.3. Exécuter des Commandes SQL</td></tr></table></div><div class="sect1" id="ECPG-CONNECT"><div class="titlepage"><div><div><h2 class="title" style="clear: both">36.2. Gérer les Connexions à la Base de Données <a href="#ECPG-CONNECT" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="ecpg-connect.html#ECPG-CONNECTING">36.2.1. Se Connecter au Serveur de Base de Données</a></span></dt><dt><span class="sect2"><a href="ecpg-connect.html#ECPG-SET-CONNECTION">36.2.2. Choisir une connexion</a></span></dt><dt><span class="sect2"><a href="ecpg-connect.html#ECPG-DISCONNECT">36.2.3. Fermer une Connexion</a></span></dt></dl></div><p>
+---
+title: "36.2. Gérer les Connexions à la Base de Données"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="ecpg.html"><span class="application">ECPG</span>  --  <acronym class="acronym">SQL</acronym> embarqué en C</a></span> » <span class="breadcrumb-node">Gérer les Connexions à la Base de Données</span><div class="supported-versions">Supported Versions: <a href="../18/ecpg-connect.html">18</a> / <a href="../17/ecpg-connect.html">17</a> / <strong>16</strong> / <a href="../15/ecpg-connect.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ecpg-concept.html" title="36.1. Le Concept">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="ecpg.html" title="Chapitre 36. ECPG  --  SQL embarqué en C">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="ecpg-commands.html" title="36.3. Exécuter des Commandes SQL">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">36.1. Le Concept </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 36.3. Exécuter des Commandes SQL</td></tr></table></div></div>
+
+## 36\.2\. Gérer les Connexions à la Base de Données { id="ECPG-CONNECT" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="ecpg-connect.html#ECPG-CONNECTING">36.2.1. Se Connecter au Serveur de Base de Données</a></span></dt><dt><span class="sect2"><a href="ecpg-connect.html#ECPG-SET-CONNECTION">36.2.2. Choisir une connexion</a></span></dt><dt><span class="sect2"><a href="ecpg-connect.html#ECPG-DISCONNECT">36.2.3. Fermer une Connexion</a></span></dt></dl></div><p>
    Si des utilisateurs pour lesquels nous n'avons pas confiance ont accès à
    une base de données qui n'a pas adopté une <a class="link" href="ddl-schemas.html#DDL-SCHEMAS-PATTERNS" title="5.9.6. Utilisation">méthode sécurisée d'usage des
     schemas</a>, commencez chaque session en supprimant les schémas
@@ -13,7 +20,11 @@
   </p><p>
    Cette section explique comment ouvrir, fermer, et changer de connexion
    à la base.
-  </p><div class="sect2" id="ECPG-CONNECTING"><div class="titlepage"><div><div><h3 class="title">36.2.1. Se Connecter au Serveur de Base de Données <a href="#ECPG-CONNECTING" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 36\.2\.1\. Se Connecter au Serveur de Base de Données { id="ECPG-CONNECTING" }
+
+<div class="pgContent"><p>
     On se connecte à la base de données avec l'ordre suivant:
     </p><pre class="programlisting">
 EXEC SQL CONNECT TO <em class="replaceable"><code>cible</code></em> [<span class="optional">AS <em class="replaceable"><code>nom-connexion</code></em></span>] [<span class="optional">USER <em class="replaceable"><code>nom-utilisateur</code></em></span>];
@@ -126,7 +137,11 @@ EXEC SQL CONNECT TO :cible USER :utilisateur USING :motdepasse;
     lancez <code class="literal">EXEC SQL SELECT pg_catalog.set_config('search_path', '',
     false);</code> après la connexion. Cette considération n'est pas spécifique à
     ECPG ; elle s'applique à toute interface pour exécuter des commandes SQL arbitraires.
-   </p></div><div class="sect2" id="ECPG-SET-CONNECTION"><div class="titlepage"><div><div><h3 class="title">36.2.2. Choisir une connexion <a href="#ECPG-SET-CONNECTION" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 36\.2\.2\. Choisir une connexion { id="ECPG-SET-CONNECTION" }
+
+<div class="pgContent"><p>
     Les ordres des programmes SQL embarqué sont par défaut exécutés dans
     la connexion courante, c'est à dire la plus récemment ouverte. Si
     une application a besoin de gérer plusieurs connexions, alors il y
@@ -232,7 +247,11 @@ int main(){
 </p><pre class="screen">
 postgres
     </pre><p>
-   </p></div><div class="sect2" id="ECPG-DISCONNECT"><div class="titlepage"><div><div><h3 class="title">36.2.3. Fermer une Connexion <a href="#ECPG-DISCONNECT" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 36\.2\.3\. Fermer une Connexion { id="ECPG-DISCONNECT" }
+
+<div class="pgContent"><p>
     Pour fermer une connexion, utilisez l'ordre suivant :
     </p><pre class="programlisting">
 EXEC SQL DISCONNECT [<span class="optional"><em class="replaceable"><code>connexion</code></em></span>];
@@ -253,4 +272,4 @@ EXEC SQL DISCONNECT [<span class="optional"><em class="replaceable"><code>connex
    </p><p>
     C'est une bonne pratique qu'une application ferme toujours explicitement
     toute connexion qu'elle a ouverte.
-   </p></div></div></div></body></html>
+   </p></div>

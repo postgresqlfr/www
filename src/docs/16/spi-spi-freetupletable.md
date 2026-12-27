@@ -1,6 +1,21 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>SPI_freetuptable</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="spi-spi-freetuple.html" title="SPI_freetuple" /><link rel="next" href="spi-spi-freeplan.html" title="SPI_freeplan" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="spi.html">Interface de programmation serveur</a></span> » <span class="breadcrumb-link"><a href="spi-memory.html">Gestion de la mémoire</a></span> » <span class="breadcrumb-node">SPI_freetuptable</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="spi-spi-freetuple.html" title="SPI_freetuple">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="spi-memory.html" title="47.3. Gestion de la mémoire">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="spi-spi-freeplan.html" title="SPI_freeplan">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">SPI_freetuple </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> SPI_freeplan</td></tr></table></div><div class="refentry" id="SPI-SPI-FREETUPLETABLE"><div class="titlepage"></div><a id="id-1.8.12.10.13.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">SPI_freetuptable</span></h2><p>SPI_freetuptable — libère une série de lignes créée par <code class="function">SPI_execute</code> ou une
-                                                         fonction semblable</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">void SPI_freetuptable(SPITupleTable * <em class="parameter"><code>tuptable</code></em>)</pre></div><div class="refsect1" id="id-1.8.12.10.13.5"><h2>Description</h2><p>
+---
+title: "SPI_freetuptable"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="spi.html">Interface de programmation serveur</a></span> » <span class="breadcrumb-link"><a href="spi-memory.html">Gestion de la mémoire</a></span> » <span class="breadcrumb-node">SPI_freetuptable</span><div class="supported-versions">Supported Versions: <a href="../18/spi-spi-freetupletable.html">18</a> / <a href="../17/spi-spi-freetupletable.html">17</a> / <strong>16</strong> / <a href="../15/spi-spi-freetupletable.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="spi-spi-freetuple.html" title="SPI_freetuple">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="spi-memory.html" title="47.3. Gestion de la mémoire">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="spi-spi-freeplan.html" title="SPI_freeplan">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">SPI_freetuple </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> SPI_freeplan</td></tr></table></div><a id="SPI-SPI-FREETUPLETABLE"></a><div class="titlepage"></div><a id="id-1.8.12.10.13.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">SPI\_freetuptable</span>
+
+<div class="pgContent"><p>SPI_freetuptable — libère une série de lignes créée par <code class="function">SPI_execute</code> ou une
+                                                         fonction semblable</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">void SPI_freetuptable(SPITupleTable * <em class="parameter"><code>tuptable</code></em>)</pre></div>
+
+## Description { id="id-1.8.12.10.13.5" }
+
+<div class="pgContent"><p>
    <code class="function">SPI_freetuptable</code> libère une série de lignes créée
    auparavant par une fonction d'exécution de commandes SPI, tel que
    <code class="function">SPI_execute</code>. Par conséquent, cette fonction est souvent appelée
@@ -20,6 +35,10 @@
    protéger contre les demandes dupliquées de suppression à partir du même
    ensemble de lignes. Avec les versions précédentes, les suppressions
    dupliquées auraient amené à des crashs.
-  </p></div><div class="refsect1" id="id-1.8.12.10.13.6"><h2>Arguments</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">SPITupleTable * <em class="parameter"><code>tuptable</code></em></code></span></dt><dd><p>
+  </p></div>
+
+## Arguments { id="id-1.8.12.10.13.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">SPITupleTable * <em class="parameter"><code>tuptable</code></em></code></span></dt><dd><p>
       pointeur vers la série de lignes à libérer, ou NULL pour ne rien faire
-     </p></dd></dl></div></div></div></div></body></html>
+     </p></dd></dl></div></div>

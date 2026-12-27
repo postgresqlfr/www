@@ -1,9 +1,20 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>36.9. Directives de Préprocesseur</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="ecpg-errors.html" title="36.8. Gestion des Erreurs" /><link rel="next" href="ecpg-process.html" title="36.10. Traiter des Programmes en SQL Embarqué" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="ecpg.html"><span class="application">ECPG</span>  --  <acronym class="acronym">SQL</acronym> embarqué en C</a></span> » <span class="breadcrumb-node">Directives de Préprocesseur</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ecpg-errors.html" title="36.8. Gestion des Erreurs">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="ecpg.html" title="Chapitre 36. ECPG  --  SQL embarqué en C">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="ecpg-process.html" title="36.10. Traiter des Programmes en SQL Embarqué">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">36.8. Gestion des Erreurs </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 36.10. Traiter des Programmes en SQL Embarqué</td></tr></table></div><div class="sect1" id="ECPG-PREPROC"><div class="titlepage"><div><div><h2 class="title" style="clear: both">36.9. Directives de Préprocesseur <a href="#ECPG-PREPROC" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="ecpg-preproc.html#ECPG-INCLUDE">36.9.1. Inclure des Fichiers</a></span></dt><dt><span class="sect2"><a href="ecpg-preproc.html#ECPG-DEFINE">36.9.2. Les Directives define et undef</a></span></dt><dt><span class="sect2"><a href="ecpg-preproc.html#ECPG-IFDEF">36.9.3. Directives ifdef, ifndef, elif, else, et endif</a></span></dt></dl></div><p>
+---
+title: "36.9. Directives de Préprocesseur"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="ecpg.html"><span class="application">ECPG</span>  --  <acronym class="acronym">SQL</acronym> embarqué en C</a></span> » <span class="breadcrumb-node">Directives de Préprocesseur</span><div class="supported-versions">Supported Versions: <a href="../18/ecpg-preproc.html">18</a> / <a href="../17/ecpg-preproc.html">17</a> / <strong>16</strong> / <a href="../15/ecpg-preproc.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ecpg-errors.html" title="36.8. Gestion des Erreurs">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="ecpg.html" title="Chapitre 36. ECPG  --  SQL embarqué en C">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="ecpg-process.html" title="36.10. Traiter des Programmes en SQL Embarqué">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">36.8. Gestion des Erreurs </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 36.10. Traiter des Programmes en SQL Embarqué</td></tr></table></div></div>
+
+## 36\.9\. Directives de Préprocesseur { id="ECPG-PREPROC" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="ecpg-preproc.html#ECPG-INCLUDE">36.9.1. Inclure des Fichiers</a></span></dt><dt><span class="sect2"><a href="ecpg-preproc.html#ECPG-DEFINE">36.9.2. Les Directives define et undef</a></span></dt><dt><span class="sect2"><a href="ecpg-preproc.html#ECPG-IFDEF">36.9.3. Directives ifdef, ifndef, elif, else, et endif</a></span></dt></dl></div><p>
    Plusieurs directives de préprocesseur sont disponibles, qui modifient
    comment le préprocesseur <code class="command">ecpg</code> analyse et traite
    un fichier.
-  </p><div class="sect2" id="ECPG-INCLUDE"><div class="titlepage"><div><div><h3 class="title">36.9.1. Inclure des Fichiers <a href="#ECPG-INCLUDE" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 36\.9\.1\. Inclure des Fichiers { id="ECPG-INCLUDE" }
+
+<div class="pgContent"><p>
     Pour inclure un fichier externe dans votre fichier SQL embarqué, utilisez :
     </p><pre class="programlisting">
 EXEC SQL INCLUDE <em class="replaceable"><code>filename</code></em>;
@@ -42,7 +53,11 @@ EXEC SQL INCLUDE "<em class="replaceable"><code>filename</code></em>";
      Le nom du fichier à inclure est sensible à la casse, même si le
      reste de la commande <code class="literal">EXEC SQL INCLUDE</code> suit les
      règles normales de sensibilité à la casse de SQL.
-    </p></div></div><div class="sect2" id="ECPG-DEFINE"><div class="titlepage"><div><div><h3 class="title">36.9.2. Les Directives define et undef <a href="#ECPG-DEFINE" class="id_link">#</a></h3></div></div></div><p>
+    </p></div></div>
+
+### 36\.9\.2\. Les Directives define et undef { id="ECPG-DEFINE" }
+
+<div class="pgContent"><p>
     Similaires aux directives <code class="literal">#define</code> qui sont connues en C,
     le SQL embarqué a un concept similaire :
     </p><pre class="programlisting">
@@ -85,7 +100,11 @@ EXEC SQL UPDATE Tbl SET col = MYNUMBER;
     ne se transmettent pas entre fichiers : chaque fichier commence
     uniquement avec les symboles définis par les options
     <code class="option">-D</code> sur la ligne de commande.
-   </p></div><div class="sect2" id="ECPG-IFDEF"><div class="titlepage"><div><div><h3 class="title">36.9.3. Directives ifdef, ifndef, elif, else, et endif <a href="#ECPG-IFDEF" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 36\.9\.3\. Directives ifdef, ifndef, elif, else, et endif { id="ECPG-IFDEF" }
+
+<div class="pgContent"><p>
     Vous pouvez utiliser les directives suivantes pour compiler des sections de code
     sous condition :
 
@@ -136,4 +155,4 @@ EXEC SQL else;
 EXEC SQL SET TIMEZONE TO 'GMT';
 EXEC SQL endif;
     </pre><p>
-   </p></div></div></div></body></html>
+   </p></div>

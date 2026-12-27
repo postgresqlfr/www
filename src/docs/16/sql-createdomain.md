@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>CREATE DOMAIN</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-createdatabase.html" title="CREATE DATABASE" /><link rel="next" href="sql-createeventtrigger.html" title="CREATE EVENT TRIGGER" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE DOMAIN</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createdatabase.html" title="CREATE DATABASE">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createeventtrigger.html" title="CREATE EVENT TRIGGER">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE DATABASE </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE EVENT TRIGGER</td></tr></table></div><div class="refentry" id="SQL-CREATEDOMAIN"><div class="titlepage"></div><a id="id-1.9.3.62.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">CREATE DOMAIN</span></h2><p>CREATE DOMAIN — Définir un nouveau domaine</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">CREATE DOMAIN <em class="replaceable"><code>nom</code></em> [AS] <em class="replaceable"><code>type_donnee</code></em>
+---
+title: "CREATE DOMAIN"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE DOMAIN</span><div class="supported-versions">Supported Versions: <a href="../18/sql-createdomain.html">18</a> / <a href="../17/sql-createdomain.html">17</a> / <strong>16</strong> / <a href="../15/sql-createdomain.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createdatabase.html" title="CREATE DATABASE">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createeventtrigger.html" title="CREATE EVENT TRIGGER">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE DATABASE </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE EVENT TRIGGER</td></tr></table></div><a id="SQL-CREATEDOMAIN"></a><div class="titlepage"></div><a id="id-1.9.3.62.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">CREATE DOMAIN</span>
+
+<div class="pgContent"><p>CREATE DOMAIN — Définir un nouveau domaine</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">CREATE DOMAIN <em class="replaceable"><code>nom</code></em> [AS] <em class="replaceable"><code>type_donnee</code></em>
     [ COLLATE <em class="replaceable"><code>collation</code></em> ]
     [ DEFAULT <em class="replaceable"><code>expression</code></em> ]
     [ <em class="replaceable"><code>contrainte</code></em> [ ... ] ]
@@ -8,7 +19,11 @@
 
 [ CONSTRAINT <em class="replaceable"><code>nom_contrainte</code></em> ]
 { NOT NULL | NULL | CHECK (<em class="replaceable"><code>expression</code></em>) }
-  </pre></div><div class="refsect1" id="id-1.9.3.62.5"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.62.5" }
+
+<div class="pgContent"><p>
    <code class="command">CREATE DOMAIN</code> crée un nouveau domaine. Un domaine est
    essentiellement un type de données avec des contraintes optionnelles
    (restrictions sur l'ensemble de valeurs autorisées). L'utilisateur qui
@@ -30,7 +45,11 @@
   </p><p>
    Pour pouvoir créer un domaine, vous devez avoir le droit
    <code class="literal">USAGE</code> sur le type sous-jacent.
-  </p></div><div class="refsect1" id="id-1.9.3.62.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.62.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
       Le nom du domaine à créer (éventuellement qualifié du nom du schéma).
      </p></dd><dt><span class="term"><em class="replaceable"><code>type_donnees</code></em></span></dt><dd><p>
       Le type de données sous-jacent au domaine. Il peut contenir des
@@ -83,7 +102,11 @@
       de leur nom. (Les versions de <span class="productname">PostgreSQL</span>
       antérieures à la 9.5 n'utilisaient pas un ordre particulier pour la
       vérification des contraintes <code class="literal">CHECK</code>.)
-     </p></dd></dl></div></div><div class="refsect1" id="id-1.9.3.62.7"><h2>Notes</h2><p>
+     </p></dd></dl></div></div>
+
+## Notes { id="id-1.9.3.62.7" }
+
+<div class="pgContent"><p>
    Les contraintes de domaine, tout particulièrement <code class="literal">NOT
     NULL</code>, sont vérifiées lors de la conversion d'une valeur vers le
    type du domaine. Il est possible qu'une colonne du type du domaine soit lue
@@ -130,7 +153,11 @@ INSERT INTO tab (domcol) VALUES ((SELECT domcol FROM tab WHERE false));
   </p><p>
    Une bonne pratique revient à s'assurer que les expressions
    <code class="literal">CHECK</code> de domaines ne renvoient pas d'erreurs.
-  </p></div><div class="refsect1" id="id-1.9.3.62.8"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="id-1.9.3.62.8" }
+
+<div class="pgContent"><p>
    Créer le type de données <code class="type">code_postal_us</code>, et l'utiliser dans la
    définition d'une table. Un test d'expression rationnelle est utilisé pour
    vérifier que la valeur ressemble à un code postal US valide :
@@ -150,6 +177,14 @@ CREATE TABLE courrier_us (
   code_postal code_postal_us NOT NULL
 );
    </pre><p>
-  </p></div><div class="refsect1" id="SQL-CREATEDOMAIN-COMPATIBILITY"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="SQL-CREATEDOMAIN-COMPATIBILITY" }
+
+<div class="pgContent"><p>
    La commande <code class="command">CREATE DOMAIN</code> est conforme au standard SQL.
-  </p></div><div class="refsect1" id="SQL-CREATEDOMAIN-SEE-ALSO"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-alterdomain.html" title="ALTER DOMAIN"><span class="refentrytitle">ALTER DOMAIN</span></a>, <a class="xref" href="sql-dropdomain.html" title="DROP DOMAIN"><span class="refentrytitle">DROP DOMAIN</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="SQL-CREATEDOMAIN-SEE-ALSO" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-alterdomain.html" title="ALTER DOMAIN"><span class="refentrytitle">ALTER DOMAIN</span></a>, <a class="xref" href="sql-dropdomain.html" title="DROP DOMAIN"><span class="refentrytitle">DROP DOMAIN</span></a></span></div>

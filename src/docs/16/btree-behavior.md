@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>67.2. Comportement des classes d'opérateur B-Tree</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="btree-intro.html" title="67.1. Introduction" /><link rel="next" href="btree-support-funcs.html" title="67.3. Fonctions de support B-Tree" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="btree.html">Index B-Tree</a></span> » <span class="breadcrumb-node">Comportement des classes d'opérateur B-Tree</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="btree-intro.html" title="67.1. Introduction">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="btree.html" title="Chapitre 67. Index B-Tree">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="btree-support-funcs.html" title="67.3. Fonctions de support B-Tree">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">67.1. Introduction </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 67.3. Fonctions de support B-Tree</td></tr></table></div><div class="sect1" id="BTREE-BEHAVIOR"><div class="titlepage"><div><div><h2 class="title" style="clear: both">67.2. Comportement des classes d'opérateur B-Tree <a href="#BTREE-BEHAVIOR" class="id_link">#</a></h2></div></div></div><p>
+---
+title: "67.2. Comportement des classes d'opérateur B-Tree"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="btree.html">Index B-Tree</a></span> » <span class="breadcrumb-node">Comportement des classes d'opérateur B-Tree</span><div class="supported-versions">Supported Versions: <strong>16</strong> / <a href="../15/btree-behavior.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="btree-intro.html" title="67.1. Introduction">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="btree.html" title="Chapitre 67. Index B-Tree">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="btree-support-funcs.html" title="67.3. Fonctions de support B-Tree">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">67.1. Introduction </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 67.3. Fonctions de support B-Tree</td></tr></table></div></div>
+
+## 67\.2\. Comportement des classes d'opérateur B\-Tree { id="BTREE-BEHAVIOR" }
+
+<div class="pgContent"><p>
    Comme montré dans <a class="xref" href="xindex.html#XINDEX-BTREE-STRAT-TABLE" title="Tableau 38.3. Stratégies B-tree">Tableau 38.3</a>, une classe
    d'opérateur btree doit fournir cinq opérateurs de comparaison,
    <code class="literal">&lt;</code>,
@@ -127,4 +134,4 @@
    trois types de données ou plus au sein d'une famille ne sont pas
    strictement requis par le mécanisme d'index B-tree lui-même, mais le
    planificateur se repose sur eux pour des besoins d'optimisation.
-  </p></div></div></body></html>
+  </p></div>

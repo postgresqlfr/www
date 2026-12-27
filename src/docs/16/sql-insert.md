@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>INSERT</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-importforeignschema.html" title="IMPORT FOREIGN SCHEMA" /><link rel="next" href="sql-listen.html" title="LISTEN" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">INSERT</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-importforeignschema.html" title="IMPORT FOREIGN SCHEMA">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-listen.html" title="LISTEN">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">IMPORT FOREIGN SCHEMA </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> LISTEN</td></tr></table></div><div class="refentry" id="SQL-INSERT"><div class="titlepage"></div><a id="id-1.9.3.152.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">INSERT</span></h2><p>INSERT — Insérer de nouvelles lignes dans une table</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">[ WITH [ RECURSIVE ] <em class="replaceable"><code>requête_with</code></em> [, ...] ]
+---
+title: "INSERT"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">INSERT</span><div class="supported-versions">Supported Versions: <a href="../18/sql-insert.html">18</a> / <a href="../17/sql-insert.html">17</a> / <strong>16</strong> / <a href="../15/sql-insert.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-importforeignschema.html" title="IMPORT FOREIGN SCHEMA">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-listen.html" title="LISTEN">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">IMPORT FOREIGN SCHEMA </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> LISTEN</td></tr></table></div><a id="SQL-INSERT"></a><div class="titlepage"></div><a id="id-1.9.3.152.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">INSERT</span>
+
+<div class="pgContent"><p>INSERT — Insérer de nouvelles lignes dans une table</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">[ WITH [ RECURSIVE ] <em class="replaceable"><code>requête_with</code></em> [, ...] ]
 INSERT INTO <em class="replaceable"><code>nom_table</code></em> [ AS <em class="replaceable"><code>alias</code></em> ] [ ( <em class="replaceable"><code>nom_colonne</code></em> [, ...] ) ]
     [ OVERRIDING { SYSTEM | USER } VALUE ]
     { DEFAULT VALUES | VALUES ( { <em class="replaceable"><code>expression</code></em> | DEFAULT } [, ...] ) [, ...] | <em class="replaceable"><code>requête</code></em> }
@@ -19,7 +30,11 @@ INSERT INTO <em class="replaceable"><code>nom_table</code></em> [ AS <em class="
                     ( <em class="replaceable"><code>nom_colonne</code></em> [, ...] ) = ( <em class="replaceable"><code>sous-SELECT</code></em> )
                   } [, ...]
               [ WHERE <em class="replaceable"><code>condition</code></em> ]
-  </pre></div><div class="refsect1" id="id-1.9.3.152.5"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.152.5" }
+
+<div class="pgContent"><p>
    <code class="command">INSERT</code> insère de nouvelles lignes dans une
    table. Vous pouvez insérer une ou plusieurs lignes spécifiées
    par les expressions de valeur, ou zéro ou plusieurs lignes
@@ -92,7 +107,13 @@ INSERT INTO <em class="replaceable"><code>nom_table</code></em> [ AS <em class="
    insérer des lignes à partir d'une requête, vous avez bien sûr besoin
    d'avoir le droit <code class="literal">SELECT</code> sur toutes les
    tables ou colonnes référencées dans la requête.
-  </p></div><div class="refsect1" id="id-1.9.3.152.6"><h2>Paramètres</h2><div class="refsect2" id="SQL-INSERTING-PARAMS"><h3>Insertion</h3><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.152.6" }
+
+### Insertion { id="SQL-INSERTING-PARAMS" }
+
+<div class="pgContent"><p>
     Cette section concerne les paramètres qui peuvent être utilisés
     lors de l'insertion de nouvelles lignes. Les paramètres
     <span class="emphasis"><em>exclusivement</em></span> utilisés avec la clause
@@ -183,7 +204,11 @@ INSERT INTO <em class="replaceable"><code>nom_table</code></em> [ AS <em class="
        ligne(s) insérée(s) ou mise(s) à jour.
       </p></dd><dt><span class="term"><em class="replaceable"><code>nom_sortie</code></em></span></dt><dd><p>
        Un nom à utiliser pour une colonne renvoyée.
-      </p></dd></dl></div></div><div class="refsect2" id="SQL-ON-CONFLICT"><h3>Clause <code class="literal">ON CONFLICT</code></h3><a id="id-1.9.3.152.6.3.2" class="indexterm"></a><a id="id-1.9.3.152.6.3.3" class="indexterm"></a><p>
+      </p></dd></dl></div></div>
+
+### Clause <code class="literal">ON CONFLICT</code> { id="SQL-ON-CONFLICT" }
+
+<div class="pgContent"><a id="id-1.9.3.152.6.3.2" class="indexterm"></a><a id="id-1.9.3.152.6.3.3" class="indexterm"></a><p>
     La clause optionelle <code class="literal">ON CONFLICT</code> indique une
     action alternative lors d'une erreur de violation d'une contrainte
     unique ou d'exclusion. Pour chaque ligne individuelle proposée
@@ -334,7 +359,11 @@ INSERT INTO <em class="replaceable"><code>nom_table</code></em> [ AS <em class="
       CONCURRENTLY</code> s'exécute sur un index d'unicité, les instructions
       <code class="command">INSERT ... ON CONFLICT</code> sur la même table peuvent échouer
       de façon inattendue sur une violation d'unicité.
-    </p></div></div></div><div class="refsect1" id="id-1.9.3.152.7"><h2>Sorties</h2><p>
+    </p></div></div>
+
+## Sorties { id="id-1.9.3.152.7" }
+
+<div class="pgContent"><p>
    En cas de succès, la commande <code class="command">INSERT</code> renvoie un code de
    la forme </p><pre class="screen">INSERT <em class="replaceable"><code>oid</code></em> <em class="replaceable"><code>nombre</code></em> </pre><p> <em class="replaceable"><code>nombre</code></em> correspond au nombre de lignes
    insérées ou mises à jour. <em class="replaceable"><code>oid</code></em> vaut toujours 0
@@ -348,7 +377,11 @@ INSERT INTO <em class="replaceable"><code>nom_table</code></em> [ AS <em class="
    instruction <code class="command">SELECT</code> contenant les colonnes et les valeurs
    définies dans la liste <code class="literal">RETURNING</code>, à partir de la liste
    des lignes insérées ou mises à jour par la commande.
-  </p></div><div class="refsect1" id="id-1.9.3.152.8"><h2>Notes</h2><p>
+  </p></div>
+
+## Notes { id="id-1.9.3.152.8" }
+
+<div class="pgContent"><p>
    Si la table spécifiée est une table partitionnée, chaque ligne est redirigée
    vers la partition appropriée et insérée dedans.  Si la table spécifiée est
    une partition, une erreur sera remontée si une des lignes en entrée viole la
@@ -358,7 +391,11 @@ INSERT INTO <em class="replaceable"><code>nom_table</code></em> [ AS <em class="
    qu'elle mixe des commandes <code class="command">INSERT</code>,
    <code class="command">UPDATE</code> et <code class="command">DELETE</code> en une seule
    instruction. Voir <a class="xref" href="sql-merge.html" title="MERGE"><span class="refentrytitle">MERGE</span></a>.
-  </p></div><div class="refsect1" id="id-1.9.3.152.9"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="id-1.9.3.152.9" }
+
+<div class="pgContent"><p>
    Insérer une ligne dans la table <code class="literal">films</code> :
 
    </p><pre class="programlisting">INSERT INTO films
@@ -483,7 +520,11 @@ INSERT INTO distributeurs (did, dnom) VALUES (9, 'Antwerp Design')
 INSERT INTO distributeurs (did, dnom) VALUES (10, 'Conrad International')
     ON CONFLICT (did) WHERE est_actif DO NOTHING;
    </pre><p>
-  </p></div><div class="refsect1" id="id-1.9.3.152.10"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="id-1.9.3.152.10" }
+
+<div class="pgContent"><p>
    <code class="command">INSERT</code> est conforme au standard SQL, sauf la clause
    <code class="literal">RETURNING</code> qui est une extension
    <span class="productname">PostgreSQL</span>, comme la possibilité d'utiliser la
@@ -502,4 +543,4 @@ INSERT INTO distributeurs (did, dnom) VALUES (10, 'Conrad International')
   </p><p>
    Les limitations possibles de la clause <em class="replaceable"><code>requête</code></em>
    sont documentées sous <a class="xref" href="sql-select.html" title="SELECT"><span class="refentrytitle">SELECT</span></a>.
-  </p></div></div></div></body></html>
+  </p></div>

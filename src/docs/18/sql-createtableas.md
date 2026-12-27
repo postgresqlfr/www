@@ -1,0 +1,190 @@
+---
+title: "CREATE TABLE AS"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 18.6</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE TABLE AS</span><div class="supported-versions">Supported Versions: <strong>18</strong> / <a href="../17/sql-createtableas.html">17</a> / <a href="../16/sql-createtableas.html">16</a> / <a href="../15/sql-createtableas.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createtable.html" title="CREATE TABLE">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createtablespace.html" title="CREATE TABLESPACE">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE TABLE </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 18.6">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE TABLESPACE</td></tr></table></div><a id="SQL-CREATETABLEAS"></a><div class="titlepage"></div><a id="id-1.9.3.86.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">CREATE TABLE AS</span>
+
+<div class="pgContent"><p>CREATE TABLE AS — Définir une nouvelle table à partir des résultats d'une
+   requête</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">+CREATE [ [ GLOBAL | LOCAL ] { TEMPORARY | TEMP } | UNLOGGED ] TABLE [ IF NOT EXISTS ] <em class="replaceable"><code>nom_table</code></em>
+    [ (<em class="replaceable"><code>nom_colonne</code></em> [, ...] ) ]
+    [ USING <em class="replaceable"><code>method</code></em> ]
+    [ WITH ( <em class="replaceable"><code>parametre_stockage</code></em> [= <em class="replaceable"><code>valeur</code></em>] [, ... ] ) | WITHOUT OIDS ]
+    [ ON COMMIT { PRESERVE ROWS | DELETE ROWS | DROP } ]
+    [ TABLESPACE <em class="replaceable"><code>nom_espace_logique</code></em> ]
+    AS <em class="replaceable"><code>requête</code></em>
+    [ WITH [ NO ] DATA ]
+  </pre></div>
+
+## Description { id="id-1.9.3.86.5" }
+
+<div class="pgContent"><p>
+   <code class="command">CREATE TABLE AS</code> crée une table et y insère les
+   données récupérées par une commande <code class="command">SELECT</code>. Les
+   colonnes de la table ont les noms et les types de
+   données associés aux colonnes en sortie du <code class="command">SELECT</code>
+   (les noms des colonnes peuvent toutefois être surchargés).
+  </p><p>
+   <code class="command">CREATE TABLE AS</code> semble posséder des similitudes avec la création
+   d'une vue mais est, en fait, assez différente : elle crée une nouvelle
+   table et n'évalue la requête qu'une seule fois, pour le chargement initial de la nouvelle table.
+   Les modifications ultérieures de la table source ne sont pas prises en compte. Au contraire,
+   une vue réévalue l'instruction <code class="command">SELECT</code> de définition à chaque appel.
+  </p><p>
+   <code class="command">CREATE TABLE AS</code> nécessite le droit
+   <code class="literal">CREATE</code> sur le schéma utilisé par la table.
+  </p></div>
+
+## Paramètres { id="id-1.9.3.86.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">GLOBAL</code> ou <code class="literal">LOCAL</code></span></dt><dd><p>
+      Ignoré. Ces mots clés sont obsolètes, ils ne sont conservés que pour la
+      compatibilité (cf. <a class="xref" href="sql-createtable.html" title="CREATE TABLE"><span class="refentrytitle">CREATE TABLE</span></a>).
+     </p></dd><dt><span class="term"><code class="literal">TEMPORARY</code> ou <code class="literal">TEMP</code></span></dt><dd><p>
+      Si spécifié, la table est temporaire
+      (cf. <a class="xref" href="sql-createtable.html" title="CREATE TABLE"><span class="refentrytitle">CREATE TABLE</span></a>).
+     </p></dd><dt><span class="term"><code class="literal">UNLOGGED</code></span></dt><dd><p>
+      Si spécifié, la table est créée comme une table non tracée dans les
+      journaux de transactions. Voir <a class="xref" href="sql-createtable.html" title="CREATE TABLE"><span class="refentrytitle">CREATE TABLE</span></a> pour
+      plus de détails.
+     </p></dd><dt><span class="term"><code class="literal">IF NOT EXISTS</code></span></dt><dd><p>
+      Ne renvoie pas une erreur si une relation de même nom existe déjà. Un
+      message d'avertissement est renvoyé dans ce cas et la table n'est pas
+      modifiée.
+     </p></dd><dt><span class="term"><em class="replaceable"><code>nom_table</code></em></span></dt><dd><p>
+      Le nom de la table à créer (éventuellement qualifié du nom du schéma).
+     </p></dd><dt><span class="term"><em class="replaceable"><code>nom_colonne</code></em></span></dt><dd><p>
+      Le nom d'une colonne dans la nouvelle table. Si les noms de colonnes ne
+      sont pas précisés, ils sont issus des noms des colonnes en sortie de la
+      requête.
+     </p></dd><dt><span class="term"><code class="literal">USING <em class="replaceable"><code>méthode</code></em></code></span></dt><dd><p>
+      Cette clause optionnelle indique la méthode d'accès à la table à utiliser
+      pour stocker le contenu de la nouvelle table ; la méthode doit être
+      une méthode d'accès de type <code class="literal">TABLE</code>. Voir <a class="xref" href="tableam.html" title="Chapitre 62. Définition de l'interface des méthodes d'accès aux tables">Chapitre 62</a> pour plus d'informations. Si cette option n'est pas spécifiée,
+      la méthode d'accès par défaut à la table est choisie pour la nouvelle table.
+      Voir <a class="xref" href="runtime-config-client.html#GUC-DEFAULT-TABLE-ACCESS-METHOD">default_table_access_method</a>
+      pour plus d'informations.
+     </p></dd><dt><span class="term"><code class="literal">WITH ( <em class="replaceable"><code>paramètre_stockage</code></em> [= <em class="replaceable"><code>valeur</code></em>] [, ... ] )</code></span></dt><dd><p>
+      Cette clause indique les paramètres de stockage optionnels pour la
+      nouvelle table ; voir <a class="xref" href="sql-createtable.html#SQL-CREATETABLE-STORAGE-PARAMETERS" title="Paramètres de stockage">Paramètres de stockage</a> pour plus d'informations.
+      Par souci de rétrocompatibilité, la clause <code class="literal">WITH</code> pour une
+      table peut aussi inclure <code class="literal">OIDS=FALSE</code> pour spécifier que
+      les lignes de la table ne doivent pas comporter d'OID (object identifiers),
+      <code class="literal">OIDS=TRUE</code> n'étant plus supporté.
+     </p></dd><dt><span class="term"><code class="literal">WITHOUT OIDS</code></span></dt><dd><p>
+      Cette clause est une syntaxe rétrocompatible pour déclarer une table
+      <code class="literal">WITHOUT OIDS</code>. La création d'une table <code class="literal">WITH
+       OIDS</code> n'est plus supportée.
+     </p></dd><dt><span class="term"><code class="literal">ON COMMIT</code></span></dt><dd><p>
+      Le comportement des tables temporaires à la fin d'un bloc de transaction
+      est contrôlable en utilisant <code class="literal">ON COMMIT</code>. Voici les
+      trois options :
+
+      </p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">PRESERVE ROWS</code></span></dt><dd><p>
+          Aucune action spéciale n'est effectuée à la fin de la transaction.
+          C'est le comportement par défaut.
+         </p></dd><dt><span class="term"><code class="literal">DELETE ROWS</code></span></dt><dd><p>
+          Toutes les lignes de la table temporaire seront supprimées à la fin de
+          chaque bloc de transaction. Habituellement, un <a class="link" href="sql-truncate.html" title="TRUNCATE"><code class="command">TRUNCATE</code></a> automatique est
+          effectué à chaque COMMIT.
+         </p></dd><dt><span class="term"><code class="literal">DROP</code></span></dt><dd><p>
+          La table temporaire sera supprimée à la fin du bloc de transaction
+          en cours.
+         </p></dd></dl></div><p>
+     </p></dd><dt><span class="term"><code class="literal">TABLESPACE <em class="replaceable"><code>nom_espace_logique</code></em></code></span></dt><dd><p>
+      L'<em class="replaceable"><code>nom_espace_logique</code></em> est le nom
+      du tablespace dans lequel est créée la nouvelle table. S'il n'est
+      pas indiqué, <a class="xref" href="runtime-config-client.html#GUC-DEFAULT-TABLESPACE">default_tablespace</a> est consulté, sauf
+      si la table est temporaire auquel cas <a class="xref" href="runtime-config-client.html#GUC-TEMP-TABLESPACES">temp_tablespaces</a>
+      est utilisé.
+     </p></dd><dt><span class="term"><em class="replaceable"><code>requête</code></em></span></dt><dd><p>
+      Une commande <a class="link" href="sql-select.html" title="SELECT"><code class="command">SELECT</code></a>,
+      <a class="link" href="sql-select.html#SQL-TABLE" title="Commande TABLE"><code class="command">TABLE</code></a>, ou
+      <a class="link" href="sql-values.html" title="VALUES"><code class="command">VALUES</code></a>,
+      voire un <a class="link" href="sql-execute.html" title="EXECUTE"><code class="command">EXECUTE</code></a> qui exécute un
+      <code class="command">SELECT</code> préparé, <code class="command">TABLE</code> ou une
+      requête <code class="command">VALUES</code>.
+     </p></dd><dt><span class="term"><code class="literal">WITH [ NO ] DATA</code></span></dt><dd><p>
+      Cette clause indique si les données produites par la requêtes doivent
+      être copiées dans la nouvelle table. Si non, seule la structure de la
+      table est copiée. La valeur par défaut est de copier les données.
+     </p></dd></dl></div></div>
+
+## Notes { id="id-1.9.3.86.7" }
+
+<div class="pgContent"><p>
+   Cette commande est fonctionnellement équivalente à
+   <a class="xref" href="sql-selectinto.html" title="SELECT INTO"><span class="refentrytitle">SELECT INTO</span></a>. Elle lui est
+   cependant préférée car elle présente moins de risques de confusion avec les autres utilisations
+   de la syntaxe <code class="command">SELECT INTO</code>. De plus,
+   <code class="command">CREATE TABLE AS</code> offre plus de fonctionnalités
+   que <code class="command">SELECT INTO</code>.
+  </p></div>
+
+## Exemples { id="id-1.9.3.86.8" }
+
+<div class="pgContent"><p>
+   Créer une table <code class="literal">films_recent</code> contenant les
+   entrées récentes de la table <code class="literal">films</code> :
+
+   </p><pre class="programlisting">CREATE TABLE films_recent AS
+  SELECT * FROM films WHERE date_prod &gt;= '2006-01-01';
+   </pre><p>
+  </p><p>
+   Pour copier une table complètement, la forme courte utilisant la clause
+   <code class="literal">TABLE</code> peut aussi être utilisée :
+
+   </p><pre class="programlisting">
+CREATE TABLE films2 AS
+  TABLE films;
+   </pre><p>
+  </p><p>
+   Créer une nouvelle table temporaire <code class="literal">films_recents</code> consistant
+   des seules entrées récentes provenant de la table <code class="literal">films</code> en
+   utilisant une instruction préparée. La nouvelle table sera
+   supprimée à la validation (COMMIT) :
+
+   </p><pre class="programlisting">
+PREPARE films_recents(date) AS
+  SELECT * FROM films WHERE date_prod &gt; $1;
+CREATE TEMP TABLE films_recents ON COMMIT DROP AS
+  EXECUTE films_recents('2002-01-01');
+   </pre><p>
+  </p></div>
+
+## Compatibilité { id="id-1.9.3.86.9" }
+
+<div class="pgContent"><p>
+   <code class="command">CREATE TABLE AS</code> est conforme au standard
+   <acronym class="acronym">SQL</acronym>. Voici les extensions non standard :
+
+   </p><div class="itemizedlist"><ul class="itemizedlist compact" style="list-style-type: disc; "><li class="listitem"><p>
+      Le standard requiert des parenthèses autour de la clause de la
+      sous-requête ; elles sont optionnelles dans <span class="productname">PostgreSQL</span>.
+     </p></li><li class="listitem"><p>
+      Dans le standard, la clause <code class="literal">WITH [ NO ] DATA</code> est requise
+      alors que PostgreSQL la rend optionnelle.
+     </p></li><li class="listitem"><p>
+      <span class="productname">PostgreSQL</span> gère les tables temporaires d'une
+      façon bien différente de celle du standard ; voir
+      <a class="xref" href="sql-createtable.html" title="CREATE TABLE"><span class="refentrytitle">CREATE TABLE</span></a> pour
+      les détails.
+     </p></li><li class="listitem"><p>
+      La clause <code class="literal">WITH</code> est une extension
+      <span class="productname">PostgreSQL</span> ; les paramètres de stockage
+      ne sont dans le standard.
+     </p></li><li class="listitem"><p>
+      Le concept <span class="productname">PostgreSQL</span> des tablespaces ne
+      fait pas partie du standard. Du coup, la clause <code class="literal">TABLESPACE</code>
+      est une extension.
+     </p></li></ul></div><p>
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.86.10" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-creatematerializedview.html" title="CREATE MATERIALIZED VIEW"><span class="refentrytitle">CREATE MATERIALIZED VIEW</span></a>, <a class="xref" href="sql-createtable.html" title="CREATE TABLE"><span class="refentrytitle">CREATE TABLE</span></a>, <a class="xref" href="sql-execute.html" title="EXECUTE"><span class="refentrytitle">EXECUTE</span></a>, <a class="xref" href="sql-select.html" title="SELECT"><span class="refentrytitle">SELECT</span></a>, <a class="xref" href="sql-selectinto.html" title="SELECT INTO"><span class="refentrytitle">SELECT INTO</span></a>, <a class="xref" href="sql-values.html" title="VALUES"><span class="refentrytitle">VALUES</span></a></span></div>

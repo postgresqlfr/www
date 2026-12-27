@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>CREATE CAST</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-createaggregate.html" title="CREATE AGGREGATE" /><link rel="next" href="sql-createcollation.html" title="CREATE COLLATION" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE CAST</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createaggregate.html" title="CREATE AGGREGATE">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createcollation.html" title="CREATE COLLATION">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE AGGREGATE </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE COLLATION</td></tr></table></div><div class="refentry" id="SQL-CREATECAST"><div class="titlepage"></div><a id="id-1.9.3.58.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">CREATE CAST</span></h2><p>CREATE CAST — Définir un transtypage</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">CREATE CAST (<em class="replaceable"><code>type_source</code></em> AS <em class="replaceable"><code>type_cible</code></em>)
+---
+title: "CREATE CAST"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE CAST</span><div class="supported-versions">Supported Versions: <a href="../18/sql-createcast.html">18</a> / <a href="../17/sql-createcast.html">17</a> / <strong>16</strong> / <a href="../15/sql-createcast.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createaggregate.html" title="CREATE AGGREGATE">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createcollation.html" title="CREATE COLLATION">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE AGGREGATE </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE COLLATION</td></tr></table></div><a id="SQL-CREATECAST"></a><div class="titlepage"></div><a id="id-1.9.3.58.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">CREATE CAST</span>
+
+<div class="pgContent"><p>CREATE CAST — Définir un transtypage</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">CREATE CAST (<em class="replaceable"><code>type_source</code></em> AS <em class="replaceable"><code>type_cible</code></em>)
     WITH FUNCTION <em class="replaceable"><code>nom_fonction</code></em> [ (<em class="replaceable"><code>type_argument</code></em> [, ...]) ]
     [ AS ASSIGNMENT | AS IMPLICIT ]
 
@@ -10,7 +21,11 @@ CREATE CAST (<em class="replaceable"><code>type_source</code></em> AS <em class=
 CREATE CAST (<em class="replaceable"><code>type_source</code></em> AS <em class="replaceable"><code>type_cible</code></em>)
     WITH INOUT
     [ AS ASSIGNMENT | AS IMPLICIT ]
-  </pre></div><div class="refsect1" id="SQL-CREATECAST-DESCRIPTION"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="SQL-CREATECAST-DESCRIPTION" }
+
+<div class="pgContent"><p>
    <code class="command">CREATE CAST</code> définit un transtypage. Un transtypage
    spécifie l'opération de conversion entre deux types de
    données. Par exemple :
@@ -119,7 +134,11 @@ SELECT CAST ( 2 AS numeric ) + 4.0;
    sur l'autre type. Seul le superutilisateur peut créer
    un transtypage binairement compatible (une erreur sur un tel transtypage
    peut aisément engendrer un arrêt brutal du serveur).
-  </p></div><div class="refsect1" id="id-1.9.3.58.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>typesource</code></em></span></dt><dd><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.58.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>typesource</code></em></span></dt><dd><p>
       Le nom du type de donnée source du transtypage.
      </p></dd><dt><span class="term"><em class="replaceable"><code>typecible</code></em></span></dt><dd><p>
       Le nom du type de donnée cible du transtypage.
@@ -179,7 +198,11 @@ SELECT CAST ( 2 AS numeric ) + 4.0;
    Le transtypage du ou vers le type d'un domaine n'a actuellement pas d'effet.
    Transtyper d'un ou vers un domaine utilise le transtypage associé avec
    son type sous-jacent.
-  </p></div><div class="refsect1" id="SQL-CREATECAST-NOTES"><h2>Notes</h2><p>
+  </p></div>
+
+## Notes { id="SQL-CREATECAST-NOTES" }
+
+<div class="pgContent"><p>
    <a class="link" href="sql-dropcast.html" title="DROP CAST"><code class="command">DROP CAST</code></a> est utilisé
    pour supprimer les transtypages utilisateur.
   </p><p>
@@ -245,20 +268,32 @@ SELECT CAST ( 2 AS numeric ) + 4.0;
     ajoutée car, après l'introduction du transtypage I/O automatique, il était
     trop facile de provoquer par erreur une telle conversion alors que l'intention
     était de référencer une fonction ou une colonne.
-   </p></div></div><div class="refsect1" id="SQL-CREATECAST-EXAMPLES"><h2>Exemples</h2><p>
+   </p></div></div>
+
+## Exemples { id="SQL-CREATECAST-EXAMPLES" }
+
+<div class="pgContent"><p>
    Création d'un transtypage d'affectation du type <code class="type">bigint</code> vers le type
    <code class="type">int4</code> à l'aide de la fonction
    <code class="literal">int4(bigint)</code> :
    </p><pre class="programlisting">CREATE CAST (bigint AS int4) WITH FUNCTION int4(bigint) AS ASSIGNMENT;
    </pre><p>
    (Ce transtypage est déjà prédéfini dans le système.)
-  </p></div><div class="refsect1" id="SQL-CREATECAST-COMPAT"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="SQL-CREATECAST-COMPAT" }
+
+<div class="pgContent"><p>
    La commande <code class="command">CREATE CAST</code> est conforme à <acronym class="acronym">SQL</acronym>
    à ceci près que SQL ne mentionne pas les types binairement compatibles et les arguments
    supplémentaires pour les fonctions d'implantation. <code class="literal">AS IMPLICIT</code>
    est aussi une extension <span class="productname">PostgreSQL</span>.
-  </p></div><div class="refsect1" id="SQL-CREATECAST-SEEALSO"><h2>Voir aussi</h2><p>
+  </p></div>
+
+## Voir aussi { id="SQL-CREATECAST-SEEALSO" }
+
+<div class="pgContent"><p>
    <a class="xref" href="sql-createfunction.html" title="CREATE FUNCTION"><span class="refentrytitle">CREATE FUNCTION</span></a>,
    <a class="xref" href="sql-createtype.html" title="CREATE TYPE"><span class="refentrytitle">CREATE TYPE</span></a>,
    <a class="xref" href="sql-dropcast.html" title="DROP CAST"><span class="refentrytitle">DROP CAST</span></a>
-  </p></div></div></div></body></html>
+  </p></div>

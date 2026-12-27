@@ -1,11 +1,22 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>12.8. Tester et déboguer la recherche plein texte</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="textsearch-configuration.html" title="12.7. Exemple de configuration" /><link rel="next" href="textsearch-indexes.html" title="12.9. Types d'index préférés pour la recherche plein texte" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="textsearch.html">Recherche plein texte</a></span> » <span class="breadcrumb-node">Tester et déboguer la recherche plein texte</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="textsearch-configuration.html" title="12.7. Exemple de configuration">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="textsearch.html" title="Chapitre 12. Recherche plein texte">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="textsearch-indexes.html" title="12.9. Types d'index préférés pour la recherche plein texte">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">12.7. Exemple de configuration </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 12.9. Types d'index préférés pour la recherche plein texte</td></tr></table></div><div class="sect1" id="TEXTSEARCH-DEBUGGING"><div class="titlepage"><div><div><h2 class="title" style="clear: both">12.8. Tester et déboguer la recherche plein texte <a href="#TEXTSEARCH-DEBUGGING" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="textsearch-debugging.html#TEXTSEARCH-CONFIGURATION-TESTING">12.8.1. Test d'une configuration</a></span></dt><dt><span class="sect2"><a href="textsearch-debugging.html#TEXTSEARCH-PARSER-TESTING">12.8.2. Test de l'analyseur</a></span></dt><dt><span class="sect2"><a href="textsearch-debugging.html#TEXTSEARCH-DICTIONARY-TESTING">12.8.3. Test des dictionnaires</a></span></dt></dl></div><p>
+---
+title: "12.8. Tester et déboguer la recherche plein texte"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="textsearch.html">Recherche plein texte</a></span> » <span class="breadcrumb-node">Tester et déboguer la recherche plein texte</span><div class="supported-versions">Supported Versions: <a href="../18/textsearch-debugging.html">18</a> / <a href="../17/textsearch-debugging.html">17</a> / <strong>16</strong> / <a href="../15/textsearch-debugging.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="textsearch-configuration.html" title="12.7. Exemple de configuration">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="textsearch.html" title="Chapitre 12. Recherche plein texte">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="textsearch-indexes.html" title="12.9. Types d'index préférés pour la recherche plein texte">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">12.7. Exemple de configuration </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 12.9. Types d'index préférés pour la recherche plein texte</td></tr></table></div></div>
+
+## 12\.8\. Tester et déboguer la recherche plein texte { id="TEXTSEARCH-DEBUGGING" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="textsearch-debugging.html#TEXTSEARCH-CONFIGURATION-TESTING">12.8.1. Test d'une configuration</a></span></dt><dt><span class="sect2"><a href="textsearch-debugging.html#TEXTSEARCH-PARSER-TESTING">12.8.2. Test de l'analyseur</a></span></dt><dt><span class="sect2"><a href="textsearch-debugging.html#TEXTSEARCH-DICTIONARY-TESTING">12.8.3. Test des dictionnaires</a></span></dt></dl></div><p>
    Le comportement d'une configuration personnalisée de recherche plein texte
    peut facilement devenir confus. Les fonctions décrites dans cette section
    sont utiles pour tester les objets de recherche plein texte. Vous pouvez
    tester une configuration complète ou tester séparément analyseurs et
    dictionnaires.
-  </p><div class="sect2" id="TEXTSEARCH-CONFIGURATION-TESTING"><div class="titlepage"><div><div><h3 class="title">12.8.1. Test d'une configuration <a href="#TEXTSEARCH-CONFIGURATION-TESTING" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 12\.8\.1\. Test d'une configuration { id="TEXTSEARCH-CONFIGURATION-TESTING" }
+
+<div class="pgContent"><p>
     La fonction <code class="function">ts_debug</code> permet un test facile d'une
     configuration de recherche plein texte.
    </p><a id="id-1.5.11.11.3.3" class="indexterm"></a><pre class="synopsis">
@@ -138,7 +149,11 @@ FROM ts_debug('public.english', 'The Brightest supernovaes');
  blank     |             |                |
  asciiword | supernovaes | english_stem   | {supernova}
     </pre><p>
-   </p></div><div class="sect2" id="TEXTSEARCH-PARSER-TESTING"><div class="titlepage"><div><div><h3 class="title">12.8.2. Test de l'analyseur <a href="#TEXTSEARCH-PARSER-TESTING" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 12\.8\.2\. Test de l'analyseur { id="TEXTSEARCH-PARSER-TESTING" }
+
+<div class="pgContent"><p>
     Les fonctions suivantes permettent un test direct d'un analyseur de recherche
     plein texte.
    </p><a id="id-1.5.11.11.4.3" class="indexterm"></a><pre class="synopsis">
@@ -201,7 +216,11 @@ SELECT * FROM ts_token_type('default');
     22 | uint            | Unsigned integer
     23 | entity          | XML entity
     </pre><p>
-   </p></div><div class="sect2" id="TEXTSEARCH-DICTIONARY-TESTING"><div class="titlepage"><div><div><h3 class="title">12.8.3. Test des dictionnaires <a href="#TEXTSEARCH-DICTIONARY-TESTING" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 12\.8\.3\. Test des dictionnaires { id="TEXTSEARCH-DICTIONARY-TESTING" }
+
+<div class="pgContent"><p>
     La fonction <code class="function">ts_lexize</code> facilite le test des
     dictionnaires.
    </p><a id="id-1.5.11.11.5.3" class="indexterm"></a><pre class="synopsis">
@@ -250,4 +269,4 @@ SELECT plainto_tsquery('supernovae stars');
 -----------------
  'sn'
      </pre><p>
-    </p></div></div></div></div></body></html>
+    </p></div></div>

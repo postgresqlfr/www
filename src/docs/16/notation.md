@@ -1,48 +1,30 @@
-::: pgContent
-[[Documentation PostgreSQL 16.15](index.html)]{.breadcrumb-link} »
-[[Préface](preface.html)]{.breadcrumb-link} »
-[Conventions]{.breadcrumb-node}
+---
+title: "3. Conventions"
+---
 
-::: navfooter
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="preface.html">Préface</a></span> » <span class="breadcrumb-node">Conventions</span><div class="supported-versions">Supported Versions: <a href="../18/notation.html">18</a> / <a href="../17/notation.html">17</a> / <strong>16</strong> / <a href="../15/notation.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="history.html" title="2. Bref historique de PostgreSQL">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="preface.html" title="Préface">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="resources.html" title="4. Pour plus d'informations">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">2. Bref historique de <span class="productname">PostgreSQL</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 4. Pour plus d'informations</td></tr></table></div></div>
 
-------------------------------------------------------------------------
+## 3\. Conventions { id="NOTATION" }
 
-  ------------------------------------------------------------------------------ ------------------------------------------------------------------------ -------------------------------------------------------------------------
-  [Précédent](history.html "2. Bref historique de PostgreSQL"){accesskey="p"}           [Niveau supérieur](preface.html "Préface"){accesskey="u"}            [Suivant](resources.html "4. Pour plus d'informations"){accesskey="n"}
-  2. Bref historique de [PostgreSQL]{.productname}                                [Sommaire](index.html "Documentation PostgreSQL 16.15"){accesskey="h"}                                               4. Pour plus d\'informations
-  ------------------------------------------------------------------------------ ------------------------------------------------------------------------ -------------------------------------------------------------------------
-:::
-
-::: {#NOTATION .sect1}
-::: titlepage
-<div>
-
-<div>
-
-## 3. Conventions [\#](#NOTATION){.id_link} {#conventions .title style="clear: both"}
-
-</div>
-
-</div>
-:::
-
-Les conventions suivantes sont utilisées dans le synopsis d\'une
-commande : les crochets (`[`{.literal} et `]`{.literal}) indiquent des
-parties optionnelles. Les accolades (`{`{.literal} et `}`{.literal}) et
-les barres verticales (`|`{.literal}) indiquent un choix entre plusieurs
-options. Les points de suspension (`...`{.literal}) signifient que
-l\'élément précédent peut être répété. Tous les autres symboles, ceci
-incluant les parenthèses, devraient être acceptés directement.
-
-Lorsque cela améliore la clarté, les commandes SQL sont précédées d\'une
-invite `=>`{.literal}, tandis que les commandes shell le sont par
-`$`{.literal}. Dans le cadre général, les invites ne sont pas indiquées.
-
-Un *administrateur* est généralement une personne en charge de
-l\'installation et de la bonne marche du serveur. Un *utilisateur* est
-une personne qui utilise ou veut utiliser une partie quelconque du
-système [PostgreSQL]{.productname}. Ces termes ne doivent pas être pris
-trop à la lettre ; cet ouvrage n\'a pas d\'avis figé sur les procédures
-d\'administration système.
-:::
-:::
+<div class="pgContent"><p>
+  Les conventions suivantes sont utilisées dans le synopsis d'une
+  commande : les crochets (<code class="literal">[</code> et <code class="literal">]</code>)
+  indiquent des parties optionnelles. Les accolades (<code class="literal">{</code> et
+  <code class="literal">}</code>) et les barres verticales (<code class="literal">|</code>)
+  indiquent un choix entre plusieurs options. Les points de suspension
+  (<code class="literal">...</code>) signifient que l'élément précédent peut être répété.
+  Tous les autres symboles, ceci incluant les parenthèses, devraient être
+  acceptés directement.
+ </p><p>
+  Lorsque cela améliore la clarté, les commandes SQL sont précédées d'une
+  invite <code class="literal">=&gt;</code>, tandis que les commandes shell le sont par
+  <code class="literal">$</code>. Dans le cadre général, les invites ne sont pas indiquées.
+ </p><p>
+  Un <em class="firstterm">administrateur</em> est généralement une personne en
+  charge de l'installation et de la bonne marche du serveur. Un
+  <em class="firstterm">utilisateur</em> est une personne qui utilise ou
+  veut utiliser une partie quelconque du système
+  <span class="productname">PostgreSQL</span>. Ces termes ne doivent pas être
+  pris trop à la lettre ; cet ouvrage n'a pas d'avis figé sur les
+  procédures d'administration système.
+ </p></div>

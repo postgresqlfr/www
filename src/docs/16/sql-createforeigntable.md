@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>CREATE FOREIGN TABLE</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-createforeigndatawrapper.html" title="CREATE FOREIGN DATA WRAPPER" /><link rel="next" href="sql-createfunction.html" title="CREATE FUNCTION" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE FOREIGN TABLE</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createforeigndatawrapper.html" title="CREATE FOREIGN DATA WRAPPER">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createfunction.html" title="CREATE FUNCTION">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE FOREIGN DATA WRAPPER </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE FUNCTION</td></tr></table></div><div class="refentry" id="SQL-CREATEFOREIGNTABLE"><div class="titlepage"></div><a id="id-1.9.3.66.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">CREATE FOREIGN TABLE</span></h2><p>CREATE FOREIGN TABLE — crée une nouvelle table distante</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+---
+title: "CREATE FOREIGN TABLE"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE FOREIGN TABLE</span><div class="supported-versions">Supported Versions: <a href="../18/sql-createforeigntable.html">18</a> / <a href="../17/sql-createforeigntable.html">17</a> / <strong>16</strong> / <a href="../15/sql-createforeigntable.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createforeigndatawrapper.html" title="CREATE FOREIGN DATA WRAPPER">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createfunction.html" title="CREATE FUNCTION">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE FOREIGN DATA WRAPPER </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE FUNCTION</td></tr></table></div><a id="SQL-CREATEFOREIGNTABLE"></a><div class="titlepage"></div><a id="id-1.9.3.66.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">CREATE FOREIGN TABLE</span>
+
+<div class="pgContent"><p>CREATE FOREIGN TABLE — crée une nouvelle table distante</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">
 CREATE FOREIGN TABLE [ IF NOT EXISTS ] <em class="replaceable"><code>nom_table</code></em> ( [
   { <em class="replaceable"><code>nom_colonne</code></em> <em class="replaceable"><code>type_donnee</code></em> [ OPTIONS ( <em class="replaceable"><code>option</code></em> '<em class="replaceable"><code>valeur</code></em>' [, ... ] ) ] [ COLLATE <em class="replaceable"><code>collation</code></em> ] [ <em class="replaceable"><code>contrainte_colonne</code></em> [ ... ] ]
     | <em class="replaceable"><code>contrainte_table</code></em> }
@@ -38,7 +49,11 @@ IN ( <em class="replaceable"><code>expr_limites_partition</code></em> [, ...] ) 
 FROM ( { <em class="replaceable"><code>expr_limites_partition</code></em> | MINVALUE | MAXVALUE } [, ...] )
   TO ( { <em class="replaceable"><code>expr_limites_partition</code></em> | MINVALUE | MAXVALUE } [, ...] ) |
 WITH ( MODULUS <em class="replaceable"><code>literal_numeric</code></em>, REMAINDER <em class="replaceable"><code>literal_numeric</code></em> )
-  </pre></div><div class="refsect1" id="SQL-CREATEFOREIGNTABLE-DESCRIPTION"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="SQL-CREATEFOREIGNTABLE-DESCRIPTION" }
+
+<div class="pgContent"><p>
    La commande <code class="command">CREATE FOREIGN TABLE</code> crée une nouvelle table distante
    dans la base de données courante. La table distante appartient à l'utilisateur qui
    exécute cette commande.
@@ -63,7 +78,11 @@ WITH ( MODULUS <em class="replaceable"><code>literal_numeric</code></em>, REMAIN
    <code class="literal">USAGE</code> sur le serveur distant, ainsi que le droit
    <code class="literal">USAGE</code> sur tous les types de colonne utilisés dans la
    table.
-  </p></div><div class="refsect1" id="id-1.9.3.66.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">IF NOT EXISTS</code></span></dt><dd><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.66.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">IF NOT EXISTS</code></span></dt><dd><p>
       Permet de ne pas retourner d'erreur si une table distante de même nom existe déjà.
       Une simple notice est alors rapportée. À noter que la table distante existante
       n'a potentiellement aucun lien avec la table distante qui aurait pu être créée.
@@ -165,7 +184,11 @@ WITH ( MODULUS <em class="replaceable"><code>literal_numeric</code></em>, REMAIN
       à chaque wrapper de données distantes et sont validées en utilisant
       la fonction de validation du wrapper de données distantes. L'utilisation répétée de la même option
       n'est pas autorisée (bien qu'il soit possible qu'une option de table et de colonne ait le même nom).
-     </p></dd></dl></div></div><div class="refsect1" id="id-1.9.3.66.7"><h2>Notes</h2><p>
+     </p></dd></dl></div></div>
+
+## Notes { id="id-1.9.3.66.7" }
+
+<div class="pgContent"><p>
    Les contraintes sur les tables distantes (comme les clauses
    <code class="literal">CHECK</code> ou <code class="literal">NOT NULL</code>) ne sont pas
    vérifiées par le système <span class="productname">PostgreSQL</span>, et la
@@ -215,7 +238,11 @@ WITH ( MODULUS <em class="replaceable"><code>literal_numeric</code></em>, REMAIN
    table distante renvoie des valeurs pour les colonnes générées en cohérence
    avec l'expression de génération. A nouveau, cela peut engendrer des
    résultats de requête incorrects.
-  </p></div><div class="refsect1" id="SQL-CREATEFOREIGNTABLE-EXAMPLES"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="SQL-CREATEFOREIGNTABLE-EXAMPLES" }
+
+<div class="pgContent"><p>
    Créer une table distante <code class="structname">films</code> qui sera parcourue
    via le serveur <code class="structname">serveur_film</code> :
 
@@ -240,7 +267,11 @@ SERVER serveur_films;
 CREATE FOREIGN TABLE measurement_y2016m07
     PARTITION OF measurement FOR VALUES FROM ('2016-07-01') TO ('2016-08-01')
     SERVER server_07;
-   </pre></div><div class="refsect1" id="SQL-CREATEFOREIGNTABLE-COMPATIBILITY"><h2>Compatibilité</h2><p>
+   </pre></div>
+
+## Compatibilité { id="SQL-CREATEFOREIGNTABLE-COMPATIBILITY" }
+
+<div class="pgContent"><p>
    La commande <code class="command">CREATE FOREIGN TABLE</code> est conforme au standard
    <acronym class="acronym">SQL</acronym>. Toutefois, tout comme la commande
    <a class="link" href="sql-createtable.html" title="CREATE TABLE"><code class="command">CREATE TABLE</code></a>,
@@ -249,4 +280,8 @@ CREATE FOREIGN TABLE measurement_y2016m07
    défaut pour les colonnes est aussi une extension de
    <span class="productname">PostgreSQL</span>. L'héritage de table, dans la forme
    définie par <span class="productname">PostgreSQL</span>, n'est pas standard.
-  </p></div><div class="refsect1" id="id-1.9.3.66.10"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-alterforeigntable.html" title="ALTER FOREIGN TABLE"><span class="refentrytitle">ALTER FOREIGN TABLE</span></a>, <a class="xref" href="sql-dropforeigntable.html" title="DROP FOREIGN TABLE"><span class="refentrytitle">DROP FOREIGN TABLE</span></a>, <a class="xref" href="sql-createtable.html" title="CREATE TABLE"><span class="refentrytitle">CREATE TABLE</span></a>, <a class="xref" href="sql-createserver.html" title="CREATE SERVER"><span class="refentrytitle">CREATE SERVER</span></a>, <a class="xref" href="sql-importforeignschema.html" title="IMPORT FOREIGN SCHEMA"><span class="refentrytitle">IMPORT FOREIGN SCHEMA</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.66.10" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-alterforeigntable.html" title="ALTER FOREIGN TABLE"><span class="refentrytitle">ALTER FOREIGN TABLE</span></a>, <a class="xref" href="sql-dropforeigntable.html" title="DROP FOREIGN TABLE"><span class="refentrytitle">DROP FOREIGN TABLE</span></a>, <a class="xref" href="sql-createtable.html" title="CREATE TABLE"><span class="refentrytitle">CREATE TABLE</span></a>, <a class="xref" href="sql-createserver.html" title="CREATE SERVER"><span class="refentrytitle">CREATE SERVER</span></a>, <a class="xref" href="sql-importforeignschema.html" title="IMPORT FOREIGN SCHEMA"><span class="refentrytitle">IMPORT FOREIGN SCHEMA</span></a></span></div>

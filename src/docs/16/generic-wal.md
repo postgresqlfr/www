@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>Chapitre 65. Enregistrements génériques des journaux de transactions</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="index-cost-estimation.html" title="64.6. Fonctions d'estimation des coûts d'index" /><link rel="next" href="custom-rmgr.html" title="Chapitre 66. Gestionnaires de ressources WAL personnalisées" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-node">Enregistrements génériques des journaux de transactions</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="index-cost-estimation.html" title="64.6. Fonctions d'estimation des coûts d'index">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="internals.html" title="Partie VII. Internes">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="custom-rmgr.html" title="Chapitre 66. Gestionnaires de ressources WAL personnalisées">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">64.6. Fonctions d'estimation des coûts d'index </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Chapitre 66. Gestionnaires de ressources WAL personnalisées</td></tr></table></div><div class="chapter" id="GENERIC-WAL"><div class="titlepage"><div><div><h2 class="title">Chapitre 65. Enregistrements génériques des journaux de transactions</h2></div></div></div><p>
+---
+title: "Chapitre 65. Enregistrements génériques des journaux de transactions"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-node">Enregistrements génériques des journaux de transactions</span><div class="supported-versions">Supported Versions: <a href="../18/generic-wal.html">18</a> / <a href="../17/generic-wal.html">17</a> / <strong>16</strong> / <a href="../15/generic-wal.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="index-cost-estimation.html" title="64.6. Fonctions d'estimation des coûts d'index">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="internals.html" title="Partie VII. Internes">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="custom-rmgr.html" title="Chapitre 66. Gestionnaires de ressources WAL personnalisées">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">64.6. Fonctions d'estimation des coûts d'index </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Chapitre 66. Gestionnaires de ressources WAL personnalisées</td></tr></table></div></div>
+
+## Chapitre 65\. Enregistrements génériques des journaux de transactions { id="GENERIC-WAL" }
+
+<div class="pgContent"><p>
   Bien que tous les modules internes traçant dans les journaux de
   transactions ont leur propre type d'enregistrements WAL, il existe aussi un
   type d'enregistrement générique. Ce type d'enregistrement décrit les
@@ -116,4 +123,4 @@
      déplacement de données dans une page, et pourrait être amélioré dans le
      futur.
     </p></li></ul></div><p>
- </p></div></div></body></html>
+ </p></div>

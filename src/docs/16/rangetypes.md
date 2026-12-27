@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>8.17. Types intervalle de valeurs</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="rowtypes.html" title="8.16. Types composites" /><link rel="next" href="domains.html" title="8.18. Types domaine" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="datatype.html">Types de données</a></span> » <span class="breadcrumb-node">Types intervalle de valeurs</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="rowtypes.html" title="8.16. Types composites">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="datatype.html" title="Chapitre 8. Types de données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="domains.html" title="8.18. Types domaine">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">8.16. Types composites </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 8.18. Types domaine</td></tr></table></div><div class="sect1" id="RANGETYPES"><div class="titlepage"><div><div><h2 class="title" style="clear: both">8.17. Types intervalle de valeurs <a href="#RANGETYPES" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="rangetypes.html#RANGETYPES-BUILTIN">8.17.1. Types internes d'intervalle de valeurs range et multirange</a></span></dt><dt><span class="sect2"><a href="rangetypes.html#RANGETYPES-EXAMPLES">8.17.2. Exemples</a></span></dt><dt><span class="sect2"><a href="rangetypes.html#RANGETYPES-INCLUSIVITY">8.17.3. Bornes inclusives et exclusives</a></span></dt><dt><span class="sect2"><a href="rangetypes.html#RANGETYPES-INFINITE">8.17.4. Intervalles de valeurs infinis (sans borne)</a></span></dt><dt><span class="sect2"><a href="rangetypes.html#RANGETYPES-IO">8.17.5. Saisie/affichage d'intervalle de valeurs</a></span></dt><dt><span class="sect2"><a href="rangetypes.html#RANGETYPES-CONSTRUCT">8.17.6. Construire des intervalles de valeurs ranges et multiranges</a></span></dt><dt><span class="sect2"><a href="rangetypes.html#RANGETYPES-DISCRETE">8.17.7. Types intervalle de valeurs discrètes</a></span></dt><dt><span class="sect2"><a href="rangetypes.html#RANGETYPES-DEFINING">8.17.8. Définir de nouveaux types intervalle de valeurs</a></span></dt><dt><span class="sect2"><a href="rangetypes.html#RANGETYPES-INDEXING">8.17.9. Indexation</a></span></dt><dt><span class="sect2"><a href="rangetypes.html#RANGETYPES-CONSTRAINT">8.17.10. Contraintes sur les intervalles de valeurs</a></span></dt></dl></div><a id="id-1.5.7.25.2" class="indexterm"></a><a id="id-1.5.7.25.3" class="indexterm"></a><a id="id-1.5.7.25.4" class="indexterm"></a><p>
+---
+title: "8.17. Types intervalle de valeurs"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="datatype.html">Types de données</a></span> » <span class="breadcrumb-node">Types intervalle de valeurs</span><div class="supported-versions">Supported Versions: <a href="../18/rangetypes.html">18</a> / <a href="../17/rangetypes.html">17</a> / <strong>16</strong> / <a href="../15/rangetypes.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="rowtypes.html" title="8.16. Types composites">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="datatype.html" title="Chapitre 8. Types de données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="domains.html" title="8.18. Types domaine">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">8.16. Types composites </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 8.18. Types domaine</td></tr></table></div></div>
+
+## 8\.17\. Types intervalle de valeurs { id="RANGETYPES" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="rangetypes.html#RANGETYPES-BUILTIN">8.17.1. Types internes d'intervalle de valeurs range et multirange</a></span></dt><dt><span class="sect2"><a href="rangetypes.html#RANGETYPES-EXAMPLES">8.17.2. Exemples</a></span></dt><dt><span class="sect2"><a href="rangetypes.html#RANGETYPES-INCLUSIVITY">8.17.3. Bornes inclusives et exclusives</a></span></dt><dt><span class="sect2"><a href="rangetypes.html#RANGETYPES-INFINITE">8.17.4. Intervalles de valeurs infinis (sans borne)</a></span></dt><dt><span class="sect2"><a href="rangetypes.html#RANGETYPES-IO">8.17.5. Saisie/affichage d'intervalle de valeurs</a></span></dt><dt><span class="sect2"><a href="rangetypes.html#RANGETYPES-CONSTRUCT">8.17.6. Construire des intervalles de valeurs ranges et multiranges</a></span></dt><dt><span class="sect2"><a href="rangetypes.html#RANGETYPES-DISCRETE">8.17.7. Types intervalle de valeurs discrètes</a></span></dt><dt><span class="sect2"><a href="rangetypes.html#RANGETYPES-DEFINING">8.17.8. Définir de nouveaux types intervalle de valeurs</a></span></dt><dt><span class="sect2"><a href="rangetypes.html#RANGETYPES-INDEXING">8.17.9. Indexation</a></span></dt><dt><span class="sect2"><a href="rangetypes.html#RANGETYPES-CONSTRAINT">8.17.10. Contraintes sur les intervalles de valeurs</a></span></dt></dl></div><a id="id-1.5.7.25.2" class="indexterm"></a><a id="id-1.5.7.25.3" class="indexterm"></a><a id="id-1.5.7.25.4" class="indexterm"></a><p>
   Les types intervalle de valeurs sont des types de données représentant un
   intervalle de valeurs d'un certain type d'élément (appelé
   <em class="firstterm">sous-type</em> de l'intervalle). Par exemple, des
@@ -23,7 +30,11 @@
   une liste triée de ranges non contigus, non vides et non NULL. La plupart des
   opérateurs ranges fonctionnent aussi sur les multiranges, et ils ont quelques
   fonctions à eux.
- </p><div class="sect2" id="RANGETYPES-BUILTIN"><div class="titlepage"><div><div><h3 class="title">8.17.1. Types internes d'intervalle de valeurs range et multirange <a href="#RANGETYPES-BUILTIN" class="id_link">#</a></h3></div></div></div><p>
+ </p></div>
+
+### 8\.17\.1\. Types internes d'intervalle de valeurs range et multirange { id="RANGETYPES-BUILTIN" }
+
+<div class="pgContent"><p>
    PostgreSQL fournit nativement les types intervalle de valeurs suivants :
    </p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
       <code class="type">INT4RANGE</code>  --  Intervalle d'<code class="type">integer</code>,
@@ -46,7 +57,11 @@
      </p></li></ul></div><p>
    Vous pouvez en plus définir vos propres types intervalle de valeurs ;
    voir <a class="xref" href="sql-createtype.html" title="CREATE TYPE"><span class="refentrytitle">CREATE TYPE</span></a> pour plus d'informations.
-  </p></div><div class="sect2" id="RANGETYPES-EXAMPLES"><div class="titlepage"><div><div><h3 class="title">8.17.2. Exemples <a href="#RANGETYPES-EXAMPLES" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 8\.17\.2\. Exemples { id="RANGETYPES-EXAMPLES" }
+
+<div class="pgContent"><p>
    </p><pre class="programlisting">
 CREATE TABLE reservation (room int, during tsrange);
 INSERT INTO reservation VALUES
@@ -71,7 +86,11 @@ SELECT isempty(numrange(1, 5));
    Voir <a class="xref" href="functions-range.html#RANGE-OPERATORS-TABLE" title="Tableau 9.55. Opérateurs sur les intervalles simples">Tableau 9.55</a>
    et <a class="xref" href="functions-range.html#RANGE-FUNCTIONS-TABLE" title="Tableau 9.57. Fonctions sur intervalles simples">Tableau 9.57</a> pour la liste complète des
    opérateurs et fonctions sur les types intervalle de valeurs.
-  </p></div><div class="sect2" id="RANGETYPES-INCLUSIVITY"><div class="titlepage"><div><div><h3 class="title">8.17.3. Bornes inclusives et exclusives <a href="#RANGETYPES-INCLUSIVITY" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 8\.17\.3\. Bornes inclusives et exclusives { id="RANGETYPES-INCLUSIVITY" }
+
+<div class="pgContent"><p>
    Chaque intervalle de valeurs non vide a deux bornes, la borne inférieure et
    la borne supérieure. Tous les points entre ces valeurs sont inclus dans
    l'intervalle.
@@ -91,7 +110,11 @@ SELECT isempty(numrange(1, 5));
    Les fonctions <code class="literal">lower_inc</code> et
    <code class="literal">upper_inc</code> testent respectivement si les bornes
    inférieures et supérieures d'une valeur d'intervalle sont inclusives.
-  </p></div><div class="sect2" id="RANGETYPES-INFINITE"><div class="titlepage"><div><div><h3 class="title">8.17.4. Intervalles de valeurs infinis (sans borne) <a href="#RANGETYPES-INFINITE" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 8\.17\.4\. Intervalles de valeurs infinis (sans borne) { id="RANGETYPES-INFINITE" }
+
+<div class="pgContent"><p>
    La limite basse d'un intervalle peut être omise, signifiant que toutes les
    valeurs inférieures à la limite haute sont incluses dans l'intervalle, par
    exemple <code class="literal">(,3]</code>. De la même façon, si la limite haute d'un
@@ -115,7 +138,11 @@ SELECT isempty(numrange(1, 5));
    Les fonctions <code class="literal">lower_inf</code>
    et <code class="literal">upper_inf</code> testent respectivement si
    les bornes inférieure et supérieure sont infinies.
-  </p></div><div class="sect2" id="RANGETYPES-IO"><div class="titlepage"><div><div><h3 class="title">8.17.5. Saisie/affichage d'intervalle de valeurs <a href="#RANGETYPES-IO" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 8\.17\.5\. Saisie/affichage d'intervalle de valeurs { id="RANGETYPES-IO" }
+
+<div class="pgContent"><p>
    La saisie d'un intervalle de valeurs doit suivre un des modèles suivants:
    </p><pre class="synopsis">
 (<em class="replaceable"><code>borne-inférieure</code></em>,<em class="replaceable"><code>borne-supérieure</code></em>)
@@ -189,7 +216,11 @@ SELECT '{}'::int4multirange;
 SELECT '{[3,7)}'::int4multirange;
 SELECT '{[3,7), [8,9)}'::int4multirange;
 </pre><p>
-  </p></div><div class="sect2" id="RANGETYPES-CONSTRUCT"><div class="titlepage"><div><div><h3 class="title">8.17.6. Construire des intervalles de valeurs ranges et multiranges <a href="#RANGETYPES-CONSTRUCT" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 8\.17\.6\. Construire des intervalles de valeurs ranges et multiranges { id="RANGETYPES-CONSTRUCT" }
+
+<div class="pgContent"><p>
    Chaque type intervalle de valeurs a une fonction constructeur du même nom que
    le type intervalle. Utiliser le constructeur est souvent plus pratique
    que d'écrire une constante d'intervalle littérale puisque cela évite
@@ -231,7 +262,11 @@ SELECT nummultirange();
 SELECT nummultirange(numrange(1.0, 14.0));
 SELECT nummultirange(numrange(1.0, 14.0), numrange(20.0, 25.0));
    </pre><p>
-  </p></div><div class="sect2" id="RANGETYPES-DISCRETE"><div class="titlepage"><div><div><h3 class="title">8.17.7. Types intervalle de valeurs discrètes <a href="#RANGETYPES-DISCRETE" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 8\.17\.7\. Types intervalle de valeurs discrètes { id="RANGETYPES-DISCRETE" }
+
+<div class="pgContent"><p>
    Un type d'intervalle de valeurs discrètes est un intervalle dont le type
    d'élément a un <span class="quote">« <span class="quote">pas</span> »</span> bien défini, comme <code class="type">integer</code> ou
    <code class="type">date</code>. Pour ces types, deux éléments peuvent être dits
@@ -271,7 +306,11 @@ SELECT nummultirange(numrange(1.0, 14.0), numrange(20.0, 25.0));
    les bornes inférieures et exclut les bornes supérieures ; c'est-à-dire
    <code class="literal">[)</code>. Les types intervalles définis par l'utilisateur
    peuvent cependant utiliser d'autres conventions.
-  </p></div><div class="sect2" id="RANGETYPES-DEFINING"><div class="titlepage"><div><div><h3 class="title">8.17.8. Définir de nouveaux types intervalle de valeurs <a href="#RANGETYPES-DEFINING" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 8\.17\.8\. Définir de nouveaux types intervalle de valeurs { id="RANGETYPES-DEFINING" }
+
+<div class="pgContent"><p>
    Les utilisateurs peuvent définir leurs propres types intervalle de valeurs.
    La raison la plus commune de le faire est d'utiliser des intervalles de
    sous-types non prédéfinis.
@@ -354,7 +393,11 @@ SELECT '[11:10, 23:00]'::timerange;
   </pre><p>
    Voir <a class="xref" href="sql-createtype.html" title="CREATE TYPE"><span class="refentrytitle">CREATE TYPE</span></a> pour plus d'informations sur la façon
    de créer des types intervalle de valeurs.
-  </p></div><div class="sect2" id="RANGETYPES-INDEXING"><div class="titlepage"><div><div><h3 class="title">8.17.9. Indexation <a href="#RANGETYPES-INDEXING" class="id_link">#</a></h3></div></div></div><a id="id-1.5.7.25.16.2" class="indexterm"></a><p>
+  </p></div>
+
+### 8\.17\.9\. Indexation { id="RANGETYPES-INDEXING" }
+
+<div class="pgContent"><a id="id-1.5.7.25.16.2" class="indexterm"></a><p>
    Des index GiST et SP-GiST peuvent être créés pour des colonnes de table de type
    intervalle de valeurs ranges.
    Des index GiST peuvent aussi être créés pour les colonnes de types multirange.
@@ -397,7 +440,11 @@ CREATE INDEX reservation_idx ON reservation USING GIST (during);
    dans la réalité. Le support de B-tree et hash pour les types intervalle de valeurs
    est à la base destiné à permettre le tri et le hachage de façon interne dans les
    requêtes, plutôt que pour la création d'un vrai index.
-  </p></div><div class="sect2" id="RANGETYPES-CONSTRAINT"><div class="titlepage"><div><div><h3 class="title">8.17.10. Contraintes sur les intervalles de valeurs <a href="#RANGETYPES-CONSTRAINT" class="id_link">#</a></h3></div></div></div><a id="id-1.5.7.25.17.2" class="indexterm"></a><p>
+  </p></div>
+
+### 8\.17\.10\. Contraintes sur les intervalles de valeurs { id="RANGETYPES-CONSTRAINT" }
+
+<div class="pgContent"><a id="id-1.5.7.25.17.2" class="indexterm"></a><p>
    Bien que <code class="literal">UNIQUE</code> soit une contrainte naturelle pour
    des valeurs scalaires, c'est en générale inutilisable pour des types
    intervalle de valeurs. À la place, une contrainte d'exclusion est
@@ -460,4 +507,4 @@ INSERT INTO room_reservation VALUES
   ( '123B', '[2010-01-01 14:30, 2010-01-01 15:30)' );
 INSERT 0 1
    </pre><p>
-  </p></div></div></div></body></html>
+  </p></div>

@@ -1,6 +1,13 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>F.28. pgcrypto -- fonctions de chiffrement</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="pgbuffercache.html" title="F.27. pg_buffercache -- inspecter l'état du cache disque de PostgreSQL" /><link rel="next" href="pgfreespacemap.html" title="F.29. pg_freespacemap -- examiner la carte des espaces libres" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">pgcrypto  --  fonctions de chiffrement</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="pgbuffercache.html" title="F.27. pg_buffercache  --  inspecter l'état du cache disque de &#10;  PostgreSQL">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="pgfreespacemap.html" title="F.29. pg_freespacemap  --  examiner la carte des espaces libres">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.27. pg_buffercache  --  inspecter l'état du cache disque de 
-  <span class="productname">PostgreSQL</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.29. pg_freespacemap  --  examiner la carte des espaces libres</td></tr></table></div><div class="sect1" id="PGCRYPTO"><div class="titlepage"><div><div><h2 class="title" style="clear: both">F.28. pgcrypto  --  fonctions de chiffrement <a href="#PGCRYPTO" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="pgcrypto.html#PGCRYPTO-GENERAL-HASHING-FUNCS">F.28.1. Fonctions de hachage généralistes</a></span></dt><dt><span class="sect2"><a href="pgcrypto.html#PGCRYPTO-PASSWORD-HASHING-FUNCS">F.28.2. Fonctions de hachage de mot de passe</a></span></dt><dt><span class="sect2"><a href="pgcrypto.html#PGCRYPTO-PGP-ENC-FUNCS">F.28.3. Fonctions de chiffrement PGP</a></span></dt><dt><span class="sect2"><a href="pgcrypto.html#PGCRYPTO-RAW-ENC-FUNCS">F.28.4. Fonctions de chiffrement brut (Raw)</a></span></dt><dt><span class="sect2"><a href="pgcrypto.html#PGCRYPTO-RANDOM-DATA-FUNCS">F.28.5. Fonctions d'octets au hasard</a></span></dt><dt><span class="sect2"><a href="pgcrypto.html#PGCRYPTO-NOTES">F.28.6. Notes</a></span></dt><dt><span class="sect2"><a href="pgcrypto.html#PGCRYPTO-AUTHOR">F.28.7. Auteur</a></span></dt></dl></div><a id="id-1.11.7.39.2" class="indexterm"></a><a id="id-1.11.7.39.3" class="indexterm"></a><p>
+---
+title: "F.28. pgcrypto -- fonctions de chiffrement"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">pgcrypto  --  fonctions de chiffrement</span><div class="supported-versions">Supported Versions: <a href="../18/pgcrypto.html">18</a> / <a href="../17/pgcrypto.html">17</a> / <strong>16</strong> / <a href="../15/pgcrypto.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="pgbuffercache.html" title="F.27. pg_buffercache  --  inspecter l'état du cache disque de &#10;  PostgreSQL">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="pgfreespacemap.html" title="F.29. pg_freespacemap  --  examiner la carte des espaces libres">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.27. pg_buffercache  --  inspecter l'état du cache disque de 
+  <span class="productname">PostgreSQL</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.29. pg_freespacemap  --  examiner la carte des espaces libres</td></tr></table></div></div>
+
+## F\.28\. pgcrypto \-\- fonctions de chiffrement { id="PGCRYPTO" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="pgcrypto.html#PGCRYPTO-GENERAL-HASHING-FUNCS">F.28.1. Fonctions de hachage généralistes</a></span></dt><dt><span class="sect2"><a href="pgcrypto.html#PGCRYPTO-PASSWORD-HASHING-FUNCS">F.28.2. Fonctions de hachage de mot de passe</a></span></dt><dt><span class="sect2"><a href="pgcrypto.html#PGCRYPTO-PGP-ENC-FUNCS">F.28.3. Fonctions de chiffrement PGP</a></span></dt><dt><span class="sect2"><a href="pgcrypto.html#PGCRYPTO-RAW-ENC-FUNCS">F.28.4. Fonctions de chiffrement brut (Raw)</a></span></dt><dt><span class="sect2"><a href="pgcrypto.html#PGCRYPTO-RANDOM-DATA-FUNCS">F.28.5. Fonctions d'octets au hasard</a></span></dt><dt><span class="sect2"><a href="pgcrypto.html#PGCRYPTO-NOTES">F.28.6. Notes</a></span></dt><dt><span class="sect2"><a href="pgcrypto.html#PGCRYPTO-AUTHOR">F.28.7. Auteur</a></span></dt></dl></div><a id="id-1.11.7.39.2" class="indexterm"></a><a id="id-1.11.7.39.3" class="indexterm"></a><p>
   Le module <code class="filename">pgcrypto</code> propose des fonctions de
   cryptographie pour <span class="productname">PostgreSQL</span>.
  </p><p>
@@ -12,7 +19,13 @@
   <code class="filename">pgcrypto</code> requiert OpenSSL et ne sera pas installé si le
   support d'OpenSSL n'a pas été sélectionné lors de la construction de
   PostgreSQL.
- </p><div class="sect2" id="PGCRYPTO-GENERAL-HASHING-FUNCS"><div class="titlepage"><div><div><h3 class="title">F.28.1. Fonctions de hachage généralistes <a href="#PGCRYPTO-GENERAL-HASHING-FUNCS" class="id_link">#</a></h3></div></div></div><div class="sect3" id="PGCRYPTO-GENERAL-HASHING-FUNCS-DIGEST"><div class="titlepage"><div><div><h4 class="title">F.28.1.1. <code class="function">digest()</code> <a href="#PGCRYPTO-GENERAL-HASHING-FUNCS-DIGEST" class="id_link">#</a></h4></div></div></div><a id="id-1.11.7.39.7.2.2" class="indexterm"></a><pre class="synopsis">
+ </p></div>
+
+### F\.28\.1\. Fonctions de hachage généralistes { id="PGCRYPTO-GENERAL-HASHING-FUNCS" }
+
+#### F\.28\.1\.1\. <code class="function">digest()</code> { id="PGCRYPTO-GENERAL-HASHING-FUNCS-DIGEST" }
+
+<div class="pgContent"><a id="id-1.11.7.39.7.2.2" class="indexterm"></a><pre class="synopsis">
     digest(data text, type text) returns bytea
     digest(data bytea, type text) returns bytea
    </pre><p>
@@ -30,7 +43,11 @@
     CREATE OR REPLACE FUNCTION sha1(bytea) returns text AS $$
       SELECT encode(digest($1, 'sha1'), 'hex')
     $$ LANGUAGE SQL STRICT IMMUTABLE;
-   </pre></div><div class="sect3" id="PGCRYPTO-GENERAL-HASHING-FUNCS-HMAC"><div class="titlepage"><div><div><h4 class="title">F.28.1.2. <code class="function">hmac()</code> <a href="#PGCRYPTO-GENERAL-HASHING-FUNCS-HMAC" class="id_link">#</a></h4></div></div></div><a id="id-1.11.7.39.7.3.2" class="indexterm"></a><pre class="synopsis">
+   </pre></div>
+
+#### F\.28\.1\.2\. <code class="function">hmac()</code> { id="PGCRYPTO-GENERAL-HASHING-FUNCS-HMAC" }
+
+<div class="pgContent"><a id="id-1.11.7.39.7.3.2" class="indexterm"></a><pre class="synopsis">
     hmac(data text, key text, type text) returns bytea
     hmac(data bytea, key bytea, type text) returns bytea
    </pre><p>
@@ -44,7 +61,11 @@
    </p><p>
     Si la clé est plus grosse que le bloc haché, il sera tout d'abord haché
     puis le résultat sera utilisé comme clé.
-   </p></div></div><div class="sect2" id="PGCRYPTO-PASSWORD-HASHING-FUNCS"><div class="titlepage"><div><div><h3 class="title">F.28.2. Fonctions de hachage de mot de passe <a href="#PGCRYPTO-PASSWORD-HASHING-FUNCS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### F\.28\.2\. Fonctions de hachage de mot de passe { id="PGCRYPTO-PASSWORD-HASHING-FUNCS" }
+
+<div class="pgContent"><p>
    Les fonctions <code class="function">crypt()</code> et
    <code class="function">gen_salt()</code> sont spécialement conçues pour hacher les
    mots de passe.
@@ -73,7 +94,11 @@
     </p></li></ol></div><p>
    <a class="xref" href="pgcrypto.html#PGCRYPTO-CRYPT-ALGORITHMS" title="Tableau F.18. Algorithmes supportés par crypt()">Tableau F.18</a> liste les algorithmes
    supportés par la fonction <code class="function">crypt()</code>.
-  </p><div class="table" id="PGCRYPTO-CRYPT-ALGORITHMS"><p class="title"><strong>Tableau F.18. Algorithmes supportés par <code class="function">crypt()</code></strong></p><div class="table-contents"><table class="table" summary="Algorithmes supportés par crypt()" border="1"><colgroup><col /><col /><col /><col /><col /><col /></colgroup><thead><tr><th>Algorithme</th><th>Longueur maximum du mot de passe</th><th>Adaptif ?</th><th>Bits sel</th><th>Longueur de la sortie</th><th>Description</th></tr></thead><tbody><tr><td><code class="literal">bf</code></td><td>72</td><td>oui</td><td>128</td><td>60</td><td>Basé sur Blowfish, variante 2a</td></tr><tr><td><code class="literal">md5</code></td><td>unlimited</td><td>non</td><td>48</td><td>34</td><td>crypt() basé sur MD5</td></tr><tr><td><code class="literal">xdes</code></td><td>8</td><td>oui</td><td>24</td><td>20</td><td>DES étendu</td></tr><tr><td><code class="literal">des</code></td><td>8</td><td>non</td><td>12</td><td>13</td><td>crypt original UNIX</td></tr></tbody></table></div></div><br class="table-break" /><div class="sect3" id="PGCRYPTO-PASSWORD-HASHING-FUNCS-CRYPT"><div class="titlepage"><div><div><h4 class="title">F.28.2.1. <code class="function">crypt()</code> <a href="#PGCRYPTO-PASSWORD-HASHING-FUNCS-CRYPT" class="id_link">#</a></h4></div></div></div><a id="id-1.11.7.39.8.7.2" class="indexterm"></a><pre class="synopsis">
+  </p><div class="table" id="PGCRYPTO-CRYPT-ALGORITHMS"><p class="title"><strong>Tableau F.18. Algorithmes supportés par <code class="function">crypt()</code></strong></p><div class="table-contents"><table class="table" summary="Algorithmes supportés par crypt()" border="1"><colgroup><col /><col /><col /><col /><col /><col /></colgroup><thead><tr><th>Algorithme</th><th>Longueur maximum du mot de passe</th><th>Adaptif ?</th><th>Bits sel</th><th>Longueur de la sortie</th><th>Description</th></tr></thead><tbody><tr><td><code class="literal">bf</code></td><td>72</td><td>oui</td><td>128</td><td>60</td><td>Basé sur Blowfish, variante 2a</td></tr><tr><td><code class="literal">md5</code></td><td>unlimited</td><td>non</td><td>48</td><td>34</td><td>crypt() basé sur MD5</td></tr><tr><td><code class="literal">xdes</code></td><td>8</td><td>oui</td><td>24</td><td>20</td><td>DES étendu</td></tr><tr><td><code class="literal">des</code></td><td>8</td><td>non</td><td>12</td><td>13</td><td>crypt original UNIX</td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+#### F\.28\.2\.1\. <code class="function">crypt()</code> { id="PGCRYPTO-PASSWORD-HASHING-FUNCS-CRYPT" }
+
+<div class="pgContent"><a id="id-1.11.7.39.8.7.2" class="indexterm"></a><pre class="synopsis">
     crypt(password text, salt text) returns text
    </pre><p>
     Calcule un hachage de mot de passe (<em class="parameter"><code>password</code></em>)
@@ -92,7 +117,11 @@
     SELECT (pswhash = crypt('entered password', pswhash)) AS pswmatch FROM ... ;
    </pre><p>
     Ceci renvoie <code class="literal">true</code> si le mot de passe saisi est correct.
-   </p></div><div class="sect3" id="PGCRYPTO-PASSWORD-HASHING-FUNCS-GEN-SALT"><div class="titlepage"><div><div><h4 class="title">F.28.2.2. <code class="function">gen_salt()</code> <a href="#PGCRYPTO-PASSWORD-HASHING-FUNCS-GEN-SALT" class="id_link">#</a></h4></div></div></div><a id="id-1.11.7.39.8.8.2" class="indexterm"></a><pre class="synopsis">
+   </p></div>
+
+#### F\.28\.2\.2\. <code class="function">gen\_salt()</code> { id="PGCRYPTO-PASSWORD-HASHING-FUNCS-GEN-SALT" }
+
+<div class="pgContent"><a id="id-1.11.7.39.8.8.2" class="indexterm"></a><pre class="synopsis">
     gen_salt(type text [, iter_count integer ]) returns text
    </pre><p>
     Génère une nouvelle valeur aléatoire sel pour son utilisation avec
@@ -165,7 +194,11 @@
     mots peuvent être craqués plus rapidement que les nombres ci-dessus le
     suggèrent alors qu'un mot de passe sur six caractères qui ne ressemble pas
     à un mot pourrait ne pas être craqué.
-   </p></div></div><div class="sect2" id="PGCRYPTO-PGP-ENC-FUNCS"><div class="titlepage"><div><div><h3 class="title">F.28.3. Fonctions de chiffrement PGP <a href="#PGCRYPTO-PGP-ENC-FUNCS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### F\.28\.3\. Fonctions de chiffrement PGP { id="PGCRYPTO-PGP-ENC-FUNCS" }
+
+<div class="pgContent"><p>
    Les fonctions implémentent la partie chiffrement du standard OpenPGP
    (<a class="ulink" href="https://datatracker.ietf.org/doc/html/rfc4880" target="_top">RFC 4880</a>).
    Les chiffrements à clés symétriques et publiques sont supportés.
@@ -213,7 +246,11 @@
     </p></li><li class="listitem"><p>
      Tout ceci est chiffré avec la clé de la session et placé dans la paquet
      de données.
-    </p></li></ol></div><div class="sect3" id="PGCRYPTO-PGP-ENC-FUNCS-PGP-SYM-ENCRYPT"><div class="titlepage"><div><div><h4 class="title">F.28.3.1. <code class="function">pgp_sym_encrypt()</code> <a href="#PGCRYPTO-PGP-ENC-FUNCS-PGP-SYM-ENCRYPT" class="id_link">#</a></h4></div></div></div><a id="id-1.11.7.39.9.11.2" class="indexterm"></a><a id="id-1.11.7.39.9.11.3" class="indexterm"></a><pre class="synopsis">
+    </p></li></ol></div></div>
+
+#### F\.28\.3\.1\. <code class="function">pgp\_sym\_encrypt()</code> { id="PGCRYPTO-PGP-ENC-FUNCS-PGP-SYM-ENCRYPT" }
+
+<div class="pgContent"><a id="id-1.11.7.39.9.11.2" class="indexterm"></a><a id="id-1.11.7.39.9.11.3" class="indexterm"></a><pre class="synopsis">
     pgp_sym_encrypt(data text, psw text [, options text ]) returns bytea
     pgp_sym_encrypt_bytea(data bytea, psw text [, options text ]) returns bytea
    </pre><p>
@@ -221,7 +258,11 @@
     <em class="parameter"><code>psw</code></em>.
     Le paramètre <em class="parameter"><code>options</code></em> peut contenir des options
     décrites ci-dessous.
-   </p></div><div class="sect3" id="PGCRYPTO-PGP-ENC-FUNCS-PGP-SYM-DECRYPT"><div class="titlepage"><div><div><h4 class="title">F.28.3.2. <code class="function">pgp_sym_decrypt()</code> <a href="#PGCRYPTO-PGP-ENC-FUNCS-PGP-SYM-DECRYPT" class="id_link">#</a></h4></div></div></div><a id="id-1.11.7.39.9.12.2" class="indexterm"></a><a id="id-1.11.7.39.9.12.3" class="indexterm"></a><pre class="synopsis">
+   </p></div>
+
+#### F\.28\.3\.2\. <code class="function">pgp\_sym\_decrypt()</code> { id="PGCRYPTO-PGP-ENC-FUNCS-PGP-SYM-DECRYPT" }
+
+<div class="pgContent"><a id="id-1.11.7.39.9.12.2" class="indexterm"></a><a id="id-1.11.7.39.9.12.3" class="indexterm"></a><pre class="synopsis">
     pgp_sym_decrypt(msg bytea, psw text [, options text ]) returns text
     pgp_sym_decrypt_bytea(msg bytea, psw text [, options text ]) returns bytea
    </pre><p>
@@ -235,7 +276,11 @@
    </p><p>
     Le paramètre <em class="parameter"><code>options</code></em> peut contenir les paramètres
     décrits ci-dessous.
-   </p></div><div class="sect3" id="PGCRYPTO-PGP-ENC-FUNCS-PGP-PUB-ENCRYPT"><div class="titlepage"><div><div><h4 class="title">F.28.3.3. <code class="function">pgp_pub_encrypt()</code> <a href="#PGCRYPTO-PGP-ENC-FUNCS-PGP-PUB-ENCRYPT" class="id_link">#</a></h4></div></div></div><a id="id-1.11.7.39.9.13.2" class="indexterm"></a><a id="id-1.11.7.39.9.13.3" class="indexterm"></a><pre class="synopsis">
+   </p></div>
+
+#### F\.28\.3\.3\. <code class="function">pgp\_pub\_encrypt()</code> { id="PGCRYPTO-PGP-ENC-FUNCS-PGP-PUB-ENCRYPT" }
+
+<div class="pgContent"><a id="id-1.11.7.39.9.13.2" class="indexterm"></a><a id="id-1.11.7.39.9.13.3" class="indexterm"></a><pre class="synopsis">
     pgp_pub_encrypt(data text, key bytea [, options text ]) returns bytea
     pgp_pub_encrypt_bytea(data bytea, key bytea [, options text ]) returns bytea
    </pre><p>
@@ -245,7 +290,11 @@
    </p><p>
     Le paramètre <em class="parameter"><code>options</code></em> peut contenir des options
     décrites ci-dessous.
-   </p></div><div class="sect3" id="PGCRYPTO-PGP-ENC-FUNCS-PGP-PUB-DECRYPT"><div class="titlepage"><div><div><h4 class="title">F.28.3.4. <code class="function">pgp_pub_decrypt()</code> <a href="#PGCRYPTO-PGP-ENC-FUNCS-PGP-PUB-DECRYPT" class="id_link">#</a></h4></div></div></div><a id="id-1.11.7.39.9.14.2" class="indexterm"></a><a id="id-1.11.7.39.9.14.3" class="indexterm"></a><pre class="synopsis">
+   </p></div>
+
+#### F\.28\.3\.4\. <code class="function">pgp\_pub\_decrypt()</code> { id="PGCRYPTO-PGP-ENC-FUNCS-PGP-PUB-DECRYPT" }
+
+<div class="pgContent"><a id="id-1.11.7.39.9.14.2" class="indexterm"></a><a id="id-1.11.7.39.9.14.3" class="indexterm"></a><pre class="synopsis">
     pgp_pub_decrypt(msg bytea, key bytea [, psw text [, options text ]]) returns text
     pgp_pub_decrypt_bytea(msg bytea, key bytea [, psw text [, options text ]]) returns bytea
    </pre><p>
@@ -263,7 +312,11 @@
    </p><p>
     Le paramètre <em class="parameter"><code>options</code></em> peut contenir des options
     décrites ci-dessous.
-   </p></div><div class="sect3" id="PGCRYPTO-PGP-ENC-FUNCS-PGP-KEY-ID"><div class="titlepage"><div><div><h4 class="title">F.28.3.5. <code class="function">pgp_key_id()</code> <a href="#PGCRYPTO-PGP-ENC-FUNCS-PGP-KEY-ID" class="id_link">#</a></h4></div></div></div><a id="id-1.11.7.39.9.15.2" class="indexterm"></a><pre class="synopsis">
+   </p></div>
+
+#### F\.28\.3\.5\. <code class="function">pgp\_key\_id()</code> { id="PGCRYPTO-PGP-ENC-FUNCS-PGP-KEY-ID" }
+
+<div class="pgContent"><a id="id-1.11.7.39.9.15.2" class="indexterm"></a><pre class="synopsis">
     pgp_key_id(bytea) returns text
    </pre><p>
     <code class="function">pgp_key_id</code> extrait l'identifiant de la clé pour
@@ -287,7 +340,11 @@
     rare mais normal. L'application client doit alors essayer de déchiffer avec
     chacune d'elle pour voir laquelle correspond  --  ce qui revient à la
     gestion de <code class="literal">ANYKEY</code>.
-   </p></div><div class="sect3" id="PGCRYPTO-PGP-ENC-FUNCS-ARMOR"><div class="titlepage"><div><div><h4 class="title">F.28.3.6. <code class="function">armor()</code>, <code class="function">dearmor()</code> <a href="#PGCRYPTO-PGP-ENC-FUNCS-ARMOR" class="id_link">#</a></h4></div></div></div><a id="id-1.11.7.39.9.16.2" class="indexterm"></a><a id="id-1.11.7.39.9.16.3" class="indexterm"></a><pre class="synopsis">
+   </p></div>
+
+#### F\.28\.3\.6\. <code class="function">armor()</code>, <code class="function">dearmor()</code> { id="PGCRYPTO-PGP-ENC-FUNCS-ARMOR" }
+
+<div class="pgContent"><a id="id-1.11.7.39.9.16.2" class="indexterm"></a><a id="id-1.11.7.39.9.16.3" class="indexterm"></a><pre class="synopsis">
     armor(data bytea [ , keys text[], values text[] ]) returns text
     dearmor(data text) returns bytea
    </pre><p>
@@ -300,7 +357,11 @@
     clé/valeur. Les deux tableaux doivent avoir une seule dimension, et ils
     doivent avoir la même longueur. Les clés et valeurs ne peuvent pas
     contenir de caractères non ASCII.
-   </p></div><div class="sect3" id="PGCRYPTO-PGP-ENC-FUNCS-PGP-ARMOR-HEADERS"><div class="titlepage"><div><div><h4 class="title">F.28.3.7. <code class="function">pgp_armor_headers</code> <a href="#PGCRYPTO-PGP-ENC-FUNCS-PGP-ARMOR-HEADERS" class="id_link">#</a></h4></div></div></div><a id="id-1.11.7.39.9.17.2" class="indexterm"></a><pre class="synopsis">
+   </p></div>
+
+#### F\.28\.3\.7\. <code class="function">pgp\_armor\_headers</code> { id="PGCRYPTO-PGP-ENC-FUNCS-PGP-ARMOR-HEADERS" }
+
+<div class="pgContent"><a id="id-1.11.7.39.9.17.2" class="indexterm"></a><pre class="synopsis">
 pgp_armor_headers(data text, key out text, value out text) returns setof record
    </pre><p>
     <code class="function">pgp_armor_headers()</code> extrait les en-têtes d'armure à
@@ -308,7 +369,11 @@ pgp_armor_headers(data text, key out text, value out text) returns setof record
     de lignes avec deux colonnes, une clé et une valeur. Si les clés ou
     valeurs contiennent des caractères non ASCII, ils sont traités avec
     l'encodage UTF-8.
-   </p></div><div class="sect3" id="PGCRYPTO-PGP-ENC-FUNCS-OPTS"><div class="titlepage"><div><div><h4 class="title">F.28.3.8. Options pour les fonctions PGP <a href="#PGCRYPTO-PGP-ENC-FUNCS-OPTS" class="id_link">#</a></h4></div></div></div><p>
+   </p></div>
+
+#### F\.28\.3\.8\. Options pour les fonctions PGP { id="PGCRYPTO-PGP-ENC-FUNCS-OPTS" }
+
+<div class="pgContent"><p>
     Les options sont nommées de façon similaires à GnuPG. Les valeurs sont
     fournies après un signe d'égalité ; les options sont séparées par
     des virgules. Par exemple :
@@ -322,13 +387,21 @@ pgp_armor_headers(data text, key out text, value out text) returns setof record
     Les options les plus intéressantes sont probablement
     <code class="literal">compression-algo</code> et <code class="literal">unicode-mode</code>.
     Le reste doit avoir des valeurs par défaut raisonnables.
-   </p><div class="sect4" id="PGCRYPTO-PGP-ENC-FUNCS-OPTS-CIPHER-ALGO"><div class="titlepage"><div><div><h5 class="title">F.28.3.8.1. cipher-algo <a href="#PGCRYPTO-PGP-ENC-FUNCS-OPTS-CIPHER-ALGO" class="id_link">#</a></h5></div></div></div><p>
+   </p></div>
+
+##### F\.28\.3\.8\.1\. cipher\-algo { id="PGCRYPTO-PGP-ENC-FUNCS-OPTS-CIPHER-ALGO" }
+
+<div class="pgContent"><p>
      Quel algorithme de chiffrement à utiliser.
     </p><div class="literallayout"><p><br />
      Valeurs : bf, aes128, aes192, aes256, 3des, cast5<br />
      Par défaut : aes128<br />
      Applique à : pgp_sym_encrypt, pgp_pub_encrypt<br />
-    </p></div></div><div class="sect4" id="PGCRYPTO-PGP-ENC-FUNCS-OPTS-COMPRESS-ALGO"><div class="titlepage"><div><div><h5 class="title">F.28.3.8.2. compress-algo <a href="#PGCRYPTO-PGP-ENC-FUNCS-OPTS-COMPRESS-ALGO" class="id_link">#</a></h5></div></div></div><p>
+    </p></div></div>
+
+##### F\.28\.3\.8\.2\. compress\-algo { id="PGCRYPTO-PGP-ENC-FUNCS-OPTS-COMPRESS-ALGO" }
+
+<div class="pgContent"><p>
      Algorithme de compression à utiliser. Seulement disponible si
      <span class="productname">PostgreSQL</span> a été construit avec zlib.
     </p><div class="literallayout"><p><br />
@@ -338,14 +411,22 @@ pgp_armor_headers(data text, key out text, value out text) returns setof record
      2 -  compression ZLIB [=ZIP plus meta-data and block-CRC's]<br />
      Par défaut : 0<br />
      S'applique à : pgp_sym_encrypt, pgp_pub_encrypt<br />
-    </p></div></div><div class="sect4" id="PGCRYPTO-PGP-ENC-FUNCS-OPTS-COMPRESS-LEVEL"><div class="titlepage"><div><div><h5 class="title">F.28.3.8.3. compress-level <a href="#PGCRYPTO-PGP-ENC-FUNCS-OPTS-COMPRESS-LEVEL" class="id_link">#</a></h5></div></div></div><p>
+    </p></div></div>
+
+##### F\.28\.3\.8\.3\. compress\-level { id="PGCRYPTO-PGP-ENC-FUNCS-OPTS-COMPRESS-LEVEL" }
+
+<div class="pgContent"><p>
      Niveau de compression. Les grands niveaux compressent mieux mais sont plus
      lents. 0 désactive la compression.
     </p><div class="literallayout"><p><br />
      Valeurs : 0, 1-9<br />
      Par défaut : 6<br />
      S'applique à : pgp_sym_encrypt, pgp_pub_encrypt<br />
-    </p></div></div><div class="sect4" id="PGCRYPTO-PGP-ENC-FUNCS-OPTS-CONVERT-CRLF"><div class="titlepage"><div><div><h5 class="title">F.28.3.8.4. convert-crlf <a href="#PGCRYPTO-PGP-ENC-FUNCS-OPTS-CONVERT-CRLF" class="id_link">#</a></h5></div></div></div><p>
+    </p></div></div>
+
+##### F\.28\.3\.8\.4\. convert\-crlf { id="PGCRYPTO-PGP-ENC-FUNCS-OPTS-CONVERT-CRLF" }
+
+<div class="pgContent"><p>
      Précise si <code class="literal">\n</code> doit être converti en
      <code class="literal">\r\n</code> lors du chiffrement et <code class="literal">\r\n</code> en
      <code class="literal">\n</code>  lors du déchiffrement. La <acronym class="acronym">RFC</acronym>
@@ -358,7 +439,11 @@ pgp_armor_headers(data text, key out text, value out text) returns setof record
      Par défaut : 0<br />
      S'applique à : pgp_sym_encrypt, pgp_pub_encrypt, pgp_sym_decrypt,<br />
      pgp_pub_decrypt<br />
-    </p></div></div><div class="sect4" id="PGCRYPTO-PGP-ENC-FUNCS-OPTS-DISABLE-MDC"><div class="titlepage"><div><div><h5 class="title">F.28.3.8.5. disable-mdc <a href="#PGCRYPTO-PGP-ENC-FUNCS-OPTS-DISABLE-MDC" class="id_link">#</a></h5></div></div></div><p>
+    </p></div></div>
+
+##### F\.28\.3\.8\.5\. disable\-mdc { id="PGCRYPTO-PGP-ENC-FUNCS-OPTS-DISABLE-MDC" }
+
+<div class="pgContent"><p>
      Ne protège pas les données avec SHA-1. La seule bonne raison pour utiliser
      cette option est d'avoir une compatibilité avec les anciens produits PGP
      précédant l'ajout de paquets protégés SHA-1 dans la <acronym class="acronym">RFC</acronym>
@@ -368,7 +453,11 @@ pgp_armor_headers(data text, key out text, value out text) returns setof record
      Valeurs : 0, 1<br />
      Par défaut : 0<br />
      S'applique à : pgp_sym_encrypt, pgp_pub_encrypt<br />
-    </p></div></div><div class="sect4" id="PGCRYPTO-PGP-ENC-FUNCS-OPTS-SESS-KEY"><div class="titlepage"><div><div><h5 class="title">F.28.3.8.6. sess-key <a href="#PGCRYPTO-PGP-ENC-FUNCS-OPTS-SESS-KEY" class="id_link">#</a></h5></div></div></div><p>
+    </p></div></div>
+
+##### F\.28\.3\.8\.6\. sess\-key { id="PGCRYPTO-PGP-ENC-FUNCS-OPTS-SESS-KEY" }
+
+<div class="pgContent"><p>
      Utilise la clé de session séparée. Le chiffrement par clé publique utilise
      toujours une clé de session séparée, c'est pour le chiffrement de clé
      symétrique, qui utilise directement par défaut S2K.
@@ -376,7 +465,11 @@ pgp_armor_headers(data text, key out text, value out text) returns setof record
      Valeurs : 0, 1<br />
      Par défaut : 0<br />
      S'applique à : pgp_sym_encrypt<br />
-    </p></div></div><div class="sect4" id="PGCRYPTO-PGP-ENC-FUNCS-OPTS-S2K-MODE"><div class="titlepage"><div><div><h5 class="title">F.28.3.8.7. s2k-mode <a href="#PGCRYPTO-PGP-ENC-FUNCS-OPTS-S2K-MODE" class="id_link">#</a></h5></div></div></div><p>
+    </p></div></div>
+
+##### F\.28\.3\.8\.7\. s2k\-mode { id="PGCRYPTO-PGP-ENC-FUNCS-OPTS-S2K-MODE" }
+
+<div class="pgContent"><p>
      Algorithme S2K à utiliser.
     </p><div class="literallayout"><p><br />
      Valeurs :<br />
@@ -385,25 +478,41 @@ pgp_armor_headers(data text, key out text, value out text) returns setof record
      3 - Décompte variables des itérations.<br />
      Par défaut : 3<br />
      S'applique à : pgp_sym_encrypt<br />
-    </p></div></div><div class="sect4" id="PGCRYPTO-PGP-ENC-FUNCS-OPTS-S2K-COUNT"><div class="titlepage"><div><div><h5 class="title">F.28.3.8.8. s2k-count <a href="#PGCRYPTO-PGP-ENC-FUNCS-OPTS-S2K-COUNT" class="id_link">#</a></h5></div></div></div><p>
+    </p></div></div>
+
+##### F\.28\.3\.8\.8\. s2k\-count { id="PGCRYPTO-PGP-ENC-FUNCS-OPTS-S2K-COUNT" }
+
+<div class="pgContent"><p>
      Le nombre d'itérations de l'algorithme S2K à utiliser. La valeur doit être
      comprise entre 1024 et 65011712, valeurs incluses.
     </p><div class="literallayout"><p><br />
      Par défaut : Une valeur aléatoire entre 65536 et 253952<br />
      S'applique à : pgp_sym_encrypt, seulement avec s2k-mode=3<br />
-    </p></div></div><div class="sect4" id="PGCRYPTO-PGP-ENC-FUNCS-OPTS-S2K-DIGEST-ALGO"><div class="titlepage"><div><div><h5 class="title">F.28.3.8.9. s2k-digest-algo <a href="#PGCRYPTO-PGP-ENC-FUNCS-OPTS-S2K-DIGEST-ALGO" class="id_link">#</a></h5></div></div></div><p>
+    </p></div></div>
+
+##### F\.28\.3\.8\.9\. s2k\-digest\-algo { id="PGCRYPTO-PGP-ENC-FUNCS-OPTS-S2K-DIGEST-ALGO" }
+
+<div class="pgContent"><p>
      Algorithme digest à utiliser dans le calcul S2K.
     </p><div class="literallayout"><p><br />
      Valeurs : md5, sha1<br />
      Par défaut : sha1<br />
      S'applique à : pgp_sym_encrypt<br />
-    </p></div></div><div class="sect4" id="PGCRYPTO-PGP-ENC-FUNCS-OPTS-S2K-CIPHER-ALGO"><div class="titlepage"><div><div><h5 class="title">F.28.3.8.10. s2k-cipher-algo <a href="#PGCRYPTO-PGP-ENC-FUNCS-OPTS-S2K-CIPHER-ALGO" class="id_link">#</a></h5></div></div></div><p>
+    </p></div></div>
+
+##### F\.28\.3\.8\.10\. s2k\-cipher\-algo { id="PGCRYPTO-PGP-ENC-FUNCS-OPTS-S2K-CIPHER-ALGO" }
+
+<div class="pgContent"><p>
      Chiffrement à utiliser pour le chiffrage de la clé de session séparée.
     </p><div class="literallayout"><p><br />
      Valeurs : bf, aes, aes128, aes192, aes256<br />
      Par défaut : use cipher-algo<br />
      S'applique à : pgp_sym_encrypt<br />
-    </p></div></div><div class="sect4" id="PGCRYPTO-PGP-ENC-FUNCS-OPTS-UNICODE-MODE"><div class="titlepage"><div><div><h5 class="title">F.28.3.8.11. unicode-mode <a href="#PGCRYPTO-PGP-ENC-FUNCS-OPTS-UNICODE-MODE" class="id_link">#</a></h5></div></div></div><p>
+    </p></div></div>
+
+##### F\.28\.3\.8\.11\. unicode\-mode { id="PGCRYPTO-PGP-ENC-FUNCS-OPTS-UNICODE-MODE" }
+
+<div class="pgContent"><p>
      Sélection de la conversion des données texte à partir de l'encodage interne
      de la base vers l'UTF-8 et inversement. Si votre base de données est déjà
      en UTF-8, aucune conversion ne sera réalisée, seules les données seront
@@ -412,7 +521,11 @@ pgp_armor_headers(data text, key out text, value out text) returns setof record
      Valeurs : 0, 1<br />
      Par défaut : 0<br />
      S'applique à : pgp_sym_encrypt, pgp_pub_encrypt<br />
-    </p></div></div><div class="sect4" id="PGCRYPTO-PGP-ENC-FUNCS-OPTS-IGNORE-CIPHER-FAILURE"><div class="titlepage"><div><div><h5 class="title">F.28.3.8.12. ignore-cipher-failure <a href="#PGCRYPTO-PGP-ENC-FUNCS-OPTS-IGNORE-CIPHER-FAILURE" class="id_link">#</a></h5></div></div></div><p>
+    </p></div></div>
+
+##### F\.28\.3\.8\.12\. ignore\-cipher\-failure { id="PGCRYPTO-PGP-ENC-FUNCS-OPTS-IGNORE-CIPHER-FAILURE" }
+
+<div class="pgContent"><p>
      Dangereux ! Demande à pgcrypto d'utiliser un algorithme de déchiffrage
      incorrect correspondant au comportement historique avant le correctif pour
      CVE-2026-14663, en ignorant complètement les échecs du
@@ -439,7 +552,11 @@ pgp_armor_headers(data text, key out text, value out text) returns setof record
 Valeurs : 0, 1<br />
 Par défaut : 0<br />
 S'applique à : pgp_sym_decrypt, pgp_pub_decrypt<br />
-</p></div></div></div><div class="sect3" id="PGCRYPTO-PGP-ENC-FUNCS-GNUPG"><div class="titlepage"><div><div><h4 class="title">F.28.3.9. Générer des clés PGP avec GnuPG <a href="#PGCRYPTO-PGP-ENC-FUNCS-GNUPG" class="id_link">#</a></h4></div></div></div><p>
+</p></div></div>
+
+#### F\.28\.3\.9\. Générer des clés PGP avec GnuPG { id="PGCRYPTO-PGP-ENC-FUNCS-GNUPG" }
+
+<div class="pgContent"><p>
     Pour générer une nouvelle clé :
    </p><pre class="programlisting">
    gpg --gen-key
@@ -471,7 +588,11 @@ S'applique à : pgp_sym_decrypt, pgp_pub_decrypt<br />
     le <a class="ulink" href="https://www.gnupg.org/gph/en/manual.html" target="_top">livre « GNU
      Privacy Handbook »</a> et d'autres documents sur le
     <a class="ulink" href="https://www.gnupg.org/" target="_top">site gnupg.org</a>.
-   </p></div><div class="sect3" id="PGCRYPTO-PGP-ENC-FUNCS-LIMITATIONS"><div class="titlepage"><div><div><h4 class="title">F.28.3.10. Limites du code PGP <a href="#PGCRYPTO-PGP-ENC-FUNCS-LIMITATIONS" class="id_link">#</a></h4></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
+   </p></div>
+
+#### F\.28\.3\.10\. Limites du code PGP { id="PGCRYPTO-PGP-ENC-FUNCS-LIMITATIONS" }
+
+<div class="pgContent"><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
       Pas de support des signatures. Cela signifie aussi qu'on ne peut pas
       vérifier si la sous-clé de chiffrage appartient bien à la clé maître.
      </p></li><li class="listitem"><p>
@@ -483,7 +604,11 @@ S'applique à : pgp_sym_decrypt, pgp_pub_decrypt<br />
       c'est une pratique courante. D'un autre côté, vous ne devez pas utiliser
       vos clés GPG/PGP habituelles avec <code class="filename">pgcrypto</code>, mais en
       créer de nouvelles car l'utilisation est assez différente.
-     </p></li></ul></div></div></div><div class="sect2" id="PGCRYPTO-RAW-ENC-FUNCS"><div class="titlepage"><div><div><h3 class="title">F.28.4. Fonctions de chiffrement brut (Raw) <a href="#PGCRYPTO-RAW-ENC-FUNCS" class="id_link">#</a></h3></div></div></div><p>
+     </p></li></ul></div></div>
+
+### F\.28\.4\. Fonctions de chiffrement brut (Raw) { id="PGCRYPTO-RAW-ENC-FUNCS" }
+
+<div class="pgContent"><p>
    Ces fonctions exécutent directement un calcul des données ; ils n'ont
    pas de fonctionnalités avancées de chiffrement PGP. Du coup, ils ont les
    problèmes majeurs suivant :
@@ -542,7 +667,11 @@ S'applique à : pgp_sym_decrypt, pgp_pub_decrypt<br />
    l'alignement si la taille de données ne correspond à un multiple de la
    taille du bloc. Elle a pour valeur par défaut que des zéros dans les
    fonctions sans ce paramètre.
-  </p></div><div class="sect2" id="PGCRYPTO-RANDOM-DATA-FUNCS"><div class="titlepage"><div><div><h3 class="title">F.28.5. Fonctions d'octets au hasard <a href="#PGCRYPTO-RANDOM-DATA-FUNCS" class="id_link">#</a></h3></div></div></div><a id="id-1.11.7.39.11.2" class="indexterm"></a><pre class="synopsis">
+  </p></div>
+
+### F\.28\.5\. Fonctions d'octets au hasard { id="PGCRYPTO-RANDOM-DATA-FUNCS" }
+
+<div class="pgContent"><a id="id-1.11.7.39.11.2" class="indexterm"></a><pre class="synopsis">
    gen_random_bytes(count integer) returns bytea
   </pre><p>
    Renvoie <em class="parameter"><code>count</code></em>) octets pour un chiffrement fort.
@@ -554,7 +683,13 @@ gen_random_uuid() returns uuid
    Retourne un UUID de version 4 (aléatoire). (Obsolète, cette fonction appelle
    en interne la <a class="link" href="functions-uuid.html" title="9.14. Fonctions UUID">fonction native </a> du même
    nom.)
-  </p></div><div class="sect2" id="PGCRYPTO-NOTES"><div class="titlepage"><div><div><h3 class="title">F.28.6. Notes <a href="#PGCRYPTO-NOTES" class="id_link">#</a></h3></div></div></div><div class="sect3" id="PGCRYPTO-NOTES-CONFIG"><div class="titlepage"><div><div><h4 class="title">F.28.6.1. Configuration <a href="#PGCRYPTO-NOTES-CONFIG" class="id_link">#</a></h4></div></div></div><p>
+  </p></div>
+
+### F\.28\.6\. Notes { id="PGCRYPTO-NOTES" }
+
+#### F\.28\.6\.1\. Configuration { id="PGCRYPTO-NOTES-CONFIG" }
+
+<div class="pgContent"><p>
     <code class="filename">pgcrypto</code> se configure lui-même suivant les
     découvertes du script <code class="literal">configure</code> principal de PostgreSQL.
     Les options qui l'affectent sont <code class="literal">--with-zlib</code> et
@@ -570,11 +705,19 @@ gen_random_uuid() returns uuid
     d'<span class="productname">OpenSSL</span>, l'ancien fournisseur doit être
     activé dans le fichier de configuration <code class="filename">openssl.cnf</code>
     pour utiliser les chiffrements les plus anciens comme DES ou Blowfish.
-   </p></div><div class="sect3" id="PGCRYPTO-NOTES-NULL-HANDLING"><div class="titlepage"><div><div><h4 class="title">F.28.6.2. Gestion des NULL <a href="#PGCRYPTO-NOTES-NULL-HANDLING" class="id_link">#</a></h4></div></div></div><p>
+   </p></div>
+
+#### F\.28\.6\.2\. Gestion des NULL { id="PGCRYPTO-NOTES-NULL-HANDLING" }
+
+<div class="pgContent"><p>
     Comme le standard SQL le demande, toutes les fonctions renvoient NULL si
     un des arguments est NULL. Cela peut permettre une faille de sécurité si
     c'est utilisé sans précaution.
-   </p></div><div class="sect3" id="PGCRYPTO-NOTES-SEC-LIMITS"><div class="titlepage"><div><div><h4 class="title">F.28.6.3. Limites de la sécurité <a href="#PGCRYPTO-NOTES-SEC-LIMITS" class="id_link">#</a></h4></div></div></div><p>
+   </p></div>
+
+#### F\.28\.6\.3\. Limites de la sécurité { id="PGCRYPTO-NOTES-SEC-LIMITS" }
+
+<div class="pgContent"><p>
     Toutes les fonctions de <code class="filename">pgcrypto</code> sont exécutées au
     sein du serveur de bases de données. Cela signifie que toutes les données
     et les mots de passe sont passés entre <code class="filename">pgcrypto</code> et
@@ -589,9 +732,13 @@ gen_random_uuid() returns uuid
      auxiliaire</a>. Par exemple, le temps requis pour terminer l'exécution
     d'une fonction de déchiffrement de <code class="filename">pgcrypto</code> varie
     suivant les texts de déchiffrement d'une certaine taille.
-   </p></div></div><div class="sect2" id="PGCRYPTO-AUTHOR"><div class="titlepage"><div><div><h3 class="title">F.28.7. Auteur <a href="#PGCRYPTO-AUTHOR" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### F\.28\.7\. Auteur { id="PGCRYPTO-AUTHOR" }
+
+<div class="pgContent"><p>
    Marko Kreen <code class="email">&lt;<a class="email" href="mailto:markokr@gmail.com">markokr@gmail.com</a>&gt;</code>
   </p><p>
    <code class="filename">pgcrypto</code> utilise du code provenant des sources
    suivantes :
-  </p><div class="informaltable"><table class="informaltable" border="1"><colgroup><col /><col /><col /></colgroup><thead><tr><th>Algorithme</th><th>Auteur</th><th>Origine du source</th></tr></thead><tbody><tr><td>DES crypt</td><td>David Burren and others</td><td>FreeBSD libcrypt</td></tr><tr><td>MD5 crypt</td><td>Poul-Henning Kamp</td><td>FreeBSD libcrypt</td></tr><tr><td>Blowfish crypt</td><td>Solar Designer</td><td>www.openwall.com</td></tr></tbody></table></div></div></div></div></body></html>
+  </p><div class="informaltable"><table class="informaltable" border="1"><colgroup><col /><col /><col /></colgroup><thead><tr><th>Algorithme</th><th>Auteur</th><th>Origine du source</th></tr></thead><tbody><tr><td>DES crypt</td><td>David Burren and others</td><td>FreeBSD libcrypt</td></tr><tr><td>MD5 crypt</td><td>Poul-Henning Kamp</td><td>FreeBSD libcrypt</td></tr><tr><td>Blowfish crypt</td><td>Solar Designer</td><td>www.openwall.com</td></tr></tbody></table></div></div>

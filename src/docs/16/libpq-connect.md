@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>34.1. Fonctions de contrôle de connexion à la base de données</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="libpq.html" title="Chapitre 34. libpq -- Bibliothèque C" /><link rel="next" href="libpq-status.html" title="34.2. Fonctions de statut de connexion" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="libpq.html"><span class="application">libpq</span>  --  Bibliothèque C</a></span> » <span class="breadcrumb-node">Fonctions de contrôle de connexion à la base de données</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="libpq.html" title="Chapitre 34. libpq  --  Bibliothèque C">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="libpq.html" title="Chapitre 34. libpq  --  Bibliothèque C">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="libpq-status.html" title="34.2. Fonctions de statut de connexion">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 34. <span class="application">libpq</span>  --  Bibliothèque C </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 34.2. Fonctions de statut de connexion</td></tr></table></div><div class="sect1" id="LIBPQ-CONNECT"><div class="titlepage"><div><div><h2 class="title" style="clear: both">34.1. Fonctions de contrôle de connexion à la base de données <a href="#LIBPQ-CONNECT" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="libpq-connect.html#LIBPQ-CONNSTRING">34.1.1. Chaînes de connexion</a></span></dt><dt><span class="sect2"><a href="libpq-connect.html#LIBPQ-PARAMKEYWORDS">34.1.2. Mots clés de la chaîne de connexion</a></span></dt></dl></div><p>
+---
+title: "34.1. Fonctions de contrôle de connexion à la base de données"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="libpq.html"><span class="application">libpq</span>  --  Bibliothèque C</a></span> » <span class="breadcrumb-node">Fonctions de contrôle de connexion à la base de données</span><div class="supported-versions">Supported Versions: <a href="../18/libpq-connect.html">18</a> / <a href="../17/libpq-connect.html">17</a> / <strong>16</strong> / <a href="../15/libpq-connect.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="libpq.html" title="Chapitre 34. libpq  --  Bibliothèque C">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="libpq.html" title="Chapitre 34. libpq  --  Bibliothèque C">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="libpq-status.html" title="34.2. Fonctions de statut de connexion">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 34. <span class="application">libpq</span>  --  Bibliothèque C </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 34.2. Fonctions de statut de connexion</td></tr></table></div></div>
+
+## 34\.1\. Fonctions de contrôle de connexion à la base de données { id="LIBPQ-CONNECT" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="libpq-connect.html#LIBPQ-CONNSTRING">34.1.1. Chaînes de connexion</a></span></dt><dt><span class="sect2"><a href="libpq-connect.html#LIBPQ-PARAMKEYWORDS">34.1.2. Mots clés de la chaîne de connexion</a></span></dt></dl></div><p>
    Les fonctions suivantes concernent la réalisation d'une connexion avec un
    serveur <span class="productname">PostgreSQL</span>. Un programme peut avoir
    plusieurs connexions ouvertes sur des serveurs à un même moment (une raison
@@ -542,7 +549,11 @@ int callback_fn(char *buf, int size, PGconn *conn);
 PQsslKeyPassHook_OpenSSL_type PQgetSSLKeyPassHook_OpenSSL(void);
        </pre><p>
       </p></dd></dl></div><p>
-  </p><div class="sect2" id="LIBPQ-CONNSTRING"><div class="titlepage"><div><div><h3 class="title">34.1.1. Chaînes de connexion <a href="#LIBPQ-CONNSTRING" class="id_link">#</a></h3></div></div></div><a id="id-1.7.3.8.3.2" class="indexterm"></a><a id="id-1.7.3.8.3.3" class="indexterm"></a><p>
+  </p></div>
+
+### 34\.1\.1\. Chaînes de connexion { id="LIBPQ-CONNSTRING" }
+
+<div class="pgContent"><a id="id-1.7.3.8.3.2" class="indexterm"></a><a id="id-1.7.3.8.3.3" class="indexterm"></a><p>
     Plusieurs fonctions de la bibliothèque <span class="application">libpq</span>
     analysent une chaîne donnée par l'utilisateur pour obtenir les paramètres
     de connexion. Deux formats sont acceptés pour ces chaînes :
@@ -551,7 +562,11 @@ PQsslKeyPassHook_OpenSSL_type PQgetSSLKeyPassHook_OpenSSL(void);
     <a class="ulink" href="https://datatracker.ietf.org/doc/html/rfc3986" target="_top">RFC
      3986</a>, sauf que les chaînes de connexions multi hôtes sont
     autorisées, comme décrit ci-dessous.
-   </p><div class="sect3" id="LIBPQ-CONNSTRING-KEYWORD-VALUE"><div class="titlepage"><div><div><h4 class="title">34.1.1.1. Chaînes de connexion clé/valeur <a href="#LIBPQ-CONNSTRING-KEYWORD-VALUE" class="id_link">#</a></h4></div></div></div><p>
+   </p></div>
+
+#### 34\.1\.1\.1\. Chaînes de connexion clé/valeur { id="LIBPQ-CONNSTRING-KEYWORD-VALUE" }
+
+<div class="pgContent"><p>
      Dans le format mot clé/valeur, chaque configuration de paramètre se
      présente sous la forme <em class="replaceable"><code>mot clé</code></em>
      <code class="literal">=</code> <em class="replaceable"><code>valeur</code></em> avec des espaces
@@ -568,7 +583,11 @@ PQsslKeyPassHook_OpenSSL_type PQgetSSLKeyPassHook_OpenSSL(void);
      </pre><p>
     </p><p>
      Les mots clés reconnus pour les paramètres sont listés dans <a class="xref" href="libpq-connect.html#LIBPQ-PARAMKEYWORDS" title="34.1.2. Mots clés de la chaîne de connexion">Section 34.1.2</a>.
-    </p></div><div class="sect3" id="LIBPQ-CONNSTRING-URIS"><div class="titlepage"><div><div><h4 class="title">34.1.1.2. URI de connexion <a href="#LIBPQ-CONNSTRING-URIS" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 34\.1\.1\.2\. URI de connexion { id="LIBPQ-CONNSTRING-URIS" }
+
+<div class="pgContent"><p>
      La forme générale pour une <acronym class="acronym">URI</acronym> de connexion est :
      </p><pre class="synopsis">
       postgresql://[utilisateur[:mot_de_passe]@][hote][:port][,...][/nom_base][?param1=valeur1&amp;...]
@@ -651,7 +670,11 @@ postgresql://user@localhost:5433/mydb?options=-c%20synchronous_commit%3Doff
      <code class="literal">host=host1,host2,host3 port=port1,port2,port3</code>. Comme
      indiqué plus en détails plus bas, chaque hôte sera testé à son tour
      jusqu'à ce qu'une connexion soit établie avec succès.
-    </p></div><div class="sect3" id="LIBPQ-MULTIPLE-HOSTS"><div class="titlepage"><div><div><h4 class="title">34.1.1.3. Spécifier plusieurs hôtes <a href="#LIBPQ-MULTIPLE-HOSTS" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 34\.1\.1\.3\. Spécifier plusieurs hôtes { id="LIBPQ-MULTIPLE-HOSTS" }
+
+<div class="pgContent"><p>
      Il est possible de spécifier plusieurs hôtes où se connecter. Ils sont
      essayés dans l'ordre donné. Dans un format clé/valeur, les options
      <code class="literal">host</code>, <code class="literal">hostaddr</code>, and
@@ -685,7 +708,11 @@ postgresql://user@localhost:5433/mydb?options=-c%20synchronous_commit%3Doff
      connexion sont identiques pour chaque hôte de la liste. Par exemple, il n'est pas
      possible d'indiquer un nom d'utilisateur différent pour les différents
      hôtes.
-    </p></div></div><div class="sect2" id="LIBPQ-PARAMKEYWORDS"><div class="titlepage"><div><div><h3 class="title">34.1.2. Mots clés de la chaîne de connexion <a href="#LIBPQ-PARAMKEYWORDS" class="id_link">#</a></h3></div></div></div><p>
+    </p></div>
+
+### 34\.1\.2\. Mots clés de la chaîne de connexion { id="LIBPQ-PARAMKEYWORDS" }
+
+<div class="pgContent"><p>
     Les mots clés actuellement reconnus sont :
 
     </p><div class="variablelist"><dl class="variablelist"><dt id="LIBPQ-CONNECT-HOST"><span class="term"><code class="literal">host</code></span> <a href="#LIBPQ-CONNECT-HOST" class="id_link">#</a></dt><dd><p>
@@ -1347,4 +1374,4 @@ postgresql://user@localhost:5433/mydb?options=-c%20synchronous_commit%3Doff
             nouveau nœud sera essayé.
            </p></dd></dl></div><p>
        </p></dd></dl></div><p>
-   </p></div></div></div></body></html>
+   </p></div>

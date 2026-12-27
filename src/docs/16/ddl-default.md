@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>5.2. Valeurs par défaut</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="ddl-basics.html" title="5.1. Notions fondamentales sur les tables" /><link rel="next" href="ddl-generated-columns.html" title="5.3. Colonnes générées" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="ddl.html">Définition des données</a></span> » <span class="breadcrumb-node">Valeurs par défaut</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ddl-basics.html" title="5.1. Notions fondamentales sur les tables">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="ddl.html" title="Chapitre 5. Définition des données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="ddl-generated-columns.html" title="5.3. Colonnes générées">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">5.1. Notions fondamentales sur les tables </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 5.3. Colonnes générées</td></tr></table></div><div class="sect1" id="DDL-DEFAULT"><div class="titlepage"><div><div><h2 class="title" style="clear: both">5.2. Valeurs par défaut <a href="#DDL-DEFAULT" class="id_link">#</a></h2></div></div></div><a id="id-1.5.4.4.2" class="indexterm"></a><p>
+---
+title: "5.2. Valeurs par défaut"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="ddl.html">Définition des données</a></span> » <span class="breadcrumb-node">Valeurs par défaut</span><div class="supported-versions">Supported Versions: <a href="../18/ddl-default.html">18</a> / <a href="../17/ddl-default.html">17</a> / <strong>16</strong> / <a href="../15/ddl-default.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ddl-basics.html" title="5.1. Notions fondamentales sur les tables">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="ddl.html" title="Chapitre 5. Définition des données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="ddl-generated-columns.html" title="5.3. Colonnes générées">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">5.1. Notions fondamentales sur les tables </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 5.3. Colonnes générées</td></tr></table></div></div>
+
+## 5\.2\. Valeurs par défaut { id="DDL-DEFAULT" }
+
+<div class="pgContent"><a id="id-1.5.4.4.2" class="indexterm"></a><p>
    Une valeur par défaut peut être attribuée à une colonne. Quand une nouvelle
    ligne est créée et qu'aucune valeur n'est indiquée pour certaines de ses
    colonnes, celles-ci sont remplies avec leurs valeurs par défaut
@@ -48,4 +55,4 @@
 );</pre><p>
 
    Le raccourci <code class="literal">SERIAL</code> est discuté plus tard dans la <a class="xref" href="datatype-numeric.html#DATATYPE-SERIAL" title="8.1.4. Types seriés">Section 8.1.4</a>.
-  </p></div></div></body></html>
+  </p></div>

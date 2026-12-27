@@ -1,9 +1,20 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>E.14. Release 16.2</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="release-16-3.html" title="E.13. Release 16.3" /><link rel="next" href="release-16-1.html" title="E.15. Release 16.1" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="release.html">Notes de version</a></span> » <span class="breadcrumb-node">Release 16.2</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="release-16-3.html" title="E.13. Release 16.3">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="release.html" title="Annexe E. Notes de version">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="release-16-1.html" title="E.15. Release 16.1">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">E.13. Release 16.3 </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> E.15. Release 16.1</td></tr></table></div><div class="sect1" id="RELEASE-16-2"><div class="titlepage"><div><div><h2 class="title" style="clear: both">E.14. Release 16.2 <a href="#RELEASE-16-2" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="release-16-2.html#RELEASE-16-2-MIGRATION">E.14.1. Migration to Version 16.2</a></span></dt><dt><span class="sect2"><a href="release-16-2.html#RELEASE-16-2-CHANGES">E.14.2. Changes</a></span></dt></dl></div><p><strong>Release date: </strong>2024-02-08</p><p>
+---
+title: "E.14. Release 16.2"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="release.html">Notes de version</a></span> » <span class="breadcrumb-node">Release 16.2</span><div class="supported-versions">Supported Versions: <strong>16</strong></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="release-16-3.html" title="E.13. Release 16.3">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="release.html" title="Annexe E. Notes de version">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="release-16-1.html" title="E.15. Release 16.1">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">E.13. Release 16.3 </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> E.15. Release 16.1</td></tr></table></div></div>
+
+## E\.14\. Release 16\.2 { id="RELEASE-16-2" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="release-16-2.html#RELEASE-16-2-MIGRATION">E.14.1. Migration to Version 16.2</a></span></dt><dt><span class="sect2"><a href="release-16-2.html#RELEASE-16-2-CHANGES">E.14.2. Changes</a></span></dt></dl></div><p><strong>Release date: </strong>2024-02-08</p><p>
    This release contains a variety of fixes from 16.1.
    For information about new features in major release 16, see
    <a class="xref" href="release-16.html" title="E.16. Release 16">Section E.16</a>.
-  </p><div class="sect2" id="RELEASE-16-2-MIGRATION"><div class="titlepage"><div><div><h3 class="title">E.14.1. Migration to Version 16.2 <a href="#RELEASE-16-2-MIGRATION" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### E\.14\.1\. Migration to Version 16\.2 { id="RELEASE-16-2-MIGRATION" }
+
+<div class="pgContent"><p>
     A dump/restore is not required for those running 16.X.
    </p><p>
     However, one bug was fixed that could have resulted in corruption of
@@ -12,7 +23,11 @@
    </p><p>
     Also, if you are upgrading from a version earlier than 16.1,
     see <a class="xref" href="release-16-1.html" title="E.15. Release 16.1">Section E.15</a>.
-   </p></div><div class="sect2" id="RELEASE-16-2-CHANGES"><div class="titlepage"><div><div><h3 class="title">E.14.2. Changes <a href="#RELEASE-16-2-CHANGES" class="id_link">#</a></h3></div></div></div><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
+   </p></div>
+
+### E\.14\.2\. Changes { id="RELEASE-16-2-CHANGES" }
+
+<div class="pgContent"><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
       Tighten security restrictions within <code class="command">REFRESH MATERIALIZED
       VIEW CONCURRENTLY</code> (Heikki Linnakangas)
       <a class="ulink" href="https://postgr.es/c/d6a61cb3b" target="_top">§</a>
@@ -588,4 +603,4 @@
       Vostok.  Also historical corrections for Vietnam, Toronto, and
       Miquelon. (Tom Lane)
       <a class="ulink" href="https://postgr.es/c/b4fb76fb5" target="_top">§</a>
-     </p></li></ul></div></div></div></div></body></html>
+     </p></li></ul></div></div>

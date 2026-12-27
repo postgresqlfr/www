@@ -1,5 +1,20 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>pg_recvlogical</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="app-pgreceivewal.html" title="pg_receivewal" /><link rel="next" href="app-pgrestore.html" title="pg_restore" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="reference-client.html">Applications client de PostgreSQL</a></span> » <span class="breadcrumb-node"><span class="application">pg_recvlogical</span></span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="app-pgreceivewal.html" title="pg_receivewal">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="reference-client.html" title="Applications client de PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="app-pgrestore.html" title="pg_restore">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top"><span class="application">pg_receivewal</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> <span class="application">pg_restore</span></td></tr></table></div><div class="refentry" id="APP-PGRECVLOGICAL"><div class="titlepage"></div><a id="id-1.9.4.17.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle"><span class="application">pg_recvlogical</span></span></h2><p>pg_recvlogical — contrôle les flux de décodage logique de <span class="productname">PostgreSQL</span></p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p id="id-1.9.4.17.4.1"><code class="command">pg_recvlogical</code> [<em class="replaceable"><code>option</code></em>...]</p></div></div><div class="refsect1" id="id-1.9.4.17.5"><h2>Description</h2><p>
+---
+title: "pg_recvlogical"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="reference-client.html">Applications client de PostgreSQL</a></span> » <span class="breadcrumb-node"><span class="application">pg_recvlogical</span></span><div class="supported-versions">Supported Versions: <a href="../18/app-pgrecvlogical.html">18</a> / <a href="../17/app-pgrecvlogical.html">17</a> / <strong>16</strong> / <a href="../15/app-pgrecvlogical.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="app-pgreceivewal.html" title="pg_receivewal">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="reference-client.html" title="Applications client de PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="app-pgrestore.html" title="pg_restore">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top"><span class="application">pg_receivewal</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> <span class="application">pg_restore</span></td></tr></table></div><a id="APP-PGRECVLOGICAL"></a><div class="titlepage"></div><a id="id-1.9.4.17.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle"><span class="application">pg\_recvlogical</span></span>
+
+<div class="pgContent"><p>pg_recvlogical — contrôle les flux de décodage logique de <span class="productname">PostgreSQL</span></p></div>
+
+## Synopsis
+
+<div class="pgContent"><div class="cmdsynopsis"><p id="id-1.9.4.17.4.1"><code class="command">pg_recvlogical</code> [<em class="replaceable"><code>option</code></em>...]</p></div></div>
+
+## Description { id="id-1.9.4.17.5" }
+
+<div class="pgContent"><p>
    <code class="command">pg_recvlogical</code> contrôle des slots de réplication pour le
    décodage logique et envoie les données par flux depuis ces slots de
    réplication.
@@ -19,7 +34,11 @@
    <span class="systemitem">SIGINT</span>
    (<span class="keycap"><strong>Control</strong></span>+<span class="keycap"><strong>C</strong></span>)
    ou par le signal <span class="systemitem">SIGTERM</span>.
-  </p></div><div class="refsect1" id="id-1.9.4.17.6"><h2>Options</h2><p>
+  </p></div>
+
+## Options { id="id-1.9.4.17.6" }
+
+<div class="pgContent"><p>
    Au moins une des options suivantes doit être indiquée pour sélectionner une
    action :
 
@@ -177,13 +196,21 @@
        Affiche l'aide sur les arguments en ligne de commande de <span class="application">
         pg_recvlogical</span>, puis quitte.
       </p></dd></dl></div><p>
-  </p></div><div class="refsect1" id="id-1.9.4.17.7"><h2>Code de sortie</h2><p>
+  </p></div>
+
+## Code de sortie { id="id-1.9.4.17.7" }
+
+<div class="pgContent"><p>
    <span class="application">pg_recvlogical</span> quittera avec le code 0 s'il
    est arrêté par les signaux <span class="systemitem">SIGINT</span> ou
    <span class="systemitem">SIGTERM</span>. (C'est la façon normale de l'arrêter, donc
    ce n'est pas une erreur.) Pour les erreurs fatales ou les autres signaux,
    le code de sortie sera différent de zéro.
-  </p></div><div class="refsect1" id="id-1.9.4.17.8"><h2>Environnement</h2><p>
+  </p></div>
+
+## Environnement { id="id-1.9.4.17.8" }
+
+<div class="pgContent"><p>
    Cet outil, comme la plupart des autres outils
    <span class="productname">PostgreSQL</span>, utilise les variables
    d'environnement supportées par <span class="application">libpq</span> (voir <a class="xref" href="libpq-envars.html" title="34.15. Variables d'environnement">Section 34.15</a>).
@@ -193,7 +220,11 @@
    utiliser les couleurs dans les messages de diagnostic. Les valeurs
    possibles sont <code class="literal">always</code>, <code class="literal">auto</code>,
    <code class="literal">never</code>.
-  </p></div><div class="refsect1" id="id-1.9.4.17.9"><h2>Notes</h2><p>
+  </p></div>
+
+## Notes { id="id-1.9.4.17.9" }
+
+<div class="pgContent"><p>
    <span class="application">pg_recvlogical</span> conservera les droits du groupe
    sur les fichiers en sortie si les droits du groupe sont activés sur
    l'instance source.
@@ -204,6 +235,14 @@
    <code class="option">--file</code>. Ceci nous permet de changer le fichier en sortie en
    renommant tout d'abord le fichier en cours puis en envoyant un signal
    <span class="systemitem">SIGHUP</span> à <span class="application">pg_recvlogical</span>.
-  </p></div><div class="refsect1" id="id-1.9.4.17.10"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="id-1.9.4.17.10" }
+
+<div class="pgContent"><p>
    Voir <a class="xref" href="logicaldecoding-example.html" title="49.1. Exemples de décodage logique">Section 49.1</a> pour un exemple.
-  </p></div><div class="refsect1" id="id-1.9.4.17.11"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="app-pgreceivewal.html" title="pg_receivewal"><span class="refentrytitle"><span class="application">pg_receivewal</span></span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.4.17.11" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="app-pgreceivewal.html" title="pg_receivewal"><span class="refentrytitle"><span class="application">pg_receivewal</span></span></a></span></div>

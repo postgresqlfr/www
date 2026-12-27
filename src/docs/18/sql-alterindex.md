@@ -1,0 +1,183 @@
+---
+title: "ALTER INDEX"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 18.6</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">ALTER INDEX</span><div class="supported-versions">Supported Versions: <strong>18</strong> / <a href="../17/sql-alterindex.html">17</a> / <a href="../16/sql-alterindex.html">16</a> / <a href="../15/sql-alterindex.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-altergroup.html" title="ALTER GROUP">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-alterlanguage.html" title="ALTER LANGUAGE">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">ALTER GROUP </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 18.6">Sommaire</a></td><td width="40%" align="right" valign="top"> ALTER LANGUAGE</td></tr></table></div><a id="SQL-ALTERINDEX"></a><div class="titlepage"></div><a id="id-1.9.3.16.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">ALTER INDEX</span>
+
+<div class="pgContent"><p>ALTER INDEX — Modifier la définition d'un index</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">
+ALTER INDEX [ IF EXISTS ] <em class="replaceable"><code>nom</code></em> RENAME TO <em class="replaceable"><code>nouveau_nom</code></em>
+ALTER INDEX [ IF EXISTS ] <em class="replaceable"><code>nom</code></em> SET TABLESPACE <em class="replaceable"><code>nom_tablespace</code></em>
+ALTER INDEX <em class="replaceable"><code>nom</code></em> ATTACH PARTITION <em class="replaceable"><code>nom_index</code></em>
+ALTER INDEX <em class="replaceable"><code>nom</code></em> [ NO ] DEPENDS ON EXTENSION <em class="replaceable"><code>nom_extension</code></em>
+ALTER INDEX [ IF EXISTS ] <em class="replaceable"><code>nom</code></em> SET ( <em class="replaceable"><code>paramètre_stockage</code></em> [= <em class="replaceable"><code>valeur</code></em>] [, ... ] )
+ALTER INDEX [ IF EXISTS ] <em class="replaceable"><code>nom</code></em> RESET ( <em class="replaceable"><code>paramètre_stockage</code></em> [, ... ] )
+ALTER INDEX [ IF EXISTS ] <em class="replaceable"><code>nom</code></em> ALTER [ COLUMN ] <em class="replaceable"><code>numéro_colonne</code></em>
+    SET STATISTICS <em class="replaceable"><code>integer</code></em>
+ALTER INDEX ALL IN TABLESPACE <em class="replaceable"><code>nom</code></em> [ OWNED BY <em class="replaceable"><code>nom_rôle</code></em> [, ... ] ]
+    SET TABLESPACE <em class="replaceable"><code>nouveau_tablespace</code></em> [ NOWAIT ]
+  </pre></div>
+
+## Description { id="id-1.9.3.16.5" }
+
+<div class="pgContent"><p>
+   <code class="command">ALTER INDEX</code> modifie la définition d'un index.  Il y a
+   plusieurs variantes décrites ci-dessous. Notez que le niveau de verrouillage
+   requis peut différer entre chaque. Un verrou de niveau <code class="literal">ACCESS
+   EXCLUSIVE</code> est pris, sauf exception dûment précisée. Lorsque
+   plusieurs sous-commandes sont listées, le verrou pris sera le plus strict de
+   l'ensemble des sous-commandes.
+
+   </p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">RENAME</code></span></dt><dd><p>
+       La forme <code class="literal">RENAME</code> modifie le nom de l'index. Si l'index
+       est associé avec une contrainte de table (soit <code class="literal">UNIQUE</code>,
+       soit <code class="literal">PRIMARY KEY</code>, soit <code class="literal">EXCLUDE</code>), la
+       contrainte est elle-aussi renommée. Cela n'a aucun effet sur les données
+       stockées.
+      </p><p>
+       Le renommage d'index acquiert un verrou de niveau <code class="literal">SHARE UPDATE
+       EXCLUSIVE</code>.
+      </p></dd><dt><span class="term"><code class="literal">SET TABLESPACE</code></span></dt><dd><p>
+       Cette forme remplace le tablespace de l'index par le tablespace spécifié
+       et déplace les fichiers de données associés à l'index dans le nouveau
+       tablespace. Pour modifier le tablespace d'un index, vous devez être le
+       propriétaire de l'index et avoir le droit <code class="literal">CREATE</code> sur
+       le nouveau tablespace. Toutes les index d'un tablespace de la base de
+       données actuelle peuvent être déplacés en utilisant la forme <code class="literal">ALL
+       IN TABLESPACE</code>, qui verrouillera tous les index à déplacer, puis
+       les déplacera un par un. Cette forme supporte aussi la clause
+       <code class="literal">OWNED BY</code>, qui ne déplacera que les index dont les
+       propriétaires sont indiqués. Si l'option <code class="literal">NOWAIT</code> est
+       spécifié, alors la commande échouera si elle est incapable de récupérer
+       immédiatement tous les verrous requis. Notez que les catalogues systèmes
+       ne seront pas déplacés par cette commande. Dans ce cas, il faut utiliser
+       <code class="command">ALTER DATABASE</code> ou <code class="command">ALTER INDEX</code>. Voir
+       aussi <a class="link" href="sql-createtablespace.html" title="CREATE TABLESPACE"><code class="command">CREATE
+       TABLESPACE</code></a>.
+      </p></dd><dt><span class="term"><code class="literal">ATTACH PARTITION <em class="replaceable"><code>nom_index</code></em></code></span></dt><dd><p>
+       Attache l'index nommé (potentiellement qualifié du schéma) à l'index modifié.
+       L'index nommé doit être sur une
+       partition de la table contenant l'index à modifier et avoir une
+       définition équivalente. Un index attaché ne peut pas être lui-même
+       supprimé. Il sera automatiquement supprimé si son index parent est
+       supprimé.
+      </p><p>
+       Si l'index nommé est déjà attaché à l'index modifié, la commande tentera
+       de valider l'index parent si le parent n'est pas actuellement valide.
+      </p></dd><dt><span class="term"><code class="literal">DEPENDS ON EXTENSION <em class="replaceable"><code>nom_extension</code></em></code><br /></span><span class="term"><code class="literal">NO DEPENDS ON EXTENSION <em class="replaceable"><code>nom_extension</code></em></code></span></dt><dd><p>
+       Cette clause marque l'index comme dépendant de l'extension ou comme
+       indépendant de l'extension si le mot-clé <code class="literal">NO</code> est
+       ajouté. Un index dépendant d'une extension est automatiquement supprimé
+       quand l'extension est supprimée.
+      </p></dd><dt><span class="term"><code class="literal">SET ( <em class="replaceable"><code>paramètre_stockage</code></em> [= <em class="replaceable"><code>valeur</code></em>] [, ... ] )</code></span></dt><dd><p>
+       Cette forme modifie un ou plusieurs paramètres spécifiques à la méthode
+       d'indexage de cet index. Voir <a class="link" href="sql-createindex.html" title="CREATE INDEX"><code class="command">CREATE INDEX</code></a> pour les
+       détails sur les paramètres disponibles. Notez que le contenu de l'index
+       ne sera pas immédiatement modifié par cette commande ; suivant le
+       paramètre, vous pourrez avoir besoin de reconstruire l'index avec <a class="link" href="sql-reindex.html" title="REINDEX"><code class="command">REINDEX</code></a> pour obtenir
+       l'effet désiré.
+      </p></dd><dt><span class="term"><code class="literal">ALTER [ COLUMN ] <em class="replaceable"><code>numéro_colonne</code></em> SET STATISTICS <em class="replaceable"><code>integer</code></em></code></span></dt><dd><p>
+       Cette syntaxe configure la cible de récupération des statistiques par
+       colonne pour les opérations <a class="link" href="sql-analyze.html" title="ANALYZE"><code class="command">ANALYZE</code></a> qui suivront,
+       mais peut être utilisé seulement sur les colonnes d'index définies sous
+       la forme d'une expression. Comme les expressions n'ont pas de nom unique,
+       nous faisons référence à elles en utilisant le numéro ordinal de la
+       colonne d'index. La cible peut être configurée sur l'intervalle 0 à
+       10000. Une configuration à -1 annule l'ancienne configuration pour
+       revenir à l'utilisation de la cible statistique par défaut du système
+       (<a class="xref" href="runtime-config-query.html#GUC-DEFAULT-STATISTICS-TARGET">default_statistics_target</a>). Pour plus
+       d'informations sur l'utilisation de statistiques par l'optimiseur de
+       requêtes de <span class="productname">PostgreSQL</span>, référez-vous à <a class="xref" href="planner-stats.html" title="14.2. Statistiques utilisées par le planificateur">Section 14.2</a>.
+      </p></dd><dt><span class="term"><code class="literal">SET ( <em class="replaceable"><code>paramètre_stockage</code></em> [= <em class="replaceable"><code>valeur</code></em>] [, ... ] )</code></span></dt><dd><p>
+       Cette forme modifie un ou plusieurs paramètres spécifiques à la méthode
+       d'indexage de cet index. Voir <a class="xref" href="sql-createindex.html" title="CREATE INDEX"><span class="refentrytitle">CREATE INDEX</span></a> pour les
+       détails sur les paramètres disponibles. Notez que le contenu de l'index
+       ne sera pas immédiatement modifié par cette commande ; suivant le
+       paramètre, vous pouvez avoir besoin de reconstruire l'index avec <a class="xref" href="sql-reindex.html" title="REINDEX"><span class="refentrytitle">REINDEX</span></a> pour obtenir l'effet désiré.
+      </p></dd><dt><span class="term"><code class="literal">RESET ( <em class="replaceable"><code>paramètre_stockage</code></em> [, ... ] )</code></span></dt><dd><p>
+       Cette forme réinitialise un ou plusieurs paramètres de stockage
+       spécifiques à la méthode d'indexage à leurs valeurs par défaut. Comme
+       avec <code class="literal">SET</code>, un <code class="literal">REINDEX</code> peut être
+       nécessaire pour mettre à jour l'index complètement.
+      </p></dd></dl></div><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.16.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">IF EXISTS</code></span></dt><dd><p>
+      Ne retourne par d'erreur si l'index n'existe pas. Seul un message
+      d'avertissement est retourné dans ce cas.
+     </p></dd><dt><span class="term"><em class="replaceable"><code>numéro_colonne</code></em></span></dt><dd><p>
+      Ce numéro fait référence à la position ordinale (de gauche à droite) de la
+      colonne de l'index.
+     </p></dd><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
+      Le nom de l'index à modifier (éventuellement qualifié du nom du schéma).
+     </p></dd><dt><span class="term"><em class="replaceable"><code>nouveau_nom</code></em></span></dt><dd><p>
+      Le nouveau nom de l'index.
+     </p></dd><dt><span class="term"><em class="replaceable"><code>nom_tablespace</code></em></span></dt><dd><p>
+      Le nom du tablespace dans lequel déplacer l'index.
+     </p></dd><dt><span class="term"><em class="replaceable"><code>nom_extension</code></em></span></dt><dd><p>
+      Le nom de l'extension dont l'index dépend.
+     </p></dd><dt><span class="term"><em class="replaceable"><code>paramètre_stockage</code></em></span></dt><dd><p>
+      Le nom du paramètre de stockage spécifique à la méthode d'indexage.
+     </p></dd><dt><span class="term"><em class="replaceable"><code>valeur</code></em></span></dt><dd><p>
+      La nouvelle valeur du paramètre de stockage spécifique à la méthode
+      d'indexage. Cette valeur peut être un nombre ou une chaîne suivant le
+      paramètre.
+     </p></dd></dl></div></div>
+
+## Notes { id="id-1.9.3.16.7" }
+
+<div class="pgContent"><p>
+   Ces opérations sont aussi possibles en utilisant <a class="link" href="sql-altertable.html" title="ALTER TABLE"><code class="command">ALTER TABLE</code></a>.
+   <code class="command">ALTER INDEX</code> n'est en fait qu'un alias pour les formes
+   d'<code class="command">ALTER TABLE</code> qui s'appliquent aux index.
+  </p><p>
+   Auparavant, il existait une variante <code class="command">ALTER INDEX OWNER</code>
+   mais elle est maintenant ignorée (avec un message d'avertissement). Un index
+   ne peut pas avoir un propriétaire différent de celui de la table. Modifier le
+   propriétaire de la table modifie automatiquement celui de l'index.
+  </p><p>
+   Il est interdit de modifier toute partie d'un index du catalogue système.
+  </p></div>
+
+## Exemples { id="id-1.9.3.16.8" }
+
+<div class="pgContent"><p>
+   Renommer un index existant :
+   </p><pre class="programlisting">ALTER INDEX distributeurs RENAME TO fournisseurs;
+   </pre><p>
+  </p><p>
+   Déplacer un index dans un autre tablespace :
+   </p><pre class="programlisting">ALTER INDEX distributeurs SET TABLESPACE espacelogiquerapide;
+   </pre><p>
+  </p><p>
+   Pour modifier le facteur de remplissage d'un index (en supposant que la
+   méthode d'indexage le supporte) :
+   </p><pre class="programlisting">
+ALTER INDEX distributeurs SET (fillfactor = 75);
+REINDEX INDEX distributeurs;
+   </pre><p>
+   Configure la cible de récupération des statistiques pour un index sur
+   expression :
+   </p><pre class="programlisting">
+CREATE INDEX coord_idx ON measured (x, y, (z + t));
+ALTER INDEX coord_idx ALTER COLUMN 3 SET STATISTICS 1000;
+   </pre><p>
+  </p></div>
+
+## Compatibilité { id="id-1.9.3.16.9" }
+
+<div class="pgContent"><p>
+   <code class="command">ALTER INDEX</code> est une extension
+   <span class="productname">PostgreSQL</span>.
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.16.10" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-createindex.html" title="CREATE INDEX"><span class="refentrytitle">CREATE INDEX</span></a>, <a class="xref" href="sql-reindex.html" title="REINDEX"><span class="refentrytitle">REINDEX</span></a></span></div>

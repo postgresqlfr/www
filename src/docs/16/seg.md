@@ -1,10 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>F.39. seg -- un type de données pour les segments de ligne et pour les intervalles en virgule flottante</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="postgres-fdw.html" title="F.38. postgres_fdw -- accéder à des données enregistrées dans des serveurs PostgreSQL externes" /><link rel="next" href="sepgsql.html" title="F.40. sepgsql -- module de sécurité SELinux pour le contrôle d'accès basé sur les labels" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">seg  --  un type de données pour les segments de ligne et pour
- les intervalles en virgule flottante</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="postgres-fdw.html" title="F.38. postgres_fdw  -- &#10;   accéder à des données enregistrées dans des serveurs PostgreSQL&#10;   externes">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sepgsql.html" title="F.40. sepgsql  -- &#10;   module de sécurité SELinux pour le contrôle d'accès basé sur les labels">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.38. postgres_fdw  -- 
+---
+title: "F.39. seg -- un type de données pour les segments de ligne et pour les intervalles en virgule flottante"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">seg  --  un type de données pour les segments de ligne et pour
+ les intervalles en virgule flottante</span><div class="supported-versions">Supported Versions: <a href="../18/seg.html">18</a> / <a href="../17/seg.html">17</a> / <strong>16</strong> / <a href="../15/seg.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="postgres-fdw.html" title="F.38. postgres_fdw  -- &#10;   accéder à des données enregistrées dans des serveurs PostgreSQL&#10;   externes">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sepgsql.html" title="F.40. sepgsql  -- &#10;   module de sécurité SELinux pour le contrôle d'accès basé sur les labels">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.38. postgres_fdw  -- 
    accéder à des données enregistrées dans des serveurs <span class="productname">PostgreSQL</span>
    externes </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.40. sepgsql  -- 
-   module de sécurité SELinux pour le contrôle d'accès basé sur les labels</td></tr></table></div><div class="sect1" id="SEG"><div class="titlepage"><div><div><h2 class="title" style="clear: both">F.39. seg  --  un type de données pour les segments de ligne et pour
- les intervalles en virgule flottante <a href="#SEG" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="seg.html#SEG-RATIONALE">F.39.1. Explications</a></span></dt><dt><span class="sect2"><a href="seg.html#SEG-SYNTAX">F.39.2. Syntaxe</a></span></dt><dt><span class="sect2"><a href="seg.html#SEG-PRECISION">F.39.3. Précision</a></span></dt><dt><span class="sect2"><a href="seg.html#SEG-USAGE">F.39.4. Utilisation</a></span></dt><dt><span class="sect2"><a href="seg.html#SEG-NOTES">F.39.5. Notes</a></span></dt><dt><span class="sect2"><a href="seg.html#SEG-CREDITS">F.39.6. Crédits</a></span></dt></dl></div><a id="id-1.11.7.50.2" class="indexterm"></a><p>
+   module de sécurité SELinux pour le contrôle d'accès basé sur les labels</td></tr></table></div></div>
+
+## F\.39\. seg \-\- un type de données pour les segments de ligne et pour les intervalles en virgule flottante { id="SEG" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="seg.html#SEG-RATIONALE">F.39.1. Explications</a></span></dt><dt><span class="sect2"><a href="seg.html#SEG-SYNTAX">F.39.2. Syntaxe</a></span></dt><dt><span class="sect2"><a href="seg.html#SEG-PRECISION">F.39.3. Précision</a></span></dt><dt><span class="sect2"><a href="seg.html#SEG-USAGE">F.39.4. Utilisation</a></span></dt><dt><span class="sect2"><a href="seg.html#SEG-NOTES">F.39.5. Notes</a></span></dt><dt><span class="sect2"><a href="seg.html#SEG-CREDITS">F.39.6. Crédits</a></span></dt></dl></div><a id="id-1.11.7.50.2" class="indexterm"></a><p>
   Ce module code le type de données <code class="type">seg</code> pour représenter
   des segments de ligne ou des intervalles de nombres à virgule flottante.
   <code class="type">seg</code> peut représenter l'incertitude des points
@@ -15,7 +21,11 @@
   être installé par des utilisateurs qui n'ont pas l'attribut
   <code class="literal">SUPERUSER</code> mais qui ont l'attribut <code class="literal">CREATE</code>
   sur la base de données courante.
- </p><div class="sect2" id="SEG-RATIONALE"><div class="titlepage"><div><div><h3 class="title">F.39.1. Explications <a href="#SEG-RATIONALE" class="id_link">#</a></h3></div></div></div><p>
+ </p></div>
+
+### F\.39\.1\. Explications { id="SEG-RATIONALE" }
+
+<div class="pgContent"><p>
    La géométrie des mesures est habituellement plus complexe qu'un point
    dans un continuum numérique. Une mesure est habituellement un segment
    de ce continuum avec des limites non définissables. Les mesures
@@ -66,7 +76,11 @@ test=&gt; select '6.25 .. 6.50'::seg as "pH";
 6.25 .. 6.50
 (1 row)
    </pre><p>
-  </p></div><div class="sect2" id="SEG-SYNTAX"><div class="titlepage"><div><div><h3 class="title">F.39.2. Syntaxe <a href="#SEG-SYNTAX" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### F\.39\.2\. Syntaxe { id="SEG-SYNTAX" }
+
+<div class="pgContent"><p>
    La représentation externe d'un intervalle se forme en utilisant un ou deux
    nombres à virgule flottante joint par l'opérateur d'échelle
    (<code class="literal">..</code> ou <code class="literal">...</code>). Sinon, il peut être
@@ -120,7 +134,11 @@ test=&gt; select '6.25 .. 6.50'::seg as "pH";
    Comme vérification, <code class="type">seg</code> rejette les intervalles dont la limite
    inférieure est supérieure à la limite supérieure, par exemple
    <code class="literal">5 .. 2</code>.
-  </p></div><div class="sect2" id="SEG-PRECISION"><div class="titlepage"><div><div><h3 class="title">F.39.3. Précision <a href="#SEG-PRECISION" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### F\.39\.3\. Précision { id="SEG-PRECISION" }
+
+<div class="pgContent"><p>
    Les valeurs <code class="type">seg</code> sont stockées en interne sous la forme de paires
    de nombres en virgule flottante de 32 bits. Cela signifie que les nombres
    avec plus de sept chiffres significatifs sont tronqués.
@@ -131,7 +149,11 @@ test=&gt; select '6.25 .. 6.50'::seg as "pH";
    conséquences du formatage : elles reflètent la précision de la donnée
    originale. Le nombre de zéro au début n'affecte pas la précision :
    deux chiffres significatifs sont considérés pour la valeur 0.0067.
-  </p></div><div class="sect2" id="SEG-USAGE"><div class="titlepage"><div><div><h3 class="title">F.39.4. Utilisation <a href="#SEG-USAGE" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### F\.39\.4\. Utilisation { id="SEG-USAGE" }
+
+<div class="pgContent"><p>
    Le module <code class="filename">seg</code> inclut une classe d'opérateurs pour les
    index GiST dans le cas des valeurs <code class="type">seg</code>. Les opérateurs
    supportés par la classe d'opérateurs GiST sont visibles dans <a class="xref" href="seg.html#SEG-GIST-OPERATORS" title="Tableau F.30. Opérateurs GiST du type Seg">Tableau F.30</a>.
@@ -198,7 +220,11 @@ test=&gt; select '6.25 .. 6.50'::seg as "pH";
    <code class="type">seg</code>. Ces opérateurs comparent en premier (a) à (c) et, s'ils
    sont égaux, comparent (b) à (d). Cela fait un bon tri dans la plupart des
    cas, ce qui est utile si vous voulez utiliser ORDER BY avec ce type.
-  </p></div><div class="sect2" id="SEG-NOTES"><div class="titlepage"><div><div><h3 class="title">F.39.5. Notes <a href="#SEG-NOTES" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### F\.39\.5\. Notes { id="SEG-NOTES" }
+
+<div class="pgContent"><p>
    Pour des exemples d'utilisation, voir les tests de régression
    <code class="filename">sql/seg.sql</code>.
   </p><p>
@@ -219,7 +245,11 @@ postgres=&gt; select '10(+-)1'::seg as seg;
    valeurs en entrée. Il pourrait être très utile de trier la table en entrée
    sur la colonne <code class="type">seg</code> ; voir le script
    <code class="filename">sort-segments.pl</code> pour un exemple.
-  </p></div><div class="sect2" id="SEG-CREDITS"><div class="titlepage"><div><div><h3 class="title">F.39.6. Crédits <a href="#SEG-CREDITS" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### F\.39\.6\. Crédits { id="SEG-CREDITS" }
+
+<div class="pgContent"><p>
    Auteur original : Gene Selkov, Jr. <code class="email">&lt;<a class="email" href="mailto:selkovjr@mcs.anl.gov">selkovjr@mcs.anl.gov</a>&gt;</code>,
    Mathematics and Computer Science Division, Argonne National Laboratory.
   </p><p>
@@ -230,4 +260,4 @@ postgres=&gt; select '10(+-)1'::seg as seg;
    et de pouvoir y vivre sans perturbation. Argonne Lab et le département
    américain de l'énergie ont aussi toute ma gratitude pour les années de
    support dans ma recherche sur les bases de données.
-  </p></div></div></div></body></html>
+  </p></div>

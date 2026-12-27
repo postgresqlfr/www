@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>34.19. Support de SSL</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="libpq-ldap.html" title="34.18. Recherche LDAP des paramètres de connexion" /><link rel="next" href="libpq-threading.html" title="34.20. Comportement des programmes threadés" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="libpq.html"><span class="application">libpq</span>  --  Bibliothèque C</a></span> » <span class="breadcrumb-node">Support de SSL</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="libpq-ldap.html" title="34.18. Recherche LDAP des paramètres de connexion">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="libpq.html" title="Chapitre 34. libpq  --  Bibliothèque C">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="libpq-threading.html" title="34.20. Comportement des programmes threadés">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">34.18. Recherche LDAP des paramètres de connexion </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 34.20. Comportement des programmes threadés</td></tr></table></div><div class="sect1" id="LIBPQ-SSL"><div class="titlepage"><div><div><h2 class="title" style="clear: both">34.19. Support de SSL <a href="#LIBPQ-SSL" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="libpq-ssl.html#LIBQ-SSL-CERTIFICATES">34.19.1. Vérification par le client du certificat serveur</a></span></dt><dt><span class="sect2"><a href="libpq-ssl.html#LIBPQ-SSL-CLIENTCERT">34.19.2. Certificats des clients</a></span></dt><dt><span class="sect2"><a href="libpq-ssl.html#LIBPQ-SSL-PROTECTION">34.19.3. Protection fournie dans les différents modes</a></span></dt><dt><span class="sect2"><a href="libpq-ssl.html#LIBPQ-SSL-FILEUSAGE">34.19.4. Utilisation des fichiers SSL</a></span></dt><dt><span class="sect2"><a href="libpq-ssl.html#LIBPQ-SSL-INITIALIZE">34.19.5. Initialisation de la bibliothèque SSL</a></span></dt></dl></div><a id="id-1.7.3.26.2" class="indexterm"></a><p>
+---
+title: "34.19. Support de SSL"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="libpq.html"><span class="application">libpq</span>  --  Bibliothèque C</a></span> » <span class="breadcrumb-node">Support de SSL</span><div class="supported-versions">Supported Versions: <a href="../18/libpq-ssl.html">18</a> / <a href="../17/libpq-ssl.html">17</a> / <strong>16</strong> / <a href="../15/libpq-ssl.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="libpq-ldap.html" title="34.18. Recherche LDAP des paramètres de connexion">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="libpq.html" title="Chapitre 34. libpq  --  Bibliothèque C">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="libpq-threading.html" title="34.20. Comportement des programmes threadés">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">34.18. Recherche LDAP des paramètres de connexion </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 34.20. Comportement des programmes threadés</td></tr></table></div></div>
+
+## 34\.19\. Support de SSL { id="LIBPQ-SSL" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="libpq-ssl.html#LIBQ-SSL-CERTIFICATES">34.19.1. Vérification par le client du certificat serveur</a></span></dt><dt><span class="sect2"><a href="libpq-ssl.html#LIBPQ-SSL-CLIENTCERT">34.19.2. Certificats des clients</a></span></dt><dt><span class="sect2"><a href="libpq-ssl.html#LIBPQ-SSL-PROTECTION">34.19.3. Protection fournie dans les différents modes</a></span></dt><dt><span class="sect2"><a href="libpq-ssl.html#LIBPQ-SSL-FILEUSAGE">34.19.4. Utilisation des fichiers SSL</a></span></dt><dt><span class="sect2"><a href="libpq-ssl.html#LIBPQ-SSL-INITIALIZE">34.19.5. Initialisation de la bibliothèque SSL</a></span></dt></dl></div><a id="id-1.7.3.26.2" class="indexterm"></a><p>
    <span class="productname">PostgreSQL</span> dispose d'un support natif des connexions
    <acronym class="acronym">SSL</acronym> pour chiffrer les connexions client/serveur en utilisant
    <acronym class="acronym">TLS</acronym> pour améliorer
@@ -13,7 +20,11 @@
    surchargée en configurant la variable d'environnement
    <code class="envar">OPENSSL_CONF</code> avec le nom du fichier de configuration
    souhaité.
-  </p><div class="sect2" id="LIBQ-SSL-CERTIFICATES"><div class="titlepage"><div><div><h3 class="title">34.19.1. Vérification par le client du certificat serveur <a href="#LIBQ-SSL-CERTIFICATES" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 34\.19\.1\. Vérification par le client du certificat serveur { id="LIBQ-SSL-CERTIFICATES" }
+
+<div class="pgContent"><p>
     Par défaut, <span class="productname">PostgreSQL</span> ne vérifie pas le certificat
     du serveur. Cela signifie qu'il est possible de se faire passer pour le
     serveur final (par exemple en modifiant un enregistrement DNS ou en prenant
@@ -104,7 +115,11 @@
      faut pas se baser sur ce comportement. Les applications qui ont besoin
      d'une validation du certificat doivent toujours utiliser
      <code class="literal">verify-ca</code> ou <code class="literal">verify-full</code>.
-    </p></div></div><div class="sect2" id="LIBPQ-SSL-CLIENTCERT"><div class="titlepage"><div><div><h3 class="title">34.19.2. Certificats des clients <a href="#LIBPQ-SSL-CLIENTCERT" class="id_link">#</a></h3></div></div></div><p>
+    </p></div></div>
+
+### 34\.19\.2\. Certificats des clients { id="LIBPQ-SSL-CLIENTCERT" }
+
+<div class="pgContent"><p>
     Si le serveur tente de vérifier l'identité du client en réclamant le
     certificat feuille du client, <span class="application">libpq</span> enverra lse
     certificats stockés dans le fichier
@@ -156,7 +171,11 @@
     la clé du mot de passe, voir <a class="xref" href="libpq-connect.html#LIBPQ-PQSETSSLKEYPASSHOOK-OPENSSL"><code class="function">PQsetSSLKeyPassHook_OpenSSL</code></a>.
    </p><p>
     Pour des instructions sur la création de certificats, voir <a class="xref" href="ssl-tcp.html#SSL-CERTIFICATE-CREATION" title="19.9.5. Créer des certificats">Section 19.9.5</a>.
-   </p></div><div class="sect2" id="LIBPQ-SSL-PROTECTION"><div class="titlepage"><div><div><h3 class="title">34.19.3. Protection fournie dans les différents modes <a href="#LIBPQ-SSL-PROTECTION" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 34\.19\.3\. Protection fournie dans les différents modes { id="LIBPQ-SSL-PROTECTION" }
+
+<div class="pgContent"><p>
     Les différentes valeurs du paramètre <code class="literal">sslmode</code> fournissent
     différents niveaux de protection. SSL peut fournir une protection contre trois types d'attaques différentes :
     </p><div class="variablelist"><dl class="variablelist"><dt><span class="term">Écoute clandestine (<span class="foreignphrase"><em class="foreignphrase">eavesdropping</em></span>)</span></dt><dd><p>Si une tierce partie peut examiner le trafic réseau entre le
@@ -243,13 +262,21 @@
     Cette valeur est fournie par défaut uniquement pour la
     compatibilité descendante, et n'est pas recommandée pour les déploiements de
     serveurs nécessitant de la sécurité.
-   </p></div><div class="sect2" id="LIBPQ-SSL-FILEUSAGE"><div class="titlepage"><div><div><h3 class="title">34.19.4. Utilisation des fichiers SSL <a href="#LIBPQ-SSL-FILEUSAGE" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 34\.19\.4\. Utilisation des fichiers SSL { id="LIBPQ-SSL-FILEUSAGE" }
+
+<div class="pgContent"><p>
     <a class="xref" href="libpq-ssl.html#LIBPQ-SSL-FILE-USAGE" title="Tableau 34.2. Utilisation des fichiers SSL libpq/client">Tableau 34.2</a> résume les fichiers liés à la
     configuration de SSL sur le client.
    </p><div class="table" id="LIBPQ-SSL-FILE-USAGE"><p class="title"><strong>Tableau 34.2. Utilisation des fichiers SSL libpq/client</strong></p><div class="table-contents"><table class="table" summary="Utilisation des fichiers SSL libpq/client" border="1"><colgroup><col /><col /><col /></colgroup><thead><tr><th>Fichier</th><th>Contenu</th><th>Effet</th></tr></thead><tbody><tr><td><code class="filename">~/.postgresql/postgresql.crt</code></td><td>certificat client</td><td>envoyé au serveur</td></tr><tr><td><code class="filename">~/.postgresql/postgresql.key</code></td><td>clé privée du client</td><td>prouve le certificat client envoyé par l'utilisateur ;
         n'indique pas que le propriétaire du certificat est de
         confiance</td></tr><tr><td><code class="filename">~/.postgresql/root.crt</code></td><td>autorités de confiance</td><td>vérifie que le certificat du serveur est signé par une autorité
-        de confiance</td></tr><tr><td><code class="filename">~/.postgresql/root.crl</code></td><td>certificats révoqués par les autorités de confiance</td><td>le certificat du serveur ne doit pas être sur cette liste</td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="LIBPQ-SSL-INITIALIZE"><div class="titlepage"><div><div><h3 class="title">34.19.5. Initialisation de la bibliothèque SSL <a href="#LIBPQ-SSL-INITIALIZE" class="id_link">#</a></h3></div></div></div><p>
+        de confiance</td></tr><tr><td><code class="filename">~/.postgresql/root.crl</code></td><td>certificats révoqués par les autorités de confiance</td><td>le certificat du serveur ne doit pas être sur cette liste</td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### 34\.19\.5\. Initialisation de la bibliothèque SSL { id="LIBPQ-SSL-INITIALIZE" }
+
+<div class="pgContent"><p>
     Si votre application initialise les bibliothèques <code class="literal">libssl</code>
     et/ou <code class="literal">libcrypto</code> et que <span class="application">libpq</span>
     est construit avec le support de <acronym class="acronym">SSL</acronym>, vous devez appeler
@@ -304,4 +331,4 @@
         qui ont besoin de fonctionner avec les anciennes versions de
         <span class="application">libpq</span>.
        </p></dd></dl></div><p>
-   </p></div></div></div></body></html>
+   </p></div>

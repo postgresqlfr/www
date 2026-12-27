@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>36.6. Librairie pgtypes</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="ecpg-dynamic.html" title="36.5. SQL Dynamique" /><link rel="next" href="ecpg-descriptors.html" title="36.7. Utiliser les Zones de Descripteur" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="ecpg.html"><span class="application">ECPG</span>  --  <acronym class="acronym">SQL</acronym> embarqué en C</a></span> » <span class="breadcrumb-node">Librairie pgtypes</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ecpg-dynamic.html" title="36.5. SQL Dynamique">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="ecpg.html" title="Chapitre 36. ECPG  --  SQL embarqué en C">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="ecpg-descriptors.html" title="36.7. Utiliser les Zones de Descripteur">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">36.5. SQL Dynamique </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 36.7. Utiliser les Zones de Descripteur</td></tr></table></div><div class="sect1" id="ECPG-PGTYPES"><div class="titlepage"><div><div><h2 class="title" style="clear: both">36.6. Librairie pgtypes <a href="#ECPG-PGTYPES" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="ecpg-pgtypes.html#ECPG-PGTYPES-CSTRINGS">36.6.1. Chaîne de caractères</a></span></dt><dt><span class="sect2"><a href="ecpg-pgtypes.html#ECPG-PGTYPES-NUMERIC">36.6.2. Le type numeric</a></span></dt><dt><span class="sect2"><a href="ecpg-pgtypes.html#ECPG-PGTYPES-DATE">36.6.3. Le Type date</a></span></dt><dt><span class="sect2"><a href="ecpg-pgtypes.html#ECPG-PGTYPES-TIMESTAMP">36.6.4. Le Type timestamp</a></span></dt><dt><span class="sect2"><a href="ecpg-pgtypes.html#ECPG-PGTYPES-INTERVAL">36.6.5. Le Type interval</a></span></dt><dt><span class="sect2"><a href="ecpg-pgtypes.html#ECPG-PGTYPES-DECIMAL">36.6.6. Le Type decimal</a></span></dt><dt><span class="sect2"><a href="ecpg-pgtypes.html#ECPG-PGTYPES-ERRNO">36.6.7. errno Valeurs de pgtypeslib</a></span></dt><dt><span class="sect2"><a href="ecpg-pgtypes.html#ECPG-PGTYPES-CONSTANTS">36.6.8. Constantes spéciales de pgtypeslib</a></span></dt></dl></div><p>
+---
+title: "36.6. Librairie pgtypes"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="ecpg.html"><span class="application">ECPG</span>  --  <acronym class="acronym">SQL</acronym> embarqué en C</a></span> » <span class="breadcrumb-node">Librairie pgtypes</span><div class="supported-versions">Supported Versions: <a href="../18/ecpg-pgtypes.html">18</a> / <a href="../17/ecpg-pgtypes.html">17</a> / <strong>16</strong> / <a href="../15/ecpg-pgtypes.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ecpg-dynamic.html" title="36.5. SQL Dynamique">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="ecpg.html" title="Chapitre 36. ECPG  --  SQL embarqué en C">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="ecpg-descriptors.html" title="36.7. Utiliser les Zones de Descripteur">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">36.5. SQL Dynamique </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 36.7. Utiliser les Zones de Descripteur</td></tr></table></div></div>
+
+## 36\.6\. Librairie pgtypes { id="ECPG-PGTYPES" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="ecpg-pgtypes.html#ECPG-PGTYPES-CSTRINGS">36.6.1. Chaîne de caractères</a></span></dt><dt><span class="sect2"><a href="ecpg-pgtypes.html#ECPG-PGTYPES-NUMERIC">36.6.2. Le type numeric</a></span></dt><dt><span class="sect2"><a href="ecpg-pgtypes.html#ECPG-PGTYPES-DATE">36.6.3. Le Type date</a></span></dt><dt><span class="sect2"><a href="ecpg-pgtypes.html#ECPG-PGTYPES-TIMESTAMP">36.6.4. Le Type timestamp</a></span></dt><dt><span class="sect2"><a href="ecpg-pgtypes.html#ECPG-PGTYPES-INTERVAL">36.6.5. Le Type interval</a></span></dt><dt><span class="sect2"><a href="ecpg-pgtypes.html#ECPG-PGTYPES-DECIMAL">36.6.6. Le Type decimal</a></span></dt><dt><span class="sect2"><a href="ecpg-pgtypes.html#ECPG-PGTYPES-ERRNO">36.6.7. errno Valeurs de pgtypeslib</a></span></dt><dt><span class="sect2"><a href="ecpg-pgtypes.html#ECPG-PGTYPES-CONSTANTS">36.6.8. Constantes spéciales de pgtypeslib</a></span></dt></dl></div><p>
    La librairie pgtypes met en correspondance les types de la base de
    données <span class="productname">PostgreSQL</span> avec des équivalents en C
    qui peuvent être utilisés dans des programmes en C. Elle fournit aussi
@@ -22,7 +29,11 @@ printf("Started + duration: %s\n", out);
 PGTYPESchar_free(out);
 
    </pre><p>
-  </p><div class="sect2" id="ECPG-PGTYPES-CSTRINGS"><div class="titlepage"><div><div><h3 class="title">36.6.1. Chaîne de caractères <a href="#ECPG-PGTYPES-CSTRINGS" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 36\.6\.1\. Chaîne de caractères { id="ECPG-PGTYPES-CSTRINGS" }
+
+<div class="pgContent"><p>
     Certaines fonctions comme <code class="function">PGTYPESnumeric_to_asc</code>
     renvoient un pointeur vers une chaîne de caractères fraichement allouée.
     Ces allocations doivent être libérées avec
@@ -30,7 +41,11 @@ PGTYPESchar_free(out);
     <code class="function">free</code>. (Ceci est seulement important sur Windows où
     l'allocation et la désallocation de la mémoire ont parfois besoin d'être
     réalisées par la même bibliothèque.)
-   </p></div><div class="sect2" id="ECPG-PGTYPES-NUMERIC"><div class="titlepage"><div><div><h3 class="title">36.6.2. Le type numeric <a href="#ECPG-PGTYPES-NUMERIC" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 36\.6\.2\. Le type numeric { id="ECPG-PGTYPES-NUMERIC" }
+
+<div class="pgContent"><p>
     Le type numeric permet de faire des calculs de précision arbitraire. Voyez
     <a class="xref" href="datatype-numeric.html" title="8.1. Types numériques">Section 8.1</a>  pour le type équivalent dans le serveur
     <span class="productname">PostgreSQL</span>. En raison de cette précision arbitraire
@@ -217,7 +232,11 @@ int PGTYPESnumeric_from_decimal(decimal *src, numeric *dst);
         cas d'échec. Comme le type decimal est implémentée comme une version limitée
         du type numeric, un dépassement ne peut pas se produire lors de cette conversion.
        </p></dd></dl></div><p>
-   </p></div><div class="sect2" id="ECPG-PGTYPES-DATE"><div class="titlepage"><div><div><h3 class="title">36.6.3. Le Type date <a href="#ECPG-PGTYPES-DATE" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 36\.6\.3\. Le Type date { id="ECPG-PGTYPES-DATE" }
+
+<div class="pgContent"><p>
     Le type date en C permet à votre programme de traiter les données type type
     SQL date. Voyez <a class="xref" href="datatype-datetime.html" title="8.5. Types date/heure">Section 8.5</a> pour le type équivalent
     du serveur <span class="productname">PostgreSQL</span>.
@@ -359,7 +378,11 @@ int PGTYPESdate_defmt_asc(date *d, char *fmt, char *str);
         <a class="xref" href="ecpg-pgtypes.html#ECPG-RDEFMTDATE-EXAMPLE-TABLE" title="Tableau 36.4. Formats d'Entrée Valides pour rdefmtdate">Tableau 36.4</a> indique quelques formats possibles. Cela vous
         donnera une idée de comment utiliser cette fonction
        </p><div class="table" id="ECPG-RDEFMTDATE-EXAMPLE-TABLE"><p class="title"><strong>Tableau 36.4. Formats d'Entrée Valides pour <code class="function">rdefmtdate</code></strong></p><div class="table-contents"><table class="table" summary="Formats d'Entrée Valides pour rdefmtdate" border="1"><colgroup><col /><col /><col /></colgroup><thead><tr><th>Format</th><th>Chaîne</th><th>Résultat</th></tr></thead><tbody><tr><td><code class="literal">ddmmyy</code></td><td><code class="literal">21-2-54</code></td><td><code class="literal">1954-02-21</code></td></tr><tr><td><code class="literal">ddmmyy</code></td><td><code class="literal">2-12-54</code></td><td><code class="literal">1954-12-02</code></td></tr><tr><td><code class="literal">ddmmyy</code></td><td><code class="literal">20111954</code></td><td><code class="literal">1954-11-20</code></td></tr><tr><td><code class="literal">ddmmyy</code></td><td><code class="literal">130464</code></td><td><code class="literal">1964-04-13</code></td></tr><tr><td><code class="literal">mmm.dd.yyyy</code></td><td><code class="literal">MAR-12-1967</code></td><td><code class="literal">1967-03-12</code></td></tr><tr><td><code class="literal">yy/mm/dd</code></td><td><code class="literal">1954, February 3rd</code></td><td><code class="literal">1954-02-03</code></td></tr><tr><td><code class="literal">mmm.dd.yyyy</code></td><td><code class="literal">041269</code></td><td><code class="literal">1969-04-12</code></td></tr><tr><td><code class="literal">yy/mm/dd</code></td><td><code class="literal">In the year 2525, in the month of July, mankind will be alive on the 28th day</code></td><td><code class="literal">2525-07-28</code></td></tr><tr><td><code class="literal">dd-mm-yy</code></td><td><code class="literal">I said on the 28th of July in the year 2525</code></td><td><code class="literal">2525-07-28</code></td></tr><tr><td><code class="literal">mmm.dd.yyyy</code></td><td><code class="literal">9/14/58</code></td><td><code class="literal">1958-09-14</code></td></tr><tr><td><code class="literal">yy/mm/dd</code></td><td><code class="literal">47/03/29</code></td><td><code class="literal">1947-03-29</code></td></tr><tr><td><code class="literal">mmm.dd.yyyy</code></td><td><code class="literal">oct 28 1975</code></td><td><code class="literal">1975-10-28</code></td></tr><tr><td><code class="literal">mmddyy</code></td><td><code class="literal">Nov 14th, 1985</code></td><td><code class="literal">1985-11-14</code></td></tr></tbody></table></div></div><br class="table-break" /></dd></dl></div><p>
-   </p></div><div class="sect2" id="ECPG-PGTYPES-TIMESTAMP"><div class="titlepage"><div><div><h3 class="title">36.6.4. Le Type timestamp <a href="#ECPG-PGTYPES-TIMESTAMP" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 36\.6\.4\. Le Type timestamp { id="ECPG-PGTYPES-TIMESTAMP" }
+
+<div class="pgContent"><p>
     Le type timestamp en C permet à vos programmes de manipuler les données du
     type SQL timestamp. Voyez <a class="xref" href="datatype-datetime.html" title="8.5. Types date/heure">Section 8.5</a> pour le type
     équivalent dans le serveur <span class="productname">PostgreSQL</span>.
@@ -648,7 +671,11 @@ int PGTYPEStimestamp_sub_interval(timestamp *tin, interval *span, timestamp *tou
         En cas de succès, la fonction retourne 0, et une valeur négative
         si une erreur s'est produite.
        </p></dd></dl></div><p>
-   </p></div><div class="sect2" id="ECPG-PGTYPES-INTERVAL"><div class="titlepage"><div><div><h3 class="title">36.6.5. Le Type interval <a href="#ECPG-PGTYPES-INTERVAL" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 36\.6\.5\. Le Type interval { id="ECPG-PGTYPES-INTERVAL" }
+
+<div class="pgContent"><p>
     Le type interval en C permet à vos programmes de manipuler des données
     du type SQL interval. Voyez <a class="xref" href="datatype-datetime.html" title="8.5. Types date/heure">Section 8.5</a> pour le
     type équivalent dans le serveur <span class="productname">PostgreSQL</span>.
@@ -694,7 +721,11 @@ int PGTYPESinterval_copy(interval *intvlsrc, interval *intvldest);
         pointe vers la variable vers laquelle <code class="literal">intvldest</code> pointe. Notez
         que vous devrez allouer la mémoire pour la variable destination auparavant.
        </p></dd></dl></div><p>
-   </p></div><div class="sect2" id="ECPG-PGTYPES-DECIMAL"><div class="titlepage"><div><div><h3 class="title">36.6.6. Le Type decimal <a href="#ECPG-PGTYPES-DECIMAL" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 36\.6\.6\. Le Type decimal { id="ECPG-PGTYPES-DECIMAL" }
+
+<div class="pgContent"><p>
     Le type decimal est similaire au type numeric. Toutefois il est limité à
     une précision maximale de 30 chiffres significatifs. À l'opposeé du type
     numeric que ne peut être créé que sur le tas, le type decimal peur être
@@ -718,7 +749,11 @@ decimal *PGTYPESdecimal_new(void);
 void PGTYPESdecimal_free(decimal *var);
         </pre><p>
        </p></dd></dl></div><p>
-   </p></div><div class="sect2" id="ECPG-PGTYPES-ERRNO"><div class="titlepage"><div><div><h3 class="title">36.6.7. errno Valeurs de pgtypeslib <a href="#ECPG-PGTYPES-ERRNO" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 36\.6\.7\. errno Valeurs de pgtypeslib { id="ECPG-PGTYPES-ERRNO" }
+
+<div class="pgContent"><p>
     </p><div class="variablelist"><dl class="variablelist"><dt id="ECPG-PGTYPES-ERRNO-PGTYPES-NUM-BAD-NUMERIC"><span class="term"><code class="literal">PGTYPES_NUM_BAD_NUMERIC</code></span> <a href="#ECPG-PGTYPES-ERRNO-PGTYPES-NUM-BAD-NUMERIC" class="id_link">#</a></dt><dd><p>
         Un argument devrait contenir une variable numeric (ou pointer vers
         une variable numeric) mais en fait sa représentation en mémoire était
@@ -766,7 +801,11 @@ void PGTYPESdecimal_free(decimal *var);
         Une valeur infinie de timestamp a été rencontrée dans un context
         qui ne peut pas la manipuler.
        </p></dd></dl></div><p>
-   </p></div><div class="sect2" id="ECPG-PGTYPES-CONSTANTS"><div class="titlepage"><div><div><h3 class="title">36.6.8. Constantes spéciales de pgtypeslib <a href="#ECPG-PGTYPES-CONSTANTS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 36\.6\.8\. Constantes spéciales de pgtypeslib { id="ECPG-PGTYPES-CONSTANTS" }
+
+<div class="pgContent"><p>
     </p><div class="variablelist"><dl class="variablelist"><dt id="PGTYPESINVALIDTIMESTAMP"><span class="term"><code class="literal">PGTYPESInvalidTimestamp</code></span> <a href="#PGTYPESINVALIDTIMESTAMP" class="id_link">#</a></dt><dd><p>
         Une valeur de timestamp représentant un timestamp invalide. C'est retourné
         par la fonction <code class="function">PGTYPEStimestamp_from_asc</code> en cas d'erreur
@@ -778,4 +817,4 @@ void PGTYPESdecimal_free(decimal *var);
         mais aussi <code class="literal">error != 0</code> après chaque appel à
         <code class="function">PGTYPEStimestamp_from_asc</code>.
        </p></dd></dl></div><p>
-   </p></div></div></div></body></html>
+   </p></div>

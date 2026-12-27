@@ -1,0 +1,376 @@
+---
+title: "20.17. Options pour les développeurs"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 15.19</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="runtime-config.html">Configuration du serveur</a></span> » <span class="breadcrumb-node">Options pour les développeurs</span><div class="supported-versions">Supported Versions: <a href="../18/runtime-config-developer.html">18</a> / <a href="../17/runtime-config-developer.html">17</a> / <a href="../16/runtime-config-developer.html">16</a> / <strong>15</strong></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="runtime-config-custom.html" title="20.16. Options personnalisées">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="runtime-config.html" title="Chapitre 20. Configuration du serveur">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="runtime-config-short.html" title="20.18. Options courtes">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">20.16. Options personnalisées </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 15.19">Sommaire</a></td><td width="40%" align="right" valign="top"> 20.18. Options courtes</td></tr></table></div></div>
+
+## 20\.17\. Options pour les développeurs { id="RUNTIME-CONFIG-DEVELOPER" }
+
+<div class="pgContent"><p>
+    Les paramètres qui suivent ont été développés à des fins de test et ne
+    doivent pas être utilisés sur une base de production. Cependant, certains
+    d'entre eux peuvent aider à restaurer des bases de données corrompues. En
+    tant que tel, ils sont exclus du fichier d'exemple de
+    <code class="filename">postgresql.conf</code>. Un certain nombre d'entre eux
+    requièrent des options de compilation spéciales pour fonctionner.
+   </p><div class="variablelist"><dl class="variablelist"><dt id="GUC-ALLOW-IN-PLACE-TABLESPACES"><span class="term"><code class="varname">allow_in_place_tablespaces</code> (<code class="type">boolean</code>)
+     <a id="id-1.6.7.20.3.1.1.3" class="indexterm"></a>
+     </span></dt><dd><p>
+       Autorise la création de tablespaces dans des répertoires à l'intérieur de
+       <code class="filename">pg_tblspc</code>, quand une chaîne vide d'emplacement est
+       fournie à la commande. Ceci a pour but de permettre de tester des
+       scénarios de réplication où les serveurs primaire et secondaire sont
+       exécutées sur la même machine.  De tels répertoires pourraient gêner les
+       outils de sauvegarde qui s'attendent à ne trouver que des lien
+       symboliques dans ce répertoire. Seuls les superutilisateurs et les
+       utilisateurs avec le droit <code class="literal">SET</code> approprié peuvent
+       modifier cette configuration.
+      </p></dd><dt id="GUC-ALLOW-SYSTEM-TABLE-MODS"><span class="term"><code class="varname">allow_system_table_mods</code> (<code class="type">boolean</code>)</span></dt><dd><a id="id-1.6.7.20.3.2.2.1" class="indexterm"></a><p>
+       Permet les modifications de la structure de tables systèmes ainsi que
+       certaines autres actions risquées sur les tables systèmes. Ceci n'est
+       autrement pas autorisé, y compris pour les superutilisateurs. Une
+       mauvaise utilisation de ce paramètre peut causer des pertes de données
+       irrécupérables ou une corruption sérieuse du système de bases de
+       données. Seuls les superutilisateurs et les utilisateurs disposant des
+       droits <code class="literal">SET</code> adéquats peuvent modifier ce paramètre.
+      </p></dd><dt id="GUC-BACKTRACE-FUNCTIONS"><span class="term"><code class="varname">backtrace_functions</code> (<code class="type">string</code>)
+      <a id="id-1.6.7.20.3.3.1.3" class="indexterm"></a>
+     </span></dt><dd><p>
+       Ce paramètre contient une liste de noms de fonctions C séparés par des
+       virgules. Si une erreur est levée et que le nom d'une fonction C où une
+       erreur survient correspond à une valeur de la liste, alors la pile
+       d'appel est écrite dans les traces du serveur avec le message d'erreur.
+       Ceci peut être utilisé pour déboguer des aires spécifiques du code
+       source.
+      </p><p>
+       Cette fonctionnalité n'est pas disponibles sur toutes les plateformes et
+       la qualité des traces dépend des options de compilation.
+      </p><p>
+       Ce paramètre peut seulement être configuré par les superutilisateurs
+       et les utilisateurs disposant des droits <code class="literal">SET</code> adéquats.
+      </p></dd><dt id="GUC-DEBUG-DISCARD-CACHES"><span class="term"><code class="varname">debug_discard_caches</code> (<code class="type">integer</code>)
+     <a id="id-1.6.7.20.3.4.1.3" class="indexterm"></a>
+     </span></dt><dd><p>
+       Quand il est configuré à <code class="literal">1</code>, chaque entrée cache du
+       catalogue système est invalidé dès la première opportunité, que ces
+       entrées soient invalides ou pas. Le maintien en cache du catalogue
+       système est de fait désactivé, le serveur sera donc plus lent. Des
+       valeurs plus grandes permettent de faire tourner l'invalidation du
+       cache de manière récursive, ce qui rendra le serveur encore plus lent.
+       Ce paramètre n'est utile que pour tester la logique du cache
+       elle-même. La valeur par défaut est <code class="literal">0</code> et permet
+       d'avoir un comportement normal du cache du catalogue système.
+      </p><p>
+       Ce paramètre peut être très utile lorsqu'on essaye de reproduire un bug
+       lié à des changements concurrents du catalogue système. Dans tous les
+       autres cas, il est rarement utile. Lisez le code source de
+       <code class="filename">inval.c</code> et
+       <code class="filename">pg_config_manual.h</code> pour plus d'informations.
+      </p><p>
+       Ce paramètre est accepté quand <code class="symbol">CLOBBER_CACHE_ENABLED</code> a
+       été défini lors de la compilation (ce qui se fait automatiquement
+       lorsqu'on utilise l'outil <span class="application">configure</span> avec
+       l'option <code class="option">--enable-cassert</code>). Sur un système de
+       production, la valeur de ce paramètre sera toujours
+       <code class="literal">0</code> et tenter de le changer ramènera une erreur.
+      </p></dd><dt id="GUC-FORCE-PARALLEL-MODE"><span class="term"><code class="varname">force_parallel_mode</code> (<code class="type">enum</code>)
+     <a id="id-1.6.7.20.3.5.1.3" class="indexterm"></a>
+     </span></dt><dd><p>
+       Permet la parallélisation des requêtes à des fins de test, même dans
+       les cas où aucune amélioration de performance n'est attendue. Les
+       valeurs autorisées de <code class="varname">force_parallel_mode</code> sont
+       <code class="literal">off</code> (la parallélisation n'est utilisée que si elle
+       doit être bénéfique), <code class="literal">on</code>(la parallélisation est
+       forcée pour toutes les requêtes pour lesquelles elle est considérée
+       comme sans risque) et <code class="literal">regress</code>
+       (comme <code class="literal">on</code>, mais avec quelques différences indiquées
+       ci-dessous).
+      </p><p>
+       Positionner ce paramètre à <code class="literal">on</code> va ajouter un nœud de
+       type <code class="literal">Gather</code> au début de chaque plan d'exécution
+       lorsque cela n'est pas risqué, de manière à ce que la requête tourne
+       au sein d'un processus parallèle. Ainsi, même lorsqu'un processus
+       parallèle n'est pas disponible ou lorsqu'il ne peut pas être utilisé,
+       pour la création de sous-transactions par exemple, un processus
+       parallèle est créé à moins que le planificateur ne repère une
+       opération ne pouvant pas être parallélisée. Si des erreurs ou des
+       comportements inattendus sont constatés alors que ce paramètre est
+       configuré à <code class="literal">on</code>, certaines fonctions utilisées dans
+       la requête devront être marquées comme <code class="literal">PARALLEL
+       UNSAFE</code> (ou sinon <code class="literal">PARALLEL RESTRICTED</code>).
+      </p><p>
+       Positionner ce paramètre à <code class="literal">regress</code> permet de
+       bénéficier de tous les effets de la valeur <code class="literal">on</code> tout
+       en ajoutant des fonctionnalités ayant pour but d'améliorer les tests
+       de non régression automatisés. Normalement, les messages d'un
+       processus de parallélisation incluent une ligne de contexte indiquant
+       qu'il s'agit d'un processus de parallélisation, mais le positionnement
+       du paramètre à <code class="literal">regress</code> supprime cette ligne de
+       telle manière que la sortie est la même que pour une exécution non
+       parallélisée. De plus, les nœuds de type <code class="literal">Gather</code> qui
+       sont ajoutés au plan d'exécution sont cachées dans l'affichage de
+       <code class="literal">EXPLAIN</code> de manière à ce que l'affichage soit le
+       même que si le paramètre était positionné à <code class="literal">off</code>.
+      </p></dd><dt id="GUC-IGNORE-SYSTEM-INDEXES"><span class="term"><code class="varname">ignore_system_indexes</code> (<code class="type">boolean</code>)</span></dt><dd><a id="id-1.6.7.20.3.6.2.1" class="indexterm"></a><p>
+       Ignore les index système lors de la lecture des tables système (mais
+       continue de les mettre à jour lors de modifications des tables).
+       Cela s'avère utile lors de la récupération d'index système endommagés. Ce
+       paramètre ne peut pas être modifié après le démarrage de la session.
+      </p></dd><dt id="GUC-POST-AUTH-DELAY"><span class="term"><code class="varname">post_auth_delay</code> (<code class="type">integer</code>)</span></dt><dd><a id="id-1.6.7.20.3.7.2.1" class="indexterm"></a><p>
+       Durée d'attente, après l'étape d'authentification, lorsqu'un nouveau
+       processus serveur est lancé. Ceci a pour but de donner l'opportunité aux
+       développeurs d'attacher un débogueur au processus serveur. Si cette
+       valeur est indiquée sans unité, elle est comprise pour un nombre de
+       secondes. La valeur par défaut, 0, désactive ce délai. Ce paramètre ne
+       peut pas être modifié après le démarrage de la session.
+      </p></dd><dt id="GUC-PRE-AUTH-DELAY"><span class="term"><code class="varname">pre_auth_delay</code> (<code class="type">integer</code>)</span></dt><dd><a id="id-1.6.7.20.3.8.2.1" class="indexterm"></a><p>
+       Durée d'attente, juste après la création d'un nouveau processus, avant
+       le processus d'authentification. Ceci a pour but de donner une
+       opportunité aux développeurs d'attacher un débogueur au processus
+       serveur pour tracer les mauvais comportements pendant
+       l'authentification. Si cette valeur est indiquée sans unité, elle est
+       comprise pour un nombre de secondes. La valeur par défaut, 0, désactive
+       ce délai. Ce paramètre ne peut être configuré que dans le fichier
+       <code class="filename">postgresql.conf</code> ou indiqué sur la ligne de
+       commande.
+      </p></dd><dt id="GUC-TRACE-NOTIFY"><span class="term"><code class="varname">trace_notify</code> (<code class="type">boolean</code>)</span></dt><dd><a id="id-1.6.7.20.3.9.2.1" class="indexterm"></a><p>
+       Produit un grand nombre de sorties de débogage pour les commandes
+       <code class="command">LISTEN</code> et <code class="command">NOTIFY</code>.
+       <a class="xref" href="runtime-config-client.html#GUC-CLIENT-MIN-MESSAGES">client_min_messages</a> ou
+       <a class="xref" href="runtime-config-logging.html#GUC-LOG-MIN-MESSAGES">log_min_messages</a> doivent être positionnées à
+       <code class="literal">DEBUG1</code> ou plus bas pour envoyer cette sortie sur les
+       traces client ou serveur, respectivement.
+      </p></dd><dt id="GUC-TRACE-RECOVERY-MESSAGES"><span class="term"><code class="varname">trace_recovery_messages</code> (<code class="type">enum</code>)</span></dt><dd><a id="id-1.6.7.20.3.10.2.1" class="indexterm"></a><p>
+       Contrôle les niveaux des traces écrites dans le journal applicatif
+       pour les modules nécessaires lors du traitement de la restauration.
+       Cela permet à l'utilisateur de surcharger la configuration normale
+       de <a class="xref" href="runtime-config-logging.html#GUC-LOG-MIN-MESSAGES">log_min_messages</a>, mais seulement pour des
+       messages spécifiques. Ça a été ajouté principalement pour débugger Hot
+       Standby. Les valeurs valides sont <code class="literal">DEBUG5</code>,
+       <code class="literal">DEBUG4</code>, <code class="literal">DEBUG3</code>,
+       <code class="literal">DEBUG2</code>, <code class="literal">DEBUG1</code> et
+       <code class="literal">LOG</code>. La valeur par défaut, <code class="literal">LOG</code>,
+       n'affecte pas les décisions de trace. Les autres valeurs causent
+       l'apparition de messages de débogage relatifs à la restauration pour
+       tous les messages de ce niveau et des niveaux supérieurs. Elles utilisent
+       malgré tout le niveau <code class="literal">LOG</code> ; pour les
+       configurations habituelles de <code class="varname">log_min_messages</code>, cela
+       résulte en un envoi sans condition dans les traces du serveur.
+       Ce paramètre ne peut être configuré que dans le fichier
+       <code class="filename">postgresql.conf</code> ou indiqué sur la ligne de commande.
+      </p></dd><dt id="GUC-TRACE-SORT"><span class="term"><code class="varname">trace_sort</code> (<code class="type">boolean</code>)</span></dt><dd><a id="id-1.6.7.20.3.11.2.1" class="indexterm"></a><p>
+       Si ce paramètre est actif, des informations concernant l'utilisation
+       des ressources lors des opérations de tri sont émises. Ce paramètre
+       n'est disponible que si la
+       macro <code class="symbol">TRACE_SORT</code> a été définie lors de la
+       compilation de <span class="productname">PostgreSQL</span> (néanmoins,
+       <code class="symbol">TRACE_SORT</code> est actuellement définie par défaut).
+      </p></dd><dt id="GUC-TRACE-LOCKS"><span class="term"><code class="varname">trace_locks</code> (<code class="type">boolean</code>)</span></dt><dd><a id="id-1.6.7.20.3.12.2.1" class="indexterm"></a><p>
+       Si activé, émet des informations à propos de l'utilisation des verrous.
+       L'information fournie inclut le type d'opération de verrouillage,
+       le type de verrou et l'identifiant unique de l'objet verrouillé ou
+       déverrouillé. Sont aussi inclus les masques de bits pour les types de
+       verrous déjà accordés pour cet objet, ainsi que pour les types de verrous
+       attendus sur cet objet. Pour chaque type de verrou un décompte du nombre
+       de verrous accordés et en attente est aussi retourné, ainsi que les totaux.
+       Un exemple de sortie dans le journal applicatif est montré ici :
+      </p><pre class="screen">
+LOG:  LockAcquire: new: lock(0xb7acd844) id(24688,24696,0,0,0,1)
+      grantMask(0) req(0,0,0,0,0,0,0)=0 grant(0,0,0,0,0,0,0)=0
+      wait(0) type(AccessShareLock)
+LOG:  GrantLock: lock(0xb7acd844) id(24688,24696,0,0,0,1)
+      grantMask(2) req(1,0,0,0,0,0,0)=1 grant(1,0,0,0,0,0,0)=1
+      wait(0) type(AccessShareLock)
+LOG:  UnGrantLock: updated: lock(0xb7acd844) id(24688,24696,0,0,0,1)
+      grantMask(0) req(0,0,0,0,0,0,0)=0 grant(0,0,0,0,0,0,0)=0
+      wait(0) type(AccessShareLock)
+LOG:  CleanUpLock: deleting: lock(0xb7acd844) id(24688,24696,0,0,0,1)
+      grantMask(0) req(0,0,0,0,0,0,0)=0 grant(0,0,0,0,0,0,0)=0
+      wait(0) type(INVALID)
+      </pre><p>
+       Les détails de la structure retournée peuvent être trouvés dans
+       <code class="filename">src/include/storage/lock.h</code>.
+      </p><p>
+       Ce paramètre n'est disponible que si la macro <code class="symbol">LOCK_DEBUG</code>
+       a été définie quand <span class="productname">PostgreSQL</span> a été
+       compilé.
+      </p></dd><dt id="GUC-TRACE-LWLOCKS"><span class="term"><code class="varname">trace_lwlocks</code> (<code class="type">boolean</code>)</span></dt><dd><a id="id-1.6.7.20.3.13.2.1" class="indexterm"></a><p>
+       Si à on, génère des informations à propos de l'utilisation de verrous
+       légers (lightweight lock). Les verrous légers servent principalement
+       à fournir une exclusion mutuelle d'accès aux structures de données en
+       mémoire partagée.
+      </p><p>
+       Ce paramètre n'est disponible que si la macro <code class="symbol">LOCK_DEBUG</code>
+       a été définie quand <span class="productname">PostgreSQL</span> a été
+       compilé.
+      </p></dd><dt id="GUC-TRACE-USERLOCKS"><span class="term"><code class="varname">trace_userlocks</code> (<code class="type">boolean</code>)</span></dt><dd><a id="id-1.6.7.20.3.14.2.1" class="indexterm"></a><p>
+       Si activé, génère des informations à propos de l'utilisation de verrous
+       utilisateurs. La sortie est la même que pour <code class="symbol">trace_locks</code>,
+       mais restreinte aux verrous informatifs.
+      </p></dd><dt id="GUC-TRACE-LOCK-OIDMIN"><span class="term"><code class="varname">trace_lock_oidmin</code> (<code class="type">integer</code>)</span></dt><dd><a id="id-1.6.7.20.3.15.2.1" class="indexterm"></a><p>
+       Si positionné, ne trace pas les verrouillages pour des tables en dessous
+       de cet OID. (à utiliser pour ne pas avoir de sortie pour les tables
+       systèmes)
+      </p><p>
+       Ce paramètre n'est disponible que si la macro <code class="symbol">LOCK_DEBUG</code>
+       a été définie quand <span class="productname">PostgreSQL</span> a été
+       compilé.
+      </p></dd><dt id="GUC-TRACE-LOCK-TABLE"><span class="term"><code class="varname">trace_lock_table</code> (<code class="type">integer</code>)</span></dt><dd><a id="id-1.6.7.20.3.16.2.1" class="indexterm"></a><p>
+       Tracer les verrouillages sur cette table de façon inconditionnelle.
+      </p><p>
+       Ce paramètre n'est disponible que si la macro <code class="symbol">LOCK_DEBUG</code>
+       a été définie quand <span class="productname">PostgreSQL</span> a été
+       compilé.
+      </p></dd><dt><span class="term"><code class="varname">debug_deadlocks</code> (<code class="type">boolean</code>)</span></dt><dd><a id="id-1.6.7.20.3.17.2.1" class="indexterm"></a><p>
+       Si positionné, génère des informations à propos de tous les verrous en cours
+       quand l'expiration de temps d'attente d'un verrou mortel se produit.
+      </p><p>
+       Ce paramètre n'est disponible que si la macro <code class="symbol">LOCK_DEBUG</code>
+       a été définie quand <span class="productname">PostgreSQL</span> a été
+       compilé.
+      </p></dd><dt id="GUC-DEBUG-DEADLOCKS"><span class="term"><code class="varname">log_btree_build_stats</code> (<code class="type">boolean</code>)</span></dt><dd><a id="id-1.6.7.20.3.18.2.1" class="indexterm"></a><p>
+       Si positionné, trace des statistiques d'utilisation de ressource système
+       (mémoire et processeur) sur différentes opérations B-tree.
+      </p><p>
+       Ce paramètre n'est disponible que si la macro <code class="symbol">BTREE_BUILD_STATS</code>
+       a été définie quand <span class="productname">PostgreSQL</span> a été
+       compilé.
+      </p></dd><dt id="GUC-LOG-BTREE-BUILD-STATS"><span class="term"><code class="varname">wal_consistency_checking</code> (<code class="type">string</code>)
+      <a id="id-1.6.7.20.3.19.1.3" class="indexterm"></a>
+     </span></dt><dd><p>
+       Ce paramètre est destiné à être utiliser pour vérifier la présence de
+       bugs dans les routines d'application de WAL.  Une fois activé, des images
+       de l'intégralité des pages sont ajoutés aux enregistrements.  Si
+       l'enregistrement est ensuite rejoué, le système appliquera d'abord chaque
+       enregistrement et testera ensuite si les tampons modifiés par
+       l'enregistrement correspond aux images stockées.  Dans certains cas
+       (comme les hint bits), des variations mineures sont acceptables, et
+       seront ignorées.  Toute différence inattendue provoquera une erreur
+       fatale, ce qui arrêtera la restauration.
+      </p><p>
+       La valeur par défaut pour ce paramètre est une chaîne cide, ce qui désactive la fonctionnalité.
+       Le paramètre peut être positionné à <code class="literal">all</code> pour vérifier tous les enregistrements,
+       ou une liste séparée par des virgules de gestionnaires de sources afin de
+       vérifier uniquement les enregistrements en fonction de ces gestionnaires
+       de ressource.  Actuellement, les gestionnaires de ressource supportés
+       sont <code class="literal">heap</code>, <code class="literal">heap2</code>,
+       <code class="literal">btree</code>, <code class="literal">hash</code>,
+       <code class="literal">gin</code>, <code class="literal">gist</code>,
+       <code class="literal">sequence</code>, <code class="literal">spgist</code>,
+       <code class="literal">brin</code>, et <code class="literal">generic</code>. Les extensions
+       peuvent définir des gestionnaires de ressources supplémentaires. Seuls les
+       superutilisateurs et les utilisateurs disposant des droits <code class="literal">SET</code>
+       adéquats peuvent modifier ce paramètre.
+      </p></dd><dt id="GUC-WAL-DEBUG"><span class="term"><code class="varname">wal_debug</code> (<code class="type">boolean</code>)</span></dt><dd><a id="id-1.6.7.20.3.20.2.1" class="indexterm"></a><p>
+       Si ce paramètre est positionné à <code class="literal">on</code>, une sortie
+       de débogage relative aux WAL est émise.
+       Ce paramètre n'est disponible que si la macro <code class="symbol">WAL_DEBUG</code>
+       a été définie au moment de la compilation de <span class="productname">PostgreSQL</span>.
+      </p></dd><dt id="GUC-IGNORE-CHECKSUM-FAILURE"><span class="term"><code class="varname">ignore_checksum_failure</code> (<code class="type">boolean</code>)</span></dt><dd><a id="id-1.6.7.20.3.21.2.1" class="indexterm"></a><p>
+       Ne fonctionne que si <a class="xref" href="app-initdb.html#APP-INITDB-DATA-CHECKSUMS">data checksums</a> est activé.
+      </p><p>
+       La détection d'un échec des sommes de vérification lors d'une lecture
+       cause habituellement la levée d'une erreur par
+       <span class="productname">PostgreSQL</span>, ce qui annule la transaction en
+       cours. Activer <code class="varname">ignore_checksum_failure</code> fait que le
+       système ignore l'échec (mais rapporte toujours un message d'avertissement)
+       et continue le traitement. Ce comportement pourrait être la
+       <span class="emphasis"><em>cause d'arrêts brutaux, de propagation ou de dissimulation de
+        corruption, ou d'autres problème sérieux</em></span>. Néanmoins, il peut
+       vous permettre de dépasser l'erreur et de récupérer les lignes endommagées
+       qui pourraient toujours être présentes dans la table si l'en-tête du bloc
+       est sain. Si l'en-tête est corrompu, une erreur sera rapportée même si cette
+       option est activée. La configuration par défaut est <code class="literal">off</code>,
+       et elle ne peut être modifiée que par un superutilisateur et par les utilisateurs
+       disposant des droits <code class="literal">SET</code> adéquats.
+      </p></dd><dt id="GUC-ZERO-DAMAGED-PAGES"><span class="term"><code class="varname">zero_damaged_pages</code> (<code class="type">boolean</code>)</span></dt><dd><a id="id-1.6.7.20.3.22.2.1" class="indexterm"></a><p>
+       La détection d'un en_tête de page endommagé cause normalement le
+       renvoi d'une erreur par <span class="productname">PostgreSQL</span>,
+       annulant du même coup la transaction en cours. Activer
+       <code class="varname">zero_damaged_pages</code> fait que le système
+       renvoie un message d'avertissement, efface la page endommagée en
+       mémoire et continue son traitement. Ce comportement
+       <span class="emphasis"><em>détruit des données</em></span>, très exactement toutes
+       les lignes comprises dans la page endommagée. Néanmoins, il vous
+       permet de passer l'erreur et de récupérer les lignes des pages
+       non endommagées qui pourraient être présentes dans la table.
+       C'est intéressant pour récupérer des données si une corruption
+       est survenue à cause d'une erreur logicielle ou matérielle. Vous
+       ne devriez pas activer cette option sauf si vous avez perdu tout
+       espoir de récupérer les données des pages endommagées d'une table.
+       L'effacement des pages n'est pas vidée sur disque donc il est
+       recommandé de recréer la table ou l'index avant de désactiver
+       de nouveau ce paramètre. La configuration par défaut est
+       <code class="literal">off</code>, et peut seulement être modifiée par un
+       superutilisateur ou par un utilisateur disposant des droits
+       <code class="literal">SET</code> adéquats.
+      </p></dd><dt id="GUC-IGNORE-INVALID-PAGES"><span class="term"><code class="varname">ignore_invalid_pages</code> (<code class="type">boolean</code>)
+      <a id="id-1.6.7.20.3.23.1.3" class="indexterm"></a>
+     </span></dt><dd><p>
+       Si configuré à <code class="literal">off</code> (la valeur par défaut), la
+       détection d'enregistrements de journaux de transactions ayant des
+       références à des pages invalides lors de la restauration fait que
+       <span class="productname">PostgreSQL</span> lève une erreur de niveau PANIC,
+       annulant la restauration. Configurer
+       <code class="varname">ignore_invalid_pages</code> à <code class="literal">on</code> fait que
+       le système ignore les références invalides de page dans les
+       enregistrements des journaux de transactions (tout en renvoyant malgré
+       tout un message d'avertissement) et continue la restauration. Ce
+       comportement peut <span class="emphasis"><em>causer des crashs, des pertes de données,
+        propager ou cacher la corruption, ainsi que différents autres problèmes
+        sérieux</em></span>. Néanmoins, il peut vous permettre de passer l'erreur
+       de niveau PANIC pour finir la restauration, et permettre ainsi au
+       serveur de démarrer. Ce paramètre peut seulement être configuré au
+       démarrage du serveur. Il a seulement un effet lors de la restauration et
+       dans le mode standby.
+      </p></dd><dt id="GUC-JIT-DEBUGGING-SUPPORT"><span class="term"><code class="varname">jit_debugging_support</code> (<code class="type">boolean</code>)
+      <a id="id-1.6.7.20.3.24.1.3" class="indexterm"></a>
+     </span></dt><dd><p>
+       Si LLVM en est capable, enregistre les fonctions générées auprès de
+       <span class="productname">GDB</span>. Cela facilite le débogage.
+       Le paramètrage par défaut est <code class="literal">off</code>.
+       Seuls les superutilisateurs peuvent modifier ce paramètre au lancement
+       d'une session, et il ne peut jamais être modifié à l'intérieur d'une
+       session.
+      </p></dd><dt id="GUC-JIT-DUMP-BITCODE"><span class="term"><code class="varname">jit_dump_bitcode</code> (<code class="type">boolean</code>)
+      <a id="id-1.6.7.20.3.25.1.3" class="indexterm"></a>
+     </span></dt><dd><p>
+       Écrit l'IR (<span class="foreignphrase"><em class="foreignphrase">intermediate representation</em></span>)
+       de <span class="productname">LLVM</span> dans le système de fichiers, dans
+       <a class="xref" href="runtime-config-file-locations.html#GUC-DATA-DIRECTORY">data_directory</a>. Ce n'est utile que pour travailler
+       sur le fonctionnement interne de l'implémentation JIT.
+       Le défaut est <code class="literal">off</code>.
+       Seuls les superutilisateurs et les utilisateurs disposant des droits
+       <code class="literal">SET</code> adéquats peuvent modifier ce paramètre.
+      </p></dd><dt id="GUC-JIT-EXPRESSIONS"><span class="term"><code class="varname">jit_expressions</code> (<code class="type">boolean</code>)
+      <a id="id-1.6.7.20.3.26.1.3" class="indexterm"></a>
+     </span></dt><dd><p>
+       Détermine si les expressions sont compilées par JIT quand la
+       compilation JIT est activée (voir <a class="xref" href="jit-decision.html" title="32.2. Quand utiliser le JIT ?">Section 32.2</a>). La
+       valeur par défaut est <code class="literal">on</code>.
+      </p></dd><dt id="GUC-JIT-PROFILING-SUPPORT"><span class="term"><code class="varname">jit_profiling_support</code> (<code class="type">boolean</code>)
+      <a id="id-1.6.7.20.3.27.1.3" class="indexterm"></a>
+     </span></dt><dd><p>
+       Si LLVM le peut, pour que <span class="productname">perf</span> puisse
+       profiler les fonctions générées par le JIT, écrit les données
+       nécessaires dans des fichiers dans <code class="filename">~/.debug/jit/
+       </code> ; l'utilisateur est responsable du nettoyage en temps
+       voulu. Le paramétrage par défaut est <code class="literal">off</code>.
+       Seuls les superutilisateurs peuvent modifier ce paramètre au lancement
+       d'une session, et il ne peut jamais être modifié à l'intérieur d'une
+       session.
+      </p></dd><dt id="GUC-JIT-TUPLE-DEFORMING"><span class="term"><code class="varname">jit_tuple_deforming</code> (<code class="type">boolean</code>)
+      <a id="id-1.6.7.20.3.28.1.3" class="indexterm"></a>
+     </span></dt><dd><p>
+       Détermine si le décodage d'enregistrement est compilé par le JIT,
+       quand la compilation JIT est activée (voir <a class="xref" href="jit-decision.html" title="32.2. Quand utiliser le JIT ?">Section 32.2</a>). Le défaut est <code class="literal">on</code>.
+      </p></dd><dt id="GUC-REMOVE-TEMP-FILES-AFTER-CRASH"><span class="term"><code class="varname">remove_temp_files_after_crash</code> (<code class="type">boolean</code>)
+     <a id="id-1.6.7.20.3.29.1.3" class="indexterm"></a>
+     </span></dt><dd><p>
+       Quand initialisé à <code class="literal">on</code>, qui est la valeur par défaut,
+       <span class="productname">PostgreSQL</span> va supprimer automatiquement les
+       fichiers temporaires après un crash. Si désactivé, les fichiers vont
+       rester et peuvent être utilisés pour le débogage, par exemple. De
+       nombreux crashs peuvent mener cependant à l'accumulation de fichiers
+       inutiles.
+      </p></dd></dl></div></div>

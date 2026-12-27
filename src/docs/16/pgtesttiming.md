@@ -1,11 +1,30 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>pg_test_timing</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="pgtestfsync.html" title="pg_test_fsync" /><link rel="next" href="pgupgrade.html" title="pg_upgrade" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="reference-server.html">Applications relatives au serveur PostgreSQL</a></span> » <span class="breadcrumb-node"><span class="application">pg_test_timing</span></span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="pgtestfsync.html" title="pg_test_fsync">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="reference-server.html" title="Applications relatives au serveur PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="pgupgrade.html" title="pg_upgrade">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top"><span class="application">pg_test_fsync</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> <span class="application">pg_upgrade</span></td></tr></table></div><div class="refentry" id="PGTESTTIMING"><div class="titlepage"></div><a id="id-1.9.5.11.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle"><span class="application">pg_test_timing</span></span></h2><p>pg_test_timing — mesure de l'impact du chronométrage</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p id="id-1.9.5.11.4.1"><code class="command">pg_test_timing</code> [<em class="replaceable"><code>option</code></em>...]</p></div></div><div class="refsect1" id="id-1.9.5.11.5"><h2>Description</h2><p>
+---
+title: "pg_test_timing"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="reference-server.html">Applications relatives au serveur PostgreSQL</a></span> » <span class="breadcrumb-node"><span class="application">pg_test_timing</span></span><div class="supported-versions">Supported Versions: <a href="../18/pgtesttiming.html">18</a> / <a href="../17/pgtesttiming.html">17</a> / <strong>16</strong> / <a href="../15/pgtesttiming.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="pgtestfsync.html" title="pg_test_fsync">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="reference-server.html" title="Applications relatives au serveur PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="pgupgrade.html" title="pg_upgrade">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top"><span class="application">pg_test_fsync</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> <span class="application">pg_upgrade</span></td></tr></table></div><a id="PGTESTTIMING"></a><div class="titlepage"></div><a id="id-1.9.5.11.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle"><span class="application">pg\_test\_timing</span></span>
+
+<div class="pgContent"><p>pg_test_timing — mesure de l'impact du chronométrage</p></div>
+
+## Synopsis
+
+<div class="pgContent"><div class="cmdsynopsis"><p id="id-1.9.5.11.4.1"><code class="command">pg_test_timing</code> [<em class="replaceable"><code>option</code></em>...]</p></div></div>
+
+## Description { id="id-1.9.5.11.5" }
+
+<div class="pgContent"><p>
    <span class="application">pg_test_timing</span> est un outil qui mesure
    l'impact du chronométrage sur votre système et confirme que l'horloge
    système ne prend jamais de retard. Les systèmes qui sont lents pour
    collecter des données chronométrées peuvent donner des résultats
    moins précis pour la commande <code class="command">EXPLAIN ANALYSE</code>.
-  </p></div><div class="refsect1" id="id-1.9.5.11.6"><h2>Options</h2><p>
+  </p></div>
+
+## Options { id="id-1.9.5.11.6" }
+
+<div class="pgContent"><p>
    <span class="application">pg_test_timing</span> accepte les options de
    ligne de commande suivantes :
 
@@ -20,7 +39,13 @@
        Affiche l'aide concernant les arguments de la commande
        <span class="application">pg_test_timing</span>, puis termine.
       </p></dd></dl></div><p>
-  </p></div><div class="refsect1" id="id-1.9.5.11.7"><h2>Utilisation</h2><div class="refsect2" id="id-1.9.5.11.7.2"><h3>Interprétation des résultats</h3><p>
+  </p></div>
+
+## Utilisation { id="id-1.9.5.11.7" }
+
+### Interprétation des résultats { id="id-1.9.5.11.7.2" }
+
+<div class="pgContent"><p>
     De bons résultats montreront que la plupart (&gt;90%) des appels
     individuels de chronométrage prendront moins d'une microseconde. La
     moyenne de l'impact par boucle sera même plus basse, sous 100
@@ -45,7 +70,11 @@ Histogram of timing durations:
    une résolution de quelques nanosecondes (ns), alors que les appels
    individuels de chronométrage peuvent seulement descendre jusqu'à
    une microseconde (us).
-  </p></div><div class="refsect2" id="id-1.9.5.11.7.3"><h3>Mesure de l'impact du chronométrage sur l'exécuteur</h3><p>
+  </p></div>
+
+### Mesure de l'impact du chronométrage sur l'exécuteur { id="id-1.9.5.11.7.3" }
+
+<div class="pgContent"><p>
    Lorsque l'exécuteur de requêtes exécute une instruction
    <code class="command">EXPLAIN ANALYSE</code>, les opérations individuelles
    sont également chronométrées comme affiché par la sortie de
@@ -68,7 +97,11 @@ EXPLAIN ANALYZE SELECT COUNT(*) FROM t;
     relative petite incidence fait que l'instruction complète prend
     presque 70% de temps en plus. Sur des requêtes plus substantielles,
     l'impact du chronométrage serait moins problématique.
-   </p></div><div class="refsect2" id="id-1.9.5.11.7.4"><h3>Modification de la source du chronométrage</h3><p>
+   </p></div>
+
+### Modification de la source du chronométrage { id="id-1.9.5.11.7.4" }
+
+<div class="pgContent"><p>
     Sur certains systèmes Linux récents, il est possible de modifier
     l'horloge source utilisée pour collecter les données chronométrées
     à n'importe quel moment. Un second exemple montre le ralentissement
@@ -143,7 +176,11 @@ Histogram of timing durations:
     32      0.00000          1
 </pre><p>
 
- </p></div><div class="refsect2" id="id-1.9.5.11.7.5"><h3>Horloge matérielle et exactitude du chronométrage</h3><p>
+ </p></div>
+
+### Horloge matérielle et exactitude du chronométrage { id="id-1.9.5.11.7.5" }
+
+<div class="pgContent"><p>
    Collectionner des données chronométrées précises est normalement
    effectué sur des ordinateurs en utilisant des horloges matérielles
    ayant différents niveaux de précision. Avec certains matériels,
@@ -201,4 +238,8 @@ Histogram of timing durations:
    Timer (PIT), le real-time clock (RTC), l'horloge Advanced Programmable
    Interrupt Controller (APIC), et l'horloge Cyclone.  Ces chronomètres
    visent une résolution de l'ordre de la milliseconde.
-  </p></div></div><div class="refsect1" id="id-1.9.5.11.8"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-explain.html" title="EXPLAIN"><span class="refentrytitle">EXPLAIN</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.5.11.8" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-explain.html" title="EXPLAIN"><span class="refentrytitle">EXPLAIN</span></a></span></div>

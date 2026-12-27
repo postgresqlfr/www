@@ -1,10 +1,25 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>ALTER SYSTEM</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-altersubscription.html" title="ALTER SUBSCRIPTION" /><link rel="next" href="sql-altertable.html" title="ALTER TABLE" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">ALTER SYSTEM</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-altersubscription.html" title="ALTER SUBSCRIPTION">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-altertable.html" title="ALTER TABLE">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">ALTER SUBSCRIPTION </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> ALTER TABLE</td></tr></table></div><div class="refentry" id="SQL-ALTERSYSTEM"><div class="titlepage"></div><a id="id-1.9.3.34.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">ALTER SYSTEM</span></h2><p>ALTER SYSTEM — Modifier un paramètre de configuration du serveur</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+---
+title: "ALTER SYSTEM"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">ALTER SYSTEM</span><div class="supported-versions">Supported Versions: <a href="../18/sql-altersystem.html">18</a> / <a href="../17/sql-altersystem.html">17</a> / <strong>16</strong> / <a href="../15/sql-altersystem.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-altersubscription.html" title="ALTER SUBSCRIPTION">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-altertable.html" title="ALTER TABLE">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">ALTER SUBSCRIPTION </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> ALTER TABLE</td></tr></table></div><a id="SQL-ALTERSYSTEM"></a><div class="titlepage"></div><a id="id-1.9.3.34.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">ALTER SYSTEM</span>
+
+<div class="pgContent"><p>ALTER SYSTEM — Modifier un paramètre de configuration du serveur</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">
 ALTER SYSTEM SET <em class="replaceable"><code>paramètre_configuration</code></em> { TO | = } { <em class="replaceable"><code>valeur</code></em> [, ...] | DEFAULT }
 
 ALTER SYSTEM RESET <em class="replaceable"><code>paramètre_configuration</code></em>
 ALTER SYSTEM RESET ALL
-  </pre></div><div class="refsect1" id="id-1.9.3.34.5"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.34.5" }
+
+<div class="pgContent"><p>
    <code class="command">ALTER SYSTEM</code> est utilisé pour modifier les paramètres de
    configuration du serveur pour l'instance complète. Cette méthode peut être
    plus pratique que la méthode traditionnelle revenant à éditer manuellement le
@@ -31,7 +46,11 @@ ALTER SYSTEM RESET ALL
    utilisant <code class="command">ALTER SYSTEM</code>. De plus, comme cette commande
    agit directement sur le système de fichiers et ne peut pas être annulée, elle
    n'est pas autorisée dans un bloc de transaction et dans une fonction.
-  </p></div><div class="refsect1" id="id-1.9.3.34.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>paramètre_configuration</code></em></span></dt><dd><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.34.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>paramètre_configuration</code></em></span></dt><dd><p>
       Nom d'un paramètre configurable. Les paramètres disponibles sont
       documentés dans <a class="xref" href="runtime-config.html" title="Chapitre 20. Configuration du serveur">Chapitre 20</a>.
      </p></dd><dt><span class="term"><em class="replaceable"><code>valeur</code></em></span></dt><dd><p>
@@ -49,14 +68,22 @@ ALTER SYSTEM RESET ALL
       les guillemets doubles doivent être utilisés à l'intérieur de
       chaînes comprises entre des guillemets simples pour obtenir cet
       effet.
-     </p></dd></dl></div></div><div class="refsect1" id="id-1.9.3.34.7"><h2>Notes</h2><p>
+     </p></dd></dl></div></div>
+
+## Notes { id="id-1.9.3.34.7" }
+
+<div class="pgContent"><p>
    Cette commande ne peut pas être utilisée pour configurer le paramètre <a class="xref" href="runtime-config-file-locations.html#GUC-DATA-DIRECTORY">data_directory</a> ainsi que les paramètres qui ne sont pas
    autorisés dans le fichier <code class="filename">postgresql.conf</code> (donc les
    <a class="link" href="runtime-config-preset.html" title="20.15. Options préconfigurées">options préconfigurées</a>).
   </p><p>
    Voir <a class="xref" href="config-setting.html" title="20.1. Paramètres de configuration">Section 20.1</a> pour d'autres façons de configurer les
    paramètres.
-  </p></div><div class="refsect1" id="id-1.9.3.34.8"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="id-1.9.3.34.8" }
+
+<div class="pgContent"><p>
    Configurer le paramètre <code class="literal">wal_level</code> :
    </p><pre class="programlisting">
 ALTER SYSTEM SET wal_level = replica;
@@ -67,7 +94,15 @@ ALTER SYSTEM SET wal_level = replica;
    </p><pre class="programlisting">
 ALTER SYSTEM RESET wal_level;
    </pre><p>
-  </p></div><div class="refsect1" id="id-1.9.3.34.9"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="id-1.9.3.34.9" }
+
+<div class="pgContent"><p>
    La commande <code class="command">ALTER SYSTEM</code> est une extension
    <span class="productname">PostgreSQL</span>.
-  </p></div><div class="refsect1" id="id-1.9.3.34.10"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-set.html" title="SET"><span class="refentrytitle">SET</span></a>, <a class="xref" href="sql-show.html" title="SHOW"><span class="refentrytitle">SHOW</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.34.10" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-set.html" title="SET"><span class="refentrytitle">SET</span></a>, <a class="xref" href="sql-show.html" title="SHOW"><span class="refentrytitle">SHOW</span></a></span></div>

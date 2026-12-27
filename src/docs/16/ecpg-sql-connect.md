@@ -1,13 +1,32 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>CONNECT</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="ecpg-sql-allocate-descriptor.html" title="ALLOCATE DESCRIPTOR" /><link rel="next" href="ecpg-sql-deallocate-descriptor.html" title="DEALLOCATE DESCRIPTOR" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="ecpg.html"><span class="application">ECPG</span>  --  <acronym class="acronym">SQL</acronym> embarqué en C</a></span> » <span class="breadcrumb-link"><a href="ecpg-sql-commands.html">Commandes SQL Embarquées</a></span> » <span class="breadcrumb-node">CONNECT</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ecpg-sql-allocate-descriptor.html" title="ALLOCATE DESCRIPTOR">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="ecpg-sql-commands.html" title="36.14. Commandes SQL Embarquées">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="ecpg-sql-deallocate-descriptor.html" title="DEALLOCATE DESCRIPTOR">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">ALLOCATE DESCRIPTOR </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> DEALLOCATE DESCRIPTOR</td></tr></table></div><div class="refentry" id="ECPG-SQL-CONNECT"><div class="titlepage"></div><div class="refnamediv"><h2>CONNECT</h2><p>CONNECT — établit une connexion à la base de données</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+---
+title: "CONNECT"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="ecpg.html"><span class="application">ECPG</span>  --  <acronym class="acronym">SQL</acronym> embarqué en C</a></span> » <span class="breadcrumb-link"><a href="ecpg-sql-commands.html">Commandes SQL Embarquées</a></span> » <span class="breadcrumb-node">CONNECT</span><div class="supported-versions">Supported Versions: <a href="../18/ecpg-sql-connect.html">18</a> / <a href="../17/ecpg-sql-connect.html">17</a> / <strong>16</strong> / <a href="../15/ecpg-sql-connect.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ecpg-sql-allocate-descriptor.html" title="ALLOCATE DESCRIPTOR">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="ecpg-sql-commands.html" title="36.14. Commandes SQL Embarquées">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="ecpg-sql-deallocate-descriptor.html" title="DEALLOCATE DESCRIPTOR">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">ALLOCATE DESCRIPTOR </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> DEALLOCATE DESCRIPTOR</td></tr></table></div><a id="ECPG-SQL-CONNECT"></a><div class="titlepage"></div></div>
+
+## CONNECT
+
+<div class="pgContent"><p>CONNECT — établit une connexion à la base de données</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">
 CONNECT TO <em class="replaceable"><code>connection_target</code></em> [ AS <em class="replaceable"><code>nom_connexion</code></em> ] [ USER <em class="replaceable"><code>connection_user_name</code></em> ]
 CONNECT TO DEFAULT
 CONNECT <em class="replaceable"><code>connection_user_name</code></em>
 DATABASE <em class="replaceable"><code>connection_target</code></em>
-   </pre></div><div class="refsect1" id="id-1.7.5.20.4.3"><h2>Description</h2><p>
+   </pre></div>
+
+## Description { id="id-1.7.5.20.4.3" }
+
+<div class="pgContent"><p>
     La commande <code class="command">CONNECT</code> établit une connexion
     entre le client et le serveur PostgreSQL.
-   </p></div><div class="refsect1" id="id-1.7.5.20.4.4"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt id="ECPG-SQL-CONNECT-CONNECTION-TARGET"><span class="term"><em class="replaceable"><code>connection_target</code></em></span> <a href="#ECPG-SQL-CONNECT-CONNECTION-TARGET" class="id_link">#</a></dt><dd><p>
+   </p></div>
+
+## Paramètres { id="id-1.7.5.20.4.4" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt id="ECPG-SQL-CONNECT-CONNECTION-TARGET"><span class="term"><em class="replaceable"><code>connection_target</code></em></span> <a href="#ECPG-SQL-CONNECT-CONNECTION-TARGET" class="id_link">#</a></dt><dd><p>
        <em class="replaceable"><code>connection_target</code></em>
        spécifie le serveur cible de la connexion dans une des formes
        suivantes :
@@ -41,7 +60,11 @@ DATABASE <em class="replaceable"><code>connection_target</code></em>
        SQL, des constantes de type chaîne, ou des variables hôtes.
       </p></dd><dt id="ECPG-SQL-CONNECT-DEFAULT"><span class="term"><code class="literal">DEFAULT</code></span> <a href="#ECPG-SQL-CONNECT-DEFAULT" class="id_link">#</a></dt><dd><p>
        Utiliser tous les paramètres de connexion par défaut, comme défini par libpq.
-      </p></dd></dl></div></div><div class="refsect1" id="id-1.7.5.20.4.5"><h2>Exemples</h2><p>
+      </p></dd></dl></div></div>
+
+## Exemples { id="id-1.7.5.20.4.5" }
+
+<div class="pgContent"><p>
     Voici plusieurs variantes pour spécifier des paramètres de connexion :
     </p><pre class="programlisting">
 EXEC SQL CONNECT TO "connectdb" AS main;
@@ -102,8 +125,16 @@ EXEC SQL END DECLARE SECTION;
     return 0;
 }
     </pre><p>
-   </p></div><div class="refsect1" id="id-1.7.5.20.4.6"><h2>Compatibilité</h2><p>
+   </p></div>
+
+## Compatibilité { id="id-1.7.5.20.4.6" }
+
+<div class="pgContent"><p>
     <code class="command">CONNECT</code> est spécifié dans le standard SQL, mais
     le format des paramètres de connexion est
     spécifique à l'implémentation.
-   </p></div><div class="refsect1" id="id-1.7.5.20.4.7"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="ecpg-sql-disconnect.html" title="DISCONNECT">DISCONNECT</a>, <a class="xref" href="ecpg-sql-set-connection.html" title="SET CONNECTION">SET CONNECTION</a></span></div></div></div></body></html>
+   </p></div>
+
+## Voir aussi { id="id-1.7.5.20.4.7" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="ecpg-sql-disconnect.html" title="DISCONNECT">DISCONNECT</a>, <a class="xref" href="ecpg-sql-set-connection.html" title="SET CONNECTION">SET CONNECTION</a></span></div>

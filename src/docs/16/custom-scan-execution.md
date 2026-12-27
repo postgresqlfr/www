@@ -1,6 +1,13 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>61.3. Exécution de parcours personnalisés</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="custom-scan-plan.html" title="61.2. Créer des parcours de plans personnalisés" /><link rel="next" href="geqo.html" title="Chapitre 62. Optimiseur génétique de requêtes (Genetic Query Optimizer)" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="custom-scan.html">Écrire un module de parcours personnalisé</a></span> » <span class="breadcrumb-node">Exécution de parcours personnalisés</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="custom-scan-plan.html" title="61.2. Créer des parcours de plans personnalisés">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="custom-scan.html" title="Chapitre 61. Écrire un module de parcours personnalisé">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="geqo.html" title="Chapitre 62. Optimiseur génétique de requêtes&#10;  (Genetic Query Optimizer)">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">61.2. Créer des parcours de plans personnalisés </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Chapitre 62. Optimiseur génétique de requêtes
-  (<span class="foreignphrase"><em class="foreignphrase">Genetic Query Optimizer</em></span>)</td></tr></table></div><div class="sect1" id="CUSTOM-SCAN-EXECUTION"><div class="titlepage"><div><div><h2 class="title" style="clear: both">61.3. Exécution de parcours personnalisés <a href="#CUSTOM-SCAN-EXECUTION" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="custom-scan-execution.html#CUSTOM-SCAN-EXECUTION-CALLBACKS">61.3.1. Fonction callbacks d'exécution d'un parcours personnalisé</a></span></dt></dl></div><p>
+---
+title: "61.3. Exécution de parcours personnalisés"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="custom-scan.html">Écrire un module de parcours personnalisé</a></span> » <span class="breadcrumb-node">Exécution de parcours personnalisés</span><div class="supported-versions">Supported Versions: <a href="../18/custom-scan-execution.html">18</a> / <a href="../17/custom-scan-execution.html">17</a> / <strong>16</strong> / <a href="../15/custom-scan-execution.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="custom-scan-plan.html" title="61.2. Créer des parcours de plans personnalisés">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="custom-scan.html" title="Chapitre 61. Écrire un module de parcours personnalisé">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="geqo.html" title="Chapitre 62. Optimiseur génétique de requêtes&#10;  (Genetic Query Optimizer)">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">61.2. Créer des parcours de plans personnalisés </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Chapitre 62. Optimiseur génétique de requêtes
+  (<span class="foreignphrase"><em class="foreignphrase">Genetic Query Optimizer</em></span>)</td></tr></table></div></div>
+
+## 61\.3\. Exécution de parcours personnalisés { id="CUSTOM-SCAN-EXECUTION" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="custom-scan-execution.html#CUSTOM-SCAN-EXECUTION-CALLBACKS">61.3.1. Fonction callbacks d'exécution d'un parcours personnalisé</a></span></dt></dl></div><p>
    Lorsqu'un <code class="structfield">CustomScan</code> est
    exécuté, l'état de son exécution est représenté par un
    <code class="structfield">CustomScanState</code>, qui est déclaré comme
@@ -28,7 +35,11 @@ typedef struct CustomScanState
    besoin de supporter la fonction <code class="function">copyObject</code>,
    sera actuellement une structure plus grande incorporant la structure
    ci-dessus comme premier membre.
-  </p><div class="sect2" id="CUSTOM-SCAN-EXECUTION-CALLBACKS"><div class="titlepage"><div><div><h3 class="title">61.3.1. Fonction callbacks d'exécution d'un parcours personnalisé <a href="#CUSTOM-SCAN-EXECUTION-CALLBACKS" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 61\.3\.1\. Fonction callbacks d'exécution d'un parcours personnalisé { id="CUSTOM-SCAN-EXECUTION-CALLBACKS" }
+
+<div class="pgContent"><p>
     </p><pre class="programlisting">
 void (*BeginCustomScan) (CustomScanState *node,
                          EState *estate,
@@ -155,4 +166,4 @@ void (*ExplainCustomScan) (CustomScanState *node,
     tel que la liste des cibles et la relation parcourue, seront
     montrées même sans cette fonction callback, mais la fonction permet
     l'affichage d'états additionnels, privés.
-   </p></div></div></div></body></html>
+   </p></div>

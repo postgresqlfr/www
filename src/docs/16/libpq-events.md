@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>34.14. Système d'événements</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="libpq-notice-processing.html" title="34.13. Traitement des messages" /><link rel="next" href="libpq-envars.html" title="34.15. Variables d'environnement" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="libpq.html"><span class="application">libpq</span>  --  Bibliothèque C</a></span> » <span class="breadcrumb-node">Système d'événements</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="libpq-notice-processing.html" title="34.13. Traitement des messages">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="libpq.html" title="Chapitre 34. libpq  --  Bibliothèque C">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="libpq-envars.html" title="34.15. Variables d'environnement">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">34.13. Traitement des messages </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 34.15. Variables d'environnement</td></tr></table></div><div class="sect1" id="LIBPQ-EVENTS"><div class="titlepage"><div><div><h2 class="title" style="clear: both">34.14. Système d'événements <a href="#LIBPQ-EVENTS" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="libpq-events.html#LIBPQ-EVENTS-TYPES">34.14.1. Types d'événements</a></span></dt><dt><span class="sect2"><a href="libpq-events.html#LIBPQ-EVENTS-PROC">34.14.2. Procédure de rappel de l'événement</a></span></dt><dt><span class="sect2"><a href="libpq-events.html#LIBPQ-EVENTS-FUNCS">34.14.3. Fonctions de support des événements</a></span></dt><dt><span class="sect2"><a href="libpq-events.html#LIBPQ-EVENTS-EXAMPLE">34.14.4. Exemple d'un événement</a></span></dt></dl></div><p>
+---
+title: "34.14. Système d'événements"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="libpq.html"><span class="application">libpq</span>  --  Bibliothèque C</a></span> » <span class="breadcrumb-node">Système d'événements</span><div class="supported-versions">Supported Versions: <a href="../18/libpq-events.html">18</a> / <a href="../17/libpq-events.html">17</a> / <strong>16</strong> / <a href="../15/libpq-events.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="libpq-notice-processing.html" title="34.13. Traitement des messages">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="libpq.html" title="Chapitre 34. libpq  --  Bibliothèque C">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="libpq-envars.html" title="34.15. Variables d'environnement">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">34.13. Traitement des messages </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 34.15. Variables d'environnement</td></tr></table></div></div>
+
+## 34\.14\. Système d'événements { id="LIBPQ-EVENTS" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="libpq-events.html#LIBPQ-EVENTS-TYPES">34.14.1. Types d'événements</a></span></dt><dt><span class="sect2"><a href="libpq-events.html#LIBPQ-EVENTS-PROC">34.14.2. Procédure de rappel de l'événement</a></span></dt><dt><span class="sect2"><a href="libpq-events.html#LIBPQ-EVENTS-FUNCS">34.14.3. Fonctions de support des événements</a></span></dt><dt><span class="sect2"><a href="libpq-events.html#LIBPQ-EVENTS-EXAMPLE">34.14.4. Exemple d'un événement</a></span></dt></dl></div><p>
    Le système d'événements de <span class="application">libpq</span> est conçu pour
    notifier les gestionnaires d'événements enregistrés de l'arrivée d'événements
    intéressants de la <span class="application">libpq</span>, comme par exemple la
@@ -31,7 +38,11 @@
    pas vers quoi pointent les pointeurs passthrough et de données instanciées,
    et n'essaiera hamais de les libérer  --  cela tient de la responsabilité
    du gestionnaire d'événements.
-  </p><div class="sect2" id="LIBPQ-EVENTS-TYPES"><div class="titlepage"><div><div><h3 class="title">34.14.1. Types d'événements <a href="#LIBPQ-EVENTS-TYPES" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 34\.14\.1\. Types d'événements { id="LIBPQ-EVENTS-TYPES" }
+
+<div class="pgContent"><p>
     L'enum <code class="literal">PGEventId</code> précise tous les types
     d'événements gérés par le système d'événements. Toutes ses valeurs ont des
     noms commençant avec <code class="literal">PGEVT</code>. Pour chaque type d'événement,
@@ -186,7 +197,11 @@
        n'existe aucun moyen d'indiquer un échec à partir de
        <a class="xref" href="libpq-exec.html#LIBPQ-PQCLEAR"><code class="function">PQclear</code></a>. De plus, un échec de la procédure ne doit
        pas annuler le nettoyage de la mémoire non désirée.
-      </p></dd></dl></div></div><div class="sect2" id="LIBPQ-EVENTS-PROC"><div class="titlepage"><div><div><h3 class="title">34.14.2. Procédure de rappel de l'événement <a href="#LIBPQ-EVENTS-PROC" class="id_link">#</a></h3></div></div></div><div class="variablelist"><dl class="variablelist"><dt id="LIBPQ-PGEVENTPROC"><span class="term"><code class="literal">PGEventProc</code><a id="id-1.7.3.21.5.2.1.1.2" class="indexterm"></a></span> <a href="#LIBPQ-PGEVENTPROC" class="id_link">#</a></dt><dd><p>
+      </p></dd></dl></div></div>
+
+### 34\.14\.2\. Procédure de rappel de l'événement { id="LIBPQ-EVENTS-PROC" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt id="LIBPQ-PGEVENTPROC"><span class="term"><code class="literal">PGEventProc</code><a id="id-1.7.3.21.5.2.1.1.2" class="indexterm"></a></span> <a href="#LIBPQ-PGEVENTPROC" class="id_link">#</a></dt><dd><p>
        <code class="literal">PGEventProc</code> est une définition de type pour un pointeur
        vers une procédure d'événement, c'est-à-dire la fonction utilisateur
        appelée pour les événements de la libpq. La signature d'une telle fonction
@@ -219,7 +234,11 @@
         déclarées <code class="literal">static</code>. Si l'adresse de la procédure doit
         être disponible en dehors de son propre fichier source, il faut exposer
         une fonction séparée pour renvoyer l'adresse.
-       </p></div></dd></dl></div></div><div class="sect2" id="LIBPQ-EVENTS-FUNCS"><div class="titlepage"><div><div><h3 class="title">34.14.3. Fonctions de support des événements <a href="#LIBPQ-EVENTS-FUNCS" class="id_link">#</a></h3></div></div></div><div class="variablelist"><dl class="variablelist"><dt id="LIBPQ-PQREGISTEREVENTPROC"><span class="term"><code class="function">PQregisterEventProc</code><a id="id-1.7.3.21.6.2.1.1.2" class="indexterm"></a></span> <a href="#LIBPQ-PQREGISTEREVENTPROC" class="id_link">#</a></dt><dd><p>
+       </p></div></dd></dl></div></div>
+
+### 34\.14\.3\. Fonctions de support des événements { id="LIBPQ-EVENTS-FUNCS" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt id="LIBPQ-PQREGISTEREVENTPROC"><span class="term"><code class="function">PQregisterEventProc</code><a id="id-1.7.3.21.6.2.1.1.2" class="indexterm"></a></span> <a href="#LIBPQ-PQREGISTEREVENTPROC" class="id_link">#</a></dt><dd><p>
        Enregistre une procédure de rappel pour les événements avec libpq.
 
        </p><pre class="synopsis">
@@ -290,7 +309,11 @@
        </p><pre class="synopsis">
         void *PQresultInstanceData(const PGresult *res, PGEventProc proc);
        </pre><p>
-      </p></dd></dl></div></div><div class="sect2" id="LIBPQ-EVENTS-EXAMPLE"><div class="titlepage"><div><div><h3 class="title">34.14.4. Exemple d'un événement <a href="#LIBPQ-EVENTS-EXAMPLE" class="id_link">#</a></h3></div></div></div><p>
+      </p></dd></dl></div></div>
+
+### 34\.14\.4\. Exemple d'un événement { id="LIBPQ-EVENTS-EXAMPLE" }
+
+<div class="pgContent"><p>
     Voici un exemple d'une gestion de données privées associée aux connexions
     et aux résultats de la libpq.
    </p><pre class="programlisting">
@@ -438,4 +461,4 @@ myEventProc(PGEventId evtId, void *evtInfo, void *passThrough)
     return TRUE; /* event processing succeeded */
 }
 
-   </pre></div></div></div></body></html>
+   </pre></div>

@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>69.3. Extensibilité</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="spgist-builtin-opclasses.html" title="69.2. Classes d'opérateur internes" /><link rel="next" href="spgist-implementation.html" title="69.4. Implémentation" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="spgist.html">Index SP-GiST</a></span> » <span class="breadcrumb-node">Extensibilité</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="spgist-builtin-opclasses.html" title="69.2. Classes d'opérateur internes">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="spgist.html" title="Chapitre 69. Index SP-GiST">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="spgist-implementation.html" title="69.4. Implémentation">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">69.2. Classes d'opérateur internes </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 69.4. Implémentation</td></tr></table></div><div class="sect1" id="SPGIST-EXTENSIBILITY"><div class="titlepage"><div><div><h2 class="title" style="clear: both">69.3. Extensibilité <a href="#SPGIST-EXTENSIBILITY" class="id_link">#</a></h2></div></div></div><p>
+---
+title: "69.3. Extensibilité"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="internals.html">Internes</a></span> » <span class="breadcrumb-link"><a href="spgist.html">Index SP-GiST</a></span> » <span class="breadcrumb-node">Extensibilité</span><div class="supported-versions">Supported Versions: <strong>16</strong> / <a href="../15/spgist-extensibility.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="spgist-builtin-opclasses.html" title="69.2. Classes d'opérateur internes">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="spgist.html" title="Chapitre 69. Index SP-GiST">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="spgist-implementation.html" title="69.4. Implémentation">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">69.2. Classes d'opérateur internes </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 69.4. Implémentation</td></tr></table></div></div>
+
+## 69\.3\. Extensibilité { id="SPGIST-EXTENSIBILITY" }
+
+<div class="pgContent"><p>
    <acronym class="acronym">SP-GiST</acronym> offre une interface avec un haut niveau d'abstraction,
    imposant au développeur des méthodes d'accès de n'implémenter que des méthodes
    spécifiques à un type de donnée spécifié. Le cœur de <acronym class="acronym">SP-GiST</acronym>
@@ -635,4 +642,4 @@ LANGUAGE C STRICT;
    Si la colonne indexée a un type de donnée collationnable, l'index de collationnement
    sera passé à toutes les méthodes, en utilisant le mécanisme standard
    <code class="function">PG_GET_COLLATION()</code>.
-  </p></div></div></body></html>
+  </p></div>

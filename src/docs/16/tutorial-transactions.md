@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>3.4. Transactions</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="tutorial-fk.html" title="3.3. Clés étrangères" /><link rel="next" href="tutorial-window.html" title="3.5. Fonctions de fenêtrage" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="tutorial.html">Tutoriel</a></span> » <span class="breadcrumb-link"><a href="tutorial-advanced.html">Fonctionnalités avancées</a></span> » <span class="breadcrumb-node">Transactions</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="tutorial-fk.html" title="3.3. Clés étrangères">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="tutorial-advanced.html" title="Chapitre 3. Fonctionnalités avancées">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="tutorial-window.html" title="3.5. Fonctions de fenêtrage">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">3.3. Clés étrangères </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 3.5. Fonctions de fenêtrage</td></tr></table></div><div class="sect1" id="TUTORIAL-TRANSACTIONS"><div class="titlepage"><div><div><h2 class="title" style="clear: both">3.4. Transactions <a href="#TUTORIAL-TRANSACTIONS" class="id_link">#</a></h2></div></div></div><a id="id-1.4.5.5.2" class="indexterm"></a><p>
+---
+title: "3.4. Transactions"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="tutorial.html">Tutoriel</a></span> » <span class="breadcrumb-link"><a href="tutorial-advanced.html">Fonctionnalités avancées</a></span> » <span class="breadcrumb-node">Transactions</span><div class="supported-versions">Supported Versions: <a href="../18/tutorial-transactions.html">18</a> / <a href="../17/tutorial-transactions.html">17</a> / <strong>16</strong> / <a href="../15/tutorial-transactions.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="tutorial-fk.html" title="3.3. Clés étrangères">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="tutorial-advanced.html" title="Chapitre 3. Fonctionnalités avancées">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="tutorial-window.html" title="3.5. Fonctions de fenêtrage">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">3.3. Clés étrangères </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 3.5. Fonctions de fenêtrage</td></tr></table></div></div>
+
+## 3\.4\. Transactions { id="TUTORIAL-TRANSACTIONS" }
+
+<div class="pgContent"><a id="id-1.4.5.5.2" class="indexterm"></a><p>
     Les <em class="firstterm">transactions</em> sont un concept fondamental de tous
     les systèmes de bases de données. Une transaction assemble plusieurs étapes
     en une seule opération tout ou rien. Les états intermédiaires entre les
@@ -140,4 +147,4 @@ COMMIT;</pre><p>
     seul moyen de regagner le contrôle d'un bloc de transaction placé dans un
     état d'annulation par le système du fait d'une erreur. C'est plus rapide
     que de tout annuler pour tout recommencer.
-   </p></div></div></body></html>
+   </p></div>

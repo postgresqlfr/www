@@ -1,8 +1,14 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>F.32. pg_stat_statements -- récupérer les statistiques de planification et d'exécution de requêtes SQL</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="pgrowlocks.html" title="F.31. pgrowlocks -- afficher des informations sur le verrouillage d'une table" /><link rel="next" href="pgstattuple.html" title="F.33. pgstattuple -- obtenir des statistiques au niveau ligne" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">pg_stat_statements  --  récupérer les statistiques de planification
-  et d'exécution de requêtes SQL</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="pgrowlocks.html" title="F.31. pgrowlocks  --  afficher des informations sur le verrouillage&#10;  d'une table">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="pgstattuple.html" title="F.33. pgstattuple  --  obtenir des statistiques au niveau ligne">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.31. pgrowlocks  --  afficher des informations sur le verrouillage
-  d'une table </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.33. pgstattuple  --  obtenir des statistiques au niveau ligne</td></tr></table></div><div class="sect1" id="PGSTATSTATEMENTS"><div class="titlepage"><div><div><h2 class="title" style="clear: both">F.32. pg_stat_statements  --  récupérer les statistiques de planification
-  et d'exécution de requêtes SQL <a href="#PGSTATSTATEMENTS" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="pgstatstatements.html#PGSTATSTATEMENTS-PG-STAT-STATEMENTS">F.32.1. La vue <code class="structname">pg_stat_statements</code></a></span></dt><dt><span class="sect2"><a href="pgstatstatements.html#PGSTATSTATEMENTS-PG-STAT-STATEMENTS-INFO">F.32.2. La vue <code class="structname">pg_stat_statements_info</code></a></span></dt><dt><span class="sect2"><a href="pgstatstatements.html#PGSTATSTATEMENTS-FUNCS">F.32.3. Fonctions</a></span></dt><dt><span class="sect2"><a href="pgstatstatements.html#PGSTATSTATEMENTS-CONFIG-PARAMS">F.32.4. Paramètres de configuration</a></span></dt><dt><span class="sect2"><a href="pgstatstatements.html#PGSTATSTATEMENTS-SAMPLE-OUTPUT">F.32.5. Exemple de sortie</a></span></dt><dt><span class="sect2"><a href="pgstatstatements.html#PGSTATSTATEMENTS-AUTHORS">F.32.6. Auteurs</a></span></dt></dl></div><a id="id-1.11.7.43.2" class="indexterm"></a><p>
+---
+title: "F.32. pg_stat_statements -- récupérer les statistiques de planification et d'exécution de requêtes SQL"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">pg_stat_statements  --  récupérer les statistiques de planification
+  et d'exécution de requêtes SQL</span><div class="supported-versions">Supported Versions: <a href="../18/pgstatstatements.html">18</a> / <a href="../17/pgstatstatements.html">17</a> / <strong>16</strong> / <a href="../15/pgstatstatements.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="pgrowlocks.html" title="F.31. pgrowlocks  --  afficher des informations sur le verrouillage&#10;  d'une table">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="pgstattuple.html" title="F.33. pgstattuple  --  obtenir des statistiques au niveau ligne">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.31. pgrowlocks  --  afficher des informations sur le verrouillage
+  d'une table </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.33. pgstattuple  --  obtenir des statistiques au niveau ligne</td></tr></table></div></div>
+
+## F\.32\. pg\_stat\_statements \-\- récupérer les statistiques de planification et d'exécution de requêtes SQL { id="PGSTATSTATEMENTS" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="pgstatstatements.html#PGSTATSTATEMENTS-PG-STAT-STATEMENTS">F.32.1. La vue <code class="structname">pg_stat_statements</code></a></span></dt><dt><span class="sect2"><a href="pgstatstatements.html#PGSTATSTATEMENTS-PG-STAT-STATEMENTS-INFO">F.32.2. La vue <code class="structname">pg_stat_statements_info</code></a></span></dt><dt><span class="sect2"><a href="pgstatstatements.html#PGSTATSTATEMENTS-FUNCS">F.32.3. Fonctions</a></span></dt><dt><span class="sect2"><a href="pgstatstatements.html#PGSTATSTATEMENTS-CONFIG-PARAMS">F.32.4. Paramètres de configuration</a></span></dt><dt><span class="sect2"><a href="pgstatstatements.html#PGSTATSTATEMENTS-SAMPLE-OUTPUT">F.32.5. Exemple de sortie</a></span></dt><dt><span class="sect2"><a href="pgstatstatements.html#PGSTATSTATEMENTS-AUTHORS">F.32.6. Auteurs</a></span></dt></dl></div><a id="id-1.11.7.43.2" class="indexterm"></a><p>
   Le module <code class="filename">pg_stat_statements</code> fournit un moyen de
   surveiller les statistiques d'optimisation et d'exécution de tous les
   ordres SQL exécutés par un serveur.
@@ -26,7 +32,11 @@
   <code class="function">pg_stat_statements</code>. Elles ne sont pas disponibles
   globalement mais peuvent être activées pour une base de données spécifique
   avec l'instruction <code class="command">CREATE EXTENSION pg_stat_statements</code>.
- </p><div class="sect2" id="PGSTATSTATEMENTS-PG-STAT-STATEMENTS"><div class="titlepage"><div><div><h3 class="title">F.32.1. La vue <code class="structname">pg_stat_statements</code> <a href="#PGSTATSTATEMENTS-PG-STAT-STATEMENTS" class="id_link">#</a></h3></div></div></div><p>
+ </p></div>
+
+### F\.32\.1\. La vue <code class="structname">pg\_stat\_statements</code> { id="PGSTATSTATEMENTS-PG-STAT-STATEMENTS" }
+
+<div class="pgContent"><p>
    Les statistiques collectées par le module sont rendues disponibles par une
    vue nommée <code class="structname">pg_stat_statements</code>. Cette vue contient
    une ligne pour chaque combinaison d'un identifiant de base de données,
@@ -404,7 +414,11 @@
    d'optimisation/planification seront modifiées. Si
    l'optimisation/planification est ignorée parce qu'un plan en cache est
    utilisé, seules les statistiques d'exécution seront mises à jour.
-  </p></div><div class="sect2" id="PGSTATSTATEMENTS-PG-STAT-STATEMENTS-INFO"><div class="titlepage"><div><div><h3 class="title">F.32.2. La vue <code class="structname">pg_stat_statements_info</code> <a href="#PGSTATSTATEMENTS-PG-STAT-STATEMENTS-INFO" class="id_link">#</a></h3></div></div></div><a id="id-1.11.7.43.7.2" class="indexterm"></a><p>
+  </p></div>
+
+### F\.32\.2\. La vue <code class="structname">pg\_stat\_statements\_info</code> { id="PGSTATSTATEMENTS-PG-STAT-STATEMENTS-INFO" }
+
+<div class="pgContent"><a id="id-1.11.7.43.7.2" class="indexterm"></a><p>
    Les statistiques du module <code class="filename">pg_stat_statements</code> lui-même
    sont tracées et rendues disponibles via une vue nommée
    <code class="structname">pg_stat_statements_info</code>. Cette vue contient une
@@ -429,7 +443,11 @@
       <p>
        Horodatage de la dernière réinitialisation de toutes les statistiques de
        <code class="structname">pg_stat_statements</code>.
-      </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="PGSTATSTATEMENTS-FUNCS"><div class="titlepage"><div><div><h3 class="title">F.32.3. Fonctions <a href="#PGSTATSTATEMENTS-FUNCS" class="id_link">#</a></h3></div></div></div><div class="variablelist"><dl class="variablelist"><dt><span class="term">
+      </p></td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### F\.32\.3\. Fonctions { id="PGSTATSTATEMENTS-FUNCS" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term">
      <code class="function">pg_stat_statements_reset(userid Oid, dbid Oid, queryid bigint) returns void</code>
      <a id="id-1.11.7.43.8.2.1.1.2" class="indexterm"></a>
     </span></dt><dd><p>
@@ -472,7 +490,11 @@
       stocke les textes de requête dans un fichier, cette approche pourrait
       réduire les entrée/sorties physiques pour des vérifications répétées
       des données de <code class="structname">pg_stat_statements</code>.
-     </p></dd></dl></div></div><div class="sect2" id="PGSTATSTATEMENTS-CONFIG-PARAMS"><div class="titlepage"><div><div><h3 class="title">F.32.4. Paramètres de configuration <a href="#PGSTATSTATEMENTS-CONFIG-PARAMS" class="id_link">#</a></h3></div></div></div><div class="variablelist"><dl class="variablelist"><dt><span class="term">
+     </p></dd></dl></div></div>
+
+### F\.32\.4\. Paramètres de configuration { id="PGSTATSTATEMENTS-CONFIG-PARAMS" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term">
      <code class="varname">pg_stat_statements.max</code> (<code class="type">integer</code>)
      <a id="id-1.11.7.43.9.2.1.1.3" class="indexterm"></a>
     </span></dt><dd><p>
@@ -550,7 +572,11 @@ shared_preload_libraries = 'pg_stat_statements'
 compute_query_id = on
 pg_stat_statements.max = 10000
 pg_stat_statements.track = all
-  </pre></div><div class="sect2" id="PGSTATSTATEMENTS-SAMPLE-OUTPUT"><div class="titlepage"><div><div><h3 class="title">F.32.5. Exemple de sortie <a href="#PGSTATSTATEMENTS-SAMPLE-OUTPUT" class="id_link">#</a></h3></div></div></div><pre class="screen">bench=# SELECT pg_stat_statements_reset();
+  </pre></div>
+
+### F\.32\.5\. Exemple de sortie { id="PGSTATSTATEMENTS-SAMPLE-OUTPUT" }
+
+<div class="pgContent"><pre class="screen">bench=# SELECT pg_stat_statements_reset();
 
 $ pgbench -i bench
 $ pgbench -c10 -t300 bench
@@ -649,8 +675,12 @@ total_exec_time | 0
 rows            | 0
 hit_percent     |
 
-  </pre></div><div class="sect2" id="PGSTATSTATEMENTS-AUTHORS"><div class="titlepage"><div><div><h3 class="title">F.32.6. Auteurs <a href="#PGSTATSTATEMENTS-AUTHORS" class="id_link">#</a></h3></div></div></div><p>
+  </pre></div>
+
+### F\.32\.6\. Auteurs { id="PGSTATSTATEMENTS-AUTHORS" }
+
+<div class="pgContent"><p>
    Takahiro Itagaki <code class="email">&lt;<a class="email" href="mailto:itagaki.takahiro@oss.ntt.co.jp">itagaki.takahiro@oss.ntt.co.jp</a>&gt;</code>. La
    normalisation des requêtes a été ajoutée par Peter Geoghegan
    <code class="email">&lt;<a class="email" href="mailto:peter@2ndquadrant.com">peter@2ndquadrant.com</a>&gt;</code>.
-  </p></div></div></div></body></html>
+  </p></div>

@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>CREATE FUNCTION</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-createforeigntable.html" title="CREATE FOREIGN TABLE" /><link rel="next" href="sql-creategroup.html" title="CREATE GROUP" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE FUNCTION</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createforeigntable.html" title="CREATE FOREIGN TABLE">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-creategroup.html" title="CREATE GROUP">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE FOREIGN TABLE </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE GROUP</td></tr></table></div><div class="refentry" id="SQL-CREATEFUNCTION"><div class="titlepage"></div><a id="id-1.9.3.67.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">CREATE FUNCTION</span></h2><p>CREATE FUNCTION — Définir une nouvelle fonction</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">CREATE [ OR REPLACE ] FUNCTION
+---
+title: "CREATE FUNCTION"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE FUNCTION</span><div class="supported-versions">Supported Versions: <a href="../18/sql-createfunction.html">18</a> / <a href="../17/sql-createfunction.html">17</a> / <strong>16</strong> / <a href="../15/sql-createfunction.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createforeigntable.html" title="CREATE FOREIGN TABLE">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-creategroup.html" title="CREATE GROUP">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE FOREIGN TABLE </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE GROUP</td></tr></table></div><a id="SQL-CREATEFUNCTION"></a><div class="titlepage"></div><a id="id-1.9.3.67.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">CREATE FUNCTION</span>
+
+<div class="pgContent"><p>CREATE FUNCTION — Définir une nouvelle fonction</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">CREATE [ OR REPLACE ] FUNCTION
     <em class="replaceable"><code>nom</code></em> ( [ [ <em class="replaceable"><code>modearg</code></em> ] [ <em class="replaceable"><code>nomarg</code></em> ] <em class="replaceable"><code>typearg</code></em>  [ { DEFAULT | = } <em class="replaceable"><code>expression_par_defaut</code></em> ] [, ...] ] ) ] )
     [ RETURNS <em class="replaceable"><code>type_ret</code></em>
       | RETURNS TABLE ( <em class="replaceable"><code>nom_colonne</code></em> <em class="replaceable"><code>type_colonne</code></em> [, ...] ) ]
@@ -19,7 +30,11 @@
     | AS '<em class="replaceable"><code>fichier_obj</code></em>', '<em class="replaceable"><code>symbole_lien</code></em>'
     | <em class="replaceable"><code>corps_sql</code></em>
   } ...
-  </pre></div><div class="refsect1" id="SQL-CREATEFUNCTION-DESCRIPTION"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="SQL-CREATEFUNCTION-DESCRIPTION" }
+
+<div class="pgContent"><p>
    <code class="command">CREATE FUNCTION</code> définit une nouvelle fonction.
    <code class="command">CREATE OR REPLACE FUNCTION</code> crée une nouvelle fonction
    ou la remplace si elle existe déjà.
@@ -68,7 +83,11 @@
   </p><p>
    La lecture de <a class="xref" href="xfunc.html" title="38.3. Fonctions utilisateur">Section 38.3</a> fournit des informations
    supplémentaires sur l'écriture de fonctions.
-  </p></div><div class="refsect1" id="id-1.9.3.67.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.67.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
       Le nom de la fonction à créer (éventuellement qualifié du nom du schéma).
      </p></dd><dt><span class="term"><em class="replaceable"><code>modearg</code></em></span></dt><dd><p>
       Le mode d'un argument : <code class="literal">IN</code>,
@@ -381,7 +400,11 @@ END
       utilisant les constantes de chaînes pourraient laisser des fonctions en
       danger. Enfin, cette forme est plus compatible avec le standard SQL et
       les autres implémentations SQL.
-     </p></dd></dl></div></div><div class="refsect1" id="SQL-CREATEFUNCTION-OVERLOADING"><h2>Overloading</h2><p>
+     </p></dd></dl></div></div>
+
+## Overloading { id="SQL-CREATEFUNCTION-OVERLOADING" }
+
+<div class="pgContent"><p>
    <span class="productname">PostgreSQL</span> autorise la
    <em class="firstterm">surcharge</em> des fonctions ; c'est-à-dire que le
    même nom peut être utilisé pour des fonctions différentes si tant est
@@ -408,7 +431,11 @@ CREATE FUNCTION truc(int, int default 42) ...
    </pre><p>
    Un appel <code class="literal">truc(10)</code> échouera à cause de l'ambiguïté sur la
    fonction à appeler.
-  </p></div><div class="refsect1" id="SQL-CREATEFUNCTION-NOTES"><h2>Notes</h2><p>
+  </p></div>
+
+## Notes { id="SQL-CREATEFUNCTION-NOTES" }
+
+<div class="pgContent"><p>
    La syntaxe <acronym class="acronym">SQL</acronym> complète des types est autorisé pour
    déclarer les arguments en entrée et la valeur de sortie d'une fonction.
    Néanmoins, les modificateurs du type de la fonction (par exemple le
@@ -426,7 +453,11 @@ CREATE FUNCTION truc(int, int default 42) ...
    noms de colonne du type composite anonyme qui décrit le résultat de la
    fonction. Ces restrictions sont là pour assurer que les appels suivants à
    la fonction ne s'arrêtent pas de fonctionner lorsqu'elle est remplacée.
-  </p></div><div class="refsect1" id="SQL-CREATEFUNCTION-EXAMPLES"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="SQL-CREATEFUNCTION-EXAMPLES" }
+
+<div class="pgContent"><p>
    Ajouter deux entiers en utilisant une fonction SQL :
    </p><pre class="programlisting">CREATE FUNCTION add(integer, integer) RETURNS integer
     AS 'select $1 + $2;'
@@ -484,8 +515,11 @@ SELECT * FROM dup(42);
    Toutefois, une fonction <code class="literal">TABLE</code> est différente des
    exemples précédents parce qu'elle retourne en fait un <span class="emphasis"><em>ensemble</em></span>
    d'enregistrements, pas juste un enregistrement.
-  </p></div><div class="refsect1" id="SQL-CREATEFUNCTION-SECURITY"><h2>Écrire des fonctions <code class="literal">SECURITY DEFINER</code> en toute
-   sécurité</h2><a id="id-1.9.3.67.10.2" class="indexterm"></a><a id="id-1.9.3.67.10.3" class="indexterm"></a><p>
+  </p></div>
+
+## Écrire des fonctions <code class="literal">SECURITY DEFINER</code> en toute sécurité { id="SQL-CREATEFUNCTION-SECURITY" }
+
+<div class="pgContent"><a id="id-1.9.3.67.10.2" class="indexterm"></a><a id="id-1.9.3.67.10.3" class="indexterm"></a><p>
    Parce qu'une fonction <code class="literal">SECURITY DEFINER</code> est exécutée avec
    les droits de l'utilisateur qui en est le propriétaire, une certaine
    attention est nécessaire pour s'assurer que la fonction ne peut pas être
@@ -547,7 +581,11 @@ CREATE FUNCTION verifie_motdepasse(unom TEXT, motpasse TEXT) ... SECURITY DEFINE
 REVOKE ALL ON FUNCTION verifie_motdepasse(unom TEXT, motpasse TEXT) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION verifie_motdepasse(unom TEXT, motpasse TEXT) TO admins;
 COMMIT;
-  </pre></div><div class="refsect1" id="SQL-CREATEFUNCTION-COMPAT"><h2>Compatibilité</h2><p>
+  </pre></div>
+
+## Compatibilité { id="SQL-CREATEFUNCTION-COMPAT" }
+
+<div class="pgContent"><p>
    Une commande <code class="command">CREATE FUNCTION</code> est définie dans le
    standard SQL. L'implémentation <span class="productname">PostgreSQL</span> peut
    être utilisée d'une façon compatible mais a de nombreuses extensions. De
@@ -588,4 +626,8 @@ COMMIT;
    fonctionnalités avancées, des attributs d'optimisation ou d'autres
    langages seront nécessairement spécifiques à PostgreSQL d'une façon
    significative.
-  </p></div><div class="refsect1" id="id-1.9.3.67.12"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-alterfunction.html" title="ALTER FUNCTION"><span class="refentrytitle">ALTER FUNCTION</span></a>, <a class="xref" href="sql-dropfunction.html" title="DROP FUNCTION"><span class="refentrytitle">DROP FUNCTION</span></a>, <a class="xref" href="sql-grant.html" title="GRANT"><span class="refentrytitle" id="SQL-GRANT-TITLE">GRANT</span></a>, <a class="xref" href="sql-load.html" title="LOAD"><span class="refentrytitle">LOAD</span></a>, <a class="xref" href="sql-revoke.html" title="REVOKE"><span class="refentrytitle">REVOKE</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.67.12" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-alterfunction.html" title="ALTER FUNCTION"><span class="refentrytitle">ALTER FUNCTION</span></a>, <a class="xref" href="sql-dropfunction.html" title="DROP FUNCTION"><span class="refentrytitle">DROP FUNCTION</span></a>, <a class="xref" href="sql-grant.html" title="GRANT"><span class="refentrytitle" id="SQL-GRANT-TITLE">GRANT</span></a>, <a class="xref" href="sql-load.html" title="LOAD"><span class="refentrytitle">LOAD</span></a>, <a class="xref" href="sql-revoke.html" title="REVOKE"><span class="refentrytitle">REVOKE</span></a></span></div>

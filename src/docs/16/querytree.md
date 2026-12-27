@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>41.1. Arbre de requêtes</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="rules.html" title="Chapitre 41. Système de règles" /><link rel="next" href="rules-views.html" title="41.2. Vues et système de règles" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="rules.html">Système de règles</a></span> » <span class="breadcrumb-node">Arbre de requêtes</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="rules.html" title="Chapitre 41. Système de règles">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="rules.html" title="Chapitre 41. Système de règles">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="rules-views.html" title="41.2. Vues et système de règles">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 41. Système de règles </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 41.2. Vues et système de règles</td></tr></table></div><div class="sect1" id="QUERYTREE"><div class="titlepage"><div><div><h2 class="title" style="clear: both">41.1. Arbre de requêtes <a href="#QUERYTREE" class="id_link">#</a></h2></div></div></div><a id="id-1.8.6.6.2" class="indexterm"></a><p>
+---
+title: "41.1. Arbre de requêtes"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="rules.html">Système de règles</a></span> » <span class="breadcrumb-node">Arbre de requêtes</span><div class="supported-versions">Supported Versions: <a href="../18/querytree.html">18</a> / <a href="../17/querytree.html">17</a> / <strong>16</strong> / <a href="../15/querytree.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="rules.html" title="Chapitre 41. Système de règles">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="rules.html" title="Chapitre 41. Système de règles">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="rules-views.html" title="41.2. Vues et système de règles">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 41. Système de règles </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 41.2. Vues et système de règles</td></tr></table></div></div>
+
+## 41\.1\. Arbre de requêtes { id="QUERYTREE" }
+
+<div class="pgContent"><a id="id-1.8.6.6.2" class="indexterm"></a><p>
    Pour comprendre comment fonctionne le système de règles, il est nécessaire
    de comprendre quand il est appelé et quelles sont ses entrées et sorties.
   </p><p>
@@ -158,4 +165,4 @@
        entrées lors de l'application des règles mais ceci n'a pas grand-chose à
        voir avec les fondamentaux du système de règles.
       </p></dd></dl></div><p>
-  </p></div></div></body></html>
+  </p></div>

@@ -1,0 +1,102 @@
+---
+title: "CREATE MATERIALIZED VIEW"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 18.6</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE MATERIALIZED VIEW</span><div class="supported-versions">Supported Versions: <strong>18</strong> / <a href="../17/sql-creatematerializedview.html">17</a> / <a href="../16/sql-creatematerializedview.html">16</a> / <a href="../15/sql-creatematerializedview.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createlanguage.html" title="CREATE LANGUAGE">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createoperator.html" title="CREATE OPERATOR">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE LANGUAGE </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 18.6">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE OPERATOR</td></tr></table></div><a id="SQL-CREATEMATERIALIZEDVIEW"></a><div class="titlepage"></div><a id="id-1.9.3.71.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">CREATE MATERIALIZED VIEW</span>
+
+<div class="pgContent"><p>CREATE MATERIALIZED VIEW — définir une nouvelle vue matérialisée</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">
+CREATE MATERIALIZED VIEW [ IF NOT EXISTS ] <em class="replaceable"><code>nom_table</code></em>
+    [ (<em class="replaceable"><code>nom_colonne</code></em> [, ...] ) ]
+    [ USING <em class="replaceable"><code>méthode</code></em> ]
+    [ WITH ( <em class="replaceable"><code>paramètre_stockage</code></em> [= <em class="replaceable"><code>valeur</code></em>] [, ... ] ) ]
+    [ TABLESPACE <em class="replaceable"><code>nom_tablespace</code></em> ]
+    AS <em class="replaceable"><code>requête</code></em>
+    [ WITH [ NO ] DATA ]
+  </pre></div>
+
+## Description { id="id-1.9.3.71.5" }
+
+<div class="pgContent"><p>
+   <code class="command">CREATE MATERIALIZED VIEW</code> définit une vue matérialisée à
+   partir d'une requête. La requête est exécutée et utilisée pour peupler la
+   vue à l'exécution de la commande (sauf si la clause <code class="command">WITH NO DATA</code>
+   est utilisé) et peut être rafraichi plus tard en utilisant <code class="command">REFRESH
+   MATERIALIZED VIEW</code>.
+  </p><p>
+   <code class="command">CREATE MATERIALIZED VIEW</code> est similaire à
+   <code class="command">CREATE TABLE AS</code>, sauf qu'il se rappelle aussi de la
+   requête utilisée pour initialiser la vue pour qu'elle puisse être
+   rafraichie à la demande. Une vue matérialisée a plusieurs propriétés
+   communes avec une table mais il n'y a pas de support pour les vues
+   matérialisées temporaires.
+  </p><p>
+   <code class="command">CREATE MATERIALIZED VIEW</code> nécessite le droit
+   <code class="literal">CREATE</code> sur le schéma utilisé par la vue matérialisée.
+  </p></div>
+
+## Paramètres { id="id-1.9.3.71.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">IF NOT EXISTS</code></span></dt><dd><p>
+      Ne renvoie pas une erreur si une vue matérialisée portant le même nom
+      existe déjà. Un message d'avertissement est renvoyé dans ce cas. Notez
+      qu'il n'y a aucune garantie que la vue matérialisée existante ressemble
+      à celle qui aurait dû être créée.
+     </p></dd><dt><span class="term"><em class="replaceable"><code>nom_table</code></em></span></dt><dd><p>
+      Le nom de la vue matérialisée (potentiellement qualifié du schéma) à
+      créer.  Le nom doit être distinct du nom des autres relations (table,
+      séquence, index, vue, vue matérialisée, ou table externe) du même schéma.
+     </p></dd><dt><span class="term"><em class="replaceable"><code>nom_colonne</code></em></span></dt><dd><p>
+      Le nom d'une colonne dans la nouvelle vue matérialisée. Si les noms des
+      colonnes ne sont pas fournis, ils sont pris des noms de colonne en sortie
+      de la requête.
+     </p></dd><dt><span class="term"><code class="literal">USING <em class="replaceable"><code>méthode</code></em></code></span></dt><dd><p>
+      Cette clause optionnelle indique la méthode d'accès à la table à utiliser
+      pour stocker le contenu de la nouvelle vue matérialisée ; la méthode doit être
+      une méthode d'accès de type <code class="literal">TABLE</code>. Voir <a class="xref" href="tableam.html" title="Chapitre 62. Définition de l'interface des méthodes d'accès aux tables">Chapitre 62</a> pour plus d'informations. Si cette option n'est pas spécifiée,
+      la méthode d'accès par défaut à la table est choisie pour la nouvelle vue
+      matérialisée. Voir <a class="xref" href="runtime-config-client.html#GUC-DEFAULT-TABLE-ACCESS-METHOD">default_table_access_method</a>
+      pour plus d'informations.
+     </p></dd><dt><span class="term"><code class="literal">WITH ( <em class="replaceable"><code>paramètre_stockage</code></em> [= <em class="replaceable"><code>valeur</code></em>] [, ... ] )</code></span></dt><dd><p>
+      Cette clause indique les paramètres de stockage optionnels pour la nouvelle
+      vue matérialisée ; voir <a class="xref" href="sql-createtable.html#SQL-CREATETABLE-STORAGE-PARAMETERS" title="Paramètres de stockage">Paramètres de stockage</a>
+      dans la documentation de <a class="xref" href="sql-createtable.html" title="CREATE TABLE"><span class="refentrytitle">CREATE TABLE</span></a> pour plus
+      d'informations. Tous les paramètres acceptés par <code class="literal">CREATE
+      TABLE</code> sont aussi acceptés par <code class="literal">CREATE
+      MATERIALIZED VIEW</code>.
+      Voir <a class="xref" href="sql-createtable.html" title="CREATE TABLE"><span class="refentrytitle">CREATE TABLE</span></a> pour plus d'informations.
+     </p></dd><dt><span class="term"><code class="literal">TABLESPACE <em class="replaceable"><code>nom_tablespace</code></em></code></span></dt><dd><p>
+      <em class="replaceable"><code>nom_tablespace</code></em> est le nom du
+      tablespace dans lequel la nouvelle vue matérialisée sera créée. S'il
+      n'est pas indiqué, <a class="xref" href="runtime-config-client.html#GUC-DEFAULT-TABLESPACE">default_tablespace</a> est consulté.
+     </p></dd><dt><span class="term"><em class="replaceable"><code>query</code></em></span></dt><dd><p>
+      Une commande <a class="link" href="sql-select.html" title="SELECT"><code class="command">SELECT</code></a>,
+      <a class="link" href="sql-select.html#SQL-TABLE" title="Commande TABLE"><code class="command">TABLE</code></a>,
+      ou <a class="link" href="sql-values.html" title="VALUES"><code class="command">VALUES</code></a>.
+      Cette requête sera exécutée dans une opération restreinte au niveau
+      sécurité. En particulier, les appels aux fonctions qui elles-même
+      créent des tables temporaires échoueront. De plus, pendant que la requête
+      est en cours d'exécution, le <a class="xref" href="runtime-config-client.html#GUC-SEARCH-PATH">search_path</a> est modifié
+      temporairement en <code class="literal">pg_catalog, pg_temp</code>.
+     </p></dd><dt><span class="term"><code class="literal">WITH [ NO ] DATA</code></span></dt><dd><p>
+      Cette clause indique si la vue matérialisée doit être peuplée ou non lors
+      de sa création. Si elle ne l'est pas, la vue matérialisée sera marquée
+      comme non parcourable et ne pourra pas être lu jusqu'à ce que
+      <code class="command">REFRESH MATERIALIZED VIEW</code> soit utilisé.
+     </p></dd></dl></div></div>
+
+## Compatibilité { id="id-1.9.3.71.7" }
+
+<div class="pgContent"><p>
+   <code class="command">CREATE MATERIALIZED VIEW</code> est une extension
+   <span class="productname">PostgreSQL</span>.
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.71.8" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-altermaterializedview.html" title="ALTER MATERIALIZED VIEW"><span class="refentrytitle">ALTER MATERIALIZED VIEW</span></a>, <a class="xref" href="sql-createtableas.html" title="CREATE TABLE AS"><span class="refentrytitle">CREATE TABLE AS</span></a>, <a class="xref" href="sql-createview.html" title="CREATE VIEW"><span class="refentrytitle">CREATE VIEW</span></a>, <a class="xref" href="sql-dropmaterializedview.html" title="DROP MATERIALIZED VIEW"><span class="refentrytitle">DROP MATERIALIZED VIEW</span></a>, <a class="xref" href="sql-refreshmaterializedview.html" title="REFRESH MATERIALIZED VIEW"><span class="refentrytitle">REFRESH MATERIALIZED VIEW</span></a></span></div>

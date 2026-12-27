@@ -1,11 +1,22 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>9.23. Expressions de sous-requêtes</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="functions-window.html" title="9.22. Fonctions de fenêtrage" /><link rel="next" href="functions-comparisons.html" title="9.24. Comparaisons de ligne et de tableau" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="functions.html">Fonctions et opérateurs</a></span> » <span class="breadcrumb-node">Expressions de sous-requêtes</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="functions-window.html" title="9.22. Fonctions de fenêtrage">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="functions.html" title="Chapitre 9. Fonctions et opérateurs">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="functions-comparisons.html" title="9.24. Comparaisons de ligne et de tableau">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">9.22. Fonctions de fenêtrage </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 9.24. Comparaisons de ligne et de tableau</td></tr></table></div><div class="sect1" id="FUNCTIONS-SUBQUERY"><div class="titlepage"><div><div><h2 class="title" style="clear: both">9.23. Expressions de sous-requêtes <a href="#FUNCTIONS-SUBQUERY" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="functions-subquery.html#FUNCTIONS-SUBQUERY-EXISTS">9.23.1. <code class="literal">EXISTS</code></a></span></dt><dt><span class="sect2"><a href="functions-subquery.html#FUNCTIONS-SUBQUERY-IN">9.23.2. <code class="literal">IN</code></a></span></dt><dt><span class="sect2"><a href="functions-subquery.html#FUNCTIONS-SUBQUERY-NOTIN">9.23.3. <code class="literal">NOT IN</code></a></span></dt><dt><span class="sect2"><a href="functions-subquery.html#FUNCTIONS-SUBQUERY-ANY-SOME">9.23.4. <code class="literal">ANY</code>/<code class="literal">SOME</code></a></span></dt><dt><span class="sect2"><a href="functions-subquery.html#FUNCTIONS-SUBQUERY-ALL">9.23.5. <code class="literal">ALL</code></a></span></dt><dt><span class="sect2"><a href="functions-subquery.html#FUNCTIONS-SUBQUERY-SINGLE-ROW-COMP">9.23.6. Comparaison de ligne simple</a></span></dt></dl></div><a id="id-1.5.8.29.2" class="indexterm"></a><a id="id-1.5.8.29.3" class="indexterm"></a><a id="id-1.5.8.29.4" class="indexterm"></a><a id="id-1.5.8.29.5" class="indexterm"></a><a id="id-1.5.8.29.6" class="indexterm"></a><a id="id-1.5.8.29.7" class="indexterm"></a><a id="id-1.5.8.29.8" class="indexterm"></a><p>
+---
+title: "9.23. Expressions de sous-requêtes"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="functions.html">Fonctions et opérateurs</a></span> » <span class="breadcrumb-node">Expressions de sous-requêtes</span><div class="supported-versions">Supported Versions: <a href="../18/functions-subquery.html">18</a> / <a href="../17/functions-subquery.html">17</a> / <strong>16</strong> / <a href="../15/functions-subquery.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="functions-window.html" title="9.22. Fonctions de fenêtrage">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="functions.html" title="Chapitre 9. Fonctions et opérateurs">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="functions-comparisons.html" title="9.24. Comparaisons de ligne et de tableau">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">9.22. Fonctions de fenêtrage </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 9.24. Comparaisons de ligne et de tableau</td></tr></table></div></div>
+
+## 9\.23\. Expressions de sous\-requêtes { id="FUNCTIONS-SUBQUERY" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="functions-subquery.html#FUNCTIONS-SUBQUERY-EXISTS">9.23.1. <code class="literal">EXISTS</code></a></span></dt><dt><span class="sect2"><a href="functions-subquery.html#FUNCTIONS-SUBQUERY-IN">9.23.2. <code class="literal">IN</code></a></span></dt><dt><span class="sect2"><a href="functions-subquery.html#FUNCTIONS-SUBQUERY-NOTIN">9.23.3. <code class="literal">NOT IN</code></a></span></dt><dt><span class="sect2"><a href="functions-subquery.html#FUNCTIONS-SUBQUERY-ANY-SOME">9.23.4. <code class="literal">ANY</code>/<code class="literal">SOME</code></a></span></dt><dt><span class="sect2"><a href="functions-subquery.html#FUNCTIONS-SUBQUERY-ALL">9.23.5. <code class="literal">ALL</code></a></span></dt><dt><span class="sect2"><a href="functions-subquery.html#FUNCTIONS-SUBQUERY-SINGLE-ROW-COMP">9.23.6. Comparaison de ligne simple</a></span></dt></dl></div><a id="id-1.5.8.29.2" class="indexterm"></a><a id="id-1.5.8.29.3" class="indexterm"></a><a id="id-1.5.8.29.4" class="indexterm"></a><a id="id-1.5.8.29.5" class="indexterm"></a><a id="id-1.5.8.29.6" class="indexterm"></a><a id="id-1.5.8.29.7" class="indexterm"></a><a id="id-1.5.8.29.8" class="indexterm"></a><p>
 Cette section décrit les expressions de sous-requêtes, compatible
 <acronym class="acronym">SQL</acronym>, et disponible dans
 <span class="productname">PostgreSQL</span>. Toutes les formes d'expression
 documentées dans cette section renvoient des résultats booléens
 (true/false).
-</p><div class="sect2" id="FUNCTIONS-SUBQUERY-EXISTS"><div class="titlepage"><div><div><h3 class="title">9.23.1. <code class="literal">EXISTS</code> <a href="#FUNCTIONS-SUBQUERY-EXISTS" class="id_link">#</a></h3></div></div></div><pre class="synopsis">
+</p></div>
+
+### 9\.23\.1\. <code class="literal">EXISTS</code> { id="FUNCTIONS-SUBQUERY-EXISTS" }
+
+<div class="pgContent"><pre class="synopsis">
 EXISTS (<em class="replaceable"><code>subquery</code></em>)
 </pre><p>
  L'argument de <code class="token">EXISTS</code> est une requête
@@ -43,7 +54,11 @@ SELECT col1
 FROM tab1
 WHERE EXISTS (SELECT 1 FROM tab2 WHERE col2 = tab1.col2);
  </pre><p>
-</p></div><div class="sect2" id="FUNCTIONS-SUBQUERY-IN"><div class="titlepage"><div><div><h3 class="title">9.23.2. <code class="literal">IN</code> <a href="#FUNCTIONS-SUBQUERY-IN" class="id_link">#</a></h3></div></div></div><pre class="synopsis">
+</p></div>
+
+### 9\.23\.2\. <code class="literal">IN</code> { id="FUNCTIONS-SUBQUERY-IN" }
+
+<div class="pgContent"><pre class="synopsis">
 <em class="replaceable"><code>expression</code></em> IN (<em class="replaceable"><code>subquery</code></em>)
 </pre><p>
  Le côté droit est une sous-requête entre parenthèses, qui doit renvoyer
@@ -84,7 +99,11 @@ WHERE EXISTS (SELECT 1 FROM tab2 WHERE col2 = tab1.col2);
  comparaison de ligne est inconnue (NULL). Si tous les résultats ligne par
  ligne sont soit différents soit NULL, avec au moins un NULL, alors le
  résultat de <code class="token">IN</code> est NULL.
-</p></div><div class="sect2" id="FUNCTIONS-SUBQUERY-NOTIN"><div class="titlepage"><div><div><h3 class="title">9.23.3. <code class="literal">NOT IN</code> <a href="#FUNCTIONS-SUBQUERY-NOTIN" class="id_link">#</a></h3></div></div></div><pre class="synopsis">
+</p></div>
+
+### 9\.23\.3\. <code class="literal">NOT IN</code> { id="FUNCTIONS-SUBQUERY-NOTIN" }
+
+<div class="pgContent"><pre class="synopsis">
 <em class="replaceable"><code>expression</code></em> NOT IN (<em class="replaceable"><code>subquery</code></em>)
 </pre><p>
  Le côté droit est une sous-requête entre parenthèses, qui doit renvoyer
@@ -124,7 +143,11 @@ WHERE EXISTS (SELECT 1 FROM tab2 WHERE col2 = tab1.col2);
  comparaison de lignes est inconnu (NULL). Si tous les résultats ligne par
  ligne sont soit différentes soit NULL, avec au moins un NULL, alors le
  résultat de <code class="token">NOT IN</code> is NULL.
-</p></div><div class="sect2" id="FUNCTIONS-SUBQUERY-ANY-SOME"><div class="titlepage"><div><div><h3 class="title">9.23.4. <code class="literal">ANY</code>/<code class="literal">SOME</code> <a href="#FUNCTIONS-SUBQUERY-ANY-SOME" class="id_link">#</a></h3></div></div></div><pre class="synopsis">
+</p></div>
+
+### 9\.23\.4\. <code class="literal">ANY</code>/<code class="literal">SOME</code> { id="FUNCTIONS-SUBQUERY-ANY-SOME" }
+
+<div class="pgContent"><pre class="synopsis">
 <em class="replaceable"><code>expression</code></em> <em class="replaceable"><code>operator</code></em> ANY (<em class="replaceable"><code>subquery</code></em>)
 <em class="replaceable"><code>expression</code></em> <em class="replaceable"><code>operator</code></em> SOME (<em class="replaceable"><code>subquery</code></em>)
 </pre><p>
@@ -167,7 +190,11 @@ WHERE EXISTS (SELECT 1 FROM tab2 WHERE col2 = tab1.col2);
 </p><p>
  Voir <a class="xref" href="functions-comparisons.html#ROW-WISE-COMPARISON" title="9.24.5. Comparaison de constructeur de lignes">Section 9.24.5</a> pour les détails sur la
  signification de la comparaison d'un constructeur de ligne.
-</p></div><div class="sect2" id="FUNCTIONS-SUBQUERY-ALL"><div class="titlepage"><div><div><h3 class="title">9.23.5. <code class="literal">ALL</code> <a href="#FUNCTIONS-SUBQUERY-ALL" class="id_link">#</a></h3></div></div></div><pre class="synopsis">
+</p></div>
+
+### 9\.23\.5\. <code class="literal">ALL</code> { id="FUNCTIONS-SUBQUERY-ALL" }
+
+<div class="pgContent"><pre class="synopsis">
 <em class="replaceable"><code>expression</code></em> <em class="replaceable"><code>operator</code></em> ALL (<em class="replaceable"><code>subquery</code></em>)
 </pre><p>
  Le côté droit est une sous-requête entre parenthèses, qui doit renvoyer
@@ -204,7 +231,11 @@ WHERE EXISTS (SELECT 1 FROM tab2 WHERE col2 = tab1.col2);
 </p><p>
  Voir <a class="xref" href="functions-comparisons.html#ROW-WISE-COMPARISON" title="9.24.5. Comparaison de constructeur de lignes">Section 9.24.5</a> pour les détails sur la
  signification d'une comparaison de constructeur de ligne.
-</p></div><div class="sect2" id="FUNCTIONS-SUBQUERY-SINGLE-ROW-COMP"><div class="titlepage"><div><div><h3 class="title">9.23.6. Comparaison de ligne simple <a href="#FUNCTIONS-SUBQUERY-SINGLE-ROW-COMP" class="id_link">#</a></h3></div></div></div><a id="id-1.5.8.29.15.2" class="indexterm"></a><pre class="synopsis">
+</p></div>
+
+### 9\.23\.6\. Comparaison de ligne simple { id="FUNCTIONS-SUBQUERY-SINGLE-ROW-COMP" }
+
+<div class="pgContent"><a id="id-1.5.8.29.15.2" class="indexterm"></a><pre class="synopsis">
 <em class="replaceable"><code>row_constructor</code></em> <em class="replaceable"><code>operator</code></em> (<em class="replaceable"><code>subquery</code></em>)
 </pre><p>
  Le côté gauche est un constructeur de lignes, comme décrit dans <a class="xref" href="sql-expressions.html#SQL-SYNTAX-ROW-CONSTRUCTORS" title="4.2.13. Constructeurs de lignes">Section 4.2.13</a>. Le côté droit est une sous-requête
@@ -216,4 +247,4 @@ WHERE EXISTS (SELECT 1 FROM tab2 WHERE col2 = tab1.col2);
 </p><p>
  Voir <a class="xref" href="functions-comparisons.html#ROW-WISE-COMPARISON" title="9.24.5. Comparaison de constructeur de lignes">Section 9.24.5</a> pour plus de détails sur la
  signification d'une comparaison de constructeur de lignes.
-</p></div></div></div></body></html>
+</p></div>

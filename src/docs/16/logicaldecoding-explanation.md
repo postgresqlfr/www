@@ -1,5 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>49.2. Concepts de décodage logique</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="logicaldecoding-example.html" title="49.1. Exemples de décodage logique" /><link rel="next" href="logicaldecoding-walsender.html" title="49.3. Interface du protocole de réplication par flux" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="logicaldecoding.html">Décodage logique (Logical Decoding)</a></span> » <span class="breadcrumb-node">Concepts de décodage logique</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="logicaldecoding-example.html" title="49.1. Exemples de décodage logique">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="logicaldecoding.html" title="Chapitre 49. Décodage logique (Logical Decoding)">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="logicaldecoding-walsender.html" title="49.3. Interface du protocole de réplication par flux">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">49.1. Exemples de décodage logique </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 49.3. Interface du protocole de réplication par flux</td></tr></table></div><div class="sect1" id="LOGICALDECODING-EXPLANATION"><div class="titlepage"><div><div><h2 class="title" style="clear: both">49.2. Concepts de décodage logique <a href="#LOGICALDECODING-EXPLANATION" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="logicaldecoding-explanation.html#LOGICALDECODING-EXPLANATION-LOG-DEC">49.2.1. Décodage logique</a></span></dt><dt><span class="sect2"><a href="logicaldecoding-explanation.html#LOGICALDECODING-REPLICATION-SLOTS">49.2.2. Slots de réplication</a></span></dt><dt><span class="sect2"><a href="logicaldecoding-explanation.html#LOGICALDECODING-EXPLANATION-OUTPUT-PLUGINS">49.2.3. Plugins de sortie</a></span></dt><dt><span class="sect2"><a href="logicaldecoding-explanation.html#LOGICALDECODING-EXPLANATION-EXPORTED-SNAPSHOTS">49.2.4. Instantanés exportés</a></span></dt></dl></div><div class="sect2" id="LOGICALDECODING-EXPLANATION-LOG-DEC"><div class="titlepage"><div><div><h3 class="title">49.2.1. Décodage logique <a href="#LOGICALDECODING-EXPLANATION-LOG-DEC" class="id_link">#</a></h3></div></div></div><a id="id-1.8.14.8.2.2" class="indexterm"></a><p>
+---
+title: "49.2. Concepts de décodage logique"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="logicaldecoding.html">Décodage logique (Logical Decoding)</a></span> » <span class="breadcrumb-node">Concepts de décodage logique</span><div class="supported-versions">Supported Versions: <a href="../18/logicaldecoding-explanation.html">18</a> / <a href="../17/logicaldecoding-explanation.html">17</a> / <strong>16</strong> / <a href="../15/logicaldecoding-explanation.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="logicaldecoding-example.html" title="49.1. Exemples de décodage logique">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="logicaldecoding.html" title="Chapitre 49. Décodage logique (Logical Decoding)">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="logicaldecoding-walsender.html" title="49.3. Interface du protocole de réplication par flux">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">49.1. Exemples de décodage logique </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 49.3. Interface du protocole de réplication par flux</td></tr></table></div></div>
+
+## 49\.2\. Concepts de décodage logique { id="LOGICALDECODING-EXPLANATION" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="logicaldecoding-explanation.html#LOGICALDECODING-EXPLANATION-LOG-DEC">49.2.1. Décodage logique</a></span></dt><dt><span class="sect2"><a href="logicaldecoding-explanation.html#LOGICALDECODING-REPLICATION-SLOTS">49.2.2. Slots de réplication</a></span></dt><dt><span class="sect2"><a href="logicaldecoding-explanation.html#LOGICALDECODING-EXPLANATION-OUTPUT-PLUGINS">49.2.3. Plugins de sortie</a></span></dt><dt><span class="sect2"><a href="logicaldecoding-explanation.html#LOGICALDECODING-EXPLANATION-EXPORTED-SNAPSHOTS">49.2.4. Instantanés exportés</a></span></dt></dl></div></div>
+
+### 49\.2\.1\. Décodage logique { id="LOGICALDECODING-EXPLANATION-LOG-DEC" }
+
+<div class="pgContent"><a id="id-1.8.14.8.2.2" class="indexterm"></a><p>
     Le décodage logique est le processus d'extraction de tous les
     changements persistants sur des tables d'une base de données, dans un
     format cohérent et simple à comprendre, et qui peut être interprété sans une
@@ -10,7 +21,11 @@
     transaction (WAL)</a>, qui décrivent les changements au niveau
     stockage, dans un format spécifique tel que le flux de lignes ou des
     ordres SQL.
-   </p></div><div class="sect2" id="LOGICALDECODING-REPLICATION-SLOTS"><div class="titlepage"><div><div><h3 class="title">49.2.2. Slots de réplication <a href="#LOGICALDECODING-REPLICATION-SLOTS" class="id_link">#</a></h3></div></div></div><a id="id-1.8.14.8.3.2" class="indexterm"></a><p>
+   </p></div>
+
+### 49\.2\.2\. Slots de réplication { id="LOGICALDECODING-REPLICATION-SLOTS" }
+
+<div class="pgContent"><a id="id-1.8.14.8.3.2" class="indexterm"></a><p>
     Dans le contexte de la réplication logique, un slot représente un flux de
     changements qui peut être rejoué par un client, dans l'ordre dans lequel
     ils ont été effectués sur le serveur d'origine. Chaque slot envoie dans
@@ -91,11 +106,19 @@
      cela pourrait causer l'arrêt de la base pour empêcher une réutilisation
      des identifiants de transactions (voir <a class="xref" href="routine-vacuuming.html#VACUUM-FOR-WRAPAROUND" title="25.1.5. Éviter les cycles des identifiants de transactions">Section 25.1.5</a>). Par conséquent, si un slot n'est
      plus nécessaire, il devrait être supprimé.
-    </p></div></div><div class="sect2" id="LOGICALDECODING-EXPLANATION-OUTPUT-PLUGINS"><div class="titlepage"><div><div><h3 class="title">49.2.3. Plugins de sortie <a href="#LOGICALDECODING-EXPLANATION-OUTPUT-PLUGINS" class="id_link">#</a></h3></div></div></div><p>
+    </p></div></div>
+
+### 49\.2\.3\. Plugins de sortie { id="LOGICALDECODING-EXPLANATION-OUTPUT-PLUGINS" }
+
+<div class="pgContent"><p>
     Les plugins de sortie transforment les données depuis la représentation
     interne dans les journaux de transactions (WAL) vers le format dont le
     consommateur d'un slot de réplication a besoin.
-   </p></div><div class="sect2" id="LOGICALDECODING-EXPLANATION-EXPORTED-SNAPSHOTS"><div class="titlepage"><div><div><h3 class="title">49.2.4. Instantanés exportés <a href="#LOGICALDECODING-EXPLANATION-EXPORTED-SNAPSHOTS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 49\.2\.4\. Instantanés exportés { id="LOGICALDECODING-EXPLANATION-EXPORTED-SNAPSHOTS" }
+
+<div class="pgContent"><p>
     Quand un nouveau slot de réplication est créé avec l'interface de la
     réplication en flux (voir <a class="xref" href="protocol-replication.html#PROTOCOL-REPLICATION-CREATE-REPLICATION-SLOT">create_replication_slot</a>), un instantané est exporté
     (voir <a class="xref" href="functions-admin.html#FUNCTIONS-SNAPSHOT-SYNCHRONIZATION" title="9.27.5. Fonctions de synchronisation d'image">Section 9.27.5</a>), qui montrera
@@ -111,4 +134,4 @@
     Les applications qui ne nécessitent pas d'instantané
     exporté peuvent les supprimer avec l'option
     <code class="literal">SNAPSHOT 'nothing'</code>.
-   </p></div></div></div></body></html>
+   </p></div>

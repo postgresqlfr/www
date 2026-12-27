@@ -1,0 +1,140 @@
+---
+title: "CONNECT"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 15.19</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="ecpg.html"><span class="application">ECPG</span>  --  <acronym class="acronym">SQL</acronym> embarqué en C</a></span> » <span class="breadcrumb-link"><a href="ecpg-sql-commands.html">Commandes SQL Embarquées</a></span> » <span class="breadcrumb-node">CONNECT</span><div class="supported-versions">Supported Versions: <a href="../18/ecpg-sql-connect.html">18</a> / <a href="../17/ecpg-sql-connect.html">17</a> / <a href="../16/ecpg-sql-connect.html">16</a> / <strong>15</strong></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ecpg-sql-allocate-descriptor.html" title="ALLOCATE DESCRIPTOR">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="ecpg-sql-commands.html" title="36.14. Commandes SQL Embarquées">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="ecpg-sql-deallocate-descriptor.html" title="DEALLOCATE DESCRIPTOR">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">ALLOCATE DESCRIPTOR </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 15.19">Sommaire</a></td><td width="40%" align="right" valign="top"> DEALLOCATE DESCRIPTOR</td></tr></table></div><a id="ECPG-SQL-CONNECT"></a><div class="titlepage"></div></div>
+
+## CONNECT
+
+<div class="pgContent"><p>CONNECT — établit une connexion à la base de données</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">
+CONNECT TO <em class="replaceable"><code>connection_target</code></em> [ AS <em class="replaceable"><code>nom_connexion</code></em> ] [ USER <em class="replaceable"><code>connection_user_name</code></em> ]
+CONNECT TO DEFAULT
+CONNECT <em class="replaceable"><code>connection_user_name</code></em>
+DATABASE <em class="replaceable"><code>connection_target</code></em>
+   </pre></div>
+
+## Description { id="id-1.7.5.20.4.3" }
+
+<div class="pgContent"><p>
+    La commande <code class="command">CONNECT</code> établit une connexion
+    entre le client et le serveur PostgreSQL.
+   </p></div>
+
+## Paramètres { id="id-1.7.5.20.4.4" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>connection_target</code></em></span></dt><dd><p>
+       <em class="replaceable"><code>connection_target</code></em>
+       spécifie le serveur cible de la connexion dans une des formes
+       suivantes :
+
+       </p><div class="variablelist"><dl class="variablelist"><dt><span class="term">[ <em class="replaceable"><code>database_name</code></em> ] [ <code class="literal">@</code><em class="replaceable"><code>host</code></em> ] [ <code class="literal">:</code><em class="replaceable"><code>port</code></em> ]</span></dt><dd><p>
+           Se connecter par TCP/IP
+          </p></dd><dt><span class="term"><code class="literal">unix:postgresql://</code><em class="replaceable"><code>host</code></em> [ <code class="literal">:</code><em class="replaceable"><code>port</code></em> ] <code class="literal">/</code> [ <em class="replaceable"><code>database_name</code></em> ] [ <code class="literal">?</code><em class="replaceable"><code>connection_option</code></em> ]</span></dt><dd><p>
+           Se connecter par une socket de domaine Unix
+          </p></dd><dt><span class="term"><code class="literal">tcp:postgresql://</code><em class="replaceable"><code>host</code></em> [ <code class="literal">:</code><em class="replaceable"><code>port</code></em> ] <code class="literal">/</code> [ <em class="replaceable"><code>database_name</code></em> ] [ <code class="literal">?</code><em class="replaceable"><code>connection_option</code></em> ]</span></dt><dd><p>
+           Se connecter par TCP/IP
+          </p></dd><dt><span class="term">constante de type chaîne SQL</span></dt><dd><p>
+           contient une valeur d'une des formes précédentes
+          </p></dd><dt><span class="term">variable hôte</span></dt><dd><p>
+           variable hôte du type <code class="type">char[]</code>
+           ou <code class="type">VARCHAR[]</code> contenant une valeur d'une des
+           formes précédentes
+          </p></dd></dl></div><p>
+      </p></dd><dt><span class="term"><em class="replaceable"><code>connection_name</code></em></span></dt><dd><p>
+       Un identifiant optionnel pour la connexion, afin qu'on puisse
+       y faire référence dans d'autres commandes. Cela peut être un
+       identifiant SQL ou une variable hôte.
+      </p></dd><dt><span class="term"><em class="replaceable"><code>connection_user</code></em></span></dt><dd><p>
+       Le nom d'utilisateur pour une connexion à la base de données.
+      </p><p>
+       Ce paramètre peut aussi spécifier un nom d'utilisateur et un mot de passe, en utilisant une des formes
+       <code class="literal"><em class="replaceable"><code>user_name</code></em>/<em class="replaceable"><code>password</code></em></code>,
+       <code class="literal"><em class="replaceable"><code>user_name</code></em> IDENTIFIED BY <em class="replaceable"><code>password</code></em></code>, or
+       <code class="literal"><em class="replaceable"><code>user_name</code></em> USING <em class="replaceable"><code>password</code></em></code>.
+      </p><p>
+       Nom d'utilisateur et mot de passe peuvent être des identifiants
+       SQL, des constantes de type chaîne, ou des variables hôtes.
+      </p></dd><dt><span class="term"><code class="literal">DEFAULT</code></span></dt><dd><p>
+       Utiliser tous les paramètres de connexion par défaut, comme défini par libpq.
+      </p></dd></dl></div></div>
+
+## Exemples { id="id-1.7.5.20.4.5" }
+
+<div class="pgContent"><p>
+    Voici plusieurs variantes pour spécifier des paramètres de connexion :
+    </p><pre class="programlisting">
+EXEC SQL CONNECT TO "connectdb" AS main;
+EXEC SQL CONNECT TO "connectdb" AS second;
+EXEC SQL CONNECT TO "unix:postgresql://200.46.204.71/connectdb" AS main USER connectuser;
+EXEC SQL CONNECT TO "unix:postgresql://localhost/connectdb" AS main USER connectuser;
+EXEC SQL CONNECT TO 'connectdb' AS main;
+EXEC SQL CONNECT TO 'unix:postgresql://localhost/connectdb' AS main USER :user;
+EXEC SQL CONNECT TO :db AS :id;
+EXEC SQL CONNECT TO :db USER connectuser USING :pw;
+EXEC SQL CONNECT TO @localhost AS main USER connectdb;
+EXEC SQL CONNECT TO REGRESSDB1 as main;
+EXEC SQL CONNECT TO AS main USER connectdb;
+EXEC SQL CONNECT TO connectdb AS :id;
+EXEC SQL CONNECT TO connectdb AS main USER connectuser/connectdb;
+EXEC SQL CONNECT TO connectdb AS main;
+EXEC SQL CONNECT TO connectdb@localhost AS main;
+EXEC SQL CONNECT TO tcp:postgresql://localhost/ USER connectdb;
+EXEC SQL CONNECT TO tcp:postgresql://localhost/connectdb USER connectuser IDENTIFIED BY connectpw;
+EXEC SQL CONNECT TO tcp:postgresql://localhost:20/connectdb USER connectuser IDENTIFIED BY connectpw;
+EXEC SQL CONNECT TO unix:postgresql://localhost/ AS main USER connectdb;
+EXEC SQL CONNECT TO unix:postgresql://localhost/connectdb AS main USER connectuser;
+EXEC SQL CONNECT TO unix:postgresql://localhost/connectdb USER connectuser IDENTIFIED BY "connectpw";
+EXEC SQL CONNECT TO unix:postgresql://localhost/connectdb USER connectuser USING "connectpw";
+EXEC SQL CONNECT TO unix:postgresql://localhost/connectdb?connect_timeout=14 USER connectuser;
+    </pre><p>
+   </p><p>
+    Voici un programme exemple qui illustre l'utilisation de variables
+    hôtes pour spécifier des paramètres de connexion :
+    </p><pre class="programlisting">
+int
+main(void)
+{
+EXEC SQL BEGIN DECLARE SECTION;
+    char *dbname     = "testdb";    /* nom de la base */
+    char *user       = "testuser";  /* nom d'utilisateur pour la connexion */
+    char *connection = "tcp:postgresql://localhost:5432/testdb";
+                                    /* chaîne de connexion */
+    char ver[256];                  /* buffer pour contenir la chaîne de version */
+EXEC SQL END DECLARE SECTION;
+
+    ECPGdebug(1, stderr);
+
+    EXEC SQL CONNECT TO :dbname USER :user;
+    EXEC SQL SELECT pg_catalog.set_config('search_path', '', false); EXEC SQL COMMIT;
+    EXEC SQL SELECT version() INTO :ver;
+    EXEC SQL DISCONNECT;
+
+    printf("version: %s\n", ver);
+
+    EXEC SQL CONNECT TO :connection USER :user;
+    EXEC SQL SELECT pg_catalog.set_config('search_path', '', false); EXEC SQL COMMIT;
+    EXEC SQL SELECT version() INTO :ver;
+    EXEC SQL DISCONNECT;
+
+    printf("version: %s\n", ver);
+
+    return 0;
+}
+    </pre><p>
+   </p></div>
+
+## Compatibilité { id="id-1.7.5.20.4.6" }
+
+<div class="pgContent"><p>
+    <code class="command">CONNECT</code> est spécifié dans le standard SQL, mais
+    le format des paramètres de connexion est
+    spécifique à l'implémentation.
+   </p></div>
+
+## Voir aussi { id="id-1.7.5.20.4.7" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="ecpg-sql-disconnect.html" title="DISCONNECT">DISCONNECT</a>, <a class="xref" href="ecpg-sql-set-connection.html" title="SET CONNECTION">SET CONNECTION</a></span></div>

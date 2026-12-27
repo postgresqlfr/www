@@ -1,8 +1,23 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>psql</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="app-pgverifybackup.html" title="pg_verifybackup" /><link rel="next" href="app-reindexdb.html" title="reindexdb" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="reference-client.html">Applications client de PostgreSQL</a></span> » <span class="breadcrumb-node"><span class="application">psql</span></span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="app-pgverifybackup.html" title="pg_verifybackup">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="reference-client.html" title="Applications client de PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="app-reindexdb.html" title="reindexdb">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top"><span class="application">pg_verifybackup</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> <span class="application">reindexdb</span></td></tr></table></div><div class="refentry" id="APP-PSQL"><div class="titlepage"></div><a id="id-1.9.4.20.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle" id="APP-PSQL-TITLE"><span class="application">psql</span></span></h2><p><span class="application">psql</span> — 
+---
+title: "psql"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="reference-client.html">Applications client de PostgreSQL</a></span> » <span class="breadcrumb-node"><span class="application">psql</span></span><div class="supported-versions">Supported Versions: <a href="../18/app-psql.html">18</a> / <a href="../17/app-psql.html">17</a> / <strong>16</strong> / <a href="../15/app-psql.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="app-pgverifybackup.html" title="pg_verifybackup">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="reference-client.html" title="Applications client de PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="app-reindexdb.html" title="reindexdb">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top"><span class="application">pg_verifybackup</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> <span class="application">reindexdb</span></td></tr></table></div><a id="APP-PSQL"></a><div class="titlepage"></div><a id="id-1.9.4.20.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle" id="APP-PSQL-TITLE"><span class="application">psql</span></span>
+
+<div class="pgContent"><p><span class="application">psql</span> — 
    terminal interactif <span class="productname">PostgreSQL</span>
-  </p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p id="id-1.9.4.20.4.1"><code class="command">psql</code> [<em class="replaceable"><code>option</code></em>...] [<em class="replaceable"><code>nombase</code></em>
-     [<em class="replaceable"><code>nomutilisateur</code></em>]]</p></div></div><div class="refsect1" id="id-1.9.4.20.5"><h2>Description</h2><p>
+  </p></div>
+
+## Synopsis
+
+<div class="pgContent"><div class="cmdsynopsis"><p id="id-1.9.4.20.4.1"><code class="command">psql</code> [<em class="replaceable"><code>option</code></em>...] [<em class="replaceable"><code>nombase</code></em>
+     [<em class="replaceable"><code>nomutilisateur</code></em>]]</p></div></div>
+
+## Description { id="id-1.9.4.20.5" }
+
+<div class="pgContent"><p>
    <span class="application">psql</span> est une interface en mode texte
    pour <span class="productname">PostgreSQL</span>. Il vous permet de saisir des
    requêtes de façon interactive, de les exécuter sur
@@ -12,7 +27,11 @@
    De plus, il fournit un certain nombre de métacommandes et plusieurs
    fonctionnalités style shell pour faciliter l'écriture des scripts et
    automatiser une grande variété de tâches.
-  </p></div><div class="refsect1" id="R1-APP-PSQL-3"><h2>Options</h2><div class="variablelist"><dl class="variablelist"><dt id="APP-PSQL-OPTION-ECHO-ALL"><span class="term"><code class="option">-a</code><br /></span><span class="term"><code class="option">--echo-all</code></span> <a href="#APP-PSQL-OPTION-ECHO-ALL" class="id_link">#</a></dt><dd><p>
+  </p></div>
+
+## Options { id="R1-APP-PSQL-3" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt id="APP-PSQL-OPTION-ECHO-ALL"><span class="term"><code class="option">-a</code><br /></span><span class="term"><code class="option">--echo-all</code></span> <a href="#APP-PSQL-OPTION-ECHO-ALL" class="id_link">#</a></dt><dd><p>
       Affiche toutes les lignes non vides en entrée sur la sortie standard
       lorsqu'elles sont lues. (Ceci ne s'applique pas aux lignes lues de
       façon interactive.) C'est équivalent à initialiser la variable
@@ -290,14 +309,24 @@ EOF
       <span class="application">psql</span> ; et <code class="literal">variables</code>
       affiche de l'aide sur les variables de configuration de
       <span class="application">psql</span>.
-     </p></dd></dl></div></div><div class="refsect1" id="id-1.9.4.20.7"><h2>Code de sortie</h2><p>
+     </p></dd></dl></div></div>
+
+## Code de sortie { id="id-1.9.4.20.7" }
+
+<div class="pgContent"><p>
    <span class="application">psql</span> renvoie 0 au shell s'il s'est terminé
    normalement, 1 s'il y a eu une erreur fatale de son fait (par exemple :
    pas assez de mémoire, fichier introuvable), 2 si la connexion au serveur
    s'est interrompue et que la session n'était pas interactive,
    3 si une erreur est survenue dans un script et si la variable
    <code class="varname">ON_ERROR_STOP</code> était positionnée.
-  </p></div><div class="refsect1" id="id-1.9.4.20.8"><h2>Usage</h2><div class="refsect2" id="R2-APP-PSQL-CONNECTING"><h3>Se connecter à une base de données</h3><p>
+  </p></div>
+
+## Usage { id="id-1.9.4.20.8" }
+
+### Se connecter à une base de données { id="R2-APP-PSQL-CONNECTING" }
+
+<div class="pgContent"><p>
     <span class="application">psql</span> est une application client
     <span class="productname">PostgreSQL</span> standard. Pour se connecter à une
     base de données, vous devez connaître le nom de votre base de données
@@ -361,7 +390,11 @@ $ <strong class="userinput"><code>psql postgresql://dbmaster:5433/mydb?sslmode=r
     Si cela ne fonctionne pas comme attendu, il est possible de forcer
     l'encodage du client en renseignant la variable d'environnement
     <code class="envar">PGCLIENTENCODING</code>.
-   </p></div><div class="refsect2" id="R2-APP-PSQL-4"><h3>Saisir des commandes SQL</h3><p>
+   </p></div>
+
+### Saisir des commandes SQL { id="R2-APP-PSQL-4" }
+
+<div class="pgContent"><p>
     Dans le cas normal, <span class="application">psql</span> fournit une invite avec
     le nom de la base de données sur laquelle <span class="application">psql</span>
     est connecté suivi par la chaîne <code class="literal">=&gt;</code>. Par exemple 
@@ -399,7 +432,11 @@ basetest=&gt;
     Alors que les blocs de commentaire de type C sont transmis au serveur pour
     traitement et suppression, les commentaires au standard SQL sont supprimés
     par <span class="application">psql</span>.
-   </p></div><div class="refsect2" id="APP-PSQL-META-COMMANDS"><h3>Métacommandes</h3><p>
+   </p></div>
+
+### Métacommandes { id="APP-PSQL-META-COMMANDS" }
+
+<div class="pgContent"><p>
     Tout ce que vous saisissez dans <span class="application">psql</span> qui
     commence par un antislash non échappé est une métacommande
     <span class="application">psql</span>, traitée par
@@ -2170,7 +2207,11 @@ select 1\; select 2\; select 3;
         dans la chaîne pour la diviser en plusieurs transactions. (Voir <a class="xref" href="protocol-flow.html#PROTOCOL-FLOW-MULTI-STATEMENT" title="55.2.2.1. Plusieurs requêtes dans le mode requête simple">Section 55.2.2.1</a> pour plus de détails sur la
         gestion par le serveur des chaînes de plusieurs requêtes.)
        </p></dd></dl></div><p>
-   </p><div class="refsect3" id="APP-PSQL-PATTERNS"><h4>Motifs</h4><a id="id-1.9.4.20.8.4.11.2" class="indexterm"></a><p>
+   </p></div>
+
+#### Motifs { id="APP-PSQL-PATTERNS" }
+
+<div class="pgContent"><a id="id-1.9.4.20.8.4.11.2" class="indexterm"></a><p>
      Les différentes commandes <code class="literal">\d</code> acceptent un paramètre
      <em class="replaceable"><code>motif</code></em> pour spécifier le(s)
      nom(s) d'objet à afficher. Dans le cas le plus simple, un motif est
@@ -2254,7 +2295,13 @@ select 1\; select 2\; select 3;
      spéciale et sont traités directement. De plus, ces caractères sont traités
      littéralement dans les motifs des noms d'opérateurs (par exemple
      pour l'argument de <code class="literal">\do</code>).
-    </p></div></div><div class="refsect2" id="id-1.9.4.20.8.5"><h3>Fonctionnalités avancées</h3><div class="refsect3" id="APP-PSQL-VARIABLES"><h4>Variables</h4><p>
+    </p></div>
+
+### Fonctionnalités avancées { id="id-1.9.4.20.8.5" }
+
+#### Variables { id="APP-PSQL-VARIABLES" }
+
+<div class="pgContent"><p>
      <span class="application">psql</span> fournit des fonctionnalités de substitution
      de variable similaire aux shells de commandes Unix. Les variables sont
      simplement des paires nom/valeur où la valeur peut être toute chaîne, quelle
@@ -2614,7 +2661,11 @@ bar
         <code class="literal">11beta1</code>) d'un nombre (par exemple
         <code class="literal">90602</code> ou <code class="literal">100001</code>). Elles peuvent
         être modifiées ou désinitialisées.
-       </p></dd></dl></div></div><div class="refsect3" id="APP-PSQL-INTERPOLATION"><h4>Interpolation <acronym class="acronym">SQL</acronym></h4><p>
+       </p></dd></dl></div></div>
+
+#### Interpolation <acronym class="acronym">SQL</acronym> { id="APP-PSQL-INTERPOLATION" }
+
+<div class="pgContent"><p>
      Une fonctionnalité clé des variables <span class="application">psql</span> est
      que vous pouvez les substituer (<span class="quote">« <span class="quote">interpolation</span> »</span>) dans des
      requêtes <acronym class="acronym">SQL</acronym> standards, ainsi qu'en arguments de
@@ -2681,7 +2732,11 @@ basetest=&gt; <strong class="userinput"><code>INSERT INTO ma_table VALUES (:'con
      La syntaxe avec le caractère deux-points pour échapper la valeur d'une variable en tant
      que chaîne SQL litérale ou identifiant est une extension
      <span class="application">psql</span>.
-    </p></div><div class="refsect3" id="APP-PSQL-PROMPTING"><h4>Invite</h4><p>
+    </p></div>
+
+#### Invite { id="APP-PSQL-PROMPTING" }
+
+<div class="pgContent"><p>
      Les invites <span class="application">psql</span> peuvent être personnalisées
      suivant vos préférences. Les trois variables <code class="varname">PROMPT1</code>,
      <code class="varname">PROMPT2</code> et <code class="varname">PROMPT3</code> contiennent des
@@ -2790,7 +2845,11 @@ basetest=&gt; <strong class="userinput"><code>INSERT INTO ma_table VALUES (:'con
     </p><div class="note"><h3 class="title">Note</h3><p>
       Cette fonctionnalité a été plagiée sans vergogne sur
       <span class="application">tcsh</span>.
-     </p></div></div><div class="refsect3" id="APP-PSQL-READLINE"><h4>Édition de la ligne de commande</h4><a id="id-1.9.4.20.8.5.5.2" class="indexterm"></a><a id="id-1.9.4.20.8.5.5.3" class="indexterm"></a><p>
+     </p></div></div>
+
+#### Édition de la ligne de commande { id="APP-PSQL-READLINE" }
+
+<div class="pgContent"><a id="id-1.9.4.20.8.5.5.2" class="indexterm"></a><a id="id-1.9.4.20.8.5.5.3" class="indexterm"></a><p>
      <span class="application">psql</span> utilise la bibliothèque
      <span class="application">Readline</span> ou la bibliothèque
      <span class="application">libedit</span>, si disponible, pour une édition et
@@ -2832,7 +2891,11 @@ $endif
      ou l'enregistrement de l'historique de commande, et l'édition de commandes
      multi-lignes. C'est tout particulièrement utile quand vous avez besoin de
      copier/coller du texte contenant des caractères de tabulation.
-    </p></div></div></div><div class="refsect1" id="APP-PSQL-ENVIRONMENT"><h2>Environnement</h2><div class="variablelist"><dl class="variablelist"><dt id="APP-PSQL-ENVIRONMENT-COLUMNS"><span class="term"><code class="envar">COLUMNS</code></span> <a href="#APP-PSQL-ENVIRONMENT-COLUMNS" class="id_link">#</a></dt><dd><p>
+    </p></div>
+
+## Environnement { id="APP-PSQL-ENVIRONMENT" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt id="APP-PSQL-ENVIRONMENT-COLUMNS"><span class="term"><code class="envar">COLUMNS</code></span> <a href="#APP-PSQL-ENVIRONMENT-COLUMNS" class="id_link">#</a></dt><dd><p>
       Si <code class="literal">\pset columns</code> vaut zéro, contrôle la largeur pour
       le format <code class="literal">wrapped</code> et la largeur pour déterminer si
       une sortie large a besoin du paginateur ou doit être basculé en format
@@ -2907,7 +2970,11 @@ PSQL_EDITOR_LINENUMBER_ARG='--line '
    Cet outil, comme la plupart des autres outils <span class="productname">PostgreSQL</span>,
    utilise aussi les variables d'environnement supportées par la bibliothèque
    <span class="application">libpq</span> (voir <a class="xref" href="libpq-envars.html" title="34.15. Variables d'environnement">Section 34.15</a>).
-  </p></div><div class="refsect1" id="id-1.9.4.20.10"><h2>Fichiers</h2><div class="variablelist"><dl class="variablelist"><dt id="APP-PSQL-FILES-PSQLRC"><span class="term"><code class="filename">psqlrc</code> et <code class="filename">~/.psqlrc</code></span> <a href="#APP-PSQL-FILES-PSQLRC" class="id_link">#</a></dt><dd><p>
+  </p></div>
+
+## Fichiers { id="id-1.9.4.20.10" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt id="APP-PSQL-FILES-PSQLRC"><span class="term"><code class="filename">psqlrc</code> et <code class="filename">~/.psqlrc</code></span> <a href="#APP-PSQL-FILES-PSQLRC" class="id_link">#</a></dt><dd><p>
       Sauf si une option <code class="option">-X</code> est fournie,
       <span class="application">psql</span> tente de lire et exécuter les commandes
       provenant du fichier global au système (<code class="filename">psqlrc</code>), puis
@@ -2949,7 +3016,11 @@ PSQL_EDITOR_LINENUMBER_ARG='--line '
       L'emplacement du fichier historique peut aussi être configuré explicitement
       avec la variable <span class="application">psql</span> <code class="varname">HISTFILE</code>
       ou avec la variable d'environnement <code class="envar">PSQL_HISTORY</code>.
-     </p></dd></dl></div></div><div class="refsect1" id="id-1.9.4.20.11"><h2>Notes</h2><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
+     </p></dd></dl></div></div>
+
+## Notes { id="id-1.9.4.20.11" }
+
+<div class="pgContent"><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>
      <span class="application">psql</span> fonctionne mieux avec des serveurs de la
      même version ou d'une version majeure plus ancienne. Les commandes
      antislashs peuvent échouer si le serveur est plus récent que
@@ -2979,7 +3050,11 @@ PSQL_EDITOR_LINENUMBER_ARG='--line '
      commande antislash à une seule lettre à commencer directement après la
      commande, sans espace supplémentaire. Maintenant, un espace blanc est
      requis.
-    </p></li></ul></div></div><div class="refsect1" id="id-1.9.4.20.12"><h2>Notes pour les utilisateurs sous Windows</h2><p>
+    </p></li></ul></div></div>
+
+## Notes pour les utilisateurs sous Windows { id="id-1.9.4.20.12" }
+
+<div class="pgContent"><p>
    <span class="application">psql</span> est construit comme une
    <span class="quote">« <span class="quote">application de type console</span> »</span>. Comme les fenêtres console de
    Windows utilisent un codage différent du reste du système, vous devez
@@ -2999,7 +3074,11 @@ PSQL_EDITOR_LINENUMBER_ARG='--line '
       Configurez la police de la console par <code class="literal">Lucida Console</code>
       parce que la police raster ne fonctionne pas avec la page de code ANSI.
      </p></li></ul></div><p>
-  </p></div><div class="refsect1" id="APP-PSQL-EXAMPLES"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="APP-PSQL-EXAMPLES" }
+
+<div class="pgContent"><p>
    Le premier exemple montre comment envoyer une commande sur plusieurs lignes
    d'entrée. Notez le changement de l'invite :
    </p><pre class="programlisting">basetest=&gt; <strong class="userinput"><code>CREATE TABLE ma_table (</code></strong>
@@ -3172,4 +3251,4 @@ testdb(&gt; <strong class="userinput"><code>\crosstabview "A" "B" "AxB" ord</cod
 (4 rows)
    </pre><p>
 
-  </p></div></div></div></body></html>
+  </p></div>

@@ -1,8 +1,14 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>F.9. btree_gist -- classes d'opérateurs GiST pour un comportement de type B-tree</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="btree-gin.html" title="F.8. btree_gin -- classes d'opérateurs GIN avec un comportement de type B-tree" /><link rel="next" href="citext.html" title="F.10. citext -- un type chaîne de caractères insensible à la casse" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">btree_gist  --  classes d'opérateurs GiST pour un comportement de type
-  B-tree</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="btree-gin.html" title="F.8. btree_gin  --  classes d'opérateurs GIN avec un comportement de type&#10;  B-tree">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="citext.html" title="F.10. citext  --  un type chaîne de caractères insensible à la casse">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.8. btree_gin  --  classes d'opérateurs GIN avec un comportement de type
-  B-tree </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.10. citext  --  un type chaîne de caractères insensible à la casse</td></tr></table></div><div class="sect1" id="BTREE-GIST"><div class="titlepage"><div><div><h2 class="title" style="clear: both">F.9. btree_gist  --  classes d'opérateurs GiST pour un comportement de type
-  B-tree <a href="#BTREE-GIST" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="btree-gist.html#BTREE-GIST-EXAMPLE-USAGE">F.9.1. Exemple d'utilisation</a></span></dt><dt><span class="sect2"><a href="btree-gist.html#BTREE-GIST-AUTHORS">F.9.2. Auteurs</a></span></dt></dl></div><a id="id-1.11.7.20.2" class="indexterm"></a><p>
+---
+title: "F.9. btree_gist -- classes d'opérateurs GiST pour un comportement de type B-tree"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">btree_gist  --  classes d'opérateurs GiST pour un comportement de type
+  B-tree</span><div class="supported-versions">Supported Versions: <a href="../18/btree-gist.html">18</a> / <a href="../17/btree-gist.html">17</a> / <strong>16</strong> / <a href="../15/btree-gist.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="btree-gin.html" title="F.8. btree_gin  --  classes d'opérateurs GIN avec un comportement de type&#10;  B-tree">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="citext.html" title="F.10. citext  --  un type chaîne de caractères insensible à la casse">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.8. btree_gin  --  classes d'opérateurs GIN avec un comportement de type
+  B-tree </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.10. citext  --  un type chaîne de caractères insensible à la casse</td></tr></table></div></div>
+
+## F\.9\. btree\_gist \-\- classes d'opérateurs GiST pour un comportement de type B\-tree { id="BTREE-GIST" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="btree-gist.html#BTREE-GIST-EXAMPLE-USAGE">F.9.1. Exemple d'utilisation</a></span></dt><dt><span class="sect2"><a href="btree-gist.html#BTREE-GIST-AUTHORS">F.9.2. Auteurs</a></span></dt></dl></div><a id="id-1.11.7.20.2" class="indexterm"></a><p>
   <code class="filename">btree_gist</code> fournit des classes d'opérateurs
   GiST qui codent un comportement équivalent à celui du B-tree pour les
   types de données
@@ -47,7 +53,11 @@
   peut être installé par des utilisateurs simples (sans attribut
   <code class="literal">SUPERUSER</code>) et qui ont l'attribut <code class="literal">CREATE</code>
   sur la base de données courante.
- </p><div class="sect2" id="BTREE-GIST-EXAMPLE-USAGE"><div class="titlepage"><div><div><h3 class="title">F.9.1. Exemple d'utilisation <a href="#BTREE-GIST-EXAMPLE-USAGE" class="id_link">#</a></h3></div></div></div><p>
+ </p></div>
+
+### F\.9\.1\. Exemple d'utilisation { id="BTREE-GIST-EXAMPLE-USAGE" }
+
+<div class="pgContent"><p>
    Exemple simple d'utilisation de <code class="literal">btree_gist</code> au lieu
    d'un index <code class="literal">btree</code> :
   </p><pre class="programlisting">
@@ -79,10 +89,14 @@ ERROR:  conflicting key value violates exclusion constraint "zoo_cage_animal_exc
 DETAIL:  Key (cage, animal)=(123, lion) conflicts with existing key (cage, animal)=(123, zebra).
 =&amp;gt; INSERT INTO zoo VALUES(124, 'lion');
 INSERT 0 1
-</pre></div><div class="sect2" id="BTREE-GIST-AUTHORS"><div class="titlepage"><div><div><h3 class="title">F.9.2. Auteurs <a href="#BTREE-GIST-AUTHORS" class="id_link">#</a></h3></div></div></div><p>
+</pre></div>
+
+### F\.9\.2\. Auteurs { id="BTREE-GIST-AUTHORS" }
+
+<div class="pgContent"><p>
    Teodor Sigaev (<code class="email">&lt;<a class="email" href="mailto:teodor@stack.net">teodor@stack.net</a>&gt;</code>), Oleg Bartunov
    (<code class="email">&lt;<a class="email" href="mailto:oleg@sai.msu.su">oleg@sai.msu.su</a>&gt;</code>), Janko Richter
    (<code class="email">&lt;<a class="email" href="mailto:jankorichter@yahoo.de">jankorichter@yahoo.de</a>&gt;</code>) et Paul Jungwirth
    (<code class="email">&lt;<a class="email" href="mailto:pj@illuminatedcomputing.com">pj@illuminatedcomputing.com</a>&gt;</code>). Voir le <a class="ulink" href="http://www.sai.msu.su/~megera/postgres/gist" target="_top">site sur GiST</a>
    pour plus d'informations.
-  </p></div></div></div></body></html>
+  </p></div>

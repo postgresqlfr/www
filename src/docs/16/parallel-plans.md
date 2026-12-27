@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>15.3. Plans parallélisés</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="when-can-parallel-query-be-used.html" title="15.2. Quand la parallélisation des requêtes peut-elle être utilisée ?" /><link rel="next" href="parallel-safety.html" title="15.4. Sécurité de la parallélisation" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="parallel-query.html">Requêtes parallélisées</a></span> » <span class="breadcrumb-node">Plans parallélisés</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="when-can-parallel-query-be-used.html" title="15.2. Quand la parallélisation des requêtes peut-elle être utilisée ?">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="parallel-query.html" title="Chapitre 15. Requêtes parallélisées">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="parallel-safety.html" title="15.4. Sécurité de la parallélisation">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">15.2. Quand la parallélisation des requêtes peut-elle être utilisée ? </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 15.4. Sécurité de la parallélisation</td></tr></table></div><div class="sect1" id="PARALLEL-PLANS"><div class="titlepage"><div><div><h2 class="title" style="clear: both">15.3. Plans parallélisés <a href="#PARALLEL-PLANS" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="parallel-plans.html#PARALLEL-SCANS">15.3.1. Parcours parallélisés</a></span></dt><dt><span class="sect2"><a href="parallel-plans.html#PARALLEL-JOINS">15.3.2. Jointures parallélisées</a></span></dt><dt><span class="sect2"><a href="parallel-plans.html#PARALLEL-AGGREGATION">15.3.3. Agrégations parallélisées</a></span></dt><dt><span class="sect2"><a href="parallel-plans.html#PARALLEL-APPEND">15.3.4. Parallel Append</a></span></dt><dt><span class="sect2"><a href="parallel-plans.html#PARALLEL-PLAN-TIPS">15.3.5. Conseils pour les plans parallélisés</a></span></dt></dl></div><p>
+---
+title: "15.3. Plans parallélisés"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="parallel-query.html">Requêtes parallélisées</a></span> » <span class="breadcrumb-node">Plans parallélisés</span><div class="supported-versions">Supported Versions: <a href="../18/parallel-plans.html">18</a> / <a href="../17/parallel-plans.html">17</a> / <strong>16</strong> / <a href="../15/parallel-plans.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="when-can-parallel-query-be-used.html" title="15.2. Quand la parallélisation des requêtes peut-elle être utilisée ?">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="parallel-query.html" title="Chapitre 15. Requêtes parallélisées">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="parallel-safety.html" title="15.4. Sécurité de la parallélisation">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">15.2. Quand la parallélisation des requêtes peut-elle être utilisée ? </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 15.4. Sécurité de la parallélisation</td></tr></table></div></div>
+
+## 15\.3\. Plans parallélisés { id="PARALLEL-PLANS" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="parallel-plans.html#PARALLEL-SCANS">15.3.1. Parcours parallélisés</a></span></dt><dt><span class="sect2"><a href="parallel-plans.html#PARALLEL-JOINS">15.3.2. Jointures parallélisées</a></span></dt><dt><span class="sect2"><a href="parallel-plans.html#PARALLEL-AGGREGATION">15.3.3. Agrégations parallélisées</a></span></dt><dt><span class="sect2"><a href="parallel-plans.html#PARALLEL-APPEND">15.3.4. Parallel Append</a></span></dt><dt><span class="sect2"><a href="parallel-plans.html#PARALLEL-PLAN-TIPS">15.3.5. Conseils pour les plans parallélisés</a></span></dt></dl></div><p>
    Comme chaque <span class="foreignphrase"><em class="foreignphrase">worker</em></span> exécute la portion
    parallélisée du plan jusqu'à la fin, il n'est pas possible de prendre un
    plan de requête ordinaire et de l'exécuter en utilisant plusieurs
@@ -14,7 +21,11 @@
    générée par exactement un des processus participants. Habituellement, cela
    signifie que le parcours de la table directrice de la requête sera un
    parcours parallélisable (<span class="foreignphrase"><em class="foreignphrase">parallel-aware</em></span>).
-  </p><div class="sect2" id="PARALLEL-SCANS"><div class="titlepage"><div><div><h3 class="title">15.3.1. Parcours parallélisés <a href="#PARALLEL-SCANS" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 15\.3\.1\. Parcours parallélisés { id="PARALLEL-SCANS" }
+
+<div class="pgContent"><p>
     Les types suivants de parcours de table sont actuellement
     parallélisables :
 
@@ -47,7 +58,11 @@
 
     Dans le futur, d'autres types de parcours pourraient supporter la
     parallélisation, comme les parcours d'index autres que B-tree.
-   </p></div><div class="sect2" id="PARALLEL-JOINS"><div class="titlepage"><div><div><h3 class="title">15.3.2. Jointures parallélisées <a href="#PARALLEL-JOINS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 15\.3\.2\. Jointures parallélisées { id="PARALLEL-JOINS" }
+
+<div class="pgContent"><p>
     Tout comme dans les plans non parallélisés, la table conductrice peut être
     jointe à une ou plusieurs autres tables en utilisant une boucle imbriquée,
     une jointure par hachage ou une jointure par tri-fusion. Le côté interne de
@@ -75,7 +90,11 @@
        parallélisée</em></span>, le côté interne est un <span class="emphasis"><em>hachage
        parallèle</em></span> qui divise le travail sur une table de hachage
       partagée entre les processus participants.
-     </p></li></ul></div></div><div class="sect2" id="PARALLEL-AGGREGATION"><div class="titlepage"><div><div><h3 class="title">15.3.3. Agrégations parallélisées <a href="#PARALLEL-AGGREGATION" class="id_link">#</a></h3></div></div></div><p>
+     </p></li></ul></div></div>
+
+### 15\.3\.3\. Agrégations parallélisées { id="PARALLEL-AGGREGATION" }
+
+<div class="pgContent"><p>
     <span class="productname">PostgreSQL</span> procède à l'agrégation parallélisée
     en deux étapes. Tout d'abord, chaque processus de la
     partie parallélisée de la requête réalise une étape d'agrégation,
@@ -115,7 +134,11 @@
     requête contient une clause <code class="literal">GROUPING SETS</code>. Elle ne peut
     être utilisée que si toutes les jointures impliquées dans la requête sont
     dans la partie parallélisée du plan.
-   </p></div><div class="sect2" id="PARALLEL-APPEND"><div class="titlepage"><div><div><h3 class="title">15.3.4. Parallel Append <a href="#PARALLEL-APPEND" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 15\.3\.4\. Parallel Append { id="PARALLEL-APPEND" }
+
+<div class="pgContent"><p>
     Quand <span class="productname">PostgreSQL</span> a besoin de combiner des
     lignes de plusieurs sources dans un seul ensemble de résultats, il
     utilise un nœud <code class="literal">Append</code> ou <code class="literal">MergeAppend</code>.
@@ -156,7 +179,11 @@
    </p><p>
     <a class="xref" href="runtime-config-query.html#GUC-ENABLE-PARALLEL-APPEND">enable_parallel_append</a> peut être utilisé pour
     désactiver cette fonctionnalité.
-   </p></div><div class="sect2" id="PARALLEL-PLAN-TIPS"><div class="titlepage"><div><div><h3 class="title">15.3.5. Conseils pour les plans parallélisés <a href="#PARALLEL-PLAN-TIPS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 15\.3\.5\. Conseils pour les plans parallélisés { id="PARALLEL-PLAN-TIPS" }
+
+<div class="pgContent"><p>
     Si une requête ne produit pas un plan parallélisé comme attendu,
     vous pouvez tenter de réduire <a class="xref" href="runtime-config-query.html#GUC-PARALLEL-SETUP-COST">parallel_setup_cost</a>
     ou <a class="xref" href="runtime-config-query.html#GUC-PARALLEL-TUPLE-COST">parallel_tuple_cost</a>.
@@ -175,4 +202,4 @@
     nœud du plan. Ce peut être utile pour déterminer si le travail
     est correctement distribué entre les nœuds du plan et plus
     généralement pour comprendre les caractéristiques de performance du plan.
-   </p></div></div></div></body></html>
+   </p></div>

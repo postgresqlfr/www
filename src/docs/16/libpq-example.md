@@ -1,6 +1,13 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>34.22. Exemples de programmes</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="libpq-build.html" title="34.21. Construire des applications avec libpq" /><link rel="next" href="largeobjects.html" title="Chapitre 35. Large Objects" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="libpq.html"><span class="application">libpq</span>  --  Bibliothèque C</a></span> » <span class="breadcrumb-node">Exemples de programmes</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="libpq-build.html" title="34.21. Construire des applications avec&#10;   libpq">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="libpq.html" title="Chapitre 34. libpq  --  Bibliothèque C">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="largeobjects.html" title="Chapitre 35. Large Objects">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">34.21. Construire des applications avec
-   <span class="application">libpq</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Chapitre 35. Large Objects</td></tr></table></div><div class="sect1" id="LIBPQ-EXAMPLE"><div class="titlepage"><div><div><h2 class="title" style="clear: both">34.22. Exemples de programmes <a href="#LIBPQ-EXAMPLE" class="id_link">#</a></h2></div></div></div><p>
+---
+title: "34.22. Exemples de programmes"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="client-interfaces.html">Interfaces client</a></span> » <span class="breadcrumb-link"><a href="libpq.html"><span class="application">libpq</span>  --  Bibliothèque C</a></span> » <span class="breadcrumb-node">Exemples de programmes</span><div class="supported-versions">Supported Versions: <a href="../18/libpq-example.html">18</a> / <a href="../17/libpq-example.html">17</a> / <strong>16</strong> / <a href="../15/libpq-example.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="libpq-build.html" title="34.21. Construire des applications avec&#10;   libpq">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="libpq.html" title="Chapitre 34. libpq  --  Bibliothèque C">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="largeobjects.html" title="Chapitre 35. Large Objects">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">34.21. Construire des applications avec
+   <span class="application">libpq</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Chapitre 35. Large Objects</td></tr></table></div></div>
+
+## 34\.22\. Exemples de programmes { id="LIBPQ-EXAMPLE" }
+
+<div class="pgContent"><p>
    Ces exemples (et d'autres) sont disponibles dans le répertoire
    <code class="filename">src/test/examples</code> de la distribution des sources.
   </p><div class="example" id="LIBPQ-EXAMPLE-1"><p class="title"><strong>Exemple 34.1. Premier exemple de programme pour
@@ -545,4 +552,4 @@ main(int argc, char **argv)
 
     return 0;
 }
-</pre></div></div><br class="example-break" /></div></div></body></html>
+</pre></div></div><br class="example-break" /></div>

@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>5. Lignes de conduite pour les rapports de bogues</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="resources.html" title="4. Pour plus d'informations" /><link rel="next" href="tutorial.html" title="Partie I. Tutoriel" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="preface.html">Préface</a></span> » <span class="breadcrumb-node">Lignes de conduite pour les rapports de bogues</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="resources.html" title="4. Pour plus d'informations">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="preface.html" title="Préface">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="tutorial.html" title="Partie I. Tutoriel">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">4. Pour plus d'informations </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Partie I. Tutoriel</td></tr></table></div><div class="sect1" id="BOGUE-REPORTING"><div class="titlepage"><div><div><h2 class="title" style="clear: both">5. Lignes de conduite pour les rapports de bogues <a href="#BOGUE-REPORTING" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="bogue-reporting.html#BUG-REPORTING-IDENTIFYING-BUGS">5.1. Identifier les bogues</a></span></dt><dt><span class="sect2"><a href="bogue-reporting.html#BUG-REPORTING-WHAT-TO-REPORT">5.2. Que rapporter ?</a></span></dt><dt><span class="sect2"><a href="bogue-reporting.html#BUG-REPORTING-WHERE-TO-REPORT-BUGS">5.3. Où rapporter des bogues ?</a></span></dt></dl></div><p>
+---
+title: "5. Lignes de conduite pour les rapports de bogues"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="preface.html">Préface</a></span> » <span class="breadcrumb-node">Lignes de conduite pour les rapports de bogues</span><div class="supported-versions">Supported Versions: <a href="../18/bogue-reporting.html">18</a> / <a href="../17/bogue-reporting.html">17</a> / <strong>16</strong> / <a href="../15/bogue-reporting.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="resources.html" title="4. Pour plus d'informations">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="preface.html" title="Préface">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="tutorial.html" title="Partie I. Tutoriel">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">4. Pour plus d'informations </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Partie I. Tutoriel</td></tr></table></div></div>
+
+## 5\. Lignes de conduite pour les rapports de bogues { id="BOGUE-REPORTING" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="bogue-reporting.html#BUG-REPORTING-IDENTIFYING-BUGS">5.1. Identifier les bogues</a></span></dt><dt><span class="sect2"><a href="bogue-reporting.html#BUG-REPORTING-WHAT-TO-REPORT">5.2. Que rapporter ?</a></span></dt><dt><span class="sect2"><a href="bogue-reporting.html#BUG-REPORTING-WHERE-TO-REPORT-BUGS">5.3. Où rapporter des bogues ?</a></span></dt></dl></div><p>
   Lorsque vous trouvez un bogue dans <span class="productname">PostgreSQL</span>,
   nous voulons en entendre parler. Vos rapports de bogues jouent un rôle
   important pour rendre <span class="productname">PostgreSQL</span> plus fiable, car
@@ -20,7 +27,11 @@
   faite. Ou peut-être est-ce trop difficile et que des choses plus importantes
   nous attendent. Si vous avez besoin d'aide immédiatement, envisagez
   l'obtention d'un contrat de support commercial.
- </p><div class="sect2" id="BUG-REPORTING-IDENTIFYING-BUGS"><div class="titlepage"><div><div><h3 class="title">5.1. Identifier les bogues <a href="#BUG-REPORTING-IDENTIFYING-BUGS" class="id_link">#</a></h3></div></div></div><p>
+ </p></div>
+
+### 5\.1\. Identifier les bogues { id="BUG-REPORTING-IDENTIFYING-BUGS" }
+
+<div class="pgContent"><p>
    Avant de rapporter un bogue, merci de lire et relire la documentation pour
    vérifier que vous pouvez réellement faire ce que vous essayez de faire. Si
    ce n'est pas clair, rapportez-le aussi ; c'est un bogue dans la
@@ -62,7 +73,11 @@
    la FAQ pour voir si votre bogue n'est pas déjà connu. Si vous n'arrivez pas à
    décoder les informations sur la liste des choses à faire, écrivez un rapport.
    Le minimum que nous puissions faire est de rendre cette liste plus claire.
-  </p></div><div class="sect2" id="BUG-REPORTING-WHAT-TO-REPORT"><div class="titlepage"><div><div><h3 class="title">5.2. Que rapporter ? <a href="#BUG-REPORTING-WHAT-TO-REPORT" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 5\.2\. Que rapporter ? { id="BUG-REPORTING-WHAT-TO-REPORT" }
+
+<div class="pgContent"><p>
    Le point le plus important à se rappeler avec les rapports de bogues est de
    donner tous les faits et seulement les faits. Ne spéculez pas sur ce que vous
    pensez qui ne va pas, sur ce qu'<span class="quote">« <span class="quote">il semble faire</span> »</span> ou sur quelle
@@ -215,7 +230,11 @@
    interactive <span class="quote">« <span class="quote"><span class="application">psql</span></span> »</span> sont complètement
    séparés du moteur. Essayez d'être précis sur la provenance du problème :
    client ou serveur.
-  </p></div><div class="sect2" id="BUG-REPORTING-WHERE-TO-REPORT-BUGS"><div class="titlepage"><div><div><h3 class="title">5.3. Où rapporter des bogues ? <a href="#BUG-REPORTING-WHERE-TO-REPORT-BUGS" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 5\.3\. Où rapporter des bogues ? { id="BUG-REPORTING-WHERE-TO-REPORT-BUGS" }
+
+<div class="pgContent"><p>
    En général, envoyez vos rapports de bogue à la liste de discussion des
    rapports de bogue (<code class="email">&lt;<a class="email" href="mailto:pgsql-bogues@lists.postgresql.org">pgsql-bogues@lists.postgresql.org</a>&gt;</code>). Nous vous
    demandons d'utiliser un sujet descriptif pour votre courrier électronique,
@@ -265,4 +284,4 @@
     l'email ne soit délivré. Si vous souhaitez souscrire aux listes, merci de
     visiter <a class="ulink" href="https://lists.postgresql.org/" target="_top">https://lists.postgresql.org/</a> pour les
     instructions.
-   </p></div></div></div></div></body></html>
+   </p></div></div>

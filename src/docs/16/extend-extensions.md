@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>38.17. Empaqueter des objets dans une extension</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="xindex.html" title="38.16. Interfacer des extensions d'index" /><link rel="next" href="extend-pgxs.html" title="38.18. Outils de construction d'extension" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="extend.html">Étendre <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Empaqueter des objets dans une extension</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="xindex.html" title="38.16. Interfacer des extensions d'index">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="extend.html" title="Chapitre 38. Étendre SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="extend-pgxs.html" title="38.18. Outils de construction d'extension">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">38.16. Interfacer des extensions d'index </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 38.18. Outils de construction d'extension</td></tr></table></div><div class="sect1" id="EXTEND-EXTENSIONS"><div class="titlepage"><div><div><h2 class="title" style="clear: both">38.17. Empaqueter des objets dans une extension <a href="#EXTEND-EXTENSIONS" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="extend-extensions.html#EXTEND-EXTENSIONS-FILES">38.17.1. Fichiers des extensions</a></span></dt><dt><span class="sect2"><a href="extend-extensions.html#EXTEND-EXTENSIONS-RELOCATION">38.17.2. Possibilités concernant le déplacement des extensions</a></span></dt><dt><span class="sect2"><a href="extend-extensions.html#EXTEND-EXTENSIONS-CONFIG-TABLES">38.17.3. Tables de configuration des extensions</a></span></dt><dt><span class="sect2"><a href="extend-extensions.html#EXTEND-EXTENSIONS-UPDATES">38.17.4. Mise à jour d'extension</a></span></dt><dt><span class="sect2"><a href="extend-extensions.html#EXTEND-EXTENSIONS-UPDATE-SCRIPTS">38.17.5. Installer des extensions en utilisant des scripts de mise à jour</a></span></dt><dt><span class="sect2"><a href="extend-extensions.html#EXTEND-EXTENSIONS-SECURITY">38.17.6. Considérations de sécurité pour les extensions</a></span></dt><dt><span class="sect2"><a href="extend-extensions.html#EXTEND-EXTENSIONS-EXAMPLE">38.17.7. Exemples d'extensions</a></span></dt></dl></div><a id="id-1.8.3.20.2" class="indexterm"></a><p>
+---
+title: "38.17. Empaqueter des objets dans une extension"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="extend.html">Étendre <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Empaqueter des objets dans une extension</span><div class="supported-versions">Supported Versions: <a href="../18/extend-extensions.html">18</a> / <a href="../17/extend-extensions.html">17</a> / <strong>16</strong> / <a href="../15/extend-extensions.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="xindex.html" title="38.16. Interfacer des extensions d'index">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="extend.html" title="Chapitre 38. Étendre SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="extend-pgxs.html" title="38.18. Outils de construction d'extension">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">38.16. Interfacer des extensions d'index </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 38.18. Outils de construction d'extension</td></tr></table></div></div>
+
+## 38\.17\. Empaqueter des objets dans une extension { id="EXTEND-EXTENSIONS" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="extend-extensions.html#EXTEND-EXTENSIONS-FILES">38.17.1. Fichiers des extensions</a></span></dt><dt><span class="sect2"><a href="extend-extensions.html#EXTEND-EXTENSIONS-RELOCATION">38.17.2. Possibilités concernant le déplacement des extensions</a></span></dt><dt><span class="sect2"><a href="extend-extensions.html#EXTEND-EXTENSIONS-CONFIG-TABLES">38.17.3. Tables de configuration des extensions</a></span></dt><dt><span class="sect2"><a href="extend-extensions.html#EXTEND-EXTENSIONS-UPDATES">38.17.4. Mise à jour d'extension</a></span></dt><dt><span class="sect2"><a href="extend-extensions.html#EXTEND-EXTENSIONS-UPDATE-SCRIPTS">38.17.5. Installer des extensions en utilisant des scripts de mise à jour</a></span></dt><dt><span class="sect2"><a href="extend-extensions.html#EXTEND-EXTENSIONS-SECURITY">38.17.6. Considérations de sécurité pour les extensions</a></span></dt><dt><span class="sect2"><a href="extend-extensions.html#EXTEND-EXTENSIONS-EXAMPLE">38.17.7. Exemples d'extensions</a></span></dt></dl></div><a id="id-1.8.3.20.2" class="indexterm"></a><p>
    Une extension à <span class="productname">PostgreSQL</span> utile contient généralement
    plusieurs objets SQL. Par exemple, un nouveau type de données va nécessiter de
    nouvelles fonctions, de nouveaux opérateurs et probablement de nouvelles méthodes
@@ -90,7 +97,11 @@
    objet temporaire le serait également.  C'est une exception à la règle que
    les objets membres d'une extension ne peuvent pas être supprimés sans
    supprimer l'intégralité de l'extension.
-  </p><div class="sect2" id="EXTEND-EXTENSIONS-FILES"><div class="titlepage"><div><div><h3 class="title">38.17.1. Fichiers des extensions <a href="#EXTEND-EXTENSIONS-FILES" class="id_link">#</a></h3></div></div></div><a id="id-1.8.3.20.11.2" class="indexterm"></a><p>
+  </p></div>
+
+### 38\.17\.1\. Fichiers des extensions { id="EXTEND-EXTENSIONS-FILES" }
+
+<div class="pgContent"><a id="id-1.8.3.20.11.2" class="indexterm"></a><p>
     La commande <code class="command">CREATE EXTENSION</code> repose sur un fichier de contrôle
     associé à chaque extension. Ce fichier doit avoir le même nom que l'extension suivi du suffixe
     <code class="literal">.control</code>, et doit être placé dans le sous-répertoire <code class="literal">SHAREDIR/extension</code>
@@ -236,7 +247,11 @@
     recommandé de ne pas utiliser le paramètre <code class="varname">comment</code> du
     fichier de contrôle pour définir ce commentaire, mais plutôt la commande
     <code class="command">COMMENT ON EXTENSION</code> dans un fichier de script.
-   </p></div><div class="sect2" id="EXTEND-EXTENSIONS-RELOCATION"><div class="titlepage"><div><div><h3 class="title">38.17.2. Possibilités concernant le déplacement des extensions <a href="#EXTEND-EXTENSIONS-RELOCATION" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 38\.17\.2\. Possibilités concernant le déplacement des extensions { id="EXTEND-EXTENSIONS-RELOCATION" }
+
+<div class="pgContent"><p>
     Les utilisateurs souhaitent souvent charger les objets d'une extension
     dans un schéma différent de celui imposé par l'auteur. Trois niveaux
     de déplacement sont supportés :
@@ -329,7 +344,11 @@ SET LOCAL search_path TO @extschema@, pg_temp;
     extension est très embarquée, vous devez empêcher l'autre extension
     d'être changée de schéma après que la votre ne soit installée, en ajoutant
     le nom de l'autre extension dans votre liste <code class="literal">no_relocate</code>.
-   </p></div><div class="sect2" id="EXTEND-EXTENSIONS-CONFIG-TABLES"><div class="titlepage"><div><div><h3 class="title">38.17.3. Tables de configuration des extensions <a href="#EXTEND-EXTENSIONS-CONFIG-TABLES" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 38\.17\.3\. Tables de configuration des extensions { id="EXTEND-EXTENSIONS-CONFIG-TABLES" }
+
+<div class="pgContent"><p>
     Certaines extensions incluent des tables de configuration, contenant
     des données qui peuvent être ajoutées ou changées par l'utilisateur
     après l'installation de l'extension. Normalement, si la table fait
@@ -400,7 +419,11 @@ SELECT pg_catalog.pg_extension_config_dump('my_config', 'WHERE NOT standard_entr
     Les séquences associées avec des colonnes de type <code class="type">serial</code> ou
     <code class="type">bigserial</code> doivent être directement marquées pour sauvegarder
     leur état. Marquer la relation parent n'est pas suffisant pour ça.
-   </p></div><div class="sect2" id="EXTEND-EXTENSIONS-UPDATES"><div class="titlepage"><div><div><h3 class="title">38.17.4. Mise à jour d'extension <a href="#EXTEND-EXTENSIONS-UPDATES" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 38\.17\.4\. Mise à jour d'extension { id="EXTEND-EXTENSIONS-UPDATES" }
+
+<div class="pgContent"><p>
     Un des avantages du mécanisme d'extension est de proposer un moyen
     simple de gérer la mise à jour des commandes SQL qui définissent les objets
     de l'extension. Cela est rendu possible par l'association d'un nom ou d'un numéro
@@ -461,7 +484,11 @@ SELECT * FROM pg_extension_update_paths('<em class="replaceable"><code>extension
     <code class="literal">NULL</code> si aucun chemin valable n'est disponible. Le chemin est affiché sous une forme textuelle
     avec des séparateurs <code class="literal">--</code>. Vous pouvez utiliser <code class="literal">regexp_split_to_array(path,'--')</code>
     si vous préférez le format tableau.
-   </p></div><div class="sect2" id="EXTEND-EXTENSIONS-UPDATE-SCRIPTS"><div class="titlepage"><div><div><h3 class="title">38.17.5. Installer des extensions en utilisant des scripts de mise à jour <a href="#EXTEND-EXTENSIONS-UPDATE-SCRIPTS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 38\.17\.5\. Installer des extensions en utilisant des scripts de mise à jour { id="EXTEND-EXTENSIONS-UPDATE-SCRIPTS" }
+
+<div class="pgContent"><p>
     Une extension qui a existé un certain temps existera probabement dans
     plusieurs version, pour lesquelles l'auteur devra écrire des scripts de
     mise à jour.  Par exemple, si vous avez sorti une extension
@@ -500,7 +527,11 @@ SELECT * FROM pg_extension_update_paths('<em class="replaceable"><code>extension
     contrôle de <code class="literal">foo</code> ne le spécifie pas, la dépendance sur
     l'extension <code class="literal">bar</code> sera supprimée lors de la mise à jour de
     <code class="literal">1.0</code> vers une autre version.
-   </p></div><div class="sect2" id="EXTEND-EXTENSIONS-SECURITY"><div class="titlepage"><div><div><h3 class="title">38.17.6. Considérations de sécurité pour les extensions <a href="#EXTEND-EXTENSIONS-SECURITY" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 38\.17\.6\. Considérations de sécurité pour les extensions { id="EXTEND-EXTENSIONS-SECURITY" }
+
+<div class="pgContent"><p>
     Les extensions largement distribuées devraient assumer peu sur la base
     qu'elles occupent. De ce fait, il est adéquat d'écrire des fonctions
     fournies par une extension dans un style sécurisé qui ne peut pas être
@@ -517,7 +548,11 @@ SELECT * FROM pg_extension_update_paths('<em class="replaceable"><code>extension
     Des conseils sur l'écriture de fonctions sécurisées sont donnés dans <a class="xref" href="extend-extensions.html#EXTEND-EXTENSIONS-SECURITY-FUNCS" title="38.17.6.1. Considérations de sécurité pour les fonctions d'extensions">Section 38.17.6.1</a> ci-dessous, et d'autres
     conseils, sur l'écriture de scripts d'installation sécurisés, sont donnés
     dans <a class="xref" href="extend-extensions.html#EXTEND-EXTENSIONS-SECURITY-SCRIPTS" title="38.17.6.2. Considérations de sécurité pour les scripts d'extension">Section 38.17.6.2</a>.
-   </p><div class="sect3" id="EXTEND-EXTENSIONS-SECURITY-FUNCS"><div class="titlepage"><div><div><h4 class="title">38.17.6.1. Considérations de sécurité pour les fonctions d'extensions <a href="#EXTEND-EXTENSIONS-SECURITY-FUNCS" class="id_link">#</a></h4></div></div></div><p>
+   </p></div>
+
+#### 38\.17\.6\.1\. Considérations de sécurité pour les fonctions d'extensions { id="EXTEND-EXTENSIONS-SECURITY-FUNCS" }
+
+<div class="pgContent"><p>
      Les fonctions en langage SQL et PL fournies par les extensions peuvent
      être l'objet d'attaques basées sur le search_path quand elles sont
      exécutées car l'analyse de ces fonctions survient lors de leur exécution
@@ -552,7 +587,11 @@ SELECT * FROM pg_extension_update_paths('<em class="replaceable"><code>extension
      les types de données de la fonction et les paramètres de l'opérateur
      correspondent exactement aux types d'argument déclarés, en utilisant des
      conversions explicites si nécessaire.
-    </p></div><div class="sect3" id="EXTEND-EXTENSIONS-SECURITY-SCRIPTS"><div class="titlepage"><div><div><h4 class="title">38.17.6.2. Considérations de sécurité pour les scripts d'extension <a href="#EXTEND-EXTENSIONS-SECURITY-SCRIPTS" class="id_link">#</a></h4></div></div></div><p>
+    </p></div>
+
+#### 38\.17\.6\.2\. Considérations de sécurité pour les scripts d'extension { id="EXTEND-EXTENSIONS-SECURITY-SCRIPTS" }
+
+<div class="pgContent"><p>
      Un script d'installation ou de mise à jour d'extension devrait être écrit
      pour se garder contre les attaques se basant sur le schéma, survenant
      lors de l'exécution du script. Si la référence d'un objet dans le script
@@ -588,7 +627,11 @@ SELECT * FROM pg_extension_update_paths('<em class="replaceable"><code>extension
      objet hostile ne peut pas être placé avant l'extension référencée dans le
      <code class="varname">search_path</code> d'installation. Néanmoins, aucun mécanisme
      n'existe actuellement pour forcer cela.
-    </p></div></div><div class="sect2" id="EXTEND-EXTENSIONS-EXAMPLE"><div class="titlepage"><div><div><h3 class="title">38.17.7. Exemples d'extensions <a href="#EXTEND-EXTENSIONS-EXAMPLE" class="id_link">#</a></h3></div></div></div><p>
+    </p></div>
+
+### 38\.17\.7\. Exemples d'extensions { id="EXTEND-EXTENSIONS-EXAMPLE" }
+
+<div class="pgContent"><p>
     Ci-après, un exemple complet d'une extension écrite uniquement en <acronym class="acronym">SQL</acronym>,
     un type composite de deux éléments qui peut stocker n'importe quelle valeur dans chaque
     emplacement, qui sont nommés <span class="quote">« <span class="quote">k</span> »</span> et <span class="quote">« <span class="quote">v</span> »</span>. Les valeurs non textuelles
@@ -648,4 +691,4 @@ include $(PGXS)
    </p><p>
     Une fois les fichiers installés, utilisez la commande <code class="command">CREATE
     EXTENSION</code> pour charger les objets dans une base de donnée.
-   </p></div></div></div></body></html>
+   </p></div>

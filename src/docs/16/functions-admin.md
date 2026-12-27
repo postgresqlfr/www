@@ -1,8 +1,19 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>9.27. Fonctions d'administration système</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="functions-info.html" title="9.26. Fonctions et opérateurs d'information sur le système" /><link rel="next" href="functions-trigger.html" title="9.28. Fonctions trigger" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="functions.html">Fonctions et opérateurs</a></span> » <span class="breadcrumb-node">Fonctions d'administration système</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="functions-info.html" title="9.26. Fonctions et opérateurs d'information sur le système">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="functions.html" title="Chapitre 9. Fonctions et opérateurs">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="functions-trigger.html" title="9.28. Fonctions trigger">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">9.26. Fonctions et opérateurs d'information sur le système </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 9.28. Fonctions trigger</td></tr></table></div><div class="sect1" id="FUNCTIONS-ADMIN"><div class="titlepage"><div><div><h2 class="title" style="clear: both">9.27. Fonctions d'administration système <a href="#FUNCTIONS-ADMIN" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="functions-admin.html#FUNCTIONS-ADMIN-SET">9.27.1. Fonctions de configuration</a></span></dt><dt><span class="sect2"><a href="functions-admin.html#FUNCTIONS-ADMIN-SIGNAL">9.27.2. Fonctions d'envoi de signaux</a></span></dt><dt><span class="sect2"><a href="functions-admin.html#FUNCTIONS-ADMIN-BACKUP">9.27.3. Fonctions de contrôle de la sauvegarde</a></span></dt><dt><span class="sect2"><a href="functions-admin.html#FUNCTIONS-RECOVERY-CONTROL">9.27.4. Fonctions de contrôle de la restauration</a></span></dt><dt><span class="sect2"><a href="functions-admin.html#FUNCTIONS-SNAPSHOT-SYNCHRONIZATION">9.27.5. Fonctions de synchronisation d'image</a></span></dt><dt><span class="sect2"><a href="functions-admin.html#FUNCTIONS-REPLICATION">9.27.6. Fonctions de gestion de la réplication</a></span></dt><dt><span class="sect2"><a href="functions-admin.html#FUNCTIONS-ADMIN-DBOBJECT">9.27.7. Fonctions de gestion des objets de la base</a></span></dt><dt><span class="sect2"><a href="functions-admin.html#FUNCTIONS-ADMIN-INDEX">9.27.8. Fonctions de maintenance des index</a></span></dt><dt><span class="sect2"><a href="functions-admin.html#FUNCTIONS-ADMIN-GENFILE">9.27.9. Fonctions génériques d'accès aux fichiers</a></span></dt><dt><span class="sect2"><a href="functions-admin.html#FUNCTIONS-ADVISORY-LOCKS">9.27.10. Fonctions sur les verrous consultatifs</a></span></dt></dl></div><p>
+---
+title: "9.27. Fonctions d'administration système"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="functions.html">Fonctions et opérateurs</a></span> » <span class="breadcrumb-node">Fonctions d'administration système</span><div class="supported-versions">Supported Versions: <a href="../18/functions-admin.html">18</a> / <a href="../17/functions-admin.html">17</a> / <strong>16</strong> / <a href="../15/functions-admin.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="functions-info.html" title="9.26. Fonctions et opérateurs d'information sur le système">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="functions.html" title="Chapitre 9. Fonctions et opérateurs">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="functions-trigger.html" title="9.28. Fonctions trigger">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">9.26. Fonctions et opérateurs d'information sur le système </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 9.28. Fonctions trigger</td></tr></table></div></div>
+
+## 9\.27\. Fonctions d'administration système { id="FUNCTIONS-ADMIN" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="functions-admin.html#FUNCTIONS-ADMIN-SET">9.27.1. Fonctions de configuration</a></span></dt><dt><span class="sect2"><a href="functions-admin.html#FUNCTIONS-ADMIN-SIGNAL">9.27.2. Fonctions d'envoi de signaux</a></span></dt><dt><span class="sect2"><a href="functions-admin.html#FUNCTIONS-ADMIN-BACKUP">9.27.3. Fonctions de contrôle de la sauvegarde</a></span></dt><dt><span class="sect2"><a href="functions-admin.html#FUNCTIONS-RECOVERY-CONTROL">9.27.4. Fonctions de contrôle de la restauration</a></span></dt><dt><span class="sect2"><a href="functions-admin.html#FUNCTIONS-SNAPSHOT-SYNCHRONIZATION">9.27.5. Fonctions de synchronisation d'image</a></span></dt><dt><span class="sect2"><a href="functions-admin.html#FUNCTIONS-REPLICATION">9.27.6. Fonctions de gestion de la réplication</a></span></dt><dt><span class="sect2"><a href="functions-admin.html#FUNCTIONS-ADMIN-DBOBJECT">9.27.7. Fonctions de gestion des objets de la base</a></span></dt><dt><span class="sect2"><a href="functions-admin.html#FUNCTIONS-ADMIN-INDEX">9.27.8. Fonctions de maintenance des index</a></span></dt><dt><span class="sect2"><a href="functions-admin.html#FUNCTIONS-ADMIN-GENFILE">9.27.9. Fonctions génériques d'accès aux fichiers</a></span></dt><dt><span class="sect2"><a href="functions-admin.html#FUNCTIONS-ADVISORY-LOCKS">9.27.10. Fonctions sur les verrous consultatifs</a></span></dt></dl></div><p>
 Les fonctions décrites dans cette section sont utilisées pour contrôler
 et superviser une installation <span class="productname">PostgreSQL</span>.
-</p><div class="sect2" id="FUNCTIONS-ADMIN-SET"><div class="titlepage"><div><div><h3 class="title">9.27.1. Fonctions de configuration <a href="#FUNCTIONS-ADMIN-SET" class="id_link">#</a></h3></div></div></div><a id="id-1.5.8.33.3.2" class="indexterm"></a><a id="id-1.5.8.33.3.3" class="indexterm"></a><a id="id-1.5.8.33.3.4" class="indexterm"></a><p>
+</p></div>
+
+### 9\.27\.1\. Fonctions de configuration { id="FUNCTIONS-ADMIN-SET" }
+
+<div class="pgContent"><a id="id-1.5.8.33.3.2" class="indexterm"></a><a id="id-1.5.8.33.3.3" class="indexterm"></a><a id="id-1.5.8.33.3.4" class="indexterm"></a><p>
  <a class="xref" href="functions-admin.html#FUNCTIONS-ADMIN-SET-TABLE" title="Tableau 9.89. Fonctions de configuration">Tableau 9.89</a> liste les fonctions
  disponibles pour requêter et modifier les paramètres de
  configuration.
@@ -50,7 +61,11 @@ et superviser une installation <span class="productname">PostgreSQL</span>.
      <p>
       <code class="literal">set_config('log_statement_stats', 'off', false)</code>
       → <code class="returnvalue">off</code>
-     </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="FUNCTIONS-ADMIN-SIGNAL"><div class="titlepage"><div><div><h3 class="title">9.27.2. Fonctions d'envoi de signaux <a href="#FUNCTIONS-ADMIN-SIGNAL" class="id_link">#</a></h3></div></div></div><a id="id-1.5.8.33.4.2" class="indexterm"></a><p>
+     </p></td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### 9\.27\.2\. Fonctions d'envoi de signaux { id="FUNCTIONS-ADMIN-SIGNAL" }
+
+<div class="pgContent"><a id="id-1.5.8.33.4.2" class="indexterm"></a><p>
  Les fonctions listées dans <a class="xref" href="functions-admin.html#FUNCTIONS-ADMIN-SIGNAL-TABLE" title="Tableau 9.90. Fonctions d'envoi de signaux">Tableau 9.90</a>
  envoient des signaux de contrôle aux autres processus serveur.
  L'utilisation de ces fonctions est restreinte aux superutilisateurs par
@@ -181,7 +196,11 @@ LOG:  Grand total: 1651920 bytes in 201 blocks; 622360 free (88 chunks); 1029560
     contextes fils sont tracés, le reste des contextes étant résumé.
     Notez que des appels fréquents à cette fonction peut produire une surchage significative,
     parce qu'elle génère un grand nombre de messages dans les traces.
-   </p></div><div class="sect2" id="FUNCTIONS-ADMIN-BACKUP"><div class="titlepage"><div><div><h3 class="title">9.27.3. Fonctions de contrôle de la sauvegarde <a href="#FUNCTIONS-ADMIN-BACKUP" class="id_link">#</a></h3></div></div></div><a id="id-1.5.8.33.5.2" class="indexterm"></a><p>
+   </p></div>
+
+### 9\.27\.3\. Fonctions de contrôle de la sauvegarde { id="FUNCTIONS-ADMIN-BACKUP" }
+
+<div class="pgContent"><a id="id-1.5.8.33.5.2" class="indexterm"></a><p>
  Les fonctions listées dans <a class="xref" href="functions-admin.html#FUNCTIONS-ADMIN-BACKUP-TABLE" title="Tableau 9.91. Fonctions de contrôle de la sauvegarde">Tableau 9.91</a>
  aident à la réalisation de sauvegardes en ligne. Ces fonctions ne peuvent
  pas être exécutées lors de la restauration (sauf pour
@@ -429,7 +448,11 @@ postgres=# SELECT '0/0'::pg_lsn + pd.segment_number * ps.setting::int + :offset 
  C001/AB000100
 (1 row)
 </pre><p>
-   </p></div><div class="sect2" id="FUNCTIONS-RECOVERY-CONTROL"><div class="titlepage"><div><div><h3 class="title">9.27.4. Fonctions de contrôle de la restauration <a href="#FUNCTIONS-RECOVERY-CONTROL" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 9\.27\.4\. Fonctions de contrôle de la restauration { id="FUNCTIONS-RECOVERY-CONTROL" }
+
+<div class="pgContent"><p>
  Les fonctions listées dans <a class="xref" href="functions-admin.html#FUNCTIONS-RECOVERY-INFO-TABLE" title="Tableau 9.92. Fonctions d'information sur la restauration">Tableau 9.92</a>
  fournissent des informations sur le statut actuel d'un serveur secondaire.
  Ces fonctions peuvent être exécutées pendant une restauration et pendant
@@ -596,7 +619,11 @@ postgres=# SELECT '0/0'::pg_lsn + pd.segment_number * ps.setting::int + :offset 
  ce qui finira par remplir l'espace disque disponible, suivant la durée de
  la pause, le taux de génération des journaux de transactions et l'espace
  disque disponible.
-</p></div><div class="sect2" id="FUNCTIONS-SNAPSHOT-SYNCHRONIZATION"><div class="titlepage"><div><div><h3 class="title">9.27.5. Fonctions de synchronisation d'image <a href="#FUNCTIONS-SNAPSHOT-SYNCHRONIZATION" class="id_link">#</a></h3></div></div></div><p>
+</p></div>
+
+### 9\.27\.5\. Fonctions de synchronisation d'image { id="FUNCTIONS-SNAPSHOT-SYNCHRONIZATION" }
+
+<div class="pgContent"><p>
  <span class="productname">PostgreSQL</span> permet aux sessions des bases de
  données de synchroniser leur image de base. Une image de base (ou
  <em class="firstterm">snapshot</em>) détermine les données visibles pour la
@@ -657,7 +684,11 @@ postgres=# SELECT '0/0'::pg_lsn + pd.segment_number * ps.setting::int + :offset 
      sans attendre que le bgwriter ou le checkpointer le fassent. C'est utile
      pour le décodage logique sur un standby, car la création d'un slot logique
      doit attendre qu'un tel enregistrement soit rejoué sur le secondaire.
-    </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="FUNCTIONS-REPLICATION"><div class="titlepage"><div><div><h3 class="title">9.27.6. Fonctions de gestion de la réplication <a href="#FUNCTIONS-REPLICATION" class="id_link">#</a></h3></div></div></div><p>
+    </p></td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### 9\.27\.6\. Fonctions de gestion de la réplication { id="FUNCTIONS-REPLICATION" }
+
+<div class="pgContent"><p>
  Les fonctions listées dans <a class="xref" href="functions-admin.html#FUNCTIONS-REPLICATION-TABLE" title="Tableau 9.95. Fonctions de gestion de la réplication">Tableau 9.95</a>
  sont pour le contrôle et l'interaction avec les fonctionnalités de
  réplication. Voir <a class="xref" href="warm-standby.html#STREAMING-REPLICATION" title="27.2.5. Réplication en flux">Section 27.2.5</a>, <a class="xref" href="warm-standby.html#STREAMING-REPLICATION-SLOTS" title="27.2.6. Slots de réplication">Section 27.2.6</a> et <a class="xref" href="replication-origins.html" title="Chapitre 50. Tracer la progression de la réplication">Chapitre 50</a> pour des informations sur les
@@ -964,7 +995,11 @@ postgres=# SELECT '0/0'::pg_lsn + pd.segment_number * ps.setting::int + :offset 
       logique pour reconnaître facilement les messages qui les intéressent.
       Le paramètre <em class="parameter"><code>content</code></em> est le contenu du message,
       donné soit au format texte soit au format binaire.
-     </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="FUNCTIONS-ADMIN-DBOBJECT"><div class="titlepage"><div><div><h3 class="title">9.27.7. Fonctions de gestion des objets de la base <a href="#FUNCTIONS-ADMIN-DBOBJECT" class="id_link">#</a></h3></div></div></div><p>
+     </p></td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### 9\.27\.7\. Fonctions de gestion des objets de la base { id="FUNCTIONS-ADMIN-DBOBJECT" }
+
+<div class="pgContent"><p>
  Les fonctions listées dans <a class="xref" href="functions-admin.html#FUNCTIONS-ADMIN-DBSIZE" title="Tableau 9.96. Fonctions de taille des objets">Tableau 9.96</a>
  calculent l'utilisation de l'espace disque des objets de la base, ou
  assistent dans la présentation ou la compréhension de ces résultats.
@@ -1268,7 +1303,11 @@ postgres=# SELECT '0/0'::pg_lsn + pd.segment_number * ps.setting::int + :offset 
 SELECT pg_size_pretty(sum(pg_relation_size(relid))) AS total_size
   FROM pg_partition_tree('measurement');
  </pre><p>
-</p></div><div class="sect2" id="FUNCTIONS-ADMIN-INDEX"><div class="titlepage"><div><div><h3 class="title">9.27.8. Fonctions de maintenance des index <a href="#FUNCTIONS-ADMIN-INDEX" class="id_link">#</a></h3></div></div></div><p>
+</p></div>
+
+### 9\.27\.8\. Fonctions de maintenance des index { id="FUNCTIONS-ADMIN-INDEX" }
+
+<div class="pgContent"><p>
  <a class="xref" href="functions-admin.html#FUNCTIONS-ADMIN-INDEX-TABLE" title="Tableau 9.100. Fonctions de maintenance des index">Tableau 9.100</a> liste les fonctions
  disponibles pour les tâches de maintenance d'index. (Notez que ces tâches
  de maintenance sont normalement réalisés par l'autovacuum ;
@@ -1326,7 +1365,11 @@ SELECT pg_size_pretty(sum(pg_relation_size(relid))) AS total_size
       pas de liste d'attente. Voir <a class="xref" href="gin-implementation.html#GIN-FAST-UPDATE" title="70.4.1. Technique GIN de mise à jour rapide">Section 70.4.1</a> et
       <a class="xref" href="gin-tips.html" title="70.5. Conseils et astuces sur GIN">Section 70.5</a> pour les détails sur la liste d'attente et
       l'option <code class="literal">fastupdate</code>.
-     </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="FUNCTIONS-ADMIN-GENFILE"><div class="titlepage"><div><div><h3 class="title">9.27.9. Fonctions génériques d'accès aux fichiers <a href="#FUNCTIONS-ADMIN-GENFILE" class="id_link">#</a></h3></div></div></div><p>
+     </p></td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### 9\.27\.9\. Fonctions génériques d'accès aux fichiers { id="FUNCTIONS-ADMIN-GENFILE" }
+
+<div class="pgContent"><p>
  Les fonctions listées dans <a class="xref" href="functions-admin.html#FUNCTIONS-ADMIN-GENFILE-TABLE" title="Tableau 9.101. Fonctions génériques d'accès aux fichiers">Tableau 9.101</a>
  fournissent des accès natifs aux fichiers du serveur gérant le serveur.
  Seuls les fichiers à l'intérieur du répertoire d'instance de la base et
@@ -1592,7 +1635,11 @@ SELECT convert_from(pg_read_binary_file('file_in_utf8.txt'), 'UTF8');
       Cette fonction est restreinte par défaut aux superutilisateurs, mais
       d'autres utilisateurs peuvent se voir donner le droit EXECUTE pour
       cette fonction.
-     </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="FUNCTIONS-ADVISORY-LOCKS"><div class="titlepage"><div><div><h3 class="title">9.27.10. Fonctions sur les verrous consultatifs <a href="#FUNCTIONS-ADVISORY-LOCKS" class="id_link">#</a></h3></div></div></div><p>
+     </p></td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### 9\.27\.10\. Fonctions sur les verrous consultatifs { id="FUNCTIONS-ADVISORY-LOCKS" }
+
+<div class="pgContent"><p>
  Les fonctions listées dans <a class="xref" href="functions-admin.html#FUNCTIONS-ADVISORY-LOCKS-TABLE" title="Tableau 9.102. Fonctions pour les verrous informatifs">Tableau 9.102</a> gèrent les verrous
  consultatifs. Pour les détails sur une utilisation correcte de ces
  fonctions, voir <a class="xref" href="explicit-locking.html#ADVISORY-LOCKS" title="13.3.5. Verrous informatifs">Section 13.3.5</a>.
@@ -1761,4 +1808,4 @@ SELECT convert_from(pg_read_binary_file('file_in_utf8.txt'), 'UTF8');
       Cela va soit obtenir immédiatement le verrou et renvoyer
       <code class="literal">true</code>, soit renvoyer <code class="literal">false</code> sans
       attendre si le verrou ne peut pas être acquis immédiatement.
-     </p></td></tr></tbody></table></div></div><br class="table-break" /></div></div></div></body></html>
+     </p></td></tr></tbody></table></div></div><br class="table-break" /></div>

@@ -1,6 +1,17 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>reindexdb</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="app-psql.html" title="psql" /><link rel="next" href="app-vacuumdb.html" title="vacuumdb" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="reference-client.html">Applications client de PostgreSQL</a></span> » <span class="breadcrumb-node"><span class="application">reindexdb</span></span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="app-psql.html" title="psql">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="reference-client.html" title="Applications client de PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="app-vacuumdb.html" title="vacuumdb">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top"><span class="application">psql</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> <span class="application">vacuumdb</span></td></tr></table></div><div class="refentry" id="APP-REINDEXDB"><div class="titlepage"></div><a id="id-1.9.4.21.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle" id="APP-REINDEXDB-TITLE"><span class="application">reindexdb</span></span></h2><p>reindexdb — réindexe une base de données
-   <span class="productname">PostgreSQL</span></p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><div class="cmdsynopsis"><p id="id-1.9.4.21.4.1"><code class="command">reindexdb</code> [<em class="replaceable"><code>option-connexion</code></em>...] [<em class="replaceable"><code>option</code></em>...]  
+---
+title: "reindexdb"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="reference-client.html">Applications client de PostgreSQL</a></span> » <span class="breadcrumb-node"><span class="application">reindexdb</span></span><div class="supported-versions">Supported Versions: <a href="../18/app-reindexdb.html">18</a> / <a href="../17/app-reindexdb.html">17</a> / <strong>16</strong> / <a href="../15/app-reindexdb.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="app-psql.html" title="psql">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="reference-client.html" title="Applications client de PostgreSQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="app-vacuumdb.html" title="vacuumdb">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top"><span class="application">psql</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> <span class="application">vacuumdb</span></td></tr></table></div><a id="APP-REINDEXDB"></a><div class="titlepage"></div><a id="id-1.9.4.21.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle" id="APP-REINDEXDB-TITLE"><span class="application">reindexdb</span></span>
+
+<div class="pgContent"><p>reindexdb — réindexe une base de données
+   <span class="productname">PostgreSQL</span></p></div>
+
+## Synopsis
+
+<div class="pgContent"><div class="cmdsynopsis"><p id="id-1.9.4.21.4.1"><code class="command">reindexdb</code> [<em class="replaceable"><code>option-connexion</code></em>...] [<em class="replaceable"><code>option</code></em>...]  
     [
        <code class="option">-S</code>  |   <code class="option">--schema</code>  
      <em class="replaceable"><code>schéma</code></em>
@@ -15,7 +26,11 @@
        <code class="option">-i</code>  |   <code class="option">--index</code>  
      <em class="replaceable"><code>index</code></em>
     ]
-   ...  [<em class="replaceable"><code>nombase</code></em>]</p></div><div class="cmdsynopsis"><p id="id-1.9.4.21.4.2"><code class="command">reindexdb</code> [<em class="replaceable"><code>option-connexion</code></em>...] [<em class="replaceable"><code>option</code></em>...]   <code class="option">-a</code>  |   <code class="option">--all</code>  </p></div><div class="cmdsynopsis"><p id="id-1.9.4.21.4.3"><code class="command">reindexdb</code> [<em class="replaceable"><code>option-connexion</code></em>...] [<em class="replaceable"><code>option</code></em>...]   <code class="option">-s</code>  |   <code class="option">--system</code>   [<em class="replaceable"><code>nombase</code></em>]</p></div></div><div class="refsect1" id="id-1.9.4.21.5"><h2>Description</h2><p>
+   ...  [<em class="replaceable"><code>nombase</code></em>]</p></div><div class="cmdsynopsis"><p id="id-1.9.4.21.4.2"><code class="command">reindexdb</code> [<em class="replaceable"><code>option-connexion</code></em>...] [<em class="replaceable"><code>option</code></em>...]   <code class="option">-a</code>  |   <code class="option">--all</code>  </p></div><div class="cmdsynopsis"><p id="id-1.9.4.21.4.3"><code class="command">reindexdb</code> [<em class="replaceable"><code>option-connexion</code></em>...] [<em class="replaceable"><code>option</code></em>...]   <code class="option">-s</code>  |   <code class="option">--system</code>   [<em class="replaceable"><code>nombase</code></em>]</p></div></div>
+
+## Description { id="id-1.9.4.21.5" }
+
+<div class="pgContent"><p>
    <span class="application">reindexdb</span> permet de reconstruire les index
    d'une base de données <span class="productname">PostgreSQL</span>.
   </p><p>
@@ -23,7 +38,11 @@
    <a class="link" href="sql-reindex.html" title="REINDEX"><code class="command">REINDEX</code></a>. Il n'y a pas
    de différence entre la réindexation des bases de données par cette méthode
    et par celles utilisant d'autres méthodes d'accès au serveur.
-  </p></div><div class="refsect1" id="id-1.9.4.21.6"><h2>Options</h2><p>
+  </p></div>
+
+## Options { id="id-1.9.4.21.6" }
+
+<div class="pgContent"><p>
    <span class="application">reindexdb</span> accepte les arguments suivants en ligne
    de commande :
 
@@ -125,7 +144,11 @@
        les paramètres de la chaîne de connexion autres que le nom de la base
        lui-même seront réutilisés lors de la connexion aux autres bases.
       </p></dd></dl></div><p>
-  </p></div><div class="refsect1" id="id-1.9.4.21.7"><h2>Environnement</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="envar">PGDATABASE</code><br /></span><span class="term"><code class="envar">PGHOST</code><br /></span><span class="term"><code class="envar">PGPORT</code><br /></span><span class="term"><code class="envar">PGUSER</code></span></dt><dd><p>
+  </p></div>
+
+## Environnement { id="id-1.9.4.21.7" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="envar">PGDATABASE</code><br /></span><span class="term"><code class="envar">PGHOST</code><br /></span><span class="term"><code class="envar">PGPORT</code><br /></span><span class="term"><code class="envar">PGUSER</code></span></dt><dd><p>
       Paramètres par défaut pour la connexion
      </p></dd><dt><span class="term"><code class="envar">PG_COLOR</code></span></dt><dd><p>
       Indique s'il faut utiliser des couleurs dans les messages de diagnostic.
@@ -135,7 +158,11 @@
    Cet outil, comme la plupart des autres outils <span class="productname">PostgreSQL</span>,
    utilise aussi les variables d'environnement supportées par la bibliothèque
    <span class="application">libpq</span> (voir la <a class="xref" href="libpq-envars.html" title="34.15. Variables d'environnement">Section 34.15</a>).
-  </p></div><div class="refsect1" id="id-1.9.4.21.8"><h2>Diagnostics</h2><p>
+  </p></div>
+
+## Diagnostics { id="id-1.9.4.21.8" }
+
+<div class="pgContent"><p>
    En cas de difficultés, il peut être utile de consulter <a class="xref" href="sql-reindex.html" title="REINDEX"><span class="refentrytitle">REINDEX</span></a> et <a class="xref" href="app-psql.html" title="psql"><span class="refentrytitle" id="APP-PSQL-TITLE"><span class="application">psql</span></span></a>, pour les sections présentant
    les problèmes éventuels et les messages d'erreur.
   </p><p>
@@ -143,12 +170,20 @@
    cible. Les paramètres de connexion éventuels et les variables
    d'environnement utilisés par la bibliothèque cliente
    <span class="application">libpq</span> s'appliquent.
-  </p></div><div class="refsect1" id="id-1.9.4.21.9"><h2>Notes</h2><p>
+  </p></div>
+
+## Notes { id="id-1.9.4.21.9" }
+
+<div class="pgContent"><p>
    <span class="application">reindexdb</span> peut avoir besoin de se connecter
    plusieurs fois au serveur <span class="productname">PostgreSQL</span>. Afin d'éviter
    de saisir le mot de passe à chaque fois, on peut utiliser
    un fichier <code class="filename">~/.pgpass</code>. Voir la <a class="xref" href="libpq-pgpass.html" title="34.16. Fichier de mots de passe">Section 34.16</a> pour plus d'informations.
-  </p></div><div class="refsect1" id="id-1.9.4.21.10"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="id-1.9.4.21.10" }
+
+<div class="pgContent"><p>
    Pour réindexer la base de données <code class="literal">test</code> :
    </p><pre class="screen"><code class="prompt">$ </code><strong class="userinput"><code>reindexdb test</code></strong>
    </pre><p>
@@ -158,4 +193,8 @@
    <code class="literal">abcd</code> :
    </p><pre class="screen"><code class="prompt">$ </code><strong class="userinput"><code>reindexdb --table=foo --index=bar abcd</code></strong>
    </pre><p>
-  </p></div><div class="refsect1" id="id-1.9.4.21.11"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-reindex.html" title="REINDEX"><span class="refentrytitle">REINDEX</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.4.21.11" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-reindex.html" title="REINDEX"><span class="refentrytitle">REINDEX</span></a></span></div>

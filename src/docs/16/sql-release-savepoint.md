@@ -1,6 +1,21 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>RELEASE SAVEPOINT</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-reindex.html" title="REINDEX" /><link rel="next" href="sql-reset.html" title="RESET" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">RELEASE SAVEPOINT</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-reindex.html" title="REINDEX">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-reset.html" title="RESET">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">REINDEX </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> RESET</td></tr></table></div><div class="refentry" id="SQL-RELEASE-SAVEPOINT"><div class="titlepage"></div><a id="id-1.9.3.164.1" class="indexterm"></a><a id="id-1.9.3.164.2" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">RELEASE SAVEPOINT</span></h2><p>RELEASE SAVEPOINT — relâche un point de sauvegarde précédemment défini</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">RELEASE [ SAVEPOINT ] <em class="replaceable"><code>nom_pointsauvegarde</code></em>
-  </pre></div><div class="refsect1" id="id-1.9.3.164.6"><h2>Description</h2><p>
+---
+title: "RELEASE SAVEPOINT"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">RELEASE SAVEPOINT</span><div class="supported-versions">Supported Versions: <a href="../18/sql-release-savepoint.html">18</a> / <a href="../17/sql-release-savepoint.html">17</a> / <strong>16</strong> / <a href="../15/sql-release-savepoint.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-reindex.html" title="REINDEX">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-reset.html" title="RESET">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">REINDEX </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> RESET</td></tr></table></div><a id="SQL-RELEASE-SAVEPOINT"></a><div class="titlepage"></div><a id="id-1.9.3.164.1" class="indexterm"></a><a id="id-1.9.3.164.2" class="indexterm"></a></div>
+
+## <span class="refentrytitle">RELEASE SAVEPOINT</span>
+
+<div class="pgContent"><p>RELEASE SAVEPOINT — relâche un point de sauvegarde précédemment défini</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">RELEASE [ SAVEPOINT ] <em class="replaceable"><code>nom_pointsauvegarde</code></em>
+  </pre></div>
+
+## Description { id="id-1.9.3.164.6" }
+
+<div class="pgContent"><p>
    <code class="command">RELEASE SAVEPOINT</code> relâche le point de sauvegarde nommé
    et tous les points de sauvegardes actifs créés après le point de sauvegarde
    nommé. Il libère leurs ressources. Tous les changements réalisés après la
@@ -12,9 +27,17 @@
   </p><p>
    <code class="command">RELEASE SAVEPOINT</code> détruit aussi tous les points de
    sauvegarde créés ultérieurement au point de sauvegarde indiqué.
-  </p></div><div class="refsect1" id="id-1.9.3.164.7"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom_pointsauvegarde</code></em></span></dt><dd><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.164.7" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom_pointsauvegarde</code></em></span></dt><dd><p>
       Le nom du point de sauvegarde à relâcher.
-     </p></dd></dl></div></div><div class="refsect1" id="id-1.9.3.164.8"><h2>Notes</h2><p>
+     </p></dd></dl></div></div>
+
+## Notes { id="id-1.9.3.164.8" }
+
+<div class="pgContent"><p>
    Spécifier un nom de point de sauvegarde qui n'a pas été défini est une erreur.
   </p><p>
    Il n'est pas possible de relâcher un point de sauvegarde lorsque la transaction
@@ -23,7 +46,11 @@
    Si plusieurs points de transaction ont le même nom, seul le plus récemment
    défini et non libéré est libéré. Des commandes répétées libéreront
    progressivement les anciens points de transaction.
-  </p></div><div class="refsect1" id="id-1.9.3.164.9"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="id-1.9.3.164.9" }
+
+<div class="pgContent"><p>
    Pour établir puis relâcher un point de sauvegarde :
    </p><pre class="programlisting">BEGIN;
     INSERT INTO table1 VALUES (3);
@@ -60,8 +87,16 @@ BEGIN;
    Choisir <code class="command">ROLLBACK</code> annulera tout, ceci incluant la valeur
    1 alors que <code class="command">ROLLBACK TO SAVEPOINT sp1</code> retiendra la valeur
    1 et permettra à la transaction de continuer.
-  </p></div><div class="refsect1" id="id-1.9.3.164.10"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="id-1.9.3.164.10" }
+
+<div class="pgContent"><p>
    Cette commande est conforme au standard <acronym class="acronym">SQL</acronym>. Le standard
    impose le mot clé <code class="literal">SAVEPOINT</code> mais
    <span class="productname">PostgreSQL</span> autorise son omission.
-  </p></div><div class="refsect1" id="id-1.9.3.164.11"><h2>Voir aussi</h2><span class="simplelist"><a class="xref" href="sql-begin.html" title="BEGIN"><span class="refentrytitle">BEGIN</span></a>, <a class="xref" href="sql-commit.html" title="COMMIT"><span class="refentrytitle">COMMIT</span></a>, <a class="xref" href="sql-rollback.html" title="ROLLBACK"><span class="refentrytitle">ROLLBACK</span></a>, <a class="xref" href="sql-rollback-to.html" title="ROLLBACK TO SAVEPOINT"><span class="refentrytitle">ROLLBACK TO SAVEPOINT</span></a>, <a class="xref" href="sql-savepoint.html" title="SAVEPOINT"><span class="refentrytitle">SAVEPOINT</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir aussi { id="id-1.9.3.164.11" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-begin.html" title="BEGIN"><span class="refentrytitle">BEGIN</span></a>, <a class="xref" href="sql-commit.html" title="COMMIT"><span class="refentrytitle">COMMIT</span></a>, <a class="xref" href="sql-rollback.html" title="ROLLBACK"><span class="refentrytitle">ROLLBACK</span></a>, <a class="xref" href="sql-rollback-to.html" title="ROLLBACK TO SAVEPOINT"><span class="refentrytitle">ROLLBACK TO SAVEPOINT</span></a>, <a class="xref" href="sql-savepoint.html" title="SAVEPOINT"><span class="refentrytitle">SAVEPOINT</span></a></span></div>

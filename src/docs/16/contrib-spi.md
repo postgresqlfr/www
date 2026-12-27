@@ -1,6 +1,13 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>F.41. spi -- exemples et fonctionnalités du Server Programming Interface</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sepgsql.html" title="F.40. sepgsql -- module de sécurité SELinux pour le contrôle d'accès basé sur les labels" /><link rel="next" href="sslinfo.html" title="F.42. sslinfo -- obtenir des informations SSL du client" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">spi  --  exemples et fonctionnalités du Server Programming Interface</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sepgsql.html" title="F.40. sepgsql  -- &#10;   module de sécurité SELinux pour le contrôle d'accès basé sur les labels">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sslinfo.html" title="F.42. sslinfo  --  obtenir des informations SSL du client">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.40. sepgsql  -- 
-   module de sécurité SELinux pour le contrôle d'accès basé sur les labels </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.42. sslinfo  --  obtenir des informations SSL du client</td></tr></table></div><div class="sect1" id="CONTRIB-SPI"><div class="titlepage"><div><div><h2 class="title" style="clear: both">F.41. spi  --  exemples et fonctionnalités du Server Programming Interface <a href="#CONTRIB-SPI" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="contrib-spi.html#CONTRIB-SPI-REFINT">F.41.1. refint  --  fonctions de codage de l'intégrité
+---
+title: "F.41. spi -- exemples et fonctionnalités du Server Programming Interface"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">spi  --  exemples et fonctionnalités du Server Programming Interface</span><div class="supported-versions">Supported Versions: <a href="../18/contrib-spi.html">18</a> / <a href="../17/contrib-spi.html">17</a> / <strong>16</strong> / <a href="../15/contrib-spi.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sepgsql.html" title="F.40. sepgsql  -- &#10;   module de sécurité SELinux pour le contrôle d'accès basé sur les labels">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sslinfo.html" title="F.42. sslinfo  --  obtenir des informations SSL du client">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.40. sepgsql  -- 
+   module de sécurité SELinux pour le contrôle d'accès basé sur les labels </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.42. sslinfo  --  obtenir des informations SSL du client</td></tr></table></div></div>
+
+## F\.41\. spi \-\- exemples et fonctionnalités du Server Programming Interface { id="CONTRIB-SPI" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="contrib-spi.html#CONTRIB-SPI-REFINT">F.41.1. refint  --  fonctions de codage de l'intégrité
    référentielle</a></span></dt><dt><span class="sect2"><a href="contrib-spi.html#CONTRIB-SPI-AUTOINC">F.41.2. autoinc  --  fonctions pour l'incrémentation automatique
    d'un champ</a></span></dt><dt><span class="sect2"><a href="contrib-spi.html#CONTRIB-SPI-INSERT-USERNAME">F.41.3. insert_username  --  fonctions pour tracer les utilisateurs qui
    ont modifié une table</a></span></dt><dt><span class="sect2"><a href="contrib-spi.html#CONTRIB-SPI-MODDATETIME">F.41.4. moddatetime  --  fonctions pour tracer la date et l'heure
@@ -18,8 +25,11 @@
  </p><p>
   Chaque groupe de fonctions décrit ci-dessous est fourni comme une extension
   installable séparément.
- </p><div class="sect2" id="CONTRIB-SPI-REFINT"><div class="titlepage"><div><div><h3 class="title">F.41.1. refint  --  fonctions de codage de l'intégrité
-   référentielle <a href="#CONTRIB-SPI-REFINT" class="id_link">#</a></h3></div></div></div><p>
+ </p></div>
+
+### F\.41\.1\. refint \-\- fonctions de codage de l'intégrité référentielle { id="CONTRIB-SPI-REFINT" }
+
+<div class="pgContent"><p>
    <code class="function">check_primary_key()</code> et
    <code class="function">check_foreign_key()</code> sont utilisées pour vérifier les
    contraintes de clé étrangère. (Cette fonctionnalité est dépassée depuis
@@ -102,8 +112,11 @@ check_foreign_key (
 </pre><p>
    </p></div><p>
    Il y a des exemples dans <code class="filename">refint.example</code>.
-  </p></div><div class="sect2" id="CONTRIB-SPI-AUTOINC"><div class="titlepage"><div><div><h3 class="title">F.41.2. autoinc  --  fonctions pour l'incrémentation automatique
-   d'un champ <a href="#CONTRIB-SPI-AUTOINC" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### F\.41\.2\. autoinc \-\- fonctions pour l'incrémentation automatique d'un champ { id="CONTRIB-SPI-AUTOINC" }
+
+<div class="pgContent"><p>
    <code class="function">autoinc()</code> est un trigger qui stocke la prochaine valeur
    d'une séquence dans un champ de type integer. Cela recouvre quelque peu
    la fonctionnalité interne de la colonne <span class="quote">« <span class="quote">serial</span> »</span>, mais
@@ -120,8 +133,11 @@ check_foreign_key (
    actualiser plusieurs colonnes.)
   </p><p>
    Un exemple est fourni dans <code class="filename">autoinc.example</code>.
-  </p></div><div class="sect2" id="CONTRIB-SPI-INSERT-USERNAME"><div class="titlepage"><div><div><h3 class="title">F.41.3. insert_username  --  fonctions pour tracer les utilisateurs qui
-   ont modifié une table <a href="#CONTRIB-SPI-INSERT-USERNAME" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### F\.41\.3\. insert\_username \-\- fonctions pour tracer les utilisateurs qui ont modifié une table { id="CONTRIB-SPI-INSERT-USERNAME" }
+
+<div class="pgContent"><p>
    <code class="function">insert_username()</code> est un trigger qui stocke le
    nom de l'utilisateur courant dans un champ texte. C'est utile pour
    savoir quel est le dernier utilisateur à avoir modifié une ligne particulière d'une
@@ -132,8 +148,11 @@ check_foreign_key (
    pour seul argument le nom de la colonne texte à modifier.
   </p><p>
    Un exemple est fourni dans <code class="filename">insert_username.example</code>.
-  </p></div><div class="sect2" id="CONTRIB-SPI-MODDATETIME"><div class="titlepage"><div><div><h3 class="title">F.41.4. moddatetime  --  fonctions pour tracer la date et l'heure
-   de la dernière modification <a href="#CONTRIB-SPI-MODDATETIME" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### F\.41\.4\. moddatetime \-\- fonctions pour tracer la date et l'heure de la dernière modification { id="CONTRIB-SPI-MODDATETIME" }
+
+<div class="pgContent"><p>
    <code class="function">moddatetime()</code> est un trigger qui stocke la date et
    l'heure de la dernière modification dans un champ de type
    <code class="type">timestamp</code>. C'est utile pour savoir quand a eu lieu la
@@ -146,4 +165,4 @@ check_foreign_key (
     time zone</code>.
   </p><p>
    Un exemple est fourni dans <code class="filename">moddatetime.example</code>.
-  </p></div></div></div></body></html>
+  </p></div>

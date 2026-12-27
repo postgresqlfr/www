@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>43.1. Aperçu</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="plpgsql.html" title="Chapitre 43. PL/pgSQL -- Langage de procédures SQL" /><link rel="next" href="plpgsql-structure.html" title="43.2. Structure de PL/pgSQL" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="plpgsql.html"><span class="application">PL/pgSQL</span>  --  Langage de procédures <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Aperçu</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="plpgsql.html" title="Chapitre 43. PL/pgSQL  --  Langage de procédures SQL">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="plpgsql.html" title="Chapitre 43. PL/pgSQL  --  Langage de procédures SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="plpgsql-structure.html" title="43.2. Structure de PL/pgSQL">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 43. <span class="application">PL/pgSQL</span>  --  Langage de procédures <acronym class="acronym">SQL</acronym> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 43.2. Structure de <span class="application">PL/pgSQL</span></td></tr></table></div><div class="sect1" id="PLPGSQL-OVERVIEW"><div class="titlepage"><div><div><h2 class="title" style="clear: both">43.1. Aperçu <a href="#PLPGSQL-OVERVIEW" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="plpgsql-overview.html#PLPGSQL-ADVANTAGES">43.1.1. Avantages de l'utilisation de <span class="application">PL/pgSQL</span></a></span></dt><dt><span class="sect2"><a href="plpgsql-overview.html#PLPGSQL-ARGS-RESULTS">43.1.2. Arguments supportés et types de données résultats</a></span></dt></dl></div><p>
+---
+title: "43.1. Aperçu"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="plpgsql.html"><span class="application">PL/pgSQL</span>  --  Langage de procédures <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Aperçu</span><div class="supported-versions">Supported Versions: <a href="../18/plpgsql-overview.html">18</a> / <a href="../17/plpgsql-overview.html">17</a> / <strong>16</strong> / <a href="../15/plpgsql-overview.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="plpgsql.html" title="Chapitre 43. PL/pgSQL  --  Langage de procédures SQL">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="plpgsql.html" title="Chapitre 43. PL/pgSQL  --  Langage de procédures SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="plpgsql-structure.html" title="43.2. Structure de PL/pgSQL">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 43. <span class="application">PL/pgSQL</span>  --  Langage de procédures <acronym class="acronym">SQL</acronym> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 43.2. Structure de <span class="application">PL/pgSQL</span></td></tr></table></div></div>
+
+## 43\.1\. Aperçu { id="PLPGSQL-OVERVIEW" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="plpgsql-overview.html#PLPGSQL-ADVANTAGES">43.1.1. Avantages de l'utilisation de <span class="application">PL/pgSQL</span></a></span></dt><dt><span class="sect2"><a href="plpgsql-overview.html#PLPGSQL-ARGS-RESULTS">43.1.2. Arguments supportés et types de données résultats</a></span></dt></dl></div><p>
    <span class="application">PL/pgSQL</span> est un langage de procédures chargeable
    pour le système de bases de données <span class="productname">PostgreSQL</span>.
    Les objectifs de la conception de <span class="application">PL/pgSQL</span> ont été de
@@ -35,7 +42,11 @@
    <span class="application">PL/pgSQL</span> est installé par défaut.
    Il reste toutefois un module chargeable et les administrateurs craignant
    pour la sécurité de leur instance pourront le retirer.
-  </p><div class="sect2" id="PLPGSQL-ADVANTAGES"><div class="titlepage"><div><div><h3 class="title">43.1.1. Avantages de l'utilisation de <span class="application">PL/pgSQL</span> <a href="#PLPGSQL-ADVANTAGES" class="id_link">#</a></h3></div></div></div><p>
+  </p></div>
+
+### 43\.1\.1\. Avantages de l'utilisation de <span class="application">PL/pgSQL</span> { id="PLPGSQL-ADVANTAGES" }
+
+<div class="pgContent"><p>
     <acronym class="acronym">SQL</acronym> est le langage que <span class="productname">PostgreSQL</span>
     et la plupart des autres bases de données relationnelles utilisent comme
     langage de requête. Il est portable et facile à apprendre, mais chaque
@@ -64,7 +75,11 @@
    </p><p>
     Ainsi, avec <span class="application">PL/pgSQL</span> vous pouvez utiliser tous les
     types de données, opérateurs et fonctions du SQL.
-   </p></div><div class="sect2" id="PLPGSQL-ARGS-RESULTS"><div class="titlepage"><div><div><h3 class="title">43.1.2. Arguments supportés et types de données résultats <a href="#PLPGSQL-ARGS-RESULTS" class="id_link">#</a></h3></div></div></div><p>
+   </p></div>
+
+### 43\.1\.2\. Arguments supportés et types de données résultats { id="PLPGSQL-ARGS-RESULTS" }
+
+<div class="pgContent"><p>
     Les fonctions écrites en <span class="application">PL/pgSQL</span> peuvent accepter
     en argument n'importe quel type de données supporté par le serveur, et
     peuvent renvoyer un résultat de n'importe lequel de ces types. Elles peuvent
@@ -104,4 +119,4 @@
     Des exemples spécifiques apparaissent dans la
     <a class="xref" href="plpgsql-declarations.html#PLPGSQL-DECLARATION-PARAMETERS" title="43.3.1. Déclarer des paramètres de fonctions">Section 43.3.1</a> et la
     <a class="xref" href="plpgsql-control-structures.html#PLPGSQL-STATEMENTS-RETURNING" title="43.6.1. Retour d'une fonction">Section 43.6.1</a>.
-   </p></div></div></div></body></html>
+   </p></div>

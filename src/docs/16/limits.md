@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>Annexe K. Limites PostgreSQL</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="docguide-style.html" title="J.6. Guide des styles" /><link rel="next" href="acronyms.html" title="Annexe L. Acronymes" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-node">Limites <span class="productname">PostgreSQL</span></span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="docguide-style.html" title="J.6. Guide des styles">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="appendixes.html" title="Partie VIII. Annexes">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="acronyms.html" title="Annexe L. Acronymes">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">J.6. Guide des styles </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Annexe L. Acronymes</td></tr></table></div><div class="appendix" id="LIMITS"><div class="titlepage"><div><div><h2 class="title">Annexe K. Limites <span class="productname">PostgreSQL</span></h2></div></div></div><p>
+---
+title: "Annexe K. Limites PostgreSQL"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-node">Limites <span class="productname">PostgreSQL</span></span><div class="supported-versions">Supported Versions: <a href="../18/limits.html">18</a> / <a href="../17/limits.html">17</a> / <strong>16</strong> / <a href="../15/limits.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="docguide-style.html" title="J.6. Guide des styles">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="appendixes.html" title="Partie VIII. Annexes">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="acronyms.html" title="Annexe L. Acronymes">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">J.6. Guide des styles </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> Annexe L. Acronymes</td></tr></table></div></div>
+
+## Annexe K\. Limites <span class="productname">PostgreSQL</span> { id="LIMITS" }
+
+<div class="pgContent"><p>
   <a class="xref" href="limits.html#LIMITS-TABLE" title="Tableau K.1. Limitations de PostgreSQL">Tableau K.1</a> décrit les diverses limites dures de
   <span class="productname">PostgreSQL</span>. Cependant, les limites physiques
   telles que les limitations de performance ou l'espace disque disponible
@@ -33,4 +40,4 @@
   ralentissant de ce fait les instructions INSERT/UPDATE. Typiquement, c'est
   seulement un problème pour les tables contenant plusieurs téraoctets de
   données ; partitionner est un contournement possible.
- </p></div></div></body></html>
+ </p></div>

@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>9.15. Fonctions XML</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="functions-uuid.html" title="9.14. Fonctions UUID" /><link rel="next" href="functions-json.html" title="9.16. Fonctions et opérateurs JSON" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="functions.html">Fonctions et opérateurs</a></span> » <span class="breadcrumb-node">Fonctions XML</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="functions-uuid.html" title="9.14. Fonctions UUID">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="functions.html" title="Chapitre 9. Fonctions et opérateurs">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="functions-json.html" title="9.16. Fonctions et opérateurs JSON">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">9.14. Fonctions UUID </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 9.16. Fonctions et opérateurs JSON</td></tr></table></div><div class="sect1" id="FUNCTIONS-XML"><div class="titlepage"><div><div><h2 class="title" style="clear: both">9.15. Fonctions XML <a href="#FUNCTIONS-XML" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="functions-xml.html#FUNCTIONS-PRODUCING-XML">9.15.1. Produire du contenu XML</a></span></dt><dt><span class="sect2"><a href="functions-xml.html#FUNCTIONS-XML-PREDICATES">9.15.2. Prédicats XML</a></span></dt><dt><span class="sect2"><a href="functions-xml.html#FUNCTIONS-XML-PROCESSING">9.15.3. Traiter du XML</a></span></dt><dt><span class="sect2"><a href="functions-xml.html#FUNCTIONS-XML-MAPPING">9.15.4. Correspondances tables et XML</a></span></dt></dl></div><a id="id-1.5.8.21.2" class="indexterm"></a><p>
+---
+title: "9.15. Fonctions XML"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="functions.html">Fonctions et opérateurs</a></span> » <span class="breadcrumb-node">Fonctions XML</span><div class="supported-versions">Supported Versions: <a href="../18/functions-xml.html">18</a> / <a href="../17/functions-xml.html">17</a> / <strong>16</strong> / <a href="../15/functions-xml.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="functions-uuid.html" title="9.14. Fonctions UUID">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="functions.html" title="Chapitre 9. Fonctions et opérateurs">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="functions-json.html" title="9.16. Fonctions et opérateurs JSON">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">9.14. Fonctions UUID </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 9.16. Fonctions et opérateurs JSON</td></tr></table></div></div>
+
+## 9\.15\. Fonctions XML { id="FUNCTIONS-XML" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="functions-xml.html#FUNCTIONS-PRODUCING-XML">9.15.1. Produire du contenu XML</a></span></dt><dt><span class="sect2"><a href="functions-xml.html#FUNCTIONS-XML-PREDICATES">9.15.2. Prédicats XML</a></span></dt><dt><span class="sect2"><a href="functions-xml.html#FUNCTIONS-XML-PROCESSING">9.15.3. Traiter du XML</a></span></dt><dt><span class="sect2"><a href="functions-xml.html#FUNCTIONS-XML-MAPPING">9.15.4. Correspondances tables et XML</a></span></dt></dl></div><a id="id-1.5.8.21.2" class="indexterm"></a><p>
   Les fonctions et les expressions décrites dans cette section opèrent sur
   des valeurs de type <code class="type">xml</code>. Voir <a class="xref" href="datatype-xml.html" title="8.13. Type XML">Section 8.13</a>
   pour des informations sur le type <code class="type">xml</code>. Les expressions
@@ -10,12 +17,20 @@
   L'utilisation de la plupart de ces fonctions requiert que
   <span class="productname">PostgreSQL</span> soit construit avec
   <code class="command">configure --with-libxml</code>.
- </p><div class="sect2" id="FUNCTIONS-PRODUCING-XML"><div class="titlepage"><div><div><h3 class="title">9.15.1. Produire du contenu XML <a href="#FUNCTIONS-PRODUCING-XML" class="id_link">#</a></h3></div></div></div><p>
+ </p></div>
+
+### 9\.15\.1\. Produire du contenu XML { id="FUNCTIONS-PRODUCING-XML" }
+
+<div class="pgContent"><p>
    Un ensemble de fonctions et d'expressions est disponible pour produire du
    contenu XML à partir de données SQL. Elles sont donc tout particulièrement
    intéressantes pour formater le résultat de requêtes en des documents XML
    pour un traitement dans des applications clientes.
-  </p><div class="sect3" id="FUNCTIONS-PRODUCING-XML-XMLCOMMENT"><div class="titlepage"><div><div><h4 class="title">9.15.1.1. <code class="literal">xmlcomment</code> <a href="#FUNCTIONS-PRODUCING-XML-XMLCOMMENT" class="id_link">#</a></h4></div></div></div><a id="id-1.5.8.21.5.3.2" class="indexterm"></a><pre class="synopsis">
+  </p></div>
+
+#### 9\.15\.1\.1\. <code class="literal">xmlcomment</code> { id="FUNCTIONS-PRODUCING-XML-XMLCOMMENT" }
+
+<div class="pgContent"><a id="id-1.5.8.21.5.3.2" class="indexterm"></a><pre class="synopsis">
 <code class="function">xmlcomment</code> ( <code class="type">text</code> ) → <code class="returnvalue">xml</code>
    </pre><p>
     La fonction <code class="function">xmlcomment</code> crée une valeur XML contenant
@@ -33,7 +48,11 @@ SELECT xmlcomment('hello');
 --------------
  &lt;!--hello--&gt;
     </pre><p>
-  </p></div><div class="sect3" id="FUNCTIONS-PRODUCING-XML-XMLCONCAT"><div class="titlepage"><div><div><h4 class="title">9.15.1.2. <code class="literal">xmlconcat</code> <a href="#FUNCTIONS-PRODUCING-XML-XMLCONCAT" class="id_link">#</a></h4></div></div></div><a id="id-1.5.8.21.5.4.2" class="indexterm"></a><pre class="synopsis">
+  </p></div>
+
+#### 9\.15\.1\.2\. <code class="literal">xmlconcat</code> { id="FUNCTIONS-PRODUCING-XML-XMLCONCAT" }
+
+<div class="pgContent"><a id="id-1.5.8.21.5.4.2" class="indexterm"></a><pre class="synopsis">
 <code class="function">xmlconcat</code> ( <code class="type">xml</code> [<span class="optional">, ...</span>] ) → <code class="returnvalue">xml</code>
   </pre><p>
    La fonction <code class="function">xmlconcat</code> concatène une liste de valeurs
@@ -72,7 +91,11 @@ SELECT xmlconcat('&lt;?xml version="1.1"?&gt;&lt;foo/&gt;', '&lt;?xml version="1
 -----------------------------------
  &lt;?xml version="1.1"?&gt;&lt;foo/&gt;&lt;bar/&gt;
 </pre><p>
-    </p></div><div class="sect3" id="FUNCTIONS-PRODUCING-XML-XMLELEMENT"><div class="titlepage"><div><div><h4 class="title">9.15.1.3. <code class="literal">xmlelement</code> <a href="#FUNCTIONS-PRODUCING-XML-XMLELEMENT" class="id_link">#</a></h4></div></div></div><a id="id-1.5.8.21.5.5.2" class="indexterm"></a><pre class="synopsis">
+    </p></div>
+
+#### 9\.15\.1\.3\. <code class="literal">xmlelement</code> { id="FUNCTIONS-PRODUCING-XML-XMLELEMENT" }
+
+<div class="pgContent"><a id="id-1.5.8.21.5.5.2" class="indexterm"></a><pre class="synopsis">
 <code class="function">xmlelement</code> ( <code class="literal">NAME</code> <em class="replaceable"><code>name</code></em> [<span class="optional">, <code class="literal">XMLATTRIBUTES</code> ( <em class="replaceable"><code>attvalue</code></em> [<span class="optional"> <code class="literal">AS</code> <em class="replaceable"><code>attname</code></em> </span>] [<span class="optional">, ...</span>] ) </span>] [<span class="optional">, <em class="replaceable"><code>content</code></em> [<span class="optional">, ...</span>]</span>] ) → <code class="returnvalue">xml</code>
    </pre><p>
     L'expression <code class="function">xmlelement</code> produit un élément XML avec
@@ -158,7 +181,11 @@ SELECT xmlelement(name foo, xmlattributes('xyz' as bar),
   comportement particulier pour les types de données individuels devrait
   évoluer pour aligner les correspondances PostgreSQL avec ceux spécifiés
   dans SQL:2006 et ultérieurs, comme discuté dans <a class="xref" href="xml-limits-conformance.html#FUNCTIONS-XML-LIMITS-CASTS" title="D.3.1.3. Correspondances entre types de données et valeurs SQL et XML">Section D.3.1.3</a>.
- </p></div><div class="sect3" id="FUNCTIONS-PRODUCING-XML-XMLFOREST"><div class="titlepage"><div><div><h4 class="title">9.15.1.4. <code class="literal">xmlforest</code> <a href="#FUNCTIONS-PRODUCING-XML-XMLFOREST" class="id_link">#</a></h4></div></div></div><a id="id-1.5.8.21.5.6.2" class="indexterm"></a><pre class="synopsis">
+ </p></div>
+
+#### 9\.15\.1\.4\. <code class="literal">xmlforest</code> { id="FUNCTIONS-PRODUCING-XML-XMLFOREST" }
+
+<div class="pgContent"><a id="id-1.5.8.21.5.6.2" class="indexterm"></a><pre class="synopsis">
 <code class="function">xmlforest</code> ( <em class="replaceable"><code>content</code></em> [<span class="optional"> <code class="literal">AS</code> <em class="replaceable"><code>name</code></em> </span>] [<span class="optional">, ...</span>] ) → <code class="returnvalue">xml</code>
  </pre><p>
   L'expression <code class="function">xmlforest</code> produit une forêt (séquence)
@@ -201,7 +228,11 @@ WHERE table_schema = 'pg_catalog';
   consistent de plus d'un élément, donc il pourrait être utile d'envelopper
   les expressions <code class="function">xmlforest</code> dans
   <code class="function">xmlelement</code>.
- </p></div><div class="sect3" id="FUNCTIONS-PRODUCING-XML-XMLPI"><div class="titlepage"><div><div><h4 class="title">9.15.1.5. <code class="literal">xmlpi</code> <a href="#FUNCTIONS-PRODUCING-XML-XMLPI" class="id_link">#</a></h4></div></div></div><a id="id-1.5.8.21.5.7.2" class="indexterm"></a><pre class="synopsis">
+ </p></div>
+
+#### 9\.15\.1\.5\. <code class="literal">xmlpi</code> { id="FUNCTIONS-PRODUCING-XML-XMLPI" }
+
+<div class="pgContent"><a id="id-1.5.8.21.5.7.2" class="indexterm"></a><pre class="synopsis">
 <code class="function">xmlpi</code> ( <code class="literal">NAME</code> <em class="replaceable"><code>name</code></em> [<span class="optional">, <em class="replaceable"><code>content</code></em> </span>] ) → <code class="returnvalue">xml</code>
  </pre><p>
   L'instruction <code class="function">xmlpi</code> crée une instruction de
@@ -219,7 +250,11 @@ SELECT xmlpi(name php, 'echo "hello world";');
 -----------------------------
  &lt;?php echo "hello world";?&gt;
 </pre><p>
-    </p></div><div class="sect3" id="FUNCTIONS-PRODUCING-XML-XMLROOT"><div class="titlepage"><div><div><h4 class="title">9.15.1.6. <code class="literal">xmlroot</code> <a href="#FUNCTIONS-PRODUCING-XML-XMLROOT" class="id_link">#</a></h4></div></div></div><a id="id-1.5.8.21.5.8.2" class="indexterm"></a><pre class="synopsis">
+    </p></div>
+
+#### 9\.15\.1\.6\. <code class="literal">xmlroot</code> { id="FUNCTIONS-PRODUCING-XML-XMLROOT" }
+
+<div class="pgContent"><a id="id-1.5.8.21.5.8.2" class="indexterm"></a><pre class="synopsis">
 <code class="function">xmlroot</code> ( <code class="type">xml</code>, <code class="literal">VERSION</code> {<code class="type">text</code>|<code class="literal">NO VALUE</code>} [<span class="optional">, <code class="literal">STANDALONE</code> {<code class="literal">YES</code>|<code class="literal">NO</code>|<code class="literal">NO VALUE</code>} </span>] ) → <code class="returnvalue">xml</code>
   </pre><p>
    L'expression <code class="function">xmlroot</code> altère les propriétés du nœud
@@ -237,7 +272,11 @@ SELECT xmlroot(xmlparse(document '&lt;?xml version="1.1"?&gt;&lt;content&gt;abc&
  &lt;?xml version="1.0" standalone="yes"?&gt;
  &lt;content&gt;abc&lt;/content&gt;
 </pre><p>
-    </p></div><div class="sect3" id="FUNCTIONS-XML-XMLAGG"><div class="titlepage"><div><div><h4 class="title">9.15.1.7. <code class="literal">xmlagg</code> <a href="#FUNCTIONS-XML-XMLAGG" class="id_link">#</a></h4></div></div></div><a id="id-1.5.8.21.5.9.2" class="indexterm"></a><pre class="synopsis">
+    </p></div>
+
+#### 9\.15\.1\.7\. <code class="literal">xmlagg</code> { id="FUNCTIONS-XML-XMLAGG" }
+
+<div class="pgContent"><a id="id-1.5.8.21.5.9.2" class="indexterm"></a><pre class="synopsis">
 <code class="function">xmlagg</code> ( <code class="type">xml</code> ) → <code class="returnvalue">xml</code>
    </pre><p>
     La fonction <code class="function">xmlagg</code> est, contrairement aux autres
@@ -280,10 +319,18 @@ SELECT xmlagg(x) FROM (SELECT * FROM test ORDER BY y DESC) AS tab;
 ----------------------
  &lt;bar/&gt;&lt;foo&gt;abc&lt;/foo&gt;
 </pre><p>
-    </p></div></div><div class="sect2" id="FUNCTIONS-XML-PREDICATES"><div class="titlepage"><div><div><h3 class="title">9.15.2. Prédicats XML <a href="#FUNCTIONS-XML-PREDICATES" class="id_link">#</a></h3></div></div></div><p>
+    </p></div>
+
+### 9\.15\.2\. Prédicats XML { id="FUNCTIONS-XML-PREDICATES" }
+
+<div class="pgContent"><p>
      Les expressions décrites dans cette section vérifient les propriétés des
      valeurs <code class="type">xml</code>.
-    </p><div class="sect3" id="FUNCTIONS-PRODUCING-XML-IS-DOCUMENT"><div class="titlepage"><div><div><h4 class="title">9.15.2.1. <code class="literal">IS DOCUMENT</code> <a href="#FUNCTIONS-PRODUCING-XML-IS-DOCUMENT" class="id_link">#</a></h4></div></div></div><a id="id-1.5.8.21.6.3.2" class="indexterm"></a><pre class="synopsis">
+    </p></div>
+
+#### 9\.15\.2\.1\. <code class="literal">IS DOCUMENT</code> { id="FUNCTIONS-PRODUCING-XML-IS-DOCUMENT" }
+
+<div class="pgContent"><a id="id-1.5.8.21.6.3.2" class="indexterm"></a><pre class="synopsis">
 <code class="type">xml</code> <code class="literal">IS DOCUMENT</code> → <code class="returnvalue">boolean</code>
     </pre><p>
      L'expression <code class="literal">IS DOCUMENT</code> renvoie true si la valeur de
@@ -291,14 +338,22 @@ SELECT xmlagg(x) FROM (SELECT * FROM test ORDER BY y DESC) AS tab;
      (c'est-à-dire un fragment de contenu), ou null si l'argument est null.
      Voir <a class="xref" href="datatype-xml.html" title="8.13. Type XML">Section 8.13</a> sur la différence entre les documents
      et les fragments de contenu.
-    </p></div><div class="sect3" id="FUNCTIONS-PRODUCING-XML-IS-NOT-DOCUMENT"><div class="titlepage"><div><div><h4 class="title">9.15.2.2. <code class="literal">IS NOT DOCUMENT</code> <a href="#FUNCTIONS-PRODUCING-XML-IS-NOT-DOCUMENT" class="id_link">#</a></h4></div></div></div><a id="id-1.5.8.21.6.4.2" class="indexterm"></a><pre class="synopsis">
+    </p></div>
+
+#### 9\.15\.2\.2\. <code class="literal">IS NOT DOCUMENT</code> { id="FUNCTIONS-PRODUCING-XML-IS-NOT-DOCUMENT" }
+
+<div class="pgContent"><a id="id-1.5.8.21.6.4.2" class="indexterm"></a><pre class="synopsis">
 <code class="type">xml</code> <code class="literal">IS NOT DOCUMENT</code> → <code class="returnvalue">boolean</code>
     </pre><p>
      L'expression <code class="literal">IS NOT DOCUMENT</code> renvoie false si la
      valeur de l'argument XML est un document XML propre, true si elle ne
      l'est pas (c'est-à-dire un fragment de contenu), ou null si l'argument
      est null.
-    </p></div><div class="sect3" id="XML-EXISTS"><div class="titlepage"><div><div><h4 class="title">9.15.2.3. <code class="literal">XMLEXISTS</code> <a href="#XML-EXISTS" class="id_link">#</a></h4></div></div></div><a id="id-1.5.8.21.6.5.2" class="indexterm"></a><pre class="synopsis">
+    </p></div>
+
+#### 9\.15\.2\.3\. <code class="literal">XMLEXISTS</code> { id="XML-EXISTS" }
+
+<div class="pgContent"><a id="id-1.5.8.21.6.5.2" class="indexterm"></a><pre class="synopsis">
 <code class="function">XMLEXISTS</code> ( <code class="type">text</code> <code class="literal">PASSING</code> [<span class="optional"><code class="literal">BY</code> {<code class="literal">REF</code>|<code class="literal">VALUE</code>}</span>] <code class="type">xml</code> [<span class="optional"><code class="literal">BY</code> {<code class="literal">REF</code>|<code class="literal">VALUE</code>}</span>] ) → <code class="returnvalue">boolean</code>
     </pre><p>
      La fonction <code class="function">xmlexists</code> évalue une expression XPath
@@ -327,7 +382,11 @@ SELECT xmlexists('//town[text() = ''Toronto'']' PASSING BY VALUE '&lt;towns&gt;&
      une expression dans le langage XML Query, mais
      <span class="productname">PostgreSQL</span> autorise seulement une expression
      XPath 1.0, comme discuté dans <a class="xref" href="xml-limits-conformance.html#FUNCTIONS-XML-LIMITS-XPATH1" title="D.3.1. Les requêtes sont limitées à XPath 1.0">Section D.3.1</a>.
-    </p></div><div class="sect3" id="XML-IS-WELL-FORMED"><div class="titlepage"><div><div><h4 class="title">9.15.2.4. <code class="literal">xml_is_well_formed</code> <a href="#XML-IS-WELL-FORMED" class="id_link">#</a></h4></div></div></div><a id="id-1.5.8.21.6.6.2" class="indexterm"></a><a id="id-1.5.8.21.6.6.3" class="indexterm"></a><a id="id-1.5.8.21.6.6.4" class="indexterm"></a><pre class="synopsis">
+    </p></div>
+
+#### 9\.15\.2\.4\. <code class="literal">xml\_is\_well\_formed</code> { id="XML-IS-WELL-FORMED" }
+
+<div class="pgContent"><a id="id-1.5.8.21.6.6.2" class="indexterm"></a><a id="id-1.5.8.21.6.6.3" class="indexterm"></a><a id="id-1.5.8.21.6.6.4" class="indexterm"></a><pre class="synopsis">
 <code class="function">xml_is_well_formed</code> ( <code class="type">text</code> ) → <code class="returnvalue">boolean</code>
 <code class="function">xml_is_well_formed_document</code> ( <code class="type">text</code> ) → <code class="returnvalue">boolean</code>
 <code class="function">xml_is_well_formed_content</code> ( <code class="type">text</code> ) → <code class="returnvalue">boolean</code>
@@ -384,12 +443,20 @@ SELECT xml_is_well_formed_document('&lt;pg:foo xmlns:pg="http://postgresql.org/s
 
      Le dernier exemple montre que les vérifications incluent une vérification
      de correspondance sur les espaces de nom.
-    </p></div></div><div class="sect2" id="FUNCTIONS-XML-PROCESSING"><div class="titlepage"><div><div><h3 class="title">9.15.3. Traiter du XML <a href="#FUNCTIONS-XML-PROCESSING" class="id_link">#</a></h3></div></div></div><p>
+    </p></div>
+
+### 9\.15\.3\. Traiter du XML { id="FUNCTIONS-XML-PROCESSING" }
+
+<div class="pgContent"><p>
     Pour traiter les valeurs de type <code class="type">xml</code>, PostgreSQL offre les
     fonctions <code class="function">xpath</code> et <code class="function">xpath_exists</code>,
     qui évaluent les expressions XPath 1.0 et la fonction de table
     <code class="function">XMLTABLE</code>.
-   </p><div class="sect3" id="FUNCTIONS-XML-PROCESSING-XPATH"><div class="titlepage"><div><div><h4 class="title">9.15.3.1. <code class="literal">xpath</code> <a href="#FUNCTIONS-XML-PROCESSING-XPATH" class="id_link">#</a></h4></div></div></div><a id="id-1.5.8.21.7.3.2" class="indexterm"></a><pre class="synopsis">
+   </p></div>
+
+#### 9\.15\.3\.1\. <code class="literal">xpath</code> { id="FUNCTIONS-XML-PROCESSING-XPATH" }
+
+<div class="pgContent"><a id="id-1.5.8.21.7.3.2" class="indexterm"></a><pre class="synopsis">
 <code class="function">xpath</code> ( <em class="parameter"><code>xpath</code></em> <code class="type">text</code>, <em class="parameter"><code>xml</code></em> <code class="type">xml</code> [<span class="optional">, <em class="parameter"><code>nsarray</code></em> <code class="type">text[]</code> </span>] ) → <code class="returnvalue">xml[]</code>
       </pre><p>
        La fonction <code class="function">xpath</code> évalue l'expression XPath 1.0
@@ -435,7 +502,11 @@ SELECT xpath('//mydefns:b/text()', '&lt;a xmlns="http://example.com"&gt;&lt;b&gt
  {test}
 (1 row)
 </pre><p>
-    </p></div><div class="sect3" id="FUNCTIONS-XML-PROCESSING-XPATH-EXISTS"><div class="titlepage"><div><div><h4 class="title">9.15.3.2. <code class="literal">xpath_exists</code> <a href="#FUNCTIONS-XML-PROCESSING-XPATH-EXISTS" class="id_link">#</a></h4></div></div></div><a id="id-1.5.8.21.7.4.2" class="indexterm"></a><pre class="synopsis">
+    </p></div>
+
+#### 9\.15\.3\.2\. <code class="literal">xpath\_exists</code> { id="FUNCTIONS-XML-PROCESSING-XPATH-EXISTS" }
+
+<div class="pgContent"><a id="id-1.5.8.21.7.4.2" class="indexterm"></a><pre class="synopsis">
 <code class="function">xpath_exists</code> ( <em class="parameter"><code>xpath</code></em> <code class="type">text</code>, <em class="parameter"><code>xml</code></em> <code class="type">xml</code> [<span class="optional">, <em class="parameter"><code>nsarray</code></em> <code class="type">text[]</code> </span>] ) → <code class="returnvalue">boolean</code>
        </pre><p>
         La fonction <code class="function">xpath_exists</code> est une forme spécialisée
@@ -457,7 +528,11 @@ SELECT xpath_exists('/my:a/text()', '&lt;my:a xmlns:my="http://example.com"&gt;t
  t
 (1 row)
 </pre><p>
-    </p></div><div class="sect3" id="FUNCTIONS-XML-PROCESSING-XMLTABLE"><div class="titlepage"><div><div><h4 class="title">9.15.3.3. <code class="literal">xmltable</code> <a href="#FUNCTIONS-XML-PROCESSING-XMLTABLE" class="id_link">#</a></h4></div></div></div><a id="id-1.5.8.21.7.5.2" class="indexterm"></a><a id="id-1.5.8.21.7.5.3" class="indexterm"></a><pre class="synopsis">
+    </p></div>
+
+#### 9\.15\.3\.3\. <code class="literal">xmltable</code> { id="FUNCTIONS-XML-PROCESSING-XMLTABLE" }
+
+<div class="pgContent"><a id="id-1.5.8.21.7.5.2" class="indexterm"></a><a id="id-1.5.8.21.7.5.3" class="indexterm"></a><pre class="synopsis">
 <code class="function">XMLTABLE</code> (
     [<span class="optional"> <code class="literal">XMLNAMESPACES</code> ( <em class="replaceable"><code>namespace_uri</code></em> <code class="literal">AS</code> <em class="replaceable"><code>namespace_name</code></em> [<span class="optional">, ...</span>] ), </span>]
     <em class="replaceable"><code>row_expression</code></em> <code class="literal">PASSING</code> [<span class="optional"><code class="literal">BY</code> {<code class="literal">REF</code>|<code class="literal">VALUE</code>}</span>] <em class="replaceable"><code>document_expression</code></em> [<span class="optional"><code class="literal">BY</code> {<code class="literal">REF</code>|<code class="literal">VALUE</code>}</span>]
@@ -675,7 +750,11 @@ SELECT xmltable.*
    4 |   5
 (3 rows)
 </pre><p>
-    </p></div></div><div class="sect2" id="FUNCTIONS-XML-MAPPING"><div class="titlepage"><div><div><h3 class="title">9.15.4. Correspondances tables et XML <a href="#FUNCTIONS-XML-MAPPING" class="id_link">#</a></h3></div></div></div><a id="id-1.5.8.21.8.2" class="indexterm"></a><p>
+    </p></div>
+
+### 9\.15\.4\. Correspondances tables et XML { id="FUNCTIONS-XML-MAPPING" }
+
+<div class="pgContent"><a id="id-1.5.8.21.8.2" class="indexterm"></a><p>
     Les fonctions suivantes font correspondre le contenu des tables
     relationnelles aux valeurs XML. Elles peuvent être vues comme une
     fonctionnalité d'export du XML :
@@ -903,7 +982,7 @@ table2-mapping
   &lt;/xsl:template&gt;
 
 &lt;/xsl:stylesheet&gt;
-</pre></div></div><br class="example-break" /></div><div class="footnotes"><br /><hr style="width:100; text-align:left;margin-left: 0" /><div id="ftn.id-1.5.8.21.7.5.15.2" class="footnote"><p><a href="#id-1.5.8.21.7.5.15.2" class="para"><sup class="para">[8] </sup></a>
+</pre></div></div><br class="example-break" /><div class="footnotes"><br /><hr style="width:100; text-align:left;margin-left: 0" /><div id="ftn.id-1.5.8.21.7.5.15.2" class="footnote"><p><a href="#id-1.5.8.21.7.5.15.2" class="para"><sup class="para">[8] </sup></a>
            Un résultat contenant plus d'un nœud élément au niveau haut ou du texte
            sans espace blanc à l'extérieur d'un élément, est un exemple de forme
            contenu. Un résultat XPath peut être de toute forme, par exemple s'il
@@ -911,4 +990,4 @@ table2-mapping
            contient. Un tel résultat sera placé dans sa forme contenu avec chacun
            des nœuds non autorisés replacés par sa valeur de chaîne de texte,
            comme définis pour la fonction <code class="function">string</code> XPath 1.0.
-          </p></div></div></div></div></body></html>
+          </p></div></div></div>

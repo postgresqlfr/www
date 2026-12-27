@@ -1,7 +1,14 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>F.15. earthdistance -- calculer les distances circulaires</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="dict-xsyn.html" title="F.14. dict_xsyn -- dictionnaire d'exemple pour la recherche de synonymes avec la recherche plein texte" /><link rel="next" href="file-fdw.html" title="F.16. file_fdw -- accéder aux fichiers de données sur le système de fichiers du serveur" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">earthdistance  --  calculer les distances circulaires</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="dict-xsyn.html" title="F.14. dict_xsyn  --  dictionnaire d'exemple pour la recherche de&#10; synonymes avec la recherche plein texte">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="file-fdw.html" title="F.16. file_fdw  --  accéder aux fichiers de données sur le système de&#10;  fichiers du serveur">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.14. dict_xsyn  --  dictionnaire d'exemple pour la recherche de
+---
+title: "F.15. earthdistance -- calculer les distances circulaires"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">earthdistance  --  calculer les distances circulaires</span><div class="supported-versions">Supported Versions: <a href="../18/earthdistance.html">18</a> / <a href="../17/earthdistance.html">17</a> / <strong>16</strong> / <a href="../15/earthdistance.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="dict-xsyn.html" title="F.14. dict_xsyn  --  dictionnaire d'exemple pour la recherche de&#10; synonymes avec la recherche plein texte">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="file-fdw.html" title="F.16. file_fdw  --  accéder aux fichiers de données sur le système de&#10;  fichiers du serveur">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.14. dict_xsyn  --  dictionnaire d'exemple pour la recherche de
  synonymes avec la recherche plein texte </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> F.16. file_fdw  --  accéder aux fichiers de données sur le système de
-  fichiers du serveur</td></tr></table></div><div class="sect1" id="EARTHDISTANCE"><div class="titlepage"><div><div><h2 class="title" style="clear: both">F.15. earthdistance  --  calculer les distances circulaires <a href="#EARTHDISTANCE" class="id_link">#</a></h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="earthdistance.html#EARTHDISTANCE-CUBE-BASED">F.15.1. Distances sur Terre à partir de cubes</a></span></dt><dt><span class="sect2"><a href="earthdistance.html#EARTHDISTANCE-POINT-BASED">F.15.2. Distances sur Terre à partir de points</a></span></dt></dl></div><a id="id-1.11.7.26.2" class="indexterm"></a><p>
+  fichiers du serveur</td></tr></table></div></div>
+
+## F\.15\. earthdistance \-\- calculer les distances circulaires { id="EARTHDISTANCE" }
+
+<div class="pgContent"><div class="toc"><dl class="toc"><dt><span class="sect2"><a href="earthdistance.html#EARTHDISTANCE-CUBE-BASED">F.15.1. Distances sur Terre à partir de cubes</a></span></dt><dt><span class="sect2"><a href="earthdistance.html#EARTHDISTANCE-POINT-BASED">F.15.2. Distances sur Terre à partir de points</a></span></dt></dl></div><a id="id-1.11.7.26.2" class="indexterm"></a><p>
   Le module <code class="filename">earthdistance</code> fournit deux approches
   différentes pour calculer de grandes distances circulaires à la surface de la
   Terre. La première dépend du module <code class="filename">cube</code>.
@@ -26,7 +33,11 @@
    fonctions de <code class="filename">earthdistance</code> après l'installation, le
    chemin de recherche entier devrait contenir seulement les schémas de
    confiance.
-  </p></div><div class="sect2" id="EARTHDISTANCE-CUBE-BASED"><div class="titlepage"><div><div><h3 class="title">F.15.1. Distances sur Terre à partir de cubes <a href="#EARTHDISTANCE-CUBE-BASED" class="id_link">#</a></h3></div></div></div><p>
+  </p></div></div>
+
+### F\.15\.1\. Distances sur Terre à partir de cubes { id="EARTHDISTANCE-CUBE-BASED" }
+
+<div class="pgContent"><p>
    Les données sont stockées dans des cubes qui sont des points (les coins sont
    identiques), les trois coordonnées représentant la distance x, y et z au
    centre de la Terre. Un <a class="glossterm" href="glossary.html#GLOSSARY-DOMAIN"><em class="glossterm"><a class="glossterm" href="glossary.html#GLOSSARY-DOMAIN" title="Domain">domaine</a></em></a> <code class="type">earth</code> sur le type
@@ -123,7 +134,11 @@
         emplacement. Certains points de cette boîte sont plus éloignés que
         la distance circulaire indiquée. Une deuxième vérification utilisant
         <code class="function">earth_distance</code> doit, donc, être incluse dans la requête.
-       </p></td></tr></tbody></table></div></div><br class="table-break" /></div><div class="sect2" id="EARTHDISTANCE-POINT-BASED"><div class="titlepage"><div><div><h3 class="title">F.15.2. Distances sur Terre à partir de points <a href="#EARTHDISTANCE-POINT-BASED" class="id_link">#</a></h3></div></div></div><p>
+       </p></td></tr></tbody></table></div></div><br class="table-break" /></div>
+
+### F\.15\.2\. Distances sur Terre à partir de points { id="EARTHDISTANCE-POINT-BASED" }
+
+<div class="pgContent"><p>
    La seconde partie du module se fonde sur la représentation des emplacements
    sur Terre comme valeurs de type <code class="type">point</code>, pour lesquelles
    le premier composant représente la longitude en degrés, et
@@ -154,4 +169,4 @@
    compte des conditions particulières près des pôles et près des longitudes de
    +/- 180 degrés. La représentation par <code class="type">cube</code> évite ces
    discontinuités.
-  </p></div></div></div></body></html>
+  </p></div>

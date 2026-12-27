@@ -1,7 +1,22 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>TRUNCATE</title><link rel="stylesheet" type="text/css" href="stylesheet.css" /><link rev="made" href="pgsql-docs@lists.postgresql.org" /><meta name="generator" content="DocBook XSL Stylesheets Vsnapshot" /><link rel="prev" href="sql-start-transaction.html" title="START TRANSACTION" /><link rel="next" href="sql-unlisten.html" title="UNLISTEN" /></head><body id="docContent" class="container-fluid col-10"><div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">TRUNCATE</span><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-start-transaction.html" title="START TRANSACTION">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-unlisten.html" title="UNLISTEN">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">START TRANSACTION </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> UNLISTEN</td></tr></table></div><div class="refentry" id="SQL-TRUNCATE"><div class="titlepage"></div><a id="id-1.9.3.181.1" class="indexterm"></a><div class="refnamediv"><h2><span class="refentrytitle">TRUNCATE</span></h2><p>TRUNCATE — vide une table ou un ensemble de tables</p></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">TRUNCATE [ TABLE ] [ ONLY ] <em class="replaceable"><code>nom</code></em> [ * ] [, ... ]
+---
+title: "TRUNCATE"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">TRUNCATE</span><div class="supported-versions">Supported Versions: <a href="../18/sql-truncate.html">18</a> / <a href="../17/sql-truncate.html">17</a> / <strong>16</strong> / <a href="../15/sql-truncate.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-start-transaction.html" title="START TRANSACTION">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-unlisten.html" title="UNLISTEN">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">START TRANSACTION </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> UNLISTEN</td></tr></table></div><a id="SQL-TRUNCATE"></a><div class="titlepage"></div><a id="id-1.9.3.181.1" class="indexterm"></a></div>
+
+## <span class="refentrytitle">TRUNCATE</span>
+
+<div class="pgContent"><p>TRUNCATE — vide une table ou un ensemble de tables</p></div>
+
+## Synopsis
+
+<div class="pgContent"><pre class="synopsis">TRUNCATE [ TABLE ] [ ONLY ] <em class="replaceable"><code>nom</code></em> [ * ] [, ... ]
     [ RESTART IDENTITY | CONTINUE IDENTITY ] [ CASCADE | RESTRICT ]
-  </pre></div><div class="refsect1" id="id-1.9.3.181.5"><h2>Description</h2><p>
+  </pre></div>
+
+## Description { id="id-1.9.3.181.5" }
+
+<div class="pgContent"><p>
    La commande <code class="command">TRUNCATE</code> supprime rapidement toutes les
    lignes d'un ensemble de tables. Elle a le même effet qu'un
    <code class="command">DELETE</code> non qualifié sur chaque table, mais comme elle ne
@@ -9,7 +24,11 @@
    immédiatement l'espace disque, évitant ainsi une opération
    <code class="command">VACUUM</code>. Cette commande est particulièrement utile pour
    les tables volumineuses.
-  </p></div><div class="refsect1" id="id-1.9.3.181.6"><h2>Paramètres</h2><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
+  </p></div>
+
+## Paramètres { id="id-1.9.3.181.6" }
+
+<div class="pgContent"><div class="variablelist"><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>nom</code></em></span></dt><dd><p>
       Le nom d'une table à vider (pouvant être qualifié par le schéma). Si la
       clause <code class="literal">ONLY</code> est précisée avant le nom de la table,
       seule cette table est tronquée. Dans le cas contraire, la table et toutes
@@ -28,7 +47,11 @@
       Refuse le vidage si une des tables a des références de clés étrangères
       sur une table qui ne sont pas listées dans la commande. Cette option est
       active par défaut.
-     </p></dd></dl></div></div><div class="refsect1" id="id-1.9.3.181.7"><h2>Notes</h2><p>
+     </p></dd></dl></div></div>
+
+## Notes { id="id-1.9.3.181.7" }
+
+<div class="pgContent"><p>
    Vous devez avoir le droit <code class="literal">TRUNCATE</code> sur la table que vous
    voulez tronquer.
   </p><p>
@@ -89,7 +112,11 @@
    <code class="command">TRUNCATE</code> peut être utilisé pour les tables distantes si
    c'est supporté par le <span class="quote">« <span class="quote">Foreign Data Wrapper</span> »</span>. Voir, par exemple,
    <a class="xref" href="postgres-fdw.html" title="F.38. postgres_fdw -- accéder à des données enregistrées dans des serveurs PostgreSQL externes">postgres_fdw</a>.
-  </p></div><div class="refsect1" id="id-1.9.3.181.8"><h2>Exemples</h2><p>
+  </p></div>
+
+## Exemples { id="id-1.9.3.181.8" }
+
+<div class="pgContent"><p>
    Vider les tables <code class="literal">grossetable</code> et
    <code class="literal">grandetable</code> :
 
@@ -110,7 +137,11 @@ TRUNCATE bigtable, fattable RESTART IDENTITY;
    </p><pre class="programlisting">
 TRUNCATE uneautretable CASCADE;
    </pre><p>
-  </p></div><div class="refsect1" id="id-1.9.3.181.9"><h2>Compatibilité</h2><p>
+  </p></div>
+
+## Compatibilité { id="id-1.9.3.181.9" }
+
+<div class="pgContent"><p>
    Le standard SQL:2008 inclut une commande <code class="command">TRUNCATE</code> avec la
    syntaxe <code class="literal">TRUNCATE TABLE <em class="replaceable"><code>nom_table</code></em></code>.
    Les clauses <code class="literal">CONTINUE IDENTITY</code>/<code class="literal">RESTART IDENTITY</code>
@@ -119,4 +150,8 @@ TRUNCATE uneautretable CASCADE;
    sont laissés au choix de l'implémentation par le standard, donc les notes
    ci-dessus doivent être comprises et comparées avec les autres implémentations
    si nécessaire.
-  </p></div><div class="refsect1" id="id-1.9.3.181.10"><h2>Voir également</h2><span class="simplelist"><a class="xref" href="sql-delete.html" title="DELETE"><span class="refentrytitle">DELETE</span></a></span></div></div></div></body></html>
+  </p></div>
+
+## Voir également { id="id-1.9.3.181.10" }
+
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-delete.html" title="DELETE"><span class="refentrytitle">DELETE</span></a></span></div>

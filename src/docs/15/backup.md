@@ -1,0 +1,21 @@
+---
+title: "Chapitre 26. Sauvegardes et restaurations"
+---
+
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 15.19</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-node">Sauvegardes et restaurations</span><div class="supported-versions">Supported Versions: <a href="../18/backup.html">18</a> / <a href="../17/backup.html">17</a> / <a href="../16/backup.html">16</a> / <strong>15</strong></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="logfile-maintenance.html" title="25.3. Maintenance du fichier de traces">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="admin.html" title="Partie III. Administration du serveur">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="backup-dump.html" title="26.1. Sauvegarde SQL">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">25.3. Maintenance du fichier de traces </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 15.19">Sommaire</a></td><td width="40%" align="right" valign="top"> 26.1. Sauvegarde <acronym class="acronym">SQL</acronym></td></tr></table></div></div>
+
+## Chapitre 26\. Sauvegardes et restaurations { id="BACKUP" }
+
+<div class="pgContent"><div class="toc"><p><strong>Table des matières</strong></p><dl class="toc"><dt><span class="sect1"><a href="backup-dump.html">26.1. Sauvegarde <acronym class="acronym">SQL</acronym></a></span></dt><dd><dl><dt><span class="sect2"><a href="backup-dump.html#BACKUP-DUMP-RESTORE">26.1.1. Restaurer la sauvegarde</a></span></dt><dt><span class="sect2"><a href="backup-dump.html#BACKUP-DUMP-ALL">26.1.2. Utilisation de <span class="application">pg_dumpall</span></a></span></dt><dt><span class="sect2"><a href="backup-dump.html#BACKUP-DUMP-LARGE">26.1.3. Gérer les grosses bases de données</a></span></dt></dl></dd><dt><span class="sect1"><a href="backup-file.html">26.2. Sauvegarde de niveau système de fichiers</a></span></dt><dt><span class="sect1"><a href="continuous-archiving.html">26.3. Archivage continu et récupération d'un instantané (PITR)</a></span></dt><dd><dl><dt><span class="sect2"><a href="continuous-archiving.html#BACKUP-ARCHIVING-WAL">26.3.1. Configurer l'archivage des journaux de transactions</a></span></dt><dt><span class="sect2"><a href="continuous-archiving.html#BACKUP-BASE-BACKUP">26.3.2. Réaliser une sauvegarde de base</a></span></dt><dt><span class="sect2"><a href="continuous-archiving.html#BACKUP-LOWLEVEL-BASE-BACKUP">26.3.3. Effectuer une sauvegarde de base avec l'API bas niveau</a></span></dt><dt><span class="sect2"><a href="continuous-archiving.html#BACKUP-PITR-RECOVERY">26.3.4. Restauration à partir d'un archivage continu</a></span></dt><dt><span class="sect2"><a href="continuous-archiving.html#BACKUP-TIMELINES">26.3.5. Lignes temporelles (<span class="foreignphrase"><em class="foreignphrase">Timelines</em></span>)</a></span></dt><dt><span class="sect2"><a href="continuous-archiving.html#BACKUP-TIPS">26.3.6. Conseils et exemples</a></span></dt><dt><span class="sect2"><a href="continuous-archiving.html#CONTINUOUS-ARCHIVING-CAVEATS">26.3.7. Restrictions</a></span></dt></dl></dd></dl></div><a id="id-1.6.13.2" class="indexterm"></a><p>
+  Comme tout ce qui contient des données importantes, les bases de données
+  <span class="productname">PostgreSQL</span> doivent être sauvegardées
+  régulièrement. Bien que la procédure soit assez simple, il est important de
+  comprendre les techniques et hypothèses sous-jacentes.
+ </p><p>
+  Il y a trois approches fondamentalement différentes pour sauvegarder les
+  données de <span class="productname">PostgreSQL</span> :
+  </p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p><acronym class="acronym">la sauvegarde SQL ;</acronym></p></li><li class="listitem"><p>la sauvegarde au niveau du système de
+     fichiers ;</p></li><li class="listitem"><p>l'archivage continu.</p></li></ul></div><p>
+  Chacune a ses avantages et ses inconvénients. Elles sont toutes analysées,
+  chacune leur tour, dans les sections suivantes.
+ </p></div>
