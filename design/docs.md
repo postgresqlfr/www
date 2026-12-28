@@ -80,6 +80,21 @@ pas de partie toute seule : un mainteneur lance de temps en temps `make trad-sor
 pour retrier les fichiers. Ce tri n'est pas fait par `make trad`, pour que le
 build ne modifie pas les fichiers versionnés.
 
+## Vérification des fichiers PO
+
+Chaque pull request qui modifie `trad/*.po` déclenche le workflow
+`trad-lint.yml` :
+
+- `msgfmt --check-format` (gettext) vérifie la syntaxe PO ;
+- `scripts/build/trad_lint.py` vérifie que chaque msgstr est du XML bien
+  formé, garde les `linkend`/`id`/`endterm` du msgid et ses entités
+  (`&version;`...). Les balises de mise en forme, les url et les entités
+  typographiques (`&nbsp;`, `&mdash;`...) peuvent varier.
+
+En CI, seules les entrées modifiées par la PR sont vérifiées (`--base
+origin/main`), pour ne pas bloquer une PR à cause de défauts déjà présents.
+En local : `make trad-lint` (tout) ou `make trad-lint TRAD_BASE=origin/main`.
+
 ## Import des fichiers PO
 
 Les fichiers PO sont initialisés en comparant les fichiers 
