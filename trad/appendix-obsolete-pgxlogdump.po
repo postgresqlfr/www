@@ -1,0 +1,53 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 5 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: appendix-obsolete-pgxlogdump.sgml:7
+msgid "<command>pg_xlogdump</command> renamed to <command>pg_waldump</command>"
+msgstr ""
+"<command>pg_xlogdump</command> renommé en <command>pg_waldump</command>"
+
+#. sect1/indexterm/primary
+#: appendix-obsolete-pgxlogdump.sgml:10 appendix-obsolete-pgxlogdump.sgml:17
+msgid "pg_xlogdump"
+msgstr "pg_xlogdump"
+
+#. sect1/indexterm/see
+#: appendix-obsolete-pgxlogdump.sgml:11
+msgid "pg_waldump"
+msgstr "pg_waldump"
+
+#. sect1/para
+#: appendix-obsolete-pgxlogdump.sgml:15
+msgid ""
+"PostgreSQL 9.6 and below provided a command named "
+"<command>pg_xlogdump</command>"
+msgstr ""
+"PostgreSQL 9.6 et les versions antérieures fournissaient une commande nommée "
+"<command>pg_xlogdump</command>"
+
+#. sect1/para
+#: appendix-obsolete-pgxlogdump.sgml:18
+msgid ""
+"to read write-ahead-log (WAL) files. This command was renamed to "
+"<command>pg_waldump</command>, see <xref linkend=\"pgwaldump\"/> for "
+"documentation of <command>pg_waldump</command> and see <link "
+"linkend=\"release-prior\">the release notes for PostgreSQL 10</link> for "
+"details on this change."
+msgstr ""
+"pour lire les fichiers des journaux de transactions (WAL). Cette commande a "
+"été renommée en <command>pg_waldump</command>, voir <xref "
+"linkend=\"pgwaldump\"/> pour la documentation de "
+"<command>pg_resetwal</command> et voir les <link linkend=\"release-"
+"prior\">notes de version de PostgreSQL 10</link> pour les détails sur ce "
+"changement."

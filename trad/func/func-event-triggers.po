@@ -1,0 +1,434 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 62 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: func/func-event-triggers.sgml:2
+msgid "Event Trigger Functions"
+msgstr "Fonctions de trigger d'événement"
+
+#. sect1/para
+#: func/func-event-triggers.sgml:5
+msgid ""
+"<productname>PostgreSQL</productname> provides these helper functions to "
+"retrieve information from event triggers."
+msgstr ""
+"<productname>PostgreSQL</productname> fournit des fonctions d'aide pour "
+"récupérer des informations sur les triggers d'événement."
+
+#. sect1/para
+#: func/func-event-triggers.sgml:10
+msgid ""
+"For more information about event triggers, see <xref linkend=\"event-"
+"triggers\"/>."
+msgstr ""
+"Pour plus d'informations sur les triggers d'événement, voir <xref "
+"linkend=\"event-triggers\"/>."
+
+#. sect1/sect2/title
+#: func/func-event-triggers.sgml:15
+msgid "Capturing Changes at Command End"
+msgstr "Capturer les modifications à la fin d'une commande"
+
+#. sect1/sect2/indexterm/primary
+#: func/func-event-triggers.sgml:18
+msgid "pg_event_trigger_ddl_commands"
+msgstr "pg_event_trigger_ddl_commands"
+
+#. sect1/sect2/para
+#: func/func-event-triggers.sgml:26
+msgid ""
+"<function>pg_event_trigger_ddl_commands</function> returns a list of "
+"<acronym>DDL</acronym> commands executed by each user action, when invoked in"
+" a function attached to a <literal>ddl_command_end</literal> event trigger. "
+"If called in any other context, an error is raised. "
+"<function>pg_event_trigger_ddl_commands</function> returns one row for each "
+"base command executed; some commands that are a single SQL sentence may "
+"return more than one row. This function returns the following columns:"
+msgstr ""
+"<function>pg_event_trigger_ddl_commands</function> renvoie une liste de "
+"commandes <acronym>DDL</acronym> exécutées par chaque action utilisateur, "
+"lorsqu'elles sont appelées dans une fonction attachée à un trigger "
+"d'événement <literal>ddl_command_end</literal>. Si appelé d'un autre "
+"contexte, une erreur est levée. "
+"<function>pg_event_trigger_ddl_commands</function> renvoie une ligne pour "
+"chaque commande de base exécutée&nbsp;; certaines commandes qui sont une "
+"simple phrase SQL pourraient renvoyer plus d'une ligne. Cette fonction "
+"renvoie les colonnes suivantes&nbsp;:"
+
+#. sect1/sect2/para/informaltable/tgroup/thead/row/entry
+#: func/func-event-triggers.sgml:40 func/func-event-triggers.sgml:130
+msgid "Name"
+msgstr "Nom"
+
+#. sect1/sect2/para/informaltable/tgroup/thead/row/entry
+#: func/func-event-triggers.sgml:41 func/func-event-triggers.sgml:131
+msgid "Type"
+msgstr "Type"
+
+#. sect1/sect2/para/informaltable/tgroup/thead/row/entry
+#: func/func-event-triggers.sgml:42 func/func-event-triggers.sgml:132
+#: func/func-event-triggers.sgml:272
+msgid "Description"
+msgstr "Description"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-event-triggers.sgml:48 func/func-event-triggers.sgml:138
+msgid "<literal>classid</literal>"
+msgstr "<literal>classid</literal>"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-event-triggers.sgml:49 func/func-event-triggers.sgml:54
+#: func/func-event-triggers.sgml:139 func/func-event-triggers.sgml:144
+msgid "<type>oid</type>"
+msgstr "<type>oid</type>"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-event-triggers.sgml:50
+msgid "OID of catalog the object belongs in"
+msgstr "OID du catalogue d'appartenance de l'objet"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-event-triggers.sgml:53 func/func-event-triggers.sgml:143
+msgid "<literal>objid</literal>"
+msgstr "<literal>objid</literal>"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-event-triggers.sgml:55 func/func-event-triggers.sgml:145
+msgid "OID of the object itself"
+msgstr "OID de l'objet lui-même"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-event-triggers.sgml:58 func/func-event-triggers.sgml:148
+msgid "<literal>objsubid</literal>"
+msgstr "<literal>objsubid</literal>"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-event-triggers.sgml:59 func/func-event-triggers.sgml:149
+msgid "<type>integer</type>"
+msgstr "<type>integer</type>"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-event-triggers.sgml:60 func/func-event-triggers.sgml:150
+msgid "Sub-object ID (e.g., attribute number for a column)"
+msgstr ""
+"identifiant du sous-objet (par exemple, le numéro d'attribut pour une "
+"colonne)"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-event-triggers.sgml:63
+msgid "<literal>command_tag</literal>"
+msgstr "<literal>command_tag</literal>"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-event-triggers.sgml:64 func/func-event-triggers.sgml:69
+#: func/func-event-triggers.sgml:74 func/func-event-triggers.sgml:82
+#: func/func-event-triggers.sgml:174 func/func-event-triggers.sgml:179
+#: func/func-event-triggers.sgml:187 func/func-event-triggers.sgml:196
+msgid "<type>text</type>"
+msgstr "<type>text</type>"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-event-triggers.sgml:65
+msgid "Command tag"
+msgstr "Balise de commande"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-event-triggers.sgml:68 func/func-event-triggers.sgml:173
+msgid "<literal>object_type</literal>"
+msgstr "<literal>object_type</literal>"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-event-triggers.sgml:70 func/func-event-triggers.sgml:175
+msgid "Type of the object"
+msgstr "Type de l'objet"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-event-triggers.sgml:73 func/func-event-triggers.sgml:178
+msgid "<literal>schema_name</literal>"
+msgstr "<literal>schema_name</literal>"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-event-triggers.sgml:76
+msgid ""
+"Name of the schema the object belongs in, if any; otherwise "
+"<literal>NULL</literal>. No quoting is applied."
+msgstr ""
+"Nom du schéma d'appartenance de l'objet, s'il existe&nbsp;; sinon "
+"<literal>NULL</literal>. Aucun guillemet n'est utilisé."
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-event-triggers.sgml:81 func/func-event-triggers.sgml:195
+msgid "<literal>object_identity</literal>"
+msgstr "<literal>object_identity</literal>"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-event-triggers.sgml:84 func/func-event-triggers.sgml:198
+msgid ""
+"Text rendering of the object identity, schema-qualified. Each identifier "
+"included in the identity is quoted if necessary."
+msgstr ""
+"Texte indiquant l'identité de l'objet, qualifié du schéma. Chaque identifiant"
+" inclus dans l'identifié est entre guillemets si nécessaire."
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-event-triggers.sgml:89
+msgid "<literal>in_extension</literal>"
+msgstr "<literal>in_extension</literal>"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-event-triggers.sgml:90 func/func-event-triggers.sgml:154
+#: func/func-event-triggers.sgml:159 func/func-event-triggers.sgml:167
+msgid "<type>boolean</type>"
+msgstr "<type>boolean</type>"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-event-triggers.sgml:91
+msgid "True if the command is part of an extension script"
+msgstr "True si la commande fait partie d'un script d'extension"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-event-triggers.sgml:94
+msgid "<literal>command</literal>"
+msgstr "<literal>command</literal>"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-event-triggers.sgml:95
+msgid "<type>pg_ddl_command</type>"
+msgstr "<type>pg_ddl_command</type>"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-event-triggers.sgml:97
+msgid ""
+"A complete representation of the command, in internal format. This cannot be "
+"output directly, but it can be passed to other functions to obtain different "
+"pieces of information about the command."
+msgstr ""
+"Une représentation complète de la commande dans le format interne. Ceci ne "
+"peut être affiché directement mais peut être passé à d'autres fonctions pour "
+"obtenir différentes pièces d'information sur la commande."
+
+#. sect1/sect2/title
+#: func/func-event-triggers.sgml:110
+msgid "Processing Objects Dropped by a DDL Command"
+msgstr "Traitement des objets supprimés par une commande DDL"
+
+#. sect1/sect2/indexterm/primary
+#: func/func-event-triggers.sgml:113
+msgid "pg_event_trigger_dropped_objects"
+msgstr "pg_event_trigger_dropped_objects"
+
+#. sect1/sect2/para
+#: func/func-event-triggers.sgml:121
+msgid ""
+"<function>pg_event_trigger_dropped_objects</function> returns a list of all "
+"objects dropped by the command in whose <literal>sql_drop</literal> event it "
+"is called. If called in any other context, an error is raised. This function "
+"returns the following columns:"
+msgstr ""
+"<function>pg_event_trigger_dropped_objects</function> renvoie une liste de "
+"tous les objets supprimés par la commande pour laquelle l'événement "
+"<literal>sql_drop</literal> a été appelé. Si elle est appelée dans un autre "
+"contexte, une erreur est levée. Cette fonction renvoie les colonnes "
+"suivantes&nbsp;:"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-event-triggers.sgml:140
+msgid "OID of catalog the object belonged in"
+msgstr "OID du catalogue d'appartenance de l'objet"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-event-triggers.sgml:153
+msgid "<literal>original</literal>"
+msgstr "<literal>original</literal>"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-event-triggers.sgml:155
+msgid "True if this was one of the root object(s) of the deletion"
+msgstr "True s'il s'agit d'un des objets racines de la suppression"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-event-triggers.sgml:158
+msgid "<literal>normal</literal>"
+msgstr "<literal>normal</literal>"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-event-triggers.sgml:161
+msgid ""
+"True if there was a normal dependency relationship in the dependency graph "
+"leading to this object"
+msgstr ""
+"True s'il y avait une relation de dépendance normale dans le graphe de "
+"dépendance amenant à cet objet"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-event-triggers.sgml:166
+msgid "<literal>is_temporary</literal>"
+msgstr "<literal>is_temporary</literal>"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-event-triggers.sgml:169
+msgid "True if this was a temporary object"
+msgstr "True si c'était un objet temporaire"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-event-triggers.sgml:181
+msgid ""
+"Name of the schema the object belonged in, if any; otherwise "
+"<literal>NULL</literal>. No quoting is applied."
+msgstr ""
+"Nom du schéma d'appartenance de l'objet, s'il existe&nbsp;; sinon "
+"<literal>NULL</literal>. Aucun guillemet n'est utilisé."
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-event-triggers.sgml:186
+msgid "<literal>object_name</literal>"
+msgstr "<literal>object_name</literal>"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-event-triggers.sgml:189
+msgid ""
+"Name of the object, if the combination of schema and name can be used as a "
+"unique identifier for the object; otherwise <literal>NULL</literal>. No "
+"quoting is applied, and name is never schema-qualified."
+msgstr ""
+"Nom de l'objet, si la combinaison du schéma et du nom peut être utilisée "
+"comme un identifiant unique pour l'objet&nbsp;; sinon "
+"<literal>NULL</literal>. Aucun guillemet n'est utilisé, et le nom n'est "
+"jamais qualifié du schéma."
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-event-triggers.sgml:203
+msgid "<literal>address_names</literal>"
+msgstr "<literal>address_names</literal>"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-event-triggers.sgml:204 func/func-event-triggers.sgml:215
+msgid "<type>text[]</type>"
+msgstr "<type>text[]</type>"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-event-triggers.sgml:206
+msgid ""
+"An array that, together with <literal>object_type</literal> and "
+"<literal>address_args</literal>, can be used by the "
+"<function>pg_get_object_address</function> function to recreate the object "
+"address in a remote server containing an identically named object of the same"
+" kind."
+msgstr ""
+"Un tableau qui, avec <literal>object_type</literal> et "
+"<literal>address_args</literal>, peut être utilisé dans la fonction "
+"<function>pg_get_object_address</function> pour recréer l'adresse de l'objet "
+"dans un serveur distant contenant un objet nommé de façon identique et de "
+"même type."
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-event-triggers.sgml:214
+msgid "<literal>address_args</literal>"
+msgstr "<literal>address_args</literal>"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-event-triggers.sgml:217
+msgid "Complement for <literal>address_names</literal>"
+msgstr "Complément pour <literal>address_names</literal>"
+
+#. sect1/sect2/para
+#: func/func-event-triggers.sgml:226
+msgid ""
+"The <function>pg_event_trigger_dropped_objects</function> function can be "
+"used in an event trigger like this:"
+msgstr ""
+"La fonction <function>pg_event_trigger_dropped_objects</function> peut être "
+"utilisée dans un trigger d'événement tel que&nbsp;:"
+
+#. sect1/sect2/title
+#: func/func-event-triggers.sgml:253
+msgid "Handling a Table Rewrite Event"
+msgstr "Gérer un événement de réécriture de table"
+
+#. sect1/sect2/para
+#: func/func-event-triggers.sgml:256
+msgid ""
+"The functions shown in <xref linkend=\"functions-event-trigger-table-"
+"rewrite\"/> provide information about a table for which a "
+"<literal>table_rewrite</literal> event has just been called. If called in any"
+" other context, an error is raised."
+msgstr ""
+"Les fonctions listées dans <xref linkend=\"functions-event-trigger-table-"
+"rewrite\"/> fournissent des informations sur une table pour laquelle "
+"l'événement <literal>table_rewrite</literal> a été justement appelé. Si "
+"appelée dans un autre contexte, une erreur est levée."
+
+#. sect1/sect2/table/title
+#: func/func-event-triggers.sgml:264
+msgid "Table Rewrite Information Functions"
+msgstr "Fonctions d'informations sur la réécriture de table"
+
+#. sect1/sect2/table/tgroup/thead/row/entry/para
+#: func/func-event-triggers.sgml:269
+msgid "Function"
+msgstr "Fonction"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-event-triggers.sgml:281
+msgid "pg_event_trigger_table_rewrite_oid"
+msgstr "pg_event_trigger_table_rewrite_oid"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: func/func-event-triggers.sgml:283
+msgid ""
+"<function>pg_event_trigger_table_rewrite_oid</function> () "
+"<returnvalue>oid</returnvalue>"
+msgstr ""
+"<function>pg_event_trigger_table_rewrite_oid</function> () "
+"<returnvalue>oid</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: func/func-event-triggers.sgml:287
+msgid "Returns the OID of the table about to be rewritten."
+msgstr "Renvoie l'OID de la table à réécrire."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-event-triggers.sgml:294
+msgid "pg_event_trigger_table_rewrite_reason"
+msgstr "pg_event_trigger_table_rewrite_reason"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: func/func-event-triggers.sgml:296
+msgid ""
+"<function>pg_event_trigger_table_rewrite_reason</function> () "
+"<returnvalue>integer</returnvalue>"
+msgstr ""
+"<function>pg_event_trigger_table_rewrite_reason</function> () "
+"<returnvalue>integer</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: func/func-event-triggers.sgml:300
+msgid ""
+"Returns a code explaining the reason(s) for rewriting. The value is a bitmap "
+"built from the following values: <literal>1</literal> (the table has changed "
+"its persistence), <literal>2</literal> (default value of a column has "
+"changed), <literal>4</literal> (a column has a new data type) and "
+"<literal>8</literal> (the table access method has changed)."
+msgstr ""
+"Renvoie un code expliquant les raisons de la réécriture. La valeur est un "
+"champ de bits construit à partir des valeurs suivantes&nbsp;: "
+"<literal>1</literal> (la persistence de la table a été modifiée), "
+"<literal>2</literal> (la valeur par défaut d'une colonne a été modifiée), "
+"<literal>4</literal> (le type de données de la colonne a été modifié) et "
+"<literal>8</literal> (la méthode d'accès à la table a été modifiée)."
+
+#. sect1/sect2/para
+#: func/func-event-triggers.sgml:313
+msgid "These functions can be used in an event trigger like this:"
+msgstr ""
+"Ces fonctions peuvent être utilisées dans un trigger d'événement ainsi&nbsp;:"

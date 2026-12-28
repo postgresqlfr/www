@@ -1,0 +1,419 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 49 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/alter_opfamily.sgml:8 ref/alter_opfamily.sgml:12
+msgid "ALTER OPERATOR FAMILY"
+msgstr "ALTER OPERATOR FAMILY"
+
+#. refentry/refmeta
+#: ref/alter_opfamily.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/alter_opfamily.sgml:18
+msgid "<refname>ALTER OPERATOR FAMILY</refname>"
+msgstr "<refname>ALTER OPERATOR FAMILY</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/alter_opfamily.sgml:19
+msgid "change the definition of an operator family"
+msgstr "Modifier la définition d'une famille d'opérateur"
+
+#. refentry/refsect1/title
+#: ref/alter_opfamily.sgml:48
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/alter_opfamily.sgml:51
+msgid ""
+"<command>ALTER OPERATOR FAMILY</command> changes the definition of an "
+"operator family. You can add operators and support functions to the family, "
+"remove them from the family, or change the family's name or owner."
+msgstr ""
+"<command>ALTER OPERATOR FAMILY</command> modifie la définition d'une famille "
+"d'opérateur. Vous pouvez ajouter des opérateurs et des fonctions du support à"
+" la famille, les supprimer ou modifier le nom et le propriétaire de la "
+"famille."
+
+#. refentry/refsect1/para
+#: ref/alter_opfamily.sgml:58
+msgid ""
+"When operators and support functions are added to a family with "
+"<command>ALTER OPERATOR FAMILY</command>, they are not part of any specific "
+"operator class within the family, but are just <quote>loose</quote> within "
+"the family. This indicates that these operators and functions are compatible "
+"with the family's semantics, but are not required for correct functioning of "
+"any specific index. (Operators and functions that are so required should be "
+"declared as part of an operator class, instead; see <xref linkend=\"sql-"
+"createopclass\"/>.) <productname>PostgreSQL</productname> will allow loose "
+"members of a family to be dropped from the family at any time, but members of"
+" an operator class cannot be dropped without dropping the whole class and any"
+" indexes that depend on it. Typically, single-data-type operators and "
+"functions are part of operator classes because they are needed to support an "
+"index on that specific data type, while cross-data-type operators and "
+"functions are made loose members of the family."
+msgstr ""
+"Quand les opérateurs et fonctions de support sont ajoutés à une famille avec "
+"la commande <command>ALTER OPERATOR FAMILY</command>, ils ne font partie "
+"d'aucune classe d'opérateurs spécifique à l'intérieur de la famille. Ils sont"
+" <quote>lâches</quote> dans la famille. Ceci indique que ces opérateurs et "
+"fonctions sont compatibles avec la sémantique de la famille mais qu'ils ne "
+"sont pas requis pour un fonctionnement correct d'un index spécifique. (Les "
+"opérateurs et fonctions qui sont ainsi nécessaires doivent être déclarés "
+"comme faisant partie d'une classe d'opérateurs&nbsp;; voir <xref "
+"linkend=\"sql-createopclass\"/>.) <productname>PostgreSQL</productname> "
+"autorise la suppression des membres lâches d'une famille à tout moment, mais "
+"les membres d'une classe d'opérateurs ne peuvent pas être supprimés sans "
+"supprimer toute la classe et les index qui en dépendent. Typiquement, les "
+"opérateurs et fonctions sur un seul type de données font partie des classes "
+"d'opérateurs car ils ont besoin de supporter un index sur ce type de données "
+"spécifique alors que les opérateurs et familles inter-types sont fait de "
+"membres lâches de la famille."
+
+#. refentry/refsect1/para
+#: ref/alter_opfamily.sgml:77
+msgid ""
+"You must be a superuser to use <command>ALTER OPERATOR FAMILY</command>. "
+"(This restriction is made because an erroneous operator family definition "
+"could confuse or even crash the server.)"
+msgstr ""
+"Vous devez être superutilisateur pour utiliser <command>ALTER OPERATOR "
+"FAMILY</command>. (Cette restriction est faite parce qu'une définition "
+"erronée d'une famille d'opérateur pourrait gêner, voire même arrêter "
+"brutalement le serveur.)"
+
+#. refentry/refsect1/para
+#: ref/alter_opfamily.sgml:83
+msgid ""
+"<command>ALTER OPERATOR FAMILY</command> does not presently check whether the"
+" operator family definition includes all the operators and functions required"
+" by the index method, nor whether the operators and functions form a self-"
+"consistent set. It is the user's responsibility to define a valid operator "
+"family."
+msgstr ""
+"<command>ALTER OPERATOR FAMILY</command> ne vérifie pas encore si la "
+"définition de l'opérateur de famille inclut tous les opérateurs et fonctions "
+"requis par la méthode d'indexage, ni si les opérateurs et les fonctions "
+"forment un ensemble cohérent et suffisant. C'est de la responsabilité de "
+"l'utilisateur de définir une famille d'opérateur valide."
+
+#. refentry/refsect1/para
+#: ref/alter_opfamily.sgml:91
+msgid "Refer to <xref linkend=\"xindex\"/> for further information."
+msgstr "Voir <xref linkend=\"xindex\"/> pour plus d'informations."
+
+#. refentry/refsect1/title
+#: ref/alter_opfamily.sgml:96
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_opfamily.sgml:100
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_opfamily.sgml:103
+msgid "The name (optionally schema-qualified) of an existing operator family."
+msgstr "Le nom d'une famille d'opérateur (pouvant être qualifié du schéma)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_opfamily.sgml:110
+msgid "<replaceable class=\"parameter\">index_method</replaceable>"
+msgstr "<replaceable class=\"parameter\">méthode_indexage</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_opfamily.sgml:113
+msgid "The name of the index method this operator family is for."
+msgstr "Le nom de la méthode d'indexage."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_opfamily.sgml:119
+msgid "<replaceable class=\"parameter\">strategy_number</replaceable>"
+msgstr "<replaceable class=\"parameter\">numero_strategie</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_opfamily.sgml:122
+msgid ""
+"The index method's strategy number for an operator associated with the "
+"operator family."
+msgstr ""
+"Le numéro de stratégie de la méthode d'indexage pour un opérateur associé "
+"avec la famille."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_opfamily.sgml:129
+msgid "<replaceable class=\"parameter\">operator_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_opérateur</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_opfamily.sgml:132
+msgid ""
+"The name (optionally schema-qualified) of an operator associated with the "
+"operator family."
+msgstr ""
+"Le nom d'un opérateur (pouvant être qualifié du schéma) associé avec la "
+"famille d'opérateur."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_opfamily.sgml:139
+msgid "<replaceable class=\"parameter\">op_type</replaceable>"
+msgstr "<replaceable class=\"parameter\">type_op</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_opfamily.sgml:142
+msgid ""
+"In an <literal>OPERATOR</literal> clause, the operand data type(s) of the "
+"operator, or <literal>NONE</literal> to signify a prefix operator. Unlike the"
+" comparable syntax in <command>CREATE OPERATOR CLASS</command>, the operand "
+"data types must always be specified."
+msgstr ""
+"Dans une clause <literal>OPERATOR</literal>, les types de données en opérande"
+" de l'opérateur, ou <literal>NONE</literal> pour signifier un opérateur "
+"préfixe. Contrairement à la syntaxe comparable de <command>CREATE OPERATOR "
+"CLASS</command>, les types de données en opérande doivent toujours être "
+"précisés."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_opfamily.sgml:150
+msgid ""
+"In an <literal>ADD FUNCTION</literal> clause, the operand data type(s) the "
+"function is intended to support, if different from the input data type(s) of "
+"the function. For B-tree comparison functions and hash functions it is not "
+"necessary to specify <replaceable class=\"parameter\">op_type</replaceable> "
+"since the function's input data type(s) are always the correct ones to use. "
+"For B-tree sort support functions, B-Tree equal image functions, and all "
+"functions in GiST, SP-GiST and GIN operator classes, it is necessary to "
+"specify the operand data type(s) the function is to be used with."
+msgstr ""
+"Dans une clause <literal>ADD FUNCTION</literal>, les types de données des "
+"opérandes que la fonction est sensée supporter, si différent des types de "
+"données en entrée de la fonction. Pour les fonctions de comparaison des index"
+" B-tree et hash, il n'est pas strictement nécessaire de spécifier "
+"<replaceable class=\"parameter\">type_op</replaceable> car les types de "
+"données en entrée de la fonction sont toujours les bons à utiliser. Pour les "
+"fonctions de tri des index B-tree, les fonctions d'égalité d'image B-Tree, "
+"ainsi que pour toutes les fonctions des classes d'opérateurs GIST, SP-GiST et"
+" GIN, il est nécessaire de spécifier le type de données en entrée qui sera "
+"utilisé par la fonction."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_opfamily.sgml:163
+msgid ""
+"In a <literal>DROP FUNCTION</literal> clause, the operand data type(s) the "
+"function is intended to support must be specified."
+msgstr ""
+"Dans une clause <literal>DROP FUNCTION</literal>, les types de données en "
+"opérande que la fonction est sensée supporter doivent être précisés. Pour les"
+" index GiST, SP-GiST et GIN, les types en question pourraient ne pas être "
+"identiques aux des arguments en entrée de la fonction."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_opfamily.sgml:170
+msgid "<replaceable class=\"parameter\">sort_family_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_famille_tri</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_opfamily.sgml:173
+msgid ""
+"The name (optionally schema-qualified) of an existing "
+"<literal>btree</literal> operator family that describes the sort ordering "
+"associated with an ordering operator."
+msgstr ""
+"Le nom d'une famille d'opérateur <literal>btree</literal> (pouvant être "
+"qualifié du schéma) décrivant l'ordre de tri associé à l'opérateur de tri."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_opfamily.sgml:179
+msgid ""
+"If neither <literal>FOR SEARCH</literal> nor <literal>FOR ORDER BY</literal> "
+"is specified, <literal>FOR SEARCH</literal> is the default."
+msgstr ""
+"Si ni <literal>FOR SEARCH</literal> ni <literal>FOR ORDER BY</literal> ne "
+"sont indiqués, <literal>FOR SEARCH</literal> est la valeur par défaut."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_opfamily.sgml:186
+msgid "<replaceable class=\"parameter\">support_number</replaceable>"
+msgstr "<replaceable class=\"parameter\">numero_support</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_opfamily.sgml:189
+msgid ""
+"The index method's support function number for a function associated with the"
+" operator family."
+msgstr ""
+"Le numéro de la fonction de support de la méthode d'indexage associé avec la "
+"famille d'opérateur."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_opfamily.sgml:196
+msgid "<replaceable class=\"parameter\">function_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_fonction</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_opfamily.sgml:199
+msgid ""
+"The name (optionally schema-qualified) of a function that is an index method "
+"support function for the operator family. If no argument list is specified, "
+"the name must be unique in its schema."
+msgstr ""
+"Le nom (en option qualifié du schéma) d'une fonction qui est une fonction de "
+"support d'une méthode d'index pour la famille d'opérateur. Si aucune liste "
+"d'argument n'est spécifiée, le nom doit être unique dans son schéma."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_opfamily.sgml:207
+msgid "<replaceable class=\"parameter\">argument_type</replaceable>"
+msgstr "<replaceable class=\"parameter\">argument_types</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_opfamily.sgml:210
+msgid "The parameter data type(s) of the function."
+msgstr "Les types de données pour les arguments de la fonction."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_opfamily.sgml:216
+msgid "<replaceable class=\"parameter\">new_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_nom</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_opfamily.sgml:219
+msgid "The new name of the operator family."
+msgstr "Le nouveau nom de la famille d'opérateur"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_opfamily.sgml:225
+msgid "<replaceable class=\"parameter\">new_owner</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_propriétaire</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_opfamily.sgml:228
+msgid "The new owner of the operator family."
+msgstr "Le nouveau propriétaire de la famille d'opérateur"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_opfamily.sgml:234
+msgid "<replaceable class=\"parameter\">new_schema</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_schema</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_opfamily.sgml:237
+msgid "The new schema for the operator family."
+msgstr "Le nouveau schéma de la famille d'opérateur."
+
+#. refentry/refsect1/para
+#: ref/alter_opfamily.sgml:244
+msgid ""
+"The <literal>OPERATOR</literal> and <literal>FUNCTION</literal> clauses can "
+"appear in any order."
+msgstr ""
+"Les clauses <literal>OPERATOR</literal> et <literal>FUNCTION</literal> "
+"peuvent apparaître dans n'importe quel ordre."
+
+#. refentry/refsect1/title
+#: ref/alter_opfamily.sgml:251
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/alter_opfamily.sgml:254
+msgid ""
+"Notice that the <literal>DROP</literal> syntax only specifies the "
+"<quote>slot</quote> in the operator family, by strategy or support number and"
+" input data type(s). The name of the operator or function occupying the slot "
+"is not mentioned. Also, for <literal>DROP FUNCTION</literal> the type(s) to "
+"specify are the input data type(s) the function is intended to support; for "
+"GiST, SP-GiST and GIN indexes this might have nothing to do with the actual "
+"input argument types of the function."
+msgstr ""
+"Notez que la syntaxe <literal>DROP</literal> spécifie uniquement le "
+"<quote>slot</quote> dans la famille d'opérateur, par stratégie ou numéro de "
+"support et types de données en entrée. Le nom de l'opérateur ou de la "
+"fonction occupant le slot n'est pas mentionné. De plus, pour <literal>DROP "
+"FUNCTION</literal>, les types à spécifier sont les types de données en entrée"
+" que la fonction doit supporter&nbsp;; pour les index GIN et GiST, ceci "
+"pourrait ne rien avoir à faire avec les types d'argument en entrée de la "
+"fonction."
+
+#. refentry/refsect1/para
+#: ref/alter_opfamily.sgml:264
+msgid ""
+"Because the index machinery does not check access permissions on functions "
+"before using them, including a function or operator in an operator family is "
+"tantamount to granting public execute permission on it. This is usually not "
+"an issue for the sorts of functions that are useful in an operator family."
+msgstr ""
+"Comme le processus des index ne vérifie pas les droits sur les fonctions "
+"avant de les utiliser, inclure une fonction ou un opérateur dans une famille "
+"d'opérateur est équivalent à donner le droit d'exécution à public. Ceci n'est"
+" généralement pas un problème pour les tris de fonction qui sont utiles à une"
+" famille d'opérateur."
+
+#. refentry/refsect1/para
+#: ref/alter_opfamily.sgml:272
+msgid ""
+"The operators should not be defined by SQL functions. An SQL function is "
+"likely to be inlined into the calling query, which will prevent the optimizer"
+" from recognizing that the query matches an index."
+msgstr ""
+"Les opérateurs ne doivent pas être définis par des fonctions SQL. Une "
+"fonction SQL risque d'être remplacée dans la requête appelante, ce qui "
+"empêchera l'optimiseur de savoir si la requête peut utiliser un index."
+
+#. refentry/refsect1/title
+#: ref/alter_opfamily.sgml:279
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/alter_opfamily.sgml:282
+msgid ""
+"The following example command adds cross-data-type operators and support "
+"functions to an operator family that already contains B-tree operator classes"
+" for data types <type>int4</type> and <type>int2</type>."
+msgstr ""
+"La commande exemple suivant ajoute des opérateurs inter-type de données et "
+"ajoute les fonctions de support pour une famille d'opérateur qui contient "
+"déjà les classes d'opérateurs Btree pour les types de données "
+"<type>int4</type> et <type>int2</type>."
+
+#. refentry/refsect1/para
+#: ref/alter_opfamily.sgml:308
+msgid "To remove these entries again:"
+msgstr "Pour supprimer de nouveau ces entrées&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/alter_opfamily.sgml:333
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/alter_opfamily.sgml:336
+msgid ""
+"There is no <command>ALTER OPERATOR FAMILY</command> statement in the SQL "
+"standard."
+msgstr ""
+"Il n'existe pas d'instruction <command>ALTER OPERATOR FAMILY</command> dans "
+"le standard SQL."
+
+#. refentry/refsect1/title
+#: ref/alter_opfamily.sgml:342
+msgid "See Also"
+msgstr "Voir aussi"

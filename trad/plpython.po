@@ -1,0 +1,1930 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 9 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. chapter/sect1/para
+#: plpython.sgml:622
+msgid ""
+"The global dictionary <varname>SD</varname> is available to store private "
+"data between repeated calls to the same function within a session. Each "
+"PL/Python function has its own instance of <varname>SD</varname>, except that"
+" for trigger functions, there is one instance of <varname>SD</varname> per "
+"function per triggered-on relation."
+msgstr ""
+
+#. chapter/sect1/para
+#: plpython.sgml:673
+msgid ""
+"<application>PL/Python</application> can be used to define trigger functions."
+" <productname>PostgreSQL</productname> requires that a function that is to be"
+" called as a trigger must be declared as a function with no arguments and a "
+"return type of <literal>trigger</literal>."
+msgstr ""
+
+#. chapter/sect1/para
+#: plpython.sgml:796
+msgid ""
+"<application>PL/Python</application> can be used to define event triggers "
+"(see also <xref linkend=\"event-triggers\"/>). "
+"<productname>PostgreSQL</productname> requires that a function that is to be "
+"called as an event trigger must be declared as a function with no arguments "
+"and a return type of <literal>event_trigger</literal>."
+msgstr ""
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: plpython.sgml:809
+msgid "<varname>TD[\"event\"]</varname>"
+msgstr ""
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: plpython.sgml:812
+msgid ""
+"The event the trigger was fired for, as a string, for example "
+"<literal>ddl_command_start</literal>."
+msgstr ""
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: plpython.sgml:819
+msgid "<varname>TD[\"tag\"]</varname>"
+msgstr ""
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: plpython.sgml:822
+msgid ""
+"The command tag for which the trigger was fired, as a string, for example "
+"<literal>DROP TABLE</literal>."
+msgstr ""
+
+#. chapter/sect1/para
+#: plpython.sgml:831
+msgid ""
+"<xref linkend=\"plpython-event-trigger-example\"/> shows an example of an "
+"event trigger function in <application>PL/Python</application>."
+msgstr ""
+
+#. chapter/sect1/example/title
+#: plpython.sgml:836
+msgid "A <application>PL/Python</application> Event Trigger Function"
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 1 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. chapter/sect1/para
+#: plpython.sgml:804
+#, fuzzy
+#| msgid ""
+#| "When a function is used as a trigger, the dictionary <literal>TD</literal> "
+#| "contains trigger-related values:"
+msgid ""
+"When a function is used as an event trigger, the dictionary "
+"<literal>TD</literal> contains trigger-related values:"
+msgstr ""
+"Quand une fonction est utilisée par un trigger, le dictionnaire "
+"<literal>TD</literal> contient les valeurs relatives au trigger&nbsp;:"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 196 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. chapter/title
+#: plpython.sgml:4
+msgid "PL/Python &mdash; Python Procedural Language"
+msgstr "PL/Python &mdash; Langage de procédures Python"
+
+#. chapter/indexterm/primary
+#: plpython.sgml:6
+msgid "PL/Python"
+msgstr "PL/Python"
+
+#. chapter/indexterm/primary
+#: plpython.sgml:7
+msgid "Python"
+msgstr "Python"
+
+#. chapter/para
+#: plpython.sgml:10
+msgid ""
+"The <application>PL/Python</application> procedural language allows "
+"<productname>PostgreSQL</productname> functions and procedures to be written "
+"in the <ulink url=\"https://www.python.org\">Python language</ulink>."
+msgstr ""
+"Le langage de procédures <application>PL/Python</application> permet "
+"l'écriture de fonctions et de procédures "
+"<productname>PostgreSQL</productname> avec le <ulink "
+"url=\"https://www.python.org\">langage Python</ulink> (mais voir aussi <xref "
+"linkend=\"plpython-python23\"/>)."
+
+#. chapter/para
+#: plpython.sgml:16
+msgid ""
+"To install PL/Python in a particular database, use <literal>CREATE EXTENSION "
+"plpython3u</literal>."
+msgstr ""
+"Pour installer PL/Python dans une base de données particulière, utilisez "
+"<literal>CREATE EXTENSION plpython3u</literal>."
+
+#. chapter/tip/para
+#: plpython.sgml:22
+msgid ""
+"If a language is installed into <literal>template1</literal>, all "
+"subsequently created databases will have the language installed "
+"automatically."
+msgstr ""
+"Si un langage est installé dans <literal>template1</literal>, toutes les "
+"bases de données créées ultérieurement disposeront automatiquement de ce "
+"langage."
+
+#. chapter/para
+#: plpython.sgml:28
+msgid ""
+"PL/Python is only available as an <quote>untrusted</quote> language, meaning "
+"it does not offer any way of restricting what users can do in it and is "
+"therefore named <literal>plpython3u</literal>. A trusted variant "
+"<literal>plpython</literal> might become available in the future if a secure "
+"execution mechanism is developed in Python. The writer of a function in "
+"untrusted PL/Python must take care that the function cannot be used to do "
+"anything unwanted, since it will be able to do anything that could be done by"
+" a user logged in as the database administrator. Only superusers can create "
+"functions in untrusted languages such as <literal>plpython3u</literal>."
+msgstr ""
+"PL/Python est seulement disponible en tant que langage <quote>sans "
+"confiance</quote>, ceci signifiant qu'il n'offre aucun moyen de restreindre "
+"ce que les utilisateurs en font). Il a donc été renommé en "
+"<literal>plpython3u</literal>. La variante de confiance "
+"<literal>plpython</literal> pourrait être de nouveau disponible dans le "
+"futur, si un nouveau mécanisme sécurisé d'exécution est développé dans "
+"Python. Le codeur d'une fonction dans PL/Python sans confiance doit faire "
+"attention à ce que cette fonction ne puisse pas être utilisée pour réaliser "
+"quelque chose qui n'est pas prévue car il sera possible de faire tout ce que "
+"peut faire un utilisateur connecté en tant qu'administrateur de la base de "
+"données. Seuls les superutilisateurs peuvent créer des fonctions dans des "
+"langages sans confiance comme <literal>plpython3u</literal>."
+
+#. chapter/note/para
+#: plpython.sgml:42
+msgid ""
+"Users of source packages must specially enable the build of PL/Python during "
+"the installation process. (Refer to the installation instructions for more "
+"information.) Users of binary packages might find PL/Python in a separate "
+"subpackage."
+msgstr ""
+"Les utilisateurs des paquets sources doivent activer spécifiquement la "
+"construction de PL/Python lors des étapes d'installation (référez-vous aux "
+"instructions d'installation pour plus d'informations). Les utilisateurs de "
+"paquets binaires pourront trouver PL/Python dans un paquet séparé."
+
+#. chapter/sect1/title
+#: plpython.sgml:50
+msgid "PL/Python Functions"
+msgstr "Fonctions PL/Python"
+
+#. chapter/sect1/para
+#: plpython.sgml:53
+msgid ""
+"Functions in PL/Python are declared via the standard <xref linkend=\"sql-"
+"createfunction\"/> syntax:"
+msgstr ""
+"Les fonctions PL/Python sont déclarées via la syntaxe standard <xref "
+"linkend=\"sql-createfunction\"/>&nbsp;:"
+
+#. chapter/sect1/para
+#: plpython.sgml:66
+msgid ""
+"The body of a function is simply a Python script. When the function is "
+"called, its arguments are passed as elements of the list "
+"<varname>args</varname>; named arguments are also passed as ordinary "
+"variables to the Python script. Use of named arguments is usually more "
+"readable. The result is returned from the Python code in the usual way, with "
+"<literal>return</literal> or <literal>yield</literal> (in case of a result-"
+"set statement). If you do not provide a return value, Python returns the "
+"default <symbol>None</symbol>. <application>PL/Python</application> "
+"translates Python's <symbol>None</symbol> into the SQL null value. In a "
+"procedure, the result from the Python code must be <symbol>None</symbol> "
+"(typically achieved by ending the procedure without a "
+"<literal>return</literal> statement or by using a <literal>return</literal> "
+"statement without argument); otherwise, an error will be raised."
+msgstr ""
+"Le corps d'une fonction est tout simplement un script Python. Quand la "
+"fonction est appelée, ses arguments sont passés au script Python comme des "
+"éléments de la liste <varname>args</varname>&nbsp;; les arguments nommés sont"
+" en plus passés comme des variables ordinaires. L'utilisation des arguments "
+"nommés est beaucoup plus lisible. Le résultat est renvoyé par le code Python "
+"de la façon habituelle, avec <literal>return</literal> ou "
+"<literal>yield</literal> (dans le cas d'une instruction avec un ensemble de "
+"résultats). Si vous ne fournissez pas une valeur de retour, Python renvoie la"
+" valeur par défaut <symbol>None</symbol>. "
+"<application>PL/Python</application> traduit la valeur <symbol>None</symbol> "
+"de Python comme une valeur NULL SQL. Dans une procédure, le résultat d'un "
+"code Python doit être <symbol>None</symbol> (typiquement réalisé en terminant"
+" la procédure sans instruction <literal>return</literal> ou en utilisant une "
+"instruction <literal>return</literal> sans argument)&nbsp;; sinon une erreur "
+"sera levée."
+
+#. chapter/sect1/para
+#: plpython.sgml:83
+msgid ""
+"For example, a function to return the greater of two integers can be defined "
+"as:"
+msgstr ""
+"Par exemple, une fonction renvoyant le plus grand de deux entiers peut être "
+"définie ainsi&nbsp;:"
+
+#. chapter/sect1/para
+#: plpython.sgml:96
+msgid ""
+"The Python code that is given as the body of the function definition is "
+"transformed into a Python function. For example, the above results in:"
+msgstr ""
+"Le code Python donné comme corps de la définition de fonction est transformé "
+"en fonction Python. Par exemple, le code ci-dessus devient&nbsp;:"
+
+#. chapter/sect1/para
+#: plpython.sgml:106
+msgid ""
+"assuming that 23456 is the OID assigned to the function by "
+"<productname>PostgreSQL</productname>."
+msgstr ""
+"en supposant que 23456 est l'OID affecté à la fonction par "
+"<productname>PostgreSQL</productname>."
+
+#. chapter/sect1/para
+#: plpython.sgml:111
+msgid ""
+"The arguments are set as global variables. Because of the scoping rules of "
+"Python, this has the subtle consequence that an argument variable cannot be "
+"reassigned inside the function to the value of an expression that involves "
+"the variable name itself, unless the variable is redeclared as global in the "
+"block. For example, the following won't work:"
+msgstr ""
+"Les arguments sont définis comme des variables globales. Conséquence subtile "
+"des règles sur la portée de variables dans Python, il n'est pas possible de "
+"réaffecter une variable à l'intérieur d'une fonction en conservant son nom, "
+"sauf si elle est préalablement déclarée comme globale à l'intérieur du bloc. "
+"Ainsi, l'exemple suivant ne fonctionnera pas&nbsp;:"
+
+#. chapter/sect1/para
+#: plpython.sgml:125
+msgid ""
+"because assigning to <varname>x</varname> makes <varname>x</varname> a local "
+"variable for the entire block, and so the <varname>x</varname> on the right-"
+"hand side of the assignment refers to a not-yet-assigned local variable "
+"<varname>x</varname>, not the PL/Python function parameter. Using the "
+"<literal>global</literal> statement, this can be made to work:"
+msgstr ""
+"car affecter la variable <varname>x</varname> la transforme en variable "
+"locale pour ce bloc et que, par conséquent, la variable <varname>x</varname> "
+"de l'expression de droite fait référence à une variable locale "
+"<varname>x</varname> non encore définie, et non pas au paramètre de la "
+"fonction PL/Python. L'utilisation du mot-clé <literal>global</literal> permet"
+" de résoudre le problème&nbsp;:"
+
+#. chapter/sect1/para
+#: plpython.sgml:141
+msgid ""
+"But it is advisable not to rely on this implementation detail of PL/Python. "
+"It is better to treat the function parameters as read-only."
+msgstr ""
+"Cependant, il vaut mieux ne pas trop s'appuyer sur ce détail d'implémentation"
+" de PL/Python. Il est préférable de traiter les paramètres de fonction comme "
+"étant en lecture seule."
+
+#. chapter/sect1/title
+#: plpython.sgml:148
+msgid "Data Values"
+msgstr "Valeur des données avec PL/Python"
+
+#. chapter/sect1/para
+#: plpython.sgml:150
+msgid ""
+"Generally speaking, the aim of PL/Python is to provide a "
+"<quote>natural</quote> mapping between the PostgreSQL and the Python worlds. "
+"This informs the data mapping rules described below."
+msgstr ""
+"De manière générale, le but de PL/Python est de fournir une relation "
+"<quote>naturelle</quote> entre PostgreSQL et le monde Python. Ces règles "
+"relationelles sont décrites ci-dessous."
+
+#. chapter/sect1/sect2/title
+#: plpython.sgml:157
+msgid "Data Type Mapping"
+msgstr "Type de données"
+
+#. chapter/sect1/sect2/para
+#: plpython.sgml:159
+msgid ""
+"When a PL/Python function is called, its arguments are converted from their "
+"PostgreSQL data type to a corresponding Python type:"
+msgstr ""
+"Quand une procédure stockée PL/python est appelée, les paramètres de la "
+"fonction sont convertis de leur type de données PostgreSQL vers un type "
+"correspondant en Python&nbsp;:"
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: plpython.sgml:165
+msgid ""
+"PostgreSQL <type>boolean</type> is converted to Python <type>bool</type>."
+msgstr ""
+"Le type PostgreSQL <type>boolean</type> est converti vers le type Python "
+"<type>bool</type>."
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: plpython.sgml:171
+msgid ""
+"PostgreSQL <type>smallint</type>, <type>int</type>, <type>bigint</type> and "
+"<type>oid</type> are converted to Python <type>int</type>."
+msgstr ""
+"Les types PostgreSQL <type>smallint</type>, <type>int</type>, "
+"<type>bigint</type> et <type>oid</type> sont convertis vers le type Python "
+"<type>int</type>."
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: plpython.sgml:178
+msgid ""
+"PostgreSQL <type>real</type> and <type>double</type> are converted to Python "
+"<type>float</type>."
+msgstr ""
+"Les types PostgreSQL <type>real</type> et <type>double</type> sont convertis "
+"vers le type Python <type>float</type>."
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: plpython.sgml:185
+msgid ""
+"PostgreSQL <type>numeric</type> is converted to Python <type>Decimal</type>. "
+"This type is imported from the <literal>cdecimal</literal> package if that is"
+" available. Otherwise, <literal>decimal.Decimal</literal> from the standard "
+"library will be used. <literal>cdecimal</literal> is significantly faster "
+"than <literal>decimal</literal>. In Python 3.3 and up, however, "
+"<literal>cdecimal</literal> has been integrated into the standard library "
+"under the name <literal>decimal</literal>, so there is no longer any "
+"difference."
+msgstr ""
+"Le type PostgreSQL <type>numeric</type> est converti vers le type Python "
+"<type>Decimal</type>. Ce type est importé à partir du paquet "
+"<literal>cdecimal</literal> s'il est disponible. Dans le cas contraire, "
+"<literal>decimal.Decimal</literal> est utilisé à partir de la bibliothèque "
+"standard. <literal>cdecimal</literal> est bien plus performant que "
+"<literal>decimal</literal>. Néanmoins, avec Python 3.3 et les versions "
+"ultérieures, <literal>cdecimal</literal> a été intégré dans la bibliothèque "
+"standard sous le nom de <literal>decimal</literal>, donc la différence n'est "
+"plus valide."
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: plpython.sgml:200
+msgid ""
+"PostgreSQL <type>bytea</type> is converted to Python <type>bytes</type>."
+msgstr ""
+"Le type PostgreSQL <type>bytea</type> est converti vers le type Python "
+"<type>bytes</type>."
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: plpython.sgml:206
+msgid ""
+"All other data types, including the PostgreSQL character string types, are "
+"converted to a Python <type>str</type> (in Unicode like all Python strings)."
+msgstr ""
+"Tous les autres types de données, incluant les types chaînes de caractères de"
+" PostgreSQL, sont convertis vers un type Python <type>str</type> (en Unicode "
+"comme toutes les chaînes Python)."
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: plpython.sgml:214 plpython.sgml:261
+msgid "For nonscalar data types, see below."
+msgstr "Pour les données non scalaires, voir ci-dessous."
+
+#. chapter/sect1/sect2/para
+#: plpython.sgml:221
+msgid ""
+"When a PL/Python function returns, its return value is converted to the "
+"function's declared PostgreSQL return data type as follows:"
+msgstr ""
+"Quand une fonction PL/python renvoie des données, la valeur de retour est "
+"convertie en type de données PostgreSQL comme suit:"
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: plpython.sgml:227
+msgid ""
+"When the PostgreSQL return type is <type>boolean</type>, the return value "
+"will be evaluated for truth according to the <emphasis>Python</emphasis> "
+"rules. That is, 0 and empty string are false, but notably "
+"<literal>'f'</literal> is true."
+msgstr ""
+"Quand le type de la valeur PostgreSQL renvoyée est <type>boolean</type>, la "
+"valeur de retour sera évaluée en fonction des règles "
+"<emphasis>Python</emphasis>. Ainsi, les 0 et les chaines vides sont fausses, "
+"mais la valeur <literal>'f'</literal> est vraie."
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: plpython.sgml:236
+msgid ""
+"When the PostgreSQL return type is <type>bytea</type>, the return value will "
+"be converted to Python <type>bytes</type> using the respective Python built-"
+"ins, with the result being converted to <type>bytea</type>."
+msgstr ""
+"Quand le type de retour PostgreSQL est <type>bytea</type>, la valeur de "
+"retour sera convertie vers le type Python <type>bytes</type> en utilisant les"
+" fonctions internes de Python, et le résultat sera converti de nouveau en "
+"<type>bytea</type>."
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: plpython.sgml:245
+msgid ""
+"For all other PostgreSQL return types, the return value is converted to a "
+"string using the Python built-in <literal>str</literal>, and the result is "
+"passed to the input function of the PostgreSQL data type. (If the Python "
+"value is a <type>float</type>, it is converted using the "
+"<literal>repr</literal> built-in instead of <literal>str</literal>, to avoid "
+"loss of precision.)"
+msgstr ""
+"Pour tous les autres types de données renvoyées, la valeur de retour est "
+"convertie en une chaîne de caractère en utilisant la fonction Python interne "
+"<literal>str</literal>, et le résultat est passé à la fonction d'entrée du "
+"type de données PostgreSQL. (si la valeur Python est un flottant, il est "
+"converti en utilisant la fonction interne <literal>repr</literal> au lieu de "
+"<literal>str</literal>, pour éviter la perte de précision.)"
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: plpython.sgml:254
+msgid ""
+"Strings are automatically converted to the PostgreSQL server encoding when "
+"they are passed to PostgreSQL."
+msgstr ""
+"Les chaînes sont automatiquement converties dans l'encodage du serveur "
+"PostgreSQL quand elles lui sont passées à PostgreSQL."
+
+#. chapter/sect1/sect2/para
+#: plpython.sgml:266
+msgid ""
+"Note that logical mismatches between the declared PostgreSQL return type and "
+"the Python data type of the actual return object are not flagged; the value "
+"will be converted in any case."
+msgstr ""
+"Notez que les erreurs logiques entre le type de retour déclaré dans "
+"PostgreSQL et le type de l'objet Python renvoyé ne sont pas détectées. La "
+"valeur sera convertie dans tous les cas."
+
+#. chapter/sect1/sect2/title
+#: plpython.sgml:273
+msgid "Null, None"
+msgstr "Null, None"
+
+#. chapter/sect1/sect2/para
+#: plpython.sgml:275
+msgid "If an SQL null value"
+msgstr "Si une valeur NULL en SQL"
+
+#. chapter/sect1/sect2/para/indexterm/primary
+#: plpython.sgml:275
+msgid "null value"
+msgstr "valeur NULL"
+
+#. chapter/sect1/sect2/para/indexterm/secondary
+#: plpython.sgml:276 plpython.sgml:634 plpython.sgml:669 plpython.sgml:792
+#: plpython.sgml:985 plpython.sgml:1330
+msgid "in PL/Python"
+msgstr "en PL/Python"
+
+#. chapter/sect1/sect2/para
+#: plpython.sgml:276
+msgid ""
+"is passed to a function, the argument value will appear as "
+"<symbol>None</symbol> in Python. For example, the function definition of "
+"<function>pymax</function> shown in <xref linkend=\"plpython-funcs\"/> will "
+"return the wrong answer for null inputs. We could add "
+"<literal>STRICT</literal> to the function definition to make "
+"<productname>PostgreSQL</productname> do something more reasonable: if a null"
+" value is passed, the function will not be called at all, but will just "
+"return a null result automatically. Alternatively, we could check for null "
+"inputs in the function body:"
+msgstr ""
+"est passée à une fonction, la valeur de l'argument apparaîtra comme "
+"<symbol>None</symbol> au niveau de Python. Par exemple, la définition de la "
+"fonction <function>pymax</function> indiquée dans <xref linkend=\"plpython-"
+"funcs\"/> renverra la mauvaise réponse pour des entrées NULL. Nous pouvons "
+"jouer <literal>STRICT</literal> à la définition de la fonction pour faire en "
+"sorte que <productname>PostgreSQL</productname> fasse quelque-chose de plus "
+"raisonnable&nbsp;: si une valeur NULL est passée, la fonction ne sera pas "
+"appelée du tout mais renverra juste un résultat NULL automatiquement. Sinon, "
+"vous pouvez vérifier les entrées NULL dans le corps de la fonction&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: plpython.sgml:298
+msgid ""
+"As shown above, to return an SQL null value from a PL/Python function, return"
+" the value <symbol>None</symbol>. This can be done whether the function is "
+"strict or not."
+msgstr ""
+"Comme montré ci-dessus, pour renvoyer une valeur SQL NULL à partir d'une "
+"fonction PL/Python, renvoyez la valeur <symbol>None</symbol>. Ceci peut se "
+"faire que la fonction soit stricte ou non."
+
+#. chapter/sect1/sect2/title
+#: plpython.sgml:305
+msgid "Arrays, Lists"
+msgstr "Tableaux, Listes"
+
+#. chapter/sect1/sect2/para
+#: plpython.sgml:307
+msgid ""
+"SQL array values are passed into PL/Python as a Python list. To return an SQL"
+" array value out of a PL/Python function, return a Python list:"
+msgstr ""
+"Les valeurs de type tableaux SQL sont passées via PL/Python comme des listes "
+"Python. Pour renvoyer une valeur de type tableau SQL par une fonction "
+"PL/Python, renvoyez une liste Python&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: plpython.sgml:325
+msgid ""
+"Multidimensional arrays are passed into PL/Python as nested Python lists. A "
+"2-dimensional array is a list of lists, for example. When returning a multi-"
+"dimensional SQL array out of a PL/Python function, the inner lists at each "
+"level must all be of the same size. For example:"
+msgstr ""
+"Les tableaux multi-dimensionnels sont passés dans PL/Python en tant que "
+"listes Python imbriquées. Un tableau à 2 dimensions est une liste de liste, "
+"par exemple. Quand une fonction PL/Python renvoie un tableau SQL multi-"
+"dimensionnel, les listes internes doivent avoir la même taille à chaque "
+"niveau. Par exemple :"
+
+#. chapter/sect1/sect2/para
+#: plpython.sgml:344
+msgid ""
+"Other Python sequences, like tuples, are also accepted for backwards-"
+"compatibility with PostgreSQL versions 9.6 and below, when multi-dimensional "
+"arrays were not supported. However, they are always treated as one-"
+"dimensional arrays, because they are ambiguous with composite types. For the "
+"same reason, when a composite type is used in a multi-dimensional array, it "
+"must be represented by a tuple, rather than a list."
+msgstr ""
+"Les autres séquences Python, comme les tuples, sont également acceptées pour "
+"compatibilité descendante avec les versions 9.6 et inférieures de PostgreSQL,"
+" quand les tableaux multi-dimensionnels n'étaient pas supportés. Cependant, "
+"ils sont toujours traités comme des tableaux à une dimension, car ils sont "
+"ambigus avec les types composites. Pour la même raison, quand un type "
+"composite est utilisé dans un tableau multi-dimensionnel, il doit être "
+"représenté par un tuple, plutôt que par une liste."
+
+#. chapter/sect1/sect2/para
+#: plpython.sgml:353
+msgid ""
+"Note that in Python, strings are sequences, which can have undesirable "
+"effects that might be familiar to Python programmers:"
+msgstr ""
+"Notez que, avec Python, les chaînes sont des séquences, ce qui peut avoir des"
+" effets indésirables qui peuvent être familiers aux codeurs Python&nbsp;:"
+
+#. chapter/sect1/sect2/title
+#: plpython.sgml:373
+msgid "Composite Types"
+msgstr "Types Composite"
+
+#. chapter/sect1/sect2/para
+#: plpython.sgml:375
+msgid ""
+"Composite-type arguments are passed to the function as Python mappings. The "
+"element names of the mapping are the attribute names of the composite type. "
+"If an attribute in the passed row has the null value, it has the value "
+"<symbol>None</symbol> in the mapping. Here is an example:"
+msgstr ""
+"Les arguments de type composite sont passés à la fonction via une "
+"correspondance Python. Les noms d'élément de la correspondance sont les noms "
+"d'attribut du type composite. Si un attribut a une valeur NULL dans la ligne "
+"traitée; il a la valeur NULL dans sa correspondance. Voici un exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: plpython.sgml:400
+msgid ""
+"There are multiple ways to return row or composite types from a Python "
+"function. The following examples assume we have:"
+msgstr ""
+"Il existe plusieurs façons de renvoyer une ligne ou des types composites à "
+"partir d'une fonction Python. Les exemples suivants supposent que nous "
+"avons&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: plpython.sgml:410
+msgid "A composite result can be returned as a:"
+msgstr "ou"
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/term
+#: plpython.sgml:414
+msgid ""
+"Sequence type (a tuple or list, but not a set because it is not indexable)"
+msgstr ""
+"Un type séquence (ligne ou liste), mais pas un ensemble parce que ce n'est "
+"pas indexable"
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: plpython.sgml:418
+msgid ""
+"Returned sequence objects must have the same number of items as the composite"
+" result type has fields. The item with index 0 is assigned to the first field"
+" of the composite type, 1 to the second and so on. For example:"
+msgstr ""
+"Les objets séquences renvoyés doivent avoir le même nombre d'éléments que le "
+"type composite a de champs. L'élément d'index 0 est affecté au premier champ "
+"du type composite, 1 au second et ainsi de suite. Par exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: plpython.sgml:432
+msgid ""
+"To return an SQL null for any column, insert <symbol>None</symbol> at the "
+"corresponding position."
+msgstr ""
+"Pour renvoyer NULL dans une colonne, insérez <symbol>None</symbol> à la "
+"position correspondante."
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: plpython.sgml:436
+msgid ""
+"When an array of composite types is returned, it cannot be returned as a "
+"list, because it is ambiguous whether the Python list represents a composite "
+"type, or another array dimension."
+msgstr ""
+"Quand un tableau de types composites est retourné, il ne peut pas être "
+"retourné comme une liste, car il est ambigu de savoir si la liste Python "
+"représente un type composite ou une autre dimension de tableau."
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/term
+#: plpython.sgml:444
+msgid "Mapping (dictionary)"
+msgstr "Correspondance (dictionnaire)"
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: plpython.sgml:447
+msgid ""
+"The value for each result type column is retrieved from the mapping with the "
+"column name as key. Example:"
+msgstr ""
+"La valeur de chaque colonne du type résultat est récupérée à partir de la "
+"correspondance avec le nom de colonne comme clé. Exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: plpython.sgml:458
+msgid ""
+"Any extra dictionary key/value pairs are ignored. Missing keys are treated as"
+" errors. To return an SQL null value for any column, insert "
+"<symbol>None</symbol> with the corresponding column name as the key."
+msgstr ""
+"Des paires clés/valeurs supplémentaires du dictionnaire sont ignorées. Les "
+"clés manquantes sont traitées comme des erreurs. Pour renvoyer NULL comme une"
+" colonne, insérez <symbol>None</symbol> avec le nom de la colonne "
+"correspondante comme clé."
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/term
+#: plpython.sgml:467
+msgid "Object (any object providing method <literal>__getattr__</literal>)"
+msgstr ""
+"Objet (tout objet fournissant la méthode <literal>__getattr__</literal>)"
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: plpython.sgml:470
+msgid "This works the same as a mapping. Example:"
+msgstr "Ceci fonctionne de la même façon qu'une correspondance. Exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: plpython.sgml:497
+msgid ""
+"Functions with <literal>OUT</literal> parameters are also supported. For "
+"example:"
+msgstr ""
+"Les fonctions ayant des paramètres <literal>OUT</literal> sont aussi "
+"supportées. Par exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: plpython.sgml:508
+msgid ""
+"Output parameters of procedures are passed back the same way. For example:"
+msgstr ""
+"Les paramètres en sortie de procédures sont renvoyés de la même façon. Par "
+"exemple&nbsp;:"
+
+#. chapter/sect1/sect2/title
+#: plpython.sgml:520
+msgid "Set-Returning Functions"
+msgstr "Fonctions renvoyant des ensembles"
+
+#. chapter/sect1/sect2/para
+#: plpython.sgml:522
+msgid ""
+"A <application>PL/Python</application> function can also return sets of "
+"scalar or composite types. There are several ways to achieve this because the"
+" returned object is internally turned into an iterator. The following "
+"examples assume we have composite type:"
+msgstr ""
+"Une fonction <application>PL/Python</application> peut aussi renvoyer des "
+"ensembles scalaires ou des types composites. Il existe plusieurs façon de "
+"faire ceci parce que l'objet renvoyé est transformé en interne en itérateur. "
+"Les exemples suivants supposent que nous avons le type composite&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: plpython.sgml:534
+msgid "A set result can be returned from a:"
+msgstr "Un résultat ensemble peut être renvoyé à partir de&nbsp;:"
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/term
+#: plpython.sgml:538
+msgid "Sequence type (tuple, list, set)"
+msgstr "Un type séquence (ligne, liste, ensemble)"
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/term
+#: plpython.sgml:555
+msgid ""
+"Iterator (any object providing <symbol>__iter__</symbol> and "
+"<symbol>__next__</symbol> methods)"
+msgstr ""
+"L'itérateur (tout objet fournissant les méthodes <symbol>__iter__</symbol> et"
+" <symbol>__next__</symbol>)"
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/term
+#: plpython.sgml:586
+msgid "Generator (<literal>yield</literal>)"
+msgstr "Le générateur (<literal>yield</literal>)"
+
+#. chapter/sect1/sect2/para
+#: plpython.sgml:605
+msgid ""
+"Set-returning functions with <literal>OUT</literal> parameters (using "
+"<literal>RETURNS SETOF record</literal>) are also supported. For example:"
+msgstr ""
+"Les fonctions renvoyant des ensembles et ayant des paramètres "
+"<literal>OUT</literal> (en utilisant <literal>RETURNS SETOF record</literal>)"
+" sont aussi supportées. Par exemple&nbsp;:"
+
+#. chapter/sect1/title
+#: plpython.sgml:620
+msgid "Sharing Data"
+msgstr "Partage de données"
+
+#. chapter/sect1/para
+#: plpython.sgml:631
+msgid ""
+"The global dictionary <varname>GD</varname> is public data, that is available"
+" to all PL/Python functions within a session; use with care."
+msgstr ""
+"Le dictionnaire global <varname>SD</varname> est disponible pour stocker des "
+"données privées entre les appels répétés à la même fonction. Cette variable "
+"est une donnée statique privée. Le dictionnaire global <varname>GD</varname> "
+"est une donnée publique disponible pour toutes les fonctions Python à "
+"l'intérieur d'une session. À utiliser avec précaution."
+
+#. chapter/sect1/para/indexterm/primary
+#: plpython.sgml:633
+msgid "global data"
+msgstr "données globales"
+
+#. chapter/sect1/para
+#: plpython.sgml:638
+msgid ""
+"Each function gets its own execution environment in the Python interpreter, "
+"so that global data and function arguments from <function>myfunc</function> "
+"are not available to <function>myfunc2</function>. The exception is the data "
+"in the <varname>GD</varname> dictionary, as mentioned above."
+msgstr ""
+"Chaque fonction obtient son propre environnement d'exécution dans "
+"l'interpréteur Python, de façon à ce que les données globales et les "
+"arguments de fonction provenant de <function>ma_fonction</function> ne soient"
+" pas disponibles depuis <function>ma_fonction2</function>. L'exception "
+"concerne les données du dictionnaire <varname>GD</varname> comme indiqué ci-"
+"dessus."
+
+#. chapter/sect1/title
+#: plpython.sgml:647
+msgid "Anonymous Code Blocks"
+msgstr "Blocs de code anonymes"
+
+#. chapter/sect1/para
+#: plpython.sgml:650
+msgid ""
+"PL/Python also supports anonymous code blocks called with the <xref "
+"linkend=\"sql-do\"/> statement:"
+msgstr ""
+"PL/Python accepte aussi les blocs de code anonymes appelés avec l'instruction"
+" <xref linkend=\"sql-do\"/>&nbsp;:"
+
+#. chapter/sect1/para
+#: plpython.sgml:659
+msgid ""
+"An anonymous code block receives no arguments, and whatever value it might "
+"return is discarded. Otherwise it behaves just like a function."
+msgstr ""
+"Un bloc de procédure anonyme ne prend pas d'arguments et toute valeur "
+"retournée est ignorée. Ceci, mis à part, il se comporte comme une fonction "
+"classique."
+
+#. chapter/sect1/title
+#: plpython.sgml:665
+msgid "Trigger Functions"
+msgstr "Fonctions trigger"
+
+#. chapter/sect1/indexterm/primary
+#: plpython.sgml:668
+msgid "trigger"
+msgstr "trigger"
+
+#. chapter/sect1/para
+#: plpython.sgml:681
+msgid ""
+"When a function is used as a trigger, the dictionary <literal>TD</literal> "
+"contains trigger-related values:"
+msgstr ""
+"Quand une fonction est utilisée par un trigger, le dictionnaire "
+"<literal>TD</literal> contient les valeurs relatives au trigger&nbsp;:"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: plpython.sgml:685
+msgid "<literal>TD[\"event\"]</literal>"
+msgstr "<literal>TD[\"event\"]</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: plpython.sgml:688
+msgid ""
+"contains the event as a string: <literal>INSERT</literal>, "
+"<literal>UPDATE</literal>, <literal>DELETE</literal>, or "
+"<literal>TRUNCATE</literal>."
+msgstr ""
+"contient l'événement sous la forme d'une chaîne&nbsp;: "
+"<literal>INSERT</literal>, <literal>UPDATE</literal>, "
+"<literal>DELETE</literal>, <literal>TRUNCATE</literal>."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: plpython.sgml:696
+msgid "<literal>TD[\"when\"]</literal>"
+msgstr "<literal>TD[\"when\"]</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: plpython.sgml:699
+msgid ""
+"contains one of <literal>BEFORE</literal>, <literal>AFTER</literal>, or "
+"<literal>INSTEAD OF</literal>."
+msgstr ""
+"contient une chaîne valant soit <literal>BEFORE</literal>, soit "
+"<literal>AFTER</literal> soit <literal>INSTEAD OF</literal>."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: plpython.sgml:706
+msgid "<literal>TD[\"level\"]</literal>"
+msgstr "<literal>TD[\"level\"]</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: plpython.sgml:709
+msgid "contains <literal>ROW</literal> or <literal>STATEMENT</literal>."
+msgstr ""
+"contient une chaîne valant soit <literal>ROW</literal> soit "
+"<literal>STATEMENT</literal>."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: plpython.sgml:715
+msgid "<literal>TD[\"new\"]</literal>"
+msgstr "<literal>TD[\"new\"]</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: plpython.sgml:716
+msgid "<literal>TD[\"old\"]</literal>"
+msgstr "<literal>TD[\"old\"]</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: plpython.sgml:719
+msgid ""
+"For a row-level trigger, one or both of these fields contain the respective "
+"trigger rows, depending on the trigger event."
+msgstr ""
+"pour un trigger au niveau ligne, ces champs contiennent les lignes du "
+"trigger, l'ancienne version et la nouvelle version&nbsp;; les deux champs ne "
+"sont pas forcément disponibles, ceci dépendant de l'événement qui a déclenché"
+" le trigger"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: plpython.sgml:726
+msgid "<literal>TD[\"name\"]</literal>"
+msgstr "<literal>TD[\"name\"]</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: plpython.sgml:729
+msgid "contains the trigger name."
+msgstr "contient le nom du trigger."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: plpython.sgml:735
+msgid "<literal>TD[\"table_name\"]</literal>"
+msgstr "<literal>TD[\"table_name\"]</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: plpython.sgml:738
+msgid "contains the name of the table on which the trigger occurred."
+msgstr "contient le nom de la table sur laquelle le trigger a été déclenché"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: plpython.sgml:744
+msgid "<literal>TD[\"table_schema\"]</literal>"
+msgstr "<literal>TD[\"table_schema\"]</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: plpython.sgml:747
+msgid "contains the schema of the table on which the trigger occurred."
+msgstr "contient le schéma de la table sur laquelle le trigger a été déclenché"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: plpython.sgml:753
+msgid "<literal>TD[\"relid\"]</literal>"
+msgstr "<literal>TD[\"relid\"]</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: plpython.sgml:756
+msgid "contains the OID of the table on which the trigger occurred."
+msgstr "contient l'OID de la table sur laquelle le trigger a été déclenché"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: plpython.sgml:762
+msgid "<literal>TD[\"args\"]</literal>"
+msgstr "<literal>TD[\"args\"]</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: plpython.sgml:765
+msgid ""
+"If the <command>CREATE TRIGGER</command> command included arguments, they are"
+" available in <literal>TD[\"args\"][0]</literal> to "
+"<literal>TD[\"args\"][<replaceable>n</replaceable>-1]</literal>."
+msgstr ""
+"si la commande <command>CREATE TRIGGER</command> comprend des arguments, ils "
+"sont disponibles dans les variables allant de "
+"<literal>TD[\"args\"][0]</literal> à "
+"<literal>TD[\"args\"][<replaceable>n</replaceable>-1]</literal>."
+
+#. chapter/sect1/para
+#: plpython.sgml:775
+msgid ""
+"If <literal>TD[\"when\"]</literal> is <literal>BEFORE</literal> or "
+"<literal>INSTEAD OF</literal> and <literal>TD[\"level\"]</literal> is "
+"<literal>ROW</literal>, you can return <literal>None</literal> or "
+"<literal>\"OK\"</literal> from the Python function to indicate the row is "
+"unmodified, <literal>\"SKIP\"</literal> to abort the event, or if "
+"<literal>TD[\"event\"]</literal> is <command>INSERT</command> or "
+"<command>UPDATE</command> you can return <literal>\"MODIFY\"</literal> to "
+"indicate you've modified the new row. Otherwise the return value is ignored."
+msgstr ""
+"Si <literal>TD[\"when\"]</literal> vaut <literal>BEFORE</literal> ou "
+"<literal>INSTEAD OF</literal> et si <literal>TD[\"level\"]</literal> vaut "
+"<literal>ROW</literal>, vous pourriez renvoyer <literal>None</literal> ou "
+"<literal>\"OK\"</literal> à partir de la fonction Python pour indiquer que la"
+" ligne n'est pas modifiée, <literal>\"SKIP\"</literal> pour annuler "
+"l'événement ou si <literal>TD[\"event\"]</literal> vaut "
+"<command>INSERT</command> ou <command>UPDATE</command>, vous pouvez renvoyer "
+"<literal>\"MODIFY\"</literal> pour indiquer que vous avez modifié la ligne. "
+"Sinon la valeur de retour est ignorée."
+
+#. chapter/sect1/title
+#: plpython.sgml:788
+msgid "Event Trigger Functions"
+msgstr "Fonctions de trigger d'événement"
+
+#. chapter/sect1/indexterm/primary
+#: plpython.sgml:791
+msgid "event trigger"
+msgstr "trigger sur événement"
+
+#. chapter/sect1/example/para
+#: plpython.sgml:839
+msgid ""
+"This example trigger simply raises a <literal>NOTICE</literal> message each "
+"time a supported command is executed."
+msgstr ""
+"Cet exemple de trigger lève simplement un message <literal>NOTICE</literal> à"
+" chaque fois qu'une commande supportée est exécutée."
+
+#. chapter/sect1/title
+#: plpython.sgml:856
+msgid "Database Access"
+msgstr "Accès à la base de données"
+
+#. chapter/sect1/para
+#: plpython.sgml:859
+msgid ""
+"The PL/Python language module automatically imports a Python module called "
+"<literal>plpy</literal>. The functions and constants in this module are "
+"available to you in the Python code as "
+"<literal>plpy.<replaceable>foo</replaceable></literal>."
+msgstr ""
+"Le module du langage PL/Python importe automatiquement un module Python "
+"appelé <literal>plpy</literal>. Les fonctions et constantes de ce module vous"
+" sont accessibles dans le code Python via "
+"<literal>plpy.<replaceable>foo</replaceable></literal>."
+
+#. chapter/sect1/sect2/title
+#: plpython.sgml:866
+msgid "Database Access Functions"
+msgstr "Fonctions d'accès à la base de données"
+
+#. chapter/sect1/sect2/para
+#: plpython.sgml:869
+msgid ""
+"The <literal>plpy</literal> module provides several functions to execute "
+"database commands:"
+msgstr ""
+"Le module <literal>plpy</literal> fournit plusieurs fonctions pour exécuter "
+"des commandes sur la base de données&nbsp;:"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: plpython.sgml:875
+msgid ""
+"<literal>plpy.<function>execute</function>(<replaceable>query</replaceable> "
+"[, <replaceable>limit</replaceable>])</literal>"
+msgstr ""
+"<literal>plpy.<function>execute</function>(<replaceable>query</replaceable> "
+"[, <replaceable>limit</replaceable>])</literal>"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plpython.sgml:878
+msgid ""
+"Calling <function>plpy.execute</function> with a query string and an optional"
+" row limit argument causes that query to be run and the result to be returned"
+" in a result object."
+msgstr ""
+"L'appel à <function>plpy.execute</function> avec une chaîne pour la requête "
+"et une limite de ligne optionnelle permet d'exécuter la requête et de "
+"retourner le résultat dans un objet résultant."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plpython.sgml:884
+msgid ""
+"If <replaceable>limit</replaceable> is specified and is greater than zero, "
+"then <function>plpy.execute</function> retrieves at most "
+"<replaceable>limit</replaceable> rows, much as if the query included a "
+"<literal>LIMIT</literal> clause. Omitting <replaceable>limit</replaceable> or"
+" specifying it as zero results in no row limit."
+msgstr ""
+"Si <replaceable>limit</replaceable> est indiqué et supérieur à zéro, alors "
+"<function>plpy.execute</function> récupère au plus "
+"<replaceable>limit</replaceable> lignes, tout comme si la requête incluait "
+"une clause <literal>LIMIT</literal>. Omettre <replaceable>limit</replaceable>"
+" ou le configurer à zéro fait qu'il n'y a pas de limite de lignes."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plpython.sgml:893
+msgid ""
+"The result object emulates a list or dictionary object. The result object can"
+" be accessed by row number and column name. For example:"
+msgstr ""
+"L'objet résultant émule une liste ou un objet dictionnaire. L'objet résultant"
+" peut être accédé par le numéro de ligne et le nom de colonne. Par "
+"exemple&nbsp;:"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plpython.sgml:898
+msgid ""
+"returns up to 5 rows from <literal>my_table</literal>. If "
+"<literal>my_table</literal> has a column <literal>my_column</literal>, it "
+"would be accessed as:"
+msgstr ""
+"retourne jusqu'à 5 lignes de <literal>my_table</literal>. Si "
+"<literal>my_table</literal> possède une colonne <literal>my_column</literal>,"
+" elle pourra être accédée ainsi&nbsp;:"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plpython.sgml:904
+msgid ""
+"The number of rows returned can be obtained using the built-in "
+"<function>len</function> function."
+msgstr ""
+"Le nombre de lignes retournées peut être obtenu en utilisant la fonction "
+"intégrée <function>len</function>."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plpython.sgml:909
+msgid "The result object has these additional methods:"
+msgstr "L'objet résultant contient ces méthodes additionnelles&nbsp;:"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: plpython.sgml:912
+msgid "<literal><function>nrows</function>()</literal>"
+msgstr "<literal><function>nrows</function>()</literal>"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: plpython.sgml:915
+msgid ""
+"Returns the number of rows processed by the command. Note that this is not "
+"necessarily the same as the number of rows returned. For example, an "
+"<command>UPDATE</command> command will set this value but won't return any "
+"rows (unless <literal>RETURNING</literal> is used)."
+msgstr ""
+"Retourne le nombre de lignes traitées par cette commande. Notez que cela "
+"n'est pas nécessairement identique au nombre de lignes retournées. Par "
+"exemple, une commande <command>UPDATE</command> fixera cette valeur mais ne "
+"retournera aucune ligne (sauf si <literal>RETURNING</literal> est utilisé)."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: plpython.sgml:924
+msgid "<literal><function>status</function>()</literal>"
+msgstr "<literal><function>status</function>()</literal>"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: plpython.sgml:927
+msgid "The <function>SPI_execute()</function> return value."
+msgstr "La valeur retournée par <function>SPI_execute()</function>."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: plpython.sgml:933
+msgid "<literal><function>colnames</function>()</literal>"
+msgstr "<literal><function>colnames</function>()</literal>"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: plpython.sgml:934
+msgid "<literal><function>coltypes</function>()</literal>"
+msgstr "<literal><function>coltypes</function>()</literal>"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: plpython.sgml:935
+msgid "<literal><function>coltypmods</function>()</literal>"
+msgstr "<literal><function>coltypmods</function>()</literal>"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: plpython.sgml:938
+msgid ""
+"Return a list of column names, list of column type OIDs, and list of type-"
+"specific type modifiers for the columns, respectively."
+msgstr ""
+"Retourne respectivement une liste de noms de colonne, une liste de type OID "
+"de colonne et une liste de type de modifieurs spécifiques à un type pour les "
+"colonnes."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: plpython.sgml:943
+msgid ""
+"These methods raise an exception when called on a result object from a "
+"command that did not produce a result set, e.g., <command>UPDATE</command> "
+"without <literal>RETURNING</literal>, or <command>DROP TABLE</command>. But "
+"it is OK to use these methods on a result set containing zero rows."
+msgstr ""
+"Ces méthodes lèvent une exception quand elles sont appelées sur un objet "
+"résultant d'une commande n'ayant pas produit d'ensemble de résultat, par ex, "
+"<command>UPDATE</command> sans <literal>RETURNING</literal>, ou <command>DROP"
+" TABLE</command>. Il est cependant normal d'utiliser ces méthodes sur un "
+"ensemble de résultat ne contenant aucune ligne."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: plpython.sgml:953
+msgid "<literal><function>__str__</function>()</literal>"
+msgstr "<literal><function>__str__</function>()</literal>"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: plpython.sgml:956
+msgid ""
+"The standard <literal>__str__</literal> method is defined so that it is "
+"possible for example to debug query execution results using "
+"<literal>plpy.debug(rv)</literal>."
+msgstr ""
+"La méthode standard <literal>__str__</literal> est définie pour qu'il soit "
+"possible de débugger les résultats de l'exécution d'une requête en utilisant "
+"<literal>plpy.debug(rv)</literal>."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plpython.sgml:966
+msgid "The result object can be modified."
+msgstr "L'objet résultant peut être modifié."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plpython.sgml:970
+msgid ""
+"Note that calling <literal>plpy.execute</literal> will cause the entire "
+"result set to be read into memory. Only use that function when you are sure "
+"that the result set will be relatively small. If you don't want to risk "
+"excessive memory usage when fetching large results, use "
+"<literal>plpy.cursor</literal> rather than <literal>plpy.execute</literal>."
+msgstr ""
+"Notez que l'appel à <literal>plpy.execute</literal> provoquera la lecture de "
+"tout l'ensemble de résultat en mémoire. N'utilisez cette fonction que lorsque"
+" vous êtes surs que l'ensemble de résultat sera relativement petit. Si vous "
+"ne voulez pas risquer une utilisation excessive de mémoire pour récupérer de "
+"gros ensembles, préférez <literal>plpy.cursor</literal> à "
+"<literal>plpy.execute</literal>."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: plpython.sgml:981
+msgid ""
+"<literal>plpy.<function>prepare</function>(<replaceable>query</replaceable> "
+"[, <replaceable>argtypes</replaceable>])</literal>"
+msgstr ""
+"<literal>plpy.<function>prepare</function>(<replaceable>query</replaceable> "
+"[, <replaceable>argtypes</replaceable>])</literal>"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: plpython.sgml:982
+msgid ""
+"<literal>plpy.<function>execute</function>(<replaceable>plan</replaceable> [,"
+" <replaceable>arguments</replaceable> [, "
+"<replaceable>limit</replaceable>]])</literal>"
+msgstr ""
+"<literal>plpy.<function>execute</function>(<replaceable>plan</replaceable> [,"
+" <replaceable>arguments</replaceable> [, "
+"<replaceable>limit</replaceable>]])</literal>"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para/indexterm/primary
+#: plpython.sgml:985
+msgid "preparing a query"
+msgstr "préparer une requête"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plpython.sgml:986
+msgid ""
+"<function>plpy.prepare</function> prepares the execution plan for a query. It"
+" is called with a query string and a list of parameter types, if you have "
+"parameter references in the query. For example:"
+msgstr ""
+"<function>plpy.prepare</function> prépare le plan d'exécution pour une "
+"requête. Il faut l'appeler avec une chaîne contenant la requête et une liste "
+"de types de paramètres, si vous avez des références à des paramètres dans "
+"cette requête. Par exemple&nbsp;:"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plpython.sgml:992
+msgid ""
+"<literal>text</literal> is the type of the variable you will be passing for "
+"<literal>$1</literal>. The second argument is optional if you don't want to "
+"pass any parameters to the query."
+msgstr ""
+"<literal>text</literal> est le type de variable qui sera passé à "
+"<literal>$1</literal>. Le second paramètre est optionel si vous ne voulez pas"
+" fournir de paramètre à la requête."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plpython.sgml:997
+msgid ""
+"After preparing a statement, you use a variant of the function "
+"<function>plpy.execute</function> to run it:"
+msgstr ""
+"Après avoir préparé une requête, il faut utiliser une variante de la fonction"
+" <function>plpy.execute</function> pour l'exécuter&nbsp;:"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plpython.sgml:1002
+msgid ""
+"Pass the plan as the first argument (instead of the query string), and a list"
+" of values to substitute into the query as the second argument. The second "
+"argument is optional if the query does not expect any parameters. The third "
+"argument is the optional row limit as before."
+msgstr ""
+"Il faut fournir le plan comme premier argument (à la place de la chaîne), et "
+"une liste de valeurs à substituer dans la requête comme second argument. Le "
+"deuxième argument est optionnel si la requête n'attend pas de paramètre. Le "
+"troisième argument est la limite de ligne optionnelle comme auparavant."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plpython.sgml:1009
+msgid ""
+"Alternatively, you can call the <function>execute</function> method on the "
+"plan object:"
+msgstr ""
+"De manière alternative, vous pouvez appeler la méthode "
+"<function>execute</function> sur l'objet plan :"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plpython.sgml:1017
+msgid ""
+"Query parameters and result row fields are converted between PostgreSQL and "
+"Python data types as described in <xref linkend=\"plpython-data\"/>."
+msgstr ""
+"Les paramètres de requête ainsi que les champs des lignes de résultat sont "
+"converties entre les types de données de PostgreSQL et de Python comme décrit"
+" dans <xref linkend=\"plpython-data\"/>."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plpython.sgml:1022
+msgid ""
+"When you prepare a plan using the PL/Python module it is automatically saved."
+" Read the SPI documentation (<xref linkend=\"spi\"/>) for a description of "
+"what this means. In order to make effective use of this across function calls"
+" one needs to use one of the persistent storage dictionaries "
+"<literal>SD</literal> or <literal>GD</literal> (see <xref linkend=\"plpython-"
+"sharing\"/>). For example:"
+msgstr ""
+"Quand un plan est préparé en utilisant le module PL/Python, il est "
+"automatiquement sauvegardé. Voir la documentation de SPI (<xref "
+"linkend=\"spi\"/>) pour une description de ce que cela signifie. Afin "
+"d'utiliser efficacement ces appels de fonction, il faut utiliser un des "
+"dictionnaires de stockage persistant <literal>SD</literal> ou "
+"<literal>GD</literal> (voir <xref linkend=\"plpython-sharing\"/>). Par "
+"exemple&nbsp;:"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: plpython.sgml:1043
+msgid ""
+"<literal>plpy.<function>cursor</function>(<replaceable>query</replaceable>)</literal>"
+msgstr ""
+"<literal>plpy.<function>cursor</function>(<replaceable>query</replaceable>)</literal>"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: plpython.sgml:1044
+msgid ""
+"<literal>plpy.<function>cursor</function>(<replaceable>plan</replaceable> [, "
+"<replaceable>arguments</replaceable>])</literal>"
+msgstr ""
+"<literal>plpy.<function>cursor</function>(<replaceable>plan</replaceable> [, "
+"<replaceable>arguments</replaceable>])</literal>"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plpython.sgml:1047
+msgid ""
+"The <literal>plpy.cursor</literal> function accepts the same arguments as "
+"<literal>plpy.execute</literal> (except for the row limit) and returns a "
+"cursor object, which allows you to process large result sets in smaller "
+"chunks. As with <literal>plpy.execute</literal>, either a query string or a "
+"plan object along with a list of arguments can be used, or the "
+"<function>cursor</function> function can be called as a method of the plan "
+"object."
+msgstr ""
+"La fonction <literal>plpy.cursor</literal> accepte les mêmes arguments que "
+"<literal>plpy.execute</literal> (à l'exception de la limite de lignes) et "
+"retourne un objet curseur, qui permet de traiter de gros ensembles de "
+"résultats en plus petits morceaux. Comme avec "
+"<literal>plpy.execute</literal>, une chaîne de caractère ou un objet plan "
+"accompagné d'une liste d'arguments peuvent être utilisés, ou la fonction "
+"<function>cursor</function> peut être appelée comme une méthode de l'objet "
+"plan."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plpython.sgml:1057
+msgid ""
+"The cursor object provides a <literal>fetch</literal> method that accepts an "
+"integer parameter and returns a result object. Each time you call "
+"<literal>fetch</literal>, the returned object will contain the next batch of "
+"rows, never larger than the parameter value. Once all rows are exhausted, "
+"<literal>fetch</literal> starts returning an empty result object. Cursor "
+"objects also provide an <ulink "
+"url=\"https://docs.python.org/library/stdtypes.html#iterator-types\">iterator"
+" interface</ulink>, yielding one row at a time until all rows are exhausted. "
+"Data fetched that way is not returned as result objects, but rather as "
+"dictionaries, each dictionary corresponding to a single result row."
+msgstr ""
+"L'objet curseur fournit une méthode <literal>fetch</literal> qui requiert en "
+"entrée un paramètre entier et retourne un objet résultat. À chaque appel de "
+"<literal>fetch</literal>, l'objet retourné contiendra la prochaine série de "
+"lignes, mais jamais plus que la valeur passée en paramètre. Une fois que "
+"toutes les lignes ont été épuisées, <literal>fetch</literal> se met à "
+"retourner des objets résultat vides. Les objets curseurs fournissent "
+"également une <ulink "
+"url=\"https://docs.python.org/library/stdtypes.html#iterator-types\"> "
+"interface d'itérateur</ulink>, fournissant les lignes une par une jusqu'à "
+"épuisement. Les données récupérées de cette façon ne sont pas retournées dans"
+" des objets résultat, mais plutôt dans des dictionnaires, chacun "
+"correspondant à une unique ligne de résultat."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plpython.sgml:1071
+msgid "An example of two ways of processing data from a large table is:"
+msgstr ""
+"Un exemple montrant deux façons de traiter des données dans une large table "
+"est:"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plpython.sgml:1105
+msgid ""
+"Cursors are automatically disposed of. But if you want to explicitly release "
+"all resources held by a cursor, use the <literal>close</literal> method. Once"
+" closed, a cursor cannot be fetched from anymore."
+msgstr ""
+"Les curseurs sont automatiquement libérés. Mais si vous voulez libérer "
+"explicitement toutes les ressources retenues par un curseur, il faut utiliser"
+" la méthode <literal>close</literal>. Une fois fermé, un curseur ne peut plus"
+" être utilisé pour retourner des lignes."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/tip/para
+#: plpython.sgml:1112
+msgid ""
+"Do not confuse objects created by <literal>plpy.cursor</literal> with DB-API "
+"cursors as defined by the <ulink "
+"url=\"https://www.python.org/dev/peps/pep-0249/\">Python Database API "
+"specification</ulink>. They don't have anything in common except for the "
+"name."
+msgstr ""
+"Il ne faut pas confondre les objets créés par <literal>plpy.cursor</literal> "
+"avec les curseurs DB-API comme définis par <ulink "
+"url=\"https://www.python.org/dev/peps/pep-0249/\"> la spécification Python "
+"Database API</ulink>. Ils n'ont rien en commun si ce n'est le nom."
+
+#. chapter/sect1/sect2/title
+#: plpython.sgml:1126
+msgid "Trapping Errors"
+msgstr "Récupérer les erreurs"
+
+#. chapter/sect1/sect2/para
+#: plpython.sgml:1129
+msgid ""
+"Functions accessing the database might encounter errors, which will cause "
+"them to abort and raise an exception. Both <function>plpy.execute</function> "
+"and <function>plpy.prepare</function> can raise an instance of a subclass of "
+"<literal>plpy.SPIError</literal>, which by default will terminate the "
+"function. This error can be handled just like any other Python exception, by "
+"using the <literal>try/except</literal> construct. For example:"
+msgstr ""
+"Les fonctions accédant à la base de données peuvent rencontrer des erreurs, "
+"qui forceront leur annulation et lèveront une exception. "
+"<function>plpy.execute</function> et <function>plpy.prepare</function> "
+"peuvent lancer une instance d'une sous-classe de "
+"<literal>plpy.SPIError</literal>, qui terminera par défaut la fonction. Cette"
+" erreur peut être gérée comme toutes les autres exceptions Python, en "
+"utilisant la construction <literal>try/except</literal>. Par exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: plpython.sgml:1150
+msgid ""
+"The actual class of the exception being raised corresponds to the specific "
+"condition that caused the error. Refer to <xref linkend=\"errcodes-table\"/> "
+"for a list of possible conditions. The module "
+"<literal>plpy.spiexceptions</literal> defines an exception class for each "
+"<productname>PostgreSQL</productname> condition, deriving their names from "
+"the condition name. For instance, <literal>division_by_zero</literal> becomes"
+" <literal>DivisionByZero</literal>, <literal>unique_violation</literal> "
+"becomes <literal>UniqueViolation</literal>, <literal>fdw_error</literal> "
+"becomes <literal>FdwError</literal>, and so on. Each of these exception "
+"classes inherits from <literal>SPIError</literal>. This separation makes it "
+"easier to handle specific errors, for instance:"
+msgstr ""
+"La classe réelle de l'exception levée correspond à la condition spécifique "
+"qui a causé l'erreur. Référez-vous à <xref linkend=\"errcodes-table\"/> pour "
+"une liste des conditions possibles. Le module "
+"<literal>plpy.spiexceptions</literal> définit une classe d'exception pour "
+"chaque condition <productname>PostgreSQL</productname>, dérivant leur noms du"
+" nom de la condition. Par exemple, <literal>division_by_zero</literal> "
+"devient <literal>DivisionByZero</literal>, "
+"<literal>unique_violation</literal> devient "
+"<literal>UniqueViolation</literal>, <literal>fdw_error</literal> devient "
+"<literal>FdwError</literal>, et ainsi de suite. Chacune de ces classes "
+"d'exception hérite de <literal>SPIError</literal>. Cette séparation rend plus"
+" simple la gestion des erreurs spécifiques. Par exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: plpython.sgml:1180
+msgid ""
+"Note that because all exceptions from the "
+"<literal>plpy.spiexceptions</literal> module inherit from "
+"<literal>SPIError</literal>, an <literal>except</literal> clause handling it "
+"will catch any database access error."
+msgstr ""
+"Notez que, comme toutes les exceptions du module "
+"<literal>plpy.spiexceptions</literal> héritent de "
+"<literal>SPIError</literal>, une clause <literal>except</literal> la gérant "
+"récupèrera toutes les erreurs d'accès aux bases."
+
+#. chapter/sect1/sect2/para
+#: plpython.sgml:1187
+msgid ""
+"As an alternative way of handling different error conditions, you can catch "
+"the <literal>SPIError</literal> exception and determine the specific error "
+"condition inside the <literal>except</literal> block by looking at the "
+"<literal>sqlstate</literal> attribute of the exception object. This attribute"
+" is a string value containing the <quote>SQLSTATE</quote> error code. This "
+"approach provides approximately the same functionality"
+msgstr ""
+"Comme alternative à la gestion des différentes conditions d'erreur, vous "
+"pouvez récupérer l'exception <literal>SPIError</literal> et déterminer la "
+"condition d'erreur spécifique dans le bloc <literal>except</literal> en "
+"recherchant l'attribut <literal>sqlstate</literal> de l'objet exception. Cet "
+"attribut est une chaîne contenant le code d'erreur <quote>SQLSTATE</quote>. "
+"Cette approche fournit approximativement la même fonctionnalité."
+
+#. chapter/sect1/title
+#: plpython.sgml:1199
+msgid "Explicit Subtransactions"
+msgstr "Sous-transactions explicites"
+
+#. chapter/sect1/para
+#: plpython.sgml:1202
+msgid ""
+"Recovering from errors caused by database access as described in <xref "
+"linkend=\"plpython-trapping\"/> can lead to an undesirable situation where "
+"some operations succeed before one of them fails, and after recovering from "
+"that error the data is left in an inconsistent state. PL/Python offers a "
+"solution to this problem in the form of explicit subtransactions."
+msgstr ""
+"La récupération d'erreurs causées par l'accès à la base de données, comme "
+"décrite dans <xref linkend=\"plpython-trapping\"/>, peut amener à une "
+"situation indésirable où certaines opérations réussissent avant qu'une "
+"d'entre elles échoue et, après récupération de cette erreur, les données sont"
+" laissées dans un état incohérent. PL/Python propose une solution à ce "
+"problème sous la forme de sous-transactions explicites."
+
+#. chapter/sect1/sect2/title
+#: plpython.sgml:1211
+msgid "Subtransaction Context Managers"
+msgstr "Gestionnaires de contexte de sous-transaction"
+
+#. chapter/sect1/sect2/para
+#: plpython.sgml:1214
+msgid "Consider a function that implements a transfer between two accounts:"
+msgstr ""
+"Prenez en considération une fonction qui implémente un transfert entre deux "
+"comptes&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: plpython.sgml:1229
+msgid ""
+"If the second <literal>UPDATE</literal> statement results in an exception "
+"being raised, this function will report the error, but the result of the "
+"first <literal>UPDATE</literal> will nevertheless be committed. In other "
+"words, the funds will be withdrawn from Joe's account, but will not be "
+"transferred to Mary's account."
+msgstr ""
+"Si la deuxième instruction <literal>UPDATE</literal> se termine avec la levée"
+" d'une exception, cette fonction renverra l'erreur mais le résultat du "
+"premier <literal>UPDATE</literal> sera validé malgré tout. Autrement dit, les"
+" fonds auront été débités du compte de Joe mais ils n'auront pas été crédités"
+" sur le compte de Mary."
+
+#. chapter/sect1/sect2/para
+#: plpython.sgml:1238
+msgid ""
+"To avoid such issues, you can wrap your <literal>plpy.execute</literal> calls"
+" in an explicit subtransaction. The <literal>plpy</literal> module provides a"
+" helper object to manage explicit subtransactions that gets created with the "
+"<literal>plpy.subtransaction()</literal> function. Objects created by this "
+"function implement the <ulink "
+"url=\"https://docs.python.org/library/stdtypes.html#context-manager-types\"> "
+"context manager interface</ulink>. Using explicit subtransactions we can "
+"rewrite our function as:"
+msgstr ""
+"Pour éviter ce type de problèmes, vous pouvez intégrer vos appels à "
+"<literal>plpy.execute</literal> dans une sous-transaction explicite. Le "
+"module <literal>plpy</literal> fournit un objet d'aide à la gestion des sous-"
+"transactions explicites qui sont créées avec la fonction "
+"<literal>plpy.subtransaction()</literal>. Les objets créés par cette fonction"
+" implémentent l'<ulink "
+"url=\"https://docs.python.org/library/stdtypes.html#context-manager-types\"> "
+"interface de gestion du contexte</ulink>. Nous pouvons réécrire notre "
+"fonction en utilisant les sous-transactions explicites&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: plpython.sgml:1261
+msgid ""
+"Note that the use of <literal>try</literal>/<literal>except</literal> is "
+"still required. Otherwise the exception would propagate to the top of the "
+"Python stack and would cause the whole function to abort with a "
+"<productname>PostgreSQL</productname> error, so that the "
+"<literal>operations</literal> table would not have any row inserted into it. "
+"The subtransaction context manager does not trap errors, it only assures that"
+" all database operations executed inside its scope will be atomically "
+"committed or rolled back. A rollback of the subtransaction block occurs on "
+"any kind of exception exit, not only ones caused by errors originating from "
+"database access. A regular Python exception raised inside an explicit "
+"subtransaction block would also cause the subtransaction to be rolled back."
+msgstr ""
+"Notez que l'utilisation de <literal>try</literal>/<literal>catch</literal> "
+"est toujours requis. Sinon, l'exception se propagerait en haut de la pile "
+"Python et causerait l'annulation de la fonction entière avec une erreur "
+"<productname>PostgreSQL</productname>, pour que la table "
+"<literal>operations</literal> ne contienne aucune des lignes insérées. Le "
+"gestionnaire de contexte des sous-transactions ne récupère pas les erreurs, "
+"il assure seulement que toutes les opérations de bases de données exécutées "
+"dans son cadre seront validées ou annulées de façon atomique. Une annulation "
+"d'un bloc de sous-transaction survient à la sortie de tout type d'exception, "
+"pas seulement celles causées par des erreurs venant de l'accès à la base de "
+"données. Une exception standard Python levée dans un bloc de sous-transaction"
+" explicite causerait aussi l'annulation de la sous-transaction."
+
+#. chapter/sect1/title
+#: plpython.sgml:1279
+msgid "Transaction Management"
+msgstr "Gestion des transactions"
+
+#. chapter/sect1/para
+#: plpython.sgml:1282
+msgid ""
+"In a procedure called from the top level or an anonymous code block "
+"(<command>DO</command> command) called from the top level it is possible to "
+"control transactions. To commit the current transaction, call "
+"<literal>plpy.commit()</literal>. To roll back the current transaction, call "
+"<literal>plpy.rollback()</literal>. (Note that it is not possible to run the "
+"SQL commands <command>COMMIT</command> or <command>ROLLBACK</command> via "
+"<function>plpy.execute</function> or similar. It has to be done using these "
+"functions.) After a transaction is ended, a new transaction is automatically "
+"started, so there is no separate function for that."
+msgstr ""
+"Dans une procédure ou dans un bloc de code anonyme (commande "
+"<command>DO</command>), appelé directement, il est possible de contrôler les "
+"transactions. Pour valider la transaction en cours, appelez "
+"<literal>plpy.commit()</literal>. Pour annuler la transaction en cours, "
+"appelez <literal>plpy.rollback()</literal>. (Notez qu'il n'est pas possible "
+"d'exécuter les commandes SQL <command>COMMIT</command> ou "
+"<command>ROLLBACK</command> via <function>plpy.execute</function> ou une "
+"fonction similaire. Cela doit se faire en utilisant ces fonctions.) Après la "
+"fin d'une transaction, une nouvelle transaction est démarrée automatiquement,"
+" donc il n'y a pas de fonction séparée pour cela."
+
+#. chapter/sect1/para
+#: plpython.sgml:1295
+msgid "Here is an example:"
+msgstr "Voici un exemple&nbsp;:"
+
+#. chapter/sect1/para
+#: plpython.sgml:1313
+msgid "Transactions cannot be ended when an explicit subtransaction is active."
+msgstr ""
+"Les transactions ne peuvent être terminées quand une sous-transaction "
+"explicite est active."
+
+#. chapter/sect1/title
+#: plpython.sgml:1318
+msgid "Utility Functions"
+msgstr "Fonctions outils"
+
+#. chapter/sect1/para
+#: plpython.sgml:1320
+msgid "The <literal>plpy</literal> module also provides the functions"
+msgstr "Le module <literal>plpy</literal> fournit aussi les fonctions"
+
+#. chapter/sect1/para/simplelist/member
+#: plpython.sgml:1322
+msgid "<literal>plpy.debug(<replaceable>msg, **kwargs</replaceable>)</literal>"
+msgstr ""
+"<literal>plpy.debug(<replaceable>msg, **kwargs</replaceable>)</literal>"
+
+#. chapter/sect1/para/simplelist/member
+#: plpython.sgml:1323
+msgid "<literal>plpy.log(<replaceable>msg, **kwargs</replaceable>)</literal>"
+msgstr "<literal>plpy.log(<replaceable>msg, **kwargs</replaceable>)</literal>"
+
+#. chapter/sect1/para/simplelist/member
+#: plpython.sgml:1324
+msgid "<literal>plpy.info(<replaceable>msg, **kwargs</replaceable>)</literal>"
+msgstr "<literal>plpy.info(<replaceable>msg, **kwargs</replaceable>)</literal>"
+
+#. chapter/sect1/para/simplelist/member
+#: plpython.sgml:1325
+msgid ""
+"<literal>plpy.notice(<replaceable>msg, **kwargs</replaceable>)</literal>"
+msgstr ""
+"<literal>plpy.notice(<replaceable>msg, **kwargs</replaceable>)</literal>"
+
+#. chapter/sect1/para/simplelist/member
+#: plpython.sgml:1326
+msgid ""
+"<literal>plpy.warning(<replaceable>msg, **kwargs</replaceable>)</literal>"
+msgstr ""
+"<literal>plpy.warning(<replaceable>msg, **kwargs</replaceable>)</literal>"
+
+#. chapter/sect1/para/simplelist/member
+#: plpython.sgml:1327
+msgid "<literal>plpy.error(<replaceable>msg, **kwargs</replaceable>)</literal>"
+msgstr ""
+"<literal>plpy.error(<replaceable>msg, **kwargs</replaceable>)</literal>"
+
+#. chapter/sect1/para/simplelist/member
+#: plpython.sgml:1328
+msgid "<literal>plpy.fatal(<replaceable>msg, **kwargs</replaceable>)</literal>"
+msgstr ""
+"<literal>plpy.fatal(<replaceable>msg, **kwargs</replaceable>)</literal>"
+
+#. chapter/sect1/para/indexterm/primary
+#: plpython.sgml:1330
+msgid "elog"
+msgstr "elog"
+
+#. chapter/sect1/para
+#: plpython.sgml:1331
+msgid ""
+"<function>plpy.error</function> and <function>plpy.fatal</function> actually "
+"raise a Python exception which, if uncaught, propagates out to the calling "
+"query, causing the current transaction or subtransaction to be aborted. "
+"<literal>raise plpy.Error(<replaceable>msg</replaceable>)</literal> and "
+"<literal>raise plpy.Fatal(<replaceable>msg</replaceable>)</literal> are "
+"equivalent to calling "
+"<literal>plpy.error(<replaceable>msg</replaceable>)</literal> and "
+"<literal>plpy.fatal(<replaceable>msg</replaceable>)</literal>, respectively "
+"but the <literal>raise</literal> form does not allow passing keyword "
+"arguments. The other functions only generate messages of different priority "
+"levels. Whether messages of a particular priority are reported to the client,"
+" written to the server log, or both is controlled by the <xref linkend=\"guc-"
+"log-min-messages\"/> and <xref linkend=\"guc-client-min-messages\"/> "
+"configuration variables. See <xref linkend=\"runtime-config\"/> for more "
+"information."
+msgstr ""
+"<function>plpy.error</function> et <function>plpy.fatal</function> lèvent une"
+" exception Python qui, si non attrapée, se propage à la requête appelante "
+"causant l'annulation de la transaction ou sous-transaction en cours. "
+"<literal>raise plpy.Error(<replaceable>msg</replaceable>)</literal> et "
+"<literal>raise plpy.Fatal(<replaceable>msg</replaceable>)</literal> sont "
+"équivalent à appeler, respectivement, "
+"<literal>plpy.error(<replaceable>msg</replaceable>)</literal> et "
+"<literal>plpy.fatal(<replaceable>msg</replaceable>)</literal>, mais la forme "
+"<literal>raise</literal> n'autorise pas de passer des arguments par mot clé. "
+"Les autres fonctions génèrent uniquement des messages de niveaux de priorité "
+"différents. Que les messages d'une priorité particulière soient reportés au "
+"client, écrit dans les journaux du serveur ou les deux, cette configuration "
+"est contrôlée par les variables <xref linkend=\"guc-log-min-messages\"/> et "
+"<xref linkend=\"guc-client-min-messages\"/>. Voir le <xref linkend=\"runtime-"
+"config\"/> pour plus d'informations."
+
+#. chapter/sect1/para
+#: plpython.sgml:1348
+msgid ""
+"The <replaceable>msg</replaceable> argument is given as a positional "
+"argument. For backward compatibility, more than one positional argument can "
+"be given. In that case, the string representation of the tuple of positional "
+"arguments becomes the message reported to the client."
+msgstr ""
+"L'argument <replaceable>msg</replaceable> est donné en tant qu'argument de "
+"position. Pour des raisons de compatibilité descendante, plus d'un argument "
+"de position doit être donné. Dans ce cas, la représentation en chaîne de "
+"caractères de la ligne des arguments de position devient le message rapporté "
+"au client."
+
+#. chapter/sect1/para
+#: plpython.sgml:1355
+msgid "The following keyword-only arguments are accepted:"
+msgstr "Les arguments suivant par mot clé seulement sont acceptés&nbsp;:"
+
+#. chapter/sect1/para/simplelist/member
+#: plpython.sgml:1357
+msgid "<literal>detail</literal>"
+msgstr "<literal>detail</literal>"
+
+#. chapter/sect1/para/simplelist/member
+#: plpython.sgml:1358
+msgid "<literal>hint</literal>"
+msgstr "<literal>hint</literal>"
+
+#. chapter/sect1/para/simplelist/member
+#: plpython.sgml:1359
+msgid "<literal>sqlstate</literal>"
+msgstr "<literal>sqlstate</literal>"
+
+#. chapter/sect1/para/simplelist/member
+#: plpython.sgml:1360
+msgid "<literal>schema_name</literal>"
+msgstr "<literal>schema_name</literal>"
+
+#. chapter/sect1/para/simplelist/member
+#: plpython.sgml:1361
+msgid "<literal>table_name</literal>"
+msgstr "<literal>table_name</literal>"
+
+#. chapter/sect1/para/simplelist/member
+#: plpython.sgml:1362
+msgid "<literal>column_name</literal>"
+msgstr "<literal>column_name</literal>"
+
+#. chapter/sect1/para/simplelist/member
+#: plpython.sgml:1363
+msgid "<literal>datatype_name</literal>"
+msgstr "<literal>datatype_name</literal>"
+
+#. chapter/sect1/para/simplelist/member
+#: plpython.sgml:1364
+msgid "<literal>constraint_name</literal>"
+msgstr "<literal>constraint_name</literal>"
+
+#. chapter/sect1/para
+#: plpython.sgml:1366
+msgid ""
+"The string representation of the objects passed as keyword-only arguments is "
+"used to enrich the messages reported to the client. For example:"
+msgstr ""
+"La représentation en chaine des objets passés en argument par mot clé "
+"seulement est utilisé pour enrichir les messages rapportés au client. Par "
+"exemple&nbsp;:"
+
+#. chapter/sect1/para
+#: plpython.sgml:1388
+msgid ""
+"Another set of utility functions are "
+"<literal>plpy.quote_literal(<replaceable>string</replaceable>)</literal>, "
+"<literal>plpy.quote_nullable(<replaceable>string</replaceable>)</literal>, "
+"and <literal>plpy.quote_ident(<replaceable>string</replaceable>)</literal>. "
+"They are equivalent to the built-in quoting functions described in <xref "
+"linkend=\"functions-string\"/>. They are useful when constructing ad-hoc "
+"queries. A PL/Python equivalent of dynamic SQL from <xref linkend=\"plpgsql-"
+"quote-literal-example\"/> would be:"
+msgstr ""
+"Voici un autre ensemble de fonctions outils&nbsp;: "
+"<literal>plpy.quote_literal(<replaceable>string</replaceable>)</literal>, "
+"<literal>plpy.quote_nullable(<replaceable>string</replaceable>)</literal> et "
+"<literal>plpy.quote_ident(<replaceable>string</replaceable>)</literal>. Elles"
+" sont équivalentes aux fonctions internes de mise entre guillemets décrites "
+"dans <xref linkend=\"functions-string\"/>. Elles sont utiles lors de la "
+"construction de requêtes. Un équivalent PL/Python d'une requête SQL dynamique"
+" pour <xref linkend=\"plpgsql-quote-literal-example\"/> serait&nbsp;:"
+
+#. chapter/sect1/title
+#: plpython.sgml:1406
+msgid "Python 2 vs. Python 3"
+msgstr "Python 2 versus Python 3"
+
+#. chapter/sect1/para
+#: plpython.sgml:1409
+msgid ""
+"PL/Python supports only Python 3. Past versions of "
+"<productname>PostgreSQL</productname> supported Python 2, using the "
+"<literal>plpythonu</literal> and <literal>plpython2u</literal> language "
+"names."
+msgstr ""
+"PL/Python accepte seulement Python 3. Les anciennes versions de "
+"<productname>PostgreSQL</productname> acceptaient Python 2, en utilisant les "
+"noms de language <literal>plpythonu</literal> et "
+"<literal>plpython2u</literal>."
+
+#. chapter/sect1/title
+#: plpython.sgml:1417
+msgid "Environment Variables"
+msgstr "Variables d'environnement"
+
+#. chapter/sect1/para
+#: plpython.sgml:1420
+msgid ""
+"Some of the environment variables that are accepted by the Python interpreter"
+" can also be used to affect PL/Python behavior. They would need to be set in "
+"the environment of the main PostgreSQL server process, for example in a start"
+" script. The available environment variables depend on the version of Python;"
+" see the Python documentation for details. At the time of this writing, the "
+"following environment variables have an affect on PL/Python, assuming an "
+"adequate Python version:"
+msgstr ""
+"Certaines des variables d'environnement qui sont acceptées par l'interpréteur"
+" Python peuvent aussi être utilisées pour modifier le comportement de "
+"PL/Python. Elles doivent être configurées dans l'environnement du processus "
+"serveur PostgreSQL principal, par exemple dans le script de démarrage. Les "
+"variables d'environnement disponibles dépendent de la version de "
+"Python&nbsp;; voir la documentation de Python pour les détails. Au moment de "
+"l'écriture de ce chapitre, les variables d'environnement suivantes avaient un"
+" comportement sur PL/Python, à condition d'utiliser une version adéquate de "
+"Python&nbsp;:"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: plpython.sgml:1430
+msgid "<envar>PYTHONHOME</envar>"
+msgstr "<envar>PYTHONHOME</envar>"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: plpython.sgml:1434
+msgid "<envar>PYTHONPATH</envar>"
+msgstr "<envar>PYTHONPATH</envar>"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: plpython.sgml:1438
+msgid "<envar>PYTHONY2K</envar>"
+msgstr "<envar>PYTHONY2K</envar>"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: plpython.sgml:1442
+msgid "<envar>PYTHONOPTIMIZE</envar>"
+msgstr "<envar>PYTHONOPTIMIZE</envar>"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: plpython.sgml:1446
+msgid "<envar>PYTHONDEBUG</envar>"
+msgstr "<envar>PYTHONDEBUG</envar>"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: plpython.sgml:1450
+msgid "<envar>PYTHONVERBOSE</envar>"
+msgstr "<envar>PYTHONVERBOSE</envar>"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: plpython.sgml:1454
+msgid "<envar>PYTHONCASEOK</envar>"
+msgstr "<envar>PYTHONCASEOK</envar>"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: plpython.sgml:1458
+msgid "<envar>PYTHONDONTWRITEBYTECODE</envar>"
+msgstr "<envar>PYTHONDONTWRITEBYTECODE</envar>"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: plpython.sgml:1462
+msgid "<envar>PYTHONIOENCODING</envar>"
+msgstr "<envar>PYTHONIOENCODING</envar>"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: plpython.sgml:1466
+msgid "<envar>PYTHONUSERBASE</envar>"
+msgstr "<envar>PYTHONUSERBASE</envar>"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: plpython.sgml:1470
+msgid "<envar>PYTHONHASHSEED</envar>"
+msgstr "<envar>PYTHONHASHSEED</envar>"
+
+#. chapter/sect1/para
+#: plpython.sgml:1474
+msgid ""
+"(It appears to be a Python implementation detail beyond the control of "
+"PL/Python that some of the environment variables listed on the "
+"<command>python</command> man page are only effective in a command-line "
+"interpreter and not an embedded Python interpreter.)"
+msgstr ""
+"(Cela semble être un détail d'implémentation de Python, en dehors du contrôle"
+" de PL/Python, qui fait que certaines variables d'environnement listées dans "
+"la page man de <command>python</command> sont seulement utilisables avec "
+"l'interpréteur en ligne de commande et non avec un interpréteur Python "
+"embarqué.)"

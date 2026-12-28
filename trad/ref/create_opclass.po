@@ -1,0 +1,439 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 49 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/create_opclass.sgml:8 ref/create_opclass.sgml:12
+msgid "CREATE OPERATOR CLASS"
+msgstr "CREATE OPERATOR CLASS"
+
+#. refentry/refmeta
+#: ref/create_opclass.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/create_opclass.sgml:18
+msgid "<refname>CREATE OPERATOR CLASS</refname>"
+msgstr "<refname>CREATE OPERATOR CLASS</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/create_opclass.sgml:19
+msgid "define a new operator class"
+msgstr "Définir une nouvelle classe d'opérateurs"
+
+#. refentry/refsect1/title
+#: ref/create_opclass.sgml:34
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/create_opclass.sgml:37
+msgid ""
+"<command>CREATE OPERATOR CLASS</command> creates a new operator class. An "
+"operator class defines how a particular data type can be used with an index. "
+"The operator class specifies that certain operators will fill particular "
+"roles or <quote>strategies</quote> for this data type and this index method. "
+"The operator class also specifies the support functions to be used by the "
+"index method when the operator class is selected for an index column. All the"
+" operators and functions used by an operator class must be defined before the"
+" operator class can be created."
+msgstr ""
+"<command>CREATE OPERATOR CLASS</command> crée une nouvelle classe "
+"d'opérateur. Une classe d'opérateurs définit la façon dont un type de données"
+" particulier peut être utilisé avec un index. La classe d'opérateurs spécifie"
+" le rôle particulier ou la <quote>stratégie</quote> que jouent certains "
+"opérateurs pour ce type de données et cette méthode d'indexation. La classe "
+"d'opérateurs spécifie aussi les fonctions de support à utiliser par la "
+"méthode d'indexation quand la classe d'opérateurs est sélectionnée pour une "
+"colonne d'index. Tous les opérateurs et fonctions utilisés par une classe "
+"d'opérateurs doivent être définis avant la création de la classe "
+"d'opérateurs."
+
+#. refentry/refsect1/para
+#: ref/create_opclass.sgml:49
+msgid ""
+"If a schema name is given then the operator class is created in the specified"
+" schema. Otherwise it is created in the current schema. Two operator classes "
+"in the same schema can have the same name only if they are for different "
+"index methods."
+msgstr ""
+"Si un nom de schéma est donné, la classe d'opérateurs est créée dans le "
+"schéma spécifié. Sinon, elle est créée dans le schéma courant. Deux classes "
+"d'opérateur ne peuvent avoir le même nom que s'ils concernent des méthodes "
+"d'indexation différentes."
+
+#. refentry/refsect1/para
+#: ref/create_opclass.sgml:56
+msgid ""
+"The user who defines an operator class becomes its owner. Presently, the "
+"creating user must be a superuser. (This restriction is made because an "
+"erroneous operator class definition could confuse or even crash the server.)"
+msgstr ""
+"L'utilisateur qui définit une classe d'opérateurs en devient propriétaire. "
+"Actuellement, le créateur doit être superutilisateur. Cette restriction "
+"existe parce qu'une définition erronée d'une classe d'opérateurs peut gêner "
+"le serveur, voire causer un arrêt brutal de celui-ci."
+
+#. refentry/refsect1/para
+#: ref/create_opclass.sgml:63
+msgid ""
+"<command>CREATE OPERATOR CLASS</command> does not presently check whether the"
+" operator class definition includes all the operators and functions required "
+"by the index method, nor whether the operators and functions form a self-"
+"consistent set. It is the user's responsibility to define a valid operator "
+"class."
+msgstr ""
+"Actuellement, <command>CREATE OPERATOR CLASS</command> ne vérifie pas si la "
+"définition de la classe d'opérateurs inclut tous les opérateurs et fonctions "
+"requis par la méthode d'indexation. Il ne vérifie pas non plus si les "
+"opérateurs et les fonctions forment un ensemble cohérent. Il est de la "
+"responsabilité de l'utilisateur de définir une classe d'opérateurs valide."
+
+#. refentry/refsect1/para
+#: ref/create_opclass.sgml:71
+msgid ""
+"Related operator classes can be grouped into <firstterm>operator "
+"families</firstterm>. To add a new operator class to an existing family, "
+"specify the <literal>FAMILY</literal> option in <command>CREATE OPERATOR "
+"CLASS</command>. Without this option, the new class is placed into a family "
+"named the same as the new class (creating that family if it doesn't already "
+"exist)."
+msgstr ""
+"Les classes d'opérateurs en relation peuvent être groupées dans des "
+"<firstterm>familles d'opérateurs</firstterm>. Pour ajouter une nouvelle "
+"classe d'opérateurs à une famille existante, indiquez l'option "
+"<literal>FAMILY</literal> dans <command>CREATE OPERATOR CLASS</command>. Sans"
+" cette option, la nouvelle classe est placée dans une famille de même nom "
+"(créant la famille si elle n'existe pas)."
+
+#. refentry/refsect1/para
+#: ref/create_opclass.sgml:80
+msgid "Refer to <xref linkend=\"xindex\"/> for further information."
+msgstr "Voir <xref linkend=\"xindex\"/> pour plus d'informations."
+
+#. refentry/refsect1/title
+#: ref/create_opclass.sgml:85
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_opclass.sgml:89
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_opclass.sgml:92
+msgid ""
+"The name of the operator class to be created. The name can be schema-"
+"qualified."
+msgstr ""
+"Le nom (éventuellement qualifié du nom du schéma) de la classe d'opérateurs à"
+" créer."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_opclass.sgml:99
+msgid "<literal>DEFAULT</literal>"
+msgstr "<literal>DEFAULT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_opclass.sgml:102
+msgid ""
+"If present, the operator class will become the default operator class for its"
+" data type. At most one operator class can be the default for a specific data"
+" type and index method."
+msgstr ""
+"La classe d'opérateurs est celle par défaut pour son type de données. Il ne "
+"peut y avoir qu'une classe d'opérateurs par défaut pour un type de données et"
+" une méthode d'indexation particuliers."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_opclass.sgml:110
+msgid "<replaceable class=\"parameter\">data_type</replaceable>"
+msgstr "<replaceable class=\"parameter\">type_données</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_opclass.sgml:113
+msgid "The column data type that this operator class is for."
+msgstr ""
+"Le type de données de la colonne auquel s'applique cette classe d'opérateurs."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_opclass.sgml:119
+msgid "<replaceable class=\"parameter\">index_method</replaceable>"
+msgstr "<replaceable class=\"parameter\">méthode_indexage</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_opclass.sgml:122
+msgid "The name of the index method this operator class is for."
+msgstr ""
+"Le nom de la méthode d'indexage à laquelle associer la classe d'opérateurs."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_opclass.sgml:128
+msgid "<replaceable class=\"parameter\">family_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_famille</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_opclass.sgml:131
+msgid ""
+"The name of the existing operator family to add this operator class to. If "
+"not specified, a family named the same as the operator class is used "
+"(creating it, if it doesn't already exist)."
+msgstr ""
+"Le nom d'une famille d'opérateur existante pour lui ajouter cette classe "
+"d'opérateur. Si non spécifié, une famille du même nom que l'opérateur est "
+"utilisée (la créant si elle n'existe pas déjà)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_opclass.sgml:139
+msgid "<replaceable class=\"parameter\">strategy_number</replaceable>"
+msgstr "<replaceable class=\"parameter\">numero_strategie</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_opclass.sgml:142
+msgid ""
+"The index method's strategy number for an operator associated with the "
+"operator class."
+msgstr ""
+"Le numéro de stratégie de la méthode d'indexation pour un opérateur associé à"
+" la classe d'opérateurs."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_opclass.sgml:149
+msgid "<replaceable class=\"parameter\">operator_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_opérateur</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_opclass.sgml:152
+msgid ""
+"The name (optionally schema-qualified) of an operator associated with the "
+"operator class."
+msgstr ""
+"Le nom (éventuellement qualifié du nom du schéma) d'un opérateur associé à la"
+" classe d'opérateurs."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_opclass.sgml:159
+msgid "<replaceable class=\"parameter\">op_type</replaceable>"
+msgstr "<replaceable class=\"parameter\">type_op</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_opclass.sgml:162
+msgid ""
+"In an <literal>OPERATOR</literal> clause, the operand data type(s) of the "
+"operator, or <literal>NONE</literal> to signify a prefix operator. The "
+"operand data types can be omitted in the normal case where they are the same "
+"as the operator class's data type."
+msgstr ""
+"Dans une clause <literal>OPERATOR</literal>, le(s) type(s) de données de "
+"l'opérande d'un opérateur ou <literal>NONE</literal> pour signifier un "
+"opérateur préfixe. Les types de données de l'opérande peuvent être omis dans "
+"le cas où ils sont identiques au type de données de la classe d'opérateurs."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_opclass.sgml:170
+msgid ""
+"In a <literal>FUNCTION</literal> clause, the operand data type(s) the "
+"function is intended to support, if different from the input data type(s) of "
+"the function (for B-tree comparison functions and hash functions) or the "
+"class's data type (for B-tree sort support functions, B-tree equal image "
+"functions, and all functions in GiST, SP-GiST, GIN and BRIN operator "
+"classes). These defaults are correct, and so <replaceable "
+"class=\"parameter\">op_type</replaceable> need not be specified in "
+"<literal>FUNCTION</literal> clauses, except for the case of a B-tree sort "
+"support function that is meant to support cross-data-type comparisons."
+msgstr ""
+"Dans une clause <literal>FUNCTION</literal>, le (ou les) types de données en "
+"opérande, supporté par la fonction, si différent du type de données en entrée"
+" de la fonction (pour les fonctions de comparaison d'index B-tree et les "
+"fonctions des index hash) ou le type de données de la classe (pour les "
+"fonctions de support du tri pour les index B-tree, les fonctions d'égalité "
+"d'image des B-tree et pour toutes les fonctions des opérateurs de classe des "
+"index GiST, SP-GiST, GIN et BRIN). Ces valeurs par défaut sont correctes. Du "
+"coup, <replaceable class=\"parameter\">op_type</replaceable> n'a pas besoin "
+"d'être précisé dans les clauses <literal>FUNCTION</literal>, sauf dans le cas"
+" de la fonction de support du tri pour les index B-tree qui doit supporter "
+"les comparaisons inter-types."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_opclass.sgml:187
+msgid "<replaceable class=\"parameter\">sort_family_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_famille_tri</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_opclass.sgml:190
+msgid ""
+"The name (optionally schema-qualified) of an existing "
+"<literal>btree</literal> operator family that describes the sort ordering "
+"associated with an ordering operator."
+msgstr ""
+"Le nom d'une famille d'opérateur <literal>btree</literal> (pouvant être "
+"qualifié du schéma) décrivant l'ordre de tri associé à l'opérateur de tri."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_opclass.sgml:196
+msgid ""
+"If neither <literal>FOR SEARCH</literal> nor <literal>FOR ORDER BY</literal> "
+"is specified, <literal>FOR SEARCH</literal> is the default."
+msgstr ""
+"Si ni <literal>FOR SEARCH</literal> ni <literal>FOR ORDER BY</literal> ne "
+"sont indiqués, <literal>FOR SEARCH</literal> est la valeur par défaut."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_opclass.sgml:203
+msgid "<replaceable class=\"parameter\">support_number</replaceable>"
+msgstr "<replaceable class=\"parameter\">numero_support</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_opclass.sgml:206
+msgid ""
+"The index method's support function number for a function associated with the"
+" operator class."
+msgstr ""
+"Le numéro de fonction support de la méthode d'indexation pour une fonction "
+"associée à la classe d'opérateurs."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_opclass.sgml:213
+msgid "<replaceable class=\"parameter\">function_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_fonction</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_opclass.sgml:216
+msgid ""
+"The name (optionally schema-qualified) of a function that is an index method "
+"support function for the operator class."
+msgstr ""
+"Le nom (éventuellement qualifié du nom du schéma) d'une fonction support pour"
+" la méthode d'indexation de la classe d'opérateurs."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_opclass.sgml:223
+msgid "<replaceable class=\"parameter\">argument_type</replaceable>"
+msgstr "<replaceable class=\"parameter\">argument_types</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_opclass.sgml:226
+msgid "The parameter data type(s) of the function."
+msgstr "Les types de données pour les arguments de la fonction."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_opclass.sgml:232
+msgid "<replaceable class=\"parameter\">storage_type</replaceable>"
+msgstr "<replaceable class=\"parameter\">type_stockage</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_opclass.sgml:235
+msgid ""
+"The data type actually stored in the index. Normally this is the same as the "
+"column data type, but some index methods (currently GiST, GIN, SP-GiST and "
+"BRIN) allow it to be different. The <literal>STORAGE</literal> clause must be"
+" omitted unless the index method allows a different type to be used. If the "
+"column <replaceable class=\"parameter\">data_type</replaceable> is specified "
+"as <type>anyarray</type>, the <replaceable "
+"class=\"parameter\">storage_type</replaceable> can be declared as "
+"<type>anyelement</type> to indicate that the index entries are members of the"
+" element type belonging to the actual array type that each particular index "
+"is created for."
+msgstr ""
+"Le type de données réellement stocké dans l'index. C'est normalement le même "
+"que le type de données de la colonne mais certaines méthodes d'indexage "
+"(GiST, GIN, SP-GiST et BRIN actuellement) autorisent un type différent. La "
+"clause <literal>STORAGE</literal> doit être omise sauf si la méthode "
+"d'indexation autorise un type différent. Si la colonne <replaceable "
+"class=\"parameter\">type_donnee</replaceable> est spécifiée comme "
+"<type>anyarray</type>, le <replaceable "
+"class=\"parameter\">type_stockage</replaceable> peut être déclarré comme "
+"<type>anyelement</type> pour indiquer que les entrées dans l'index sont des "
+"membres du type d'élément appartenant au type de donnée du tableau courant "
+"pour lequel chaque index est créé spécifiquement pour."
+
+#. refentry/refsect1/para
+#: ref/create_opclass.sgml:251
+msgid ""
+"The <literal>OPERATOR</literal>, <literal>FUNCTION</literal>, and "
+"<literal>STORAGE</literal> clauses can appear in any order."
+msgstr ""
+"L'ordre des clauses <literal>OPERATOR</literal>, <literal>FUNCTION</literal> "
+"et <literal>STORAGE</literal> n'a aucune importance."
+
+#. refentry/refsect1/title
+#: ref/create_opclass.sgml:257
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/create_opclass.sgml:260
+msgid ""
+"Because the index machinery does not check access permissions on functions "
+"before using them, including a function or operator in an operator class is "
+"tantamount to granting public execute permission on it. This is usually not "
+"an issue for the sorts of functions that are useful in an operator class."
+msgstr ""
+"Comme toute la partie d'indexage ne vérifie pas les droits d'accès aux "
+"fonctions avant de les utiliser, inclure une fonction ou un opérateur dans "
+"une classe d'opérateurs est équivalent à donner les droits d'exécution à "
+"PUBLIC sur celle-ci. Ce n'est pas un problème habituellement pour les types "
+"de fonctions utiles dans une classe d'opérateurs."
+
+#. refentry/refsect1/para
+#: ref/create_opclass.sgml:268
+msgid ""
+"The operators should not be defined by SQL functions. An SQL function is "
+"likely to be inlined into the calling query, which will prevent the optimizer"
+" from recognizing that the query matches an index."
+msgstr ""
+"Les opérateurs ne doivent pas être définis par des fonctions SQL. Une "
+"fonction SQL risque d'être remplacée dans la requête appelante, ce qui "
+"empêchera l'optimiseur de savoir si la requête peut utiliser un index."
+
+#. refentry/refsect1/title
+#: ref/create_opclass.sgml:275
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/create_opclass.sgml:278
+msgid ""
+"The following example command defines a GiST index operator class for the "
+"data type <literal>_int4</literal> (array of <type>int4</type>). See the "
+"<xref linkend=\"intarray\"/> module for the complete example."
+msgstr ""
+"La commande issue de l'exemple suivant définit une classe d'opérateurs "
+"d'indexation GiST pour le type de données <literal>_int4</literal> (tableau "
+"de <type>int4</type>). Voir le module <xref linkend=\"intarray\"/> pour "
+"l'exemple complet."
+
+#. refentry/refsect1/title
+#: ref/create_opclass.sgml:302
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/create_opclass.sgml:305
+msgid ""
+"<command>CREATE OPERATOR CLASS</command> is a "
+"<productname>PostgreSQL</productname> extension. There is no <command>CREATE "
+"OPERATOR CLASS</command> statement in the SQL standard."
+msgstr ""
+"<command>CREATE OPERATOR CLASS</command> est une extension "
+"<productname>PostgreSQL</productname>. Il n'existe pas d'instruction "
+"<command>CREATE OPERATOR CLASS</command> dans le standard SQL."
+
+#. refentry/refsect1/title
+#: ref/create_opclass.sgml:313
+msgid "See Also"
+msgstr "Voir aussi"

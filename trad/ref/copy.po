@@ -1,0 +1,2008 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 10 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:238
+msgid ""
+"The <literal>json</literal> option is allowed only in <command>COPY "
+"TO</command>."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/note/para
+#: ref/copy.sgml:243
+msgid ""
+"In JSON format, SQL <literal>NULL</literal> values are output as JSON "
+"<literal>null</literal>. However, a JSON or JSONB column whose value is the "
+"JSON literal <literal>null</literal> is also output as "
+"<literal>null</literal>, making the two cases indistinguishable in the "
+"<command>COPY</command> output. For example:"
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:337
+msgid ""
+"On output, if this option is set to <literal>true</literal> (or an equivalent"
+" Boolean value), the first line of the output will contain the column names "
+"from the table. Integer values <literal>0</literal> and <literal>1</literal> "
+"are accepted as Boolean values, but other integers are not allowed for "
+"<command>COPY TO</command> commands."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:345
+msgid ""
+"On input, if this option is set to <literal>true</literal> (or an equivalent "
+"Boolean value), the first line of the input is discarded. If set to a non-"
+"negative integer, that number of lines are discarded. If set to "
+"<literal>MATCH</literal>, the first line is discarded, and it must contain "
+"column names that exactly match the table's columns, in both number and "
+"order; otherwise, an error is raised. The <literal>MATCH</literal> value is "
+"only valid for <command>COPY FROM</command> commands."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:355
+msgid ""
+"This option is not allowed when using <literal>binary</literal> or "
+"<literal>json</literal> format."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:390
+msgid ""
+"Force output of square brackets as array decorations at the beginning and end"
+" of output, and commas between the rows. It is allowed only in <command>COPY "
+"TO</command>, and only when using <literal>json</literal> format. The default"
+" is <literal>false</literal>."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:462
+msgid ""
+"If <literal>ON_ERROR</literal> is set to <literal>ignore</literal> or "
+"<literal>set_null</literal>, a <literal>NOTICE</literal> message is emitted "
+"at the end of the <command>COPY FROM</command> command containing the count "
+"of rows that were ignored or changed, if at least one row was affected."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:468
+msgid ""
+"When <literal>LOG_VERBOSITY</literal> option is set to "
+"<literal>verbose</literal>, for <literal>ignore</literal> option, a "
+"<literal>NOTICE</literal> message containing the line of the input file and "
+"the column name whose input conversion has failed is emitted for each "
+"discarded row; for <literal>set_null</literal> option, a "
+"<literal>NOTICE</literal> message containing the line of the input file and "
+"the column name where value was replaced with <literal>NULL</literal> for "
+"each input conversion failure. When it is set to <literal>silent</literal>, "
+"no message is emitted regarding input conversion failed rows."
+msgstr ""
+
+#. refentry/refsect1/para
+#: ref/copy.sgml:1138
+msgid ""
+"When the <literal>FORCE_ARRAY</literal> option is enabled, the entire output "
+"is wrapped in a single JSON array with rows separated by commas:"
+msgstr ""
+
+#. refentry/refsect1/para
+#: ref/copy.sgml:1143
+msgid "The output is as follows:"
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 10 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:229
+#, fuzzy
+#| msgid ""
+#| "Selects the data format to be read or written: <literal>text</literal>, "
+#| "<literal>csv</literal> (Comma Separated Values), or "
+#| "<literal>binary</literal>. The default is <literal>text</literal>. See <xref "
+#| "linkend=\"sql-copy-file-formats\"/> below for details."
+msgid ""
+"Selects the data format to be read or written: <literal>text</literal>, "
+"<literal>csv</literal> (Comma Separated Values), <literal>json</literal> "
+"(JavaScript Object Notation), or <literal>binary</literal>. The default is "
+"<literal>text</literal>. See <xref linkend=\"sql-copy-file-formats\"/> below "
+"for details."
+msgstr ""
+"Sélectionne le format des données pour la lecture ou l'écriture&nbsp;: "
+"<literal>text</literal>, <literal>csv</literal> (valeurs séparées par des "
+"virgules), ou <literal>binary</literal>. la valeur par défaut est "
+"<literal>text</literal>. Voir <xref linkend=\"sql-copy-file-formats\"/> ci-"
+"dessous pour les détails."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:287
+#, fuzzy
+#| msgid ""
+#| "Specifies the character that separates columns within each row (line) of the "
+#| "file. The default is a tab character in text format, a comma in "
+#| "<literal>CSV</literal> format. This must be a single one-byte character. This"
+#| " option is not allowed when using <literal>binary</literal> format."
+msgid ""
+"Specifies the character that separates columns within each row (line) of the "
+"file. The default is a tab character in text format, a comma in "
+"<literal>CSV</literal> format. This must be a single one-byte character. This"
+" option is not allowed when using <literal>binary</literal> or "
+"<literal>json</literal> format."
+msgstr ""
+"Spécifie le caractère qui sépare les colonnes sur chaque ligne du fichier. La"
+" valeur par défaut est une tabulation dans le format texte et une virgule "
+"dans le format <literal>CSV</literal>. Il doit être un seul caractère sur un "
+"seul octet. Cette option n'est pas autorisée lors de l'utilisation du format "
+"<literal>binary</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:300
+#, fuzzy
+#| msgid ""
+#| "Specifies the string that represents a null value. The default is "
+#| "<literal>\\N</literal> (backslash-N) in text format, and an unquoted empty "
+#| "string in <literal>CSV</literal> format. You might prefer an empty string "
+#| "even in text format for cases where you don't want to distinguish nulls from "
+#| "empty strings. This option is not allowed when using "
+#| "<literal>binary</literal> format."
+msgid ""
+"Specifies the string that represents a null value. The default is "
+"<literal>\\N</literal> (backslash-N) in text format, and an unquoted empty "
+"string in <literal>CSV</literal> format. You might prefer an empty string "
+"even in text format for cases where you don't want to distinguish nulls from "
+"empty strings. This option is not allowed when using "
+"<literal>binary</literal> or <literal>json</literal> format."
+msgstr ""
+"Spécifie la chaîne qui représente une valeur NULL. La valeur par défaut est "
+"<literal>\\N</literal> (antislash-N) dans le format texte et une chaîne vide "
+"sans guillemets dans le format <literal>CSV</literal>. Vous pouvez préférer "
+"une chaîne vide même dans le format texte pour les cas où vous ne voulez pas "
+"distinguer les valeurs NULL des chaînes vides. Cette option n'est pas "
+"autorisée lors de l'utilisation du format <literal>binary</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:324
+#, fuzzy
+#| msgid ""
+#| "Specifies the string that represents a default value. Each time the string is"
+#| " found in the input file, the default value of the corresponding column will "
+#| "be used. This option is allowed only in <command>COPY FROM</command>, and "
+#| "only when not using <literal>binary</literal> format."
+msgid ""
+"Specifies the string that represents a default value. Each time the string is"
+" found in the input file, the default value of the corresponding column will "
+"be used. This option is allowed only in <command>COPY FROM</command>, and "
+"only when not using <literal>binary</literal> or <literal>json</literal> "
+"format."
+msgstr ""
+"Indique la chaîne représentant une valeur par défaut. Chaque fois que la "
+"chaîne est trouvée dans le fichier en entrée, la valeur par défaut de la "
+"colonne correspondante sera utilisée. Cette option est seulement autorisée "
+"dans <command>COPY FROM</command> et uniquement quand le format "
+"<literal>binary</literal> n'est pas utilisé."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/copy.sgml:387
+#, fuzzy
+#| msgid "<literal>FORCE_NULL</literal>"
+msgid "<literal>FORCE_ARRAY</literal>"
+msgstr "<literal>FORCE_NULL</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:447
+#, fuzzy
+#| msgid ""
+#| "Specifies how to behave when encountering an error converting a column's "
+#| "input value into its data type. An <replaceable "
+#| "class=\"parameter\">error_action</replaceable> value of "
+#| "<literal>stop</literal> means fail the command, while "
+#| "<literal>ignore</literal> means discard the input row and continue with the "
+#| "next one. The default is <literal>stop</literal>."
+msgid ""
+"Specifies how to behave when encountering an error converting a column's "
+"input value into its data type. An <replaceable "
+"class=\"parameter\">error_action</replaceable> value of "
+"<literal>stop</literal> means fail the command, while "
+"<literal>ignore</literal> means discard the input row and continue with the "
+"next one, and <literal>set_null</literal> means replace the field containing "
+"the invalid input value with a null value and continue to the next field. The"
+" default is <literal>stop</literal>."
+msgstr ""
+"Indique comment se comporter quand une erreur est rencontrée lors de la "
+"conversion de la valeur en entrée d'une colonne en son type de données. Une "
+"valeur <literal>stop</literal> pour <replaceable "
+"class=\"parameter\">error_action</replaceable> provoque l'échec de la "
+"commande alors qu'une valeur <literal>ignore</literal> ignore la ligne en "
+"entrée et continue avec la suivante. La valeur par défaut est "
+"<literal>stop</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:457
+#, fuzzy
+#| msgid ""
+#| "The <literal>ignore</literal> option is applicable only for <command>COPY "
+#| "FROM</command> when the <literal>FORMAT</literal> is <literal>text</literal> "
+#| "or <literal>csv</literal>."
+msgid ""
+"The <literal>ignore</literal> and <literal>set_null</literal> options are "
+"applicable only for <command>COPY FROM</command> when the "
+"<literal>FORMAT</literal> is <literal>text</literal> or "
+"<literal>csv</literal>."
+msgstr ""
+"L'option <literal>ignore</literal> est seulement applicable pour "
+"<command>COPY FROM</command> quand le <literal>FORMAT</literal> est "
+"<literal>text</literal> ou <literal>csv</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:524
+#, fuzzy
+#| msgid ""
+#| "This is currently used in <command>COPY FROM</command> command when "
+#| "<literal>ON_ERROR</literal> option is set to <literal>ignore</literal>."
+msgid ""
+"This is currently used in <command>COPY FROM</command> command when "
+"<literal>ON_ERROR</literal> option is set to <literal>ignore</literal> or "
+"<literal>set_null</literal>."
+msgstr ""
+"Ceci est fréquemment utilisé avec la commande <command>COPY FROM</command> "
+"quand l'option <literal>ON_ERROR</literal> est configuré à "
+"<literal>ignore</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:548
+#, fuzzy
+#| msgid ""
+#| "Currently, subqueries and generated columns are not allowed in "
+#| "<literal>WHERE</literal> expressions, and the evaluation does not see any "
+#| "changes made by the <command>COPY</command> itself (this matters when the "
+#| "expression contains calls to <literal>VOLATILE</literal> functions)."
+msgid ""
+"Currently, subqueries, system columns, and generated columns are not allowed "
+"in <literal>WHERE</literal> expressions, and the evaluation does not see any "
+"changes made by the <command>COPY</command> itself (this matters when the "
+"expression contains calls to <literal>VOLATILE</literal> functions)."
+msgstr ""
+"Pour le moment, les sous-requêtes et les colonnes générées ne sont pas "
+"autorisées dans l'expression du <literal>WHERE</literal>, et l'évaluation ne "
+"verra pas les changements réalisés par la commande <command>COPY</command> "
+"elle même. (Cela a son importance lorsque l'expression utilisée contient des "
+"appels à des fonctions <literal>VOLATILE</literal>)"
+
+#. refentry/refsect1/para
+#: ref/copy.sgml:589
+#, fuzzy
+#| msgid ""
+#| "<command>COPY TO</command> can be used with plain tables and populated "
+#| "materialized views. For example, <literal>COPY <replaceable "
+#| "class=\"parameter\">table</replaceable> TO</literal> copies the same rows as "
+#| "<literal>SELECT * FROM ONLY <replaceable "
+#| "class=\"parameter\">table</replaceable></literal>. However it doesn't "
+#| "directly support other relation types, such as partitioned tables, "
+#| "inheritance child tables, or views. To copy all rows from such relations, use"
+#| " <literal>COPY (SELECT * FROM <replaceable "
+#| "class=\"parameter\">table</replaceable>) TO</literal>."
+msgid ""
+"<command>COPY TO</command> can be used with plain tables, populated "
+"materialized views, and partitioned tables. For non-partitioned tables, COPY "
+"<replaceable class=\"parameter\">table</replaceable> copies the same rows as "
+"<literal>SELECT * FROM ONLY <replaceable "
+"class=\"parameter\">table</replaceable></literal>. For partitioned tables, it"
+" copies the same rows as <literal>SELECT * FROM <replaceable "
+"class=\"parameter\">table</replaceable></literal>. However it doesn't "
+"directly support other relation types, such as inheritance child tables, or "
+"views. To copy all rows from such relations, use <literal>COPY (SELECT * FROM"
+" <replaceable class=\"parameter\">table</replaceable>) TO</literal>."
+msgstr ""
+"<command>COPY TO</command> peut être utilisé avec des tables simples et "
+"peuplés les vues matérialisées. Par exemple, <literal>COPY <replaceable "
+"class=\"parameter\">table</replaceable> TO</literal> copie les mêmes lignes "
+"que <literal>SELECT * FROM ONLY <replaceable "
+"class=\"parameter\">table</replaceable></literal>. Néanmoins, il n'accepte "
+"pas directement les autres types de relations, tels que les tables "
+"partitionnées, les tables enfants (héritage) ou les vues. Pour copier toutes "
+"les lignes de ces relations, utilisez <literal>COPY (SELECT * FROM "
+"<replaceable class=\"parameter\">table</replaceable>) TO</literal>."
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 156 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/copy.sgml:8 ref/copy.sgml:12
+msgid "COPY"
+msgstr "COPY"
+
+#. refentry/refmeta
+#: ref/copy.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/copy.sgml:18
+msgid "<refname>COPY</refname>"
+msgstr "<refname>COPY</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/copy.sgml:19
+msgid "copy data between a file and a table"
+msgstr "Copier des données depuis/vers un fichier vers/depuis une table"
+
+#. refentry/refsect1/title
+#: ref/copy.sgml:55
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/copy.sgml:58
+msgid ""
+"<command>COPY</command> moves data between "
+"<productname>PostgreSQL</productname> tables and standard file-system files. "
+"<command>COPY TO</command> copies the contents of a table "
+"<emphasis>to</emphasis> a file, while <command>COPY FROM</command> copies "
+"data <emphasis>from</emphasis> a file to a table (appending the data to "
+"whatever is in the table already). <command>COPY TO</command> can also copy "
+"the results of a <command>SELECT</command> query."
+msgstr ""
+"<command>COPY</command> transfère des données entre les tables de "
+"<productname>PostgreSQL</productname> et les fichiers du système de fichiers "
+"standard. <command>COPY TO</command> copie le contenu d'une table "
+"<emphasis>vers</emphasis> un fichier tandis que <command>COPY FROM</command> "
+"copie des données <emphasis>depuis</emphasis> un fichier vers une table "
+"(ajoutant les données à celles déjà présentes dans la table). <command>COPY "
+"TO</command> peut aussi copier le résultat d'une requête "
+"<command>SELECT</command>."
+
+#. refentry/refsect1/para
+#: ref/copy.sgml:68
+msgid ""
+"If a column list is specified, <command>COPY TO</command> copies only the "
+"data in the specified columns to the file. For <command>COPY FROM</command>, "
+"each field in the file is inserted, in order, into the specified column. "
+"Table columns not specified in the <command>COPY FROM</command> column list "
+"will receive their default values."
+msgstr ""
+"Si une liste de colonnes est indiquée, <command>COPY TO</command> copie "
+"seulement les données des colonnes spécifiées dans le fichier. Pour "
+"<command>COPY FROM</command>, chaque champ du fichier est inséré, dans "
+"l'ordre, dans la colonne spécifiée. Les colonnes de la table non spécifiées "
+"dans la liste de colonnes de <command>COPY FROM</command> recevront leur "
+"valeur par défaut."
+
+#. refentry/refsect1/para
+#: ref/copy.sgml:76
+msgid ""
+"<command>COPY</command> with a file name instructs the "
+"<productname>PostgreSQL</productname> server to directly read from or write "
+"to a file. The file must be accessible by the "
+"<productname>PostgreSQL</productname> user (the user ID the server runs as) "
+"and the name must be specified from the viewpoint of the server. When "
+"<literal>PROGRAM</literal> is specified, the server executes the given "
+"command and reads from the standard output of the program, or writes to the "
+"standard input of the program. The command must be specified from the "
+"viewpoint of the server, and be executable by the "
+"<productname>PostgreSQL</productname> user. When <literal>STDIN</literal> or "
+"<literal>STDOUT</literal> is specified, data is transmitted via the "
+"connection between the client and the server."
+msgstr ""
+"La commande <command>COPY</command> avec un nom de fichier force "
+"<productname>PostgreSQL</productname> à lire ou écrire directement dans un "
+"fichier. Il doit être accessible par l'utilisateur "
+"<productname>PostgreSQL</productname> (l'utilisateur exécutant le serveur) et"
+" le nom doit être spécifié du point de vue du serveur. Quand "
+"<literal>PROGRAM</literal> est indiqué, le serveur exécute la commande "
+"donnée, et lit la sortie standard du programme ou écrit dans l'entrée "
+"standard du programme. La commande doit être spécifiée du point de vue du "
+"serveur, et être exécutable par l'utilisateur "
+"<productname>PostgreSQL</productname>. Si <literal>STDIN</literal> ou "
+"<literal>STDOUT</literal> est indiqué, les données sont transmises au travers"
+" de la connexion entre le client et le serveur."
+
+#. refentry/refsect1/para
+#: ref/copy.sgml:92
+msgid ""
+"Each backend running <command>COPY</command> will report its progress in the "
+"<structname>pg_stat_progress_copy</structname> view. See <xref "
+"linkend=\"copy-progress-reporting\"/> for details."
+msgstr ""
+"Chaque processus exécutant <command>COPY</command> indiquera sa progression "
+"dans la vue <structname>pg_stat_progress_copy</structname>. Voir <xref "
+"linkend=\"copy-progress-reporting\"/> pour les détails."
+
+#. refentry/refsect1/para
+#: ref/copy.sgml:98
+msgid ""
+"By default, <command>COPY</command> will fail if it encounters an error "
+"during processing. For use cases where a best-effort attempt at loading the "
+"entire file is desired, the <literal>ON_ERROR</literal> clause can be used to"
+" specify some other behavior."
+msgstr ""
+"Par défaut, <command>COPY</command> échouera s'il rencontre une erreur lors "
+"du traitement. Pour les cas où une tentative au mieux du chargement d'un "
+"fichier entier est souhaité, la clause <literal>ON_ERROR</literal> peut être "
+"utilisé pour proposer un autre comportement."
+
+#. refentry/refsect1/title
+#: ref/copy.sgml:106
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/copy.sgml:110
+msgid "<replaceable class=\"parameter\">table_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_table</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:113
+msgid "The name (optionally schema-qualified) of an existing table."
+msgstr "Le nom de la table (éventuellement qualifié du nom du schéma)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/copy.sgml:119
+msgid "<replaceable class=\"parameter\">column_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_colonne</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:122
+msgid ""
+"An optional list of columns to be copied. If no column list is specified, all"
+" columns of the table except generated columns will be copied."
+msgstr ""
+"Une liste optionnelle de colonnes à copier. Sans précision, toutes les "
+"colonnes de la table seront copiées."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/copy.sgml:130
+msgid "<replaceable class=\"parameter\">query</replaceable>"
+msgstr "<replaceable class=\"parameter\">query</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:133
+msgid ""
+"A <link linkend=\"sql-select\"><command>SELECT</command></link>, <link "
+"linkend=\"sql-values\"><command>VALUES</command></link>, <link linkend=\"sql-"
+"insert\"><command>INSERT</command></link>, <link linkend=\"sql-"
+"update\"><command>UPDATE</command></link>, <link linkend=\"sql-"
+"delete\"><command>DELETE</command></link>, or <link linkend=\"sql-"
+"merge\"><command>MERGE</command></link> command whose results are to be "
+"copied. Note that parentheses are required around the query."
+msgstr ""
+"Une commande <link linkend=\"sql-select\"><command>SELECT</command></link>, "
+"<link linkend=\"sql-values\"><command>VALUES</command></link>, <link "
+"linkend=\"sql-insert\"><command>INSERT</command></link>, <link linkend=\"sql-"
+"update\"><command>UPDATE</command></link>, <link linkend=\"sql-"
+"delete\"><command>DELETE</command></link> ou <link linkend=\"sql-"
+"merge\"><command>MERGE</command></link> dont les résultats sont à copier. "
+"Notez que des parenthèses sont requises autour de la requête."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:143
+msgid ""
+"For <command>INSERT</command>, <command>UPDATE</command>, "
+"<command>DELETE</command>, and <command>MERGE</command> queries a "
+"<literal>RETURNING</literal> clause must be provided, and the target relation"
+" must not have a conditional rule, nor an <literal>ALSO</literal> rule, nor "
+"an <literal>INSTEAD</literal> rule that expands to multiple statements."
+msgstr ""
+"Pour les requêtes <command>INSERT</command>, <command>UPDATE</command>, "
+"<command>DELETE</command> et <command>MERGE</command>, une clause "
+"<literal>RETURNING</literal> doit être fournie, et la relation cible ne doit "
+"avoir ni règle conditionnelle, ni règle <literal>ALSO</literal>, ni règle "
+"<literal>INSTEAD</literal> qui s'étend en plusieurs requêtes."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/copy.sgml:154
+msgid "<replaceable class=\"parameter\">filename</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_fichier</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:157
+msgid ""
+"The path name of the input or output file. An input file name can be an "
+"absolute or relative path, but an output file name must be an absolute path. "
+"Windows users might need to use an <literal>E''</literal> string and double "
+"any backslashes used in the path name."
+msgstr ""
+"Le chemin vers le fichier en entrée ou en sortie. Un nom de fichier en entrée"
+" peut avoir un chemin absolu ou relatif mais un nom de fichier en sortie doit"
+" absolument avoir un chemin absolu. Les utilisateurs Windows peuvent avoir "
+"besoin d'utiliser la syntaxe <literal>E''</literal> et de doubler tous les "
+"antislashs utilisés dans le nom du chemin."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/copy.sgml:166
+msgid "<literal>PROGRAM</literal>"
+msgstr "<literal>PROGRAM</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:169
+msgid ""
+"A command to execute. In <command>COPY FROM</command>, the input is read from"
+" standard output of the command, and in <command>COPY TO</command>, the "
+"output is written to the standard input of the command."
+msgstr ""
+"Une commande à exécuter. Avec <command>COPY FROM</command>, l'entrée est lue "
+"de la sortie standard de la commande alors qu'avec <command>COPY "
+"TO</command>, la sortie est écrite dans l'entrée standard de la commande."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:174
+msgid ""
+"Note that the command is invoked by the shell, so if you need to pass any "
+"arguments that come from an untrusted source, you must be careful to strip or"
+" escape any special characters that might have a special meaning for the "
+"shell. For security reasons, it is best to use a fixed command string, or at "
+"least avoid including any user input in it."
+msgstr ""
+"Notez que la commande est appelée par le shell. Si vous avez besoin de passer"
+" des arguments qui viennent d'une source sans confiance, vous devez faire "
+"particulièrement attention à supprimer ou échapper tous les caractères "
+"spéciaux qui pourraient avoir une signification particulière pour le shell. "
+"Pour des raisons de sécurité, il est préférable d'utiliser une chaîne de "
+"commande fixe ou, tout du moins, d'éviter d'inclure une entrée utilisateur."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/copy.sgml:185
+msgid "<literal>STDIN</literal>"
+msgstr "<literal>STDIN</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:188
+msgid "Specifies that input comes from the client application."
+msgstr "Les données en entrée proviennent de l'application cliente."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/copy.sgml:194
+msgid "<literal>STDOUT</literal>"
+msgstr "<literal>STDOUT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:197
+msgid "Specifies that output goes to the client application."
+msgstr "Les données en sortie vont sur l'application cliente."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/copy.sgml:203
+msgid "<replaceable class=\"parameter\">boolean</replaceable>"
+msgstr "<replaceable class=\"parameter\">booléen</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:206
+msgid ""
+"Specifies whether the selected option should be turned on or off. You can "
+"write <literal>TRUE</literal>, <literal>ON</literal>, or <literal>1</literal>"
+" to enable the option, and <literal>FALSE</literal>, <literal>OFF</literal>, "
+"or <literal>0</literal> to disable it. The <replaceable "
+"class=\"parameter\">boolean</replaceable> value can also be omitted, in which"
+" case <literal>TRUE</literal> is assumed."
+msgstr ""
+"Indique si l'option sélectionnée doit être activée ou désactivée. Vous pouvez"
+" écrire <literal>TRUE</literal>, <literal>ON</literal> ou "
+"<literal>1</literal> pour activer l'option, et <literal>FALSE</literal>, "
+"<literal>OFF</literal> ou <literal>0</literal> pour la désactiver. La valeur "
+"<replaceable class=\"parameter\">booléen</replaceable> peut aussi être omise,"
+" auquel cas <literal>TRUE</literal> est supposé."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/copy.sgml:217
+msgid "<replaceable class=\"parameter\">integer</replaceable>"
+msgstr "<replaceable class=\"parameter\">integer</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:220
+msgid "Specifies a non-negative integer value passed to the selected option."
+msgstr ""
+"Spécifie une valeur entière non négative passée à l'option sélectionnée."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/copy.sgml:226
+msgid "<literal>FORMAT</literal>"
+msgstr "<literal>FORMAT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/copy.sgml:261
+msgid "<literal>FREEZE</literal>"
+msgstr "<literal>FREEZE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:264
+msgid ""
+"Requests copying the data with rows already frozen, just as they would be "
+"after running the <command>VACUUM FREEZE</command> command. This is intended "
+"as a performance option for initial data loading. Rows will be frozen only if"
+" the table being loaded has been created or truncated in the current "
+"subtransaction, there are no cursors open and there are no older snapshots "
+"held by this transaction. It is currently not possible to perform a "
+"<command>COPY FREEZE</command> on a partitioned table or foreign table. This "
+"option is only allowed in <command>COPY FROM</command>."
+msgstr ""
+"Demande la copie des données dans des lignes déjà gelées (donc dans le même "
+"état qu'après un <command>VACUUM FREEZE</command>). Ceci est une option de "
+"performance pour un chargement initial des données. Les lignes seront gelées "
+"seulement si la table en cours de chargement a été créée ou tronquée dans la "
+"même sous-transaction, qu'il n'y a pas de curseurs ouverts ou d'anciennes "
+"images de la base de données détenus par cette transaction. Il n'est "
+"actuellement pas possible de réaliser un <command>COPY FREEZE</command> sur "
+"une table partitionnée ou une table distante. Cette option est seulement "
+"autorisée avec <command>COPY FROM</command>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:275
+msgid ""
+"Note that all other sessions will immediately be able to see the data once it"
+" has been successfully loaded. This violates the normal rules of MVCC "
+"visibility and users should be aware of the potential problems this might "
+"cause."
+msgstr ""
+"Notez que toutes les autres sessions seront immédiatement capables de voir "
+"les données une fois qu'elles auront été chargées. Ceci viole les règles "
+"habituelles de la visibilité d'après MVCC. Les utilisateurs intéressées par "
+"cette option doivent être conscients des problèmes potentiels que cela peut "
+"poser."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/copy.sgml:284
+msgid "<literal>DELIMITER</literal>"
+msgstr "<literal>DELIMITER</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/copy.sgml:297
+msgid "<literal>NULL</literal>"
+msgstr "<literal>NULL</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/note/para
+#: ref/copy.sgml:310
+msgid ""
+"When using <command>COPY FROM</command>, any data item that matches this "
+"string will be stored as a null value, so you should make sure that you use "
+"the same string as you used with <command>COPY TO</command>."
+msgstr ""
+"Lors de l'utilisation de <command>COPY FROM</command>, tout élément de "
+"données qui correspond à cette chaîne est stocké comme valeur NULL. Il est "
+"donc utile de s'assurer que c'est la même chaîne que celle précisée pour le "
+"<command>COPY TO</command> qui est utilisée."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/copy.sgml:321
+msgid "<literal>DEFAULT</literal>"
+msgstr "<literal>DEFAULT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/copy.sgml:334
+msgid "<literal>HEADER</literal>"
+msgstr "<literal>HEADER</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/copy.sgml:361
+msgid "<literal>QUOTE</literal>"
+msgstr "<literal>QUOTE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:364
+msgid ""
+"Specifies the quoting character to be used when a data value is quoted. The "
+"default is double-quote. This must be a single one-byte character. This "
+"option is allowed only when using <literal>CSV</literal> format."
+msgstr ""
+"Spécifie le caractère guillemet à utiliser lorsqu'une valeur doit être entre "
+"guillemets. Par défaut, il s'agit du guillemet double. Cela doit de toute "
+"façon être un seul caractère sur un seul octet. Cette option n'est autorisée "
+"que lors de l'utilisation du format <literal>CSV</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/copy.sgml:373
+msgid "<literal>ESCAPE</literal>"
+msgstr "<literal>ESCAPE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:376
+msgid ""
+"Specifies the character that should appear before a data character that "
+"matches the <literal>QUOTE</literal> value. The default is the same as the "
+"<literal>QUOTE</literal> value (so that the quoting character is doubled if "
+"it appears in the data). This must be a single one-byte character. This "
+"option is allowed only when using <literal>CSV</literal> format."
+msgstr ""
+"Spécifie le caractère qui doit apparaître avant un caractère de données qui "
+"correspond à la valeur <literal>QUOTE</literal>. La valeur par défaut est la "
+"même que la valeur <literal>QUOTE</literal> (du coup, le caractère guillemet "
+"est doublé s'il apparaît dans les données). Cela doit être un seul caractère "
+"codé en un seul octet. Cette option n'est autorisée que lors de l'utilisation"
+" du format <literal>CSV</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/copy.sgml:400
+msgid "<literal>FORCE_QUOTE</literal>"
+msgstr "<literal>FORCE_QUOTE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:403
+msgid ""
+"Forces quoting to be used for all non-<literal>NULL</literal> values in each "
+"specified column. <literal>NULL</literal> output is never quoted. If "
+"<literal>*</literal> is specified, non-<literal>NULL</literal> values will be"
+" quoted in all columns. This option is allowed only in <command>COPY "
+"TO</command>, and only when using <literal>CSV</literal> format."
+msgstr ""
+"Force l'utilisation des guillemets pour toutes les valeurs non "
+"<literal>NULL</literal> dans chaque colonne spécifiée. La sortie "
+"<literal>NULL</literal> n'est jamais entre guillemets. Si "
+"<literal>*</literal> est indiqué, les valeurs non <literal>NULL</literal> "
+"seront entre guillemets pour toutes les colonnes. Cette option est seulement "
+"autorisée avec <command>COPY TO</command> et seulement quand le format "
+"<literal>CSV</literal> est utilisé."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/copy.sgml:414
+msgid "<literal>FORCE_NOT_NULL</literal>"
+msgstr "<literal>FORCE_NOT_NULL</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:417
+msgid ""
+"Do not match the specified columns' values against the null string. In the "
+"default case where the null string is empty, this means that empty values "
+"will be read as zero-length strings rather than nulls, even when they are not"
+" quoted. If <literal>*</literal> is specified, the option will be applied to "
+"all columns. This option is allowed only in <command>COPY FROM</command>, and"
+" only when using <literal>CSV</literal> format."
+msgstr ""
+"Ne fait pas correspondre les valeurs des colonnes spécifiées avec la chaîne "
+"nulle. Dans le cas par défaut où la chaîne nulle est vide, cela signifie que "
+"les valeurs vides seront lues comme des chaînes de longueur nulle plutôt que "
+"comme des NULL, même si elles ne sont pas entre guillemets. Si "
+"<literal>*</literal> est indiqué, l'option sera appliquée à toutes les "
+"colonnes. Cette option est seulement autorisée avec <command>COPY "
+"FROM</command> et seulement quand le format <literal>CSV</literal> est "
+"utilisé."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/copy.sgml:429
+msgid "<literal>FORCE_NULL</literal>"
+msgstr "<literal>FORCE_NULL</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:432
+msgid ""
+"Match the specified columns' values against the null string, even if it has "
+"been quoted, and if a match is found set the value to "
+"<literal>NULL</literal>. In the default case where the null string is empty, "
+"this converts a quoted empty string into NULL. If <literal>*</literal> is "
+"specified, the option will be applied to all columns. This option is allowed "
+"only in <command>COPY FROM</command>, and only when using "
+"<literal>CSV</literal> format."
+msgstr ""
+"Essaie d'établir une correspondance entre les valeurs des colonnes spécifiées"
+" avec la chaîne NULL, même si elle est entre guillemets. Si une "
+"correspondance est trouvée, configure la valeur à <literal>NULL</literal>. "
+"Dans le cas par défaut où la chaîne NULL est vide, cela convertit une chaîne "
+"vide entre guillemets en valeur NULL. Si <literal>*</literal> est indiqué, "
+"l'option sera appliquée à toutes les colonnes. Cette option est uniquement "
+"autorisée avec <command>COPY FROM</command>, et seulement avec le format "
+"<literal>CSV</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/copy.sgml:444
+msgid "<literal>ON_ERROR</literal>"
+msgstr "<literal>ON_ERROR</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/copy.sgml:483
+msgid "<literal>REJECT_LIMIT</literal>"
+msgstr "<literal>REJECT_LIMIT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:486
+msgid ""
+"Specifies the maximum number of errors tolerated while converting a column's "
+"input value to its data type, when <literal>ON_ERROR</literal> is set to "
+"<literal>ignore</literal>. If the input causes more errors than the specified"
+" value, the <command>COPY</command> command fails, even with "
+"<literal>ON_ERROR</literal> set to <literal>ignore</literal>. This clause "
+"must be used with <literal>ON_ERROR</literal>=<literal>ignore</literal> and "
+"<replaceable class=\"parameter\">maxerror</replaceable> must be positive "
+"<type>bigint</type>. If not specified, "
+"<literal>ON_ERROR</literal>=<literal>ignore</literal> allows an unlimited "
+"number of errors, meaning <command>COPY</command> will skip all erroneous "
+"data."
+msgstr ""
+"Indique le nombre maximum d'erreurs tolérées lors de la conversion d'une "
+"valeur en entrée d'une colonne en son type de données, quand "
+"<literal>ON_ERROR</literal> est configuré à <literal>ignore</literal>. Si "
+"l'entrée cause plus d'erreurs que la valeur indiquée, la commande "
+"<command>COPY</command> échoue, même quand <literal>ON_ERROR</literal> est "
+"configuré à <literal>ignore</literal>. Cette clause doit être utilisée avec "
+"<literal>ON_ERROR</literal>=<literal>ignore</literal> et <replaceable "
+"class=\"parameter\">maxerror</replaceable> doit être une donnée de type "
+"<type>bigint</type> et de valeur positive. Si non indiqué, "
+"<literal>ON_ERROR</literal>=<literal>ignore</literal> permet un nombre "
+"illimité d'erreurs, signifiant que <command>COPY</command> ignorera toutes "
+"les données erronées."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/copy.sgml:501
+msgid "<literal>ENCODING</literal>"
+msgstr "<literal>ENCODING</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:504
+msgid ""
+"Specifies that the file is encoded in the <replaceable "
+"class=\"parameter\">encoding_name</replaceable>. If this option is omitted, "
+"the current client encoding is used. See the Notes below for more details."
+msgstr ""
+"Spécifie que le fichier est dans l'encodage <replaceable "
+"class=\"parameter\">nom_encodage</replaceable>. Si cette option est omise, "
+"l'encodage client par défaut est utilisé. Voir la partie Notes ci-dessous "
+"pour plus de détails."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/copy.sgml:513
+msgid "<literal>LOG_VERBOSITY</literal>"
+msgstr "<literal>LOG_VERBOSITY</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:516
+msgid ""
+"Specifies the amount of messages emitted by a <command>COPY</command> "
+"command: <literal>default</literal>, <literal>verbose</literal>, or "
+"<literal>silent</literal>. If <literal>verbose</literal> is specified, "
+"additional messages are emitted during processing. <literal>silent</literal> "
+"suppresses both verbose and default messages."
+msgstr ""
+"Indique le nombre de messages émis par une commande "
+"<command>COPY</command>&nbsp;: <literal>default</literal>, "
+"<literal>verbose</literal> ou <literal>silent</literal>. Si "
+"<literal>verbose</literal> est indiqué, les messages supplémentaires sont "
+"émis lors du traitement. <literal>silent</literal> supprime les messages de "
+"niveau <literal>verbose</literal> et <literal>default</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/copy.sgml:532
+msgid "<literal>WHERE</literal>"
+msgstr "<literal>WHERE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:535
+msgid "The optional <literal>WHERE</literal> clause has the general form"
+msgstr "La clause optionnelle <literal>WHERE</literal> a la forme générale"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:539
+msgid ""
+"where <replaceable class=\"parameter\">condition</replaceable> is any "
+"expression that evaluates to a result of type <type>boolean</type>. Any row "
+"that does not satisfy this condition will not be inserted to the table. A row"
+" satisfies the condition if it returns true when the actual row values are "
+"substituted for any variable references."
+msgstr ""
+"La <replaceable class=\"parameter\">condition</replaceable> where est une "
+"expression qui, évaluée ramènera un résultat de type <type>booléen</type>. "
+"Toutes les lignes qui ne valident pas la condition ne seront pas insérées "
+"dans la table. On considère qu'une ligne qui valide la condition est une "
+"ligne qui renvoie true lorsque la valeur réelle dans la table est comparée "
+"avec la condition."
+
+#. refentry/refsect1/title
+#: ref/copy.sgml:562
+msgid "Outputs"
+msgstr "Sorties"
+
+#. refentry/refsect1/para
+#: ref/copy.sgml:565
+msgid ""
+"On successful completion, a <command>COPY</command> command returns a command"
+" tag of the form"
+msgstr ""
+"En cas de succès, une commande <command>COPY</command> renvoie une balise de "
+"la forme"
+
+#. refentry/refsect1/para
+#: ref/copy.sgml:570
+msgid ""
+"The <replaceable class=\"parameter\">count</replaceable> is the number of "
+"rows copied."
+msgstr ""
+"Le <replaceable class=\"parameter\">nombre</replaceable> correspond au nombre"
+" de lignes copiées."
+
+#. refentry/refsect1/note/para
+#: ref/copy.sgml:576
+msgid ""
+"<application>psql</application> will print this command tag only if the "
+"command was not <literal>COPY ... TO STDOUT</literal>, or the equivalent "
+"<application>psql</application> meta-command <literal>\\copy ... to "
+"stdout</literal>. This is to prevent confusing the command tag with the data "
+"that was just printed."
+msgstr ""
+"<application>psql</application> affichera cette balise de commande seulement "
+"si la commande n'est pas <literal>COPY ... TO STDOUT</literal> ou son "
+"équivalent sous <application>psql</application> (la méta-commande "
+"<literal>\\copy ... to stdout</literal>). Ceci a pour but d'empêcher toute "
+"confusion entre la balise de commande et les données affichées."
+
+#. refentry/refsect1/title
+#: ref/copy.sgml:586
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/copy.sgml:603
+msgid ""
+"<command>COPY FROM</command> can be used with plain, foreign, or partitioned "
+"tables or with views that have <literal>INSTEAD OF INSERT</literal> triggers."
+msgstr ""
+"<command>COPY FROM</command> peut être utilisée avec une table standard et "
+"avec des vues ayant des triggers <literal>INSTEAD OF INSERT</literal>."
+
+#. refentry/refsect1/para
+#: ref/copy.sgml:609
+msgid ""
+"You must have select privilege on the table whose values are read by "
+"<command>COPY TO</command>, and insert privilege on the table into which "
+"values are inserted by <command>COPY FROM</command>. It is sufficient to have"
+" column privileges on the column(s) listed in the command."
+msgstr ""
+"Le droit SELECT est requis sur la table dont les valeurs sont lues par "
+"<command>COPY TO</command> et le droit INSERT sur la table dont les valeurs "
+"sont insérées par <command>COPY FROM</command>. Il est suffisant d'avoir des "
+"droits sur les colonnes listées dans la commande."
+
+#. refentry/refsect1/para
+#: ref/copy.sgml:617
+msgid ""
+"If row-level security is enabled for the table, the relevant "
+"<command>SELECT</command> policies will apply to <literal>COPY <replaceable "
+"class=\"parameter\">table</replaceable> TO</literal> statements. Currently, "
+"<command>COPY FROM</command> is not supported for tables with row-level "
+"security. Use equivalent <command>INSERT</command> statements instead."
+msgstr ""
+"Si la sécurité de niveau ligne est activée pour la table, les politiques "
+"<command>SELECT</command> associées seront exécutées pour les instructions "
+"<literal>COPY <replaceable class=\"parameter\">table</replaceable> "
+"TO</literal>. Actuellement, <command>COPY FROM</command> n'est pas supporté "
+"pour les tables ayant une sécurité au niveau ligne. Utilisez les instructions"
+" <command>INSERT</command> équivalentes à la place."
+
+#. refentry/refsect1/para
+#: ref/copy.sgml:626
+msgid ""
+"Files named in a <command>COPY</command> command are read or written directly"
+" by the server, not by the client application. Therefore, they must reside on"
+" or be accessible to the database server machine, not the client. They must "
+"be accessible to and readable or writable by the "
+"<productname>PostgreSQL</productname> user (the user ID the server runs as), "
+"not the client. Similarly, the command specified with "
+"<literal>PROGRAM</literal> is executed directly by the server, not by the "
+"client application, must be executable by the "
+"<productname>PostgreSQL</productname> user. <command>COPY</command> naming a "
+"file or command is only allowed to database superusers or users who are "
+"granted one of the roles <literal>pg_read_server_files</literal>, "
+"<literal>pg_write_server_files</literal>, or "
+"<literal>pg_execute_server_program</literal>, since it allows reading or "
+"writing any file or running a program that the server has privileges to "
+"access."
+msgstr ""
+"Les fichiers nommés dans une commande <command>COPY</command> sont lus ou "
+"écrits directement par le serveur, non par l'application cliente. De ce fait,"
+" la machine hébergeant le serveur de bases de données doit les héberger ou "
+"pouvoir y accéder. L'utilisateur <productname>PostgreSQL</productname> "
+"(l'identifiant de l'utilisateur qui exécute le serveur), et non pas le "
+"client, doit pouvoir y accéder et les lire ou les modifier. De la même façon,"
+" la commande qui utilise <literal>PROGRAM</literal> est exécutée directement "
+"par le serveur, et non pas par l'application cliente. Elle doit être "
+"exécutable par l'utilisateur <productname>PostgreSQL</productname>. "
+"L'utilisation de <command>COPY</command> avec un fichier n'est autorisé "
+"qu'aux superutilisateurs de la base de données ou aux utilisateurs membres "
+"des rôles <literal>pg_read_server_files</literal>, "
+"<literal>pg_write_server_files</literal> ou "
+"<literal>pg_execute_server_program</literal> car <command>COPY</command> "
+"autorise la lecture et l'écriture de tout fichier accessible au serveur."
+
+#. refentry/refsect1/para
+#: ref/copy.sgml:645
+msgid ""
+"Do not confuse <command>COPY</command> with the "
+"<application>psql</application> instruction <command><link linkend=\"app-"
+"psql-meta-commands-copy\">\\copy</link></command>. <command>\\copy</command> "
+"invokes <command>COPY FROM STDIN</command> or <command>COPY TO "
+"STDOUT</command>, and then fetches/stores the data in a file accessible to "
+"the <application>psql</application> client. Thus, file accessibility and "
+"access rights depend on the client rather than the server when "
+"<command>\\copy</command> is used."
+msgstr ""
+"Il ne faut pas confondre <command>COPY</command> et l'instruction "
+"<command><link linkend=\"app-psql-meta-commands-"
+"copy\">\\copy</link></command> de <application>psql</application>. "
+"<command>\\copy</command> appelle <command>COPY FROM STDIN</command> ou "
+"<command>COPY TO STDOUT</command>, puis lit/stocke les données dans un "
+"fichier accessible au client <application>psql</application>. L'accès au "
+"fichier et les droits d'accès dépendent alors du client et non du serveur."
+
+#. refentry/refsect1/para
+#: ref/copy.sgml:656
+msgid ""
+"It is recommended that the file name used in <command>COPY</command> always "
+"be specified as an absolute path. This is enforced by the server in the case "
+"of <command>COPY TO</command>, but for <command>COPY FROM</command> you do "
+"have the option of reading from a file specified by a relative path. The path"
+" will be interpreted relative to the working directory of the server process "
+"(normally the cluster's data directory), not the client's working directory."
+msgstr ""
+"Il est recommandé que le chemin absolu du fichier utilisé dans "
+"<command>COPY</command> soit toujours précisé. Ceci est assuré par le serveur"
+" dans le cas d'un <command>COPY TO</command> mais, pour les <command>COPY "
+"FROM</command>, il est possible de lire un fichier spécifié par un chemin "
+"relatif. Le chemin est interprété relativement au répertoire de travail du "
+"processus serveur (habituellement dans le répertoire des données), pas par "
+"rapport au répertoire de travail du client."
+
+#. refentry/refsect1/para
+#: ref/copy.sgml:666
+msgid ""
+"Executing a command with <literal>PROGRAM</literal> might be restricted by "
+"the operating system's access control mechanisms, such as SELinux."
+msgstr ""
+"Exécuter une commande avec <literal>PROGRAM</literal> peut être restreint par"
+" des mécanismes de contrôle d'accès du système d'exploitation, comme par "
+"exemple SELinux."
+
+#. refentry/refsect1/para
+#: ref/copy.sgml:671
+msgid ""
+"<command>COPY FROM</command> will invoke any triggers and check constraints "
+"on the destination table. However, it will not invoke rules."
+msgstr ""
+"<command>COPY FROM</command> appelle tous les triggers et contraintes de "
+"vérification sur la table de destination, mais pas les règles."
+
+#. refentry/refsect1/para
+#: ref/copy.sgml:676
+msgid ""
+"For identity columns, the <command>COPY FROM</command> command will always "
+"write the column values provided in the input data, like the "
+"<command>INSERT</command> option <literal>OVERRIDING SYSTEM VALUE</literal>."
+msgstr ""
+"Pour les colonnes d'identité, la commande <command>COPY FROM</command> écrira"
+" toujours les valeurs des colonnes fournies dans les données en entrée, comme"
+" l'option <command>INSERT</command> pour <literal>OVERRIDING SYSTEM "
+"VALUE</literal>."
+
+#. refentry/refsect1/para
+#: ref/copy.sgml:683
+msgid ""
+"<command>COPY</command> input and output is affected by "
+"<varname>DateStyle</varname>. To ensure portability to other "
+"<productname>PostgreSQL</productname> installations that might use non-"
+"default <varname>DateStyle</varname> settings, <varname>DateStyle</varname> "
+"should be set to <literal>ISO</literal> before using <command>COPY "
+"TO</command>. It is also a good idea to avoid dumping data with "
+"<varname>IntervalStyle</varname> set to <literal>sql_standard</literal>, "
+"because negative interval values might be misinterpreted by a server that has"
+" a different setting for <varname>IntervalStyle</varname>."
+msgstr ""
+"L'entrée et la sortie de <command>COPY</command> sont sensibles à "
+"<varname>datestyle</varname>. Pour assurer la portabilité vers d'autres "
+"installations de <productname>PostgreSQL</productname> qui éventuellement "
+"utilisent des paramétrages <varname>datestyle</varname> différents de ceux "
+"par défaut, il est préférable de configurer <varname>datestyle</varname> en "
+"<literal>ISO</literal> avant d'utiliser <command>COPY TO</command>. Éviter "
+"d'exporter les données avec le <varname>IntervalStyle</varname> configuré à "
+"<literal>sql_standard</literal> est aussi une bonne idée car les valeurs "
+"négatives d'intervalles pourraient être mal interprétées par un serveur qui a"
+" une autre configuration pour <varname>IntervalStyle</varname>."
+
+#. refentry/refsect1/para
+#: ref/copy.sgml:696
+msgid ""
+"Input data is interpreted according to <literal>ENCODING</literal> option or "
+"the current client encoding, and output data is encoded in "
+"<literal>ENCODING</literal> or the current client encoding, even if the data "
+"does not pass through the client but is read from or written to a file "
+"directly by the server."
+msgstr ""
+"Les données en entrée sont interprétées suivant la clause "
+"<literal>ENCODING</literal> ou suivant l'encodage actuel du client. Les "
+"données en sortie sont codées suivant la clause <literal>ENCODING</literal> "
+"ou suivant l'encodage actuel du client. Ceci est valable même si les données "
+"ne passent pas par le client, c'est-à-dire si elles sont lues et écrites "
+"directement sur un fichier du serveur."
+
+#. refentry/refsect1/para
+#: ref/copy.sgml:704
+msgid ""
+"The <command>COPY FROM</command> command physically inserts input rows into "
+"the table as it progresses. If the command fails, these rows are left in a "
+"deleted state; these rows will not be visible, but still occupy disk space. "
+"This might amount to considerable wasted disk space if the failure happened "
+"well into a large copy operation. <command>VACUUM</command> should be used to"
+" recover the wasted space."
+msgstr ""
+"La commande <command>COPY FROM</command> insère physiquement les lignes en "
+"entrée dans la table au fur et à mesure de sa progression. Si la commande "
+"échoue, ces lignes sont laissées dans un état supprimées&nbsp;; ces lignes ne"
+" sont pas visibles mais occupent néanmoins de la place sur le disque. Cela "
+"pourrait finir par perdre un espace disque considérable si l'échec survenait "
+"tard dans une grosse opération de copie. <command>VACUUM</command> devrait "
+"être utilisé pour récupérer l'espace."
+
+#. refentry/refsect1/para
+#: ref/copy.sgml:714
+msgid ""
+"<literal>FORCE_NULL</literal> and <literal>FORCE_NOT_NULL</literal> can be "
+"used simultaneously on the same column. This results in converting quoted "
+"null strings to null values and unquoted null strings to empty strings."
+msgstr ""
+"<literal>FORCE_NULL</literal> et <literal>FORCE_NOT_NULL</literal> peuvent "
+"être utilisés simultanément sur la même colonne. Cela a pour résultat la "
+"conversion des chaînes NULL entre guillemets en valeurs NULL et la conversion"
+" de chaînes NULL sans guillemets en chaînes vides."
+
+#. refentry/refsect1/title
+#: ref/copy.sgml:722
+msgid "File Formats"
+msgstr "Formats de fichiers"
+
+#. refentry/refsect1/refsect2/title
+#: ref/copy.sgml:725
+msgid "Text Format"
+msgstr "Format texte"
+
+#. refentry/refsect1/refsect2/para
+#: ref/copy.sgml:728
+msgid ""
+"When the <literal>text</literal> format is used, the data read or written is "
+"a text file with one line per table row. Columns in a row are separated by "
+"the delimiter character. The column values themselves are strings generated "
+"by the output function, or acceptable to the input function, of each "
+"attribute's data type. The specified null string is used in place of columns "
+"that are null. <command>COPY FROM</command> will raise an error if any line "
+"of the input file contains more or fewer columns than are expected."
+msgstr ""
+"Quand le format <literal>text</literal> est utilisé, les données sont lues ou"
+" écrites dans un fichier texte, chaque ligne correspondant à une ligne de la "
+"table. Les colonnes sont séparées, dans une ligne, par le caractère de "
+"délimitation. Les valeurs des colonnes sont des chaînes, engendrées par la "
+"fonction de sortie ou utilisables par celle d'entrée, correspondant au type "
+"de données des attributs. La chaîne de spécification des valeurs NULL est "
+"utilisée en lieu et place des valeurs nulles. <command>COPY FROM</command> "
+"lève une erreur si une ligne du fichier ne contient pas le nombre de colonnes"
+" attendues."
+
+#. refentry/refsect1/refsect2/para
+#: ref/copy.sgml:740
+msgid ""
+"End of data can be represented by a line containing just backslash-period "
+"(<literal>\\.</literal>). An end-of-data marker is not necessary when reading"
+" from a file, since the end of file serves perfectly well; in that context "
+"this provision exists only for backward compatibility. However, "
+"<application>psql</application> uses <literal>\\.</literal> to terminate a "
+"<literal>COPY FROM STDIN</literal> operation (that is, reading in-line "
+"<command>COPY</command> data in an SQL script). In that context the rule is "
+"needed to be able to end the operation before the end of the script."
+msgstr ""
+"La fin des données peut être représentée par une ligne ne contenant qu'un "
+"antislash et un point (<literal>\\.</literal>). Ce marqueur de fin de données"
+" n'est pas nécessaire lors de la lecture d'un fichier, la fin du fichier "
+"tenant ce rôle&nbsp;; dans ce contexte, cette provision existe seulement pour"
+" la compatibilité ascendante. Néanmoins, <application>psql</application> "
+"utilise <literal>\\.</literal> pour terminer une opération <literal>COPY FROM"
+" STDIN</literal> (c'est-à-dire que la lecture de données en ligne pour "
+"<command>COPY</command> dans un script SQL). Dans ce contexte, la règle a "
+"besoin d'être capable de terminer l'opération avant la fin du script."
+
+#. refentry/refsect1/refsect2/para
+#: ref/copy.sgml:753
+msgid ""
+"Backslash characters (<literal>\\</literal>) can be used in the "
+"<command>COPY</command> data to quote data characters that might otherwise be"
+" taken as row or column delimiters. In particular, the following characters "
+"<emphasis>must</emphasis> be preceded by a backslash if they appear as part "
+"of a column value: backslash itself, newline, carriage return, and the "
+"current delimiter character."
+msgstr ""
+"Les caractères antislash (<literal>\\</literal>) peuvent être utilisés dans "
+"les données de <command>COPY</command> pour échapper les caractères qui, sans"
+" cela, seraient considérés comme des délimiteurs de ligne ou de colonne. Les "
+"caractères suivants, en particulier, <emphasis>doivent</emphasis> être "
+"précédés d'un antislash s'ils apparaissent dans la valeur d'une "
+"colonne&nbsp;: l'antislash lui-même, le saut de ligne, le retour chariot et "
+"le délimiteur courant."
+
+#. refentry/refsect1/refsect2/para
+#: ref/copy.sgml:762
+msgid ""
+"The specified null string is sent by <command>COPY TO</command> without "
+"adding any backslashes; conversely, <command>COPY FROM</command> matches the "
+"input against the null string before removing backslashes. Therefore, a null "
+"string such as <literal>\\N</literal> cannot be confused with the actual data"
+" value <literal>\\N</literal> (which would be represented as "
+"<literal>\\\\N</literal>)."
+msgstr ""
+"La chaîne NULL spécifiée est envoyée par <command>COPY TO</command> sans "
+"ajout d'antislash&nbsp;; au contraire, <command>COPY FROM</command> teste "
+"l'entrée au regard de la chaîne NULL avant la suppression des antislash. "
+"Ainsi, une chaîne NULL telle que <literal>\\N</literal> ne peut pas être "
+"confondue avec la valeur de donnée réelle <literal>\\N</literal> (représentée"
+" dans ce cas par <literal>\\\\N</literal>)."
+
+#. refentry/refsect1/refsect2/para
+#: ref/copy.sgml:771
+msgid ""
+"The following special backslash sequences are recognized by <command>COPY "
+"FROM</command>:"
+msgstr ""
+"Les séquences spéciales suivantes sont reconnues par <command>COPY "
+"FROM</command>&nbsp;:"
+
+#. refentry/refsect1/refsect2/para/informaltable/tgroup/thead/row/entry
+#: ref/copy.sgml:778
+msgid "Sequence"
+msgstr "Séquence"
+
+#. refentry/refsect1/refsect2/para/informaltable/tgroup/thead/row/entry
+#: ref/copy.sgml:779
+msgid "Represents"
+msgstr "Représente"
+
+#. refentry/refsect1/refsect2/para/informaltable/tgroup/tbody/row/entry
+#: ref/copy.sgml:785
+msgid "<literal>\\b</literal>"
+msgstr "<literal>\\b</literal>"
+
+#. refentry/refsect1/refsect2/para/informaltable/tgroup/tbody/row/entry
+#: ref/copy.sgml:786
+msgid "Backspace (ASCII 8)"
+msgstr "Retour arrière (<foreignphrase>backspace</foreignphrase>) (ASCII 8)"
+
+#. refentry/refsect1/refsect2/para/informaltable/tgroup/tbody/row/entry
+#: ref/copy.sgml:789
+msgid "<literal>\\f</literal>"
+msgstr "<literal>\\f</literal>"
+
+#. refentry/refsect1/refsect2/para/informaltable/tgroup/tbody/row/entry
+#: ref/copy.sgml:790
+msgid "Form feed (ASCII 12)"
+msgstr "Retour chariot (ASCII 12)"
+
+#. refentry/refsect1/refsect2/para/informaltable/tgroup/tbody/row/entry
+#: ref/copy.sgml:793
+msgid "<literal>\\n</literal>"
+msgstr "<literal>\\n</literal>"
+
+#. refentry/refsect1/refsect2/para/informaltable/tgroup/tbody/row/entry
+#: ref/copy.sgml:794
+msgid "Newline (ASCII 10)"
+msgstr "Nouvelle ligne (ASCII 10)"
+
+#. refentry/refsect1/refsect2/para/informaltable/tgroup/tbody/row/entry
+#: ref/copy.sgml:797
+msgid "<literal>\\r</literal>"
+msgstr "<literal>\\r</literal>"
+
+#. refentry/refsect1/refsect2/para/informaltable/tgroup/tbody/row/entry
+#: ref/copy.sgml:798
+msgid "Carriage return (ASCII 13)"
+msgstr "Retour chariot (ASCII 13)"
+
+#. refentry/refsect1/refsect2/para/informaltable/tgroup/tbody/row/entry
+#: ref/copy.sgml:801
+msgid "<literal>\\t</literal>"
+msgstr "<literal>\\t</literal>"
+
+#. refentry/refsect1/refsect2/para/informaltable/tgroup/tbody/row/entry
+#: ref/copy.sgml:802
+msgid "Tab (ASCII 9)"
+msgstr "Tabulation (ASCII 9)"
+
+#. refentry/refsect1/refsect2/para/informaltable/tgroup/tbody/row/entry
+#: ref/copy.sgml:805
+msgid "<literal>\\v</literal>"
+msgstr "<literal>\\v</literal>"
+
+#. refentry/refsect1/refsect2/para/informaltable/tgroup/tbody/row/entry
+#: ref/copy.sgml:806
+msgid "Vertical tab (ASCII 11)"
+msgstr "Tabulation verticale (ASCII 11)"
+
+#. refentry/refsect1/refsect2/para/informaltable/tgroup/tbody/row/entry
+#: ref/copy.sgml:809
+msgid "<literal>\\</literal><replaceable>digits</replaceable>"
+msgstr "<literal>\\</literal><replaceable>chiffres</replaceable>"
+
+#. refentry/refsect1/refsect2/para/informaltable/tgroup/tbody/row/entry
+#: ref/copy.sgml:810
+msgid ""
+"Backslash followed by one to three octal digits specifies the byte with that "
+"numeric code"
+msgstr ""
+"Antislash suivi d'un à trois chiffres en octal représente l'octet qui possède"
+" ce code numérique"
+
+#. refentry/refsect1/refsect2/para/informaltable/tgroup/tbody/row/entry
+#: ref/copy.sgml:814
+msgid "<literal>\\x</literal><replaceable>digits</replaceable>"
+msgstr "<literal>\\x</literal><replaceable>digits</replaceable>"
+
+#. refentry/refsect1/refsect2/para/informaltable/tgroup/tbody/row/entry
+#: ref/copy.sgml:815
+msgid ""
+"Backslash <literal>x</literal> followed by one or two hex digits specifies "
+"the byte with that numeric code"
+msgstr ""
+"Antislash <literal>x</literal> suivi d'un ou deux chiffres hexadécimaux "
+"représente l'octet qui possède ce code numérique"
+
+#. refentry/refsect1/refsect2/para
+#: ref/copy.sgml:822
+msgid ""
+"Presently, <command>COPY TO</command> will never emit an octal or hex-digits "
+"backslash sequence, but it does use the other sequences listed above for "
+"those control characters."
+msgstr ""
+"Actuellement, <command>COPY TO</command> n'émet pas de séquence octale ou "
+"hexadécimale mais utilise les autres séquences listées ci-dessus pour les "
+"caractères de contrôle."
+
+#. refentry/refsect1/refsect2/para
+#: ref/copy.sgml:828
+msgid ""
+"Any other backslashed character that is not mentioned in the above table will"
+" be taken to represent itself. However, beware of adding backslashes "
+"unnecessarily, since that might accidentally produce a string matching the "
+"end-of-data marker (<literal>\\.</literal>) or the null string "
+"(<literal>\\N</literal> by default). These strings will be recognized before "
+"any other backslash processing is done."
+msgstr ""
+"Tout autre caractère précédé d'un antislash se représente lui-même. "
+"Cependant, il faut faire attention à ne pas ajouter d'antislash qui ne soit "
+"pas absolument nécessaire afin d'éviter le risque d'obtenir accidentellement "
+"une correspondance avec le marqueur de fin de données "
+"(<literal>\\.</literal>) ou la chaîne NULL (<literal>\\N</literal> par "
+"défaut)&nbsp;; ces chaînes sont reconnues avant tout traitement des "
+"antislashs."
+
+#. refentry/refsect1/refsect2/para
+#: ref/copy.sgml:837
+msgid ""
+"It is strongly recommended that applications generating "
+"<command>COPY</command> data convert data newlines and carriage returns to "
+"the <literal>\\n</literal> and <literal>\\r</literal> sequences respectively."
+" At present it is possible to represent a data carriage return by a backslash"
+" and carriage return, and to represent a data newline by a backslash and "
+"newline. However, these representations might not be accepted in future "
+"releases. They are also highly vulnerable to corruption if the "
+"<command>COPY</command> file is transferred across different machines (for "
+"example, from Unix to Windows or vice versa)."
+msgstr ""
+"Il est fortement recommandé que les applications qui engendrent des données "
+"<command>COPY</command> convertissent les données de nouvelle ligne et de "
+"retour chariot par les séquences respectives <literal>\\n</literal> et "
+"<literal>\\r</literal>. A l'heure actuelle, il est possible de représenter un"
+" retour chariot par un antislash et un retour chariot, et une nouvelle ligne "
+"par un antislash et une nouvelle ligne. Cependant, il n'est pas certain que "
+"ces représentations soient encore acceptées dans les prochaines versions. "
+"Celles-ci sont, de plus, extrêmement sensibles à la corruption si le fichier "
+"de <command>COPY</command> est transféré sur d'autres plateformes (d'un Unix "
+"vers un Windows ou inversement, par exemple)."
+
+#. refentry/refsect1/refsect2/para
+#: ref/copy.sgml:849
+msgid ""
+"All backslash sequences are interpreted after encoding conversion. The bytes "
+"specified with the octal and hex-digit backslash sequences must form valid "
+"characters in the database encoding."
+msgstr ""
+"Toutes les séquences avec antislash sont interprétées après la conversion "
+"d'encodage. Les octets indiquées avec des séquences octales ou hexadécimales "
+"doivent former des caractères valides dans l'encodage de la base."
+
+#. refentry/refsect1/refsect2/para
+#: ref/copy.sgml:855
+msgid ""
+"<command>COPY TO</command> will terminate each row with a Unix-style newline "
+"(<quote><literal>\\n</literal></quote>). Servers running on Microsoft Windows"
+" instead output carriage return/newline "
+"(<quote><literal>\\r\\n</literal></quote>), but only for "
+"<command>COPY</command> to a server file; for consistency across platforms, "
+"<command>COPY TO STDOUT</command> always sends "
+"<quote><literal>\\n</literal></quote> regardless of server platform. "
+"<command>COPY FROM</command> can handle lines ending with newlines, carriage "
+"returns, or carriage return/newlines. To reduce the risk of error due to un-"
+"backslashed newlines or carriage returns that were meant as data, "
+"<command>COPY FROM</command> will complain if the line endings in the input "
+"are not all alike."
+msgstr ""
+"<command>COPY TO</command> termine chaque ligne par une nouvelle ligne de "
+"style Unix (<quote><literal>\\n</literal></quote>). Les serveurs fonctionnant"
+" sous Microsoft Windows engendrent un retour chariot/nouvelle ligne "
+"(<quote><literal>\\r\\n</literal></quote>), mais uniquement lorsque les "
+"données engendrées par <command>COPY</command> sont envoyées dans un fichier "
+"sur le serveur. Pour des raisons de cohérence entre les plateformes, "
+"<command>COPY TO STDOUT</command> envoie toujours "
+"<quote><literal>\\n</literal></quote> quelque soit la plateforme du serveur. "
+"<command>COPY FROM</command> sait gérer les lignes terminant par une nouvelle"
+" ligne, un retour chariot ou un retour chariot suivi d'une nouvelle ligne. "
+"Afin de réduire les risques d'erreurs engendrées par des nouvelles lignes ou "
+"des retours chariot non précédés d'antislash, considéré de fait comme des "
+"données, <command>COPY FROM</command> émet un avertissement si les fins de "
+"lignes ne sont pas toutes identiques."
+
+#. refentry/refsect1/refsect2/title
+#: ref/copy.sgml:870
+msgid "CSV Format"
+msgstr "Format CSV"
+
+#. refentry/refsect1/refsect2/para
+#: ref/copy.sgml:873
+msgid ""
+"This format option is used for importing and exporting the Comma- Separated "
+"Value (<literal>CSV</literal>) file format used by many other programs, such "
+"as spreadsheets. Instead of the escaping rules used by "
+"<productname>PostgreSQL</productname>'s standard text format, it produces and"
+" recognizes the common <literal>CSV</literal> escaping mechanism."
+msgstr ""
+"Ce format est utilisé pour importer et exporter des données au format de "
+"fichier <literal>CSV</literal> (acronyme de <foreignphrase>Comma Separated "
+"Value</foreignphrase>, littéralement valeurs séparées par des virgules). Ce "
+"format est utilisé par un grand nombre de programmes, tels les tableurs. À la"
+" place des règles d'échappement utilisées par le format texte standard de "
+"<productname>PostgreSQL</productname>, il produit et reconnaît le mécanisme "
+"d'échappement habituel de <literal>CSV</literal>."
+
+#. refentry/refsect1/refsect2/para
+#: ref/copy.sgml:881
+msgid ""
+"The values in each record are separated by the <literal>DELIMITER</literal> "
+"character. If the value contains the delimiter character, the "
+"<literal>QUOTE</literal> character, the <literal>NULL</literal> string, a "
+"carriage return, or line feed character, then the whole value is prefixed and"
+" suffixed by the <literal>QUOTE</literal> character, and any occurrence "
+"within the value of a <literal>QUOTE</literal> character or the "
+"<literal>ESCAPE</literal> character is preceded by the escape character. You "
+"can also use <literal>FORCE_QUOTE</literal> to force quotes when outputting "
+"non-<literal>NULL</literal> values in specific columns."
+msgstr ""
+"Les valeurs de chaque enregistrement sont séparées par le caractère "
+"<literal>DELIMITER</literal>. Si la valeur contient ce caractère, le "
+"caractère <literal>QUOTE</literal>, la chaîne <literal>NULL</literal>, un "
+"retour chariot ou un saut de ligne, la valeur complète est préfixée et "
+"suffixée par le caractère <literal>QUOTE</literal>. De plus, toute occurrence"
+" du caractère <literal>QUOTE</literal> ou du caractère "
+"<literal>ESCAPE</literal> est précédée du caractère d'échappement. "
+"<literal>FORCE QUOTE</literal> peut également être utilisé pour forcer les "
+"guillemets lors de l'affichage de valeur non-NULL dans des colonnes "
+"spécifiques."
+
+#. refentry/refsect1/refsect2/para
+#: ref/copy.sgml:893
+msgid ""
+"The <literal>CSV</literal> format has no standard way to distinguish a "
+"<literal>NULL</literal> value from an empty string. "
+"<productname>PostgreSQL</productname>'s <command>COPY</command> handles this "
+"by quoting. A <literal>NULL</literal> is output as the "
+"<literal>NULL</literal> parameter string and is not quoted, while a "
+"non-<literal>NULL</literal> value matching the <literal>NULL</literal> "
+"parameter string is quoted. For example, with the default settings, a "
+"<literal>NULL</literal> is written as an unquoted empty string, while an "
+"empty string data value is written with double quotes "
+"(<literal>\"\"</literal>). Reading values follows similar rules. You can use "
+"<literal>FORCE_NOT_NULL</literal> to prevent <literal>NULL</literal> input "
+"comparisons for specific columns. You can also use "
+"<literal>FORCE_NULL</literal> to convert quoted null string data values to "
+"<literal>NULL</literal>."
+msgstr ""
+"Le format <literal>CSV</literal> n'a pas de façon standard de distinguer une "
+"valeur <literal>NULL</literal> d'une chaîne vide. La commande "
+"<command>COPY</command> de <productname>PostgreSQL</productname> gère cela "
+"avec les guillemets. Un <literal>NULL</literal> est affiché suivant le "
+"paramètre <literal>NULL</literal> et n'est pas entre guillemets, alors qu'une"
+" valeur non <literal>NULL</literal> correspondant au paramètre "
+"<literal>NULL</literal> est entre guillemets. Par exemple, avec la "
+"configuration par défaut, un <literal>NULL</literal> est écrit avec la chaîne"
+" vide sans guillemets alors qu'une chaîne vide est écrit avec des guillemets "
+"doubles (<literal>\"\"</literal>). La lecture des valeurs suit des règles "
+"similaires. Vous pouvez utiliser <literal>FORCE NOT NULL</literal> pour "
+"empêcher les comparaisons d'entrée <literal>NULL</literal> pour des colonnes "
+"spécifiques. Vous pouvez aussi utiliser <literal>FORCE_NULL</literal> pour "
+"convertir des valeurs de chaînes NULL entre guillemets en "
+"<literal>NULL</literal>."
+
+#. refentry/refsect1/refsect2/para
+#: ref/copy.sgml:909
+msgid ""
+"Because backslash is not a special character in the <literal>CSV</literal> "
+"format, the end-of-data marker used in text mode (<literal>\\.</literal>) is "
+"not normally treated as special when reading <literal>CSV</literal> data. An "
+"exception is that <application>psql</application> will terminate a "
+"<literal>COPY FROM STDIN</literal> operation (that is, reading in-line "
+"<command>COPY</command> data in an SQL script) at a line containing only "
+"<literal>\\.</literal>, whether it is text or <literal>CSV</literal> mode."
+msgstr ""
+"Comme l'antislash n'est pas un caractère spécial dans le format "
+"<literal>CSV</literal>. le marqueur de fin de données utilisé dans le mode "
+"texte (<literal>\\.</literal>) n'est habituellement pas traité spécialement "
+"lors de la lecture de données <literal>CSV</literal>. Une exception est que "
+"<application>psql</application> terminera une opération <literal>COPY FROM "
+"STDIN</literal> (c'est-à-dire lire les données en ligne d'un "
+"<command>COPY</command> dans un script SQL) à la ligne contenant seulement "
+"<literal>\\.</literal>, quand ce soit dans le mode texte ou "
+"<literal>CSV</literal>."
+
+#. refentry/refsect1/refsect2/note/para
+#: ref/copy.sgml:921
+msgid ""
+"<productname>PostgreSQL</productname> versions before v18 always recognized "
+"unquoted <literal>\\.</literal> as an end-of-data marker, even when reading "
+"from a separate file. For compatibility with older versions, <command>COPY "
+"TO</command> will quote <literal>\\.</literal> when it's alone on a line, "
+"even though this is no longer necessary."
+msgstr ""
+"De ce fait, le marqueur de fin de données, <literal>\\.</literal>, peut "
+"apparaître dans les donnée. Afin d'éviter toute mauvaise interprétation, une "
+"valeur <literal>\\.</literal> qui apparaît seule sur une ligne est "
+"automatiquement placée entre guillemets en sortie. En entrée, si elle est "
+"entre guillemets, elle n'est pas interprétée comme un marqueur de fin de "
+"données. Lors du chargement d'un fichier qui ne contient qu'une colonne, dont"
+" les valeurs ne sont pas placées entre guillemets, créé par une autre "
+"application, qui contient une valeur <literal>\\.</literal>, il est "
+"nécessaire de placer cette valeur entre guillemets."
+
+#. refentry/refsect1/refsect2/note/para
+#: ref/copy.sgml:931
+msgid ""
+"In <literal>CSV</literal> format, all characters are significant. A quoted "
+"value surrounded by white space, or any characters other than "
+"<literal>DELIMITER</literal>, will include those characters. This can cause "
+"errors if you import data from a system that pads <literal>CSV</literal> "
+"lines with white space out to some fixed width. If such a situation arises "
+"you might need to preprocess the <literal>CSV</literal> file to remove the "
+"trailing white space, before importing the data into "
+"<productname>PostgreSQL</productname>."
+msgstr ""
+"Dans le format <literal>CSV</literal>, tous les caractères sont "
+"significatifs. Une valeur entre guillemets entourée d'espaces ou de tout "
+"autre caractère différent de <literal>DELIMITER</literal> inclut ces "
+"caractères. Cela peut être source d'erreurs en cas d'import de données à "
+"partir d'un système qui complète les lignes <literal>CSV</literal> avec des "
+"espaces fines pour atteindre une longueur fixée. Dans ce cas, il est "
+"nécessaire de pré-traiter le fichier <literal>CSV</literal> afin de supprimer"
+" les espaces de complètement avant d'insérer les données dans "
+"<productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/refsect2/note/para
+#: ref/copy.sgml:944
+msgid ""
+"<literal>CSV</literal> format will both recognize and produce "
+"<literal>CSV</literal> files with quoted values containing embedded carriage "
+"returns and line feeds. Thus the files are not strictly one line per table "
+"row like text-format files."
+msgstr ""
+"Le format <literal>CSV</literal> sait reconnaître et produire des fichiers "
+"<literal>CSV</literal> dont les valeurs entre guillemets contiennent des "
+"retours chariot et des sauts de ligne. De ce fait, les fichiers ne "
+"contiennent pas strictement une ligne par ligne de table comme les fichiers "
+"du format texte."
+
+#. refentry/refsect1/refsect2/note/para
+#: ref/copy.sgml:953
+msgid ""
+"Many programs produce strange and occasionally perverse "
+"<literal>CSV</literal> files, so the file format is more a convention than a "
+"standard. Thus you might encounter some files that cannot be imported using "
+"this mechanism, and <command>COPY</command> might produce files that other "
+"programs cannot process."
+msgstr ""
+"Beaucoup de programmes produisent des fichiers <literal>CSV</literal> "
+"étranges et parfois pervers&nbsp;; le format de fichier est donc plus une "
+"convention qu'un standard. Il est alors possible de rencontrer des fichiers "
+"que ce mécanisme ne sait pas importer. De plus, <command>COPY</command> peut "
+"produire des fichiers inutilisables par d'autres programmes."
+
+#. refentry/refsect1/refsect2/title
+#: ref/copy.sgml:964
+msgid "Binary Format"
+msgstr "Format binaire"
+
+#. refentry/refsect1/refsect2/para
+#: ref/copy.sgml:967
+msgid ""
+"The <literal>binary</literal> format option causes all data to be stored/read"
+" as binary format rather than as text. It is somewhat faster than the text "
+"and <literal>CSV</literal> formats, but a binary-format file is less portable"
+" across machine architectures and <productname>PostgreSQL</productname> "
+"versions. Also, the binary format is very data type specific; for example it "
+"will not work to output binary data from a <type>smallint</type> column and "
+"read it into an <type>integer</type> column, even though that would work fine"
+" in text format."
+msgstr ""
+"Le format <literal>binary</literal> fait que toutes les données sont "
+"stockées/lues au format binaire plutôt que texte. Il est un peu plus rapide "
+"que les formats texte et <literal>CSV</literal> mais un fichier au format "
+"binaire est moins portable suivant les architectures des machines et les "
+"versions de <productname>PostgreSQL</productname>. De plus, le format binaire"
+" est très spécifique au type des données&nbsp;; par exemple, un export de "
+"données binaires d'une colonne <type>smallint</type> ne pourra pas être "
+"importé dans une colonne <type>integer</type>, même si cela aurait fonctionné"
+" dans le format texte."
+
+#. refentry/refsect1/refsect2/para
+#: ref/copy.sgml:979
+msgid ""
+"The <literal>binary</literal> file format consists of a file header, zero or "
+"more tuples containing the row data, and a file trailer. Headers and data are"
+" in network byte order."
+msgstr ""
+"Le format de fichier <literal>binary</literal> consiste en un en-tête de "
+"fichier, zéro ou plusieurs lignes contenant les données de la ligne et un "
+"bas-de-page du fichier. Les en-têtes et les données sont dans l'ordre réseau "
+"des octets."
+
+#. refentry/refsect1/refsect2/note/para
+#: ref/copy.sgml:986
+msgid ""
+"<productname>PostgreSQL</productname> releases before 7.4 used a different "
+"binary file format."
+msgstr ""
+"Les versions de <productname>PostgreSQL</productname> antérieures à la 7.4 "
+"utilisaient un format de fichier binaire différent."
+
+#. refentry/refsect1/refsect2/refsect3/title
+#: ref/copy.sgml:992
+msgid "File Header"
+msgstr "Entête du fichier"
+
+#. refentry/refsect1/refsect2/refsect3/para
+#: ref/copy.sgml:995
+msgid ""
+"The file header consists of 15 bytes of fixed fields, followed by a variable-"
+"length header extension area. The fixed fields are:"
+msgstr ""
+"L'en-tête du fichier est constitutée de 15 octets de champs fixes, suivis par"
+" une aire d'extension de l'en-tête de longueur variable. Les champs fixes "
+"sont&nbsp;:"
+
+#. refentry/refsect1/refsect2/refsect3/para/variablelist/varlistentry/term
+#: ref/copy.sgml:1000
+msgid "Signature"
+msgstr "Signature"
+
+#. refentry/refsect1/refsect2/refsect3/para/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:1003
+msgid ""
+"11-byte sequence <literal>PGCOPY\\n\\377\\r\\n\\0</literal> &mdash; note that"
+" the zero byte is a required part of the signature. (The signature is "
+"designed to allow easy identification of files that have been munged by a "
+"non-8-bit-clean transfer. This signature will be changed by end-of-line-"
+"translation filters, dropped zero bytes, dropped high bits, or parity "
+"changes.)"
+msgstr ""
+"séquence de 11 octets <literal>PGCOPY\\n\\377\\r\\n\\0</literal> &mdash; "
+"l'octet zéro est une partie obligatoire de la signature. La signature est "
+"conçue pour permettre une identification aisée des fichiers qui ont été "
+"détériorés par un transfert non respectueux des huit bits. Cette signature "
+"est modifiée par les filtres de traduction de fin de ligne, la suppression "
+"des octets zéro, la suppression des bits de poids forts ou la modification de"
+" la parité."
+
+#. refentry/refsect1/refsect2/refsect3/para/variablelist/varlistentry/term
+#: ref/copy.sgml:1013
+msgid "Flags field"
+msgstr "Champs de commutateurs"
+
+#. refentry/refsect1/refsect2/refsect3/para/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:1016
+msgid ""
+"32-bit integer bit mask to denote important aspects of the file format. Bits "
+"are numbered from 0 (<acronym>LSB</acronym>) to 31 (<acronym>MSB</acronym>). "
+"Note that this field is stored in network byte order (most significant byte "
+"first), as are all the integer fields used in the file format. Bits "
+"16&ndash;31 are reserved to denote critical file format issues; a reader "
+"should abort if it finds an unexpected bit set in this range. Bits 0&ndash;15"
+" are reserved to signal backwards-compatible format issues; a reader should "
+"simply ignore any unexpected bits set in this range. Currently only one flag "
+"bit is defined, and the rest must be zero:"
+msgstr ""
+"masque entier de 32 bits décrivant les aspects importants du format de "
+"fichier. Les bits sont numérotés de 0 (<acronym>LSB</acronym>, ou "
+"<foreignphrase>Least Significant Bit</foreignphrase>, bit de poids faible) à "
+"31 (<acronym>MSB</acronym>, ou <foreignphrase>Most Significant "
+"Bit</foreignphrase>, bit de poids fort). Ce champ est stocké dans l'ordre "
+"réseau des octets (l'octet le plus significatif en premier), comme le sont "
+"tous les champs entier utilisés dans le format de fichier. Les bits 16 à 31 "
+"sont réservés aux problèmes critiques de format de fichier&nbsp;; tout "
+"lecteur devrait annuler l'opération s'il trouve un bit inattendu dans cet "
+"ensemble. Les bits 0 à 15 sont réservés pour signaler les problèmes de "
+"compatibilité de formats&nbsp;; un lecteur devrait simplement ignorer les "
+"bits inattendus dans cet ensemble. Actuellement, seul un bit est défini, le "
+"reste doit être à zéro&nbsp;:"
+
+#. refentry/refsect1/refsect2/refsect3/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/copy.sgml:1027
+msgid "Bit 16"
+msgstr "Bit 16"
+
+#. refentry/refsect1/refsect2/refsect3/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:1030
+msgid ""
+"If 1, OIDs are included in the data; if 0, not. Oid system columns are not "
+"supported in <productname>PostgreSQL</productname> anymore, but the format "
+"still contains the indicator."
+msgstr ""
+"si 1, les OID sont inclus dans la donnée&nbsp;; si 0, non. Les colonnes "
+"système OID ne sont plus supportées dans "
+"<productname>PostgreSQL</productname> mais le format contient toujours "
+"l'indicateur."
+
+#. refentry/refsect1/refsect2/refsect3/para/variablelist/varlistentry/term
+#: ref/copy.sgml:1041
+msgid "Header extension area length"
+msgstr "Longueur de l'aire d'extension de l'en-tête"
+
+#. refentry/refsect1/refsect2/refsect3/para/variablelist/varlistentry/listitem/para
+#: ref/copy.sgml:1044
+msgid ""
+"32-bit integer, length in bytes of remainder of header, not including self. "
+"Currently, this is zero, and the first tuple follows immediately. Future "
+"changes to the format might allow additional data to be present in the "
+"header. A reader should silently skip over any header extension data it does "
+"not know what to do with."
+msgstr ""
+"entier sur 32 bits, longueur en octets du reste de l'en-tête, octets de "
+"stockage de la longueur non-compris. À l'heure actuelle ce champ vaut zéro. "
+"La première ligne suit immédiatement. De futures modifications du format "
+"pourraient permettre la présence de données supplémentaires dans l'en-tête. "
+"Tout lecteur devrait ignorer silencieusement toute donnée de l'extension de "
+"l'en-tête qu'il ne saurait pas traiter."
+
+#. refentry/refsect1/refsect2/refsect3/para
+#: ref/copy.sgml:1056
+msgid ""
+"The header extension area is envisioned to contain a sequence of self-"
+"identifying chunks. The flags field is not intended to tell readers what is "
+"in the extension area. Specific design of header extension contents is left "
+"for a later release."
+msgstr ""
+"L'aire d'extension de l'en-tête est prévue pour contenir une séquence de "
+"morceaux s'auto-identifiant. Le champ de commutateurs n'a pas pour but "
+"d'indiquer aux lecteurs ce qui se trouve dans l'aire d'extension. La "
+"conception spécifique du contenu de l'extension de l'en-tête est pour une "
+"prochaine version."
+
+#. refentry/refsect1/refsect2/refsect3/para
+#: ref/copy.sgml:1063
+msgid ""
+"This design allows for both backwards-compatible header additions (add header"
+" extension chunks, or set low-order flag bits) and non-backwards-compatible "
+"changes (set high-order flag bits to signal such changes, and add supporting "
+"data to the extension area if needed)."
+msgstr ""
+"Cette conception permet l'ajout d'en-têtes compatible (ajout de morceaux "
+"d'extension d'en-tête, ou initialisation des octets commutateurs de poids "
+"faible) et les modifications non compatibles (initialisation des octets "
+"commutateurs de poids fort pour signaler de telles modifications, et ajout "
+"des données de support dans l'aire d'extension si nécessaire)."
+
+#. refentry/refsect1/refsect2/refsect3/title
+#: ref/copy.sgml:1071
+msgid "Tuples"
+msgstr "Tuples"
+
+#. refentry/refsect1/refsect2/refsect3/para
+#: ref/copy.sgml:1073
+msgid ""
+"Each tuple begins with a 16-bit integer count of the number of fields in the "
+"tuple. (Presently, all tuples in a table will have the same count, but that "
+"might not always be true.) Then, repeated for each field in the tuple, there "
+"is a 32-bit length word followed by that many bytes of field data. (The "
+"length word does not include itself, and can be zero.) As a special case, -1 "
+"indicates a NULL field value. No value bytes follow in the NULL case."
+msgstr ""
+"Chaque tuple débute par un compteur, entier codé sur 16 bits, représentant le"
+" nombre de champs du tuple. (Actuellement, tous les tuples d'une table ont le"
+" même compteur, mais il est probable que cela ne soit pas toujours le cas.) "
+"On trouve ensuite, répété pour chaque champ du tuple, un mot de 32 bits "
+"annonçant le nombre d'octets de stockage de la donnée qui suivent. (Ce mot "
+"n'inclut pas sa longueur propre et peut donc être nul.) -1, cas spécial, "
+"indique une valeur de champ NULL. Dans ce cas, aucun octet de valeur ne suit."
+
+#. refentry/refsect1/refsect2/refsect3/para
+#: ref/copy.sgml:1082
+msgid "There is no alignment padding or any other extra data between fields."
+msgstr ""
+"Il n'y a ni complètement d'alignement ni toute autre donnée supplémentaire "
+"entre les champs."
+
+#. refentry/refsect1/refsect2/refsect3/para
+#: ref/copy.sgml:1086
+msgid ""
+"Presently, all data values in a binary-format file are assumed to be in "
+"binary format (format code one). It is anticipated that a future extension "
+"might add a header field that allows per-column format codes to be specified."
+msgstr ""
+"Actuellement, toutes les valeurs d'un fichier d'un format binaire sont "
+"supposées être dans un format binaire (code de format). Il est probable "
+"qu'une extension future ajoute un champ d'en-tête autorisant la spécification"
+" de codes de format par colonne."
+
+#. refentry/refsect1/refsect2/refsect3/para
+#: ref/copy.sgml:1093
+msgid ""
+"To determine the appropriate binary format for the actual tuple data you "
+"should consult the <productname>PostgreSQL</productname> source, in "
+"particular the <function>*send</function> and <function>*recv</function> "
+"functions for each column's data type (typically these functions are found in"
+" the <filename>src/backend/utils/adt/</filename> directory of the source "
+"distribution)."
+msgstr ""
+"La consultation du code source de <productname>PostgreSQL</productname>, et "
+"en particulier les fonctions <function>*send</function> et "
+"<function>*recv</function> associées à chaque type de données de la colonne, "
+"permet de déterminer le format binaire approprié à la donnée réelle. Ces "
+"fonctions se situent dans le répertoire "
+"<filename>src/backend/utils/adt/</filename> des sources."
+
+#. refentry/refsect1/refsect2/refsect3/para
+#: ref/copy.sgml:1102
+msgid ""
+"If OIDs are included in the file, the OID field immediately follows the "
+"field-count word. It is a normal field except that it's not included in the "
+"field-count. Note that oid system columns are not supported in current "
+"versions of <productname>PostgreSQL</productname>."
+msgstr ""
+"Lorsque les OID sont inclus dans le fichier, le champ OID suit immédiatement "
+"le compteur de champ. C'est un champ normal, à ceci près qu'il n'est pas "
+"inclus dans le compteur. Notez que les colonnes système OID ne sont pas "
+"supportées dans la version courante de <productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/refsect2/refsect3/title
+#: ref/copy.sgml:1110
+msgid "File Trailer"
+msgstr "Queue du fichier"
+
+#. refentry/refsect1/refsect2/refsect3/para
+#: ref/copy.sgml:1113
+msgid ""
+"The file trailer consists of a 16-bit integer word containing -1. This is "
+"easily distinguished from a tuple's field-count word."
+msgstr ""
+"La fin du fichier consiste en un entier sur 16 bits contenant -1. Cela permet"
+" de le distinguer aisément du compteur de champs d'un tuple."
+
+#. refentry/refsect1/refsect2/refsect3/para
+#: ref/copy.sgml:1118
+msgid ""
+"A reader should report an error if a field-count word is neither -1 nor the "
+"expected number of columns. This provides an extra check against somehow "
+"getting out of sync with the data."
+msgstr ""
+"Il est souhaitable que le lecteur rapporte une erreur si le mot compteur de "
+"champ ne vaut ni -1 ni le nombre attendu de colonnes. Cela assure une "
+"vérification supplémentaire d'une éventuelle désynchronisation d'avec les "
+"données."
+
+#. refentry/refsect1/title
+#: ref/copy.sgml:1127
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/copy.sgml:1130
+msgid ""
+"The following example copies a table to the client using the vertical bar "
+"(<literal>|</literal>) as the field delimiter:"
+msgstr ""
+"Copier une table vers le client en utilisant la barre verticale "
+"(<literal>|</literal>) comme délimiteur de champ&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/copy.sgml:1154
+msgid "To copy data from a file into the <literal>country</literal> table:"
+msgstr ""
+"Copier des données d'un fichier vers la table <literal>pays</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/copy.sgml:1161
+msgid "To copy into a file just the countries whose names start with 'A':"
+msgstr ""
+"Pour copier dans un fichier les pays dont le nom commence par 'A'&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/copy.sgml:1168
+msgid ""
+"To copy into a compressed file, you can pipe the output through an external "
+"compression program:"
+msgstr ""
+"Pour copier dans un fichier compressé, vous pouvez envoyer la sortie à un "
+"programme de compression externe&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/copy.sgml:1176
+msgid ""
+"Here is a sample of data suitable for copying into a table from "
+"<literal>STDIN</literal>:"
+msgstr ""
+"Exemple de données convenables pour une copie vers une table depuis "
+"<literal>STDIN</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/copy.sgml:1185
+msgid "Note that the white space on each line is actually a tab character."
+msgstr "L'espace sur chaque ligne est en fait un caractère de tabulation."
+
+#. refentry/refsect1/para
+#: ref/copy.sgml:1189
+msgid ""
+"The following is the same data, output in binary format. The data is shown "
+"after filtering through the Unix utility <command>od -c</command>. The table "
+"has three columns; the first has type <type>char(2)</type>, the second has "
+"type <type>text</type>, and the third has type <type>integer</type>. All the "
+"rows have a null value in the third column."
+msgstr ""
+"Les mêmes données, extraites au format binaire. Les données sont affichées "
+"après filtrage au travers de l'outil Unix <command>od -c</command>. La table "
+"a trois colonnes&nbsp;; la première est de type <type>char(2)</type>, la "
+"deuxième de type <type>text</type> et la troisième de type "
+"<type>integer</type>. Toutes les lignes ont une valeur NULL sur la troisième "
+"colonne."
+
+#. refentry/refsect1/title
+#: ref/copy.sgml:1209
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/copy.sgml:1212
+msgid "There is no <command>COPY</command> statement in the SQL standard."
+msgstr ""
+"Il n'existe pas d'instruction <command>COPY</command> dans le standard SQL."
+
+#. refentry/refsect1/para
+#: ref/copy.sgml:1216
+msgid ""
+"The following syntax was used before <productname>PostgreSQL</productname> "
+"version 9.0 and is still supported:"
+msgstr ""
+"La syntaxe suivante était utilisée avant "
+"<productname>PostgreSQL</productname> 9.0 et est toujours supportée&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/copy.sgml:1243
+msgid ""
+"Note that in this syntax, <literal>BINARY</literal> and "
+"<literal>CSV</literal> are treated as independent keywords, not as arguments "
+"of a <literal>FORMAT</literal> option."
+msgstr ""
+"Notez que, dans cette syntaxe, <literal>BINARY</literal> et "
+"<literal>CSV</literal> sont traités comme des mots-clés indépendants, pas "
+"comme des arguments à l'option <literal>FORMAT</literal>."
+
+#. refentry/refsect1/para
+#: ref/copy.sgml:1249
+msgid ""
+"The following syntax was used before <productname>PostgreSQL</productname> "
+"version 7.3 and is still supported:"
+msgstr ""
+"La syntaxe suivante, utilisée avant <productname>PostgreSQL</productname> "
+"version 7.3, est toujours supportée&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/copy.sgml:1266
+msgid "See Also"
+msgstr "Voir aussi"

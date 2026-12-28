@@ -1,0 +1,207 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 28 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/alter_materialized_view.sgml:8 ref/alter_materialized_view.sgml:12
+msgid "ALTER MATERIALIZED VIEW"
+msgstr "ALTER MATERIALIZED VIEW"
+
+#. refentry/refmeta
+#: ref/alter_materialized_view.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/alter_materialized_view.sgml:18
+msgid "<refname>ALTER MATERIALIZED VIEW</refname>"
+msgstr "<refname>ALTER MATERIALIZED VIEW</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/alter_materialized_view.sgml:19
+msgid "change the definition of a materialized view"
+msgstr "modifier la définition d'une vue matérialisée"
+
+#. refentry/refsect1/title
+#: ref/alter_materialized_view.sgml:55
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/alter_materialized_view.sgml:58
+msgid ""
+"<command>ALTER MATERIALIZED VIEW</command> changes various auxiliary "
+"properties of an existing materialized view."
+msgstr ""
+"<command>ALTER MATERIALIZED VIEW</command> modifie les différentes propriétés"
+" d'une vue matérialisée existante."
+
+#. refentry/refsect1/para
+#: ref/alter_materialized_view.sgml:63
+msgid ""
+"You must own the materialized view to use <command>ALTER MATERIALIZED "
+"VIEW</command>. To change a materialized view's schema, you must also have "
+"<literal>CREATE</literal> privilege on the new schema. To alter the owner, "
+"you must be able to <literal>SET ROLE</literal> to the new owning role, and "
+"that role must have <literal>CREATE</literal> privilege on the materialized "
+"view's schema. (These restrictions enforce that altering the owner doesn't do"
+" anything you couldn't do by dropping and recreating the materialized view. "
+"However, a superuser can alter ownership of any view anyway.)"
+msgstr ""
+"Vous devez être le propriétaire d'une vue matérialisée pour utiliser "
+"<command>ALTER MATERIALIZED VIEW</command>. Pour changer le schéma d'une vue "
+"matérialisée, vous devez aussi avoir le droit <literal>CREATE</literal> sur "
+"le nouveau schéma. Pour modifier le propriétaire, vous devez être capavle "
+"d'utiliser <literal>SET ROLE</literal> vers le nouveau rôle propriétaire, et "
+"ce rôle doit avoir le droit <literal>CREATE</literal> sur le schéma de la vue"
+" matérialisée. (Ces restrictions assurent que la modification du propriétaire"
+" ne vous permet pas plus que ce que vous pourriez faire en supprimant puis "
+"récréant la vue matérialisée. Néanmoins, un superutilisateur peut modifier le"
+" propriétaire d'une vue.)"
+
+#. refentry/refsect1/para
+#: ref/alter_materialized_view.sgml:76
+msgid ""
+"The statement subforms and actions available for <command>ALTER MATERIALIZED "
+"VIEW</command> are a subset of those available for <command>ALTER "
+"TABLE</command>, and have the same meaning when used for materialized views. "
+"See the descriptions for <link linkend=\"sql-altertable\"><command>ALTER "
+"TABLE</command></link> for details."
+msgstr ""
+"Les différentes formes et actions disponibles pour <command>ALTER "
+"MATERIALIZED VIEW</command> sont un sous-ensemble de celles disponibles pour "
+"<command>ALTER TABLE</command>, et ont la même signification quand elles sont"
+" utilisées pour les vues matérialisées. Pour plus de détails, voir les "
+"descriptions sur <link linkend=\"sql-altertable\"><command>ALTER "
+"TABLE</command></link>."
+
+#. refentry/refsect1/title
+#: ref/alter_materialized_view.sgml:86
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_materialized_view.sgml:91
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_materialized_view.sgml:94
+msgid ""
+"The name (optionally schema-qualified) of an existing materialized view."
+msgstr ""
+"Nom, potentiellement qualifié du nom du schéma, d'une vue matérialisée "
+"existante."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_materialized_view.sgml:100
+msgid "<replaceable class=\"parameter\">column_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_colonne</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_materialized_view.sgml:103
+msgid "Name of an existing column."
+msgstr "Nom d'une colonne existante."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_materialized_view.sgml:109
+msgid "<replaceable class=\"parameter\">extension_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_extension</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_materialized_view.sgml:112
+msgid ""
+"The name of the extension that the materialized view is to depend on (or no "
+"longer dependent on, if <literal>NO</literal> is specified). A materialized "
+"view that's marked as dependent on an extension is automatically dropped when"
+" the extension is dropped."
+msgstr ""
+"Nom de l'extension dont dépend la vue matérialisée (ou dont elle ne dépend "
+"plus si le mot-clé <literal>NO</literal> est ajouté). Une vue matérialisée "
+"dépendante d'une extension est automatiquement supprimée quand l'extension "
+"est supprimée."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_materialized_view.sgml:121
+msgid "<replaceable class=\"parameter\">new_column_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_nom_colonne</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_materialized_view.sgml:124
+msgid "New name for an existing column."
+msgstr "Le nouveau nom d'une colonne existante."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_materialized_view.sgml:130
+msgid "<replaceable class=\"parameter\">new_owner</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_propriétaire</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_materialized_view.sgml:133
+msgid "The user name of the new owner of the materialized view."
+msgstr "Nom utilisateur du nouveau propriétaire de la vue matérialisée."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_materialized_view.sgml:139
+msgid "<replaceable class=\"parameter\">new_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_nom</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_materialized_view.sgml:142
+msgid "The new name for the materialized view."
+msgstr "Nouveau nom de la vue matérialisée."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_materialized_view.sgml:148
+msgid "<replaceable class=\"parameter\">new_schema</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_schema</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_materialized_view.sgml:151
+msgid "The new schema for the materialized view."
+msgstr "Nouveau schéma de la vue matérialisée."
+
+#. refentry/refsect1/title
+#: ref/alter_materialized_view.sgml:159
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/alter_materialized_view.sgml:162
+msgid ""
+"To rename the materialized view <literal>foo</literal> to "
+"<literal>bar</literal>:"
+msgstr ""
+"Renommer la vue matérialisée <literal>truc</literal> en "
+"<literal>chose</literal>&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/alter_materialized_view.sgml:170
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/alter_materialized_view.sgml:173
+msgid ""
+"<command>ALTER MATERIALIZED VIEW</command> is a "
+"<productname>PostgreSQL</productname> extension."
+msgstr ""
+"<command>ALTER MATERIALIZED VIEW</command> est une extension "
+"<productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/title
+#: ref/alter_materialized_view.sgml:179
+msgid "See Also"
+msgstr "Voir aussi"

@@ -2,7 +2,7 @@
 title: "8.14. Types JSON"
 ---
 
-<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 18.6</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="datatype.html">Types de données</a></span> » <span class="breadcrumb-node">Types <acronym class="acronym">JSON</acronym></span><div class="supported-versions">Supported Versions: <strong>18</strong> / <a href="../17/datatype-json.html">17</a> / <a href="../16/datatype-json.html">16</a> / <a href="../15/datatype-json.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="datatype-xml.html" title="8.13. Type XML">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="datatype.html" title="Chapitre 8. Types de données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="arrays.html" title="8.15. Tableaux">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">8.13. Type <acronym class="acronym">XML</acronym> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 18.6">Sommaire</a></td><td width="40%" align="right" valign="top"> 8.15. Tableaux</td></tr></table></div></div>
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 18.6</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="datatype.html">Types de données</a></span> » <span class="breadcrumb-node">Types <acronym class="acronym">JSON</acronym></span><div class="supported-versions">Supported Versions: <strong>18</strong> / <a href="../17/datatype-json.html">17</a> / <a href="../16/datatype-json.html">16</a> / <a href="../15/datatype-json.html">15</a></div><nav class="pg-nav"><a class="pg-nav-prev" href="datatype-xml.html" title="8.13. Type XML"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> 8.13. Type XML</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 18.6"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="datatype.html" title="Chapitre 8. Types de données"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/18/datatype-json.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="arrays.html" title="8.15. Tableaux">8.15. Tableaux <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav></div>
 
 ## 8\.14\. Types <acronym class="acronym">JSON</acronym> { id="DATATYPE-JSON" }
 
@@ -118,7 +118,9 @@ title: "8.14. Types JSON"
   </p><p>
    Les exemples suivants sont tous des expressions <code class="type">json</code> (ou <code class="type">jsonb</code>)
    valides :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 -- Simple valeur scalaire/primitive
 -- Les valeurs primitives peuvent être des nombres, chaînes entre guillemets, true, false ou null
 SELECT '5'::json;
@@ -132,14 +134,19 @@ SELECT '{"bar": "baz", "balance": 7.77, "active": false}'::json;
 
 -- Tableaux et objets peuvent être imbriqués arbitrairement
 SELECT '{"foo": [true, "bar"], "tags": {"a": 1, "b": null}}'::json;
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p><p>
    Comme dit précédemment, quand une valeur JSON est renseignée puis affichée
    sans traitement additionnel, <code class="type">json</code> renvoie le même texte qui
    était fourni en entrée, alors que <code class="type">jsonb</code> ne préserve pas les
    détails sémantiquement non significatifs comme les espaces.
    Par exemple, il faut noter la différence ici :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 SELECT '{"bar": "baz", "balance": 7.77, "active":false}'::json;
                       json
 -------------------------------------------------
@@ -151,19 +158,27 @@ SELECT '{"bar": "baz", "balance": 7.77, "active":false}'::jsonb;
 --------------------------------------------------
  {"bar": "baz", "active": false, "balance": 7.77}
 (1 row)
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
    un détail sémantiquement non significatif qu'il faut souligner est qu'avec
    <code class="type">jsonb</code>, les nombres seront affichés en fonction du type
    <code class="type">numeric</code> sous-jacent. En pratique, cela signifie que les nombres
    renseignés avec la notation <code class="literal">E</code> seront affichés sans. Par
    exemple :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 SELECT '{"reading": 1.230e-5}'::json, '{"reading": 1.230e-5}'::jsonb;
          json          |          jsonb
 -----------------------+-------------------------
  {"reading": 1.230e-5} | {"reading": 0.00001230}
 (1 row)
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
    Toutefois, <code class="type">jsonb</code> préservera les zéros en fin de partie
    fractionnaire, comme on peut le voir dans cet exemple, même si ceux-ci
    ne sont pas sémantiquement significatifs, pour des besoins tels que des tests
@@ -208,37 +223,42 @@ SELECT '{"reading": 1.230e-5}'::json, '{"reading": 1.230e-5}'::jsonb;
    pour le type <code class="type">json</code>.  L'inclusion teste si un des documents
    <code class="type">jsonb</code> est contenu dans un autre.  Ces exemples renvoient vrai,
    sauf note explicite :
-  </p><pre class="programlisting">
+  </p></div>
+
+```sql
 -- Simple valeur scalaire/primitive qui contient une seule valeur identique :
-SELECT '"foo"'::jsonb @&gt; '"foo"'::jsonb;
+SELECT '"foo"'::jsonb @> '"foo"'::jsonb;
 
 -- Le tableau de droite est contenu dans celui de gauche :
-SELECT '[1, 2, 3]'::jsonb @&gt; '[1, 3]'::jsonb;
+SELECT '[1, 2, 3]'::jsonb @> '[1, 3]'::jsonb;
 
 -- L'ordre des éléments d'un tableau n'est pas significatif, donc ceci est tout
 -- aussi vrai :
-SELECT '[1, 2, 3]'::jsonb @&gt; '[3, 1]'::jsonb;
+SELECT '[1, 2, 3]'::jsonb @> '[3, 1]'::jsonb;
 
 -- Les éléments dupliqués d'un tableau n'ont pas plus d'importance :
-SELECT '[1, 2, 3]'::jsonb @&gt; '[1, 2, 2]'::jsonb;
+SELECT '[1, 2, 3]'::jsonb @> '[1, 2, 2]'::jsonb;
 
 -- L'objet avec une seule paire à droite est contenu
 -- dans l'objet sur le côté gauche :
-SELECT '{"product": "PostgreSQL", "version": 9.4, "jsonb":true}'::jsonb @&gt; '{"version":9.4}'::jsonb;
+SELECT '{"product": "PostgreSQL", "version": 9.4, "jsonb":true}'::jsonb @> '{"version":9.4}'::jsonb;
 
--- Le tableau du côté droit n'est &lt;emphasis&gt;pas&lt;/emphasis&gt; considéré comme contenu
+-- Le tableau du côté droit n'est <emphasis>pas</emphasis> considéré comme contenu
 -- dans le tableau du côté gauche, même si un tableau similaire est imbriqué dedans :
-SELECT '[1, 2, [1, 3]]'::jsonb @&gt; '[1, 3]'::jsonb;  -- renvoie faux
+SELECT '[1, 2, [1, 3]]'::jsonb @> '[1, 3]'::jsonb;  -- renvoie faux
 
 -- Mais avec une couche d'imbrication, il est contenu :
-SELECT '[1, 2, [1, 3]]'::jsonb @&gt; '[[1, 3]]'::jsonb;
+SELECT '[1, 2, [1, 3]]'::jsonb @> '[[1, 3]]'::jsonb;
 
 -- De la même manière, l'inclusion n'est pas valable ici :
-SELECT '{"foo": {"bar": "baz"}}'::jsonb @&gt; '{"bar": "baz"}'::jsonb;  -- renvoie faux
+SELECT '{"foo": {"bar": "baz"}}'::jsonb @> '{"bar": "baz"}'::jsonb;  -- renvoie faux
 
 -- Une clé du niveau racine et un objet vide sont contenus :
-SELECT '{"foo": {"bar": "baz"}}'::jsonb @&gt; '{"foo": {}}'::jsonb;
-  </pre><p>
+SELECT '{"foo": {"bar": "baz"}}'::jsonb @> '{"foo": {}}'::jsonb;
+  
+```
+
+<div class="pgContent"><p>
    Le principe général est que l'objet inclus doit correspondre à l'objet devant
    le contenir à la fois pour la structure et pour les données, peut-être après
    la suppression d'éléments de tableau ou d'objets paires clé/valeur ne
@@ -249,19 +269,26 @@ SELECT '{"foo": {"bar": "baz"}}'::jsonb @&gt; '{"foo": {}}'::jsonb;
   </p><p>
    Comme exception qui confirme la règle que les structures doivent
    correspondre, un tableau peut inclure une valeur primitive :
-  </p><pre class="programlisting">
+  </p></div>
+
+```sql
 -- Ce tableau inclut la valeur primitive chaîne :
-SELECT '["foo", "bar"]'::jsonb @&gt; '"bar"'::jsonb;
+SELECT '["foo", "bar"]'::jsonb @> '"bar"'::jsonb;
 
 -- Cette exception n'est pas réciproque, la non-inclusion est rapportée ici :
-SELECT '"bar"'::jsonb @&gt; '["bar"]'::jsonb;  -- renvoie faux
-  </pre><p>
+SELECT '"bar"'::jsonb @> '["bar"]'::jsonb;  -- renvoie faux
+  
+```
+
+<div class="pgContent"><p>
    <code class="type">jsonb</code> a également un opérateur d'<em class="firstterm">existence</em>,
    qui est une variation sur le thème de l'inclusion : il teste si une
    chaîne (sous forme de valeur <code class="type">text</code>) apparaît comme une clé
    d'objet ou un élément de tableau au niveau supérieur de la valeur
    <code class="type">jsonb</code>. Ces exemples renvoient vrai; sauf note explicite :
-  </p><pre class="programlisting">
+  </p></div>
+
+```sql
 -- La chaîne existe comme un élément de tableau :
 SELECT '["foo", "bar", "baz"]'::jsonb ? 'bar';
 
@@ -276,7 +303,10 @@ SELECT '{"foo": {"bar": "baz"}}'::jsonb ? 'bar'; -- renvoie faux
 
 -- Une chaîne est examinée pour l'existence si elle correspond à une primitive chaîne JSON :
 SELECT '"foo"'::jsonb ? 'foo';
-  </pre><p>
+  
+```
+
+<div class="pgContent"><p>
    Les objets JSON sont plus adaptés que les tableaux pour tester l'inclusion ou
    l'existence quand il y a de nombreux éléments ou clés impliqués, car
    contrairement aux tableaux, ils sont optimisés de manière interne pour la
@@ -326,17 +356,27 @@ SELECT doc-&gt;'site_name' FROM websites
    <code class="type">jsonpath</code> <code class="literal">@?</code> et <code class="literal">@@</code>.  (Pour
    des détails sur la sémantique que ces opérateurs implémentent, voir <a class="xref" href="functions-json.html#FUNCTIONS-JSONB-OP-TABLE" title="Tableau 9.48. Opérateurs jsonb supplémentaires">Tableau 9.48</a>.) Un exemple de création d'index avec
    cette classe d'opérateurs est :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 CREATE INDEX idxgin ON api USING GIN (jdoc);
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
    La classe d'opérateurs GIN qui n'est pas par défaut <code class="literal">jsonb_path_ops
    </code> n'accepte pas les opérateurs clé-existe, mais accepte
    <code class="literal">@&gt;</code>, <code class="literal">@?</code> et <code class="literal">@@</code>.
    seulement.  Un exemple de création d'index avec cette classe d'opérateurs
    est :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 CREATE INDEX idxginp ON api USING GIN (jdoc jsonb_path_ops);
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p><p>
    En étudiant l'exemple d'une table qui stocke des documents JSON récupérés
    par un service web tiers, avec une définition de schéma documentée, un
@@ -362,28 +402,43 @@ CREATE INDEX idxginp ON api USING GIN (jdoc jsonb_path_ops);
    dans une colonne de type <code class="type">jsonb</code> nommée <code class="structfield">jdoc</code>.
    Si un index GIN est créé sur cette colonne, des requêtes semblables à
    l'exemple suivant peuvent utiliser cet index :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 -- Trouver les documents dans lesquels la clé "company" a pour valeur "Magnafone"
-SELECT jdoc-&gt;'guid', jdoc-&gt;'name' FROM api WHERE jdoc @&gt; '{"company": "Magnafone"}';
-   </pre><p>
+SELECT jdoc->'guid', jdoc->'name' FROM api WHERE jdoc @> '{"company": "Magnafone"}';
+   
+```
+
+<div class="pgContent"><p>
    Toutefois, cet index ne pourrait pas être utilisé pour des requêtes comme
    dans l'exemple suivant, car bien que l'opérateur <code class="literal">?</code> soit
    indexable, il n'est pas appliqué directement sur la colonne indexée
    <code class="structfield">jdoc</code> :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 -- Trouver les documents dans lesquels la clé "tags" contient une clé ou un élément tableau "qui"
-SELECT jdoc-&gt;'guid', jdoc-&gt;'name' FROM api WHERE jdoc -&gt; 'tags' ? 'qui';
-   </pre><p>
+SELECT jdoc->'guid', jdoc->'name' FROM api WHERE jdoc -> 'tags' ? 'qui';
+   
+```
+
+<div class="pgContent"><p>
    Toutefois, avec l'utilisation appropriée d'index sur expression, la requête
    ci-dessus peut utiliser un index.  Si le requêtage d'éléments particuliers
    de la clé <code class="literal">"tags"</code> est fréquent, définir un index comme
    ceci pourrait être particulièrement bénéfique :
-   </p><pre class="programlisting">
--- À noter que l'opérateur "jsonb -&gt; text" ne peut être appelé que sur un
+   </p></div>
+
+```sql
+-- À noter que l'opérateur "jsonb -> text" ne peut être appelé que sur un
 -- objet JSON, donc la conséquence de créer cet index est que le premier niveau de
 -- chaque valeur "jdoc" doit être un objet. Ceci est vérifié lors de chaque insertion.
-CREATE INDEX idxgintags ON api USING GIN ((jdoc -&gt; 'tags'));
-   </pre><p>
+CREATE INDEX idxgintags ON api USING GIN ((jdoc -> 'tags'));
+   
+```
+
+<div class="pgContent"><p>
    Dorénavant, la clause <code class="literal">WHERE</code>
    <code class="literal">jdoc -&gt; 'tags' ? 'qui'</code> sera reconnue comme une
    application de l'opérateur indexable <code class="literal">?</code> pour l'expression
@@ -392,10 +447,15 @@ CREATE INDEX idxgintags ON api USING GIN ((jdoc -&gt; 'tags'));
    trouvées dans <a class="xref" href="indexes-expressional.html" title="11.7. Index d'expressions">Section 11.7</a>.)
   </p><p>
    Une autre approche pour le requêtage et l'exploitation de l'inclusion, par exemple :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 -- Trouver les documents dans lesquels la clé "tags" inclut l'élément tableau "qui"
-SELECT jdoc-&gt;'guid', jdoc-&gt;'name' FROM api WHERE jdoc @&gt; '{"tags": ["qui"]}';
-   </pre><p>
+SELECT jdoc->'guid', jdoc->'name' FROM api WHERE jdoc @> '{"tags": ["qui"]}';
+   
+```
+
+<div class="pgContent"><p>
    Un simple index GIN sur la colonne <code class="structfield">jdoc</code> peut
    répondre à cette requête.  Mais il faut noter qu'un tel index stockera des
    copies de chaque clé et chaque valeur de la colonne
@@ -409,12 +469,22 @@ SELECT jdoc-&gt;'guid', jdoc-&gt;'name' FROM api WHERE jdoc @&gt; '{"tags": ["qu
    Les index GIN supportent aussi les opérateurs <code class="literal">@?</code> et
    <code class="literal">@@</code> qui réalisent la correspondance
    <code class="literal">jsonpath</code>. Voici des exemples :
-   </p><pre class="programlisting">
-SELECT jdoc-&gt;'guid', jdoc-&gt;'name' FROM api WHERE jdoc @@ '$.tags[*] == "qui"';
-   </pre><p>
-   </p><pre class="programlisting">
-SELECT jdoc-&gt;'guid', jdoc-&gt;'name' FROM api WHERE jdoc @? '$.tags[*] ? (@ == "qui")';
-   </pre><p>
+   </p></div>
+
+```sql
+SELECT jdoc->'guid', jdoc->'name' FROM api WHERE jdoc @@ '$.tags[*] == "qui"';
+   
+```
+
+<div class="pgContent"><p>
+   </p></div>
+
+```sql
+SELECT jdoc->'guid', jdoc->'name' FROM api WHERE jdoc @? '$.tags[*] ? (@ == "qui")';
+   
+```
+
+<div class="pgContent"><p>
    Pour ces opérateurs, l'index GIN extrait les clauses de la forme suivante du
    motif <code class="literal">jsonpath</code> : <em class="replaceable"><code>chaîne des
    accesseurs</code></em> == <em class="replaceable"><code>constante</code></em> et effectue
@@ -533,8 +603,9 @@ SELECT jdoc-&gt;'guid', jdoc-&gt;'name' FROM api WHERE jdoc @? '$.tags[*] ? (@ =
   </p><p>
    Un exemple de syntaxe avec indiçage :
 
-</p><pre class="programlisting">
+</p></div>
 
+```sql
 -- Extraire la valeur d'un objet par sa clé
 SELECT ('{"a": 1}'::jsonb)['a'];
 
@@ -559,30 +630,40 @@ UPDATE table_name SET jsonb_field['a']['b']['c'] = '1';
 -- doit aussi être jsonb.
 -- Les guillemets doubles rendent valide "value" comme chaîne jsonb.
 SELECT * FROM table_name WHERE jsonb_field['key'] = '"value"';
-</pre><p>
+```
+
+<div class="pgContent"><p>
 
    L'affectation de <code class="type">jsonb</code> via l'indiçage gère quelques cas particuliers
    différemment de <code class="literal">jsonb_set</code>. Quand une valeur source <code class="type">jsonb</code>
    vaut <code class="literal">NULL</code>, l'affectation via l'indiçage continuera comme s'il s'agissait d'une
    valeur JSON vide (objet ou tableau) impliquée par la clé d'indiçage :
 
-</p><pre class="programlisting">
+</p></div>
+
+```sql
 -- Là où jsonb_field valait NULL, il vaut maintenant {"a": 1}
 UPDATE table_name SET jsonb_field['a'] = '1';
 
 -- Là où jsonb_field valait NULL, il vaut maintenant [1]
 UPDATE table_name SET jsonb_field[0] = '1';
-</pre><p>
+```
+
+<div class="pgContent"><p>
 
    Si un index est indiqué pour un tableau contenant trop peu d'éléments, les
    éléments <code class="literal">NULL</code> seront ajoutés jusqu'à ce que l'index
    soit atteignable et que la valeur puisse être initialisée.
 
-</p><pre class="programlisting">
+</p></div>
+
+```sql
 -- Là où jsonb_field valait [], il vaut maintenant [null, null, 2];
 -- Là où jsonb_field valait [0], il vaut maintenant [0, null, 2]
 UPDATE table_name SET jsonb_field[2] = '2';
-</pre><p>
+```
+
+<div class="pgContent"><p>
 
    Une valeur de type <code class="type">jsonb</code> acceptera des affectations sur des
    chemins indicés non existants car le dernier élément existant à être
@@ -593,13 +674,17 @@ UPDATE table_name SET jsonb_field[2] = '2';
    avec des <code class="literal">null</code>, comme spécifié par le chemin d'indice
    jusqu'à ce que la valeur affectée puisse être placée.
 
-</p><pre class="programlisting">
+</p></div>
+
+```sql
 -- Là où jsonb_field valait {}, il vaut maintenant {"a": [{"b": 1}]}
 UPDATE table_name SET jsonb_field['a'][0]['b'] = '1';
 
 -- Là où jsonb_field valait [], il vaut maintenant [null, {"a": 1}]
 UPDATE table_name SET jsonb_field[1]['a'] = '1';
-</pre><p>
+```
+
+<div class="pgContent"><p>
 
   </p></div>
 
@@ -799,4 +884,4 @@ UPDATE table_name SET jsonb_field[1]['a'] = '1';
      Dans ce contexte, le terme <span class="quote">« <span class="quote">valeur</span> »</span> inclut les éléments de
      tableau, bien que la terminologie JSON considère parfois que les éléments
      de tableaux soient distincts des valeurs dans les objets.
-    </p></div></div></div>
+    </p></div></div><nav class="pg-nav pg-nav-bottom"><a class="pg-nav-prev" href="datatype-xml.html" title="8.13. Type XML"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> 8.13. Type XML</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 18.6"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="datatype.html" title="Chapitre 8. Types de données"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/18/datatype-json.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="arrays.html" title="8.15. Tableaux">8.15. Tableaux <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav><div class="pg-correction"><p class="pg-correction-title">Proposer une correction</p><ul><li><strong>Sur le fond</strong> : si vous voyez quelque chose dans la documentation qui n'est pas correct, qui ne correspond pas à votre expérience de la fonctionnalité concernée ou qui demande à être précisé, utilisez <a href="https://www.postgresql.org/account/comments/new/18/datatype-json.html">ce formulaire</a> pour signaler un problème de documentation au projet PostgreSQL (en anglais).</li><li><strong>Sur la traduction</strong> : si la traduction française est fausse, maladroite ou incomplète, <a href="https://github.com/postgresqlfr/www/edit/main/trad/json.po">modifiez le fichier de traduction</a> sur GitHub.</li></ul></div></div>

@@ -1,0 +1,957 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 5 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. sect1/indexterm/primary
+#: pgbuffercache.sgml:55
+msgid "pg_buffercache_mark_dirty_all"
+msgstr ""
+
+#. sect1/para
+#: pgbuffercache.sgml:82
+msgid ""
+"The <function>pg_buffercache_os_pages()</function> function provides OS pages"
+" mappings for shared buffer entries. When its argument is "
+"<literal>true</literal>, it also provides <acronym>NUMA</acronym> node "
+"mappings for shared buffer entries (this information is not part of "
+"<function>pg_buffercache_pages()</function> itself, as it is much slower to "
+"retrieve). The <structname>pg_buffercache_os_pages</structname> and "
+"<structname>pg_buffercache_numa</structname> views wrap the function for "
+"convenient use, with its argument set to <literal>false</literal> and "
+"<literal>true</literal> respectively."
+msgstr ""
+
+#. sect1/sect2/para
+#: pgbuffercache.sgml:624
+msgid ""
+"The <function>pg_buffercache_mark_dirty()</function> function takes a buffer "
+"identifier, as shown in the <structfield>bufferid</structfield> column of the"
+" <structname>pg_buffercache</structname> view. It returns information about "
+"whether the buffer was marked as dirty. The "
+"<structfield>buffer_dirtied</structfield> column is true on success, and "
+"false if the buffer was already dirty if the buffer was not valid or if it "
+"could not be marked as dirty because it was pinned. The "
+"<structfield>buffer_already_dirty</structfield> column is true if the buffer "
+"couldn't be marked as dirty because it was already dirty. The result is "
+"immediately out of date upon return, as the buffer might become valid again "
+"at any time due to concurrent activity. The function is intended for "
+"developer testing only."
+msgstr ""
+
+#. sect1/sect2/para
+#: pgbuffercache.sgml:642
+msgid ""
+"The <function>pg_buffercache_mark_dirty_relation()</function> function is "
+"very similar to the <function>pg_buffercache_mark_dirty()</function> "
+"function. The difference is that the "
+"<function>pg_buffercache_mark_dirty_relation()</function> function takes a "
+"relation identifier instead of buffer identifier. It tries to mark all "
+"buffers dirty for all forks in that relation. It returns the number of "
+"buffers marked as dirty, the number of buffers already dirty and the number "
+"of buffers skipped because already pinned or invalid. The result is "
+"immediately out of date upon return, as the buffer might become valid again "
+"at any time due to concurrent activity. The function is intended for "
+"developer testing only."
+msgstr ""
+
+#. sect1/sect2/para
+#: pgbuffercache.sgml:661
+msgid ""
+"The <function>pg_buffercache_mark_dirty_all()</function> function is very "
+"similar to the <function>pg_buffercache_mark_dirty()</function> function. The"
+" difference is that the <function>pg_buffercache_mark_dirty_all()</function> "
+"tries to mark all buffers dirty in the buffer pool. It returns the number of "
+"buffers marked as dirty, the number of buffers already dirty and the number "
+"of buffers skipped because already pinned or invalid. The result is "
+"immediately out of date upon return, as the buffer might become valid again "
+"at any time due to concurrent activity. The function is intended for "
+"developer testing only."
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 13 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. sect1/indexterm/primary
+#: pgbuffercache.sgml:47
+#, fuzzy
+#| msgid "pg_buffercache_summary"
+msgid "pg_buffercache_mark_dirty"
+msgstr "pg_buffercache_summary"
+
+#. sect1/indexterm/primary
+#: pgbuffercache.sgml:51
+#, fuzzy
+#| msgid "pg_buffercache_evict_relation"
+msgid "pg_buffercache_mark_dirty_relation"
+msgstr "pg_buffercache_evict_relation"
+
+#. sect1/para
+#: pgbuffercache.sgml:59
+#, fuzzy
+#| msgid ""
+#| "This module provides the <function>pg_buffercache_pages()</function> function"
+#| " (wrapped in the <structname>pg_buffercache</structname> view), the "
+#| "<function>pg_buffercache_numa_pages()</function> function (wrapped in the "
+#| "<structname>pg_buffercache_numa</structname> view), the "
+#| "<function>pg_buffercache_summary()</function> function, the "
+#| "<function>pg_buffercache_usage_counts()</function> function, the "
+#| "<function>pg_buffercache_evict()</function> function, the "
+#| "<function>pg_buffercache_evict_relation()</function> function and the "
+#| "<function>pg_buffercache_evict_all()</function> function."
+msgid ""
+"This module provides the <function>pg_buffercache_pages()</function> function"
+" (wrapped in the <structname>pg_buffercache</structname> view), the "
+"<function>pg_buffercache_os_pages()</function> function (wrapped in the "
+"<structname>pg_buffercache_os_pages</structname> and "
+"<structname>pg_buffercache_numa</structname> views), the "
+"<function>pg_buffercache_summary()</function> function, the "
+"<function>pg_buffercache_usage_counts()</function> function, the "
+"<function>pg_buffercache_evict()</function> function, the "
+"<function>pg_buffercache_evict_relation()</function> function, the "
+"<function>pg_buffercache_evict_all()</function> function, the "
+"<function>pg_buffercache_mark_dirty()</function> function, the "
+"<function>pg_buffercache_mark_dirty_relation()</function> function and the "
+"<function>pg_buffercache_mark_dirty_all()</function> function."
+msgstr ""
+"Ce module fournit la fonction <function>pg_buffercache_pages()</function> "
+"(utilisée dans la vue <structname>pg_buffercache</structname>), la fonction "
+"<function>pg_buffercache_numa_pages()</function> function (intégrée dans la "
+"vue <structname>pg_buffercache_numa</structname>), la fonction "
+"<function>pg_buffercache_summary()</function>, la fonction "
+"<function>pg_buffercache_usage_counts()</function>, la fonction "
+"<function>pg_buffercache_evict()</function>, la fonction "
+"<function>pg_buffercache_evict_relation()</function> et la fonction "
+"<function>pg_buffercache_evict_all()</function>."
+
+#. sect1/para
+#: pgbuffercache.sgml:131
+#, fuzzy
+#| msgid ""
+#| "The <function>pg_buffercache_evict()</function> function allows a block to be"
+#| " evicted from the buffer pool given a buffer identifier. Use of this function"
+#| " is restricted to superusers only."
+msgid ""
+"The <function>pg_buffercache_mark_dirty()</function> function allows a block "
+"to be marked as dirty in the buffer pool given a buffer identifier. Use of "
+"this function is restricted to superusers only."
+msgstr ""
+"La fonction <function>pg_buffercache_evict()</function> permet de supprimer "
+"un bloc du cache disque d'après son identifiant. L'utilisation de cette "
+"fonction est réservée aux superutilisateurs."
+
+#. sect1/para
+#: pgbuffercache.sgml:137
+#, fuzzy
+#| msgid ""
+#| "The <function>pg_buffercache_evict_relation()</function> function allows all "
+#| "unpinned shared buffers in the relation to be evicted from the buffer pool "
+#| "given a relation identifier. Use of this function is restricted to superusers"
+#| " only."
+msgid ""
+"The <function>pg_buffercache_mark_dirty_relation()</function> function allows"
+" all unpinned shared buffers in the relation to be marked as dirty in the "
+"buffer pool given a relation identifier. Use of this function is restricted "
+"to superusers only."
+msgstr ""
+"La fonction <function>pg_buffercache_evict_relation()</function> permet à "
+"tous les blocs non verrouillés en cache d'une relation d'être enlevés du "
+"cache. L'utilisation de cette fonction est restreinte aux superutilisateurs."
+
+#. sect1/para
+#: pgbuffercache.sgml:144
+#, fuzzy
+#| msgid ""
+#| "The <function>pg_buffercache_evict_all()</function> function allows all "
+#| "unpinned shared buffers to be evicted in the buffer pool. Use of this "
+#| "function is restricted to superusers only."
+msgid ""
+"The <function>pg_buffercache_mark_dirty_all()</function> function allows all "
+"unpinned shared buffers to be marked as dirty in the buffer pool. Use of this"
+" function is restricted to superusers only."
+msgstr ""
+"La fonction <function>pg_buffercache_evict_all()</function> permet à tous les"
+" blocs non verrouillés en cache d'être enlevés du cache. L'utilisation de "
+"cette fonction est restreinte aux superutilisateurs."
+
+#. sect1/sect2/title
+#: pgbuffercache.sgml:285
+#, fuzzy
+#| msgid "The <structname>pg_buffercache</structname> View"
+msgid "The <structname>pg_buffercache_os_pages</structname> View"
+msgstr "La vue <structname>pg_buffercache</structname>"
+
+#. sect1/sect2/table/title
+#: pgbuffercache.sgml:293
+#, fuzzy
+#| msgid "<structname>pg_buffercache</structname> Columns"
+msgid "<structname>pg_buffercache_os_pages</structname> Columns"
+msgstr "Colonnes de <structname>pg_buffercache</structname>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgbuffercache.sgml:321 pgbuffercache.sgml:367
+#, fuzzy
+#| msgid "number of OS memory page for this buffer"
+msgid "Number of OS memory page for this buffer"
+msgstr "Nombre de blocs mémoire de l'OS pour ce tampon"
+
+#. sect1/sect2/para
+#: pgbuffercache.sgml:570
+#, fuzzy
+#| msgid ""
+#| "The <function>pg_buffercache_evict()</function> function takes a buffer "
+#| "identifier, as shown in the <structfield>bufferid</structfield> column of the"
+#| " <structname>pg_buffercache</structname> view. It returns information about "
+#| "whether the buffer was evicted and flushed. The buffer_evicted column is true"
+#| " on success, and false if the buffer wasn't valid, if it couldn't be evicted "
+#| "because it was pinned, or if it became dirty again after an attempt to write "
+#| "it out. The buffer_flushed column is true if the buffer was flushed. This "
+#| "does not necessarily mean that buffer was flushed by us, it might be flushed "
+#| "by someone else. The result is immediately out of date upon return, as the "
+#| "buffer might become valid again at any time due to concurrent activity. The "
+#| "function is intended for developer testing only."
+msgid ""
+"The <function>pg_buffercache_evict()</function> function takes a buffer "
+"identifier, as shown in the <structfield>bufferid</structfield> column of the"
+" <structname>pg_buffercache</structname> view. It returns information about "
+"whether the buffer was evicted and flushed. The "
+"<structfield>buffer_evicted</structfield> column is true on success, and "
+"false if the buffer wasn't valid, if it couldn't be evicted because it was "
+"pinned, or if it became dirty again after an attempt to write it out. The "
+"<structfield>buffer_flushed</structfield> column is true if the buffer was "
+"flushed. This does not necessarily mean that buffer was flushed by us, it "
+"might be flushed by someone else. The result is immediately out of date upon "
+"return, as the buffer might become valid again at any time due to concurrent "
+"activity. The function is intended for developer testing only."
+msgstr ""
+"La fonction <function>pg_buffercache_evict()</function> prend en entrée un "
+"identifiant de buffer, comme indiqué par la colonne "
+"<structfield>bufferid</structfield> de la vue "
+"<structname>pg_buffercache</structname>. Elle renvoie des informations sur le"
+" bloc qui a été enlevé du cache et stocké sur disque. La colonne "
+"buffer_evicted vaut true en cas de succès, et false si le bloc n'était pas "
+"valide, s'il ne pouvait pas être enlevé parce qu'il était verrouillé, ou s'il"
+" est de nouveau modifié après une tentative pour l'écrire. La colonne "
+"buffer_flushed vaut true si le bloc a été vidé sur disque. Ceci ne signifie "
+"pas nécessairement que le bloc a été vidé par nous, il peut avoir été vidé "
+"par quelqu'un d'autre. Le résultat est immédiatement obsolète car le bloc "
+"pourrait être de nouveau valide à tout moment avec une activité concurrente. "
+"La fonction est principalement destinée aux développeurs pour des tests."
+
+#. sect1/sect2/title
+#: pgbuffercache.sgml:622
+#, fuzzy
+#| msgid "The <function>pg_buffercache_summary()</function> Function"
+msgid "The <function>pg_buffercache_mark_dirty()</function> Function"
+msgstr "Fonction <function>pg_buffercache_summary()</function>"
+
+#. sect1/sect2/title
+#: pgbuffercache.sgml:640
+#, fuzzy
+#| msgid ""
+#| "The <function>pg_buffercache_evict_relation()</function> Function"
+msgid "The <function>pg_buffercache_mark_dirty_relation()</function> Function"
+msgstr "Fonction <function>pg_buffercache_evict_relation()</function>"
+
+#. sect1/sect2/title
+#: pgbuffercache.sgml:659
+#, fuzzy
+#| msgid "The <function>pg_buffercache_evict_all()</function> Function"
+msgid "The <function>pg_buffercache_mark_dirty_all()</function> Function"
+msgstr "Fonction <function>pg_buffercache_evict_all()</function>"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 90 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: pgbuffercache.sgml:4
+msgid ""
+"pg_buffercache &mdash; inspect <productname>PostgreSQL</productname> buffer "
+"cache state"
+msgstr ""
+"pg_buffercache &mdash; inspecter l'état du cache disque de "
+"<productname>PostgreSQL</productname>"
+
+#. sect1/indexterm/primary
+#: pgbuffercache.sgml:8
+msgid "pg_buffercache"
+msgstr "pg_buffercache"
+
+#. sect1/para
+#: pgbuffercache.sgml:12
+msgid ""
+"The <filename>pg_buffercache</filename> module provides a means for examining"
+" what's happening in the shared buffer cache in real time. It also offers a "
+"low-level way to evict data from it, for testing purposes."
+msgstr ""
+"Le module <filename>pg_buffercache</filename> fournit un moyen pour examiner "
+"ce qui se passe dans le cache partagé en temps réel. Il offre aussi une façon"
+" bas niveau de supprimer des données du cache, pour des tests."
+
+#. sect1/indexterm/primary
+#: pgbuffercache.sgml:19
+msgid "pg_buffercache_pages"
+msgstr "pg_buffercache_pages"
+
+#. sect1/indexterm/primary
+#: pgbuffercache.sgml:23
+msgid "pg_buffercache_numa"
+msgstr "pg_buffercache_numa"
+
+#. sect1/indexterm/primary
+#: pgbuffercache.sgml:27
+msgid "pg_buffercache_summary"
+msgstr "pg_buffercache_summary"
+
+#. sect1/indexterm/primary
+#: pgbuffercache.sgml:31
+msgid "pg_buffercache_usage_counts"
+msgstr "pg_buffercache_usage_counts"
+
+#. sect1/indexterm/primary
+#: pgbuffercache.sgml:35
+msgid "pg_buffercache_evict"
+msgstr "pg_buffercache_evict"
+
+#. sect1/indexterm/primary
+#: pgbuffercache.sgml:39
+msgid "pg_buffercache_evict_relation"
+msgstr "pg_buffercache_evict_relation"
+
+#. sect1/indexterm/primary
+#: pgbuffercache.sgml:43
+msgid "pg_buffercache_evict_all"
+msgstr "pg_buffercache_evict_all"
+
+#. sect1/para
+#: pgbuffercache.sgml:75
+msgid ""
+"The <function>pg_buffercache_pages()</function> function returns a set of "
+"records, each row describing the state of one shared buffer entry. The "
+"<structname>pg_buffercache</structname> view wraps the function for "
+"convenient use."
+msgstr ""
+"La fonction <function>pg_buffercache_pages()</function> renvoie un ensemble "
+"d'enregistrements, chaque ligne décrivant l'état d'une entrée du cache "
+"disque. La vue <structname>pg_buffercache</structname> intègre la fonction "
+"pour une utilisation plus simple."
+
+#. sect1/para
+#: pgbuffercache.sgml:95
+msgid ""
+"The <function>pg_buffercache_summary()</function> function returns a single "
+"row summarizing the state of the shared buffer cache."
+msgstr ""
+"La fonction <function>pg_buffercache_summary()</function> renvoie une seule "
+"ligne résumant l'état du cache disque."
+
+#. sect1/para
+#: pgbuffercache.sgml:100
+msgid ""
+"The <function>pg_buffercache_usage_counts()</function> function returns a set"
+" of records, each row describing the number of buffers with a given usage "
+"count."
+msgstr ""
+"La fonction <function>pg_buffercache_usage_counts()</function> renvoie un "
+"ensemble d'enregistrements, chaque ligne décrivant le nombre de tampons pour "
+"un décompte d'utilisation donné."
+
+#. sect1/para
+#: pgbuffercache.sgml:106
+msgid ""
+"By default, use of the above functions is restricted to superusers and roles "
+"with privileges of the <literal>pg_monitor</literal> role. Access may be "
+"granted to others using <command>GRANT</command>."
+msgstr ""
+"Par défaut, l'utilisation des fonctions ci-dessus est restreinte aux "
+"superutilisateurs et aux rôles disposant des attributs du rôle "
+"<literal>pg_monitor</literal>. L'accès peut être accordé à d'autres rôle en "
+"utilisant <command>GRANT</command>."
+
+#. sect1/para
+#: pgbuffercache.sgml:112
+msgid ""
+"The <function>pg_buffercache_evict()</function> function allows a block to be"
+" evicted from the buffer pool given a buffer identifier. Use of this function"
+" is restricted to superusers only."
+msgstr ""
+"La fonction <function>pg_buffercache_evict()</function> permet de supprimer "
+"un bloc du cache disque d'après son identifiant. L'utilisation de cette "
+"fonction est réservée aux superutilisateurs."
+
+#. sect1/para
+#: pgbuffercache.sgml:118
+msgid ""
+"The <function>pg_buffercache_evict_relation()</function> function allows all "
+"unpinned shared buffers in the relation to be evicted from the buffer pool "
+"given a relation identifier. Use of this function is restricted to superusers"
+" only."
+msgstr ""
+"La fonction <function>pg_buffercache_evict_relation()</function> permet à "
+"tous les blocs non verrouillés en cache d'une relation d'être enlevés du "
+"cache. L'utilisation de cette fonction est restreinte aux superutilisateurs."
+
+#. sect1/para
+#: pgbuffercache.sgml:125
+msgid ""
+"The <function>pg_buffercache_evict_all()</function> function allows all "
+"unpinned shared buffers to be evicted in the buffer pool. Use of this "
+"function is restricted to superusers only."
+msgstr ""
+"La fonction <function>pg_buffercache_evict_all()</function> permet à tous les"
+" blocs non verrouillés en cache d'être enlevés du cache. L'utilisation de "
+"cette fonction est restreinte aux superutilisateurs."
+
+#. sect1/sect2/title
+#: pgbuffercache.sgml:150
+msgid "The <structname>pg_buffercache</structname> View"
+msgstr "La vue <structname>pg_buffercache</structname>"
+
+#. sect1/sect2/para
+#: pgbuffercache.sgml:153
+msgid ""
+"The definitions of the columns exposed by the view are shown in <xref "
+"linkend=\"pgbuffercache-columns\"/>."
+msgstr ""
+"Voici la définition des colonnes exposées par la vue affichée dans <xref "
+"linkend=\"pgbuffercache-columns\"/>&nbsp;:"
+
+#. sect1/sect2/table/title
+#: pgbuffercache.sgml:157
+msgid "<structname>pg_buffercache</structname> Columns"
+msgstr "Colonnes de <structname>pg_buffercache</structname>"
+
+#. sect1/sect2/table/tgroup/thead/row/entry/para
+#: pgbuffercache.sgml:162 pgbuffercache.sgml:298 pgbuffercache.sgml:344
+#: pgbuffercache.sgml:416 pgbuffercache.sgml:503
+msgid "Column Type"
+msgstr "Type"
+
+#. sect1/sect2/table/tgroup/thead/row/entry/para
+#: pgbuffercache.sgml:165 pgbuffercache.sgml:301 pgbuffercache.sgml:347
+#: pgbuffercache.sgml:419 pgbuffercache.sgml:506
+msgid "Description"
+msgstr "Description"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgbuffercache.sgml:173 pgbuffercache.sgml:309 pgbuffercache.sgml:355
+msgid "<structfield>bufferid</structfield> <type>integer</type>"
+msgstr "<structfield>bufferid</structfield> <type>integer</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgbuffercache.sgml:176 pgbuffercache.sgml:312 pgbuffercache.sgml:358
+msgid "ID, in the range 1..<varname>shared_buffers</varname>"
+msgstr "ID, qui va de 1 à <varname>shared_buffers</varname>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgbuffercache.sgml:182
+msgid ""
+"<structfield>relfilenode</structfield> <type>oid</type> (references <link "
+"linkend=\"catalog-pg-"
+"class\"><structname>pg_class</structname></link>.<structfield>relfilenode</structfield>)"
+msgstr ""
+"<structfield>relfilenode</structfield> <type>oid</type> (references <link "
+"linkend=\"catalog-pg-"
+"class\"><structname>pg_class</structname></link>.<structfield>relfilenode</structfield>)"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgbuffercache.sgml:186
+msgid "Filenode number of the relation"
+msgstr "Numéro filenode de la relation"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgbuffercache.sgml:192
+msgid ""
+"<structfield>reltablespace</structfield> <type>oid</type> (references <link "
+"linkend=\"catalog-pg-"
+"tablespace\"><structname>pg_tablespace</structname></link>.<structfield>oid</structfield>)"
+msgstr ""
+"<structfield>reltablespace</structfield> <type>oid</type> (référence <link "
+"linkend=\"catalog-pg-"
+"tablespace\"><structname>pg_tablespace</structname></link>.<structfield>oid</structfield>)"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgbuffercache.sgml:196
+msgid "Tablespace OID of the relation"
+msgstr "OID du tablespace de la relation"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgbuffercache.sgml:202
+msgid ""
+"<structfield>reldatabase</structfield> <type>oid</type> (references <link "
+"linkend=\"catalog-pg-"
+"database\"><structname>pg_database</structname></link>.<structfield>oid</structfield>)"
+msgstr ""
+"<structfield>reldatabase</structfield> <type>oid</type> (references <link "
+"linkend=\"catalog-pg-"
+"database\"><structname>pg_database</structname></link>.<structfield>oid</structfield>)"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgbuffercache.sgml:206
+msgid "Database OID of the relation"
+msgstr "OID de la base de données de la relation"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgbuffercache.sgml:212
+msgid "<structfield>relforknumber</structfield> <type>smallint</type>"
+msgstr "<structfield>relforknumber</structfield> <type>smallint</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgbuffercache.sgml:215
+msgid ""
+"Fork number within the relation; see <filename>common/relpath.h</filename>"
+msgstr ""
+"Numéro du fork dans la relation&nbsp;; voir "
+"<filename>common/relpath.h</filename>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgbuffercache.sgml:222
+msgid "<structfield>relblocknumber</structfield> <type>bigint</type>"
+msgstr "<structfield>relblocknumber</structfield> <type>bigint</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgbuffercache.sgml:225
+msgid "Page number within the relation"
+msgstr "Numéro de page dans la relation"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgbuffercache.sgml:231
+msgid "<structfield>isdirty</structfield> <type>boolean</type>"
+msgstr "<structfield>isdirty</structfield> <type>boolean</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgbuffercache.sgml:234
+msgid "Is the page dirty?"
+msgstr "Page modifiée&nbsp;?"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgbuffercache.sgml:240
+msgid "<structfield>usagecount</structfield> <type>smallint</type>"
+msgstr "<structfield>usagecount</structfield> <type>smallint</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgbuffercache.sgml:243
+msgid "Clock-sweep access count"
+msgstr "Compteur d'accès clock-sweep"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgbuffercache.sgml:249
+msgid "<structfield>pinning_backends</structfield> <type>integer</type>"
+msgstr "<structfield>pinning_backends</structfield> <type>integer</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgbuffercache.sgml:252
+msgid "Number of backends pinning this buffer"
+msgstr "Nombre de processus serveur en accès sur ce bloc"
+
+#. sect1/sect2/para
+#: pgbuffercache.sgml:260
+msgid ""
+"There is one row for each buffer in the shared cache. Unused buffers are "
+"shown with all fields null except <structfield>bufferid</structfield>. Shared"
+" system catalogs are shown as belonging to database zero."
+msgstr ""
+"Il y a une ligne pour chaque tampon dans le cache partagé. Les tampons "
+"inutilisés sont affichés avec des champs NULL sauf pour "
+"<structfield>bufferid</structfield>. Les catalogues systèmes partagés sont "
+"affichés comme appartenant à la base de données zéro."
+
+#. sect1/sect2/para
+#: pgbuffercache.sgml:266
+msgid ""
+"Because the cache is shared by all the databases, there will normally be "
+"pages from relations not belonging to the current database. This means that "
+"there may not be matching join rows in <structname>pg_class</structname> for "
+"some rows, or that there could even be incorrect joins. If you are trying to "
+"join against <structname>pg_class</structname>, it's a good idea to restrict "
+"the join to rows having <structfield>reldatabase</structfield> equal to the "
+"current database's OID or zero."
+msgstr ""
+"Comme le cache est partagé par toutes les bases de données, il y aura des "
+"pages de relations n'appartenant pas à la base de données courante. Cela "
+"signifie qu'il pourrait y avoir des lignes sans correspondance dans "
+"<structname>pg_class</structname>, ou qu'il pourrait y avoir des jointures "
+"incorrectes. Si vous essayez une jointure avec "
+"<structname>pg_class</structname>, une bonne idée est de restreindre la "
+"jointure aux lignes ayant un <structfield>reldatabase</structfield> égal à "
+"l'OID de la base de données actuelle ou à zéro."
+
+#. sect1/sect2/para
+#: pgbuffercache.sgml:276
+msgid ""
+"Since buffer manager locks are not taken to copy the buffer state data that "
+"the view will display, accessing <structname>pg_buffercache</structname> view"
+" has less impact on normal buffer activity but it doesn't provide a "
+"consistent set of results across all buffers. However, we ensure that the "
+"information of each buffer is self-consistent."
+msgstr ""
+"Comme des verrous du gestionnaire de tampons ne sont pas acquis pour copier "
+"les données d'état du tampon que la vue affichera, accéder à la vue "
+"<structname>pg_buffercache</structname> a moins d'impact sur l'activité "
+"normale du tampon, mais il ne fournit pas un ensemble cohérent de résultats "
+"sur tous les tampons. Néanmoins, nous nous assurons que l'information de "
+"chaque tampon est cohérente avec lui-même."
+
+#. sect1/sect2/para
+#: pgbuffercache.sgml:288
+msgid ""
+"The definitions of the columns exposed by the view are shown in <xref "
+"linkend=\"pgbuffercache-os-pages-columns\"/>."
+msgstr ""
+"Voici la définition des colonnes exposées par la vue affichée dans <xref "
+"linkend=\"pgbuffercache-os-pages-columns\"/>&nbsp;:"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgbuffercache.sgml:318 pgbuffercache.sgml:364
+msgid "<structfield>os_page_num</structfield> <type>bigint</type>"
+msgstr "<structfield>os_page_num</structfield> <type>bigint</type>"
+
+#. sect1/sect2/title
+#: pgbuffercache.sgml:332
+msgid "The <structname>pg_buffercache_numa</structname> View"
+msgstr "Vue <structname>pg_buffercache_numa</structname>"
+
+#. sect1/sect2/para
+#: pgbuffercache.sgml:335
+msgid ""
+"The definitions of the columns exposed by the view are shown in <xref "
+"linkend=\"pgbuffercache-numa-columns\"/>."
+msgstr ""
+"La définition des colonnes exposées par la vue est affichée dans <xref "
+"linkend=\"pgbuffercache-numa-columns\"/>."
+
+#. sect1/sect2/table/title
+#: pgbuffercache.sgml:339
+msgid "<structname>pg_buffercache_numa</structname> Columns"
+msgstr "Colonnes <structname>pg_buffercache_numa</structname>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgbuffercache.sgml:373
+msgid "<structfield>numa_node</structfield> <type>int</type>"
+msgstr "<structfield>numa_node</structfield> <type>int</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgbuffercache.sgml:376
+msgid "ID of <acronym>NUMA</acronym> node"
+msgstr "ID du nœud <acronym>NUMA</acronym>"
+
+#. sect1/sect2/para
+#: pgbuffercache.sgml:385
+msgid ""
+"As <acronym>NUMA</acronym> node ID inquiry for each page requires memory "
+"pages to be paged-in, the first execution of this function can take a "
+"noticeable amount of time. In all the cases (first execution or not), "
+"retrieving this information is costly and querying the view at a high "
+"frequency is not recommended."
+msgstr ""
+"Comme la recherche de chaque bloc à partir d'un identifiant de nœud "
+"<acronym>NUMA</acronym> requiert que les pages mémoires soient lues, la "
+"première exécution de cette fonction peut prendre beaucoup de temps. Dans "
+"tous les cas (première exécution ou pas), récupérer cette information est "
+"coûteux et requêter la vue à une grande fréquence n'est pas recommandé."
+
+#. sect1/sect2/warning/para
+#: pgbuffercache.sgml:393
+msgid ""
+"When determining the <acronym>NUMA</acronym> node, the view touches all "
+"memory pages for the shared memory segment. This will force allocation of the"
+" shared memory, if it wasn't allocated already, and the memory may get "
+"allocated in a single <acronym>NUMA</acronym> node (depending on system "
+"configuration)."
+msgstr ""
+"Lors de la détermination du nœud <acronym>NUMA</acronym>, la vue touche tous "
+"les blocs mémoire du segment de mémoire partagée. Ceci forcera l'allocation "
+"de la mémoire partagée, si elle n'est pas déjà allouée, et la mémoire "
+"pourrait être allouée sur un seul nœud <acronym>NUMA</acronym> (suivant la "
+"configuration du système)."
+
+#. sect1/sect2/title
+#: pgbuffercache.sgml:404
+msgid "The <function>pg_buffercache_summary()</function> Function"
+msgstr "Fonction <function>pg_buffercache_summary()</function>"
+
+#. sect1/sect2/para
+#: pgbuffercache.sgml:407
+msgid ""
+"The definitions of the columns exposed by the function are shown in <xref "
+"linkend=\"pgbuffercache-summary-columns\"/>."
+msgstr ""
+"Les définitions des colonnes exposées par la fonction sont affichées dans "
+"<xref linkend=\"pgbuffercache-summary-columns\"/>."
+
+#. sect1/sect2/table/title
+#: pgbuffercache.sgml:411
+msgid "<function>pg_buffercache_summary()</function> Output Columns"
+msgstr "Colonnes en sortie de <function>pg_buffercache_summary()</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgbuffercache.sgml:427
+msgid "<structfield>buffers_used</structfield> <type>int4</type>"
+msgstr "<structfield>buffers_used</structfield> <type>int4</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgbuffercache.sgml:430
+msgid "Number of used shared buffers"
+msgstr "Nombre de tampons utilisés"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgbuffercache.sgml:436
+msgid "<structfield>buffers_unused</structfield> <type>int4</type>"
+msgstr "<structfield>buffers_unused</structfield> <type>int4</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgbuffercache.sgml:439
+msgid "Number of unused shared buffers"
+msgstr "Nombre de tampons inutilisés"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgbuffercache.sgml:445
+msgid "<structfield>buffers_dirty</structfield> <type>int4</type>"
+msgstr "<structfield>buffers_dirty</structfield> <type>int4</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgbuffercache.sgml:448
+msgid "Number of dirty shared buffers"
+msgstr "Nombres de tampons modifiés"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgbuffercache.sgml:454
+msgid "<structfield>buffers_pinned</structfield> <type>int4</type>"
+msgstr "<structfield>buffers_pinned</structfield> <type>int4</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgbuffercache.sgml:457
+msgid "Number of pinned shared buffers"
+msgstr "Nombre de tampons verrouillés"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgbuffercache.sgml:463
+msgid "<structfield>usagecount_avg</structfield> <type>float8</type>"
+msgstr "<structfield>usagecount_avg</structfield> <type>float8</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgbuffercache.sgml:466
+msgid "Average usage count of used shared buffers"
+msgstr "Décompte moyen d'utilisation des tampons"
+
+#. sect1/sect2/para
+#: pgbuffercache.sgml:474
+msgid ""
+"The <function>pg_buffercache_summary()</function> function returns a single "
+"row summarizing the state of all shared buffers. Similar and more detailed "
+"information is provided by the <structname>pg_buffercache</structname> view, "
+"but <function>pg_buffercache_summary()</function> is significantly cheaper."
+msgstr ""
+"La fonction <function>pg_buffercache_summary()</function> renvoie une seule "
+"ligne résumant l'état de tous les tampons partagés. Une information similaire"
+" bien que plus détaillée est fournie par la vue "
+"<structname>pg_buffercache</structname> mais "
+"<function>pg_buffercache_summary()</function> est plus performante."
+
+#. sect1/sect2/para
+#: pgbuffercache.sgml:482
+msgid ""
+"Like the <structname>pg_buffercache</structname> view, "
+"<function>pg_buffercache_summary()</function> does not acquire buffer manager"
+" locks. Therefore concurrent activity can lead to minor inaccuracies in the "
+"result."
+msgstr ""
+"Tout comme la vue <structname>pg_buffercache</structname>, "
+"<function>pg_buffercache_summary()</function> n'acquiert pas de verrous dans "
+"le gestionnaire de tampons. Donc une activité concurrente peut amener des "
+"inexactitudes mineuses dans le résultat."
+
+#. sect1/sect2/title
+#: pgbuffercache.sgml:490
+msgid "The <function>pg_buffercache_usage_counts()</function> Function"
+msgstr "Fonction <function>pg_buffercache_usage_counts()</function>"
+
+#. sect1/sect2/para
+#: pgbuffercache.sgml:493
+msgid ""
+"The definitions of the columns exposed by the function are shown in <xref "
+"linkend=\"pgbuffercache_usage_counts-columns\"/>."
+msgstr ""
+"Les définitions des colonnes exposées par la fonction sont affichées dans "
+"<xref linkend=\"pgbuffercache_usage_counts-columns\"/>."
+
+#. sect1/sect2/table/title
+#: pgbuffercache.sgml:498
+msgid "<function>pg_buffercache_usage_counts()</function> Output Columns"
+msgstr ""
+"Colonnes en sortie de <function>pg_buffercache_usage_counts()</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgbuffercache.sgml:514
+msgid "<structfield>usage_count</structfield> <type>int4</type>"
+msgstr "<structfield>usage_count</structfield> <type>int4</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgbuffercache.sgml:517
+msgid "A possible buffer usage count"
+msgstr "Décompte d'utilisation des tampons"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgbuffercache.sgml:523
+msgid "<structfield>buffers</structfield> <type>int4</type>"
+msgstr "<structfield>buffers</structfield> <type>int4</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgbuffercache.sgml:526
+msgid "Number of buffers with the usage count"
+msgstr "Nombre de tampons pour ce décompte"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgbuffercache.sgml:532
+msgid "<structfield>dirty</structfield> <type>int4</type>"
+msgstr "<structfield>dirty</structfield> <type>int4</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgbuffercache.sgml:535
+msgid "Number of dirty buffers with the usage count"
+msgstr "Nombre de tampons modifiés pour ce décompte"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgbuffercache.sgml:541
+msgid "<structfield>pinned</structfield> <type>int4</type>"
+msgstr "<structfield>pinned</structfield> <type>int4</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgbuffercache.sgml:544
+msgid "Number of pinned buffers with the usage count"
+msgstr "Nombre de tampons verrouillés pour ce décompte"
+
+#. sect1/sect2/para
+#: pgbuffercache.sgml:552
+msgid ""
+"The <function>pg_buffercache_usage_counts()</function> function returns a set"
+" of rows summarizing the states of all shared buffers, aggregated over the "
+"possible usage count values. Similar and more detailed information is "
+"provided by the <structname>pg_buffercache</structname> view, but "
+"<function>pg_buffercache_usage_counts()</function> is significantly cheaper."
+msgstr ""
+"La fonction <function>pg_buffercache_usage_counts()</function> renvoie un "
+"ensemble de lignes résumant les états des tampons partagés, agrégés sur les "
+"valeurs possibles du décompte. Une information similaire mais plus détaillée "
+"est fournie par la vue <structname>pg_buffercache</structname> mais la "
+"fonction <function>pg_buffercache_usage_counts()</function> est plus "
+"performante."
+
+#. sect1/sect2/para
+#: pgbuffercache.sgml:560
+msgid ""
+"Like the <structname>pg_buffercache</structname> view, "
+"<function>pg_buffercache_usage_counts()</function> does not acquire buffer "
+"manager locks. Therefore concurrent activity can lead to minor inaccuracies "
+"in the result."
+msgstr ""
+"Tout comme la vue <structname>pg_buffercache</structname>, la fonction "
+"<function>pg_buffercache_usage_counts()</function> n'acquiert pas de verrous "
+"par le gestionnaire de tampons. De ce fait, l'activité concurrente peut "
+"amener à des inexactitudes mineures dans le résultat."
+
+#. sect1/sect2/title
+#: pgbuffercache.sgml:568
+msgid "The <function>pg_buffercache_evict()</function> Function"
+msgstr "Fonction <function>pg_buffercache_evict</function>"
+
+#. sect1/sect2/title
+#: pgbuffercache.sgml:588
+msgid "The <function>pg_buffercache_evict_relation()</function> Function"
+msgstr "Fonction <function>pg_buffercache_evict_relation()</function>"
+
+#. sect1/sect2/para
+#: pgbuffercache.sgml:590
+msgid ""
+"The <function>pg_buffercache_evict_relation()</function> function is very "
+"similar to the <function>pg_buffercache_evict()</function> function. The "
+"difference is that the <function>pg_buffercache_evict_relation()</function> "
+"takes a relation identifier instead of buffer identifier. It tries to evict "
+"all buffers for all forks in that relation. It returns the number of evicted "
+"buffers, flushed buffers and the number of buffers that could not be evicted."
+" Flushed buffers haven't necessarily been flushed by us, they might have been"
+" flushed by someone else. The result is immediately out of date upon return, "
+"as buffers might immediately be read back in due to concurrent activity. The "
+"function is intended for developer testing only."
+msgstr ""
+"La fonction <function>pg_buffercache_evict_relation()</function> est très "
+"similaire à la fonction <function>pg_buffercache_evict()</function>. La "
+"différence est que <function>pg_buffercache_evict_relation()</function> prend"
+" un identifiant de relation à la place d'un identifiant de bloc. Elle essaie "
+"de vider tous les blocs de tous les fichiers de cette relation. Elle renvoie "
+"le nombre de blocs vidés, de blocs écrits sur disque et le nombre de blocs "
+"qui n'ont pas pu être vidés. Les blocs vidés n'ont pas forcément été vidés "
+"par nous, ils peuvent l'avoir été par quelqu'un d'autre. Le résultat est "
+"immédiatement obsolète car les blocs pourraient avoir été lus de nouveau avec"
+" une activité concurrente. La fonction est destinée aux développeurs pour des"
+" tests."
+
+#. sect1/sect2/title
+#: pgbuffercache.sgml:606
+msgid "The <function>pg_buffercache_evict_all()</function> Function"
+msgstr "Fonction <function>pg_buffercache_evict_all()</function>"
+
+#. sect1/sect2/para
+#: pgbuffercache.sgml:608
+msgid ""
+"The <function>pg_buffercache_evict_all()</function> function is very similar "
+"to the <function>pg_buffercache_evict()</function> function. The difference "
+"is, the <function>pg_buffercache_evict_all()</function> function does not "
+"take an argument; instead it tries to evict all buffers in the buffer pool. "
+"It returns the number of evicted buffers, flushed buffers and the number of "
+"buffers that could not be evicted. Flushed buffers haven't necessarily been "
+"flushed by us, they might have been flushed by someone else. The result is "
+"immediately out of date upon return, as buffers might immediately be read "
+"back in due to concurrent activity. The function is intended for developer "
+"testing only."
+msgstr ""
+"La fonction <function>pg_buffercache_evict_all()</function> est très "
+"similaire à la fonction <function>pg_buffercache_evict()</function>. La "
+"différence est que la fonction "
+"<function>pg_buffercache_evict_all()</function> ne prend pas "
+"d'arguments&nbsp;; à la place, elle essaie de vider tous les blocs du cache. "
+"Elle renvoie le nombre de blocs vidés, de blocs enregistrés sur disque et le "
+"nombre de blocs qui n'ont pas pu être vidés. Les blocs vidés n'ont pas été "
+"forcément vidés par nous, ils peuvent l'avoir été par d'autre personne. Le "
+"résultat est immédiatement obsolète, car les blocs pourraient avoir été lus "
+"de nouveau avec l'activité concurrente. La fonction est destinée aux "
+"développeurs pour des tests."
+
+#. sect1/sect2/title
+#: pgbuffercache.sgml:677
+msgid "Sample Output"
+msgstr "Affichage en sortie"
+
+#. sect1/sect2/title
+#: pgbuffercache.sgml:766
+msgid "Authors"
+msgstr "Auteurs"
+
+#. sect1/sect2/para
+#: pgbuffercache.sgml:769
+msgid "Mark Kirkwood <email>markir@paradise.net.nz</email>"
+msgstr "Mark Kirkwood <email>markir@paradise.net.nz</email>"
+
+#. sect1/sect2/para
+#: pgbuffercache.sgml:773
+msgid "Design suggestions: Neil Conway <email>neilc@samurai.com</email>"
+msgstr ""
+"Suggestions de conception&nbsp;: Neil Conway <email>neilc@samurai.com</email>"
+
+#. sect1/sect2/para
+#: pgbuffercache.sgml:777
+msgid "Debugging advice: Tom Lane <email>tgl@sss.pgh.pa.us</email>"
+msgstr ""
+"Conseils pour le débogage&nbsp;: Tom Lane <email>tgl@sss.pgh.pa.us</email>"

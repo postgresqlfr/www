@@ -1,0 +1,342 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 26 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: pgwalinspect.sgml:4
+msgid "pg_walinspect &mdash; low-level WAL inspection"
+msgstr ""
+"pg_walinspect &mdash; inspection bas niveau des journaux de transactions"
+
+#. sect1/indexterm/primary
+#: pgwalinspect.sgml:7
+msgid "pg_walinspect"
+msgstr "pg_walinspect"
+
+#. sect1/para
+#: pgwalinspect.sgml:11
+msgid ""
+"The <filename>pg_walinspect</filename> module provides SQL functions that "
+"allow you to inspect the contents of write-ahead log of a running "
+"<productname>PostgreSQL</productname> database cluster at a low level, which "
+"is useful for debugging, analytical, reporting or educational purposes. It is"
+" similar to <xref linkend=\"pgwaldump\"/>, but accessible through SQL rather "
+"than a separate utility."
+msgstr ""
+"Le module <filename>pg_walinspect</filename> fournit des fonctions SQL qui "
+"vous permettent d'inspecter à bas niveau, le contenu des journaux de "
+"transactions d'une instance <productname>PostgreSQL</productname> en cours "
+"d'exécution, ce qui est utile pour le débogage, l'analyse, la création de "
+"rapports ou à des fins pédagogiques. Il est similaire à <xref "
+"linkend=\"pgwaldump\"/>, mais est accessible via SQL plutôt que via un "
+"utilitaire séparé."
+
+#. sect1/para
+#: pgwalinspect.sgml:20
+msgid ""
+"All the functions of this module will provide the WAL information using the "
+"server's current timeline ID."
+msgstr ""
+"Toutes les fonctions de ce module fournissent des informations sur les WAL "
+"utilisant l'identifiant de la timeline actuelle du serveur."
+
+#. sect1/note/para
+#: pgwalinspect.sgml:26
+msgid ""
+"The <filename>pg_walinspect</filename> functions are often called using an "
+"LSN argument that specifies the location at which a known WAL record of "
+"interest <emphasis>begins</emphasis>. However, some functions, such as "
+"<function><link linkend=\"pg-logical-emit-"
+"message\">pg_logical_emit_message</link></function>, return the LSN "
+"<emphasis>after</emphasis> the record that was just inserted."
+msgstr ""
+"Les fonctions <filename>pg_walinspect</filename> sont souvent appelées en "
+"utilisant un argument LSN qui indique l'emplacement auquel un enregistrement "
+"WAL d'intérêt <emphasis>commence</emphasis>. Néanmoins, certaines fonctions, "
+"comme <function><link linkend=\"pg-logical-emit-"
+"message\">pg_logical_emit_message</link></function>, renvoie le LSN "
+"<emphasis>après</emphasis> l'enregistrement qui a été inséré."
+
+#. sect1/tip/para
+#: pgwalinspect.sgml:37
+msgid ""
+"All of the <filename>pg_walinspect</filename> functions that show information"
+" about records that fall within a certain LSN range are permissive about "
+"accepting <replaceable>end_lsn</replaceable> arguments that are after the "
+"server's current LSN. Using an <replaceable>end_lsn</replaceable> <quote>from"
+" the future</quote> will not raise an error."
+msgstr ""
+"Toutes les fonctions de <filename>pg_walinspect</filename> qui affichent des "
+"informations sur les enregistrements qui tombent dans un certain intervalle "
+"LSN acceptent des arguments <replaceable>end_lsn</replaceable> qui sont après"
+" le LSN actuel du serveur. Utiliser un <replaceable>end_lsn</replaceable> "
+"<quote>du futur</quote> ne renverra pas une erreur."
+
+#. sect1/tip/para
+#: pgwalinspect.sgml:45
+msgid ""
+"It may be convenient to provide the value "
+"<literal>FFFFFFFF/FFFFFFFF</literal> (the maximum valid <type>pg_lsn</type> "
+"value) as an <replaceable>end_lsn</replaceable> argument. This is equivalent "
+"to providing an <replaceable>end_lsn</replaceable> argument matching the "
+"server's current LSN."
+msgstr ""
+"Il pourrait être intéressant de fournir la valeur "
+"<literal>FFFFFFFF/FFFFFFFF</literal> (la valeur maximale d'un "
+"<type>pg_lsn</type>) comme argument <replaceable>end_lsn</replaceable>. C'est"
+" équivalent à fournir un argument <replaceable>end_lsn</replaceable> "
+"correspondant au LSN actuel du serveur."
+
+#. sect1/para
+#: pgwalinspect.sgml:54
+msgid ""
+"By default, use of these functions is restricted to superusers and members of"
+" the <literal>pg_read_server_files</literal> role. Access may be granted by "
+"superusers to others using <command>GRANT</command>."
+msgstr ""
+"Par défaut, l'utilisation de ces fonctions est restreinte aux "
+"superutilisateurs et aux membres du rôle "
+"<literal>pg_read_server_files</literal>. L'accès peut être accordé à d'autres"
+" utilisateurs par les superutilisateurs à l'aide de la commande "
+"<command>GRANT</command>."
+
+#. sect1/sect2/title
+#: pgwalinspect.sgml:60
+msgid "General Functions"
+msgstr "Fonctions générales"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pgwalinspect.sgml:65
+msgid ""
+"<function>pg_get_wal_record_info(in_lsn pg_lsn) returns record</function>"
+msgstr ""
+"<function>pg_get_wal_record_info(in_lsn pg_lsn) returns record</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgwalinspect.sgml:70
+msgid ""
+"Gets WAL record information about a record that is located at or after the "
+"<replaceable>in_lsn</replaceable> argument. For example:"
+msgstr ""
+"Obtient les informations d'un enregistrement WAL situé sur ou après "
+"l'argument <replaceable>in_lsn</replaceable>. Par exemple&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgwalinspect.sgml:90
+msgid ""
+"If <replaceable>in_lsn</replaceable> isn't at the start of a WAL record, "
+"information about the next valid WAL record is shown instead. If there is no "
+"next valid WAL record, the function raises an error."
+msgstr ""
+"Si <replaceable>in_lsn</replaceable> n'est pas au début d'un enregistrement "
+"WAL, l'information sur le prochain enregistrement WAL valide est affichée à "
+"la place. S'il n'y a pas d'enregistrement WAL valide, la fonction renvoie une"
+" erreur."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pgwalinspect.sgml:100
+msgid ""
+"<function> pg_get_wal_records_info(start_lsn pg_lsn, end_lsn pg_lsn) returns "
+"setof record </function>"
+msgstr ""
+"<function> pg_get_wal_records_info(start_lsn pg_lsn, end_lsn pg_lsn) "
+"</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgwalinspect.sgml:108
+msgid ""
+"Gets information of all the valid WAL records between "
+"<replaceable>start_lsn</replaceable> and <replaceable>end_lsn</replaceable>. "
+"Returns one row per WAL record. For example:"
+msgstr ""
+"Obtient des informations sur tous les enregistrements WAL valides entre "
+"<replaceable>start_lsn</replaceable> et <replaceable>end_lsn</replaceable>. "
+"Renvoie une ligne par enregistrement WAL. Par exemple&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgwalinspect.sgml:128 pgwalinspect.sgml:228 pgwalinspect.sgml:269
+msgid ""
+"The function raises an error if <replaceable>start_lsn</replaceable> is not "
+"available."
+msgstr ""
+"Cette fonction renvoie une erreur si <replaceable>start_lsn</replaceable> "
+"n'est pas disponible."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pgwalinspect.sgml:136
+msgid ""
+"<function>pg_get_wal_block_info(start_lsn pg_lsn, end_lsn pg_lsn, show_data "
+"boolean DEFAULT true) returns setof record</function>"
+msgstr ""
+"<function>pg_get_wal_block_info(start_lsn pg_lsn, end_lsn pg_lsn, show_data "
+"boolean DEFAULT true) returns setof record</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgwalinspect.sgml:141
+msgid ""
+"Gets information about each block reference from all the valid WAL records "
+"between <replaceable>start_lsn</replaceable> and "
+"<replaceable>end_lsn</replaceable> with one or more block references. Returns"
+" one row per block reference per WAL record. For example:"
+msgstr ""
+"Obtient des informations sur chaque référence de bloc à partir de tous les "
+"enregistrements WAL valides entre <replaceable>start_lsn</replaceable> et "
+"<replaceable>end_lsn</replaceable> avec une ou plusieurs références de blocs."
+" Renvoie une ligne par référence de bloc par enregistrement WAL. Par "
+"exemple&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgwalinspect.sgml:172
+msgid ""
+"This example involves a WAL record that only contains one block reference, "
+"but many WAL records contain several block references. Rows output by "
+"<function>pg_get_wal_block_info</function> are guaranteed to have a unique "
+"combination of <replaceable>start_lsn</replaceable> and "
+"<replaceable>block_id</replaceable> values."
+msgstr ""
+"Cet exemple implique un enregistrement WAL qui contient seulement une "
+"référence de bloc, mais beaucoup d'enregistrements WAL contiennent plusieurs "
+"références de blocs. Les lignes en sortie de "
+"<function>pg_get_wal_block_info</function> sont garanties avoir une "
+"combinaison unique de valeurs <replaceable>start_lsn</replaceable> et "
+"<replaceable>block_id</replaceable>."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgwalinspect.sgml:181
+msgid ""
+"Much of the information shown here matches the output that "
+"<function>pg_get_wal_records_info</function> would show, given the same "
+"arguments. However, <function>pg_get_wal_block_info</function> unnests the "
+"information from each WAL record into an expanded form by outputting one row "
+"per block reference, so certain details are tracked at the block reference "
+"level rather than at the whole-record level. This structure is useful with "
+"queries that track how individual blocks changed over time. Note that records"
+" with no block references (e.g., <literal>COMMIT</literal> WAL records) will "
+"have no rows returned, so <function>pg_get_wal_block_info</function> may "
+"actually return <emphasis>fewer</emphasis> rows than "
+"<function>pg_get_wal_records_info</function>."
+msgstr ""
+"Beaucoup des informations affichées ici correspondent à la sortie de "
+"<function>pg_get_wal_records_info</function>, en utilisant les mêmes "
+"arguments. Néanmoins, <function>pg_get_wal_block_info</function> désimbrique "
+"l'information pour chaque enregistrement WAL dans une forme étendue en "
+"affichant une ligne par référence de bloc, donc certains détails sont tracés "
+"au niveau de la référence de bloc plutôt qu'au niveau enregistrement. Cette "
+"structure est utile avec les requêtes qui tracent comment les blocs "
+"individuels changent dans le temps. Notez que les enregistrements sans "
+"référence de bloc (enregistrement WAL des <literal>COMMIT</literal>) n'auront"
+" pas de lignes renvoyées, donc <function>pg_get_wal_block_info</function> "
+"pourrait en fait renvoyer <emphasis>moins</emphasis> de lignes que "
+"<function>pg_get_wal_records_info</function>."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgwalinspect.sgml:197
+msgid ""
+"The <structfield>reltablespace</structfield>, "
+"<structfield>reldatabase</structfield>, and "
+"<structfield>relfilenode</structfield> parameters reference <link "
+"linkend=\"catalog-pg-"
+"tablespace\"><structname>pg_tablespace</structname></link>.<structfield>oid</structfield>,"
+" <link linkend=\"catalog-pg-"
+"database\"><structname>pg_database</structname></link>.<structfield>oid</structfield>,"
+" and <link linkend=\"catalog-pg-"
+"class\"><structname>pg_class</structname></link>.<structfield>relfilenode</structfield>"
+" respectively. The <structfield>relforknumber</structfield> field is the fork"
+" number within the relation for the block reference; see "
+"<filename>common/relpath.h</filename> for details."
+msgstr ""
+"Les paramètres <structfield>reltablespace</structfield>, "
+"<structfield>reldatabase</structfield> et "
+"<structfield>relfilenode</structfield> référencent respectivement <link "
+"linkend=\"catalog-pg-"
+"tablespace\"><structname>pg_tablespace</structname></link>.<structfield>oid</structfield>,"
+" <link linkend=\"catalog-pg-"
+"database\"><structname>pg_database</structname></link>.<structfield>oid</structfield>"
+" et <link linkend=\"catalog-pg-"
+"class\"><structname>pg_class</structname></link>.<structfield>relfilenode</structfield>."
+" Le champ <structfield>relforknumber</structfield> est le numéro de fork dans"
+" la relation pour la référence de bloc&nbsp;; voir "
+"<filename>common/relpath.h</filename> pour les détails."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/tip/para
+#: pgwalinspect.sgml:210
+msgid ""
+"The <function>pg_filenode_relation</function> function (see <xref "
+"linkend=\"functions-admin-dblocation\"/>) can help you to determine which "
+"relation was modified during original execution."
+msgstr ""
+"La fonction <function>pg_filenode_relation</function> (voir <xref "
+"linkend=\"functions-admin-dblocation\"/>) peut vous aider à déterminer la "
+"relation modifiée pendant l'exécution originale."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgwalinspect.sgml:216
+msgid ""
+"It is possible for clients to avoid the overhead of materializing block data."
+" This may make function execution significantly faster. When "
+"<replaceable>show_data</replaceable> is set to <literal>false</literal>, "
+"<structfield>block_data</structfield> and "
+"<structfield>block_fpi_data</structfield> values are omitted (that is, the "
+"<structfield>block_data</structfield> and "
+"<structfield>block_fpi_data</structfield> <literal>OUT</literal> arguments "
+"are <literal>NULL</literal> for all rows returned). Obviously, this "
+"optimization is only feasible with queries where block data isn't truly "
+"required."
+msgstr ""
+"Il est possible que les clients évitent la surcharge de la matérialisation "
+"des données. Ceci peut accélérer l'exécution de la fonction. Quand "
+"<replaceable>show_data</replaceable> vaut <literal>false</literal>, les "
+"valeurs de <structfield>block_data</structfield> et "
+"<structfield>block_fpi_data</structfield> sont omises (c'est-à-dire les "
+"arguments <literal>OUT</literal> <structfield>block_data</structfield> et "
+"<structfield>block_fpi_data</structfield> valent <literal>NULL</literal> pour"
+" toutes les lignes renvoyées). À l'évidence, cette optimisation est seulement"
+" faisable pour les requêtes où les données de bloc ne sont pas réellement "
+"demandées."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pgwalinspect.sgml:236
+msgid ""
+"<function> pg_get_wal_stats(start_lsn pg_lsn, end_lsn pg_lsn, per_record "
+"boolean DEFAULT false) returns setof record </function>"
+msgstr ""
+"<function> pg_get_wal_stats(start_lsn pg_lsn, end_lsn pg_lsn, per_record "
+"boolean DEFAULT false) returns setof record </function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgwalinspect.sgml:244
+msgid ""
+"Gets statistics of all the valid WAL records between "
+"<replaceable>start_lsn</replaceable> and <replaceable>end_lsn</replaceable>. "
+"By default, it returns one row per "
+"<replaceable>resource_manager</replaceable> type. When "
+"<replaceable>per_record</replaceable> is set to <literal>true</literal>, it "
+"returns one row per <replaceable>record_type</replaceable>. For example:"
+msgstr ""
+"Récupère les statistiques de tous les enregistrements WAL valides entre "
+"<replaceable>start_lsn</replaceable> et <replaceable>end_lsn</replaceable>. "
+"Par défaut, elle renvoie une ligne par type "
+"<replaceable>resource_manager</replaceable>. Lorsque "
+"<replaceable>per_record</replaceable> est défini sur <literal>true</literal>,"
+" elle renvoie une ligne par <replaceable>record_type</replaceable>. Par "
+"exemple&nbsp;:"
+
+#. sect1/sect2/title
+#: pgwalinspect.sgml:279
+msgid "Author"
+msgstr "Auteur"
+
+#. sect1/sect2/para
+#: pgwalinspect.sgml:282
+msgid "Bharath Rupireddy <email>bharath.rupireddyforpostgres@gmail.com</email>"
+msgstr ""
+"Bharath Rupireddy <email>bharath.rupireddyforpostgres@gmail.com</email>"

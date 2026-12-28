@@ -1,0 +1,197 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 7 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. refentry/refsect1/para
+#: ref/commit.sgml:38
+msgid ""
+"If the transaction is in an aborted state then no changes will be made and "
+"the effect of the <command>COMMIT</command> will be identical to that of "
+"<command>ROLLBACK</command>, including the command tag output."
+msgstr ""
+
+#. refentry/refsect1/para
+#: ref/commit.sgml:44
+msgid ""
+"In either case, if the <literal>AND CHAIN</literal> parameter is specified "
+"then a new, identically configured, transaction is started."
+msgstr ""
+
+#. refentry/refsect1/para
+#: ref/commit.sgml:49
+msgid ""
+"For more information regarding transactions see <xref linkend=\"tutorial-"
+"transactions\"/>."
+msgstr ""
+
+#. refentry/refsect1/para
+#: ref/commit.sgml:90
+msgid ""
+"On successful completion of a non-aborted transaction, a "
+"<command>COMMIT</command> command returns a command tag of the form"
+msgstr ""
+
+#. refentry/refsect1/para
+#: ref/commit.sgml:97
+msgid ""
+"However, in an aborted transaction, a <command>COMMIT</command> command "
+"returns a command tag of the form"
+msgstr ""
+
+#. refentry/refsect1/para
+#: ref/commit.sgml:134
+msgid ""
+"The command <command>COMMIT</command> conforms to the SQL standard, except "
+"that no exception condition is raised in the case where the transaction was "
+"already aborted."
+msgstr ""
+
+#. refentry/refsect1/para
+#: ref/commit.sgml:140
+msgid ""
+"The form <literal>COMMIT TRANSACTION</literal> is a PostgreSQL extension."
+msgstr ""
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 21 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/commit.sgml:8 ref/commit.sgml:12
+msgid "COMMIT"
+msgstr "COMMIT"
+
+#. refentry/refmeta
+#: ref/commit.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/commit.sgml:18
+msgid "<refname>COMMIT</refname>"
+msgstr "<refname>COMMIT</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/commit.sgml:19
+msgid "commit the current transaction"
+msgstr "Valider la transaction en cours"
+
+#. refentry/refsect1/title
+#: ref/commit.sgml:29
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/commit.sgml:32
+msgid ""
+"<command>COMMIT</command> commits the current transaction. All changes made "
+"by the transaction become visible to others and are guaranteed to be durable "
+"if a crash occurs."
+msgstr ""
+"<command>COMMIT</command> valide la transaction en cours. Tout le monde peut "
+"désormais voir les modifications réalisées au cours de la transaction. De "
+"plus, leur persistance est garantie en cas d'arrêt brutal du serveur."
+
+#. refentry/refsect1/title
+#: ref/commit.sgml:55
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/indexterm/primary
+#: ref/commit.sgml:58
+msgid "chained transactions"
+msgstr "transactions chaînées"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/commit.sgml:63
+msgid "<literal>WORK</literal>"
+msgstr "<literal>WORK</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/commit.sgml:64
+msgid "<literal>TRANSACTION</literal>"
+msgstr "<literal>TRANSACTION</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/commit.sgml:67
+msgid "Optional key words. They have no effect."
+msgstr "Mots-clé optionnels. Ils n'ont aucun effet."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/commit.sgml:73
+msgid "<literal>AND CHAIN</literal>"
+msgstr "<literal>AND CHAIN</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/commit.sgml:76
+msgid ""
+"If <literal>AND CHAIN</literal> is specified, a new transaction is "
+"immediately started with the same transaction characteristics (see <xref "
+"linkend=\"sql-set-transaction\"/>) as the just finished one. Otherwise, no "
+"new transaction is started."
+msgstr ""
+"Si <literal>AND CHAIN</literal> est précisé, une nouvelle transaction est "
+"immédiatement commencée avec les mêmes caractéristiques (voir <xref "
+"linkend=\"sql-set-transaction\"/>) que celle qui vient de se terminer. Sinon,"
+" aucune nouvelle transaction n'est démarrée."
+
+#. refentry/refsect1/title
+#: ref/commit.sgml:87
+msgid "Outputs"
+msgstr "Sorties"
+
+#. refentry/refsect1/title
+#: ref/commit.sgml:106
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/commit.sgml:109
+msgid "Use <xref linkend=\"sql-rollback\"/> to abort a transaction."
+msgstr "<xref linkend=\"sql-rollback\"/> est utilisé pour annuler une transaction."
+
+#. refentry/refsect1/para
+#: ref/commit.sgml:114
+msgid ""
+"Issuing <command>COMMIT</command> when not inside a transaction does no harm,"
+" but it will provoke a warning message. <command>COMMIT AND CHAIN</command> "
+"when not inside a transaction is an error."
+msgstr ""
+"Lancer <command>COMMIT</command> à l'extérieur d'une transaction n'a aucune "
+"conséquence mais provoque l'affichage d'un message d'avertissement. "
+"<command>COMMIT AND CHAIN</command> renvoie une erreur quand elle est "
+"exécutée en dehors d'une transaction."
+
+#. refentry/refsect1/title
+#: ref/commit.sgml:121
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/commit.sgml:124
+msgid "To commit the current transaction and make all changes permanent:"
+msgstr ""
+"Valider la transaction courante et rendre toutes les modifications "
+"persistantes&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/commit.sgml:131
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/title
+#: ref/commit.sgml:145
+msgid "See Also"
+msgstr "Voir aussi"

@@ -1,0 +1,130 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 6 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. sect1/indexterm/primary
+#: func/func-tid.sgml:5
+msgid "TID"
+msgstr ""
+
+#. sect1/indexterm/primary
+#: func/func-tid.sgml:10
+msgid "tid_block"
+msgstr ""
+
+#. sect1/indexterm/primary
+#: func/func-tid.sgml:14
+msgid "tid_offset"
+msgstr ""
+
+#. sect1/para
+#: func/func-tid.sgml:18
+msgid ""
+"<xref linkend=\"functions-tid-table\"/> lists functions for the "
+"<type>tid</type> data type (tuple identifier)."
+msgstr ""
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-tid.sgml:46
+msgid "Extracts the block number from a tuple identifier."
+msgstr ""
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-tid.sgml:60
+msgid "Extracts the tuple offset within the block from a tuple identifier."
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 6 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. sect1/title
+#: func/func-tid.sgml:2
+#, fuzzy
+#| msgid "UUID Functions"
+msgid "TID Functions"
+msgstr "Fonctions UUID"
+
+#. sect1/table/title
+#: func/func-tid.sgml:23
+#, fuzzy
+#| msgid "<acronym>UUID</acronym> Generation Functions"
+msgid "<acronym>TID</acronym> Functions"
+msgstr "<acronym>UUID</acronym> Generation Functions"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-tid.sgml:42
+#, fuzzy
+#| msgid ""
+#| "<function>bit_or</function> ( <type>bigint</type> ) "
+#| "<returnvalue>bigint</returnvalue>"
+msgid ""
+"<function>tid_block</function> ( <type>tid</type> ) "
+"<returnvalue>bigint</returnvalue>"
+msgstr ""
+"<function>bit_or</function> ( <type>bigint</type> ) "
+"<returnvalue>bigint</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-tid.sgml:49
+#, fuzzy
+#| msgid "<literal>trunc(42.8)</literal> <returnvalue>42</returnvalue>"
+msgid ""
+"<literal>tid_block('(42,7)'::tid)</literal> <returnvalue>42</returnvalue>"
+msgstr "<literal>trunc(42.8)</literal> <returnvalue>42</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-tid.sgml:56
+#, fuzzy
+#| msgid ""
+#| "<function>length</function> ( <type>bit</type> ) "
+#| "<returnvalue>integer</returnvalue>"
+msgid ""
+"<function>tid_offset</function> ( <type>tid</type> ) "
+"<returnvalue>integer</returnvalue>"
+msgstr ""
+"<function>length</function> ( <type>bit</type> ) "
+"<returnvalue>integer</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-tid.sgml:63
+#, fuzzy
+#| msgid "<literal>tand(45)</literal> <returnvalue>1</returnvalue>"
+msgid ""
+"<literal>tid_offset('(42,7)'::tid)</literal> <returnvalue>7</returnvalue>"
+msgstr "<literal>tand(45)</literal> <returnvalue>1</returnvalue>"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 4 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/indexterm/secondary
+#: func/func-tid.sgml:6
+msgid "functions"
+msgstr "fonctions"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-tid.sgml:28
+msgid "Function"
+msgstr "Fonction"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-tid.sgml:31
+msgid "Description"
+msgstr "Description"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-tid.sgml:34
+msgid "Example(s)"
+msgstr "Exemple(s)"

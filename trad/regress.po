@@ -1,0 +1,1830 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 16 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. chapter/sect1/sect2/title
+#: regress.sgml:129
+msgid "Running Specific Tests"
+msgstr ""
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:132
+msgid ""
+"A subset of the regression tests can be run with the command <literal>make "
+"check-tests TESTS=\"boolean char\"</literal> or <literal>make installcheck-"
+"tests TESTS=\"boolean char\"</literal>. Note that sometimes tests have "
+"dependencies on objects created by other tests, which can cause unexpected "
+"failures."
+msgstr ""
+
+#. chapter/sect1/sect2/title
+#: regress.sgml:458
+msgid "Path Substitution"
+msgstr ""
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:461
+msgid ""
+"The test suites driven by <command>pg_regress</command> can use the following"
+" environment variables for path substitutions:"
+msgstr ""
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/term
+#: regress.sgml:466
+msgid "<literal>PG_ABS_SRCDIR</literal>"
+msgstr ""
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: regress.sgml:469
+msgid "Absolute path to the source directory."
+msgstr ""
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/term
+#: regress.sgml:475
+msgid "<literal>PG_ABS_BUILDDIR</literal>"
+msgstr ""
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: regress.sgml:478
+msgid "Absolute path to the build directory."
+msgstr ""
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/term
+#: regress.sgml:484
+msgid "<literal>PG_DLSUFFIX</literal>"
+msgstr ""
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: regress.sgml:487
+msgid ""
+"Name of extension for dynamically-loadable modules (e.g. "
+"<literal>.so</literal> on Linux)."
+msgstr ""
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/term
+#: regress.sgml:494
+msgid "<literal>PG_LIBDIR</literal>"
+msgstr ""
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: regress.sgml:497
+msgid "Absolute path to dynamic libraries."
+msgstr ""
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:505
+msgid ""
+"These variables should be set in the tests with the meta-command "
+"<command>\\getenv</command>, like:"
+msgstr ""
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:514
+msgid ""
+"These are useful when dealing with function and object loading that require "
+"specific paths to work, like paths defined in a <command>CREATE "
+"FUNCTION</command> or <command>LOAD</command> command."
+msgstr ""
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:566
+msgid ""
+"When running against a temporary installation, custom settings can also be "
+"set by supplying a pre-written <filename>postgresql.conf</filename>:"
+msgstr ""
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:1006
+msgid ""
+"For certain tests, the environment variable "
+"<envar>PG_TEST_FILE_READ_LINES</envar> can be set to limit the number of "
+"lines read from large output files (head and tail). This is useful when the "
+"test output contains a lot of unnecessary content, allowing the test "
+"framework to read only a limited number of lines for its reports."
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 6 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. chapter/sect1/sect2/para
+#: regress.sgml:267
+#, fuzzy
+#| msgid ""
+#| "Some test suites are not run by default, either because they are not secure "
+#| "to run on a multiuser system, because they require special software or "
+#| "because they are resource intensive. You can decide which test suites to run "
+#| "additionally by setting the <command>make</command> or environment variable "
+#| "<varname>PG_TEST_EXTRA</varname> to a whitespace-separated list, for example:"
+msgid ""
+"Some test suites are not run by default, either because they are not secure "
+"to run on a multiuser system, because they require special software or "
+"because they are resource-intensive. You can decide which test suites to run "
+"additionally by setting the <command>make</command> or environment variable "
+"<varname>PG_TEST_EXTRA</varname> to a whitespace-separated list, for example:"
+msgstr ""
+"Certains tests ne sont pas exécutés par défaut, soit parce qu'ils ne sont pas"
+" sécurisés pour fonctionner sur un système multi-utilisateurs parce qu'ils "
+"nécessitent un logiciel spécifique, soit parce qu'elles consomment beaucoup "
+"de ressources. Vous pouvez décider quels seront les suites de test à exécuter"
+" lors de l'execution de <command>make</command> par son paramètrage ou par "
+"l'affectation d'une configuration à la variable d'environnement "
+"<varname>PG_TEST_EXTRA</varname> dans une liste séparée par des espaces, par "
+"exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: regress.sgml:336
+#, fuzzy
+#| msgid ""
+#| "Runs an additional test suite in "
+#| "<filename>src/bin/pg_upgrade/t/002_pg_upgrade.pl</filename> which cycles the "
+#| "regression database through <command>pg_dump</command>/ "
+#| "<command>pg_restore</command>. Not enabled by default because it is resource "
+#| "intensive."
+msgid ""
+"Runs an additional test suite in "
+"<filename>src/bin/pg_upgrade/t/002_pg_upgrade.pl</filename> which cycles the "
+"regression database through <command>pg_dump</command>/ "
+"<command>pg_restore</command>. Not enabled by default because it is resource-"
+"intensive."
+msgstr ""
+"Exécute une suite de tests supplémentaire dans "
+"<filename>src/bin/pg_upgrade/t/002_pg_upgrade.pl</filename> qui utilise la "
+"base de données de régression avec <command>pg_dump</command>/ "
+"<command>pg_restore</command>. Non activé par défaut car elle est coûteuse en"
+" ressource."
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/term
+#: regress.sgml:346
+#, fuzzy
+#| msgid "<literal>ssl</literal>"
+msgid "<literal>saslprep</literal>"
+msgstr "<literal>ssl</literal>"
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: regress.sgml:349
+#, fuzzy
+#| msgid ""
+#| "Runs the test suite under "
+#| "<filename>src/test/modules/xid_wraparound</filename>. Not enabled by default "
+#| "because it is resource intensive."
+msgid ""
+"Runs the TAP test suite under "
+"<filename>src/test/modules/test_saslprep</filename>. Not enabled by default "
+"because it is resource-intensive."
+msgstr ""
+"Exécute la suite de tests sous "
+"<filename>src/test/modules/xid_wraparound</filename>. Non activé par défaut "
+"car elle est coûteuse en ressources."
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: regress.sgml:379
+#, fuzzy
+#| msgid ""
+#| "Uses <literal>wal_consistency_checking=all</literal> while running certain "
+#| "tests under <filename>src/test/recovery</filename>. Not enabled by default "
+#| "because it is resource intensive."
+msgid ""
+"Uses <literal>wal_consistency_checking=all</literal> while running certain "
+"tests under <filename>src/test/recovery</filename>. Not enabled by default "
+"because it is resource-intensive."
+msgstr ""
+"Utilise <literal>wal_consistency_checking=all</literal> lors de l'exécution "
+"de certains tests sous <filename>src/test/recovery</filename>. Non activé par"
+" défaut car elle est coûteuse en ressources."
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: regress.sgml:390
+#, fuzzy
+#| msgid ""
+#| "Runs the test suite under "
+#| "<filename>src/test/modules/xid_wraparound</filename>. Not enabled by default "
+#| "because it is resource intensive."
+msgid ""
+"Runs the test suite under "
+"<filename>src/test/modules/xid_wraparound</filename>. Not enabled by default "
+"because it is resource-intensive."
+msgstr ""
+"Exécute la suite de tests sous "
+"<filename>src/test/modules/xid_wraparound</filename>. Non activé par défaut "
+"car elle est coûteuse en ressources."
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 137 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. chapter/title
+#: regress.sgml:4
+msgid "Regression Tests"
+msgstr "Tests de régression"
+
+#. chapter/indexterm/primary
+#: regress.sgml:7
+msgid "regression tests"
+msgstr "tests de régression"
+
+#. chapter/indexterm/primary
+#: regress.sgml:11
+msgid "test"
+msgstr "test"
+
+#. chapter/para
+#: regress.sgml:15
+msgid ""
+"The regression tests are a comprehensive set of tests for the SQL "
+"implementation in <productname>PostgreSQL</productname>. They test standard "
+"SQL operations as well as the extended capabilities of "
+"<productname>PostgreSQL</productname>."
+msgstr ""
+"Les tests de régression composent un ensemble exhaustif de tests pour "
+"l'implémentation SQL dans <productname>PostgreSQL</productname>. Ils testent "
+"les opérations SQL standards ainsi que les fonctionnalités étendues de "
+"<productname>PostgreSQL</productname>."
+
+#. chapter/sect1/title
+#: regress.sgml:22
+msgid "Running the Tests"
+msgstr "Lancer les tests"
+
+#. chapter/sect1/para
+#: regress.sgml:25
+msgid ""
+"The regression tests can be run against an already installed and running "
+"server, or using a temporary installation within the build tree. Furthermore,"
+" there is a <quote>parallel</quote> and a <quote>sequential</quote> mode for "
+"running the tests. The sequential method runs each test script alone, while "
+"the parallel method starts up multiple server processes to run groups of "
+"tests in parallel. Parallel testing adds confidence that interprocess "
+"communication and locking are working correctly. Some tests may run "
+"sequentially even in the <quote>parallel</quote> mode in case this is "
+"required by the test."
+msgstr ""
+"Les tests de régression peuvent être lancés sur un serveur déjà installé et "
+"fonctionnel ou en utilisant une installation temporaire à l'intérieur du "
+"répertoire de construction. De plus, ils peuvent être lancés en mode "
+"<quote>parallèle</quote> ou en mode <quote>séquentiel</quote>. Le mode "
+"séquentiel lance les scripts de test en série, alors que le mode parallèle "
+"lance plusieurs processus serveur pour paralléliser l'exécution des groupes "
+"de tests. Les tests parallèles permettent de s'assurer du bon fonctionnement "
+"des communications interprocessus et du verrouillage. Certains tests peuvent "
+"être exécutés séquentiellement même dans le mode <quote>parallel</quote> dans"
+" le cas où c'est nécessaire pour le test."
+
+#. chapter/sect1/sect2/title
+#: regress.sgml:38
+msgid "Running the Tests Against a Temporary Installation"
+msgstr "Exécuter les tests sur une installation temporaire"
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:41
+msgid ""
+"To run the parallel regression tests after building but before installation, "
+"type:"
+msgstr ""
+"Pour lancer les tests de régression en parallèle après la construction, mais "
+"avant l'installation, il suffit de saisir"
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:46
+msgid ""
+"in the top-level directory. (Or you can change to "
+"<filename>src/test/regress</filename> and run the command there.) Tests which"
+" are run in parallel are prefixed with <quote>+</quote>, and tests which run "
+"sequentially are prefixed with <quote>-</quote>. At the end you should see "
+"something like:"
+msgstr ""
+"dans le répertoire de premier niveau (on peut aussi se placer dans le "
+"répertoire <filename>src/test/regress</filename> et y lancer la commande). "
+"Les tests exécutés en parallèle sont préfixés avec <quote>+</quote>, et les "
+"tests exécutés séquentiellement sont préfixés avec <quote>-</quote>. Au "
+"final, la sortie devrait ressembler à quelque chose comme"
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:56
+msgid ""
+"or otherwise a note about which tests failed. See <xref linkend=\"regress-"
+"evaluation\"/> below before assuming that a <quote>failure</quote> represents"
+" a serious problem."
+msgstr ""
+"ou une note indiquant l'échec des tests. Voir la <xref linkend=\"regress-"
+"evaluation\"/> avant de supposer qu'un <quote>échec</quote> représente un "
+"problème sérieux."
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:62
+msgid ""
+"Because this test method runs a temporary server, it will not work if you did"
+" the build as the root user, since the server will not start as root. "
+"Recommended procedure is not to do the build as root, or else to perform "
+"testing after completing the installation."
+msgstr ""
+"Comme cette méthode de tests exécute un serveur temporaire, cela ne "
+"fonctionnera pas si vous avez construit le serveur en tant que root, étant "
+"donné que le serveur ne démarre pas en tant que root. La procédure "
+"recommandée est de ne pas construire en tant que root ou de réaliser les "
+"tests après avoir terminé l'installation."
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:69
+msgid ""
+"If you have configured <productname>PostgreSQL</productname> to install into "
+"a location where an older <productname>PostgreSQL</productname> installation "
+"already exists, and you perform <literal>make check</literal> before "
+"installing the new version, you might find that the tests fail because the "
+"new programs try to use the already-installed shared libraries. (Typical "
+"symptoms are complaints about undefined symbols.) If you wish to run the "
+"tests before overwriting the old installation, you'll need to build with "
+"<literal>configure --disable-rpath</literal>. It is not recommended that you "
+"use this option for the final installation, however."
+msgstr ""
+"Si vous avez configuré <productname>PostgreSQL</productname> pour qu'il "
+"s'installe dans un emplacement où existe déjà une ancienne installation de "
+"<productname>PostgreSQL</productname> et que vous lancez <literal>make "
+"check</literal> avant d'installer la nouvelle version, vous pourriez trouver "
+"que les tests échouent parce que les nouveaux programmes essaient d'utiliser "
+"les bibliothèques partagées déjà installées (les symptômes typiques sont des "
+"plaintes concernant des symboles non définis). Si vous souhaitez lancer les "
+"tests avant d'écraser l'ancienne installation, vous devrez construire avec "
+"<literal>configure --disable-rpath</literal>. Néanmoins, il n'est pas "
+"recommandé d'utiliser cette option pour l'installation finale."
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:82
+msgid ""
+"The parallel regression test starts quite a few processes under your user ID."
+" Presently, the maximum concurrency is twenty parallel test scripts, which "
+"means forty processes: there's a server process and a "
+"<application>psql</application> process for each test script. So if your "
+"system enforces a per-user limit on the number of processes, make sure this "
+"limit is at least fifty or so, else you might get random-seeming failures in "
+"the parallel test. If you are not in a position to raise the limit, you can "
+"cut down the degree of parallelism by setting the "
+"<literal>MAX_CONNECTIONS</literal> parameter. For example:"
+msgstr ""
+"Les tests de régression en parallèle lancent quelques processus avec votre "
+"utilisateur. Actuellement, le nombre maximum est de vingt scripts de tests en"
+" parallèle, ce qui signifie 40 processus&nbsp;: il existe un processus "
+"serveur, un <application>psql</application> et habituellement un processus "
+"parent pour le <application>psql</application> de chaque script de tests. Si "
+"votre système force une limite par utilisateur sur le nombre de processus, "
+"assurez-vous que cette limite est d'au moins 50, sinon vous pourriez obtenir "
+"des échecs hasardeux dans les tests en parallèle. Si vous ne pouvez pas "
+"augmenter cette limite, vous pouvez diminuer le degré de parallélisme en "
+"initialisant le paramètre <literal>MAX_CONNECTIONS</literal>. Par exemple,"
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:94
+msgid "runs no more than ten tests concurrently."
+msgstr "ne lance pas plus de dix tests en même temps."
+
+#. chapter/sect1/sect2/title
+#: regress.sgml:99
+msgid "Running the Tests Against an Existing Installation"
+msgstr "Exécuter les tests sur une installation existante"
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:102
+msgid ""
+"To run the tests after installation (see <xref linkend=\"installation\"/>), "
+"initialize a data directory and start the server as explained in <xref "
+"linkend=\"runtime\"/>, then type:"
+msgstr ""
+"Pour lancer les tests après l'installation<phrase> (voir le <xref "
+"linkend=\"installation\"/>)</phrase>, initialisez un répertoire de données et"
+" lancez le serveur<phrase> comme expliqué dans le <xref "
+"linkend=\"runtime\"/></phrase>, puis lancez"
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:108
+msgid "or for a parallel test:"
+msgstr "ou pour un test parallèle"
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:112
+msgid ""
+"The tests will expect to contact the server at the local host and the default"
+" port number, unless directed otherwise by <envar>PGHOST</envar> and "
+"<envar>PGPORT</envar> environment variables. The tests will be run in a "
+"database named <literal>regression</literal>; any existing database by this "
+"name will be dropped."
+msgstr ""
+"Les tests s'attendront à contacter le serveur sur l'hôte local et avec le "
+"numéro de port par défaut, sauf en cas d'indication contraire avec les "
+"variables d'environnement <envar>PGHOST</envar> et <envar>PGPORT</envar>. Les"
+" tests seront exécutés dans une base de données nommée "
+"<literal>regression</literal>&nbsp;; toute base de données existante de même "
+"nom sera supprimée."
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:120
+msgid ""
+"The tests will also transiently create some cluster-wide objects, such as "
+"roles, tablespaces, and subscriptions. These objects will have names "
+"beginning with <literal>regress_</literal>. Beware of using "
+"<literal>installcheck</literal> mode with an installation that has any actual"
+" global objects named that way."
+msgstr ""
+"Les tests créent aussi de façon temporaire des objets globaux, comme les "
+"rôles, les tablespaces et les abonnements. Ces objets auront des noms "
+"commençant avec <literal>regress_</literal>. Attention à l'utilisation du "
+"mode <literal>installcheck</literal> dans une installation qui a de vrais "
+"objets globaux nommés de cette manière."
+
+#. chapter/sect1/sect2/title
+#: regress.sgml:141
+msgid "Additional Test Suites"
+msgstr "Suites supplémentaires de tests"
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:144
+msgid ""
+"The <literal>make check</literal> and <literal>make installcheck</literal> "
+"commands run only the <quote>core</quote> regression tests, which test built-"
+"in functionality of the <productname>PostgreSQL</productname> server. The "
+"source distribution contains many additional test suites, most of them having"
+" to do with add-on functionality such as optional procedural languages."
+msgstr ""
+"Les commandes <literal>make check</literal> et <literal>make "
+"installcheck</literal> exécutent seulement les tests de régression internes "
+"qui testent des fonctionnalités internes du serveur "
+"<productname>PostgreSQL</productname>. Les sources contiennent aussi des "
+"suites supplémentaires de tests, la plupart ayant à voir avec des "
+"fonctionnalités supplémentaires comme les langages optionnels de procédures."
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:152
+msgid ""
+"To run all test suites applicable to the modules that have been selected to "
+"be built, including the core tests, type one of these commands at the top of "
+"the build tree:"
+msgstr ""
+"Pour exécuter toutes les suites de tests applicables aux modules qui ont été "
+"sélectionnés à la construction, en incluant les tests internes, tapez une des"
+" commandes suivantes dans le répertoire principal de construction&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:159
+msgid ""
+"These commands run the tests using temporary servers or an already-installed "
+"server, respectively, just as previously explained for <literal>make "
+"check</literal> and <literal>make installcheck</literal>. Other "
+"considerations are the same as previously explained for each method. Note "
+"that <literal>make check-world</literal> builds a separate instance "
+"(temporary data directory) for each tested module, so it requires more time "
+"and disk space than <literal>make installcheck-world</literal>."
+msgstr ""
+"Ces commandes exécutent les tests en utilisant, respectivement, un serveur "
+"temporaire ou un serveur déjà installé, comme expliqué précédemment pour "
+"<literal>make check</literal> et <literal>make installcheck</literal>. Les "
+"autres considérations sont identiques à celles expliquées précédemment pour "
+"chaque méthode. Notez que <literal>make check-world</literal> construit une "
+"instance séparée (répertoire de données temporaire) pour chaque module testé,"
+" donc cela réclame plus de temps et d'espace disque que <literal>make "
+"installcheck-world</literal>."
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:169
+msgid ""
+"On a modern machine with multiple CPU cores and no tight operating-system "
+"limits, you can make things go substantially faster with parallelism. The "
+"recipe that most PostgreSQL developers actually use for running all tests is "
+"something like"
+msgstr ""
+"Sur une machine moderne avec plusieurs CPU et sans limites au niveau du "
+"système d'exploitation, il est possible d'aller bien plus vite avec le "
+"parallélisme. La solution utilisée par de nombreux développeurs de PostgreSQL"
+" revient en fait à exécuter tous les tests ainsi&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:176
+msgid ""
+"with a <option>-j</option> limit near to or a bit more than the number of "
+"available cores. Discarding <systemitem>stdout</systemitem> eliminates "
+"chatter that's not interesting when you just want to verify success. (In case"
+" of failure, the <systemitem>stderr</systemitem> messages are usually enough "
+"to determine where to look closer.)"
+msgstr ""
+"avec une limite au niveau de la valeur de l'option <option>-j</option> proche"
+" du nombre de CPU disponibles. Supprimer <systemitem>stdout</systemitem> "
+"élimine une sortie verbeuse qui n'est pas particulièrement intéressante quand"
+" on veut simplement vérifier le succès de l'opération. (En cas d'échec, les "
+"messages sur <systemitem>stderr</systemitem> sont généralement suffisant pour"
+" déterminer ce qu'il faut vérifier avec précision.)"
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:184
+msgid ""
+"Alternatively, you can run individual test suites by typing <literal>make "
+"check</literal> or <literal>make installcheck</literal> in the appropriate "
+"subdirectory of the build tree. Keep in mind that <literal>make "
+"installcheck</literal> assumes you've installed the relevant module(s), not "
+"only the core server."
+msgstr ""
+"Autrement, vous pouvez exécuter les suites individuelles de tests en tapant "
+"<literal>make check</literal> ou <literal>make installcheck</literal> dans le"
+" sous-répertoire approprié du répertoire de construction. Gardez en tête que "
+"<literal>make installcheck</literal> suppose que vous avez installé les "
+"modules adéquats, pas seulement le serveur de base."
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:192
+msgid "The additional tests that can be invoked this way include:"
+msgstr ""
+"Les tests supplémentaires pouvant être demandés de cette façon "
+"incluent&nbsp;:"
+
+#. chapter/sect1/sect2/itemizedlist/listitem/para
+#: regress.sgml:198
+msgid ""
+"Regression tests for optional procedural languages. These are located under "
+"<filename>src/pl</filename>."
+msgstr ""
+"Les tests de régression pour les langages optionnels de procédures stockées. "
+"Ils sont situés dans <filename>src/pl</filename>."
+
+#. chapter/sect1/sect2/itemizedlist/listitem/para
+#: regress.sgml:204
+msgid ""
+"Regression tests for <filename>contrib</filename> modules, located under "
+"<filename>contrib</filename>. Not all <filename>contrib</filename> modules "
+"have tests."
+msgstr ""
+"Les tests de régression pour les modules <filename>contrib</filename>, situés"
+" dans <filename>contrib</filename>. Tous les modules "
+"<filename>contrib</filename> n'ont pas forcément des suites de tests."
+
+#. chapter/sect1/sect2/itemizedlist/listitem/para
+#: regress.sgml:211
+msgid ""
+"Regression tests for the interface libraries, located in "
+"<filename>src/interfaces/libpq/test</filename> and "
+"<filename>src/interfaces/ecpg/test</filename>."
+msgstr ""
+"Les tests de régression pour les bibliothèques d'interface, situés dans "
+"<filename>src/interfaces/libpq/test</filename> et "
+"<filename>src/interfaces/ecpg/test</filename>."
+
+#. chapter/sect1/sect2/itemizedlist/listitem/para
+#: regress.sgml:218
+msgid ""
+"Tests for core-supported authentication methods, located in "
+"<filename>src/test/authentication</filename>. (See below for additional "
+"authentication-related tests.)"
+msgstr ""
+"Les tests pour les méthodes d'authentification supportés nativement, situés "
+"dans <filename>src/test/authentication</filename>. (Voir ci-dessous pour des "
+"tests supplémentaires relatifs à l'authentification.)"
+
+#. chapter/sect1/sect2/itemizedlist/listitem/para
+#: regress.sgml:225
+msgid ""
+"Tests stressing behavior of concurrent sessions, located in "
+"<filename>src/test/isolation</filename>."
+msgstr ""
+"Les tests simulant le comportement de sessions concurrentes, situés dans "
+"<filename>src/test/isolation</filename>."
+
+#. chapter/sect1/sect2/itemizedlist/listitem/para
+#: regress.sgml:231
+msgid ""
+"Tests for crash recovery and physical replication, located in "
+"<filename>src/test/recovery</filename>."
+msgstr ""
+"Les tests de la restauration après crash et de la réplication physique, "
+"situés dans <filename>src/test/recovery</filename>."
+
+#. chapter/sect1/sect2/itemizedlist/listitem/para
+#: regress.sgml:237
+msgid ""
+"Tests for logical replication, located in "
+"<filename>src/test/subscription</filename>."
+msgstr ""
+"Les tests pour la réplication logique, situés dans "
+"<filename>src/test/subscription</filename>."
+
+#. chapter/sect1/sect2/itemizedlist/listitem/para
+#: regress.sgml:243
+msgid "Tests of client programs, located under <filename>src/bin</filename>."
+msgstr ""
+"Les tests des programmes clients, situés dans <filename>src/bin</filename>."
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:249
+msgid ""
+"When using <literal>installcheck</literal> mode, these tests will create and "
+"destroy test databases whose names include <literal>regression</literal>, for"
+" example <literal>pl_regression</literal> or "
+"<literal>contrib_regression</literal>. Beware of using "
+"<literal>installcheck</literal> mode with an installation that has any non-"
+"test databases named that way."
+msgstr ""
+"Lors de l'utilisation du mode <literal>installcheck</literal>, ces tests "
+"créeront et supprimeront des bases de données de test dont les noms "
+"contiennent <literal>regression</literal>, par exemple "
+"<literal>pl_regression</literal> ou <literal>contrib_regression</literal>. Il"
+" faut faire bien attention à ne pas utiliser le mode "
+"<literal>installcheck</literal> avec une installation qui contient des bases "
+"de données importantes nommées de cette façon."
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:259
+msgid ""
+"Some of these auxiliary test suites use the TAP infrastructure explained in "
+"<xref linkend=\"regress-tap\"/>. The TAP-based tests are run only when "
+"PostgreSQL was configured with the option <option>--enable-tap-"
+"tests</option>. This is recommended for development, but can be omitted if "
+"there is no suitable Perl installation."
+msgstr ""
+"Certaines des suites de tests supplémentaires utilisent l'infrastructure TAP "
+"expliquée dans <xref linkend=\"regress-tap\"/>. Les tests TAP sont seulement "
+"exécutés si PostgreSQL a été configuré avec l'option <option>--enable-tap-"
+"tests</option>. Cela est recommandé pour le développement, mais peut être "
+"omis s'il n'y a pas d'installation Perl appropriée."
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:276
+msgid "The following values are currently supported:"
+msgstr "Les valeurs suivantes sont actuellement prises en charge&nbsp;:"
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/term
+#: regress.sgml:279
+msgid "<literal>kerberos</literal>"
+msgstr "<literal>kerberos</literal>"
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: regress.sgml:282
+msgid ""
+"Runs the test suite under <filename>src/test/kerberos</filename>. This "
+"requires an MIT Kerberos installation and opens TCP/IP listen sockets."
+msgstr ""
+"Exécute la suite de tests présent dans "
+"<filename>src/test/kerberos</filename>. Cela nécessite une installation de "
+"MIT Kerberos et ouvre les sockets d'écoute TCP/IP."
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/term
+#: regress.sgml:289
+msgid "<literal>ldap</literal>"
+msgstr "<literal>ldap</literal>"
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: regress.sgml:292
+msgid ""
+"Runs the test suite under <filename>src/test/ldap</filename>. This requires "
+"an <productname>OpenLDAP</productname> installation and opens TCP/IP listen "
+"sockets."
+msgstr ""
+"Exécute la suite de tests présent dans <filename>src/test/ldap</filename>. "
+"Cela nécessite une installation de <productname>OpenLDAP</productname> et "
+"ouvre les sockets d'écoute TCP/IP."
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/term
+#: regress.sgml:300
+msgid "<literal>libpq_encryption</literal>"
+msgstr "<literal>libpq_encryption</literal>"
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: regress.sgml:303
+msgid ""
+"Runs the test "
+"<filename>src/interfaces/libpq/t/005_negotiate_encryption.pl</filename>. This"
+" opens TCP/IP listen sockets. If <varname>PG_TEST_EXTRA</varname> also "
+"includes <literal>kerberos</literal>, additional tests that require an MIT "
+"Kerberos installation are enabled."
+msgstr ""
+"Exécute le test "
+"<filename>src/interfaces/libpq/t/005_negotiate_encryption.pl</filename>. Ceci"
+" ouvre des sockets TCP/IP en écoute. Si <varname>PG_TEST_EXTRA</varname> "
+"inclut aussi <literal>kerberos</literal>, des tests supplémentaires "
+"nécessitant une installation MIT Kerberos sont activés."
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/term
+#: regress.sgml:312
+msgid "<literal>load_balance</literal>"
+msgstr "<literal>load_balance</literal>"
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: regress.sgml:315
+msgid ""
+"Runs the test "
+"<filename>src/interfaces/libpq/t/004_load_balance_dns.pl</filename>. This "
+"requires editing the system <filename>hosts</filename> file and opens TCP/IP "
+"listen sockets."
+msgstr ""
+"Exécute le test "
+"<filename>src/interfaces/libpq/t/004_load_balance_dns.pl</filename>. Ceci "
+"requiert l'édition du fichier système <filename>hosts</filename> et ouvre les"
+" sockets TCP/IP en écoute."
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/term
+#: regress.sgml:323
+msgid "<literal>oauth</literal>"
+msgstr "<literal>oauth</literal>"
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: regress.sgml:326
+msgid ""
+"Runs the test suite under "
+"<filename>src/test/modules/oauth_validator</filename>. This opens TCP/IP "
+"listen sockets for a test server running HTTPS."
+msgstr ""
+"Exécute la suite de tests sous "
+"<filename>src/test/modules/oauth_validator</filename>. Ceci ouvre les sockets"
+" TCP/IP en écoute pour un serveur de tests exécutant HTTPS."
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/term
+#: regress.sgml:333
+msgid "<literal>regress_dump_restore</literal>"
+msgstr "<literal>regress_dump_restore</literal>"
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/term
+#: regress.sgml:356
+msgid "<literal>sepgsql</literal>"
+msgstr "<literal>sepgsql</literal>"
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: regress.sgml:359
+msgid ""
+"Runs the test suite under <filename>contrib/sepgsql</filename>. This requires"
+" an SELinux environment that is set up in a specific way; see <xref "
+"linkend=\"sepgsql-regression\"/>."
+msgstr ""
+"Exécute la suite de tests sous <filename>contrib/sepgsql</filename>. Ceci "
+"requiert un environnement SELinux qui est configuré d'une façon "
+"spécifique&nbsp;; voir <xref linkend=\"sepgsql-regression\"/>."
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/term
+#: regress.sgml:367
+msgid "<literal>ssl</literal>"
+msgstr "<literal>ssl</literal>"
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: regress.sgml:370
+msgid ""
+"Runs the test suite under <filename>src/test/ssl</filename>. This opens "
+"TCP/IP listen sockets."
+msgstr ""
+"Exécute la suite de tests sous <filename>src/test/ssl</filename>. Ceci ouvre "
+"des sockets TCP/IP en écoute."
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/term
+#: regress.sgml:376
+msgid "<literal>wal_consistency_checking</literal>"
+msgstr "<literal>wal_consistency_checking</literal>"
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/term
+#: regress.sgml:387
+msgid "<literal>xid_wraparound</literal>"
+msgstr "<literal>xid_wraparound</literal>"
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:397
+msgid ""
+"Tests for features that are not supported by the current build configuration "
+"are not run even if they are mentioned in <varname>PG_TEST_EXTRA</varname>."
+msgstr ""
+"Les tests pour les fonctionnalités qui ne sont pas prises en charge par la "
+"configuration de construction actuelle ne sont pas exécutés même si elles "
+"sont mentionnées dans <varname>PG_TEST_EXTRA</varname>."
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:403
+msgid ""
+"In addition, there are tests in <filename>src/test/modules</filename> which "
+"will be run by <literal>make check-world</literal> but not by <literal>make "
+"installcheck-world</literal>. This is because they install non-production "
+"extensions or have other side-effects that are considered undesirable for a "
+"production installation. You can use <literal>make install</literal> and "
+"<literal>make installcheck</literal> in one of those subdirectories if you "
+"wish, but it's not recommended to do so with a non-test server."
+msgstr ""
+"De plus, il existe des tests dans <filename>src/test/modules</filename> qui "
+"seront exécutés par <literal>make check-world</literal> mais pas par "
+"<literal>make installcheck-world</literal>. Ceci est dû au fait qu'ils "
+"installent des extensions qui ne sont pas de production ou qui ont des effets"
+" de bord considérés non désirables pour une installation en production. Vous "
+"pouvez utiliser <literal>make install</literal> et <literal>make "
+"installcheck</literal> dans un de ces sous-répertoires si vous le souhaitez "
+"mais il n'est pas recommandé de la faire sur un serveur autre qu'un serveur "
+"de tests."
+
+#. chapter/sect1/sect2/title
+#: regress.sgml:415
+msgid "Locale and Encoding"
+msgstr "Locale et encodage"
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:418
+msgid ""
+"By default, tests using a temporary installation use the locale defined in "
+"the current environment and the corresponding database encoding as determined"
+" by <command>initdb</command>. It can be useful to test different locales by "
+"setting the appropriate environment variables, for example:"
+msgstr ""
+"Par défaut, les tests sur une installation temporaire utilisent la locale "
+"définie dans l'environnement et l'encodage de la base de données "
+"correspondante est déterminé par <command>initdb</command>. Il peut être "
+"utile de tester différentes locales en configurant les variables "
+"d'environnement appropriées. Par exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:427
+msgid ""
+"For implementation reasons, setting <envar>LC_ALL</envar> does not work for "
+"this purpose; all the other locale-related environment variables do work."
+msgstr ""
+"Pour des raisons d'implémentation, configurer <envar>LC_ALL</envar> ne "
+"fonctionne pas dans ce cas. Toutes les autres variables d'environnement liées"
+" à la locale fonctionnent."
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:433
+msgid ""
+"When testing against an existing installation, the locale is determined by "
+"the existing database cluster and cannot be set separately for the test run."
+msgstr ""
+"Lors d'un test sur une installation existante, la locale est déterminée par "
+"l'instance existante et ne peut pas être configurée séparément pour un test."
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:439
+msgid ""
+"You can also choose the database encoding explicitly by setting the variable "
+"<envar>ENCODING</envar>, for example:"
+msgstr ""
+"Vous pouvez aussi choisir l'encodage de la base explicitement en configurant "
+"la variable <envar>ENCODING</envar>. Par exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:444
+msgid ""
+"Setting the database encoding this way typically only makes sense if the "
+"locale is C; otherwise the encoding is chosen automatically from the locale, "
+"and specifying an encoding that does not match the locale will result in an "
+"error."
+msgstr ""
+"Configurer l'encodage de la base de cette façon n'a un sens que si la locale "
+"est C. Dans les autres cas, l'encodage est choisi automatiquement à partir de"
+" la locale. Spécifier un encodage qui ne correspond pas à la locale donnera "
+"une erreur."
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:451
+msgid ""
+"The database encoding can be set for tests against either a temporary or an "
+"existing installation, though in the latter case it must be compatible with "
+"the installation's locale."
+msgstr ""
+"L'encodage de la base de données peut être configuré pour des tests sur une "
+"installation temporaire ou existante, bien que, dans ce dernier cas, il doit "
+"être compatible avec la locale d'installation."
+
+#. chapter/sect1/sect2/title
+#: regress.sgml:522
+msgid "Custom Server Settings"
+msgstr "Paramétrages personnalisés du serveur"
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:525
+msgid ""
+"There are several ways to use custom server settings when running a test "
+"suite. This can be useful to enable additional logging, adjust resource "
+"limits, or enable extra run-time checks such as <xref linkend=\"guc-debug-"
+"discard-caches\"/>. But note that not all tests can be expected to pass "
+"cleanly with arbitrary settings."
+msgstr ""
+"Il existe différentes façons d'utiliser les paramètres personnalisés du "
+"serveur lors de l'exécution d'une suite de tests. Cela peut être utile pour "
+"activer des traces supplémentaires, ajuster les limites de consommation des "
+"ressources, ou activer des vérifications supplémentaires telles que <xref "
+"linkend=\"guc-debug-discard-caches\"/>. Cependant, notez qu'il ne faut pas "
+"s'attendre à ce que tous les tests réussissent avec un paramétrage "
+"arbitraire."
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:533
+msgid ""
+"Extra options can be passed to the various <command>initdb</command> commands"
+" that are run internally during test setup using the environment variable "
+"<envar>PG_TEST_INITDB_EXTRA_OPTS</envar>. For example, to run a test with "
+"checksums enabled and a custom WAL segment size and "
+"<varname>work_mem</varname> setting, use:"
+msgstr ""
+"Des options supplémentaires peuvent être passées aux différentes commandes "
+"<command>initdb</command> qui sont exécutées lors de la configuration du test"
+" en utilisant la variable d'environnement "
+"<envar>PG_TEST_INITDB_EXTRA_OPTS</envar>. Par exemple, pour lancer un test "
+"avec les sommes de contrôle activées et configuration spécifique de la taille"
+" d'un segment WAL et de <varname>work_mem</varname>, utilisez&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:544
+msgid ""
+"Run-time server settings can be added to the "
+"<filename>postgresql.conf</filename> using the environment variable "
+"<envar>PG_TEST_SERVER_POSTGRES_OPTS</envar>. The settings are given as "
+"whitespace-separated <literal>name=value</literal> pairs. For example:"
+msgstr ""
+"Pour la suite de tests de régression du cœur et pour d'autres tests conduits "
+"par <command>pg_regress</command>, des paramètres d'exécution peuvent aussi "
+"être configurés dans la variable d'environnement <varname>PGOPTIONS</varname>"
+" (pour les paramètres qui le permettent), par exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:554
+msgid ""
+"For the core regression test suite and other tests driven by "
+"<command>pg_regress</command>, custom run-time server settings can also be "
+"set in the <varname>PGOPTIONS</varname> environment variable (for settings "
+"that allow this), for example:"
+msgstr ""
+"(Ceci utilise la fonctionnalité fournie par libpq&nbsp;; voir <xref "
+"linkend=\"libpq-connect-options\"/> pour plus de détails.)"
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:561
+msgid ""
+"(This makes use of functionality provided by libpq; see <xref "
+"linkend=\"libpq-connect-options\"/> for details.)"
+msgstr ""
+"Lors de l'exécution sur une installation temporaire, un paramétrage "
+"personnalisé peut aussi être configuré en fournissant un fichier "
+"<filename>postgresql.conf</filename> déjà configuré&nbsp;:"
+
+#. chapter/sect1/sect2/title
+#: regress.sgml:578
+msgid "Extra Tests"
+msgstr "Tests supplémentaires"
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:581
+msgid ""
+"The core regression test suite contains a few test files that are not run by "
+"default, because they might be platform-dependent or take a very long time to"
+" run. You can run these or other extra test files by setting the variable "
+"<envar>EXTRA_TESTS</envar>. For example, to run the "
+"<literal>numeric_big</literal> test:"
+msgstr ""
+"La suite interne de tests de régression contient quelques fichiers de tests "
+"qui ne sont pas exécutés par défaut, car ils pourraient dépendre de la "
+"plateforme ou prendre trop de temps pour s'exécuter. Vous pouvez les exécuter"
+" ou en exécuter d'autres en configurant la variable "
+"<envar>EXTRA_TESTS</envar>. Par exemple, pour exécuter le test "
+"<literal>numeric_big</literal>&nbsp;:"
+
+#. chapter/sect1/title
+#: regress.sgml:594
+msgid "Test Evaluation"
+msgstr "Évaluation des tests"
+
+#. chapter/sect1/para
+#: regress.sgml:597
+msgid ""
+"Some properly installed and fully functional "
+"<productname>PostgreSQL</productname> installations can <quote>fail</quote> "
+"some of these regression tests due to platform-specific artifacts such as "
+"varying floating-point representation and message wording. The tests are "
+"currently evaluated using a simple <command>diff</command> comparison against"
+" the outputs generated on a reference system, so the results are sensitive to"
+" small system differences. When a test is reported as <quote>failed</quote>, "
+"always examine the differences between expected and actual results; you might"
+" find that the differences are not significant. Nonetheless, we still strive "
+"to maintain accurate reference files across all supported platforms, so it "
+"can be expected that all tests pass."
+msgstr ""
+"Quelques installations de <productname>PostgreSQL</productname> proprement "
+"installées et totalement fonctionnelles peuvent <quote>échouer</quote> sur "
+"certains des tests de régression à cause de certains points spécifiques à la "
+"plateforme comme une représentation de nombres à virgules flottantes ou "
+"<quote>message wording</quote>. Les tests sont actuellement évalués en "
+"utilisant une simple comparaison <command>diff</command> avec les sorties "
+"générées sur un système de référence, donc les résultats sont sensibles aux "
+"petites différences système. Quand un test est rapporté comme "
+"<quote>échoué</quote>, toujours examiner les différences entre les résultats "
+"attendus et ceux obtenus&nbsp;; vous pourriez très bien trouver que les "
+"différences ne sont pas significatives. Néanmoins, nous nous battons toujours"
+" pour maintenir des fichiers de références précis et à jour pour toutes les "
+"plateformes supportées de façon à ce que tous les tests puissent réussir."
+
+#. chapter/sect1/para
+#: regress.sgml:613
+msgid ""
+"The actual outputs of the regression tests are in files in the "
+"<filename>src/test/regress/results</filename> directory. The test script uses"
+" <command>diff</command> to compare each output file against the reference "
+"outputs stored in the <filename>src/test/regress/expected</filename> "
+"directory. Any differences are saved for your inspection in "
+"<filename>src/test/regress/regression.diffs</filename>. (When running a test "
+"suite other than the core tests, these files of course appear in the relevant"
+" subdirectory, not <filename>src/test/regress</filename>.)"
+msgstr ""
+"Les sorties actuelles des tests de régression sont dans les fichiers du "
+"répertoire <filename>src/test/regress/results</filename>. Le script de test "
+"utilise <command>diff</command> pour comparer chaque fichier de sortie avec "
+"les sorties de référence stockées dans le répertoire "
+"<filename>src/test/regress/expected</filename>. Toutes les différences sont "
+"conservées pour que vous puissiez les regarder dans "
+"<filename>src/test/regress/regression.diffs</filename>. (Lors de l'exécution "
+"d'une suite de tests en dehors des tests internes, ces fichiers doivent "
+"apparaître dans le sous-répertoire adéquat, mais pas "
+"<filename>src/test/regress</filename>.)"
+
+#. chapter/sect1/para
+#: regress.sgml:626
+msgid ""
+"If you don't like the <command>diff</command> options that are used by "
+"default, set the environment variable <envar>PG_REGRESS_DIFF_OPTS</envar>, "
+"for instance <literal>PG_REGRESS_DIFF_OPTS='-c'</literal>. (Or you can run "
+"<command>diff</command> yourself, if you prefer.)"
+msgstr ""
+"Si vous n'aimez pas les options utilisées par défaut pour la commande "
+"<command>diff</command>, configurez la variable d'environnement "
+"<envar>PG_REGRESS_DIFF_OPTS</envar>. Par exemple "
+"<literal>PG_REGRESS_DIFF_OPTS='-c'</literal> (ou vous pouvez lancer "
+"<command>diff</command> vous-même, si vous préférez)."
+
+#. chapter/sect1/para
+#: regress.sgml:634
+msgid ""
+"If for some reason a particular platform generates a <quote>failure</quote> "
+"for a given test, but inspection of the output convinces you that the result "
+"is valid, you can add a new comparison file to silence the failure report in "
+"future test runs. See <xref linkend=\"regress-variant\"/> for details."
+msgstr ""
+"Si, pour certaines raisons, une plateforme particulière génère un "
+"<quote>échec</quote> pour un test donné mais qu'une revue de la sortie vous "
+"convaint que le résultat est valide, vous pouvez ajouter un nouveau fichier "
+"de comparaison pour annuler le rapport d'échec pour les prochains lancements "
+"du test. Voir la <xref linkend=\"regress-variant\"/> pour les détails."
+
+#. chapter/sect1/sect2/title
+#: regress.sgml:642
+msgid "Error Message Differences"
+msgstr "Différences dans les messages d'erreurs"
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:645
+msgid ""
+"Some of the regression tests involve intentional invalid input values. Error "
+"messages can come from either the <productname>PostgreSQL</productname> code "
+"or from the host platform system routines. In the latter case, the messages "
+"can vary between platforms, but should reflect similar information. These "
+"differences in messages will result in a <quote>failed</quote> regression "
+"test that can be validated by inspection."
+msgstr ""
+"Certains des tests de régression impliquent des valeurs en entrée "
+"intentionnellement invalides. Les messages d'erreur peuvent provenir soit du "
+"code de <productname>PostgreSQL</productname> soit des routines système de la"
+" plateforme hôte. Dans ce dernier cas, les messages pourraient varier entre "
+"plateformes mais devraient toujours refléter des informations similaires. Ces"
+" différences dans les messages résulteront en un échec du test de régression "
+"qui pourrait être validé après vérification."
+
+#. chapter/sect1/sect2/title
+#: regress.sgml:657
+msgid "Locale Differences"
+msgstr "Différences au niveau des locales"
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:660
+msgid ""
+"If you run the tests against a server that was initialized with a collation-"
+"order locale other than C, then there might be differences due to sort order "
+"and subsequent failures. The regression test suite is set up to handle this "
+"problem by providing alternate result files that together are known to handle"
+" a large number of locales."
+msgstr ""
+"Si vous lancez des tests sur un serveur initialisé avec une locale autre que "
+"C, alors il pourrait y avoir des différences dans les ordres de tris. La "
+"suite de tests de régression est initialisée pour gérer ce problème en "
+"fournissant des fichiers de résultats alternatifs qui gèrent ensemble un "
+"grand nombre de locales."
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:669
+msgid ""
+"To run the tests in a different locale when using the temporary-installation "
+"method, pass the appropriate locale-related environment variables on the "
+"<command>make</command> command line, for example:"
+msgstr ""
+"Pour exécuter les tests dans une locale différente lors de l'utilisation de "
+"la méthode d'installation temporaire, passez les variables d'environnement "
+"relatives à la locale sur la ligne de commande de <command>make</command>, "
+"par exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:676
+msgid ""
+"(The regression test driver unsets <envar>LC_ALL</envar>, so it does not work"
+" to choose the locale using that variable.) To use no locale, either unset "
+"all locale-related environment variables (or set them to "
+"<literal>C</literal>) or use the following special invocation:"
+msgstr ""
+"(Le pilote de tests des régressions déconfigure <envar>LC_ALL</envar>, donc "
+"choisir la locale par cette variable ne fonctionne pas.) Pour ne pas utiliser"
+" de locale, vous devez soit déconfigurer toutes les variables d'environnement"
+" relatives aux locales (ou les configurer à <literal>C</literal>) ou utiliser"
+" une option spéciale&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:684
+msgid ""
+"When running the tests against an existing installation, the locale setup is "
+"determined by the existing installation. To change it, initialize the "
+"database cluster with a different locale by passing the appropriate options "
+"to <command>initdb</command>."
+msgstr ""
+"Lors de l'exécution des tests sur une installation existante, la "
+"configuration de la locale est déterminée d'après l'installation existante. "
+"Pour la modifier, initialiser le cluster avec une locale différente en "
+"passant les options appropriées à <command>initdb</command>."
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:692
+msgid ""
+"In general, it is advisable to try to run the regression tests in the locale "
+"setup that is wanted for production use, as this will exercise the locale- "
+"and encoding-related code portions that will actually be used in production. "
+"Depending on the operating system environment, you might get failures, but "
+"then you will at least know what locale-specific behaviors to expect when "
+"running real applications."
+msgstr ""
+"En général, il est conseillé d'essayer l'exécution des tests de régression "
+"dans la configuration de locale souhaitée pour l'utilisation en production, "
+"car cela testera aussi les portions de code relatives à l'encodage et à la "
+"locale qui pourront être utilisées en production. Suivant l'environnement du "
+"système d'exploitation, vous pourrez obtenir des échecs, mais vous saurez au "
+"moins le comportement à attendre sur la locale lorsque vous utiliserez vos "
+"vraies applications."
+
+#. chapter/sect1/sect2/title
+#: regress.sgml:704
+msgid "Date and Time Differences"
+msgstr "Différences au niveau des dates/heures"
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:707
+msgid ""
+"Most of the date and time results are dependent on the time zone environment."
+" The reference files are generated for time zone "
+"<literal>America/Los_Angeles</literal>, and there will be apparent failures "
+"if the tests are not run with that time zone setting. The regression test "
+"driver sets environment variable <envar>PGTZ</envar> to "
+"<literal>America/Los_Angeles</literal>, which normally ensures proper "
+"results."
+msgstr ""
+"La plupart des résultats date/heure sont dépendants de l'environnement de "
+"zone horaire. Les fichiers de référence sont générés pour la zone horaire "
+"<literal>America/Los_Angeles</literal>, et il y aura des échecs apparents si "
+"les tests ne sont pas lancés avec ce paramétrage de fuseau horaire. Le pilote"
+" des tests de régression initialise la variable d'environnement "
+"<envar>PGTZ</envar> à <literal>America/Los_Angeles</literal> ce qui nous "
+"assure normalement de bons résultats."
+
+#. chapter/sect1/sect2/title
+#: regress.sgml:718
+msgid "Floating-Point Differences"
+msgstr "Différences sur les nombres à virgules flottantes"
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:721
+msgid ""
+"Some of the tests involve computing 64-bit floating-point numbers "
+"(<type>double precision</type>) from table columns. Differences in results "
+"involving mathematical functions of <type>double precision</type> columns "
+"have been observed. The <literal>float8</literal> and "
+"<literal>geometry</literal> tests are particularly prone to small differences"
+" across platforms, or even with different compiler optimization settings. "
+"Human eyeball comparison is needed to determine the real significance of "
+"these differences which are usually 10 places to the right of the decimal "
+"point."
+msgstr ""
+"Quelques tests impliquent des calculs sur des nombres flottants à 64 bits "
+"(<type>double precision</type>) à partir de colonnes de tables. Des "
+"différences dans les résultats appliquant des fonctions mathématiques à des "
+"colonnes <type>double precision</type> ont été observées. Les tests de "
+"<literal>float8</literal> et <literal>geometry</literal> sont "
+"particulièrement sensibles aux différences entre plateformes, voire aux "
+"différentes options d'optimisation des compilateurs. L'œil humain est "
+"nécessaire pour déterminer la véritable signification de ces différences, "
+"habituellement situées après la dixième décimale."
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:733
+msgid ""
+"Some systems display minus zero as <literal>-0</literal>, while others just "
+"show <literal>0</literal>."
+msgstr ""
+"Certains systèmes affichent moins zéro comme <literal>-0</literal> alors que "
+"d'autres affichent seulement <literal>0</literal>."
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:738
+msgid ""
+"Some systems signal errors from <function>pow()</function> and "
+"<function>exp()</function> differently from the mechanism expected by the "
+"current <productname>PostgreSQL</productname> code."
+msgstr ""
+"Certains systèmes signalent des erreurs avec <function>pow()</function> et "
+"<function>exp()</function> différemment suivant le mécanisme attendu du code "
+"de <productname>PostgreSQL</productname>."
+
+#. chapter/sect1/sect2/title
+#: regress.sgml:746
+msgid "Row Ordering Differences"
+msgstr "Différences dans l'ordre des lignes"
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:749
+msgid ""
+"You might see differences in which the same rows are output in a different "
+"order than what appears in the expected file. In most cases this is not, "
+"strictly speaking, a bug. Most of the regression test scripts are not so "
+"pedantic as to use an <literal>ORDER BY</literal> for every single "
+"<literal>SELECT</literal>, and so their result row orderings are not well-"
+"defined according to the SQL specification. In practice, since we are looking"
+" at the same queries being executed on the same data by the same software, we"
+" usually get the same result ordering on all platforms, so the lack of "
+"<literal>ORDER BY</literal> is not a problem. Some queries do exhibit cross-"
+"platform ordering differences, however. When testing against an already-"
+"installed server, ordering differences can also be caused by non-C locale "
+"settings or non-default parameter settings, such as custom values of "
+"<varname>work_mem</varname> or the planner cost parameters."
+msgstr ""
+"Vous pourriez voir des différences dans lesquelles les mêmes lignes sont "
+"affichées dans un ordre différent de celui qui apparaît dans le fichier de "
+"référence. Dans la plupart des cas, ce n'est pas à strictement parlé un "
+"bogue. La plupart des scripts de tests de régression ne sont pas assez "
+"stricts pour utiliser un <literal>ORDER BY</literal> sur chaque "
+"<literal>SELECT</literal> et, du coup, l'ordre des lignes pourrait ne pas "
+"être correctement défini suivant la spécification SQL. En pratique, comme "
+"nous sommes avec les mêmes requêtes sur les mêmes données avec le même "
+"logiciel, nous obtenons habituellement le même résultat sur toutes les "
+"plateformes et le manque d'<literal>ORDER BY</literal> n'est pas un problème."
+" Quelques requêtes affichent des différences d'ordre entre plateformes. Lors "
+"de tests avec un serveur déjà installé, les différences dans l'ordre des "
+"lignes peuvent aussi être causées par un paramètrage des locales à une valeur"
+" différente de C ou par un paramètrage personnalisé, comme des valeurs "
+"personnalisées de <varname>work_mem</varname> ou du coût du planificateur."
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:765
+msgid ""
+"Therefore, if you see an ordering difference, it's not something to worry "
+"about, unless the query does have an <literal>ORDER BY</literal> that your "
+"result is violating. However, please report it anyway, so that we can add an "
+"<literal>ORDER BY</literal> to that particular query to eliminate the bogus "
+"<quote>failure</quote> in future releases."
+msgstr ""
+"Du coup, si vous voyez une différence dans l'ordre, vous n'avez pas à vous "
+"inquiéter sauf si la requête possède un <literal>ORDER BY</literal> que votre"
+" résultat ne respecte pas. Néanmoins, rapportez tout de même ce problème que "
+"nous ajoutions un <literal>ORDER BY</literal> à cette requête pour éliminer "
+"les faux <quote>échecs</quote> dans les versions suivantes."
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:773
+msgid ""
+"You might wonder why we don't order all the regression test queries "
+"explicitly to get rid of this issue once and for all. The reason is that that"
+" would make the regression tests less useful, not more, since they'd tend to "
+"exercise query plan types that produce ordered results to the exclusion of "
+"those that don't."
+msgstr ""
+"Vous pourriez vous demander pourquoi nous n'ordonnons pas toutes les requêtes"
+" des tests de régression explicitement pour supprimer ce problème une fois "
+"pour toutes. La raison est que cela rendrait les tests de régression moins "
+"utiles car ils tendraient à exercer des types de plans de requêtes produisant"
+" des résultats ordonnés à l'exclusion de celles qui ne le font pas."
+
+#. chapter/sect1/sect2/title
+#: regress.sgml:782
+msgid "Insufficient Stack Depth"
+msgstr "Profondeur insuffisante de la pile"
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:785
+msgid ""
+"If the <literal>errors</literal> test results in a server crash at the "
+"<literal>select infinite_recurse()</literal> command, it means that the "
+"platform's limit on process stack size is smaller than the <xref "
+"linkend=\"guc-max-stack-depth\"/> parameter indicates. This can be fixed by "
+"running the server under a higher stack size limit (4MB is recommended with "
+"the default value of <varname>max_stack_depth</varname>). If you are unable "
+"to do that, an alternative is to reduce the value of "
+"<varname>max_stack_depth</varname>."
+msgstr ""
+"Si les tests d'<literal>erreurs</literal> se terminent avec un arrêt brutal "
+"du serveur pendant la commande <literal>select infinite_recurse()</literal>, "
+"cela signifie que la limite de la plateforme pour la taille de pile du "
+"processus est plus petite que le paramètre <xref linkend=\"guc-max-stack-"
+"depth\"/> ne l'indique. Ceci est corrigeable en exécutant le postmaster avec "
+"une limite pour la taille de pile plus importante (4&nbsp;Mo est recommandé "
+"avec la valeur par défaut de <varname>max_stack_depth</varname>). Si vous "
+"n'êtes pas capables de le faire, une alternative est de réduire la valeur de "
+"<varname>max_stack_depth</varname>."
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:796
+msgid ""
+"On platforms supporting <function>getrlimit()</function>, the server should "
+"automatically choose a safe value of <varname>max_stack_depth</varname>; so "
+"unless you've manually overridden this setting, a failure of this kind is a "
+"reportable bug."
+msgstr ""
+"Sur les plateformes supportant <function>getrlimit()</function>, le serveur "
+"devrait choisir automatiquement une valeur sûre pour "
+"<varname>max_stack_depth</varname>&nbsp;; donc, à moins de surcharger "
+"manuellement ce paramètre, un échec de ce type est un bug à reporter."
+
+#. chapter/sect1/sect2/title
+#: regress.sgml:804
+msgid "The <quote>random</quote> Test"
+msgstr "Test <quote>random</quote>"
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:807
+msgid ""
+"The <literal>random</literal> test script is intended to produce random "
+"results. In very rare cases, this causes that regression test to fail. "
+"Typing:"
+msgstr ""
+"Le script de tests <literal>random</literal> a pour but de produire des "
+"résultats aléatoires. Dans de très rares cas, ceci fait échouer random aux "
+"tests de régression. Saisir&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:813
+msgid ""
+"should produce only one or a few lines of differences. You need not worry "
+"unless the random test fails repeatedly."
+msgstr ""
+"ne devrait produire au plus que quelques lignes différentes. Cela est normal "
+"et ne devient préoccupant que si les tests random échouent en permanence lors"
+" de tests répétés"
+
+#. chapter/sect1/sect2/title
+#: regress.sgml:819
+msgid "Configuration Parameters"
+msgstr "Paramètres de configuration"
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:822
+msgid ""
+"When running the tests against an existing installation, some non-default "
+"parameter settings could cause the tests to fail. For example, changing "
+"parameters such as <varname>enable_seqscan</varname> or "
+"<varname>enable_indexscan</varname> could cause plan changes that would "
+"affect the results of tests that use <command>EXPLAIN</command>."
+msgstr ""
+"Lors de l'exécution de tests contre une installation existante, certains "
+"paramètres configurés à des valeurs spécifiques pourraient causer l'échec des"
+" tests. Par exemple, modifier des paramètres comme "
+"<varname>enable_seqscan</varname> ou <varname>enable_indexscan</varname> "
+"pourrait être la cause de changements de plan affectant le résultat des tests"
+" qui utilisent <command>EXPLAIN</command>."
+
+#. chapter/sect1/title
+#: regress.sgml:833
+msgid "Variant Comparison Files"
+msgstr "Fichiers de comparaison de variants"
+
+#. chapter/sect1/para
+#: regress.sgml:836
+msgid ""
+"Since some of the tests inherently produce environment-dependent results, we "
+"have provided ways to specify alternate <quote>expected</quote> result files."
+" Each regression test can have several comparison files showing possible "
+"results on different platforms. There are two independent mechanisms for "
+"determining which comparison file is used for each test."
+msgstr ""
+"Comme certains de ces tests produisent de façon inhérente des résultats "
+"dépendants de l'environnement, nous avons fourni des moyens de spécifier des "
+"fichiers résultats alternatifs <quote>attendus</quote>. Chaque test de "
+"régression peut voir plusieurs fichiers de comparaison affichant les "
+"résultats possibles sur différentes plateformes. Il existe deux mécanismes "
+"indépendants pour déterminer quel fichier de comparaison est utilisé pour "
+"chaque test."
+
+#. chapter/sect1/para
+#: regress.sgml:845
+msgid ""
+"The first mechanism allows comparison files to be selected for specific "
+"platforms. There is a mapping file, "
+"<filename>src/test/regress/resultmap</filename>, that defines which "
+"comparison file to use for each platform. To eliminate bogus test "
+"<quote>failures</quote> for a particular platform, you first choose or make a"
+" variant result file, and then add a line to the "
+"<filename>resultmap</filename> file."
+msgstr ""
+"Le premier mécanisme permet de sélectionner les fichiers de comparaison "
+"suivant des plateformes spécifiques. Le fichier de correspondance "
+"<filename>src/test/regress/resultmap</filename> définit le fichier de "
+"comparaison à utiliser pour chaque plateforme. Pour éliminer les tests "
+"<quote>échoués</quote> par erreur pour une plateforme particulière, vous "
+"choisissez ou vous créez un fichier variant de résultat, puis vous ajoutez "
+"une ligne au fichier <filename>resultmap</filename>."
+
+#. chapter/sect1/para
+#: regress.sgml:855
+msgid "Each line in the mapping file is of the form"
+msgstr "Chaque ligne du fichier de correspondance est de la forme"
+
+#. chapter/sect1/para
+#: regress.sgml:859
+msgid ""
+"The test name is just the name of the particular regression test module. The "
+"output value indicates which output file to check. For the standard "
+"regression tests, this is always <literal>out</literal>. The value "
+"corresponds to the file extension of the output file. The platform pattern is"
+" a pattern in the style of the Unix tool <command>expr</command> (that is, a "
+"regular expression with an implicit <literal>^</literal> anchor at the "
+"start). It is matched against the platform name as printed by "
+"<command>config.guess</command>. The comparison file name is the base name of"
+" the substitute result comparison file."
+msgstr ""
+"Le nom de tests est juste le nom du module de tests de régression "
+"particulier. La valeur en sortie indique le fichier à vérifier. Pour les "
+"tests de régression standards, c'est toujours <literal>out</literal>. La "
+"valeur correspond à l'extension de fichier du fichier en sortie. Le modèle de"
+" plateforme est un modèle dans le style des outils Unix "
+"<command>expr</command> (c'est-à-dire une expression rationnelle avec une "
+"ancre implicite <literal>^</literal> au début). Il est testé avec le nom de "
+"plateforme affiche par <command>config.guess</command>. Le nom du fichier de "
+"comparaison est le nom de base du fichier de comparaison substitué."
+
+#. chapter/sect1/para
+#: regress.sgml:872
+msgid ""
+"For example: some systems lack a working <literal>strtof</literal> function, "
+"for which our workaround causes rounding errors in the "
+"<filename>float4</filename> regression test. Therefore, we provide a variant "
+"comparison file, <filename>float4-misrounded-input.out</filename>, which "
+"includes the results to be expected on these systems. To silence the bogus "
+"<quote>failure</quote> message on <systemitem>Cygwin</systemitem> platforms, "
+"<filename>resultmap</filename> includes:"
+msgstr ""
+"Par exemple&nbsp;: il manque à certains systèmes une fonction "
+"<literal>strtof</literal> qui fonctionne, pour laquelle notre contournement "
+"cause des erreurs d'arrondis dans le test de régression "
+"<filename>float4</filename>. Du coup, nous fournissons un fichier de "
+"comparaison variable, <filename>float4-misrounded-input.out</filename>, qui "
+"inclut les résultats attendus sur ces systèmes. Pour faire taire les messages"
+" d'<quote>échec</quote> erronés sur les plateformes "
+"<systemitem>Cygwin</systemitem>, <filename>resultmap</filename> inclut"
+
+#. chapter/sect1/para
+#: regress.sgml:883
+msgid ""
+"which will trigger on any machine where the output of "
+"<command>config.guess</command> matches <literal>.*-.*-cygwin.*</literal>. "
+"Other lines in <filename>resultmap</filename> select the variant comparison "
+"file for other platforms where it's appropriate."
+msgstr ""
+"qui se déclenche sur toute machine où la sortie de "
+"<command>config.guess</command> correspond à "
+"<literal>.*-.*-cygwin.*</literal>. D'autres lignes dans "
+"<filename>resultmap</filename> sélectionnent le fichier de comparaison "
+"variable pour les autres plateformes si c'est approprié."
+
+#. chapter/sect1/para
+#: regress.sgml:890
+msgid ""
+"The second selection mechanism for variant comparison files is much more "
+"automatic: it simply uses the <quote>best match</quote> among several "
+"supplied comparison files. The regression test driver script considers both "
+"the standard comparison file for a test, "
+"<literal><replaceable>testname</replaceable>.out</literal>, and variant files"
+" named "
+"<literal><replaceable>testname</replaceable>_<replaceable>digit</replaceable>.out</literal>"
+" (where the <replaceable>digit</replaceable> is any single digit "
+"<literal>0</literal>-<literal>9</literal>). If any such file is an exact "
+"match, the test is considered to pass; otherwise, the one that generates the "
+"shortest diff is used to create the failure report. (If "
+"<filename>resultmap</filename> includes an entry for the particular test, "
+"then the base <replaceable>testname</replaceable> is the substitute name "
+"given in <filename>resultmap</filename>.)"
+msgstr ""
+"Le second mécanisme de sélection des fichiers de comparaison variants est "
+"bien plus automatique&nbsp;: il utilise simplement la <quote>meilleure "
+"correspondance</quote> parmi les différents fichiers de comparaison fournis. "
+"Le script pilote des tests de régression considère le fichier de comparaison "
+"standard pour un test, "
+"<literal><replaceable>nomtest</replaceable>.out</literal>, et les fichiers "
+"variants nommés "
+"<literal><replaceable>nomtest</replaceable>_<replaceable>chiffre</replaceable>.out</literal>"
+" (où <replaceable>chiffre</replaceable> est un seul chiffre compris entre "
+"<literal>0</literal> et <literal>9</literal>). Si un tel fichier établit une "
+"correspondance exacte, le test est considéré réussi&nbsp;; sinon, celui qui "
+"génère la plus petite différence est utilisé pour créer le rapport d'échec. "
+"(Si <filename>resultmap</filename> inclut une entrée pour le test "
+"particulier, alors le <replaceable>nomtest</replaceable> de base est le nom "
+"de substitut donné dans <filename>resultmap</filename>.)"
+
+#. chapter/sect1/para
+#: regress.sgml:906
+msgid ""
+"For example, for the <literal>char</literal> test, the comparison file "
+"<filename>char.out</filename> contains results that are expected in the "
+"<literal>C</literal> and <literal>POSIX</literal> locales, while the file "
+"<filename>char_1.out</filename> contains results sorted as they appear in "
+"many other locales."
+msgstr ""
+"Par exemple, pour le test <literal>char</literal>, le fichier de comparaison "
+"<filename>char.out</filename> contient des résultats qui sont attendus dans "
+"les locales <literal>C</literal> et <literal>POSIX</literal>, alors que le "
+"fichier <filename>char_1.out</filename> contient des résultats triés comme "
+"ils apparaissent dans plusieurs autres locales."
+
+#. chapter/sect1/para
+#: regress.sgml:914
+msgid ""
+"The best-match mechanism was devised to cope with locale-dependent results, "
+"but it can be used in any situation where the test results cannot be "
+"predicted easily from the platform name alone. A limitation of this mechanism"
+" is that the test driver cannot tell which variant is actually "
+"<quote>correct</quote> for the current environment; it will just pick the "
+"variant that seems to work best. Therefore it is safest to use this mechanism"
+" only for variant results that you are willing to consider equally valid in "
+"all contexts."
+msgstr ""
+"Le mécanisme de meilleure correspondance a été conçu pour se débrouiller avec"
+" les résultats dépendant de la locale mais il peut être utilisé dans toute "
+"situation où les résultats des tests ne peuvent pas être prédits facilement à"
+" partir de la plateforme seule. Une limitation de ce mécanisme est que le "
+"pilote test ne peut dire quelle variante est en fait <quote>correcte</quote> "
+"dans l'environnement en cours&nbsp;; il récupèrera la variante qui semble le "
+"mieux fonctionner. Du coup, il est plus sûr d'utiliser ce mécanisme seulement"
+" pour les résultats variants que vous voulez considérer comme identiquement "
+"valides dans tous les contextes."
+
+#. chapter/sect1/title
+#: regress.sgml:927
+msgid "TAP Tests"
+msgstr "Tests TAP"
+
+#. chapter/sect1/para
+#: regress.sgml:930
+msgid ""
+"Various tests, particularly the client program tests under "
+"<filename>src/bin</filename>, use the Perl TAP tools and are run using the "
+"Perl testing program <command>prove</command>. You can pass command-line "
+"options to <command>prove</command> by setting the <command>make</command> "
+"variable <varname>PROVE_FLAGS</varname>, for example:"
+msgstr ""
+"Différents tests, en particulier les tests des programmes clients sous "
+"<filename>src/bin</filename>, utilisent les outils TAP de Perl et sont "
+"exécutés en utilisant le programme de tests Perl appelé "
+"<command>prove</command>. Les programmes de test clients situés dans "
+"<filename>src/bin</filename> utilisent les outils Perl TAP et sont exécutés "
+"par <command>prove</command>. Il est possible de passer des options en ligne "
+"de commande à <command>prove</command> en positionnant la variable "
+"<command>make</command> <varname>PROVE_FLAGS</varname>, par exemple&nbsp;:"
+
+#. chapter/sect1/para
+#: regress.sgml:938
+msgid "See the manual page of <command>prove</command> for more information."
+msgstr ""
+"Voir la page de manuel de <command>prove</command> pour plus d'information."
+
+#. chapter/sect1/para
+#: regress.sgml:942
+msgid ""
+"The <command>make</command> variable <varname>PROVE_TESTS</varname> can be "
+"used to define a whitespace-separated list of paths relative to the "
+"<filename>Makefile</filename> invoking <command>prove</command> to run the "
+"specified subset of tests instead of the default <filename>t/*.pl</filename>."
+" For example:"
+msgstr ""
+"La variable <varname>PROVE_TESTS</varname> de la commande "
+"<command>make</command> peut être utilisée pour définir une liste de chemins "
+"relatifs séparés par des espaces blancs, vers le "
+"<filename>Makefile</filename> appelant <command>prove</command> pour lancer "
+"le sous-ensemble spécifié de tests à la place de la valeur par défaut "
+"<filename>t/*.pl</filename>. Par exemple&nbsp;:"
+
+#. chapter/sect1/para
+#: regress.sgml:953
+msgid ""
+"The TAP tests require the Perl module <literal>IPC::Run</literal>. This "
+"module is available from <ulink url=\"https://metacpan.org/dist/IPC-"
+"Run\">CPAN</ulink> or an operating system package. They also require "
+"<productname>PostgreSQL</productname> to be configured with the option "
+"<option>--enable-tap-tests</option>."
+msgstr ""
+"Les tests TAP nécessitent le module <literal>IPC::Run</literal>. Ce module "
+"est disponible depuis <ulink url=\"https://metacpan.org/dist/IPC-"
+"Run\">CPAN</ulink> ou un paquet du système d'exploitation. Ils requièrent "
+"aussi que <productname>PostgreSQL</productname> soit configuré avec l'option "
+"<option>--enable-tap-tests</option>."
+
+#. chapter/sect1/para
+#: regress.sgml:962
+msgid ""
+"Generically speaking, the TAP tests will test the executables in a "
+"previously-installed installation tree if you say <literal>make "
+"installcheck</literal>, or will build a new local installation tree from "
+"current sources if you say <literal>make check</literal>. In either case they"
+" will initialize a local instance (data directory) and transiently run a "
+"server in it. Some of these tests run more than one server. Thus, these tests"
+" can be fairly resource-intensive."
+msgstr ""
+"En général, les tests TAP testeront les exécutables dans une arborescence "
+"d'installation préalable si vous exécutez <literal>make "
+"installcheck</literal>, ou construirons une nouvelle arborescence "
+"d'installation locale à partir des sources courants si vous dites "
+"<literal>make check</literal>. Dans tous les cas, ils initialiseront une "
+"instance locale (répertoire de données) et exécuteront temporairement un "
+"serveur dessus. Certains de ces tests s'exécutent avec plus d'un serveur. De "
+"ce fait, ces tests peuvent être très consommateurs en ressource."
+
+#. chapter/sect1/para
+#: regress.sgml:972
+msgid ""
+"It's important to realize that the TAP tests will start test server(s) even "
+"when you say <literal>make installcheck</literal>; this is unlike the "
+"traditional non-TAP testing infrastructure, which expects to use an already-"
+"running test server in that case. Some PostgreSQL subdirectories contain both"
+" traditional-style and TAP-style tests, meaning that <literal>make "
+"installcheck</literal> will produce a mix of results from temporary servers "
+"and the already-running test server."
+msgstr ""
+"Il est important de réaliser que les tests TAP démarreront les serveurs de "
+"test même quand vous utilisez <literal>make installcheck</literal>&nbsp;; "
+"ceci est contraire à l'infrastructure traditionnelle de tests (donc non TAP) "
+"qui s'attend à utiliser un serveur de tests déjà en cours d'exécution. "
+"Certains sous-répertoires de PostgreSQL contiennent à la fois des tests dans "
+"le style traditionnel et d'autres dans le style TAP, ceci signifiant que "
+"<literal>make installcheck</literal> produira un mix de résultats provenant "
+"de serveurs temporaires et d'un serveur de tests déjà en cours d'exécution."
+
+#. chapter/sect1/sect2/title
+#: regress.sgml:982
+msgid "Environment Variables"
+msgstr "Variables d'environnement"
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:985
+msgid ""
+"Data directories are named according to the test filename, and will be "
+"retained if a test fails. If the environment variable "
+"<varname>PG_TEST_NOCLEAN</varname> is set, data directories will be retained "
+"regardless of test status. For example, retaining the data directory "
+"regardless of test results when running the "
+"<application>pg_dump</application> tests:"
+msgstr ""
+"Les répertoires de données sont nommés en accord avec le nom du fichier de "
+"test. Si la variable d'environnement <varname>PG_TEST_NOCLEAN</varname> est "
+"configuré, les répertoires de données seront conservés quelque soit le statut"
+" du test. Par exemple, pour conserver le répertoire de données quelque soit "
+"les résultats du test lors de l'exécution des tests de "
+"<application>pg_dump</application>&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:994
+msgid ""
+"This environment variable also prevents the test's temporary directories from"
+" being removed."
+msgstr ""
+"Cette variable d'environnement empêche aussi la suppression des répertoires "
+"temporaires de tests."
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:999
+msgid ""
+"Many operations in the test suites use a 180-second timeout, which on slow "
+"hosts may lead to load-induced timeouts. Setting the environment variable "
+"<varname>PG_TEST_TIMEOUT_DEFAULT</varname> to a higher number will change the"
+" default to avoid this."
+msgstr ""
+"Beaucoup d'operations des suites de tests utilise une limite de temps à 180 "
+"secondes, ce qui pourrait amener des arrêts sur les serveurs lents. "
+"Configurer la variable d'environnement "
+"<varname>PG_TEST_TIMEOUT_DEFAULT</varname> à une valeur plus haute évitera "
+"cela."
+
+#. chapter/sect1/title
+#: regress.sgml:1017
+msgid "Test Coverage Examination"
+msgstr "Examen de la couverture des tests"
+
+#. chapter/sect1/para
+#: regress.sgml:1020
+msgid ""
+"The PostgreSQL source code can be compiled with coverage testing "
+"instrumentation, so that it becomes possible to examine which parts of the "
+"code are covered by the regression tests or any other test suite that is run "
+"with the code. This is currently supported when compiling with GCC, and it "
+"requires the <literal>gcov</literal> and <literal>lcov</literal> packages."
+msgstr ""
+"Le code source de PostgreSQL peut être compilé avec des informations "
+"supplémentaire sur la couverture des tests, pour qu'il devienne possible "
+"d'examiner les parties du code couvertes par les tests de régression ou par "
+"toute suite de tests exécutée avec le code. Cette fonctionnalité est "
+"supportée en compilant avec GCC et nécessite les programmes "
+"<literal>gcov</literal> et <literal>lcov</literal>."
+
+#. chapter/sect1/sect2/title
+#: regress.sgml:1029
+msgid "Coverage with Autoconf and Make"
+msgstr "Couverture avec Autoconf et Make"
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:1031 regress.sgml:1078
+msgid "A typical workflow looks like this:"
+msgstr "La suite typique de commandes ressemble à ceci&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:1038
+msgid ""
+"Then point your HTML browser to <filename>coverage/index.html</filename>."
+msgstr ""
+"Puis pointez votre navigateur HTML vers "
+"<filename>coverage/index.html</filename>."
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:1043
+msgid ""
+"If you don't have <command>lcov</command> or prefer text output over an HTML "
+"report, you can run"
+msgstr ""
+"Si vous n'avez pas <command>lcov</command> ou préférez une sortie texte par "
+"rapport à un rapport HTML, vous pouvez exécuter"
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:1048
+msgid ""
+"instead of <literal>make coverage-html</literal>, which will produce "
+"<filename>.gcov</filename> output files for each source file relevant to the "
+"test. (<literal>make coverage</literal> and <literal>make coverage-"
+"html</literal> will overwrite each other's files, so mixing them might be "
+"confusing.)"
+msgstr ""
+"au lieu de <literal>make coverage-html</literal>, qui produira des fichiers "
+"de sortie <filename>.gcov</filename> pour chaque fichier source concerné par "
+"le test. (<literal>make coverage</literal> et <literal>make coverage-"
+"html</literal> surchargeront les fichiers de l'autre, donc les mixer pourrait"
+" apporter de la confusion.)"
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:1056
+msgid ""
+"You can run several different tests before making the coverage report; the "
+"execution counts will accumulate. If you want to reset the execution counts "
+"between test runs, run:"
+msgstr ""
+"Vous pouvez exécuter différents tests avant de faire la rapport de "
+"couverture&nbsp;; le nombre d'exécutions va s'accumuler. Si vous voulez "
+"réinitialiser le nombre d'exécutions entre vos différents tests, "
+"exécutez&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:1065
+msgid ""
+"You can run the <literal>make coverage-html</literal> or <literal>make "
+"coverage</literal> command in a subdirectory if you want a coverage report "
+"for only a portion of the code tree."
+msgstr ""
+"Vous pouvez exécuter la commande <literal>make coverage-html</literal> ou "
+"<literal>make coverage</literal> dans un sous-répertoire si vous voulez un "
+"rapport de couverture pour seulement une partie du code."
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:1071
+msgid "Use <literal>make distclean</literal> to clean up when done."
+msgstr ""
+"Utilisez <literal>make distclean</literal> pour tout nettoyer une fois "
+"terminé."
+
+#. chapter/sect1/sect2/title
+#: regress.sgml:1076
+msgid "Coverage with Meson"
+msgstr "Couverture avec Meson"
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:1086
+msgid ""
+"Then point your HTML browser to <filename>./meson-"
+"logs/coveragereport/index.html</filename>."
+msgstr ""
+"Puis pointez votre navigateur sur <filename>./meson-"
+"logs/coveragereport/index.html</filename>."
+
+#. chapter/sect1/sect2/para
+#: regress.sgml:1091
+msgid ""
+"You can run several different tests before making the coverage report; the "
+"execution counts will accumulate."
+msgstr ""
+"Vous pouvez exécuter différents tests avant de créer le rapport de "
+"couverture&nbsp;; le nombre d'exécution s'accumulera."

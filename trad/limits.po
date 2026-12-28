@@ -1,0 +1,252 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 1 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. appendix/table/tgroup/tbody/row/entry
+#: limits.sgml:115
+msgid "query parameters"
+msgstr ""
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 33 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. appendix/title
+#: limits.sgml:4
+msgid "<productname>PostgreSQL</productname> Limits"
+msgstr "Limites <productname>PostgreSQL</productname>"
+
+#. appendix/para
+#: limits.sgml:7
+msgid ""
+"<xref linkend=\"limits-table\"/> describes various hard limits of "
+"<productname>PostgreSQL</productname>. However, practical limits, such as "
+"performance limitations or available disk space may apply before absolute "
+"hard limits are reached."
+msgstr ""
+"<xref linkend=\"limits-table\"/> décrit les diverses limites dures de "
+"<productname>PostgreSQL</productname>. Cependant, les limites physiques "
+"telles que les limitations de performance ou l'espace disque disponible "
+"peuvent s'appliquer avant que des limites dures absolues soient atteintes."
+
+#. appendix/table/title
+#: limits.sgml:14
+msgid "<productname>PostgreSQL</productname> Limitations"
+msgstr "Limitations de <productname>PostgreSQL</productname>"
+
+#. appendix/table/tgroup/thead/row/entry
+#: limits.sgml:18
+msgid "Item"
+msgstr "Élément"
+
+#. appendix/table/tgroup/thead/row/entry
+#: limits.sgml:19
+msgid "Upper Limit"
+msgstr "Limite supérieure"
+
+#. appendix/table/tgroup/thead/row/entry
+#: limits.sgml:20
+msgid "Comment"
+msgstr "Commentaire"
+
+#. appendix/table/tgroup/tbody/row/entry
+#: limits.sgml:26
+msgid "database size"
+msgstr "taille de la base de données"
+
+#. appendix/table/tgroup/tbody/row/entry
+#: limits.sgml:27 limits.sgml:86
+msgid "unlimited"
+msgstr "illimitée"
+
+#. appendix/table/tgroup/tbody/row/entry
+#: limits.sgml:32
+msgid "number of databases"
+msgstr "nombre de bases de données"
+
+#. appendix/table/tgroup/tbody/row/entry
+#: limits.sgml:39
+msgid "relations per database"
+msgstr "relations par base de données"
+
+#. appendix/table/tgroup/tbody/row/entry
+#: limits.sgml:47
+msgid "relation size"
+msgstr "taille d'une relation"
+
+#. appendix/table/tgroup/tbody/row/entry
+#: limits.sgml:48
+msgid "32 TB"
+msgstr "32 To"
+
+#. appendix/table/tgroup/tbody/row/entry
+#: limits.sgml:49
+msgid "with the default <symbol>BLCKSZ</symbol> of 8192 bytes"
+msgstr "Avec un <symbol>BLCKSZ</symbol> par défaut de 8192 octets"
+
+#. appendix/table/tgroup/tbody/row/entry
+#: limits.sgml:53
+msgid "rows per table"
+msgstr "lignes par table"
+
+#. appendix/table/tgroup/tbody/row/entry
+#: limits.sgml:54
+msgid "limited by the number of tuples that can fit onto 4,294,967,295 pages"
+msgstr ""
+"limité par le nombre de lignes qui peuvent être contenus dans "
+"4&nbsp;294&nbsp;967&nbsp;295 blocs"
+
+#. appendix/table/tgroup/tbody/row/entry
+#: limits.sgml:59
+msgid "columns per table"
+msgstr "colonnes par table"
+
+#. appendix/table/tgroup/tbody/row/entry
+#: limits.sgml:61
+msgid "further limited by tuple size fitting on a single page; see note below"
+msgstr ""
+"aussi limité par la taille des lignes contenues dans un simple bloc&nbsp;; "
+"voir la note ci-dessous"
+
+#. appendix/table/tgroup/tbody/row/entry
+#: limits.sgml:66
+msgid "<literal>CHECK</literal> constraints per table"
+msgstr "colonnes par ensemble de résultat"
+
+#. appendix/table/tgroup/tbody/row/entry
+#: limits.sgml:69
+msgid "constrained by the size of pg_class.relchecks"
+msgstr "taille d'un champ"
+
+#. appendix/table/tgroup/tbody/row/entry
+#: limits.sgml:73
+msgid "columns in a result set"
+msgstr "1 Go"
+
+#. appendix/table/tgroup/tbody/row/entry
+#: limits.sgml:79
+msgid "field size"
+msgstr "index par table"
+
+#. appendix/table/tgroup/tbody/row/entry
+#: limits.sgml:80
+msgid "1 GB"
+msgstr "illimitée"
+
+#. appendix/table/tgroup/tbody/row/entry
+#: limits.sgml:85
+msgid "indexes per table"
+msgstr "limité par le nombre maximum de relations par base de données"
+
+#. appendix/table/tgroup/tbody/row/entry
+#: limits.sgml:87
+msgid "constrained by maximum relations per database"
+msgstr ""
+"peut être augmenté en recompilant <productname>PostgreSQL</productname>"
+
+#. appendix/table/tgroup/tbody/row/entry
+#: limits.sgml:91
+msgid "columns per index"
+msgstr "clés de partition"
+
+#. appendix/table/tgroup/tbody/row/entry
+#: limits.sgml:93 limits.sgml:99 limits.sgml:105 limits.sgml:111
+msgid "can be increased by recompiling <productname>PostgreSQL</productname>"
+msgstr ""
+"peut être augmenté en recompilant <productname>PostgreSQL</productname>"
+
+#. appendix/table/tgroup/tbody/row/entry
+#: limits.sgml:97
+msgid "partition keys"
+msgstr "longueur de l'identifiant"
+
+#. appendix/table/tgroup/tbody/row/entry
+#: limits.sgml:103
+msgid "identifier length"
+msgstr ""
+"peut être augmenté en recompilant <productname>PostgreSQL</productname>"
+
+#. appendix/table/tgroup/tbody/row/entry
+#: limits.sgml:104
+msgid "63 bytes"
+msgstr "arguments de fonction"
+
+#. appendix/table/tgroup/tbody/row/entry
+#: limits.sgml:109
+msgid "function arguments"
+msgstr "paramètres de requête"
+
+#. appendix/para
+#: limits.sgml:124
+msgid ""
+"The maximum number of columns for a table is further reduced as the tuple "
+"being stored must fit in a single 8192-byte heap page. For example, excluding"
+" the tuple header, a tuple made up of 1,600 <type>int</type> columns would "
+"consume 6400 bytes and could be stored in a heap page, but a tuple of 1,600 "
+"<type>bigint</type> columns would consume 12800 bytes and would therefore not"
+" fit inside a heap page. Variable-length fields of types such as "
+"<type>text</type>, <type>varchar</type>, and <type>char</type> can have their"
+" values stored out of line in the table's TOAST table when the values are "
+"large enough to require it. Only an 18-byte pointer must remain inside the "
+"tuple in the table's heap. For shorter length variable-length fields, either "
+"a 4-byte or 1-byte field header is used and the value is stored inside the "
+"heap tuple."
+msgstr ""
+"Le nombre maximum de colonnes pour une table est d'autant plus réduit que la "
+"ligne stockée doit être contenue dans un simple bloc de 8192 octets. Par "
+"exemple, sans compter l'entête d'une ligne, une ligne constituée de 1600 "
+"colonnes de type <type>int</type> consommera 6400 octets et peut être stocké "
+"dans un bloc, mais une ligne constituée de 1600 colonnes de type "
+"<type>bigint</type> consommera 12800 octets et ne pourra pas tenir dans le "
+"bloc. Les champs typés <type>text</type>, <type>varchar</type> et "
+"<type>char</type> de longueur variable peuvent avoir leurs valeurs stockées à"
+" l'extérieur dans une table TOAST lorsque cette valeur est suffisamment "
+"importante pour que cela se produise. Un pointeur de 18 octets doit rester à "
+"l'intérieur de la ligne dans la table. Pour des longueurs moins importantes "
+"de champs à longueur variable, un champ entête de 4-octets ou 1-octet est "
+"utilisé et la valeur est stockée à l'intérieur de la ligne."
+
+#. appendix/para
+#: limits.sgml:140
+msgid ""
+"Columns that have been dropped from the table also contribute to the maximum "
+"column limit. Moreover, although the dropped column values for newly created "
+"tuples are internally marked as null in the tuple's null bitmap, the null "
+"bitmap also occupies space."
+msgstr ""
+"Les colonnes qui ont été supprimées de la table participent aussi à la limite"
+" maximum de colonnes. De plus, bien que les valeurs des colonnes supprimées "
+"pour les nouvelles lignes créées soient marquées en interne comme null, ainsi"
+" que dans le champ de bits des valeurs null de la ligne, ce champ consomme de"
+" l'espace."
+
+#. appendix/para
+#: limits.sgml:147
+msgid ""
+"Each table can store a theoretical maximum of 2^32 out-of-line values; see "
+"<xref linkend=\"storage-toast\" /> for a detailed discussion of out-of-line "
+"storage. This limit arises from the use of a 32-bit OID to identify each such"
+" value. The practical limit is significantly less than the theoretical limit,"
+" because as the OID space fills up, finding an OID that is still free can "
+"become expensive, in turn slowing down INSERT/UPDATE statements. Typically, "
+"this is only an issue for tables containing many terabytes of data; "
+"partitioning is a possible workaround."
+msgstr ""
+"Chaque table peut enregistrer un maximum théorique de 2^32 valeurs hors "
+"ligne&nbsp;;; voir <xref linkend=\"storage-toast\" /> pour une discussion "
+"détaillée sur le stockage hors ligne. Cette limite vient de l'utilisation "
+"d'un OID 32 bits pour identifier chacune de ces valeurs. La limite pratique "
+"est significativement inférieure à la limite théorique parce que comme "
+"l'espace d'OID se remplit, trouver un OID toujours libre devient coûteux, ce "
+"qui ralentit les instructions INSERT/UPDATE. C'est uniquement un problème "
+"pour les tables contenant plusieurs téra-octets de données&nbsp;; le "
+"partitionnement est un contournement possible."

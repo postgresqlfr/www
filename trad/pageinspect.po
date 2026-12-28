@@ -1,0 +1,988 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 116 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: pageinspect.sgml:4
+msgid "pageinspect &mdash; low-level inspection of database pages"
+msgstr ""
+"pageinspect &mdash; inspection bas niveau des blocs d'une base de données"
+
+#. sect1/indexterm/primary
+#: pageinspect.sgml:7
+msgid "pageinspect"
+msgstr "pageinspect"
+
+#. sect1/para
+#: pageinspect.sgml:11
+msgid ""
+"The <filename>pageinspect</filename> module provides functions that allow you"
+" to inspect the contents of database pages at a low level, which is useful "
+"for debugging purposes. All of these functions may be used only by "
+"superusers."
+msgstr ""
+"Le module <filename>pageinspect</filename> fournit des fonctions qui vous "
+"permettent d'inspecter le contenu des pages de la base de données à un bas "
+"niveau, ce qui est utile pour le débogage. Toutes ces fonctions ne sont "
+"utilisables que par les superutilisateurs."
+
+#. sect1/sect2/title
+#: pageinspect.sgml:17
+msgid "General Functions"
+msgstr "Fonctions générales"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pageinspect.sgml:22
+msgid ""
+"<function>get_raw_page(relname text, fork text, blkno bigint) returns "
+"bytea</function>"
+msgstr ""
+"<function>get_raw_page(relname text, fork text, blkno bigint) returns "
+"bytea</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pageinspect.sgml:24
+msgid "get_raw_page"
+msgstr "get_raw_page"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:30
+msgid ""
+"<function>get_raw_page</function> reads the specified block of the named "
+"relation and returns a copy as a <type>bytea</type> value. This allows a "
+"single time-consistent copy of the block to be obtained. "
+"<replaceable>fork</replaceable> should be <literal>'main'</literal> for the "
+"main data fork, <literal>'fsm'</literal> for the <link linkend=\"storage-"
+"fsm\">free space map</link>, <literal>'vm'</literal> for the <link "
+"linkend=\"storage-vm\">visibility map</link>, or <literal>'init'</literal> "
+"for the initialization fork."
+msgstr ""
+"<function>get_raw_page</function> lit le bloc spécifié de la relation nommée "
+"et renvoie une copie en tant que valeur de type <type>bytea</type>. Ceci "
+"permet la récupération de la copie cohérente à un instant t d'un bloc "
+"spécifique. <replaceable>fork</replaceable> devrait être "
+"<literal>'main'</literal> pour les données, et <literal>'fsm'</literal> pour "
+"la <link linkend=\"storage-fsm\">carte des espaces libres</link>, "
+"<literal>'vm'</literal> pour la <link linkend=\"storage-vm\">carte de "
+"visibilité</link> ou <literal>'init'</literal> pour le fichier "
+"d'initialisation."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pageinspect.sgml:45
+msgid ""
+"<function>get_raw_page(relname text, blkno bigint) returns bytea</function>"
+msgstr ""
+"<function>get_raw_page(relname text, blkno bigint) returns bytea</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:50
+msgid ""
+"A shorthand version of <function>get_raw_page</function>, for reading from "
+"the main fork. Equivalent to <literal>get_raw_page(relname, 'main', "
+"blkno)</literal>"
+msgstr ""
+"Une version raccourcie de <function>get_raw_page</function>, pour ne lire que"
+" la partie des données. Équivalent à <literal>get_raw_page(relname, 'main', "
+"blkno)</literal>."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pageinspect.sgml:59
+msgid "<function>page_header(page bytea) returns record</function>"
+msgstr "<function>page_header(page bytea) returns record</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pageinspect.sgml:61
+msgid "page_header"
+msgstr "page_header"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:67
+msgid ""
+"<function>page_header</function> shows fields that are common to all "
+"<productname>PostgreSQL</productname> heap and index pages."
+msgstr ""
+"<function>page_header</function> affiche les champs communs à toutes les "
+"pages des tables et index <productname>PostgreSQL</productname>."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:72 pageinspect.sgml:109
+msgid ""
+"A page image obtained with <function>get_raw_page</function> should be passed"
+" as argument. For example:"
+msgstr ""
+"L'image d'une page obtenu avec <function>get_raw_page</function> doit être "
+"passé en argument. Par exemple&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:80
+msgid ""
+"The returned columns correspond to the fields in the "
+"<structname>PageHeaderData</structname> struct. See "
+"<filename>src/include/storage/bufpage.h</filename> for details."
+msgstr ""
+"Les colonnes renvoyées correspondent aux champs de la structure "
+"<structname>PageHeaderData</structname>. Voir "
+"<filename>src/include/storage/bufpage.h</filename> pour les détails."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:86
+msgid ""
+"The <structfield>checksum</structfield> field is the checksum stored in the "
+"page, which might be incorrect if the page is somehow corrupted. If data "
+"checksums are disabled for this instance, then the value stored is "
+"meaningless."
+msgstr ""
+"Le champ <structfield>checksum</structfield> est la somme de contrôle stockée"
+" dans la page, qui peut être incorrecte si la page est d'une manière ou d'une"
+" autre corrompue. Si les sommes de contrôle des données sont désactivées pour"
+" cette instance, alors la valeur stockée n'a aucune signification."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pageinspect.sgml:96
+msgid ""
+"<function>page_checksum(page bytea, blkno bigint) returns smallint</function>"
+msgstr ""
+"<function>page_checksum(page bytea, blkno bigint4) returns "
+"smallint</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pageinspect.sgml:98
+msgid "page_checksum"
+msgstr "page_checksum"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:104
+msgid ""
+"<function>page_checksum</function> computes the checksum for the page, as if "
+"it was located at the given block."
+msgstr ""
+"<function>page_checksum</function> calcule la somme de contrôle pour la page,"
+" comme si elle était citée au numéro de bloc passé en paramètre."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:117
+msgid ""
+"Note that the checksum depends on the block number, so matching block numbers"
+" should be passed (except when doing esoteric debugging)."
+msgstr ""
+"Veuillez noter que la somme de contrôle dépend du numéro de bloc, ainsi des "
+"numéros de blocs qui se correspondent devraient être passé (sauf lors de "
+"débugage ésotériques)."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:122
+msgid ""
+"The checksum computed with this function can be compared with the "
+"<structfield>checksum</structfield> result field of the function "
+"<function>page_header</function>. If data checksums are enabled for this "
+"instance, then the two values should be equal."
+msgstr ""
+"Les sommes de contrôle calculées avec cette fonction peuvent être comparées "
+"avec le champ <structfield>checksum</structfield> retournée par la fonction "
+"<function>page_header</function>. Si les sommes de contrôle des données sont "
+"activées sur cette instance, alors les deux valeurs devraient être égales."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pageinspect.sgml:132
+msgid "<function>fsm_page_contents(page bytea) returns text</function>"
+msgstr "<function>fsm_page_contents(page bytea) returns text</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pageinspect.sgml:134
+msgid "fsm_page_contents"
+msgstr "fsm_page_contents"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:140
+msgid ""
+"<function>fsm_page_contents</function> shows the internal node structure of "
+"an <acronym>FSM</acronym> page. For example:"
+msgstr ""
+"<function>fsm_page_contents</function> montre la structure interne du nœud "
+"d'une page <acronym>FSM</acronym>. Par exemple&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:145
+msgid ""
+"The output is a multiline string, with one line per node in the binary tree "
+"within the page. Only those nodes that are not zero are printed. The so-"
+"called \"next\" pointer, which points to the next slot to be returned from "
+"the page, is also printed."
+msgstr ""
+"La sortie est une chaîne de texte multiligne, avec une ligne par nœud dans "
+"l'arbre binaire au sein de la page. Seuls ces nœuds qui ne valent pas zéro "
+"sont affichés. Le pointeur appelé « next », qui pointe vers le prochain slot "
+"à être retourné depuis la page, est également affiché."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:151
+msgid ""
+"See <filename>src/backend/storage/freespace/README</filename> for more "
+"information on the structure of an <acronym>FSM</acronym> page."
+msgstr ""
+"Voir <filename>src/backend/storage/freespace/README</filename> pour plus "
+"d'information sur la structure d'une page <acronym>FSM</acronym>."
+
+#. sect1/sect2/title
+#: pageinspect.sgml:160
+msgid "Heap Functions"
+msgstr "Fonctions Heap"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pageinspect.sgml:165
+msgid "<function>heap_page_items(page bytea) returns setof record</function>"
+msgstr "<function>heap_page_items(page bytea) returns setof record</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pageinspect.sgml:167
+msgid "heap_page_items"
+msgstr "heap_page_items"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:173
+msgid ""
+"<function>heap_page_items</function> shows all line pointers on a heap page. "
+"For those line pointers that are in use, tuple headers as well as tuple raw "
+"data are also shown. All tuples are shown, whether or not the tuples were "
+"visible to an MVCC snapshot at the time the raw page was copied."
+msgstr ""
+"<function>heap_page_items</function> affiche tous les pointeurs de ligne dans"
+" une page de table. Pour les pointeurs de ligne en utilisation, les en-têtes "
+"de ligne ainsi que les données des lignes sont aussi affichées. Toutes les "
+"lignes sont affichées, qu'elles soient ou non visibles dans l'image MVCC au "
+"moment où la page brute a été copiée."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:180 pageinspect.sgml:238
+msgid ""
+"A heap page image obtained with <function>get_raw_page</function> should be "
+"passed as argument. For example:"
+msgstr ""
+"Une image d'une page de table obtenue avec <function>get_raw_page</function> "
+"doit être fournie en argument. Par exemple&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:185
+msgid ""
+"See <filename>src/include/storage/itemid.h</filename> and "
+"<filename>src/include/access/htup_details.h</filename> for explanations of "
+"the fields returned."
+msgstr ""
+"Voir <filename>src/include/storage/itemid.h</filename> et "
+"<filename>src/include/access/htup_details.h</filename> pour des explications "
+"sur les champs renvoyés."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:190
+msgid ""
+"The <function>heap_tuple_infomask_flags</function> function can be used to "
+"unpack the flag bits of <structfield>t_infomask</structfield> and "
+"<structfield>t_infomask2</structfield> for heap tuples."
+msgstr ""
+"La fonction <function>heap_tuple_infomask_flags</function> peut être utilisée"
+" pour déchiffrer les drapeaux de <structfield>t_infomask</structfield> et "
+"<structfield>t_infomask2</structfield> pour les lignes de la table."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pageinspect.sgml:199
+msgid ""
+"<function>tuple_data_split(rel_oid oid, t_data bytea, t_infomask integer, "
+"t_infomask2 integer, t_bits text [, do_detoast bool]) returns "
+"bytea[]</function>"
+msgstr ""
+"<function>tuple_data_split(rel_oid oid, t_data bytea, t_infomask integer, "
+"t_infomask2 integer, t_bits text [, do_detoast bool]) returns "
+"bytea[]</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pageinspect.sgml:201
+msgid "tuple_data_split"
+msgstr "tuple_data_split"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:206
+msgid ""
+"<function>tuple_data_split</function> splits tuple data into attributes in "
+"the same way as backend internals."
+msgstr ""
+"<function>tuple_data_split</function> divise les données d'une ligne en "
+"attributs de la même façon que le fait le moteur."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:211 pageinspect.sgml:268
+msgid ""
+"This function should be called with the same arguments as the return "
+"attributes of <function>heap_page_items</function>."
+msgstr ""
+"Cette fonction doit être appelée avec les mêmes arguments que ce qui est "
+"renvoyé par <function>heap_page_items</function>."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:215
+msgid ""
+"If <parameter>do_detoast</parameter> is <literal>true</literal>, attributes "
+"will be detoasted as needed. Default value is <literal>false</literal>."
+msgstr ""
+"Si <parameter>do_detoast</parameter> est <literal>true</literal>, la donnée "
+"TOAST sera traitée. La valeur par défaut est <literal>false</literal>."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pageinspect.sgml:224
+msgid ""
+"<function>heap_page_item_attrs(page bytea, rel_oid regclass [, do_detoast "
+"bool]) returns setof record</function>"
+msgstr ""
+"<function>heap_page_item_attrs(page bytea, rel_oid regclass [, do_detoast "
+"bool]) returns setof record</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pageinspect.sgml:226
+msgid "heap_page_item_attrs"
+msgstr "heap_page_item_attrs"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:231
+msgid ""
+"<function>heap_page_item_attrs</function> is equivalent to "
+"<function>heap_page_items</function> except that it returns tuple raw data as"
+" an array of attributes that can optionally be detoasted by "
+"<parameter>do_detoast</parameter> which is <literal>false</literal> by "
+"default."
+msgstr ""
+"<function>heap_page_item_attrs</function> est équivalent à "
+"<function>heap_page_items</function> sauf qu'elle renvoie les données brutes "
+"de la ligne sous la forme d'un tableau d'attributs pouvant en option être "
+"traités par <parameter>do_detoast</parameter> (comportement désactivé par "
+"défaut)."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pageinspect.sgml:249
+msgid ""
+"<function>heap_tuple_infomask_flags(t_infomask integer, t_infomask2 integer) "
+"returns record</function>"
+msgstr ""
+"<function>heap_tuple_infomask_flags(t_infomask integer, t_infomask2 integer) "
+"returns record</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pageinspect.sgml:251
+msgid "heap_tuple_infomask_flags"
+msgstr "heap_tuple_infomask_flags"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:256
+msgid ""
+"<function>heap_tuple_infomask_flags</function> decodes the "
+"<structfield>t_infomask</structfield> and "
+"<structfield>t_infomask2</structfield> returned by "
+"<function>heap_page_items</function> into a human-readable set of arrays made"
+" of flag names, with one column for all the flags and one column for combined"
+" flags. For example:"
+msgstr ""
+"<function>heap_tuple_infomask_flags</function> décode les champs "
+"<structfield>t_infomask</structfield> et "
+"<structfield>t_infomask2</structfield> renvoyés par "
+"<function>heap_page_items</function> en un ensemble de tableaux composés de "
+"noms de drapeau, lisibles par un humain, avec une colonne pour tous les "
+"drapeaux et une colonne pour les drapeaux composés. Par exemple&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:272
+msgid ""
+"Combined flags are displayed for source-level macros that take into account "
+"the value of more than one raw bit, such as "
+"<literal>HEAP_XMIN_FROZEN</literal>."
+msgstr ""
+"Les drapeaux combinés sont affichés pour les macros de niveau source prenant "
+"en compte la valeur de plus d'un bit, comme par exemple "
+"<literal>HEAP_XMIN_FROZEN</literal>."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:277
+msgid ""
+"See <filename>src/include/access/htup_details.h</filename> for explanations "
+"of the flag names returned."
+msgstr ""
+"Voir <filename>src/include/access/htup_details.h</filename> pour des "
+"explications sur les noms des drapeaux renvoyés."
+
+#. sect1/sect2/title
+#: pageinspect.sgml:286
+msgid "B-Tree Functions"
+msgstr "Fonctions B-tree"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pageinspect.sgml:291
+msgid "<function>bt_metap(relname text) returns record</function>"
+msgstr "<function>bt_metap(relname text) returns record</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pageinspect.sgml:293
+msgid "bt_metap"
+msgstr "bt_metap"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:299
+msgid ""
+"<function>bt_metap</function> returns information about a B-tree index's "
+"metapage. For example:"
+msgstr ""
+"<function>bt_metap</function> renvoie des informations sur une méta-page d'un"
+" index B-tree. Par exemple&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pageinspect.sgml:320
+msgid ""
+"<function>bt_page_stats(relname text, blkno bigint) returns record</function>"
+msgstr ""
+"<function>bt_page_stats(relname text, blkno bigint) returns record</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pageinspect.sgml:322
+msgid "bt_page_stats"
+msgstr "bt_page_stats"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:328
+msgid ""
+"<function>bt_page_stats</function> returns summary information about a data "
+"page of a B-tree index. For example:"
+msgstr ""
+"<function>bt_page_stats</function> renvoie un résumé des informations sur une"
+" page de données d'un index B-tree. Par exemple&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pageinspect.sgml:351
+msgid ""
+"<function>bt_multi_page_stats(relname text, blkno bigint, blk_count bigint) "
+"returns setof record</function>"
+msgstr ""
+"<function>bt_multi_page_stats(relname text, blkno bigint, blk_count bigint) "
+"returns setof record</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pageinspect.sgml:353
+msgid "bt_multi_page_stats"
+msgstr "bt_multi_page_stats"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:359
+msgid ""
+"<function>bt_multi_page_stats</function> returns the same information as "
+"<function>bt_page_stats</function>, but does so for each page of the range of"
+" pages beginning at <parameter>blkno</parameter> and extending for "
+"<parameter>blk_count</parameter> pages. If <parameter>blk_count</parameter> "
+"is negative, all pages from <parameter>blkno</parameter> to the end of the "
+"index are reported on. For example:"
+msgstr ""
+"<function>bt_multi_page_stats</function> renvoie la même information que "
+"<function>bt_page_stats</function>, mais le fait pour chaque bloc de "
+"l'intervalle de blocs commençant à <parameter>blkno</parameter> et continuant"
+" pendant <parameter>blk_count</parameter> blocs. Si "
+"<parameter>blk_count</parameter> est négatif, tous les blocs à partir de "
+"<parameter>blkno</parameter> jusqu'à la fin de l'index sont traités. Par "
+"exemple&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pageinspect.sgml:399
+msgid ""
+"<function>bt_page_items(relname text, blkno bigint) returns setof "
+"record</function>"
+msgstr ""
+"<function>bt_page_items(relname text, blkno bigint) returns setof "
+"record</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pageinspect.sgml:401 pageinspect.sgml:487
+msgid "bt_page_items"
+msgstr "bt_page_items"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:407
+msgid ""
+"<function>bt_page_items</function> returns detailed information about all of "
+"the items on a B-tree index page. For example:"
+msgstr ""
+"<function>bt_page_items</function> renvoie des informations détaillées sur "
+"tous les éléments d'une page d'index B-tree. Par exemple&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:429
+msgid ""
+"This is a B-tree leaf page. All tuples that point to the table happen to be "
+"posting list tuples (all of which store a total of 100 6 byte TIDs). There is"
+" also a <quote>high key</quote> tuple at <literal>itemoffset</literal> number"
+" 1. <structfield>ctid</structfield> is used to store encoded information "
+"about each tuple in this example, though leaf page tuples often store a heap "
+"TID directly in the <structfield>ctid</structfield> field instead. "
+"<structfield>tids</structfield> is the list of TIDs stored as a posting list."
+msgstr ""
+"Ceci est une page feuille B-tree. Tous les enregistrements qui pointent vers "
+"la table sont des éléments de la liste d'éléments (qui, chacune, stocke un "
+"total de 100 TID de 6 octets). Il existe aussi un enregistrement <quote>clé "
+"haute</quote> sur l'<literal>itemoffset</literal> numéro 1. "
+"<structfield>ctid</structfield> est utilisé pour enregistrer des informations"
+" codées sur chaque enregistrement dans cet exemple, bien que les "
+"enregistrements des pages feuilles enregistrent souvent directement le TID de"
+" la table dans le champ <structfield>ctid</structfield>. "
+"<structfield>tids</structfield> est la liste de TID enregistrée sous la forme"
+" d'une liste d'éléments."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:441
+msgid ""
+"In an internal page (not shown), the block number part of "
+"<structfield>ctid</structfield> is a <quote>downlink</quote>, which is a "
+"block number of another page in the index itself. The offset part (the second"
+" number) of <structfield>ctid</structfield> stores encoded information about "
+"the tuple, such as the number of columns present (suffix truncation may have "
+"removed unneeded suffix columns). Truncated columns are treated as having the"
+" value <quote>minus infinity</quote>."
+msgstr ""
+"Dans un bloc interne (non affiché), la partie du numéro de bloc dans le champ"
+" <structfield>ctid</structfield> esy un lien inférieur "
+"(<quote>downlink</quote>), qui est un numéro de bloc vers un autre bloc de "
+"l'index lui-même. La partie décalage (<foreignphrase>offset</foreignphrase>, "
+"le deuxième nombre) du champ <structfield>ctid</structfield> enregistre des "
+"informations codées sur l'enregistrement, telle que le nombre de colonnes "
+"présentes (le troncage du suffixe pourrait avoir supprimé des colonnes de "
+"suffixe inutiles). Les colonnes tronquées sont traitées comme ayant la valeur"
+" <quote>moins infini</quote>."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:452
+msgid ""
+"<structfield>htid</structfield> shows a heap TID for the tuple, regardless of"
+" the underlying tuple representation. This value may match "
+"<structfield>ctid</structfield>, or may be decoded from the alternative "
+"representations used by posting list tuples and tuples from internal pages. "
+"Tuples in internal pages usually have the implementation level heap TID "
+"column truncated away, which is represented as a NULL "
+"<structfield>htid</structfield> value."
+msgstr ""
+"<structfield>htid</structfield> affiche un TID de table pour "
+"l'enregistrement, quelque soit la représentation sous-jacente de "
+"l'enregistrement. Cette valeur peut correspondre à un "
+"<structfield>ctid</structfield> ou peut être décodée parmi les "
+"représentations alternatives utilisées par les enregistrements des listes "
+"d'éléments et par les enregistrements des pages internes. Les enregistrements"
+" dans les pages internes ont habituellement la colonne TID de la table "
+"tronquée, ce qui est représenté comme une valeur "
+"<structfield>htid</structfield> NULL."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:462
+msgid ""
+"Note that the first item on any non-rightmost page (any page with a non-zero "
+"value in the <structfield>btpo_next</structfield> field) is the page's "
+"<quote>high key</quote>, meaning its <structfield>data</structfield> serves "
+"as an upper bound on all items appearing on the page, while its "
+"<structfield>ctid</structfield> field does not point to another block. Also, "
+"on internal pages, the first real data item (the first item that is not a "
+"high key) reliably has every column truncated away, leaving no actual value "
+"in its <structfield>data</structfield> field. Such an item does have a valid "
+"downlink in its <structfield>ctid</structfield> field, however."
+msgstr ""
+"Notez que le premier élément une page (autre que la dernière, toute page avec"
+" une valeur différente de zéro dans le champ "
+"<structfield>btpo_next</structfield>) est la <quote>clé haute</quote> du "
+"bloc, ce qui signifie que ces données (<structfield>data</structfield>) serve"
+" comme limite haute de tous les éléments apparaissant sur la page, alors que "
+"son champ <structfield>ctid</structfield> ne pointe pas vers un autre bloc. "
+"De plus, sur les pages internes, le premier véritable élément de donnée (le "
+"premier élément qui n'est pas une clé haute) a chaque colonne tronquée, "
+"laissant aucune valeur réelle dans son champ <structfield>data</structfield>."
+" Néanmoins, un tel élément n'a pas de lien inférieur valide dans son champ "
+"<structfield>ctid</structfield>."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:475
+msgid ""
+"For more details about the structure of B-tree indexes, see <xref "
+"linkend=\"btree-structure\"/>. For more details about deduplication and "
+"posting lists, see <xref linkend=\"btree-deduplication\"/>."
+msgstr ""
+"Pour plus de détails sur la structure des index B-tree, voir <xref "
+"linkend=\"btree-structure\"/>. Pour plus de détails sur la déduplication et "
+"les listes d'éléments, voir <xref linkend=\"btree-deduplication\"/>."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pageinspect.sgml:485
+msgid "<function>bt_page_items(page bytea) returns setof record</function>"
+msgstr "<function>bt_page_items(page bytea) returns setof record</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:493
+msgid ""
+"It is also possible to pass a page to <function>bt_page_items</function> as a"
+" <type>bytea</type> value. A page image obtained with "
+"<function>get_raw_page</function> should be passed as argument. So the last "
+"example could also be rewritten like this:"
+msgstr ""
+"Il est également possible de passer une page à "
+"<function>bt_page_items</function> comme une valeur de type "
+"<type>bytea</type>. Une image de page obtenue avec "
+"<function>get_raw_page</function> devrait être passé en argument. Ainsi le "
+"précédent exemple pourrait également être réécrit ainsi&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:517
+msgid "All the other details are the same as explained in the previous item."
+msgstr "Tous les autres détails sont les même qu'expliqué au point précédent."
+
+#. sect1/sect2/title
+#: pageinspect.sgml:525
+msgid "BRIN Functions"
+msgstr "Fonctions BRIN"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pageinspect.sgml:530
+msgid "<function>brin_page_type(page bytea) returns text</function>"
+msgstr "<function>brin_page_type(page bytea) returns text</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pageinspect.sgml:532
+msgid "brin_page_type"
+msgstr "brin_page_type"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:538
+msgid ""
+"<function>brin_page_type</function> returns the page type of the given "
+"<acronym>BRIN</acronym> index page, or throws an error if the page is not a "
+"valid <acronym>BRIN</acronym> page. For example:"
+msgstr ""
+"<function>brin_page_type</function> renvoie le type de bloc du bloc indiqué "
+"pour l'index <acronym>BRIN</acronym> donné ou renvoie une erreur si le bloc "
+"n'est pas un bloc valide d'un index <acronym>BRIN</acronym>. Par "
+"exemple&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pageinspect.sgml:553
+msgid "<function>brin_metapage_info(page bytea) returns record</function>"
+msgstr "<function>brin_metapage_info(page bytea) returns record</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pageinspect.sgml:555
+msgid "brin_metapage_info"
+msgstr "brin_metapage_info"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:561
+msgid ""
+"<function>brin_metapage_info</function> returns assorted information about a "
+"<acronym>BRIN</acronym> index metapage. For example:"
+msgstr ""
+"<function>brin_metapage_info</function> renvoie une information assortie sur "
+"la métapage d'un index <acronym>BRIN</acronym>. Par exemple&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pageinspect.sgml:575
+msgid "<function>brin_revmap_data(page bytea) returns setof tid</function>"
+msgstr "<function>brin_revmap_data(page bytea) returns setof tid</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pageinspect.sgml:577
+msgid "brin_revmap_data"
+msgstr "brin_revmap_data"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:583
+msgid ""
+"<function>brin_revmap_data</function> returns the list of tuple identifiers "
+"in a <acronym>BRIN</acronym> index range map page. For example:"
+msgstr ""
+"<function>brin_revmap_data</function> renvoie la liste des identifiants de "
+"lignes dans un bloc de type <quote>range map</quote> d'un index "
+"<acronym>BRIN</acronym>. Par exemple&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pageinspect.sgml:602
+msgid ""
+"<function>brin_page_items(page bytea, index oid) returns setof "
+"record</function>"
+msgstr ""
+"<function>brin_page_items(page bytea, index oid) returns setof "
+"record</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pageinspect.sgml:604
+msgid "brin_page_items"
+msgstr "brin_page_items"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:610
+msgid ""
+"<function>brin_page_items</function> returns the data stored in the "
+"<acronym>BRIN</acronym> data page. For example:"
+msgstr ""
+"<function>brin_page_items</function> renvoie les données enregistrées dans le"
+" bloc de données de l'index <acronym>BRIN</acronym>. Par exemple&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:625
+msgid ""
+"The returned columns correspond to the fields in the "
+"<structname>BrinMemTuple</structname> and <structname>BrinValues</structname>"
+" structs. See <filename>src/include/access/brin_tuple.h</filename> for "
+"details."
+msgstr ""
+"Les colonnes renvoyées correspondent aux champs des structures "
+"<structname>BrinMemTuple</structname> et <structname>BrinValues</structname>."
+" Voir <filename>src/include/access/brin_tuple.h</filename> pour plus de "
+"détails."
+
+#. sect1/sect2/title
+#: pageinspect.sgml:635
+msgid "GIN Functions"
+msgstr "Fonctions GIN"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pageinspect.sgml:640
+msgid "<function>gin_metapage_info(page bytea) returns record</function>"
+msgstr "<function>gin_metapage_info(page bytea) returns record</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pageinspect.sgml:642
+msgid "gin_metapage_info"
+msgstr "gin_metapage_info"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:648
+msgid ""
+"<function>gin_metapage_info</function> returns information about a "
+"<acronym>GIN</acronym> index metapage. For example:"
+msgstr ""
+"<function>gin_metapage_info</function> renvoie des informations sur la "
+"métapage d'un index <acronym>GIN</acronym> index metapage. Par exemple&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pageinspect.sgml:670
+msgid "<function>gin_page_opaque_info(page bytea) returns record</function>"
+msgstr "<function>gin_page_opaque_info(page bytea) returns record</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pageinspect.sgml:672
+msgid "gin_page_opaque_info"
+msgstr "gin_page_opaque_info"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:678
+msgid ""
+"<function>gin_page_opaque_info</function> returns information about a "
+"<acronym>GIN</acronym> index opaque area, like the page type. For example:"
+msgstr ""
+"<function>gin_page_opaque_info</function> renvoie des informations sur la "
+"partie opaque d'un index <acronym>GIN</acronym>, comme le type de bloc. Par "
+"exemple&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pageinspect.sgml:694
+msgid ""
+"<function>gin_leafpage_items(page bytea) returns setof record</function>"
+msgstr ""
+"<function>gin_leafpage_items(page bytea) returns setof record</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pageinspect.sgml:696
+msgid "gin_leafpage_items"
+msgstr "gin_leafpage_items"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:702
+msgid ""
+"<function>gin_leafpage_items</function> returns information about the data "
+"stored in a compressed <acronym>GIN</acronym> leaf page. For example:"
+msgstr ""
+"<function>gin_leafpage_items</function> renvoie des informations sur les "
+"données enregistrées dans un bloc feuille d'un index <acronym>GIN</acronym> "
+"compressé. Par exemple&nbsp;:"
+
+#. sect1/sect2/title
+#: pageinspect.sgml:725
+msgid "GiST Functions"
+msgstr "Fonctions GiST"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pageinspect.sgml:730
+msgid "<function>gist_page_opaque_info(page bytea) returns record</function>"
+msgstr "<function>gist_page_opaque_info(page bytea) returns record</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pageinspect.sgml:732
+msgid "gist_page_opaque_info"
+msgstr "gist_page_opaque_info"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:738
+msgid ""
+"<function>gist_page_opaque_info</function> returns information from a "
+"<acronym>GiST</acronym> index page's opaque area, such as the NSN, rightlink "
+"and page type. For example:"
+msgstr ""
+"<function>gist_page_opaque_info</function> renvoie des informations à partir "
+"de l'aire opaque d'un bloc d'index <acronym>GiST</acronym>, tel que le NSN, "
+"le lien droit et le type de bloc. Par exemple&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pageinspect.sgml:755
+msgid ""
+"<function>gist_page_items(page bytea, index_oid regclass) returns setof "
+"record</function>"
+msgstr ""
+"<function>gist_page_items(page bytea, index_oid regclass) returns setof "
+"record</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pageinspect.sgml:757
+msgid "gist_page_items"
+msgstr "gist_page_items"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:763
+msgid ""
+"<function>gist_page_items</function> returns information about the data "
+"stored in a page of a <acronym>GiST</acronym> index. For example:"
+msgstr ""
+"<function>gist_page_items</function> renvoie des informations sur les données"
+" enregistrées dans un bloc d'un index <acronym>GiST</acronym>. Par "
+"exemple&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pageinspect.sgml:783
+msgid ""
+"<function>gist_page_items_bytea(page bytea) returns setof record</function>"
+msgstr ""
+"<function>gist_page_items_bytea(page bytea) returns setof record</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pageinspect.sgml:785
+msgid "gist_page_items_bytea"
+msgstr "gist_page_items_bytea"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:791
+msgid ""
+"Same as <function>gist_page_items</function>, but returns the key data as a "
+"raw <type>bytea</type> blob. Since it does not attempt to decode the key, it "
+"does not need to know which index is involved. For example:"
+msgstr ""
+"Identique à <function>gist_page_items</function>, mais renvoie la donnée clé "
+"sous la forme d'un objet brut de type <type>bytea</type>. Comme il ne tente "
+"pas de décoder la clé, il n'a pas besoin de connaître l'index impliqué. Par "
+"exemple&nbsp;:"
+
+#. sect1/sect2/title
+#: pageinspect.sgml:815
+msgid "Hash Functions"
+msgstr "Fonctions Hash"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pageinspect.sgml:820
+msgid "<function>hash_page_type(page bytea) returns text</function>"
+msgstr "<function>hash_page_type(page bytea) returns text</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pageinspect.sgml:822
+msgid "hash_page_type"
+msgstr "hash_page_type"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:828
+msgid ""
+"<function>hash_page_type</function> returns page type of the given "
+"<acronym>HASH</acronym> index page. For example:"
+msgstr ""
+"<function>hash_page_type</function> renvoie le type de page de la page "
+"d'index <acronym>HASH</acronym> donné. Par exemple&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pageinspect.sgml:842
+msgid "<function>hash_page_stats(page bytea) returns setof record</function>"
+msgstr "<function>hash_page_stats(page bytea) returns setof record</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pageinspect.sgml:844
+msgid "hash_page_stats"
+msgstr "hash_page_stats"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:850
+msgid ""
+"<function>hash_page_stats</function> returns information about a bucket or "
+"overflow page of a <acronym>HASH</acronym> index. For example:"
+msgstr ""
+"<function>hash_page_stats</function> retourne des informations sur un bucket "
+"ou une page overflow d'un index <acronym>HASH</acronym>. Par exemple&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pageinspect.sgml:872
+msgid "<function>hash_page_items(page bytea) returns setof record</function>"
+msgstr "<function>hash_page_items(page bytea) returns setof record</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pageinspect.sgml:874
+msgid "hash_page_items"
+msgstr "hash_page_items"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:880
+msgid ""
+"<function>hash_page_items</function> returns information about the data "
+"stored in a bucket or overflow page of a <acronym>HASH</acronym> index page. "
+"For example:"
+msgstr ""
+"<function>hash_page_items</function> retourne des informations sur les "
+"données stockées dans un bucket ou une page overflow d'une page d'index "
+"<acronym>HASH</acronym>. Par exemple&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pageinspect.sgml:899
+msgid ""
+"<function>hash_bitmap_info(index oid, blkno bigint) returns record</function>"
+msgstr ""
+"<function>hash_bitmap_info(index oid, blkno bigint) returns record</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pageinspect.sgml:901
+msgid "hash_bitmap_info"
+msgstr "hash_bitmap_info"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:907
+msgid ""
+"<function>hash_bitmap_info</function> shows the status of a bit in the bitmap"
+" page for a particular overflow page of <acronym>HASH</acronym> index. For "
+"example:"
+msgstr ""
+"<function>hash_bitmap_info</function> montre le statut d'un bit dans la page "
+"de bitmap pour une page overflow en particulier d'un index "
+"<acronym>HASH</acronym>. Par exemple&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pageinspect.sgml:922
+msgid "<function>hash_metapage_info(page bytea) returns record</function>"
+msgstr "<function>hash_metapage_info(page bytea) returns record</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pageinspect.sgml:924
+msgid "hash_metapage_info"
+msgstr "hash_metapage_info"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pageinspect.sgml:930
+msgid ""
+"<function>hash_metapage_info</function> returns information stored in the "
+"meta page of a <acronym>HASH</acronym> index. For example:"
+msgstr ""
+"<function>hash_metapage_info</function> retourne l'information stockée dans "
+"la méta-page d'un index <acronym>HASH</acronym> index. Par exemple&nbsp;:"

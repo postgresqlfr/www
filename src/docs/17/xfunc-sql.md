@@ -2,7 +2,7 @@
 title: "36.5. Fonctions en langage de requêtes (SQL)"
 ---
 
-<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 17.11</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="extend.html">Étendre <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Fonctions en langage de requêtes (<acronym class="acronym">SQL</acronym>)</span><div class="supported-versions">Supported Versions: <a href="../18/xfunc-sql.html">18</a> / <strong>17</strong> / <a href="../16/xfunc-sql.html">16</a> / <a href="../15/xfunc-sql.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="xproc.html" title="36.4. Procédures utilisateur">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="extend.html" title="Chapitre 36. Étendre SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="xfunc-overload.html" title="36.6. Surcharge des fonctions">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">36.4. Procédures utilisateur </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 17.11">Sommaire</a></td><td width="40%" align="right" valign="top"> 36.6. Surcharge des fonctions</td></tr></table></div></div>
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 17.11</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="extend.html">Étendre <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Fonctions en langage de requêtes (<acronym class="acronym">SQL</acronym>)</span><div class="supported-versions">Supported Versions: <a href="../18/xfunc-sql.html">18</a> / <strong>17</strong> / <a href="../16/xfunc-sql.html">16</a> / <a href="../15/xfunc-sql.html">15</a></div><nav class="pg-nav"><a class="pg-nav-prev" href="xproc.html" title="36.4. Procédures utilisateur"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> 36.4. Procédures utilisateur</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 17.11"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="extend.html" title="Chapitre 36. Étendre SQL"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/17/xfunc-sql.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="xfunc-overload.html" title="36.6. Surcharge des fonctions">36.6. Surcharge des fonctions <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav></div>
 
 ## 36\.5\. Fonctions en langage de requêtes (<acronym class="acronym">SQL</acronym>) { id="XFUNC-SQL" }
 
@@ -135,13 +135,23 @@ CALL clean_emp();
    Les arguments de fonctions SQL peuvent seulement être utilisés comme valeurs
    de données, et non pas comme identifiants. Du coup, par exemple, ceci est
    accepté :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
  INSERT INTO mytable VALUES ($1);
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
    mais ceci ne fonctionnera pas :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
  INSERT INTO $1 VALUES (42);
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p><div class="note"><h3 class="title">Note</h3><p>
     La possibilité d'utiliser des noms pour référencer les arguments d'une
     fonction SQL a été ajoutée à <span class="productname">PostgreSQL</span> 9.2.
@@ -208,17 +218,29 @@ SELECT ajoute(1, 2) AS reponse;
    Voici une fonction plus utile, qui pourrait être utilisée pour débiter un
    compte bancaire :
 
-   </p><pre class="programlisting">CREATE FUNCTION tf1 (no_compte integer, debit numeric) RETURNS numeric AS $$
+   </p></div>
+
+```sql
+CREATE FUNCTION tf1 (no_compte integer, debit numeric) RETURNS numeric AS $$
      UPDATE bank
         SET balance = balance - debit
         WHERE no_compte = tf1.no_compte;
     SELECT 1;
 $$ LANGUAGE SQL;
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
 
    Un utilisateur pourrait exécuter cette fonction pour débiter le compte 17 de
    100 000 euros ainsi :
-   </p><pre class="programlisting">SELECT tf1(17, 100.000);</pre><p>
+   </p></div>
+
+```sql
+SELECT tf1(17, 100.000);
+```
+
+<div class="pgContent"><p>
     </p><p>
      Dans cet exemple, nous choisissons le nom <code class="literal">no_compte</code>
      comme premier argument mais ce nom est identique au nom d'une colonne
@@ -232,25 +254,37 @@ $$ LANGUAGE SQL;
     Dans la pratique, on préférera vraisemblablement un résultat plus utile que
     la constante 1. Une définition plus probable est :
 
-</p><pre class="programlisting">CREATE FUNCTION tf1 (no_compte integer, debit numeric) RETURNS numeric AS $$
+</p></div>
+
+```sql
+CREATE FUNCTION tf1 (no_compte integer, debit numeric) RETURNS numeric AS $$
      UPDATE bank
         SET balance = balance - debit
         WHERE no_compte = tf1.no_compte;
     SELECT balance FROM banque WHERE no_compte = tf1.no_compte;
 $$ LANGUAGE SQL;
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
 
    qui ajuste le solde et renvoie sa nouvelle valeur.
    La même chose peut se faire en une commande en utilisant la clause
    <code class="literal">RETURNING</code> :
 
-   </p><pre class="programlisting">CREATE FUNCTION tf1 (no_compte integer, debit numeric) RETURNS numeric AS $$
+   </p></div>
+
+```sql
+CREATE FUNCTION tf1 (no_compte integer, debit numeric) RETURNS numeric AS $$
      UPDATE bank
         SET balance = balance - debit
         WHERE no_compte = tf1.no_compte
      RETURNING balance;
 $$ LANGUAGE SQL;
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p><p>
    Si le <code class="literal">SELECT</code> final ou la clause
    <code class="literal">RETURNING</code> dans une fonction <acronym class="acronym">SQL</acronym> ne
@@ -262,11 +296,16 @@ $$ LANGUAGE SQL;
    fonction <code class="function">add_em</code> retourne un type <code class="type">float8</code>
    à la place. Il suffit d'écrire :
 
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 CREATE FUNCTION add_em(integer, integer) RETURNS float8 AS $$
     SELECT $1 + $2;
 $$ LANGUAGE SQL;
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
 
    car la somme de type <code class="type">integer</code> peut être convertie
    implicitement en <code class="type">float8</code> (voir <a class="xref" href="typeconv.html" title="Chapitre 10. Conversion de types">Chapitre 10</a> or
@@ -334,13 +373,19 @@ SELECT nom, double_salaire(emp.*) AS reve
    composite. Voici un exemple de fonction renvoyant une seule ligne de type
    <code class="type">emp</code> :
 
-   </p><pre class="programlisting">CREATE FUNCTION nouvel_emp() RETURNS emp AS $$
+   </p></div>
+
+```sql
+CREATE FUNCTION nouvel_emp() RETURNS emp AS $$
     SELECT text 'Aucun' AS nom,
         1000.0 AS salaire,
         25 AS age,
         point '(2,2)' AS cubicle;
 $$ LANGUAGE SQL;
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
 
    Dans cet exemple, nous avons spécifié chacun des attributs avec une valeur
    constante, mais un quelconque calcul aurait pu être substitué à ces
@@ -367,9 +412,15 @@ DETAIL:  Final statement returns text instead of point at column 4.</code></pre>
     </p><p>
       Une autre façon de définir la même fonction est :
 
-      </p><pre class="programlisting">CREATE FUNCTION nouveau_emp() RETURNS emp AS $$
+      </p></div>
+
+```sql
+CREATE FUNCTION nouveau_emp() RETURNS emp AS $$
     SELECT ROW('Aucun', 1000.0, 25, '(2,2)')::emp;
-$$ LANGUAGE SQL;</pre><p>
+$$ LANGUAGE SQL;
+```
+
+<div class="pgContent"><p>
 
       Ici, nous écrivons un <code class="command">SELECT</code> qui renvoie seulement une
       colonne du bon type composite. Ceci n'est pas vraiment meilleur dans
@@ -523,19 +574,27 @@ DROP FUNCTION ajoute_n_produit (int, int);
      les paramètres en sortie doivent être incluses dans la liste des
      arguments. Par exemple, la procédure précédente permettant de débiter un
      compte bancaire pourrait être écrite ainsi :
-</p><pre class="programlisting">
+</p></div>
+
+```sql
 CREATE PROCEDURE tp1 (accountno integer, debit numeric, OUT new_balance numeric) AS $$
     UPDATE bank
         SET balance = balance - debit
         WHERE accountno = tp1.accountno
     RETURNING balance;
 $$ LANGUAGE SQL;
-</pre><p>
+```
+
+<div class="pgContent"><p>
      Pour appeler cette procédure, an argument matching the <code class="literal">OUT</code>
      parameter must be included. Il est habituel d'écrire <code class="literal">NULL</code>.
-</p><pre class="programlisting">
+</p></div>
+
+```sql
 CALL tp1(17, 100.0, NULL);
-</pre><p>
+```
+
+<div class="pgContent"><p>
      Si vous écrivez autre chose, cela doit être une expression qui est convertible
      implicitement vers le type déclaré du paramètre, comme pour les paramètres
      en entrée. Notez néanmoins qu'une telle expression ne sera pas évaluée.
@@ -737,12 +796,18 @@ SELECT *, upper(foonom) FROM recupfoo(1) AS t1;
       Par exemple, supposons que la table <code class="literal">foo</code> ait le même contenu que
       précédemment et écrivons :
 
-      </p><pre class="programlisting">CREATE FUNCTION recupfoo(int) RETURNS SETOF foo AS $$
+      </p></div>
+
+```sql
+CREATE FUNCTION recupfoo(int) RETURNS SETOF foo AS $$
     SELECT * FROM foo WHERE fooid = $1;
 $$ LANGUAGE SQL;
 
 SELECT * FROM recupfoo(1) AS t1;
-      </pre><p>
+      
+```
+
+<div class="pgContent"><p>
 
       Alors nous obtenons :
       </p><pre class="screen"> fooid | foosousid | foonom
@@ -755,7 +820,9 @@ SELECT * FROM recupfoo(1) AS t1;
       Il est aussi possible de renvoyer plusieurs lignes avec les colonnes
       définies par des paramètres en sortie, comme ceci :
 
-      </p><pre class="programlisting">
+      </p></div>
+
+```sql
 CREATE TABLE tab (y int, z int);
 INSERT INTO tab VALUES (1, 2), (3, 4), (5, 6), (7, 8);
 
@@ -773,7 +840,10 @@ SELECT * FROM sum_n_product_with_tab(10);
   15 |      50
   17 |      70
 (4 rows)
-      </pre><p>
+      
+```
+
+<div class="pgContent"><p>
 
       Le point clé ici est que vous devez écrire <code class="literal">RETURNS SETOF
        record</code> pour indiquer que la fonction renvoie plusieurs lignes
@@ -867,13 +937,23 @@ SELECT nom, listeenfant(nom) FROM noeuds;
       fonction renvoyant des lignes (SETOF) dans la liste SELECT d'une requête
       est pratiquement identique à celui d'une fonction SETOF écrite dans une
       clause <code class="literal">LATERAL FROM</code>. Par exemple :
-      </p><pre class="programlisting">
+      </p></div>
+
+```sql
 SELECT x, generate_series(1,5) AS g FROM tab;
-      </pre><p>
+      
+```
+
+<div class="pgContent"><p>
       est pratiquement équivalente à :
-      </p><pre class="programlisting">
+      </p></div>
+
+```sql
 SELECT x, g FROM tab, LATERAL generate_series(1,5) AS g;
-      </pre><p>
+      
+```
+
+<div class="pgContent"><p>
       Ce serait exactement la même chose, sauf que dans cet exemple spécifique,
       le planificateur pourrait choisir de placer <code class="structname">g</code> à
       l'extérieur de la jointure de boucle imbriquée puisque
@@ -904,9 +984,14 @@ SELECT x, g FROM tab, LATERAL generate_series(1,5) AS g;
       <code class="literal">FROM</code>. Dans de tels cas, chaque niveau d'imbrication
       est traité séparément, comme s'il s'agissait d'un élément
       <code class="literal">LATERAL ROWS FROM( ... )</code> séparé. Par exemple, dans
-      </p><pre class="programlisting">
+      </p></div>
+
+```sql
 SELECT srf1(srf2(x), srf3(y)), srf4(srf5(z)) FROM tab;
-      </pre><p>
+      
+```
+
+<div class="pgContent"><p>
       les fonctions SETOF <code class="function">srf2</code>, <code class="function">srf3</code>,
       et <code class="function">srf5</code> seront exécutées ligne par ligne pour chaque
       ligne de <code class="structname">tab</code>, puis <code class="function">srf1</code> et
@@ -921,9 +1006,14 @@ SELECT srf1(srf2(x), srf3(y)), srf4(srf5(z)) FROM tab;
       construction d'évaluation conditionnelle, telle que
       <code class="literal">CASE</code> ou <code class="literal">COALESCE</code>. Par exemple,
       considérez :
-      </p><pre class="programlisting">
-SELECT x, CASE WHEN x &gt; 0 THEN generate_series(1, 5) ELSE 0 END FROM tab;
-      </pre><p>
+      </p></div>
+
+```sql
+SELECT x, CASE WHEN x > 0 THEN generate_series(1, 5) ELSE 0 END FROM tab;
+      
+```
+
+<div class="pgContent"><p>
       Il pourrait sembler que cela produit cinq répétitions des lignes en
       entrée qui ont <code class="literal">x &gt; 0</code>, et une seule répétition des
       autres parce que <code class="function">generate_series(1, 5)</code> serait
@@ -998,12 +1088,17 @@ SELECT x, case_generate_series(y &gt; 0, 1, z, 5) FROM tab;
       L'exemple précédent, sum-and-product, peut se faire aussi de la façon
       suivante :
 
-      </p><pre class="programlisting">
+      </p></div>
+
+```sql
 CREATE FUNCTION sum_n_product_with_tab (x int)
 RETURNS TABLE(sum int, product int) AS $$
     SELECT $1 + tab.y, $1 * tab.y FROM tab;
 $$ LANGUAGE SQL;
-      </pre><p>
+      
+```
+
+<div class="pgContent"><p>
 
       Il n'est pas autorisé d'utiliser explicitement des paramètres
       <code class="literal">OUT</code> ou <code class="literal">INOUT</code> avec la notation
@@ -1155,9 +1250,14 @@ SELECT concat_values('|', 1, 4, 2);
       sensibles aux collationnements se trouvant dans le corps de la
       fonction. Par exemple, en utilisant la fonction
       <code class="function">anyleast</code> décrite ci-dessus, le résultat de
-      </p><pre class="programlisting">
+      </p></div>
+
+```sql
 SELECT anyleast('abc'::text, 'ABC');
-      </pre><p>
+      
+```
+
+<div class="pgContent"><p>
       dépendra du collationnement par défaut de l'instance. Ainsi, pour
       la locale <code class="literal">C</code>, le résultat sera <code class="literal">ABC</code>,
       alors que pour de nombreuses autres locales, la fonction retournera
@@ -1165,9 +1265,14 @@ SELECT anyleast('abc'::text, 'ABC');
       particulier peut être forcé lors de l'appel de la fonction en
       spécifiant la clause <code class="literal">COLLATE</code> pour chacun des
       arguments, par exemple
-      </p><pre class="programlisting">
+      </p></div>
+
+```sql
 SELECT anyleast('abc'::text, 'ABC' COLLATE "C");
-      </pre><p>
+      
+```
+
+<div class="pgContent"><p>
       Par ailleurs, si vous souhaitez qu'une fonction opère avec un
       collationnement particulier, sans tenir compte du collationnement
       des paramètres qui lui seront fournis, il faudra alors spécifier la
@@ -1176,11 +1281,16 @@ SELECT anyleast('abc'::text, 'ABC' COLLATE "C");
       <code class="function">anyleast</code> utilisera systématiquement la locale
       <code class="literal">fr_FR</code> pour la comparaison des chaines de
       caractères :
-      </p><pre class="programlisting">
+      </p></div>
+
+```sql
 CREATE FUNCTION anyleast (VARIADIC anyarray) RETURNS anyelement AS $$
     SELECT min($1[i] COLLATE "fr_FR") FROM generate_subscripts($1, 1) g(i);
 $$ LANGUAGE SQL;
-      </pre><p>
+      
+```
+
+<div class="pgContent"><p>
       Mais il convient de bien noter que cette modification risque
       d'entraîner une erreur si des données d'un type non sensible au
       collationnement lui sont fournies.
@@ -1194,4 +1304,4 @@ $$ LANGUAGE SQL;
       Le comportement des paramètres collationnables peut donc être
       assimilé à une forme limitée de polymorphisme, uniquement
       applicable aux types de données textuels.
-     </p></div>
+     </p><nav class="pg-nav pg-nav-bottom"><a class="pg-nav-prev" href="xproc.html" title="36.4. Procédures utilisateur"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> 36.4. Procédures utilisateur</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 17.11"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="extend.html" title="Chapitre 36. Étendre SQL"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/17/xfunc-sql.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="xfunc-overload.html" title="36.6. Surcharge des fonctions">36.6. Surcharge des fonctions <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav><div class="pg-correction"><p class="pg-correction-title">Proposer une correction</p><ul><li><strong>Sur le fond</strong> : si vous voyez quelque chose dans la documentation qui n'est pas correct, qui ne correspond pas à votre expérience de la fonctionnalité concernée ou qui demande à être précisé, utilisez <a href="https://www.postgresql.org/account/comments/new/17/xfunc-sql.html">ce formulaire</a> pour signaler un problème de documentation au projet PostgreSQL (en anglais).</li><li><strong>Sur la traduction</strong> : si la traduction française est fausse, maladroite ou incomplète, <a href="https://github.com/postgresqlfr/www/edit/main/trad/xfunc.po">modifiez le fichier de traduction</a> sur GitHub.</li></ul></div></div>

@@ -1,0 +1,128 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 19 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/alter_event_trigger.sgml:8 ref/alter_event_trigger.sgml:12
+msgid "ALTER EVENT TRIGGER"
+msgstr "ALTER EVENT TRIGGER"
+
+#. refentry/refmeta
+#: ref/alter_event_trigger.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/alter_event_trigger.sgml:18
+msgid "<refname>ALTER EVENT TRIGGER</refname>"
+msgstr "<refname>ALTER EVENT TRIGGER</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/alter_event_trigger.sgml:19
+msgid "change the definition of an event trigger"
+msgstr "modifier la définition d'un trigger sur un événement"
+
+#. refentry/refsect1/title
+#: ref/alter_event_trigger.sgml:32
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/alter_event_trigger.sgml:35
+msgid ""
+"<command>ALTER EVENT TRIGGER</command> changes properties of an existing "
+"event trigger."
+msgstr ""
+"<command>ALTER EVENT TRIGGER</command> modifie les propriétés d'un trigger "
+"sur événement existant."
+
+#. refentry/refsect1/para
+#: ref/alter_event_trigger.sgml:40
+msgid "You must be superuser to alter an event trigger."
+msgstr ""
+"Vous devez être superutilisateur pour modifier un trigger sur événement."
+
+#. refentry/refsect1/title
+#: ref/alter_event_trigger.sgml:45
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_event_trigger.sgml:49
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_event_trigger.sgml:52
+msgid "The name of an existing trigger to alter."
+msgstr "Le nom d'un trigger existant à modifier."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_event_trigger.sgml:58
+msgid "<replaceable class=\"parameter\">new_owner</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_propriétaire</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_event_trigger.sgml:61
+msgid "The user name of the new owner of the event trigger."
+msgstr "Le nom d'utilisateur du nouveau propriétaire du trigger sur événement."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_event_trigger.sgml:67
+msgid "<replaceable class=\"parameter\">new_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_nom</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_event_trigger.sgml:70
+msgid "The new name of the event trigger."
+msgstr "Le nouveau nom du trigger sur événement."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_event_trigger.sgml:76
+msgid ""
+"<literal>DISABLE</literal>/<literal>ENABLE [ REPLICA | ALWAYS ]</literal>"
+msgstr ""
+"<literal>DISABLE</literal>/<literal>ENABLE [ REPLICA | ALWAYS ]</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_event_trigger.sgml:79
+msgid ""
+"These forms configure the firing of event triggers. A disabled trigger is "
+"still known to the system, but is not executed when its triggering event "
+"occurs. See also <xref linkend=\"guc-session-replication-role\"/>."
+msgstr ""
+"Ces formes configurent le déclenchement des triggers sur événement. Un "
+"trigger désactivé est toujours connu du système mais il n'est pas exécuté si "
+"un événement intervient. Voir aussi <xref linkend=\"guc-session-replication-"
+"role\"/>."
+
+#. refentry/refsect1/title
+#: ref/alter_event_trigger.sgml:89
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/alter_event_trigger.sgml:92
+msgid ""
+"There is no <command>ALTER EVENT TRIGGER</command> statement in the SQL "
+"standard."
+msgstr ""
+"Il n'existe pas de commande <command>ALTER EVENT TRIGGER</command> dans le "
+"standard SQL."
+
+#. refentry/refsect1/title
+#: ref/alter_event_trigger.sgml:98
+msgid "See Also"
+msgstr "Voir aussi"

@@ -1,0 +1,510 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 1 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: oid2name.sgml:120
+#, fuzzy
+#| msgid ""
+#| "display more information about each object shown: tablespace name, schema "
+#| "name, and OID."
+msgid ""
+"display more information about each object shown: tablespace name, schema "
+"name, OID and path."
+msgstr ""
+"affiche plus d'informations sur chaque objet affiché&nbsp;: nom du "
+"tablespace, nom du schéma et OID"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 68 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: oid2name.sgml:5 oid2name.sgml:9
+msgid "oid2name"
+msgstr "oid2name"
+
+#. refentry/refmeta
+#: oid2name.sgml:10
+msgid "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+msgstr "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+
+#. refentry/refnamediv
+#: oid2name.sgml:15
+msgid "<refname>oid2name</refname>"
+msgstr "<refname>oid2name</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: oid2name.sgml:16
+msgid ""
+"resolve OIDs and file nodes in a <productname>PostgreSQL</productname> data "
+"directory"
+msgstr ""
+"résoudre les OID et les noms de fichiers dans le répertoire des données de "
+"<productname>PostgreSQL</productname>"
+
+#. refentry/refsect1/title
+#: oid2name.sgml:27
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: oid2name.sgml:30
+msgid ""
+"<application>oid2name</application> is a utility program that helps "
+"administrators to examine the file structure used by PostgreSQL. To make use "
+"of it, you need to be familiar with the database file structure, which is "
+"described in <xref linkend=\"storage\"/>."
+msgstr ""
+"<application>oid2name</application> est un outil qui aide les administrateurs"
+" à examiner la structure des fichiers utilisée par PostgreSQL. Pour "
+"l'utiliser, vous devez connaître la structure de fichiers utilisée de la base"
+" de données. Elle est décrite dans <xref linkend=\"storage\"/>."
+
+#. refentry/refsect1/note/para
+#: oid2name.sgml:38
+msgid ""
+"The name <quote>oid2name</quote> is historical, and is actually rather "
+"misleading, since most of the time when you use it, you will really be "
+"concerned with tables' filenode numbers (which are the file names visible in "
+"the database directories). Be sure you understand the difference between "
+"table OIDs and table filenodes!"
+msgstr ""
+"Le nom <quote>oid2name</quote> est historique, et est maintenant plutôt "
+"contradictoire car la plupart du temps, quand vous l'utiliserez, vous aurez "
+"besoin de connaître les numéros des filenode des tables (qui sont le nom des "
+"fichiers visibles dans les répertoires des bases de données). Assurez-vous de"
+" bien comprendre la différence entre les OID des tables et leur "
+"filenode&nbsp;!"
+
+#. refentry/refsect1/para
+#: oid2name.sgml:47
+msgid ""
+"<application>oid2name</application> connects to a target database and "
+"extracts OID, filenode, and/or table name information. You can also have it "
+"show database OIDs or tablespace OIDs."
+msgstr ""
+"<application>oid2name</application> se connecte à une base de données cible "
+"et extrait OID, filenode, et/ou nom de table. Vous pouvez aussi afficher les "
+"OID des bases et des tablespaces."
+
+#. refentry/refsect1/title
+#: oid2name.sgml:55
+msgid "Options"
+msgstr "Options"
+
+#. refentry/refsect1/para
+#: oid2name.sgml:58
+msgid ""
+"<application>oid2name</application> accepts the following command-line "
+"arguments:"
+msgstr ""
+"<application>oid2name</application> accepte les arguments suivants en ligne "
+"de commande&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: oid2name.sgml:63
+msgid "<option>-f <replaceable class=\"parameter\">filenode</replaceable></option>"
+msgstr ""
+"<option>-f <replaceable class=\"parameter\">filenode</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: oid2name.sgml:64
+msgid ""
+"<option>--filenode=<replaceable "
+"class=\"parameter\">filenode</replaceable></option>"
+msgstr ""
+"<option>--filenode=<replaceable "
+"class=\"parameter\">filenode</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: oid2name.sgml:65
+msgid "show info for table with filenode <replaceable>filenode</replaceable>."
+msgstr ""
+"affiche des informations sur la table identifiée par "
+"<replaceable>filenode</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: oid2name.sgml:69
+msgid "<option>-i</option>"
+msgstr "<option>-i</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: oid2name.sgml:70
+msgid "<option>--indexes</option>"
+msgstr "<option>--indexes</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: oid2name.sgml:71
+msgid "include indexes and sequences in the listing."
+msgstr "inclut les index et séquences dans la liste"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: oid2name.sgml:75
+msgid "<option>-o <replaceable class=\"parameter\">oid</replaceable></option>"
+msgstr "<option>-o <replaceable class=\"parameter\">oid</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: oid2name.sgml:76
+msgid "<option>--oid=<replaceable class=\"parameter\">oid</replaceable></option>"
+msgstr "<option>--oid=<replaceable class=\"parameter\">oid</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: oid2name.sgml:77
+msgid "show info for table with OID <replaceable>oid</replaceable>."
+msgstr ""
+"affiche des informations sur la table d'OID <replaceable>oid</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: oid2name.sgml:81
+msgid "<option>-q</option>"
+msgstr "<option>-q</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: oid2name.sgml:82
+msgid "<option>--quiet</option>"
+msgstr "<option>--quiet</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: oid2name.sgml:83
+msgid "omit headers (useful for scripting)."
+msgstr "omet les en-têtes (utile pour scripter)"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: oid2name.sgml:87
+msgid "<option>-s</option>"
+msgstr "<option>-s</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: oid2name.sgml:88
+msgid "<option>--tablespaces</option>"
+msgstr "<option>--tablespaces</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: oid2name.sgml:89
+msgid "show tablespace OIDs."
+msgstr "affiche les OID des tablespaces"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: oid2name.sgml:93
+msgid "<option>-S</option>"
+msgstr "<option>-S</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: oid2name.sgml:94
+msgid "<option>--system-objects</option>"
+msgstr "<option>--system-objects</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: oid2name.sgml:95
+msgid ""
+"include system objects (those in <option>information_schema</option>, "
+"<option>pg_toast</option> and <option>pg_catalog</option> schemas)."
+msgstr ""
+"inclut les objets systèmes (ceux compris dans les schémas "
+"<option>information_schema</option>, <option>pg_toast</option> et "
+"<option>pg_catalog</option>)"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: oid2name.sgml:102
+msgid ""
+"<option>-t <replaceable "
+"class=\"parameter\">tablename_pattern</replaceable></option>"
+msgstr ""
+"<option>-t <replaceable "
+"class=\"parameter\">tablename_pattern</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: oid2name.sgml:103
+msgid ""
+"<option>--table=<replaceable "
+"class=\"parameter\">tablename_pattern</replaceable></option>"
+msgstr ""
+"<option>--table=<replaceable "
+"class=\"parameter\">tablename_pattern</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: oid2name.sgml:104
+msgid ""
+"show info for table(s) matching <replaceable "
+"class=\"parameter\">tablename_pattern</replaceable>."
+msgstr ""
+"affiche des informations sur les tables dont le nom correspond au motif "
+"<replaceable>motif_nom_table</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: oid2name.sgml:108
+msgid "<option>-V</option>"
+msgstr "<option>-V</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: oid2name.sgml:109
+msgid "<option>--version</option>"
+msgstr "<option>--version</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: oid2name.sgml:112
+msgid "Print the <application>oid2name</application> version and exit."
+msgstr "Affiche la version d'<application>oid2name</application>, puis quitte."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: oid2name.sgml:118
+msgid "<option>-x</option>"
+msgstr "<option>-x</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: oid2name.sgml:119
+msgid "<option>--extended</option>"
+msgstr "<option>--extended</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: oid2name.sgml:127
+msgid "<option>--help</option>"
+msgstr "<option>--help</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: oid2name.sgml:130
+msgid ""
+"Show help about <application>oid2name</application> command line arguments, "
+"and exit."
+msgstr ""
+"Affiche l'aide sur les arguments en ligne de commande de "
+"<application>oid2name</application>, puis quitte."
+
+#. refentry/refsect1/para
+#: oid2name.sgml:139
+msgid ""
+"<application>oid2name</application> also accepts the following command-line "
+"arguments for connection parameters:"
+msgstr ""
+"<application>oid2name</application> accepte aussi les arguments suivants sur "
+"la ligne de commande, en tant que paramètres de connexion&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: oid2name.sgml:144
+msgid "<option>-d <replaceable class=\"parameter\">database</replaceable></option>"
+msgstr ""
+"<option>-d <replaceable class=\"parameter\">nom_base</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: oid2name.sgml:145
+msgid ""
+"<option>--dbname=<replaceable "
+"class=\"parameter\">database</replaceable></option>"
+msgstr ""
+"<option>--dbname=<replaceable "
+"class=\"parameter\">nom_base</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: oid2name.sgml:146
+msgid "database to connect to."
+msgstr "base de données où se connecter"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: oid2name.sgml:150
+msgid "<option>-h <replaceable class=\"parameter\">host</replaceable></option>"
+msgstr "<option>-h <replaceable class=\"parameter\">hôte</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: oid2name.sgml:151
+msgid "<option>--host=<replaceable class=\"parameter\">host</replaceable></option>"
+msgstr ""
+"<option>--host=<replaceable class=\"parameter\">hôte</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: oid2name.sgml:152
+msgid "database server's host."
+msgstr "hôte du serveur de base de données"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: oid2name.sgml:156
+msgid "<option>-H <replaceable class=\"parameter\">host</replaceable></option>"
+msgstr "<option>-H <replaceable class=\"parameter\">host</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: oid2name.sgml:157
+msgid ""
+"database server's host. Use of this parameter is "
+"<emphasis>deprecated</emphasis> as of <productname>PostgreSQL</productname> "
+"12."
+msgstr ""
+"hôte du serveur de base de données. L'utilisation de ce paramètre est "
+"<emphasis>dépréciée</emphasis> à compter de "
+"<productname>PostgreSQL</productname> 12."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: oid2name.sgml:163
+msgid "<option>-p <replaceable class=\"parameter\">port</replaceable></option>"
+msgstr "<option>-p <replaceable class=\"parameter\">port</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: oid2name.sgml:164
+msgid "<option>--port=<replaceable class=\"parameter\">port</replaceable></option>"
+msgstr ""
+"<option>--port=<replaceable class=\"parameter\">port</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: oid2name.sgml:165
+msgid "database server's port."
+msgstr "port du serveur de base de données"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: oid2name.sgml:169
+msgid "<option>-U <replaceable class=\"parameter\">username</replaceable></option>"
+msgstr ""
+"<option>-U <replaceable "
+"class=\"parameter\">nom_utilisateur</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: oid2name.sgml:170
+msgid ""
+"<option>--username=<replaceable "
+"class=\"parameter\">username</replaceable></option>"
+msgstr ""
+"<option>--username=<replaceable "
+"class=\"parameter\">nom_utilisateur</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: oid2name.sgml:171
+msgid "user name to connect as."
+msgstr "nom d'utilisateur pour la connexion"
+
+#. refentry/refsect1/para
+#: oid2name.sgml:178
+msgid ""
+"To display specific tables, select which tables to show by using "
+"<option>-o</option>, <option>-f</option> and/or <option>-t</option>. "
+"<option>-o</option> takes an OID, <option>-f</option> takes a filenode, and "
+"<option>-t</option> takes a table name (actually, it's a "
+"<literal>LIKE</literal> pattern, so you can use things like "
+"<literal>foo%</literal>). You can use as many of these options as you like, "
+"and the listing will include all objects matched by any of the options. But "
+"note that these options can only show objects in the database given by "
+"<option>-d</option>."
+msgstr ""
+"Pour afficher des tables spécifiques, sélectionnez les tables à afficher en "
+"utilisant <option>-o</option>, <option>-f</option> et/ou <option>-t</option>."
+" <option>-o</option> prend un OID, <option>-f</option> prend un filenode, et "
+"<option>-t</option> prend un nom de table (en fait, c'est un modèle de type "
+"<literal>LIKE</literal>, donc vous pouvez utiliser <literal>foo%</literal> "
+"par exemple). Vous pouvez utiliser autant d'options que vous le souhaitez, et"
+" la liste incluera tous les objets en se basant sur chaque option. Mais notez"
+" que ces options peuvent seulement afficher des objets appartenant à la base "
+"de données indiquée par l'option <option>-d</option>."
+
+#. refentry/refsect1/para
+#: oid2name.sgml:191
+msgid ""
+"If you don't give any of <option>-o</option>, <option>-f</option> or "
+"<option>-t</option>, but do give <option>-d</option>, it will list all tables"
+" in the database named by <option>-d</option>. In this mode, the "
+"<option>-S</option> and <option>-i</option> options control what gets listed."
+msgstr ""
+"Si vous n'utilisez pas <option>-o</option>, <option>-f</option> et "
+"<option>-t</option>, mais que vous passez l'option <option>-d</option>, cela "
+"listera toutes les tables dans la base nommée par l'option "
+"<option>-d</option>. Dans ce mode, les options <option>-S</option> et "
+"<option>-i</option> contrôlent ce qui est listé."
+
+#. refentry/refsect1/para
+#: oid2name.sgml:198
+msgid ""
+"If you don't give <option>-d</option> either, it will show a listing of "
+"database OIDs. Alternatively you can give <option>-s</option> to get a "
+"tablespace listing."
+msgstr ""
+"Si vous ne passez pas non plus <option>-d</option>, cela affichera une liste "
+"des OID de bases de données. Autrement, vous pouvez passer l'option "
+"<option>-s</option> pour obtenir une liste des tablespaces."
+
+#. refentry/refsect1/title
+#: oid2name.sgml:205
+msgid "Environment"
+msgstr "Environnement"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: oid2name.sgml:209
+msgid "<envar>PGHOST</envar>"
+msgstr "<envar>PGHOST</envar>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: oid2name.sgml:210
+msgid "<envar>PGPORT</envar>"
+msgstr "<envar>PGPORT</envar>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: oid2name.sgml:211
+msgid "<envar>PGUSER</envar>"
+msgstr "<envar>PGUSER</envar>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: oid2name.sgml:215
+msgid "Default connection parameters."
+msgstr "Paramètres de connexion par défaut."
+
+#. refentry/refsect1/para
+#: oid2name.sgml:222
+msgid ""
+"This utility, like most other <productname>PostgreSQL</productname> "
+"utilities, also uses the environment variables supported by "
+"<application>libpq</application> (see <xref linkend=\"libpq-envars\"/>)."
+msgstr ""
+"Cet utilitaire, comme la plupart des autres utilitaires "
+"<productname>PostgreSQL</productname>, utilise également les variables "
+"d'environnement supportées par <application>libpq</application> (voir <xref "
+"linkend=\"libpq-envars\"/>)."
+
+#. refentry/refsect1/para
+#: oid2name.sgml:228
+msgid ""
+"The environment variable <envar>PG_COLOR</envar> specifies whether to use "
+"color in diagnostic messages. Possible values are <literal>always</literal>, "
+"<literal>auto</literal> and <literal>never</literal>."
+msgstr ""
+"La variable d'environnement <envar>PG_COLOR</envar> indique s'il faut "
+"utiliser la couleur dans les messages de diagnostic. Les valeurs possibles "
+"sont <literal>always</literal>, <literal>auto</literal> et "
+"<literal>never</literal>."
+
+#. refentry/refsect1/title
+#: oid2name.sgml:236
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: oid2name.sgml:239
+msgid ""
+"<application>oid2name</application> requires a running database server with "
+"non-corrupt system catalogs. It is therefore of only limited use for "
+"recovering from catastrophic database corruption situations."
+msgstr ""
+"<application>oid2name</application> requiert une base de données en cours "
+"d'exécution avec des catalogues systèmes non corrompus. Du coup, son "
+"utilisation est assez limitée si le but est de restaurer certains objets "
+"après une corruption importante de la base de données."
+
+#. refentry/refsect1/title
+#: oid2name.sgml:246
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/title
+#: oid2name.sgml:369
+msgid "Author"
+msgstr "Auteur"
+
+#. refentry/refsect1/para
+#: oid2name.sgml:372
+msgid "B. Palmer <email>bpalmer@crimelabs.net</email>"
+msgstr "B. Palmer <email>bpalmer@crimelabs.net</email>"

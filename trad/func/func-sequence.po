@@ -1,0 +1,393 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 4 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-sequence.sgml:150
+msgid "pg_get_sequence_data"
+msgstr ""
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-sequence.sgml:152
+msgid ""
+"<function>pg_get_sequence_data</function> ( <type>regclass</type> ) "
+"<returnvalue>record</returnvalue> ( <parameter>last_value</parameter> "
+"<type>bigint</type>, <parameter>is_called</parameter> <type>bool</type>, "
+"<parameter>page_lsn</parameter> <type>pg_lsn</type> )"
+msgstr ""
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-sequence.sgml:159
+msgid ""
+"Returns information about the sequence. <structfield>last_value</structfield>"
+" is the last sequence value written to disk. If caching is used, this value "
+"can be greater than the last value handed out from the sequence. "
+"<structfield>is_called</structfield> indicates whether the sequence has been "
+"used. <structfield>page_lsn</structfield> is the LSN corresponding to the "
+"most recent WAL record that modified this sequence relation. This function "
+"returns a row of NULL values if the specified relation OID does not exist, if"
+" it is not a sequence, if the current user lacks <literal>SELECT</literal> "
+"privilege on the sequence, if the sequence is another session's temporary "
+"sequence, or if it is an unlogged sequence on a standby server."
+msgstr ""
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-sequence.sgml:173
+msgid ""
+"This function is primarily intended for internal use by pg_dump and by "
+"logical replication to synchronize sequences."
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 1 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-sequence.sgml:69
+#, fuzzy
+#| msgid ""
+#| "Sets the sequence object's current value, and optionally its "
+#| "<literal>is_called</literal> flag. The two-parameter form sets the sequence's"
+#| " <literal>last_value</literal> field to the specified value and sets its "
+#| "<literal>is_called</literal> field to <literal>true</literal>, meaning that "
+#| "the next <function>nextval</function> will advance the sequence before "
+#| "returning a value. The value that will be reported by "
+#| "<function>currval</function> is also set to the specified value. In the "
+#| "three-parameter form, <literal>is_called</literal> can be set to either "
+#| "<literal>true</literal> or <literal>false</literal>. <literal>true</literal> "
+#| "has the same effect as the two-parameter form. If it is set to "
+#| "<literal>false</literal>, the next <function>nextval</function> will return "
+#| "exactly the specified value, and sequence advancement commences with the "
+#| "following <function>nextval</function>. Furthermore, the value reported by "
+#| "<function>currval</function> is not changed in this case. For example,"
+msgid ""
+"Sets the sequence object's current value, and optionally its "
+"<structfield>is_called</structfield> flag. The two-parameter form sets the "
+"sequence's <structfield>last_value</structfield> field to the specified value"
+" and sets its <structfield>is_called</structfield> field to "
+"<literal>true</literal>, meaning that the next <function>nextval</function> "
+"will advance the sequence before returning a value. The value that will be "
+"reported by <function>currval</function> is also set to the specified value. "
+"In the three-parameter form, <structfield>is_called</structfield> can be set "
+"to either <literal>true</literal> or <literal>false</literal>. "
+"<literal>true</literal> has the same effect as the two-parameter form. If it "
+"is set to <literal>false</literal>, the next <function>nextval</function> "
+"will return exactly the specified value, and sequence advancement commences "
+"with the following <function>nextval</function>. Furthermore, the value "
+"reported by <function>currval</function> is not changed in this case. For "
+"example,"
+msgstr ""
+"Configure la valeur actuelle de l'objet séquence, et en option son drapeau "
+"<literal>is_called</literal>. La syntaxe à deux paramètres configure le champ"
+" <literal>last_value</literal> à la valeur indiquée et configure le champ "
+"<literal>is_called</literal> à la valeur <literal>true</literal>, signifiant "
+"que le prochain appel à <function>nextval</function> avancera la séquence "
+"avant de renvoyer la valeur. La valeur qui sera alors rapportée par "
+"<function>currval</function> est aussi configurée à la valeur indiquée. Dans "
+"la syntaxe à trois paramètres, <literal>is_called</literal> peut être "
+"configuré à <literal>true</literal> ou à <literal>false</literal>. "
+"<literal>true</literal> a le même effet que dans la syntaxe à deux "
+"paramètres. S'il est configuré à <literal>false</literal>, le prochain appel "
+"à <function>nextval</function> renverra exactement la valeur indiqué, et "
+"l'avancement de la séquence commence avec le <function>nextval</function> "
+"suivant. De plus, la valeur renvoyée par <function>currval</function> n'est "
+"pas modifiée dans ce cas. Par exemple,"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 26 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: func/func-sequence.sgml:2
+msgid "Sequence Manipulation Functions"
+msgstr "Fonctions de manipulation de séquence"
+
+#. sect1/indexterm/primary
+#: func/func-sequence.sgml:5
+msgid "sequence"
+msgstr "séquence"
+
+#. sect1/para
+#: func/func-sequence.sgml:9
+msgid ""
+"This section describes functions for operating on <firstterm>sequence "
+"objects</firstterm>, also called sequence generators or just sequences. "
+"Sequence objects are special single-row tables created with <xref "
+"linkend=\"sql-createsequence\"/>. Sequence objects are commonly used to "
+"generate unique identifiers for rows of a table. The sequence functions, "
+"listed in <xref linkend=\"functions-sequence-table\"/>, provide simple, "
+"multiuser-safe methods for obtaining successive sequence values from sequence"
+" objects."
+msgstr ""
+"Cette section décrit les fonctions pour opérer sur des <firstterm>objets "
+"séquence</firstterm>, aussi appelés des générateurs de séquence ou plus "
+"simplement séquences. Les objets séquence sont des tables spéciales à une "
+"ligne créées avec l'ordre <xref linkend=\"sql-createsequence\"/>. Les objets "
+"séquence sont habituellement utilisés pour générer des identifiants uniques "
+"pour les lignes d'une table. Les fonctions pour séquence, listées dans <xref "
+"linkend=\"functions-sequence-table\"/>, fournissent des méthodes simples, "
+"sûres pour la concurrence d'utilisateur, permettent d'obtenir des valeurs "
+"successives de séquence à partir d'objets séquence."
+
+#. sect1/table/title
+#: func/func-sequence.sgml:21
+msgid "Sequence Functions"
+msgstr "Fonctions pour séquence"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-sequence.sgml:26
+msgid "Function"
+msgstr "Fonction"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-sequence.sgml:29
+msgid "Description"
+msgstr "Description"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-sequence.sgml:38
+msgid "nextval"
+msgstr "nextval"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-sequence.sgml:40
+msgid ""
+"<function>nextval</function> ( <type>regclass</type> ) "
+"<returnvalue>bigint</returnvalue>"
+msgstr ""
+"<function>nextval</function> ( <type>regclass</type> ) "
+"<returnvalue>bigint</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-sequence.sgml:44
+msgid ""
+"Advances the sequence object to its next value and returns that value. This "
+"is done atomically: even if multiple sessions execute "
+"<function>nextval</function> concurrently, each will safely receive a "
+"distinct sequence value. If the sequence object has been created with default"
+" parameters, successive <function>nextval</function> calls will return "
+"successive values beginning with 1. Other behaviors can be obtained by using "
+"appropriate parameters in the <xref linkend=\"sql-createsequence\"/> command."
+msgstr ""
+"Avance l'objet séquence à sa prochaine valeur et renvoie cette valeur. Ceci "
+"est fait de façon atomique&nbsp;: même si plusieurs sessions exécutent "
+"<function>nextval</function> en même temps, chacune recevra une valeur "
+"distincte de séquence. Si l'objet séquence a été créé avec les paramètres par"
+" défaut, les appels successifs à <function>nextval</function> renverront les "
+"valeurs successives en partant de 1. D'autres comportements peuvent être "
+"obtenus en utilisant les paramètres appropriés dans la commande <xref "
+"linkend=\"sql-createsequence\"/>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-sequence.sgml:55
+msgid ""
+"This function requires <literal>USAGE</literal> or <literal>UPDATE</literal> "
+"privilege on the sequence."
+msgstr ""
+"Cette fonction nécessite le droit <literal>USAGE</literal> ou "
+"<literal>UPDATE</literal> sur la séquence."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-sequence.sgml:63
+msgid "setval"
+msgstr "setval"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-sequence.sgml:65
+msgid ""
+"<function>setval</function> ( <type>regclass</type>, <type>bigint</type> "
+"<optional>, <type>boolean</type> </optional> ) "
+"<returnvalue>bigint</returnvalue>"
+msgstr ""
+"<function>setval</function> ( <type>regclass</type>, <type>bigint</type> "
+"<optional>, <type>boolean</type> </optional> ) "
+"<returnvalue>bigint</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-sequence.sgml:91
+msgid ""
+"The result returned by <function>setval</function> is just the value of its "
+"second argument."
+msgstr ""
+"Le résultat renvoyé par <function>setval</function> est simplement la valeur "
+"de son deuxième argument."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-sequence.sgml:95
+msgid ""
+"This function requires <literal>UPDATE</literal> privilege on the sequence."
+msgstr ""
+"Cette fonction nécessite le droit <literal>UPDATE</literal> sur la séquence."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-sequence.sgml:103
+msgid "currval"
+msgstr "currval"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-sequence.sgml:105
+msgid ""
+"<function>currval</function> ( <type>regclass</type> ) "
+"<returnvalue>bigint</returnvalue>"
+msgstr ""
+"<function>currval</function> ( <type>regclass</type> ) "
+"<returnvalue>bigint</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-sequence.sgml:109
+msgid ""
+"Returns the value most recently obtained by <function>nextval</function> for "
+"this sequence in the current session. (An error is reported if "
+"<function>nextval</function> has never been called for this sequence in this "
+"session.) Because this is returning a session-local value, it gives a "
+"predictable answer whether or not other sessions have executed "
+"<function>nextval</function> since the current session did."
+msgstr ""
+"Renvoie la valeur la plus récemment obtenue par <function>nextval</function> "
+"pour cette séquence dans le session courante. (Une erreur est renvoyée si "
+"<function>nextval</function> n'a jamais été appelé par cette séquence dans "
+"cette session.) Comme cela renvoie une valeur locale à la session, la réponse"
+" est prévisible que d'autres sessions aient <function>nextval</function> ou "
+"pas depuis que la session courant l'a fait."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-sequence.sgml:118
+msgid ""
+"This function requires <literal>USAGE</literal> or <literal>SELECT</literal> "
+"privilege on the sequence."
+msgstr ""
+"Cette fonction nécessite le droit <literal>USAGE</literal> ou le droit "
+"<literal>SELECT</literal> sur la séquence."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-sequence.sgml:126
+msgid "lastval"
+msgstr "lastval"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-sequence.sgml:128
+msgid "<function>lastval</function> () <returnvalue>bigint</returnvalue>"
+msgstr "<function>lastval</function> () <returnvalue>bigint</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-sequence.sgml:132
+msgid ""
+"Returns the value most recently returned by <function>nextval</function> in "
+"the current session. This function is identical to "
+"<function>currval</function>, except that instead of taking the sequence name"
+" as an argument it refers to whichever sequence <function>nextval</function> "
+"was most recently applied to in the current session. It is an error to call "
+"<function>lastval</function> if <function>nextval</function> has not yet been"
+" called in the current session."
+msgstr ""
+"Renvoie la valeur la plus récemment renvoyée par la fonction "
+"<function>nextval</function> dans la session courante. Cette fonction est "
+"identique à <function>currval</function>, sauf qu'au lieu de prendre le nom "
+"de la séquence en argument, elle se réfère à la dernière séquence utilisée "
+"avec <function>nextval</function> dans la session courante. Une erreur est "
+"renvoyé si <function>lastval</function> a été appelée alors que "
+"<function>nextval</function> ne l'a pas été dans la session courante."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-sequence.sgml:142
+msgid ""
+"This function requires <literal>USAGE</literal> or <literal>SELECT</literal> "
+"privilege on the last used sequence."
+msgstr ""
+"Cette fonction nécessite le droit <literal>USAGE</literal> ou le droit "
+"<literal>SELECT</literal> sur la dernière séquence utilisée."
+
+#. sect1/caution/para
+#: func/func-sequence.sgml:183
+msgid ""
+"To avoid blocking concurrent transactions that obtain numbers from the same "
+"sequence, the value obtained by <function>nextval</function> is not reclaimed"
+" for re-use if the calling transaction later aborts. This means that "
+"transaction aborts or database crashes can result in gaps in the sequence of "
+"assigned values. That can happen without a transaction abort, too. For "
+"example an <command>INSERT</command> with an <literal>ON CONFLICT</literal> "
+"clause will compute the to-be-inserted tuple, including doing any required "
+"<function>nextval</function> calls, before detecting any conflict that would "
+"cause it to follow the <literal>ON CONFLICT</literal> rule instead. Thus, "
+"<productname>PostgreSQL</productname> sequence objects <emphasis>cannot be "
+"used to obtain <quote>gapless</quote> sequences</emphasis>."
+msgstr ""
+"Pour éviter le blocage de transactions concurrentes pour l'obtention de "
+"nombres provenant de la même séquence, la valeur obtenue par "
+"<function>nextval</function> n'est pas réclamée pour une réutilisation si la "
+"transaction appelante s'annule après coup. Ceci signifie que des annulations "
+"de transaction ou des crashs de bases de données peuvent avoir pour "
+"conséquence des trous dans la séquence des valeurs affectées. Ceci peut aussi"
+" survenir sans annulation de transaction. Par exemple, un "
+"<command>INSERT</command> avec une clause <literal>ON CONFLICT</literal> "
+"calculera la ligne à insérer, incluant tout appel nécessaire à "
+"<function>nextval</function>, avant de détecter un conflit qui causera la "
+"poursuite sur la règle <literal>ON CONFLICT</literal>. De ce fait, les objets"
+" séquences de <productname>PostgreSQL</productname> <emphasis>ne peuvent pas "
+"être utilisés pour obtenir des séquences <quote>sans trou</quote> "
+"</emphasis>."
+
+#. sect1/caution/para
+#: func/func-sequence.sgml:199
+msgid ""
+"Likewise, sequence state changes made by <function>setval</function> are "
+"immediately visible to other transactions, and are not undone if the calling "
+"transaction rolls back."
+msgstr ""
+"De la même façon, les changements d'état de séquence réalisés par "
+"<function>setval</function> sont immédiatement visibles aux autres "
+"transactions, et ne sont pas annulées si la transaction appelante annule ses "
+"modifications."
+
+#. sect1/caution/para
+#: func/func-sequence.sgml:205
+msgid ""
+"If the database cluster crashes before committing a transaction containing a "
+"<function>nextval</function> or <function>setval</function> call, the "
+"sequence state change might not have made its way to persistent storage, so "
+"that it is uncertain whether the sequence will have its original or updated "
+"state after the cluster restarts. This is harmless for usage of the sequence "
+"within the database, since other effects of uncommitted transactions will not"
+" be visible either. However, if you wish to use a sequence value for "
+"persistent outside-the-database purposes, make sure that the "
+"<function>nextval</function> call has been committed before doing so."
+msgstr ""
+"Si l'instance s'arrête brutalement avant de valider une transaction ayant "
+"exécuté un appel à <function>nextval</function> ou "
+"<function>setval</function>, le changement d'état de la séquence pourrait ne "
+"pas arriver jusqu'au stockage permanent, donc l'état de la séquence n'est pas"
+" certain, qu'il soit à sa valeur d'origine ou à sa nouvelle valeur après le "
+"redémarrage de l'instance. Ceci n'est pas grave pour l'utilisation de la "
+"séquence dans la base car les autres effets des transactions non valides ne "
+"seront pas visibles. Néanmoins, si vous souhaitez utiliser une valeur de "
+"séquence pour un stockage persistant hors de la base, assurez-vous que "
+"l'appel à <function>nextval</function> soit validé avant de l'utiliser hors "
+"base."
+
+#. sect1/para
+#: func/func-sequence.sgml:219
+msgid ""
+"The sequence to be operated on by a sequence function is specified by a "
+"<type>regclass</type> argument, which is simply the OID of the sequence in "
+"the <structname>pg_class</structname> system catalog. You do not have to look"
+" up the OID by hand, however, since the <type>regclass</type> data type's "
+"input converter will do the work for you. See <xref linkend=\"datatype-"
+"oid\"/> for details."
+msgstr ""
+"La séquence à traiter par une fonction de séquence est indiquée par un "
+"argument <type>regclass</type>, qui est simplement l'OID de la séquence dans "
+"le catalogue système <structname>pg_class</structname>. Vous n'avez pas "
+"besoin de rechercher l'OID manuellement car le convertisseur en entrée du "
+"type de donnée <type>regclass</type> fera ce travail pour vous. Voir <xref "
+"linkend=\"datatype-oid\"/> pour les détails."

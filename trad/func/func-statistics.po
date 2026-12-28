@@ -1,0 +1,162 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 26 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: func/func-statistics.sgml:2
+msgid "Statistics Information Functions"
+msgstr "Fonctions d'informations statistiques"
+
+#. sect1/indexterm/primary
+#: func/func-statistics.sgml:5
+msgid "function"
+msgstr "fonction"
+
+#. sect1/indexterm/secondary
+#: func/func-statistics.sgml:6
+msgid "statistics"
+msgstr "statistics"
+
+#. sect1/para
+#: func/func-statistics.sgml:10
+msgid ""
+"<productname>PostgreSQL</productname> provides a function to inspect complex "
+"statistics defined using the <command>CREATE STATISTICS</command> command."
+msgstr ""
+"<productname>PostgreSQL</productname> fournit une fonction pour inspecter les"
+" statistiques complexes définies en utilisant la commande <command>CREATE "
+"STATISTICS</command>."
+
+#. sect1/sect2/title
+#: func/func-statistics.sgml:15
+msgid "Inspecting MCV Lists"
+msgstr "Inspecter les listes MCV"
+
+#. sect1/sect2/indexterm/primary
+#: func/func-statistics.sgml:18
+msgid "pg_mcv_list_items"
+msgstr "pg_mcv_list_items"
+
+#. sect1/sect2/para
+#: func/func-statistics.sgml:26
+msgid ""
+"<function>pg_mcv_list_items</function> returns a set of records describing "
+"all items stored in a multi-column <acronym>MCV</acronym> list. It returns "
+"the following columns:"
+msgstr ""
+"<function>pg_mcv_list_items</function> renvoie un ensemble d'enregistrements "
+"décrivant tous les éléments enregistrés dans une liste <acronym>MCV</acronym>"
+" multi-colonnes. Elle renvoie les colonnes suivantes&nbsp;:"
+
+#. sect1/sect2/para/informaltable/tgroup/thead/row/entry
+#: func/func-statistics.sgml:34
+msgid "Name"
+msgstr "Nom"
+
+#. sect1/sect2/para/informaltable/tgroup/thead/row/entry
+#: func/func-statistics.sgml:35
+msgid "Type"
+msgstr "Type"
+
+#. sect1/sect2/para/informaltable/tgroup/thead/row/entry
+#: func/func-statistics.sgml:36
+msgid "Description"
+msgstr "Description"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-statistics.sgml:42
+msgid "<literal>index</literal>"
+msgstr "<literal>index</literal>"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-statistics.sgml:43
+msgid "<type>integer</type>"
+msgstr "<type>integer</type>"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-statistics.sgml:44
+msgid "index of the item in the <acronym>MCV</acronym> list"
+msgstr "index de l'élément dans la liste <acronym>MCV</acronym>"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-statistics.sgml:47
+msgid "<literal>values</literal>"
+msgstr "<literal>values</literal>"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-statistics.sgml:48
+msgid "<type>text[]</type>"
+msgstr "<type>text[]</type>"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-statistics.sgml:49
+msgid "values stored in the MCV item"
+msgstr "valeurs enregistrées dans l'élément MCV"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-statistics.sgml:52
+msgid "<literal>nulls</literal>"
+msgstr "<literal>nulls</literal>"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-statistics.sgml:53
+msgid "<type>boolean[]</type>"
+msgstr "<type>boolean[]</type>"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-statistics.sgml:54
+msgid "flags identifying <literal>NULL</literal> values"
+msgstr "drapeaux identifiant les valeurs <literal>NULL</literal>"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-statistics.sgml:57
+msgid "<literal>frequency</literal>"
+msgstr "<literal>frequency</literal>"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-statistics.sgml:58 func/func-statistics.sgml:63
+msgid "<type>double precision</type>"
+msgstr "<type>double precision</type>"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-statistics.sgml:59
+msgid "frequency of this <acronym>MCV</acronym> item"
+msgstr "fréquence de cet élément <acronym>MCV</acronym>"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-statistics.sgml:62
+msgid "<literal>base_frequency</literal>"
+msgstr "<literal>base_frequency</literal>"
+
+#. sect1/sect2/para/informaltable/tgroup/tbody/row/entry
+#: func/func-statistics.sgml:64
+msgid "base frequency of this <acronym>MCV</acronym> item"
+msgstr "fréquence de base de cet élément <acronym>MCV</acronym>"
+
+#. sect1/sect2/para
+#: func/func-statistics.sgml:72
+msgid ""
+"The <function>pg_mcv_list_items</function> function can be used like this:"
+msgstr ""
+"La fonction <function>pg_mcv_list_items</function> peut être utilisée comme "
+"ceci&nbsp;:"
+
+#. sect1/sect2/para
+#: func/func-statistics.sgml:79
+msgid ""
+"Values of the <type>pg_mcv_list</type> type can be obtained only from the "
+"<structname>pg_statistic_ext_data</structname>.<structfield>stxdmcv</structfield>"
+" column."
+msgstr ""
+"Les valeurs du type <type>pg_mcv_list</type> peut être obtenues seulement à "
+"partir de la colonne "
+"<structname>pg_statistic_ext_data</structname>.<structfield>stxdmcv</structfield>."

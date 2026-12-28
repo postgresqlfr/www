@@ -1,0 +1,114 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 15 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/move.sgml:8 ref/move.sgml:13 ref/move.sgml:17
+msgid "MOVE"
+msgstr "MOVE"
+
+#. refentry/indexterm/primary
+#: ref/move.sgml:12
+msgid "cursor"
+msgstr "curseur"
+
+#. refentry/refmeta
+#: ref/move.sgml:18
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/move.sgml:23
+msgid "<refname>MOVE</refname>"
+msgstr "<refname>MOVE</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/move.sgml:24
+msgid "position a cursor"
+msgstr "positionner un curseur"
+
+#. refentry/refsect1/title
+#: ref/move.sgml:52
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/move.sgml:55
+msgid ""
+"<command>MOVE</command> repositions a cursor without retrieving any data. "
+"<command>MOVE</command> works exactly like the <command>FETCH</command> "
+"command, except it only positions the cursor and does not return rows."
+msgstr ""
+"<command>MOVE</command> repositionne un curseur sans retourner de donnée. "
+"<command>MOVE</command> fonctionne exactement comme la commande "
+"<command>FETCH</command> à la différence que <command>MOVE</command> ne fait "
+"que positionner le curseur et ne retourne aucune ligne."
+
+#. refentry/refsect1/para
+#: ref/move.sgml:61
+msgid ""
+"The parameters for the <command>MOVE</command> command are identical to those"
+" of the <command>FETCH</command> command; refer to <xref linkend=\"sql-"
+"fetch\"/> for details on syntax and usage."
+msgstr ""
+"Les paramètres de la commande <command>MOVE</command> sont identiques à ceux "
+"de la commande <command>FETCH</command>. <xref linkend=\"sql-fetch\"/> "
+"contient les détails de syntaxe et d'utilisation."
+
+#. refentry/refsect1/title
+#: ref/move.sgml:69
+msgid "Outputs"
+msgstr "Sorties"
+
+#. refentry/refsect1/para
+#: ref/move.sgml:72
+msgid ""
+"On successful completion, a <command>MOVE</command> command returns a command"
+" tag of the form"
+msgstr ""
+"En cas de réussite, une commande <command>MOVE</command> retourne une balise "
+"de commande de la forme"
+
+#. refentry/refsect1/para
+#: ref/move.sgml:77
+msgid ""
+"The <replaceable class=\"parameter\">count</replaceable> is the number of "
+"rows that a <command>FETCH</command> command with the same parameters would "
+"have returned (possibly zero)."
+msgstr ""
+"<replaceable class=\"parameter\">compteur</replaceable> est le nombre de "
+"lignes qu'une commande <command>FETCH</command> avec les mêmes paramètres "
+"aurait renvoyée (éventuellement zéro)."
+
+#. refentry/refsect1/title
+#: ref/move.sgml:84
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/title
+#: ref/move.sgml:108
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/move.sgml:111
+msgid "There is no <command>MOVE</command> statement in the SQL standard."
+msgstr ""
+"Il n'existe pas d'instruction <command>MOVE</command> dans le standard SQL."
+
+#. refentry/refsect1/title
+#: ref/move.sgml:116
+msgid "See Also"
+msgstr "Voir aussi"

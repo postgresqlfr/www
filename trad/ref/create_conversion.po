@@ -1,0 +1,237 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 30 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/create_conversion.sgml:8 ref/create_conversion.sgml:12
+msgid "CREATE CONVERSION"
+msgstr "CREATE CONVERSION"
+
+#. refentry/refmeta
+#: ref/create_conversion.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/create_conversion.sgml:18
+msgid "<refname>CREATE CONVERSION</refname>"
+msgstr "<refname>CREATE CONVERSION</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/create_conversion.sgml:19
+msgid "define a new encoding conversion"
+msgstr "Définir une nouvelle conversion d'encodage"
+
+#. refentry/refsect1/title
+#: ref/create_conversion.sgml:30
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/create_conversion.sgml:33
+msgid ""
+"<command>CREATE CONVERSION</command> defines a new conversion between two "
+"character set encodings."
+msgstr ""
+"<command>CREATE CONVERSION</command> définit une nouvelle conversion entre "
+"les encodages de caractères."
+
+#. refentry/refsect1/para
+#: ref/create_conversion.sgml:38
+msgid ""
+"Conversions that are marked <literal>DEFAULT</literal> can be used for "
+"automatic encoding conversion between client and server. To support that "
+"usage, two conversions, from encoding A to B <emphasis>and</emphasis> from "
+"encoding B to A, must be defined."
+msgstr ""
+"Les conversions marquées <literal>DEFAULT</literal> peuvent être utilisées "
+"pour automatiser une conversion d'encodage entre le client et le serveur. "
+"Pour cela, deux conversions, de l'encodage A vers l'encodage B "
+"<emphasis>et</emphasis> de l'encodage B vers l'encodage A, doivent être "
+"définies."
+
+#. refentry/refsect1/para
+#: ref/create_conversion.sgml:45
+msgid ""
+"To be able to create a conversion, you must have <literal>EXECUTE</literal> "
+"privilege on the function and <literal>CREATE</literal> privilege on the "
+"destination schema."
+msgstr ""
+"Pour créer une conversion, il est nécessaire de posséder les droits "
+"<literal>EXECUTE</literal> sur la fonction et <literal>CREATE</literal> sur "
+"le schéma de destination."
+
+#. refentry/refsect1/title
+#: ref/create_conversion.sgml:52
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_conversion.sgml:56
+msgid "<literal>DEFAULT</literal>"
+msgstr "<literal>DEFAULT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_conversion.sgml:60
+msgid ""
+"The <literal>DEFAULT</literal> clause indicates that this conversion is the "
+"default for this particular source to destination encoding. There should be "
+"only one default encoding in a schema for the encoding pair."
+msgstr ""
+"La clause <literal>DEFAULT</literal> indique une conversion par défaut entre "
+"l'encodage source et celui de destination. Il ne peut y avoir, dans un "
+"schéma, qu'une seule conversion par défaut pour un couple d'encodages."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_conversion.sgml:69
+msgid "<replaceable>name</replaceable>"
+msgstr "<replaceable>nom</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_conversion.sgml:73
+msgid ""
+"The name of the conversion. The conversion name can be schema-qualified. If "
+"it is not, the conversion is defined in the current schema. The conversion "
+"name must be unique within a schema."
+msgstr ""
+"Le nom de la conversion. Il peut être qualifié du nom du schéma. Dans la cas "
+"contraire, la conversion est définie dans le schéma courant. Le nom de la "
+"conversion est obligatoirement unique dans un schéma."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_conversion.sgml:82
+msgid "<replaceable>source_encoding</replaceable>"
+msgstr "<replaceable>codage_source</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_conversion.sgml:86
+msgid "The source encoding name."
+msgstr "Le nom de l'encodage source."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_conversion.sgml:92
+msgid "<replaceable>dest_encoding</replaceable>"
+msgstr "<replaceable>codage_dest</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_conversion.sgml:96
+msgid "The destination encoding name."
+msgstr "Le nom de l'encodage destination."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_conversion.sgml:102
+msgid "<replaceable>function_name</replaceable>"
+msgstr "<replaceable>nom_fonction</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_conversion.sgml:106
+msgid ""
+"The function used to perform the conversion. The function name can be schema-"
+"qualified. If it is not, the function will be looked up in the path."
+msgstr ""
+"La fonction utilisée pour réaliser la conversion. Son nom peut être qualifié "
+"du nom du schéma. Dans le cas contraire, la fonction est recherchée dans le "
+"chemin."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_conversion.sgml:112
+msgid "The function must have the following signature:"
+msgstr "La fonction a la signature suivante&nbsp;:"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_conversion.sgml:124
+msgid ""
+"The return value is the number of source bytes that were successfully "
+"converted. If the last argument is false, the function must throw an error on"
+" invalid input, and the return value is always equal to the source string "
+"length."
+msgstr ""
+"La valeur renvoyée est le nombre d'octets de la source qui ont été convertis "
+"avec succès. Si le dernier argument vaut false, la fonction doit renvoyer une"
+" erreur en cas d'entrée invalide, et la valeur de retour est toujours égale à"
+" la longueur de la chaîne source."
+
+#. refentry/refsect1/title
+#: ref/create_conversion.sgml:135
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/create_conversion.sgml:138
+msgid ""
+"Neither the source nor the destination encoding can be "
+"<literal>SQL_ASCII</literal>, as the server's behavior for cases involving "
+"the <literal>SQL_ASCII</literal> <quote>encoding</quote> is hard-wired."
+msgstr ""
+"Ni l'encodage source ni l'encodage destination ne peuvent être "
+"<literal>SQL_ASCII</literal>, car le comportement du serveur pour les cas "
+"impliquant l'encodage <literal>SQL_ASCII</literal> <quote>encoding</quote> "
+"est codé en dur."
+
+#. refentry/refsect1/para
+#: ref/create_conversion.sgml:145
+msgid ""
+"Use <command>DROP CONVERSION</command> to remove user-defined conversions."
+msgstr ""
+"<command>DROP CONVERSION</command> est utilisé pour supprimer une conversion "
+"utilisateur."
+
+#. refentry/refsect1/para
+#: ref/create_conversion.sgml:149
+msgid ""
+"The privileges required to create a conversion might be changed in a future "
+"release."
+msgstr ""
+"Il se peut que les droits requis pour créer une conversion soient modifiées "
+"dans une version ultérieure."
+
+#. refentry/refsect1/title
+#: ref/create_conversion.sgml:155
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/create_conversion.sgml:158
+msgid ""
+"To create a conversion from encoding <literal>UTF8</literal> to "
+"<literal>LATIN1</literal> using <function>myfunc</function>:"
+msgstr ""
+"Création d'une conversion de l'encodage <literal>UTF8</literal> vers "
+"l'encodage <literal>LATIN1</literal> en utilisant "
+"<function>mafonc</function>&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/create_conversion.sgml:167
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/create_conversion.sgml:170
+msgid ""
+"<command>CREATE CONVERSION</command> is a "
+"<productname>PostgreSQL</productname> extension. There is no <command>CREATE "
+"CONVERSION</command> statement in the SQL standard, but a <command>CREATE "
+"TRANSLATION</command> statement that is very similar in purpose and syntax."
+msgstr ""
+"<command>CREATE CONVERSION</command> est une extension "
+"<productname>PostgreSQL</productname>. Il n'existe pas d'instruction "
+"<command>CREATE CONVERSION</command> dans le standard SQL. Par contre, il "
+"existe une instruction <command>CREATE TRANSLATION</command> qui est très "
+"similaire dans son but et sa syntaxe."
+
+#. refentry/refsect1/title
+#: ref/create_conversion.sgml:180
+msgid "See Also"
+msgstr "Voir aussi"

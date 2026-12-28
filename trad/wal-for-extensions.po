@@ -1,0 +1,65 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 4 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. chapter/title
+#: wal-for-extensions.sgml:4
+msgid "Write Ahead Logging for Extensions"
+msgstr "Journaux de transactions pour les extensions"
+
+#. chapter/para
+#: wal-for-extensions.sgml:7
+msgid ""
+"Certain extensions, principally extensions that implement custom access "
+"methods, may need to perform write-ahead logging in order to ensure crash-"
+"safety. <productname>PostgreSQL</productname> provides two ways for "
+"extensions to achieve this goal."
+msgstr ""
+"Certaines extensions, principalement les extensions qui implémentent des "
+"méthodes d'accès personnalisés, pourraient avoir besoin d'enregistrer des "
+"informations dans les journaux de transactions pour s'assurer que les "
+"écritures dans les fichiers de données survivront en cas de crash. "
+"<productname>PostgreSQL</productname> fournit deux façons pour que les "
+"extensions parviennent à ce but."
+
+#. chapter/para
+#: wal-for-extensions.sgml:14
+msgid ""
+"First, extensions can choose to use <link linkend=\"generic-wal\">generic "
+"WAL</link>, a special type of WAL record which describes changes to pages in "
+"a generic way. This method is simple to implement and does not require that "
+"an extension library be loaded in order to apply the records. However, "
+"generic WAL records will be ignored when performing logical decoding."
+msgstr ""
+"Tout d'abord, les extensions peuvent choisir d'utiliser un <link "
+"linkend=\"generic-wal\">enregistrement WAL générique</link>, un type spécial "
+"d'enregistrement WAL qui décrit les modifications dans les pages d'une façon "
+"générique. Cette méthode est simple à implémenter et ne nécessite pas qu'une "
+"bibliothèque partagée de l'extension soit chargée pour appliquer les "
+"enregistrements. Néanmoins, les enregistrements WAL génériques seront ignorés"
+" lors du traitement du décodage logique."
+
+#. chapter/para
+#: wal-for-extensions.sgml:22
+msgid ""
+"Second, extensions can choose to use a <link linkend=\"custom-rmgr\">custom "
+"resource manager</link>. This method is more flexible, supports logical "
+"decoding, and can sometimes generate much smaller write-ahead log records "
+"than would be possible with generic WAL. However, it is more complex for an "
+"extension to implement."
+msgstr ""
+"Ensuite, les extensions peuvent choisir d'utiliser un <link linkend=\"custom-"
+"rmgr\">gestionnaire personnalisé de ressources</link>. Cette méthode est plus"
+" flexible, accepte le décodage logique, et peut parfois générer des "
+"enregistrements WAL plus petits que ce qui serait possible avec des "
+"enregistrements WAL génériques. Néanmoins, il est plus complexe pour une "
+"extension d'implémenter un gestionnaire de ressources."

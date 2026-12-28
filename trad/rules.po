@@ -1,0 +1,3057 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 2 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: rules.sgml:679
+msgid ""
+"The range tables contain entries for the tables <structname>t1</structname> "
+"and <structname>t2</structname>."
+msgstr ""
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: rules.sgml:699
+msgid ""
+"The join trees show a simple join between <structname>t1</structname> and "
+"<structname>t2</structname>."
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 4 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. chapter/sect1/para
+#: rules.sgml:59
+#, fuzzy
+#| msgid ""
+#| "Now what is a query tree? It is an internal representation of an "
+#| "<acronym>SQL</acronym> statement where the single parts that it is built from"
+#| " are stored separately. These query trees can be shown in the server log if "
+#| "you set the configuration parameters <varname>debug_print_parse</varname>, "
+#| "<varname>debug_print_rewritten</varname>, or "
+#| "<varname>debug_print_plan</varname>. The rule actions are also stored as "
+#| "query trees, in the system catalog <structname>pg_rewrite</structname>. They "
+#| "are not formatted like the log output, but they contain exactly the same "
+#| "information."
+msgid ""
+"Now what is a query tree? It is an internal representation of an "
+"<acronym>SQL</acronym> statement where the single parts that it is built from"
+" are stored separately. These query trees can be shown in the server log if "
+"you set the configuration parameters "
+"<varname>debug_print_raw_parse</varname>, "
+"<varname>debug_print_parse</varname>, "
+"<varname>debug_print_rewritten</varname>, or "
+"<varname>debug_print_plan</varname>. The rule actions are also stored as "
+"query trees, in the system catalog <structname>pg_rewrite</structname>. They "
+"are not formatted like the log output, but they contain exactly the same "
+"information."
+msgstr ""
+"Maintenant, qu'est-ce qu'un arbre de requêtes&nbsp;? C'est une représentation"
+" interne d'une instruction <acronym>SQL</acronym> où les parties qui le "
+"forment sont stockées séparément. Ces arbres de requêtes sont affichables "
+"dans le journal de traces du serveur si vous avez configuré les paramètres "
+"<varname>debug_print_parse</varname>, "
+"<varname>debug_print_rewritten</varname>, ou "
+"<varname>debug_print_plan</varname>. Les actions de règles sont aussi "
+"enregistrées comme arbres de requêtes dans le catalogue système "
+"<structname>pg_rewrite</structname>. Elles ne sont pas formatées comme la "
+"sortie de traces mais elles contiennent exactement la même information."
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:659
+#, fuzzy
+#| msgid ""
+#| "There are only a few differences between a query tree for a "
+#| "<command>SELECT</command> and one for any other command. Obviously, they have"
+#| " a different command type and for a command other than a "
+#| "<command>SELECT</command>, the result relation points to the range-table "
+#| "entry where the result should go. Everything else is absolutely the same. So "
+#| "having two tables <literal>t1</literal> and <literal>t2</literal> with "
+#| "columns <literal>a</literal> and <literal>b</literal>, the query trees for "
+#| "the two statements:"
+msgid ""
+"There are only a few differences between a query tree for a "
+"<command>SELECT</command> and one for any other command. Obviously, they have"
+" a different command type and for a command other than a "
+"<command>SELECT</command>, the result relation points to the range-table "
+"entry where the result should go. Everything else is absolutely the same. So "
+"having two tables <structname>t1</structname> and <structname>t2</structname>"
+" with columns <structfield>a</structfield> and <structfield>b</structfield>, "
+"the query trees for the two statements:"
+msgstr ""
+"Il existe seulement quelques différences entre un arbre de requête pour un "
+"<command>select</command> et un pour une autre commande. de façon évidente, "
+"ils ont un type de commande différent et pour une commande autre qu' un "
+"<command>select</command>, la relation résultante pointe vers l'entrée de "
+"table d'échelles où le résultat devrait arriver. Tout le reste est absolument"
+" identique. Donc, avec deux tables <literal>t1</literal> et "
+"<literal>t2</literal> avec les colonnes <literal>a</literal> et "
+"<literal>b</literal>, les arbres de requêtes pour les deux commandes&nbsp;:"
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: rules.sgml:685
+#, fuzzy
+#| msgid ""
+#| "The target lists contain one variable that points to column "
+#| "<literal>b</literal> of the range table entry for table "
+#| "<literal>t2</literal>."
+msgid ""
+"The target lists contain one variable that points to column "
+"<structfield>b</structfield> of the range table entry for table "
+"<structname>t2</structname>."
+msgstr ""
+"Les listes cibles contiennent une variable pointant vers la colonne "
+"<literal>b</literal> de l'entrée de la table d'échelles pour la table "
+"<literal>t2</literal>."
+
+#. chapter/sect1/para
+#: rules.sgml:2422
+#, fuzzy
+#| msgid ""
+#| "This shows, that the planner does not realize that the qualification for "
+#| "<structfield>hostname</structfield> in <literal>computer</literal> could also"
+#| " be used for an index scan on <literal>software</literal> when there are "
+#| "multiple qualification expressions combined with <literal>AND</literal>, "
+#| "which is what it does in the regular-expression version of the command. The "
+#| "trigger will get invoked once for each of the 2000 old computers that have to"
+#| " be deleted, and that will result in one index scan over "
+#| "<literal>computer</literal> and 2000 index scans over "
+#| "<literal>software</literal>. The rule implementation will do it with two "
+#| "commands that use indexes. And it depends on the overall size of the table "
+#| "<literal>software</literal> whether the rule will still be faster in the "
+#| "sequential scan situation. 2000 command executions from the trigger over the "
+#| "SPI manager take some time, even if all the index blocks will soon be in the "
+#| "cache."
+msgid ""
+"This shows, that the planner does not realize that the qualification for "
+"<structfield>hostname</structfield> in <structname>computer</structname> "
+"could also be used for an index scan on <structname>software</structname> "
+"when there are multiple qualification expressions combined with "
+"<literal>AND</literal>, which is what it does in the regular-expression "
+"version of the command. The trigger will get invoked once for each of the "
+"2000 old computers that have to be deleted, and that will result in one index"
+" scan over <structname>computer</structname> and 2000 index scans over "
+"<structname>software</structname>. The rule implementation will do it with "
+"two commands that use indexes. And it depends on the overall size of the "
+"table <structname>software</structname> whether the rule will still be faster"
+" in the sequential scan situation. 2000 command executions from the trigger "
+"over the SPI manager take some time, even if all the index blocks will soon "
+"be in the cache."
+msgstr ""
+"Ceci monte que le planificateur ne réalise pas que la qualification pour "
+"<structfield>nom_hote</structfield> dans <literal>ordinateur</literal> "
+"pourrait aussi être utilisée pour un parcours d'index sur "
+"<literal>logiciel</literal> quand il existe plusieurs expressions de "
+"qualifications combinées avec <literal>and</literal>, ce qui correspond à ce "
+"qu'il fait dans la version expression rationnelle de la commande. Le trigger "
+"sera appelé une fois pour chacun des 2000 anciens ordinateurs qui doivent "
+"être supprimées, et ceci résultera en un parcours d'index sur "
+"<literal>ordinateur</literal> et 2000 parcours d'index sur "
+"<literal>logiciel</literal>. L'implémentation de la règle le fera en deux "
+"commandes qui utilisent les index. Et cela dépend de la taille globale de la "
+"table <literal>logiciel</literal>, si la règle sera toujours aussi rapide "
+"dans la situation du parcours séquentiel. 2000 exécutions de commandes à "
+"partir du trigger sur le gestionnaire SPI prend un peu de temps, même si tous"
+" les blocs d'index seront rapidement dans le cache."
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 240 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. chapter/title
+#: rules.sgml:4
+msgid "The Rule System"
+msgstr "Système de règles"
+
+#. chapter/indexterm/primary
+#: rules.sgml:7 rules.sgml:273 rules.sgml:318 rules.sgml:900 rules.sgml:1110
+#: rules.sgml:1115 rules.sgml:1120 rules.sgml:2273
+msgid "rule"
+msgstr "règle"
+
+#. chapter/para
+#: rules.sgml:11
+msgid ""
+"This chapter discusses the rule system in "
+"<productname>PostgreSQL</productname>. Production rule systems are "
+"conceptually simple, but there are many subtle points involved in actually "
+"using them."
+msgstr ""
+"Ce chapitre discute du système de règles dans "
+"<productname>PostgreSQL</productname>. Les systèmes de règles de production "
+"sont simples conceptuellement mais il existe de nombreux points subtils "
+"impliqués dans leur utilisation."
+
+#. chapter/para
+#: rules.sgml:18
+msgid ""
+"Some other database systems define active database rules, which are usually "
+"stored procedures and triggers. In <productname>PostgreSQL</productname>, "
+"these can be implemented using functions and triggers as well."
+msgstr ""
+"Certains autres systèmes de bases de données définissent des règles actives "
+"pour la base de données, conservées habituellement en tant que procédures "
+"stockées et triggers. Avec <productname>PostgreSQL</productname>, elles "
+"peuvent aussi être implémentées en utilisant des fonctions et des triggers."
+
+#. chapter/para
+#: rules.sgml:25
+msgid ""
+"The rule system (more precisely speaking, the query rewrite rule system) is "
+"totally different from stored procedures and triggers. It modifies queries to"
+" take rules into consideration, and then passes the modified query to the "
+"query planner for planning and execution. It is very powerful, and can be "
+"used for many things such as query language procedures, views, and versions. "
+"The theoretical foundations and the power of this rule system are also "
+"discussed in <xref linkend=\"ston90b\"/> and <xref linkend=\"ong90\"/>."
+msgstr ""
+"Le système de règles (plus précisément, le système de règles de réécriture de"
+" requêtes) est totalement différent des procédures stockées et des triggers. "
+"Il modifie les requêtes pour prendre en considération les règles puis passe "
+"la requête modifiée au planificateur de requêtes pour planification et "
+"exécution. Il est très puissant et peut être utilisé pour beaucoup de choses "
+"comme des procédures en langage de requêtes, des vues et des versions. Les "
+"fondations théoriques et la puissance de ce système de règles sont aussi "
+"discutées dans <xref linkend=\"ston90b\"/> et <xref linkend=\"ong90\"/>."
+
+#. chapter/sect1/title
+#: rules.sgml:37
+msgid "The Query Tree"
+msgstr "Arbre de requêtes"
+
+#. chapter/sect1/indexterm/primary
+#: rules.sgml:40
+msgid "query tree"
+msgstr "arbre de requêtes"
+
+#. chapter/sect1/para
+#: rules.sgml:44
+msgid ""
+"To understand how the rule system works it is necessary to know when it is "
+"invoked and what its input and results are."
+msgstr ""
+"Pour comprendre comment fonctionne le système de règles, il est nécessaire de"
+" comprendre quand il est appelé et quelles sont ses entrées et sorties."
+
+#. chapter/sect1/para
+#: rules.sgml:49
+msgid ""
+"The rule system is located between the parser and the planner. It takes the "
+"output of the parser, one query tree, and the user-defined rewrite rules, "
+"which are also query trees with some extra information, and creates zero or "
+"more query trees as result. So its input and output are always things the "
+"parser itself could have produced and thus, anything it sees is basically "
+"representable as an <acronym>SQL</acronym> statement."
+msgstr ""
+"Le système de règles est situé entre l'analyseur et le planificateur. Il "
+"prend la sortie de l'analyseur, un arbre de requête et les règles de "
+"réécriture définies par l'utilisateur qui sont aussi des arbres de requêtes "
+"avec quelques informations supplémentaires, et crée zéro ou plusieurs arbres "
+"de requêtes comme résultat. Donc, son entrée et sortie sont toujours des "
+"éléments que l'analyseur lui-même pourrait avoir produit et, du coup, tout ce"
+" qu'il voit est représentable basiquement comme une instruction "
+"<acronym>SQL</acronym>."
+
+#. chapter/sect1/para
+#: rules.sgml:73
+msgid ""
+"Reading a raw query tree requires some experience. But since "
+"<acronym>SQL</acronym> representations of query trees are sufficient to "
+"understand the rule system, this chapter will not teach how to read them."
+msgstr ""
+"Lire un arbre de requête brut requiert un peu d'expérience. Mais comme les "
+"représentations <acronym>SQL</acronym> des arbres de requêtes sont "
+"suffisantes pour comprendre le système de règles, ce chapitre ne vous "
+"apprendra pas à les lire."
+
+#. chapter/sect1/para
+#: rules.sgml:80
+msgid ""
+"When reading the <acronym>SQL</acronym> representations of the query trees in"
+" this chapter it is necessary to be able to identify the parts the statement "
+"is broken into when it is in the query tree structure. The parts of a query "
+"tree are"
+msgstr ""
+"Lors de la lecture des représentations <acronym>SQL</acronym> des arbres de "
+"requêtes dans ce chapitre, il est nécessaire d'être capable d'identifier les "
+"morceaux cassés de l'instruction lorsqu'ils sont dans la structure de l'arbre"
+" de requête. Les parties d'un arbre de requêtes sont"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: rules.sgml:88
+msgid "the command type"
+msgstr "le type de commande"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: rules.sgml:92
+msgid ""
+"This is a simple value telling which command (<command>SELECT</command>, "
+"<command>INSERT</command>, <command>UPDATE</command>, "
+"<command>DELETE</command>) produced the query tree."
+msgstr ""
+"C'est une simple valeur indiquant quelle commande (<command>select</command>,"
+" <command>insert</command>, <command>update</command>, "
+"<command>delete</command>) l'arbre de requêtes produira."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: rules.sgml:102
+msgid "the range table"
+msgstr "la table d'échelles"
+
+#. chapter/sect1/para/variablelist/varlistentry/term/indexterm/primary
+#: rules.sgml:103
+msgid "range table"
+msgstr "table d'échelles"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: rules.sgml:107
+msgid ""
+"The range table is a list of relations that are used in the query. In a "
+"<command>SELECT</command> statement these are the relations given after the "
+"<literal>FROM</literal> key word."
+msgstr ""
+"La table d'échelles est une liste des relations utilisées dans la requête. "
+"Dans une instruction <command>select</command>, ce sont les relations données"
+" après le mot clé <literal>from</literal>."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: rules.sgml:113
+msgid ""
+"Every range table entry identifies a table or view and tells by which name it"
+" is called in the other parts of the query. In the query tree, the range "
+"table entries are referenced by number rather than by name, so here it "
+"doesn't matter if there are duplicate names as it would in an "
+"<acronym>SQL</acronym> statement. This can happen after the range tables of "
+"rules have been merged in. The examples in this chapter will not have this "
+"situation."
+msgstr ""
+"Chaque entrée de la table d'échelles identifie une table ou une vue et "
+"indique par quel nom elle est désignée dans les autres parties de la requête."
+" Dans l'arbre de requêtes, les entrées de la table d'échelles sont "
+"référencées par des numéros plutôt que par des noms. Il importe donc peu, "
+"ici, de savoir s'il y a des noms dupliqués comme cela peut être le cas avec "
+"une instruction <acronym>SQL</acronym>. Cela peut arriver après l'assemblage "
+"des tables d'échelle des règles. Les exemples de ce chapitre ne sont pas "
+"confrontés à cette situation."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: rules.sgml:127
+msgid "the result relation"
+msgstr "la relation résultat"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: rules.sgml:131
+msgid ""
+"This is an index into the range table that identifies the relation where the "
+"results of the query go."
+msgstr ""
+"C'est un index dans la table d'échelles qui identifie la relation où iront "
+"les résultats de la requête."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: rules.sgml:136
+msgid ""
+"<command>SELECT</command> queries don't have a result relation. (The special "
+"case of <command>SELECT INTO</command> is mostly identical to <command>CREATE"
+" TABLE</command> followed by <literal>INSERT ... SELECT</literal>, and is not"
+" discussed separately here.)"
+msgstr ""
+"Les requêtes <command>select</command> n'ont pas de relation résultat. Le cas"
+" spécial d'un <command>select into</command> est pratiquement identique à un "
+"<command>create table</command> suivi par un <literal>insert ... "
+"select</literal> et n'est pas discuté séparément ici."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: rules.sgml:144
+msgid ""
+"For <command>INSERT</command>, <command>UPDATE</command>, and "
+"<command>DELETE</command> commands, the result relation is the table (or "
+"view!) where the changes are to take effect."
+msgstr ""
+"Pour les commandes <command>insert</command>, <command>update</command> et "
+"<command>delete</command>, la relation de résultat est la table (ou "
+"vue&nbsp;!) où les changements prennent effet."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: rules.sgml:153
+msgid "the target list"
+msgstr "la liste cible"
+
+#. chapter/sect1/para/variablelist/varlistentry/term/indexterm/primary
+#: rules.sgml:154
+msgid "target list"
+msgstr "liste cible"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: rules.sgml:158
+msgid ""
+"The target list is a list of expressions that define the result of the query."
+" In the case of a <command>SELECT</command>, these expressions are the ones "
+"that build the final output of the query. They correspond to the expressions "
+"between the key words <command>SELECT</command> and <command>FROM</command>. "
+"(<literal>*</literal> is just an abbreviation for all the column names of a "
+"relation. It is expanded by the parser into the individual columns, so the "
+"rule system never sees it.)"
+msgstr ""
+"La liste cible est une liste d'expressions définissant le résultat d'une "
+"requête. Dans le cas d'un <command>select</command>, ces expressions sont "
+"celles qui construisent la sortie finale de la requête. Ils correspondent aux"
+" expressions entre les mots clés <command>select</command> et "
+"<command>from</command> (<literal>*</literal> est seulement une abréviation "
+"pour tous les noms de colonnes d'une relation. Il est étendu par l'analyseur "
+"en colonnes individuelles, pour que le système de règles ne le voie jamais)."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: rules.sgml:170
+msgid ""
+"<command>DELETE</command> commands don't need a normal target list because "
+"they don't produce any result. Instead, the planner adds a special "
+"<acronym>CTID</acronym> entry to the empty target list, to allow the executor"
+" to find the row to be deleted. (<acronym>CTID</acronym> is added when the "
+"result relation is an ordinary table. If it is a view, a whole-row variable "
+"is added instead, by the rule system, as described in <xref linkend=\"rules-"
+"views-update\"/>.)"
+msgstr ""
+"Les commandes <command>delete</command> n'ont pas besoin d'une liste normale "
+"de colonnes car elles ne produisent aucun résultat. En fait, l'optimiseur "
+"ajoutera une entrée spéciale <acronym>ctid</acronym> pour aller jusqu'à la "
+"liste de cibles vide pour permettre à l'exécuteur de trouver la ligne à "
+"supprimer. (<acronym>CTID</acronym> est ajouté quand la relation résultante "
+"est une table ordinaire. S'il s'agit d'une vue, une variable de type ligne "
+"est ajoutée à la place, par le système de règles, comme décrit dans <xref "
+"linkend=\"rules-views-update\"/>.)"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: rules.sgml:180
+msgid ""
+"For <command>INSERT</command> commands, the target list describes the new "
+"rows that should go into the result relation. It consists of the expressions "
+"in the <literal>VALUES</literal> clause or the ones from the "
+"<command>SELECT</command> clause in <literal>INSERT ... SELECT</literal>. The"
+" first step of the rewrite process adds target list entries for any columns "
+"that were not assigned to by the original command but have defaults. Any "
+"remaining columns (with neither a given value nor a default) will be filled "
+"in by the planner with a constant null expression."
+msgstr ""
+"Pour les commandes <command>insert</command>, la liste cible décrite les "
+"nouvelles lignes devant aller dans la relation résultat. Elle consiste en des"
+" expressions de la clause <literal>values</literal> ou en celles de la clause"
+" <command>select</command> dans <literal>insert ... SELECT</literal>. La "
+"première étape du processus de réécriture ajoute les entrées de la liste "
+"cible pour les colonnes n'ont affecté par la commande originale mais ayant "
+"des valeurs par défaut. Toute colonne restante (avec soit une valeur donnée "
+"soit une valeur par défaut) sera remplie par le planificateur avec une "
+"expression NULL constante."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: rules.sgml:192
+msgid ""
+"For <command>UPDATE</command> commands, the target list describes the new "
+"rows that should replace the old ones. In the rule system, it contains just "
+"the expressions from the <literal>SET column = expression</literal> part of "
+"the command. The planner will handle missing columns by inserting expressions"
+" that copy the values from the old row into the new one. Just as for "
+"<command>DELETE</command>, a <acronym>CTID</acronym> or whole-row variable is"
+" added so that the executor can identify the old row to be updated."
+msgstr ""
+"Pour les commandes <command>update</command>, la liste cible décrite les "
+"nouvelles lignes remplaçant les anciennes. Dans le système des règles, elle "
+"contient seulement les expressions de la partie <literal>set colonne = "
+"expression</literal> de la commande. Le planificateur gèrera les colonnes "
+"manquantes en insérant des expressions qui copient les valeurs provenant de "
+"l'ancienne ligne dans la nouvelle. Comme pour <command>DELETE</command>, un "
+"<acronym>CTID</acronym> ou une variable de type ligne est ajouté pour que "
+"l'exécuteur puisse identifier l'ancienne ligne à mettre à jour."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: rules.sgml:203
+msgid ""
+"Every entry in the target list contains an expression that can be a constant "
+"value, a variable pointing to a column of one of the relations in the range "
+"table, a parameter, or an expression tree made of function calls, constants, "
+"variables, operators, etc."
+msgstr ""
+"Chaque entrée de la liste cible contient une expression qui peut être une "
+"valeur constante, une variable pointant vers une colonne d'une des relations "
+"de la table d'échelles, un paramètre ou un arbre d'expressions réalisé à "
+"partir d'appels de fonctions, de constantes, de variables, d'opérateurs, etc."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: rules.sgml:213
+msgid "the qualification"
+msgstr "la qualification"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: rules.sgml:217
+msgid ""
+"The query's qualification is an expression much like one of those contained "
+"in the target list entries. The result value of this expression is a Boolean "
+"that tells whether the operation (<command>INSERT</command>, "
+"<command>UPDATE</command>, <command>DELETE</command>, or "
+"<command>SELECT</command>) for the final result row should be executed or "
+"not. It corresponds to the <literal>WHERE</literal> clause of an "
+"<acronym>SQL</acronym> statement."
+msgstr ""
+"La qualification de la requête est une expression ressemblant à une de celles"
+" contenues dans les entrées de la liste cible. La valeur résultant de cette "
+"expression est un booléen indiquant si l'opération "
+"(<command>insert</command>, <command>update</command>, "
+"<command>delete</command> ou <command>select</command>) pour la ligne de "
+"résultat final devrait être exécutée ou non. Elle correspond à la clause "
+"<literal>where</literal> d'une instruction <acronym>SQL</acronym>."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: rules.sgml:230
+msgid "the join tree"
+msgstr "l'arbre de jointure"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: rules.sgml:234
+msgid ""
+"The query's join tree shows the structure of the <literal>FROM</literal> "
+"clause. For a simple query like <literal>SELECT ... FROM a, b, c</literal>, "
+"the join tree is just a list of the <literal>FROM</literal> items, because we"
+" are allowed to join them in any order. But when <literal>JOIN</literal> "
+"expressions, particularly outer joins, are used, we have to join in the order"
+" shown by the joins. In that case, the join tree shows the structure of the "
+"<literal>JOIN</literal> expressions. The restrictions associated with "
+"particular <literal>JOIN</literal> clauses (from <literal>ON</literal> or "
+"<literal>USING</literal> expressions) are stored as qualification expressions"
+" attached to those join-tree nodes. It turns out to be convenient to store "
+"the top-level <literal>WHERE</literal> expression as a qualification attached"
+" to the top-level join-tree item, too. So really the join tree represents "
+"both the <literal>FROM</literal> and <literal>WHERE</literal> clauses of a "
+"<command>SELECT</command>."
+msgstr ""
+"L'arbre de jointure de la requête affiche la structure de la clause "
+"<literal>from</literal>. Pour une simple requête comme <literal>select ... "
+"from a, b, c</literal>, l'arbre de jointure est une simple liste d'éléments "
+"de <literal>from</literal> parce que nous sommes autorisés à les joindre dans"
+" tout ordre. Mais quand des expressions <literal>join</literal>, et plus "
+"particulièrement les jointures externes, sont utilisées, nous devons les "
+"joindre dans l'ordre affiché par les jointures. Dans ce cas, l'arbre de "
+"jointure affiche la structure des expressions <literal>join</literal>. Les "
+"restrictions associées avec ces clauses <literal>join</literal> particulières"
+" (à partir d'expressions <literal>on</literal> ou <literal>using</literal>) "
+"sont enregistrées comme des expressions de qualification attachées aux nœuds "
+"de l'arbre de jointure. Il s'avère agréable d'enregistrer l'expression de "
+"haut niveau <literal>where</literal> comme une qualification attachée à "
+"l'élément de l'arbre de jointure de haut niveau. Donc, réellement, l'arbre de"
+" jointure représente à la fois les clauses <literal>from</literal> et "
+"<literal>where</literal> d'un <command>select</command>."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: rules.sgml:252
+msgid "the others"
+msgstr "le reste"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: rules.sgml:256
+msgid ""
+"The other parts of the query tree like the <literal>ORDER BY</literal> clause"
+" aren't of interest here. The rule system substitutes some entries there "
+"while applying rules, but that doesn't have much to do with the fundamentals "
+"of the rule system."
+msgstr ""
+"Les autres parties de l'arbre de requête comme la clause <literal>order "
+"BY</literal> n'ont pas d'intérêt ici. Le système de règles substitue quelques"
+" entrées lors de l'application des règles mais ceci n'a pas grand-chose à "
+"voir avec les fondamentaux du système de règles."
+
+#. chapter/sect1/title
+#: rules.sgml:270
+msgid "Views and the Rule System"
+msgstr "Vues et système de règles"
+
+#. chapter/sect1/indexterm/secondary
+#: rules.sgml:274
+msgid "and views"
+msgstr "et vues"
+
+#. chapter/sect1/indexterm/primary
+#: rules.sgml:278 rules.sgml:910 rules.sgml:1562
+msgid "view"
+msgstr "vue"
+
+#. chapter/sect1/indexterm/secondary
+#: rules.sgml:279 rules.sgml:906
+msgid "implementation through rules"
+msgstr "implémentation par les règles"
+
+#. chapter/sect1/para
+#: rules.sgml:283
+msgid ""
+"Views in <productname>PostgreSQL</productname> are implemented using the rule"
+" system. A view is basically an empty table (having no actual storage) with "
+"an <literal>ON SELECT DO INSTEAD</literal> rule. Conventionally, that rule is"
+" named <literal>_RETURN</literal>. So a view like"
+msgstr ""
+"Avec <productname>PostgreSQL</productname>, les vues sont implémentées en "
+"utilisant le système de règles. Une vue est de manière basique une table vide"
+" (sans données stockées) avec une règle <literal>ON SELECT DO "
+"INSTEAD</literal>. Par convention, cette règle est nommée "
+"<literal>_RETURN</literal>. Donc une vue comme"
+
+#. chapter/sect1/para
+#: rules.sgml:293
+msgid "is very nearly the same thing as"
+msgstr "est pratiquement identique à"
+
+#. chapter/sect1/para
+#: rules.sgml:301
+msgid ""
+"although you can't actually write that, because tables are not allowed to "
+"have <literal>ON SELECT</literal> rules."
+msgstr ""
+"sauf que vous ne pouvez pas l'écrire ainsi car les tables ne sont pas "
+"autorisées à avoir des règles <literal>ON SELECT</literal>."
+
+#. chapter/sect1/para
+#: rules.sgml:306
+msgid ""
+"A view can also have other kinds of <literal>DO INSTEAD</literal> rules, "
+"allowing <command>INSERT</command>, <command>UPDATE</command>, or "
+"<command>DELETE</command> commands to be performed on the view despite its "
+"lack of underlying storage. This is discussed further below, in <xref "
+"linkend=\"rules-views-update\"/>."
+msgstr ""
+"Une vue peut aussi avoir d'autres types de règles <literal>DO "
+"INSTEAD</literal>, autorisant l'exécution de commandes "
+"<command>INSERT</command>, <command>UPDATE</command> ou "
+"<command>DELETE</command> sur la vue malgré qu'elle ne stocke pas de données."
+" Ceci est discuté plus bas, dans <xref linkend=\"rules-views-update\"/>."
+
+#. chapter/sect1/sect2/title
+#: rules.sgml:315
+msgid "How <command>SELECT</command> Rules Work"
+msgstr "Fonctionnement des règles <command>select</command>"
+
+#. chapter/sect1/sect2/indexterm/secondary
+#: rules.sgml:319
+msgid "for SELECT"
+msgstr "pour select"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:323
+msgid ""
+"Rules <literal>ON SELECT</literal> are applied to all queries as the last "
+"step, even if the command given is an <command>INSERT</command>, "
+"<command>UPDATE</command> or <command>DELETE</command>. And they have "
+"different semantics from rules on the other command types in that they modify"
+" the query tree in place instead of creating a new one. So "
+"<command>SELECT</command> rules are described first."
+msgstr ""
+"Les règles <literal>on select</literal> sont appliquées à toutes les requêtes"
+" comme la dernière étape, même si la commande donnée est un "
+"<command>insert</command>, <command>update</command> ou "
+"<command>delete</command>. Et ils ont une sémantique différente à partir des "
+"règles sur les autres types de commandes dans le fait qu'elles modifient "
+"l'arbre de requêtes en place au lieu d'en créer un nouveau. Donc, les règles "
+"<command>select</command> sont décrites avant."
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:332
+msgid ""
+"Currently, there can be only one action in an <literal>ON SELECT</literal> "
+"rule, and it must be an unconditional <command>SELECT</command> action that "
+"is <literal>INSTEAD</literal>. This restriction was required to make rules "
+"safe enough to open them for ordinary users, and it restricts <literal>ON "
+"SELECT</literal> rules to act like views."
+msgstr ""
+"Actuellement, il n'existe qu'une action dans une règle <literal>on "
+"SELECT</literal> et elle doit être une action <command>select</command> "
+"inconditionnelle qui est <literal>instead</literal>. Cette restriction était "
+"requise pour rendre les règles assez sûres pour les ouvrir aux utilisateurs "
+"ordinaires et cela restreint les règles <literal>on select</literal> à agir "
+"comme des vues."
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:339
+msgid ""
+"The examples for this chapter are two join views that do some calculations "
+"and some more views using them in turn. One of the two first views is "
+"customized later by adding rules for <command>INSERT</command>, "
+"<command>UPDATE</command>, and <command>DELETE</command> operations so that "
+"the final result will be a view that behaves like a real table with some "
+"magic functionality. This is not such a simple example to start from and this"
+" makes things harder to get into. But it's better to have one example that "
+"covers all the points discussed step by step rather than having many "
+"different ones that might mix up in mind."
+msgstr ""
+"Pour ce chapitre, les exemples sont deux vues jointes réalisant quelques "
+"calculs et quelques vues supplémentaires les utilisant à leur tour. Une des "
+"deux premières vues est personnalisée plus tard en ajoutant des règles pour "
+"des opérations <command>insert</command>, <command>update</command> et "
+"<command>delete</command> de façon à ce que le résultat final sera une vue "
+"qui se comporte comme une vraie table avec quelques fonctionnalités magiques."
+" Il n'existe pas un tel exemple pour commencer et ceci rend les choses plus "
+"difficiles à obtenir. Mais il est mieux d'avoir un exemple couvrant tous les "
+"points discutés étape par étape plutôt que plusieurs exemples, rendant la "
+"compréhension plus difficile."
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:352
+msgid ""
+"The real tables we need in the first two rule system descriptions are these:"
+msgstr ""
+"Les tables réelles dont nous avons besoin dans les deux premières "
+"descriptions du système de règles sont les suivantes&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:379
+msgid "As you can see, they represent shoe-store data."
+msgstr ""
+"Comme vous pouvez le constater, elles représentent les données d'un magasin "
+"de chaussures."
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:383
+msgid "The views are created as:"
+msgstr "Les vues sont créées avec&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:420
+msgid ""
+"The <command>CREATE VIEW</command> command for the "
+"<literal>shoelace</literal> view (which is the simplest one we have) will "
+"create a relation <literal>shoelace</literal> and an entry in "
+"<structname>pg_rewrite</structname> that tells that there is a rewrite rule "
+"that must be applied whenever the relation <literal>shoelace</literal> is "
+"referenced in a query's range table. The rule has no rule qualification "
+"(discussed later, with the non-<command>SELECT</command> rules, since "
+"<command>SELECT</command> rules currently cannot have them) and it is "
+"<literal>INSTEAD</literal>. Note that rule qualifications are not the same as"
+" query qualifications. The action of our rule has a query qualification. The "
+"action of the rule is one query tree that is a copy of the "
+"<command>SELECT</command> statement in the view creation command."
+msgstr ""
+"La commande <command>create view</command> pour la vue "
+"<literal>lacet</literal> (qui est la plus simple que nous avons) écrira une "
+"relation <literal>lacet</literal> et une entrée dans "
+"<structname>pg_rewrite</structname> indiquant la présence d'une règle de "
+"réécriture devant être appliquée à chaque fois que la relation "
+"<literal>lacet</literal> est référencée dans une table de la requête. La "
+"règle n'a aucune qualification de règle (discuté plus tard, avec les règles "
+"autres que <command>select</command> car les règles <command>select</command>"
+" ne le sont pas encore) et qu'il s'agit de <literal>instead</literal>. Notez "
+"que les qualifications de règles ne sont pas identiques aux qualifications de"
+" requêtes. L'action de notre règle a une qualification de requête. L'action "
+"de la règle a un arbre de requête qui est une copie de l'instruction "
+"<command>select</command> dans la commande de création de la vue."
+
+#. chapter/sect1/sect2/note/para
+#: rules.sgml:436
+msgid ""
+"The two extra range table entries for <literal>NEW</literal> and "
+"<literal>OLD</literal> that you can see in the "
+"<structname>pg_rewrite</structname> entry aren't of interest for "
+"<command>SELECT</command> rules."
+msgstr ""
+"Les deux entrées supplémentaires de la table d'échelles pour "
+"<literal>new</literal> et <literal>old</literal> que vous pouvez voir dans "
+"l'entrée de <structname>pg_rewrite</structname> ne sont d'aucun intérêt pour "
+"les règles <command>select</command>."
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:444
+msgid ""
+"Now we populate <literal>unit</literal>, <literal>shoe_data</literal> and "
+"<literal>shoelace_data</literal> and run a simple query on a view:"
+msgstr ""
+"Maintenant, nous remplissons <literal>unit</literal>, "
+"<literal>donnees_chaussure</literal> et <literal>donnees_lacet</literal>, "
+"puis nous lançons une requête simple sur une vue&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:483
+msgid ""
+"This is the simplest <command>SELECT</command> you can do on our views, so we"
+" take this opportunity to explain the basics of view rules. The "
+"<literal>SELECT * FROM shoelace</literal> was interpreted by the parser and "
+"produced the query tree:"
+msgstr ""
+"C'est la requête <command>select</command> la plus simple que vous pouvez "
+"lancer sur nos vues, donc nous prenons cette opportunité d'expliquer les "
+"bases des règles de vues. <literal>select * from lacet</literal> a été "
+"interprété par l'analyseur et a produit l'arbre de requête&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:495
+msgid ""
+"and this is given to the rule system. The rule system walks through the range"
+" table and checks if there are rules for any relation. When processing the "
+"range table entry for <literal>shoelace</literal> (the only one up to now) it"
+" finds the <literal>_RETURN</literal> rule with the query tree:"
+msgstr ""
+"et ceci est transmis au système de règles. Ce système traverse la table "
+"d'échelle et vérifie s'il existe des règles pour chaque relation. Lors du "
+"traitement d'une entrée de la table d'échelles pour <literal>lacet</literal> "
+"(la seule jusqu'à maintenant), il trouve la règle <literal>_return</literal> "
+"avec l'arbre de requête&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:512
+msgid ""
+"To expand the view, the rewriter simply creates a subquery range-table entry "
+"containing the rule's action query tree, and substitutes this range table "
+"entry for the original one that referenced the view. The resulting rewritten "
+"query tree is almost the same as if you had typed:"
+msgstr ""
+"Pour étendre la vue, la réécriture crée simplement une entrée de la table "
+"d'échelle de sous-requête contenant l'arbre de requête de l'action de la "
+"règle et substitue cette entrée avec l'original référencé dans la vue. "
+"L'arbre d'échelle résultant de la réécriture est pratiquement identique à "
+"celui que vous avez saisi&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:531
+msgid ""
+"There is one difference however: the subquery's range table has two extra "
+"entries <literal>shoelace old</literal> and <literal>shoelace new</literal>. "
+"These entries don't participate directly in the query, since they aren't "
+"referenced by the subquery's join tree or target list. The rewriter uses them"
+" to store the access privilege check information that was originally present "
+"in the range-table entry that referenced the view. In this way, the executor "
+"will still check that the user has proper privileges to access the view, even"
+" though there's no direct use of the view in the rewritten query."
+msgstr ""
+"Néanmoins, il y a une différence&nbsp;: la table d'échelles de la sous-"
+"requête a deux entrées supplémentaires, <literal>lacet old</literal> et "
+"<literal>lacet new</literal>. Ces entrées ne participent pas directement dans"
+" la requête car elles ne sont pas référencées par l'arbre de jointure de la "
+"sous-requête ou par la liste cible. La réécriture les utilise pour "
+"enregistrer l'information de vérification des droits d'accès qui étaient "
+"présents à l'origine dans l'entrée de table d'échelles référencée par la vue."
+" De cette façon, l'exécution vérifiera toujours que l'utilisateur a les bons "
+"droits pour accéder à la vue même s'il n'y a pas d'utilisation directe de la "
+"vue dans la requête réécrite."
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:543
+msgid ""
+"That was the first rule applied. The rule system will continue checking the "
+"remaining range-table entries in the top query (in this example there are no "
+"more), and it will recursively check the range-table entries in the added "
+"subquery to see if any of them reference views. (But it won't expand "
+"<literal>old</literal> or <literal>new</literal> &mdash; otherwise we'd have "
+"infinite recursion!) In this example, there are no rewrite rules for "
+"<literal>shoelace_data</literal> or <literal>unit</literal>, so rewriting is "
+"complete and the above is the final result given to the planner."
+msgstr ""
+"C'était la première règle appliquée. Le système de règles continuera de "
+"vérifier les entrées restantes de la table d'échelles dans la requête "
+"principale (dans cet exemple, il n'en existe pas plus), et il vérifiera "
+"récursivement les entrées de la table d'échelles dans la sous-requête ajoutée"
+" pour voir si une d'elle référence les vues. (Mais il n'étendra ni "
+"<literal>old</literal> ni <literal>new</literal> &mdash; sinon nous aurions "
+"une récursion infinie&nbsp;!) Dans cet exemple, il n'existe pas de règles de "
+"réécriture pour <literal>donnees_lacet</literal> ou <literal>unit</literal>, "
+"donc la réécriture est terminée et ce qui est ci-dessus est le résultat final"
+" donné au planificateur."
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:554
+msgid ""
+"Now we want to write a query that finds out for which shoes currently in the "
+"store we have the matching shoelaces (color and length) and where the total "
+"number of exactly matching pairs is greater than or equal to two."
+msgstr ""
+"Maintenant, nous voulons écrire une requête qui trouve les chaussures en "
+"magasin dont nous avons les lacets correspondants (couleur et longueur) et "
+"pour lesquels le nombre total de pairs correspondants exactement est "
+"supérieur ou égal à deux."
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:570
+msgid "The output of the parser this time is the query tree:"
+msgstr "Cette fois, la sortie de l'analyseur est l'arbre de requête&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:580
+msgid ""
+"The first rule applied will be the one for the <literal>shoe_ready</literal> "
+"view and it results in the query tree:"
+msgstr ""
+"La première règle appliquée sera celle de la vue "
+"<literal>chaussure_prete</literal> et cela résultera en cet arbre de "
+"requête&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:600
+msgid ""
+"Similarly, the rules for <literal>shoe</literal> and "
+"<literal>shoelace</literal> are substituted into the range table of the "
+"subquery, leading to a three-level final query tree:"
+msgstr ""
+"De façon similaire, les règles pour <literal>chaussure</literal> et "
+"<literal>lacet</literal> sont substituées dans la table d'échelles de la "
+"sous-requête, amenant à l'arbre de requête final à trois niveaux&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:639
+msgid ""
+"This might look inefficient, but the planner will collapse this into a "
+"single-level query tree by <quote>pulling up</quote> the subqueries, and then"
+" it will plan the joins just as if we'd written them out manually. So "
+"collapsing the query tree is an optimization that the rewrite system doesn't "
+"have to concern itself with."
+msgstr ""
+"Ceci pourrait sembler inefficace mais le planificateur rassemblera ceci en un"
+" arbre de requête à un seul niveau en <quote>remontant</quote> les sous-"
+"requêtes, puis il planifiera les jointures comme si nous les avions écrites "
+"manuellement. Donc remonter l'arbre de requête est une optimisation dont le "
+"système de réécriture n'a pas à se soucier lui-même."
+
+#. chapter/sect1/sect2/title
+#: rules.sgml:648
+msgid "View Rules in Non-<command>SELECT</command> Statements"
+msgstr ""
+"Règles de vue dans des instructions autres que <command>select</command>"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:651
+msgid ""
+"Two details of the query tree aren't touched in the description of view rules"
+" above. These are the command type and the result relation. In fact, the "
+"command type is not needed by view rules, but the result relation may affect "
+"the way in which the query rewriter works, because special care needs to be "
+"taken if the result relation is a view."
+msgstr ""
+"Deux détails de l'arbre de requête n'ont pas été abordés dans la description "
+"des règles de vue ci-dessus. Ce sont le type de commande et la relation "
+"résultante. En fait, le type de commande n'est pas nécessaire pour les règles"
+" de la vue mais la relation résultante pourrait affecter la façon dont la "
+"requête sera réécrite car une attention particulière doit être prise si la "
+"relation résultante est une vue."
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:674
+msgid "are nearly identical. In particular:"
+msgstr "sont pratiquement identiques. En particulier&nbsp;:"
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: rules.sgml:692
+msgid ""
+"The qualification expressions compare the columns "
+"<structfield>a</structfield> of both range-table entries for equality."
+msgstr ""
+"Les expressions de qualification comparent les colonnes "
+"<structfield>a</structfield> des deux entrées de table d'échelles pour une "
+"égalité."
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:706
+msgid ""
+"The consequence is, that both query trees result in similar execution plans: "
+"They are both joins over the two tables. For the <command>UPDATE</command> "
+"the missing columns from <structname>t1</structname> are added to the target "
+"list by the planner and the final query tree will read as:"
+msgstr ""
+"La conséquence est que les deux arbres de requête résultent en des plans "
+"d'exécution similaires&nbsp;: ce sont tous les deux des jointures sur les "
+"deux tables. Pour l'<command>update</command>, les colonnes manquantes de "
+"<structname>t1</structname> sont ajoutées à la liste cible par le "
+"planificateur et l'arbre de requête final sera lu de cette façon&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:716
+msgid ""
+"and thus the executor run over the join will produce exactly the same result "
+"set as:"
+msgstr ""
+"et, du coup, l'exécuteur lancé sur la jointure produira exactement le même "
+"résultat qu'un&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:723
+msgid ""
+"But there is a little problem in <command>UPDATE</command>: the part of the "
+"executor plan that does the join does not care what the results from the join"
+" are meant for. It just produces a result set of rows. The fact that one is a"
+" <command>SELECT</command> command and the other is an "
+"<command>UPDATE</command> is handled higher up in the executor, where it "
+"knows that this is an <command>UPDATE</command>, and it knows that this "
+"result should go into table <structname>t1</structname>. But which of the "
+"rows that are there has to be replaced by the new row?"
+msgstr ""
+"Mais il existe un petit problème dans <command>UPDATE</command>&nbsp;: la "
+"partie du plan d'exécution qui fait la jointure ne prête pas attention à "
+"l'intérêt des résultats de la jointure. Il produit un ensemble de lignes. Le "
+"fait qu'il y a une commande <command>SELECT</command> et une commande "
+"<command>UPDATE</command> est géré plus haut dans l'exécuteur où cette partie"
+" sait qu'il s'agit d'une commande <command>UPDATE</command>, et elle sait que"
+" ce résultat va aller dans la table <structname>t1</structname>. Mais "
+"lesquels de ces lignes vont être remplacées par la nouvelle ligne&nbsp;?"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:735
+msgid ""
+"To resolve this problem, another entry is added to the target list in "
+"<command>UPDATE</command> (and also in <command>DELETE</command>) statements:"
+" the current tuple ID (<acronym>CTID</acronym>)."
+msgstr ""
+"Pour résoudre ce problème, une autre entrée est ajoutée dans la liste cible "
+"de l'<command>update</command> (et aussi dans les instructions "
+"<command>delete</command>)&nbsp;: l'identifiant actuel du tuple "
+"(<acronym>ctid</acronym>, acronyme de <foreignphrase>current tuple "
+"ID</foreignphrase>)."
+
+#. chapter/sect1/sect2/para/indexterm/primary
+#: rules.sgml:738
+msgid "CTID"
+msgstr "ctid"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:739
+msgid ""
+"This is a system column containing the file block number and position in the "
+"block for the row. Knowing the table, the <acronym>CTID</acronym> can be used"
+" to retrieve the original row of <structname>t1</structname> to be updated. "
+"After adding the <acronym>CTID</acronym> to the target list, the query "
+"actually looks like:"
+msgstr ""
+"cette colonne système contient le numéro de bloc du fichier et la position "
+"dans le bloc pour cette ligne. Connaissant la table, le "
+"<acronym>ctid</acronym> peut être utilisé pour récupérer la ligne originale "
+"de <structname>t1</structname> à mettre à jour. Après avoir ajouté le "
+"<acronym>ctid</acronym> dans la liste cible, la requête ressemble à "
+"ceci&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:749
+msgid ""
+"Now another detail of <productname>PostgreSQL</productname> enters the stage."
+" Old table rows aren't overwritten, and this is why "
+"<command>ROLLBACK</command> is fast. In an <command>UPDATE</command>, the new"
+" result row is inserted into the table (after stripping the "
+"<acronym>CTID</acronym>) and in the row header of the old row, which the "
+"<acronym>CTID</acronym> pointed to, the <literal>cmax</literal> and "
+"<literal>xmax</literal> entries are set to the current command counter and "
+"current transaction ID. Thus the old row is hidden, and after the transaction"
+" commits the vacuum cleaner can eventually remove the dead row."
+msgstr ""
+"Maintenant, un autre détail de <productname>PostgreSQL</productname> entre en"
+" jeu. Les anciennes lignes de la table ne sont pas surchargées et cela "
+"explique pourquoi <command>rollback</command> est rapide. Avec un "
+"<command>update</command>, la nouvelle ligne résultat est insérée dans la "
+"table (après avoir enlevé le <acronym>ctid</acronym>) et, dans le nouvel en-"
+"tête de ligne de l'ancienne ligne, vers où pointe le <acronym>ctid</acronym>,"
+" les entrées <literal>cmax</literal> et <literal>xmax</literal> sont "
+"configurées par le compteur de commande actuel et par l'identifiant de "
+"transaction actuel. Du coup, l'ancienne ligne est cachée et, après validation"
+" de la transaction, le nettoyeur (vacuum) peut éventuellement la supprimer."
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:762
+msgid ""
+"Knowing all that, we can simply apply view rules in absolutely the same way "
+"to any command. There is no difference."
+msgstr ""
+"Connaissant tout ceci, nous pouvons simplement appliquer les règles de vues "
+"de la même façon que toute autre commande. Il n'y a pas de différence."
+
+#. chapter/sect1/sect2/title
+#: rules.sgml:768
+msgid "The Power of Views in <productname>PostgreSQL</productname>"
+msgstr "Puissance des vues dans <productname>PostgreSQL</productname>"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:771
+msgid ""
+"The above demonstrates how the rule system incorporates view definitions into"
+" the original query tree. In the second example, a simple "
+"<command>SELECT</command> from one view created a final query tree that is a "
+"join of 4 tables (<literal>unit</literal> was used twice with different "
+"names)."
+msgstr ""
+"L'exemple ci-dessus démontre l'incorporation des définitions de vues par le "
+"système de règles dans l'arbre de requête original. Dans le deuxième exemple,"
+" un simple <command>select</command> d'une vue a créé un arbre de requête "
+"final qui est une jointure de quatre tables (<literal>unit</literal> a été "
+"utilisé deux fois avec des noms différents)."
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:779
+msgid ""
+"The benefit of implementing views with the rule system is that the planner "
+"has all the information about which tables have to be scanned plus the "
+"relationships between these tables plus the restrictive qualifications from "
+"the views plus the qualifications from the original query in one single query"
+" tree. And this is still the situation when the original query is already a "
+"join over views. The planner has to decide which is the best path to execute "
+"the query, and the more information the planner has, the better this decision"
+" can be. And the rule system as implemented in "
+"<productname>PostgreSQL</productname> ensures that this is all information "
+"available about the query up to that point."
+msgstr ""
+"Le bénéfice de l'implémentation des vues avec le système de règles est que le"
+" planificateur a toute l'information sur les tables à parcourir et sur les "
+"relations entre ces tables et les qualifications restrictives à partir des "
+"vues et les qualifications à partir de la requête originale dans un seul "
+"arbre de requête. Et c'est toujours la situation quand la requête originale "
+"est déjà une jointure sur des vues. Le planificateur doit décider du meilleur"
+" chemin pour exécuter la requête et plus le planificateur a d'informations, "
+"meilleure sera la décision. Le système de règles implémenté dans "
+"<productname>PostgreSQL</productname> s'en assure, c'est toute l'information "
+"disponible sur la requête à ce moment."
+
+#. chapter/sect1/sect2/title
+#: rules.sgml:797
+msgid "Updating a View"
+msgstr "Mise à jour d'une vue"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:800
+msgid ""
+"What happens if a view is named as the target relation for an "
+"<command>INSERT</command>, <command>UPDATE</command>, "
+"<command>DELETE</command>, or <command>MERGE</command>? Doing the "
+"substitutions described above would give a query tree in which the result "
+"relation points at a subquery range-table entry, which will not work. There "
+"are several ways in which <productname>PostgreSQL</productname> can support "
+"the appearance of updating a view, however. In order of user-experienced "
+"complexity those are: automatically substitute in the underlying table for "
+"the view, execute a user-defined trigger, or rewrite the query per a user-"
+"defined rule. These options are discussed below."
+msgstr ""
+"Qu'arrive-t'il si une vue est nommée comme la relation cible d'un "
+"<command>INSERT</command>, <command>UPDATE</command>, "
+"<command>DELETE</command> ou <command>MERGE</command>&nbsp;? Faire simplement"
+" les substitutions décrites ci-dessus donnerait un arbre de requêtes dont le "
+"résultat pointerait vers une entrée de la table en sous-requête. Cela ne "
+"fonctionnera pas. Néanmoins, il existe différents moyens permettant à "
+"<productname>PostgreSQL</productname> de supporter la mise à jour d'une vue. "
+"Dans l'ordre de complexité pour l'expérience utilisateur&nbsp;: substituer "
+"automatiquement la table sous-jacente par la vue, exécuter un trigger "
+"utilisateur, ou réécrire la requête par une règle utilisateur. Ces options "
+"sont discutées ci-dessous."
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:814
+msgid ""
+"If the subquery selects from a single base relation and is simple enough, the"
+" rewriter can automatically replace the subquery with the underlying base "
+"relation so that the <command>INSERT</command>, <command>UPDATE</command>, "
+"<command>DELETE</command>, or <command>MERGE</command> is applied to the base"
+" relation in the appropriate way. Views that are <quote>simple enough</quote>"
+" for this are called <firstterm>automatically updatable</firstterm>. For "
+"detailed information on the kinds of view that can be automatically updated, "
+"see <xref linkend=\"sql-createview\"/>."
+msgstr ""
+"Si la sous-requête fait une sélection à partir d'une relation simple et "
+"qu'elle est suffisamment simple, le processus de réécriture peut "
+"automatiquement remplacer la sous-requête avec la relation sous-jacente pour "
+"que l'<command>INSERT</command>, l'<command>UPDATE</command>, le "
+"<command>DELETE</command> ou le <command>MERGE</command> soit appliqué "
+"correctement sur la relation de base. Les vues qui sont <quote>suffisamment "
+"simples</quote> pour cela sont appelées des vues <firstterm>automatiquement "
+"modifiables</firstterm>. Pour des informations détaillées sur ce type de vue,"
+" voir <xref linkend=\"sql-createview\"/>."
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:826
+msgid ""
+"Alternatively, the operation may be handled by a user-provided "
+"<literal>INSTEAD OF</literal> trigger on the view (see <xref linkend=\"sql-"
+"createtrigger\"/>). Rewriting works slightly differently in this case. For "
+"<command>INSERT</command>, the rewriter does nothing at all with the view, "
+"leaving it as the result relation for the query. For "
+"<command>UPDATE</command>, <command>DELETE</command>, and "
+"<command>MERGE</command>, it's still necessary to expand the view query to "
+"produce the <quote>old</quote> rows that the command will attempt to update, "
+"delete, or merge. So the view is expanded as normal, but another unexpanded "
+"range-table entry is added to the query to represent the view in its capacity"
+" as the result relation."
+msgstr ""
+"Sinon, l'opération peut être gérée par un trigger <literal>INSTEAD "
+"OF</literal>, créé par l'utilisateur, sur la vue (see <xref linkend=\"sql-"
+"createtrigger\"/>). La réécriture fonctionne légèrement différemment dans ce "
+"cas. Pour <command>INSERT</command>, la réécriture ne fait rien du tout avec "
+"la vue, la laissant comme relation résultante de la requête. Pour "
+"<command>UPDATE</command>, <command>DELETE</command> et "
+"<command>MERGE</command>, il est toujours nécessaire d'étendre la requête de "
+"la vue pour récupérer les <quote>anciennes</quote> lignes que la commande va "
+"essayer de mettre à jour, supprimer ou fusionner. Donc la vue est étendue "
+"comme d'habitude mais une autre entrée de table non étendue est ajoutée à la "
+"requête pour représenter la vue en tant que relation résultante."
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:841
+msgid ""
+"The problem that now arises is how to identify the rows to be updated in the "
+"view. Recall that when the result relation is a table, a special "
+"<acronym>CTID</acronym> entry is added to the target list to identify the "
+"physical locations of the rows to be updated. This does not work if the "
+"result relation is a view, because a view does not have any "
+"<acronym>CTID</acronym>, since its rows do not have actual physical "
+"locations. Instead, for an <command>UPDATE</command>, "
+"<command>DELETE</command>, or <command>MERGE</command> operation, a special "
+"<literal>wholerow</literal> entry is added to the target list, which expands "
+"to include all columns from the view. The executor uses this value to supply "
+"the <quote>old</quote> row to the <literal>INSTEAD OF</literal> trigger. It "
+"is up to the trigger to work out what to update based on the old and new row "
+"values."
+msgstr ""
+"Le problème qui survient maintenant est d'identifier les lignes à mettre à "
+"jour dans la vue. Rappelez-vous que, quand la relation résultante est une "
+"table, une entrée <acronym>CTID</acronym> spéciale est ajoutée à la liste "
+"cible pour identifier les emplacements physiques des lignes à mettre à jour. "
+"Ceci ne fonctionne pas si la relation résultante est une vue car une vue n'a "
+"pas de <acronym>CTID</acronym>, car ses lignes n'ont pas d'emplacements "
+"physiques réels. À la place, pour une opération <command>UPDATE</command>, "
+"<command>DELETE</command> ou <command>MERGE</command>, une entrée "
+"<literal>wholerow</literal> (ligne complète) spéciale est ajoutée à la liste "
+"cible, qui s'étend pour inclure toutes les colonnes d'une vue. L'exécuteur "
+"utilise cette valeur pour fournir l'<quote>ancienne</quote> ligne au trigger "
+"<literal>INSTEAD OF</literal>. C'est au trigger de savoir ce que la mise à "
+"jour est supposée faire sur les valeurs des anciennes et nouvelles lignes."
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:857
+msgid ""
+"Another possibility is for the user to define <literal>INSTEAD</literal> "
+"rules that specify substitute actions for <command>INSERT</command>, "
+"<command>UPDATE</command>, and <command>DELETE</command> commands on a view. "
+"These rules will rewrite the command, typically into a command that updates "
+"one or more tables, rather than views. That is the topic of <xref "
+"linkend=\"rules-update\"/>. Note that this will not work with "
+"<command>MERGE</command>, which currently does not support rules on the "
+"target relation other than <command>SELECT</command> rules."
+msgstr ""
+"Une autre possibilité est que l'utilisateur définisse des vues "
+"<literal>INSTEAD</literal> qui indiquent les actions à substituer pour les "
+"commandes <command>INSERT</command>, <command>UPDATE</command> et "
+"<command>DELETE</command> sur une vue. Ces règles vont réécrire la commande, "
+"typiquement en une commande qui met à jour une ou plusieurs tables, plutôt "
+"que des vues. C'est le thème de <xref linkend=\"rules-update\"/>. Notez que "
+"ceci ne fonctionnera pas avec <command>MERGE</command>, qui actuellement ne "
+"supporte pas les règles autres que <command>SELECT</command> sur la relation "
+"cible."
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:868
+msgid ""
+"Note that rules are evaluated first, rewriting the original query before it "
+"is planned and executed. Therefore, if a view has <literal>INSTEAD "
+"OF</literal> triggers as well as rules on <command>INSERT</command>, "
+"<command>UPDATE</command>, or <command>DELETE</command>, then the rules will "
+"be evaluated first, and depending on the result, the triggers may not be used"
+" at all."
+msgstr ""
+"Notez que les règles sont évaluées en premier, réécrivant la requête "
+"originale avant qu'elle ne soit optimisée et exécutée. Du coup, si une vue a "
+"des triggers <literal>INSTEAD OF</literal> en plus de règles sur "
+"<command>INSERT</command>, <command>UPDATE</command> ou "
+"<command>DELETE</command>, alors les règles seront évaluées en premier et, "
+"suivant le résultat, les triggers pourraient être utilisés."
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:877
+msgid ""
+"Automatic rewriting of an <command>INSERT</command>, "
+"<command>UPDATE</command>, <command>DELETE</command>, or "
+"<command>MERGE</command> query on a simple view is always tried last. "
+"Therefore, if a view has rules or triggers, they will override the default "
+"behavior of automatically updatable views."
+msgstr ""
+"La réécriture automatique d'une requête <command>INSERT</command>, "
+"<command>UPDATE</command>, <command>DELETE</command> ou "
+"<command>MERGE</command> sur une vue simple est toujours essayée en dernier. "
+"Du coup, si une vue a des règles ou des triggers, ces derniers surchargeront "
+"le comportement par défaut des vues automatiquement modifiables."
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:886
+msgid ""
+"If there are no <literal>INSTEAD</literal> rules or <literal>INSTEAD "
+"OF</literal> triggers for the view, and the rewriter cannot automatically "
+"rewrite the query as an update on the underlying base relation, an error will"
+" be thrown because the executor cannot update a view as such."
+msgstr ""
+"S'il n'y a pas de règles <literal>INSTEAD</literal> ou de triggers "
+"<literal>INSTEAD OF</literal> sur la vue et que le processus de réécriture ne"
+" peut pas réécrire automatiquement la requête sous la forme d'une mise à jour"
+" de la relation sous-jacente, une erreur sera renvoyée car l'exécuteur ne "
+"peut pas modifier une vue."
+
+#. chapter/sect1/title
+#: rules.sgml:897
+msgid "Materialized Views"
+msgstr "Vues matérialisées"
+
+#. chapter/sect1/indexterm/secondary
+#: rules.sgml:901
+msgid "and materialized views"
+msgstr "et vues matérialisées"
+
+#. chapter/sect1/indexterm/primary
+#: rules.sgml:905
+msgid "materialized view"
+msgstr "vue matérialisée"
+
+#. chapter/sect1/indexterm/secondary
+#: rules.sgml:911
+msgid "materialized"
+msgstr "matérialisée"
+
+#. chapter/sect1/para
+#: rules.sgml:915
+msgid ""
+"Materialized views in <productname>PostgreSQL</productname> use the rule "
+"system like views do, but persist the results in a table-like form. The main "
+"differences between:"
+msgstr ""
+"Les vues matérialisées dans <productname>PostgreSQL</productname> utilisent "
+"le système des règles, tout comme les vues, mais les résultats persistent "
+"sous la forme d'une table. Les principales différences entre&nbsp;:"
+
+#. chapter/sect1/para
+#: rules.sgml:923
+msgid "and:"
+msgstr "et&nbsp;:"
+
+#. chapter/sect1/para
+#: rules.sgml:929
+msgid ""
+"are that the materialized view cannot subsequently be directly updated and "
+"that the query used to create the materialized view is stored in exactly the "
+"same way that a view's query is stored, so that fresh data can be generated "
+"for the materialized view with:"
+msgstr ""
+"sont que la vue matérialisée ne peut pas être directement mise à jour et que "
+"la requête utilisée pour créer la vue matérialisée est enregistrée exactement"
+" de la même façon qu'une requête d'une vue standard. Des données fraiches "
+"peuvent être générées pour la vue matérialisée avec cette commande&nbsp;:"
+
+#. chapter/sect1/para
+#: rules.sgml:938
+msgid ""
+"The information about a materialized view in the "
+"<productname>PostgreSQL</productname> system catalogs is exactly the same as "
+"it is for a table or view. So for the parser, a materialized view is a "
+"relation, just like a table or a view. When a materialized view is referenced"
+" in a query, the data is returned directly from the materialized view, like "
+"from a table; the rule is only used for populating the materialized view."
+msgstr ""
+"L'information sur une vue matérialisée est stockée dans les catalogues "
+"systèmes de <productname>PostgreSQL</productname> exactement de la même façon"
+" que pour les tables et les vues. Quand une vue matérialisée est référencée "
+"dans une requête, les données sont renvoyées directement à partir de la vue "
+"matérialisée, tout comme une table&nbsp;; la règle est seulement utilisée "
+"pour peupler la vue matérialisée."
+
+#. chapter/sect1/para
+#: rules.sgml:948
+msgid ""
+"While access to the data stored in a materialized view is often much faster "
+"than accessing the underlying tables directly or through a view, the data is "
+"not always current; yet sometimes current data is not needed. Consider a "
+"table which records sales:"
+msgstr ""
+"Bien que l'accès aux données d'une vue matérialisée est souvent bien plus "
+"rapide qu'accèder aux tables sous-jacentes directement ou par l'intermédiaire"
+" d'une vue, les données ne sont pas toujours fraiches. Cependant, quelques "
+"fois, des données plus fraiches ne sont pas nécessaires. Considérez une table"
+" qui enregistre les ventes&nbsp;:"
+
+#. chapter/sect1/para
+#: rules.sgml:962
+msgid ""
+"If people want to be able to quickly graph historical sales data, they might "
+"want to summarize, and they may not care about the incomplete data for the "
+"current date:"
+msgstr ""
+"Si des personnes souhaitent grapher rapidement les données de vente, elles "
+"peuvent vouloir résumer l'information et ne pas avoir besoin des données "
+"incomplètes du jour&nbsp;:"
+
+#. chapter/sect1/para
+#: rules.sgml:982
+msgid ""
+"This materialized view might be useful for displaying a graph in the "
+"dashboard created for salespeople. A job could be scheduled to update the "
+"statistics each night using this SQL statement:"
+msgstr ""
+"Cette vue matérialisée peut être utile pour afficher un graphe dans "
+"l'affichage créé pour les vendeurs. Une tâche de fond pourrait être planifiée"
+" pour mettre à jour les statistiques chaque nuit en utilisant cette requête "
+"SQL&nbsp;:"
+
+#. chapter/sect1/para
+#: rules.sgml:992
+msgid ""
+"Another use for a materialized view is to allow faster access to data brought"
+" across from a remote system through a foreign data wrapper. A simple example"
+" using <literal>file_fdw</literal> is below, with timings, but since this is "
+"using cache on the local system the performance difference compared to access"
+" to a remote system would usually be greater than shown here. Notice we are "
+"also exploiting the ability to put an index on the materialized view, whereas"
+" <literal>file_fdw</literal> does not support indexes; this advantage might "
+"not apply for other sorts of foreign data access."
+msgstr ""
+"Une autre utilisation des vues matérialisées est de permettre un accès rapide"
+" aux données provenant d'un système distant, au travers d'un wrapper de "
+"données distantes. Un exemple utilisant <literal>file_fdw</literal> est donné"
+" ci-dessous, avec des chronométrages mais comme cela utilise le cache du "
+"système local, les performances comparées à l'accès à un système distant "
+"seront supérieures à celles montrées ici. Notez que nous exploitons aussi la "
+"capacité à placer un index sur la vue matérialisée alors que "
+"<literal>file_fdw</literal> n'autorise pas les index&nbsp;; cet avantage "
+"pourrait ne pas s'appliquer pour d'autres types d'accès à des données "
+"distantes."
+
+#. chapter/sect1/para
+#: rules.sgml:1004
+msgid "Setup:"
+msgstr "Configuration&nbsp;::"
+
+#. chapter/sect1/para
+#: rules.sgml:1019
+msgid ""
+"Now let's spell-check a word. Using <literal>file_fdw</literal> directly:"
+msgstr ""
+"Maintenant, vérifions un mot. En utilisant <literal>file_fdw</literal> "
+"directement&nbsp;:"
+
+#. chapter/sect1/para
+#: rules.sgml:1030
+msgid "With <command>EXPLAIN ANALYZE</command>, we see:"
+msgstr "Avec <command>EXPLAIN ANALYZE</command>, nous voyons&nbsp;:"
+
+#. chapter/sect1/para
+#: rules.sgml:1043
+msgid "If the materialized view is used instead, the query is much faster:"
+msgstr ""
+"Si la vue matérialisée est utilisée à la place, la requête est bien plus "
+"rapide&nbsp;:"
+
+#. chapter/sect1/para
+#: rules.sgml:1055
+msgid ""
+"Either way, the word is spelled wrong, so let's look for what we might have "
+"wanted. Again using <literal>file_fdw</literal> and "
+"<literal>pg_trgm</literal>:"
+msgstr ""
+"Dans les deux cas, le mot est mal orthographié. Donc cherchons le bon mot. "
+"Toujours en utilisant <literal>file_fdw</literal> et "
+"<literal>pg_trgm</literal>&nbsp;:"
+
+#. chapter/sect1/para
+#: rules.sgml:1089
+msgid "Using the materialized view:"
+msgstr "Et en utilisant la vue matérialisée&nbsp;:"
+
+#. chapter/sect1/para
+#: rules.sgml:1100
+msgid ""
+"If you can tolerate periodic update of the remote data to the local database,"
+" the performance benefit can be substantial."
+msgstr ""
+"Si vous pouvez tolérer des mises à jour périodiques sur les données distantes"
+" pour votre base locale, les bénéfices en performance seront importants."
+
+#. chapter/sect1/title
+#: rules.sgml:1107
+msgid ""
+"Rules on <command>INSERT</command>, <command>UPDATE</command>, and "
+"<command>DELETE</command>"
+msgstr ""
+"Règles sur <command>insert</command>, <command>update</command> et "
+"<command>delete</command>"
+
+#. chapter/sect1/indexterm/secondary
+#: rules.sgml:1111
+msgid "for INSERT"
+msgstr "pour insert"
+
+#. chapter/sect1/indexterm/secondary
+#: rules.sgml:1116
+msgid "for UPDATE"
+msgstr "pour update"
+
+#. chapter/sect1/indexterm/secondary
+#: rules.sgml:1121
+msgid "for DELETE"
+msgstr "pour delete"
+
+#. chapter/sect1/para
+#: rules.sgml:1125
+msgid ""
+"Rules that are defined on <command>INSERT</command>, "
+"<command>UPDATE</command>, and <command>DELETE</command> are significantly "
+"different from the view rules described in the previous sections. First, "
+"their <command>CREATE RULE</command> command allows more:"
+msgstr ""
+"Les règles définies sur <command>insert</command>, <command>update</command> "
+"et <command>delete</command> sont significativement différentes des règles de"
+" vue décrites dans les sections précédentes. Tout d'abord, leur commande "
+"<command>create rule</command> permet plus de choses&nbsp;:"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: rules.sgml:1133
+msgid "They are allowed to have no action."
+msgstr "Elles peuvent n'avoir aucune action."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: rules.sgml:1139
+msgid "They can have multiple actions."
+msgstr "Elles peuvent avoir plusieurs actions."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: rules.sgml:1145
+msgid ""
+"They can be <literal>INSTEAD</literal> or <literal>ALSO</literal> (the "
+"default)."
+msgstr ""
+"Elles peuvent être de type <literal>instead</literal> ou "
+"<literal>also</literal> (valeur par défaut)."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: rules.sgml:1151
+msgid ""
+"The pseudorelations <literal>NEW</literal> and <literal>OLD</literal> become "
+"useful."
+msgstr ""
+"Les pseudo relations <literal>new</literal> et <literal>old</literal> "
+"deviennent utiles."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: rules.sgml:1157
+msgid "They can have rule qualifications."
+msgstr "Elles peuvent avoir des qualifications de règles."
+
+#. chapter/sect1/para
+#: rules.sgml:1162
+msgid ""
+"Second, they don't modify the query tree in place. Instead they create zero "
+"or more new query trees and can throw away the original one."
+msgstr ""
+"Ensuite, elles ne modifient pas l'arbre de requête en place. À la place, "
+"elles créent de nouveaux arbres de requêtes et peuvent abandonner l'original."
+
+#. chapter/sect1/caution/para
+#: rules.sgml:1169
+msgid ""
+"In many cases, tasks that could be performed by rules on "
+"<command>INSERT</command>/<command>UPDATE</command>/<command>DELETE</command>"
+" are better done with triggers. Triggers are notationally a bit more "
+"complicated, but their semantics are much simpler to understand. Rules tend "
+"to have surprising results when the original query contains volatile "
+"functions: volatile functions may get executed more times than expected in "
+"the process of carrying out the rules."
+msgstr ""
+"Dans de nombreux cas, les tâches réalisables par des règles sur des "
+"<command>INSERT</command>/<command>UPDATE</command>/<command>DELETE</command>"
+" sont mieux réalisés avec des triggers. Les triggers ont une notation un peu "
+"plus complexe mais leur sémantique est plus simple à comprendre. Les règles "
+"peuvent avoir des résultats surprenants quand la requête originale contient "
+"des fonctions volatiles&nbsp;: les fonctions volatiles pourraient être "
+"exécutées plus de fois qu'escompté lors du traitement de la règle."
+
+#. chapter/sect1/caution/para
+#: rules.sgml:1179
+msgid ""
+"Also, there are some cases that are not supported by these types of rules at "
+"all, notably including <literal>WITH</literal> clauses in the original query "
+"and multiple-assignment sub-<literal>SELECT</literal>s in the "
+"<literal>SET</literal> list of <command>UPDATE</command> queries. This is "
+"because copying these constructs into a rule query would result in multiple "
+"evaluations of the sub-query, contrary to the express intent of the query's "
+"author."
+msgstr ""
+"De plus, il existe aussi certains cas non supportés par ces types de règles, "
+"ceci incluant notamment les clauses <literal>WITH</literal> dans la requête "
+"originale et les sous-requêtes (sous <literal>SELECT</literal>) dans la liste"
+" <literal>SET</literal> de requêtes <command>UPDATE</command>. Ceci est dû au"
+" fait que la copie de ces constructions dans la requête d'une règle pourrait "
+"résulter en des évaluations multiples de la sous-requête, contrairement à "
+"l'intention réelle de l'auteur de la requête."
+
+#. chapter/sect1/sect2/title
+#: rules.sgml:1189
+msgid "How Update Rules Work"
+msgstr "Fonctionnement des règles de mise à jour"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:1192
+msgid "Keep the syntax:"
+msgstr "Gardez en tête la syntaxe&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:1200
+msgid ""
+"in mind. In the following, <firstterm>update rules</firstterm> means rules "
+"that are defined on <command>INSERT</command>, <command>UPDATE</command>, or "
+"<command>DELETE</command>."
+msgstr ""
+"Dans la suite, <firstterm>règles de mise à jour</firstterm> signifie les "
+"règles qui sont définies sur <command>insert</command>, "
+"<command>update</command> ou <command>delete</command>."
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:1206
+msgid ""
+"Update rules get applied by the rule system when the result relation and the "
+"command type of a query tree are equal to the object and event given in the "
+"<command>CREATE RULE</command> command. For update rules, the rule system "
+"creates a list of query trees. Initially the query-tree list is empty. There "
+"can be zero (<literal>NOTHING</literal> key word), one, or multiple actions. "
+"To simplify, we will look at a rule with one action. This rule can have a "
+"qualification or not and it can be <literal>INSTEAD</literal> or "
+"<literal>ALSO</literal> (the default)."
+msgstr ""
+"Les règles de mise à jour sont appliquées par le système de règles lorsque la"
+" relation résultante et le type de commande d'un arbre de requête sont égaux "
+"pour l'objet et l'événement donné dans la commande <command>create "
+"RULE</command>. Pour les règles de mise à jour, le système de règles crée une"
+" liste d'arbres de requêtes. Initialement, la liste d'arbres de requêtes est "
+"vide. Il peut y avoir aucune (mot clé <literal>nothing</literal>), une ou "
+"plusieurs actions. Pour simplifier, nous verrons une règle avec une action. "
+"Cette règle peut avoir une qualification et peut être de type "
+"<literal>instead</literal> ou <literal>also</literal> (valeur par défaut)."
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:1218
+msgid ""
+"What is a rule qualification? It is a restriction that tells when the actions"
+" of the rule should be done and when not. This qualification can only "
+"reference the pseudorelations <literal>NEW</literal> and/or "
+"<literal>OLD</literal>, which basically represent the relation that was given"
+" as object (but with a special meaning)."
+msgstr ""
+"Qu'est-ce qu'une qualification de règle&nbsp;? C'est une restriction "
+"indiquant le moment où doivent être réalisés les actions de la règle. Cette "
+"qualification peut seulement référencer les pseudo relations "
+"<literal>new</literal> et/ou <literal>old</literal>, qui représentent "
+"basiquement la relation qui a été donné comme objet (mais avec une "
+"signification spéciale)."
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:1226
+msgid ""
+"So we have three cases that produce the following query trees for a one-"
+"action rule."
+msgstr ""
+"Donc, nous avons trois cas qui produisent les arbres de requêtes suivants "
+"pour une règle à une seule action."
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/term
+#: rules.sgml:1231
+msgid ""
+"No qualification, with either <literal>ALSO</literal> or "
+"<literal>INSTEAD</literal>"
+msgstr ""
+"sans qualification avec soit <literal>ALSO</literal> soit "
+"<literal>INSTEAD</literal>"
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: rules.sgml:1235
+msgid ""
+"the query tree from the rule action with the original query tree's "
+"qualification added"
+msgstr ""
+"l'arbre de requête à partir de l'action de la règle avec l'ajout de la "
+"qualification de l'arbre de requête original"
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/term
+#: rules.sgml:1242
+msgid "Qualification given and <literal>ALSO</literal>"
+msgstr "qualification donnée et <literal>also</literal>"
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: rules.sgml:1245
+msgid ""
+"the query tree from the rule action with the rule qualification and the "
+"original query tree's qualification added"
+msgstr ""
+"l'arbre de requête à partir de l'action de la règle avec l'ajout de la "
+"qualification de la règle et de la qualification de l'arbre de requête "
+"original"
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/term
+#: rules.sgml:1253
+msgid "Qualification given and <literal>INSTEAD</literal>"
+msgstr "qualification donnée avec <literal>instead</literal>"
+
+#. chapter/sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: rules.sgml:1256
+msgid ""
+"the query tree from the rule action with the rule qualification and the "
+"original query tree's qualification; and the original query tree with the "
+"negated rule qualification added"
+msgstr ""
+"l'arbre de requête à partir de l'action de la règle avec la qualification de "
+"la requête et la qualification de l'arbre de requête original&nbsp;; et "
+"l'ajout de l'arbre de requête original avec la qualification inverse de la "
+"règle"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:1265
+msgid ""
+"Finally, if the rule is <literal>ALSO</literal>, the unchanged original query"
+" tree is added to the list. Since only qualified <literal>INSTEAD</literal> "
+"rules already add the original query tree, we end up with either one or two "
+"output query trees for a rule with one action."
+msgstr ""
+"Enfin, si la règle est <literal>also</literal>, l'arbre de requête original "
+"est ajouté à la liste. Comme seules les règles qualifiées "
+"<literal>instead</literal> ont déjà ajouté l'arbre de requête original, nous "
+"finissons avec un ou deux arbres de requête en sortie pour une règle avec une"
+" action."
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:1272
+msgid ""
+"For <literal>ON INSERT</literal> rules, the original query (if not suppressed"
+" by <literal>INSTEAD</literal>) is done before any actions added by rules. "
+"This allows the actions to see the inserted row(s). But for <literal>ON "
+"UPDATE</literal> and <literal>ON DELETE</literal> rules, the original query "
+"is done after the actions added by rules. This ensures that the actions can "
+"see the to-be-updated or to-be-deleted rows; otherwise, the actions might do "
+"nothing because they find no rows matching their qualifications."
+msgstr ""
+"Pour les règles <literal>on insert</literal>, la requête originale (si elle "
+"n'est pas supprimée par <literal>instead</literal>) est réalisée avant toute "
+"action ajoutée par les règles. Ceci permet aux actions de voir les lignes "
+"insérées. Mais pour les règles <literal>on update</literal> et <literal>on "
+"delete</literal>, la requête originale est réalisée après les actions "
+"ajoutées par les règles. Ceci nous assure que les actions pourront voir les "
+"lignes à mettre à jour ou à supprimer&nbsp;; sinon, les actions pourraient ne"
+" rien faire parce qu'elles ne trouvent aucune ligne correspondant à leurs "
+"qualifications."
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:1282
+msgid ""
+"The query trees generated from rule actions are thrown into the rewrite "
+"system again, and maybe more rules get applied resulting in additional or "
+"fewer query trees. So a rule's actions must have either a different command "
+"type or a different result relation than the rule itself is on, otherwise "
+"this recursive process will end up in an infinite loop. (Recursive expansion "
+"of a rule will be detected and reported as an error.)"
+msgstr ""
+"Les arbres de requêtes générés à partir des actions de règles sont envoyés de"
+" nouveau dans le système de réécriture et peut-être que d'autres règles "
+"seront appliquées résultant en plus ou moins d'arbres de requêtes. Donc, les "
+"actions d'une règle doivent avoir soit un type de commande différent soit une"
+" relation résultante différente de celle où la règle elle-même est active, "
+"sinon ce processus récursif se terminera dans une boucle infinie. "
+"(L'expansion récursive d'une règle sera détectée et rapportée comme une "
+"erreur.)"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:1293
+msgid ""
+"The query trees found in the actions of the "
+"<structname>pg_rewrite</structname> system catalog are only templates. Since "
+"they can reference the range-table entries for <literal>NEW</literal> and "
+"<literal>OLD</literal>, some substitutions have to be made before they can be"
+" used. For any reference to <literal>NEW</literal>, the target list of the "
+"original query is searched for a corresponding entry. If found, that entry's "
+"expression replaces the reference. Otherwise, <literal>NEW</literal> means "
+"the same as <literal>OLD</literal> (for an <command>UPDATE</command>) or is "
+"replaced by a null value (for an <command>INSERT</command>). Any reference to"
+" <literal>OLD</literal> is replaced by a reference to the range-table entry "
+"that is the result relation."
+msgstr ""
+"Les arbres de requête trouvés dans les actions du catalogue système "
+"<structname>pg_rewrite</structname> sont seulement des modèles. Comme ils "
+"peuvent référencer les entrées de la table d'échelles pour "
+"<literal>new</literal> et <literal>old</literal>, quelques substitutions ont "
+"dû être faites avant qu'elles ne puissent être utilisées. Pour toute "
+"référence de <literal>new</literal>, une entrée correspondante est recherchée"
+" dans la liste cible de la requête originale. Si elle est trouvée, cette "
+"expression de l'entrée remplace la référence. Sinon, <literal>new</literal> "
+"signifie la même chose que <literal>old</literal> (pour un "
+"<command>update</command>) où est remplacé par une valeur null (pour un "
+"<command>insert</command>). Toute référence à <literal>old</literal> est "
+"remplacée par une référence à l'entrée de la table d'échelles qui est la "
+"relation résultante."
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:1307
+msgid ""
+"After the system is done applying update rules, it applies view rules to the "
+"produced query tree(s). Views cannot insert new update actions so there is no"
+" need to apply update rules to the output of view rewriting."
+msgstr ""
+"Après que le système a terminé d'appliquer des règles de mise à jour, il "
+"applique les règles de vues pour le(s) arbre(s) de requête produit(s). Les "
+"vues ne peuvent pas insérer de nouvelles actions de mise à jour, donc il "
+"n'est pas nécessaire d'appliquer les règles de mise à jour à la sortie d'une "
+"réécriture de vue."
+
+#. chapter/sect1/sect2/sect3/title
+#: rules.sgml:1313
+msgid "A First Rule Step by Step"
+msgstr "Une première requête étape par étape"
+
+#. chapter/sect1/sect2/sect3/para
+#: rules.sgml:1316
+msgid ""
+"Say we want to trace changes to the <literal>sl_avail</literal> column in the"
+" <literal>shoelace_data</literal> relation. So we set up a log table and a "
+"rule that conditionally writes a log entry when an <command>UPDATE</command> "
+"is performed on <literal>shoelace_data</literal>."
+msgstr ""
+"Disons que nous voulons tracer les modifications dans la colonne "
+"<literal>dispo_lacet</literal> de la relation "
+"<literal>donnees_lacet</literal>. donc, nous allons configurer une table de "
+"traces et une règle qui va écrire une entrée lorsqu'un "
+"<command>update</command> est lancé sur <literal>donnees_lacet</literal>."
+
+#. chapter/sect1/sect2/sect3/para
+#: rules.sgml:1342
+msgid "Now someone does:"
+msgstr "Maintenant, quelqu'un exécute&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: rules.sgml:1348
+msgid "and we look at the log table:"
+msgstr "et voici le contenu de la table des traces&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: rules.sgml:1361
+msgid ""
+"That's what we expected. What happened in the background is the following. "
+"The parser created the query tree:"
+msgstr ""
+"C'est ce à quoi nous nous attendions. Voici ce qui s'est passé en tâche de "
+"fond. L'analyseur a créé l'arbre de requête&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: rules.sgml:1370
+msgid ""
+"There is a rule <literal>log_shoelace</literal> that is <literal>ON "
+"UPDATE</literal> with the rule qualification expression:"
+msgstr ""
+"Il existe une règle <literal>log_lacet</literal> qui est <literal>on "
+"UPDATE</literal> avec l'expression de qualification de la règle&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: rules.sgml:1377
+msgid "and the action:"
+msgstr "et l'action&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: rules.sgml:1386
+msgid ""
+"(This looks a little strange since you cannot normally write <literal>INSERT "
+"... VALUES ... FROM</literal>. The <literal>FROM</literal> clause here is "
+"just to indicate that there are range-table entries in the query tree for "
+"<literal>new</literal> and <literal>old</literal>. These are needed so that "
+"they can be referenced by variables in the <command>INSERT</command> "
+"command's query tree.)"
+msgstr ""
+"(ceci semble un peu étrange car, normalement, vous ne pouvez pas écrire "
+"<literal>insert … values … from</literal>. Ici, la clause "
+"<literal>from</literal> indique seulement qu'il existe des entrées de la "
+"table d'échelles dans l'arbre de requête pour <literal>new</literal> et "
+"<literal>old</literal>. Elles sont nécessaires pour qu'elles puissent être "
+"référencées par des variables dans l'arbre de requête de la commande "
+"<command>insert</command>)."
+
+#. chapter/sect1/sect2/sect3/para
+#: rules.sgml:1395
+msgid ""
+"The rule is a qualified <literal>ALSO</literal> rule, so the rule system has "
+"to return two query trees: the modified rule action and the original query "
+"tree. In step 1, the range table of the original query is incorporated into "
+"the rule's action query tree. This results in:"
+msgstr ""
+"La règle est une règle qualifiée <literal>also</literal> de façon à ce que le"
+" système de règles doit renvoyer deux arbres de requêtes&nbsp;: l'action de "
+"la règle modifiée et l'arbre de requête original. Dans la première étape, la "
+"table d'échelles de la requête originale est incorporée dans l'arbre de "
+"requête d'action de la règle. Ceci a pour résultat&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: rules.sgml:1408
+msgid ""
+"In step 2, the rule qualification is added to it, so the result set is "
+"restricted to rows where <literal>sl_avail</literal> changes:"
+msgstr ""
+"Pour la deuxième étape, la qualification de la règle lui est ajoutée, donc "
+"l'ensemble de résultat est restreint aux lignes où "
+"<literal>dispo_lacet</literal> a changé&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: rules.sgml:1420
+msgid ""
+"(This looks even stranger, since <literal>INSERT ... VALUES</literal> doesn't"
+" have a <literal>WHERE</literal> clause either, but the planner and executor "
+"will have no difficulty with it. They need to support this same functionality"
+" anyway for <literal>INSERT ... SELECT</literal>.)"
+msgstr ""
+"(Ceci semble encore plus étrange car <literal>insert ... values</literal> n'a"
+" pas non plus une clause <literal>where</literal> mais le planificateur et "
+"l'exécuteur n'auront pas de difficultés avec ça. Ils ont besoin de supporter "
+"cette même fonctionnalité pour <literal>insert ... select</literal>.)"
+
+#. chapter/sect1/sect2/sect3/para
+#: rules.sgml:1427
+msgid ""
+"In step 3, the original query tree's qualification is added, restricting the "
+"result set further to only the rows that would have been touched by the "
+"original query:"
+msgstr ""
+"À l'étape 3, la qualification de l'arbre de requête original est ajoutée, "
+"restreignant encore plus l'ensemble de résultats pour les seules lignes qui "
+"auront été modifiées par la requête originale&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: rules.sgml:1443
+msgid ""
+"Step 4 replaces references to <literal>NEW</literal> by the target list "
+"entries from the original query tree or by the matching variable references "
+"from the result relation:"
+msgstr ""
+"La quatrième étape remplace les références à <literal>new</literal> par les "
+"entrées de la liste cible à partir de l'arbre de requête original ou par les "
+"références de la variable correspondante à partir de la relation "
+"résultat&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: rules.sgml:1460
+msgid ""
+"Step 5 changes <literal>OLD</literal> references into result relation "
+"references:"
+msgstr ""
+"L'étape 5 modifie les références <literal>old</literal> en référence de la "
+"relation résultat&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: rules.sgml:1474
+msgid ""
+"That's it. Since the rule is <literal>ALSO</literal>, we also output the "
+"original query tree. In short, the output from the rule system is a list of "
+"two query trees that correspond to these statements:"
+msgstr ""
+"C'est tout. Comme la règle est de type <literal>also</literal>, nous "
+"affichons aussi l'arbre de requêtes original. En bref, l'affichage à partir "
+"du système de règles est une liste de deux arbres de requêtes est une liste "
+"de deux arbres de requêtes correspondant à ces instructions&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: rules.sgml:1490
+msgid ""
+"These are executed in this order, and that is exactly what the rule was meant"
+" to do."
+msgstr ""
+"Elles sont exécutées dans cet ordre et c'est exactement le but de la règle."
+
+#. chapter/sect1/sect2/sect3/para
+#: rules.sgml:1495
+msgid ""
+"The substitutions and the added qualifications ensure that, if the original "
+"query would be, say:"
+msgstr ""
+"Les substitutions et les qualifications ajoutées nous assurent que, si la "
+"requête originale était&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: rules.sgml:1503
+msgid ""
+"no log entry would get written. In that case, the original query tree does "
+"not contain a target list entry for <literal>sl_avail</literal>, so "
+"<literal>NEW.sl_avail</literal> will get replaced by "
+"<literal>shoelace_data.sl_avail</literal>. Thus, the extra command generated "
+"by the rule is:"
+msgstr ""
+"aucune trace ne serait écrite. Dans ce cas, l'arbre de requête original ne "
+"contient pas une entrée dans la liste cible pour "
+"<literal>dispo_lacet</literal>, donc <literal>new.dispo_lacet</literal> sera "
+"remplacé par <literal>donnees_lacet.dispo_lacet</literal>. Du coup, la "
+"commande supplémentaire générée par la règle est&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: rules.sgml:1518
+msgid "and that qualification will never be true."
+msgstr "et la qualification ne sera jamais vraie."
+
+#. chapter/sect1/sect2/sect3/para
+#: rules.sgml:1522
+msgid ""
+"It will also work if the original query modifies multiple rows. So if someone"
+" issued the command:"
+msgstr ""
+"Si la requête originale modifie plusieurs lignes, cela fonctionne aussi. "
+"Donc, si quelqu'un a lancé la commande&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: rules.sgml:1530
+msgid ""
+"four rows in fact get updated (<literal>sl1</literal>, "
+"<literal>sl2</literal>, <literal>sl3</literal>, and <literal>sl4</literal>). "
+"But <literal>sl3</literal> already has <literal>sl_avail = 0</literal>. In "
+"this case, the original query trees qualification is different and that "
+"results in the extra query tree:"
+msgstr ""
+"en fait, quatre lignes sont modifiées (<literal>sl1</literal>, "
+"<literal>sl2</literal>, <literal>sl3</literal> et <literal>sl4</literal>). "
+"Mais <literal>sl3</literal> a déjà <literal>dispo_lacet = 0</literal>. dans "
+"ce cas, la qualification des arbres de requêtes originaux sont différents et "
+"cela produit un arbre de requête supplémentaire&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: rules.sgml:1544
+msgid ""
+"being generated by the rule. This query tree will surely insert three new log"
+" entries. And that's absolutely correct."
+msgstr ""
+"à générer par la règle. Cet arbre de requête aura sûrement inséré trois "
+"nouvelles lignes de traces. Et c'est tout à fait correct."
+
+#. chapter/sect1/sect2/sect3/para
+#: rules.sgml:1549
+msgid ""
+"Here we can see why it is important that the original query tree is executed "
+"last. If the <command>UPDATE</command> had been executed first, all the rows "
+"would have already been set to zero, so the logging <command>INSERT</command>"
+" would not find any row where <literal>0 &lt;&gt; "
+"shoelace_data.sl_avail</literal>."
+msgstr ""
+"Ici, nous avons vu pourquoi il est important que l'arbre de requête original "
+"soit exécuté en premier. Si l'<command>update</command> a été exécuté avant, "
+"toutes les lignes pourraient aussi être initialisées à zéro, donc le "
+"<command>insert</command> tracé ne trouvera aucune ligne à <literal>0 "
+"&lt;&gt; donnees_lacet.dispo_lacet</literal>."
+
+#. chapter/sect1/sect2/title
+#: rules.sgml:1560
+msgid "Cooperation with Views"
+msgstr "Coopération avec les vues"
+
+#. chapter/sect1/sect2/indexterm/secondary
+#: rules.sgml:1562
+msgid "updating"
+msgstr "mise à jour"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:1565
+msgid ""
+"A simple way to protect view relations from the mentioned possibility that "
+"someone can try to run <command>INSERT</command>, <command>UPDATE</command>, "
+"or <command>DELETE</command> on them is to let those query trees get thrown "
+"away. So we could create the rules:"
+msgstr ""
+"Une façon simple de protéger les vues d'une exécution "
+"d'<command>insert</command>, d'<command>update</command> ou de "
+"<command>delete</command> sur elles est de laisser s'abandonner ces arbres de"
+" requête. Donc, nous pourrions créer les règles&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:1579
+msgid ""
+"If someone now tries to do any of these operations on the view relation "
+"<literal>shoe</literal>, the rule system will apply these rules. Since the "
+"rules have no actions and are <literal>INSTEAD</literal>, the resulting list "
+"of query trees will be empty and the whole query will become nothing because "
+"there is nothing left to be optimized or executed after the rule system is "
+"done with it."
+msgstr ""
+"Maintenant, si quelqu'un essaie de faire une de ces opérations sur la vue "
+"<literal>chaussure</literal>, le système de règles appliquera ces règles. "
+"Comme les règles n'ont pas d'action et sont de type "
+"<literal>instead</literal>, la liste résultante des arbres de requêtes sera "
+"vide et la requête entière deviendra vide car il ne reste rien à optimiser ou"
+" exécuter après que le système de règles en ait terminé avec elle."
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:1589
+msgid ""
+"A more sophisticated way to use the rule system is to create rules that "
+"rewrite the query tree into one that does the right operation on the real "
+"tables. To do that on the <literal>shoelace</literal> view, we create the "
+"following rules:"
+msgstr ""
+"Une façon plus sophistiquée d'utiliser le système de règles est de créer les "
+"règles qui réécrivent l'arbre de requête en un arbre faisant la bonne "
+"opération sur les vraies tables. Pour réaliser cela sur la vue "
+"<literal>lacet</literal>, nous créons les règles suivantes&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:1624
+msgid ""
+"If you want to support <literal>RETURNING</literal> queries on the view, you "
+"need to make the rules include <literal>RETURNING</literal> clauses that "
+"compute the view rows. This is usually pretty trivial for views on a single "
+"table, but it's a bit tedious for join views such as "
+"<literal>shoelace</literal>. An example for the insert case is:"
+msgstr ""
+"Si vous voulez supporter les requêtes <literal>RETURNING</literal> sur la "
+"vue, vous devrez faire en sorte que les règles incluent les clauses "
+"<literal>RETURNING</literal> qui calcule les lignes de la vue. Ceci est assez"
+" simple pour des vues sur une seule table mais cela devient rapidement "
+"complexe pour des vues de jointure comme <literal>lacet</literal>. Voici un "
+"exemple pour le cas d'un INSERT&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:1646
+msgid ""
+"Note that this one rule supports both <command>INSERT</command> and "
+"<command>INSERT RETURNING</command> queries on the view &mdash; the "
+"<literal>RETURNING</literal> clause is simply ignored for "
+"<command>INSERT</command>."
+msgstr ""
+"Notez que cette seule règle supporte à la fois les <command>INSERT</command> "
+"et les <command>INSERT RETURNING</command> sur la vue &mdash; la clause "
+"<literal>RETURNING</literal> est tout simplement ignoré pour un "
+"<command>INSERT</command>."
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:1652
+msgid ""
+"Note that in the <literal>RETURNING</literal> clause of a rule, "
+"<literal>OLD</literal> and <literal>NEW</literal> refer to the "
+"pseudorelations added as extra range table entries to the rewritten query, "
+"rather than old/new rows in the result relation. Thus, for example, in a rule"
+" supporting <command>UPDATE</command> queries on this view, if the "
+"<literal>RETURNING</literal> clause contained <literal>old.sl_name</literal>,"
+" the old name would always be returned, regardless of whether the "
+"<literal>RETURNING</literal> clause in the query on the view specified "
+"<literal>OLD</literal> or <literal>NEW</literal>, which might be confusing. "
+"To avoid this confusion, and support returning old and new values in queries "
+"on the view, the <literal>RETURNING</literal> clause in the rule definition "
+"should refer to entries from the result relation such as "
+"<literal>shoelace_data.sl_name</literal>, without specifying "
+"<literal>OLD</literal> or <literal>NEW</literal>."
+msgstr ""
+"Notez que dans la clause <literal>RETURNING</literal> d'une règle, "
+"<literal>OLD</literal> et <literal>NEW</literal> font référence aux "
+"pseudorelations ajoutées comme des entrées de table pour la requête, plutôt "
+"que les anciennes/nouvelles lignes dans la relation résultante. De ce fait, "
+"par exemple, dans une règle supportant les requêtes <command>UPDATE</command>"
+" sur cette vue, si la clause <literal>RETURNING</literal> contient "
+"<literal>old.sl_name</literal>, l'ancien nom sera toujours renvoyé, sauf si "
+"la clause <literal>RETURNING</literal> dans la requête sur la vue spécifiait "
+"<literal>OLD</literal> ou <literal>NEW</literal>, ce qui pourrait amener de "
+"la confusion. Pour éviter cette confusion et supporter le renvoi des "
+"anciennes et nouvelles valeurs dans les requêtes sur la vue, la clause "
+"<literal>RETURNING</literal> dans la définition de la règle doit faire "
+"référence aux entrées de la relation résultat, comme par exemple "
+"<literal>shoelace_data.sl_name</literal>, sans spécifier "
+"<literal>OLD</literal> ou <literal>NEW</literal>."
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:1669
+msgid ""
+"Now assume that once in a while, a pack of shoelaces arrives at the shop and "
+"a big parts list along with it. But you don't want to manually update the "
+"<literal>shoelace</literal> view every time. Instead we set up two little "
+"tables: one where you can insert the items from the part list, and one with a"
+" special trick. The creation commands for these are:"
+msgstr ""
+"Maintenant, supposons que, quelque fois, un paquet de lacets arrive au "
+"magasin avec une grosse liste. Mais vous ne voulez pas mettre à jour "
+"manuellement la vue <literal>lacet</literal> à chaque fois. à la place, nous "
+"configurons deux petites tables, une où vous pouvez insérer les éléments de "
+"la liste et une avec une astuce spéciale. Voici les commandes de "
+"création&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:1694
+msgid ""
+"Now you can fill the table <structname>shoelace_arrive</structname> with the "
+"data from the parts list:"
+msgstr ""
+"Maintenant, vous pouvez remplir la table "
+"<structname>lacet_arrive</structname> avec les données de la liste&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:1708
+msgid "Take a quick look at the current data:"
+msgstr "Jetez un œil rapidement aux données actuelles&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:1726
+msgid "Now move the arrived shoelaces in:"
+msgstr "Maintenant, déplacez les lacets arrivés dans&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:1732
+msgid "and check the results:"
+msgstr "et vérifiez le résultat&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:1762
+msgid ""
+"It's a long way from the one <literal>INSERT ... SELECT</literal> to these "
+"results. And the description of the query-tree transformation will be the "
+"last in this chapter. First, there is the parser's output:"
+msgstr ""
+"C'est un long chemin du <literal>insert ... select</literal> à ces résultats."
+" Et la description de la transformation de l'arbre de requêtes sera la "
+"dernière dans ce chapitre. Tout d'abord, voici la sortie de "
+"l'analyseur&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:1773
+msgid ""
+"Now the first rule <literal>shoelace_ok_ins</literal> is applied and turns "
+"this into:"
+msgstr ""
+"Maintenant, la première règle <literal>lacet_ok_ins</literal> est appliquée "
+"et transforme ceci en&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:1785
+msgid ""
+"and throws away the original <command>INSERT</command> on "
+"<literal>shoelace_ok</literal>. This rewritten query is passed to the rule "
+"system again, and the second applied rule <literal>shoelace_upd</literal> "
+"produces:"
+msgstr ""
+"et jette l'<command>insert</command> actuel sur <literal>lacet_ok</literal>. "
+"La requête réécrite est passée de nouveau au système de règles et la seconde "
+"règle appliquée <literal>lacet_upd</literal> produit&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:1805
+msgid ""
+"Again it's an <literal>INSTEAD</literal> rule and the previous query tree is "
+"trashed. Note that this query still uses the view "
+"<literal>shoelace</literal>. But the rule system isn't finished with this "
+"step, so it continues and applies the <literal>_RETURN</literal> rule on it, "
+"and we get:"
+msgstr ""
+"De nouveau, il s'agit d'une règle <literal>instead</literal> et l'arbre de "
+"requête précédent est jeté. Notez que cette requête utilise toujours la vue "
+"<literal>lacet</literal>. Mais le système de règles n'a pas fini cette étape,"
+" donc il continue et lui applique la règle <literal>_return</literal>. Nous "
+"obtenons&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:1827
+msgid ""
+"Finally, the rule <literal>log_shoelace</literal> gets applied, producing the"
+" extra query tree:"
+msgstr ""
+"Enfin, la règle <literal>log_lacet</literal> est appliquée, produisant "
+"l'arbre de requête supplémentaire&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:1849
+msgid ""
+"After that the rule system runs out of rules and returns the generated query "
+"trees."
+msgstr ""
+"une fois que le système de règles tombe en panne de règles et renvoie les "
+"arbres de requêtes générés."
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:1854
+msgid ""
+"So we end up with two final query trees that are equivalent to the "
+"<acronym>SQL</acronym> statements:"
+msgstr ""
+"Donc, nous finissons avec deux arbres de requêtes finaux qui sont équivalents"
+" aux instructions <acronym>SQL</acronym>&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:1878
+msgid ""
+"The result is that data coming from one relation inserted into another, "
+"changed into updates on a third, changed into updating a fourth plus logging "
+"that final update in a fifth gets reduced into two queries."
+msgstr ""
+"Le résultat est que la donnée provenant d'une relation insérée dans une "
+"autre, modifiée en mise à jour dans une troisième, modifiée en mise à jour "
+"dans une quatrième, cette dernière étant tracée dans une cinquième, se voit "
+"réduite à deux requêtes."
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:1885
+msgid ""
+"There is a little detail that's a bit ugly. Looking at the two queries, it "
+"turns out that the <literal>shoelace_data</literal> relation appears twice in"
+" the range table where it could definitely be reduced to one. The planner "
+"does not handle it and so the execution plan for the rule systems output of "
+"the <command>INSERT</command> will be"
+msgstr ""
+"Il y a un petit détail assez horrible. En regardant les deux requêtes, nous "
+"nous apercevons que la relation <literal>donnees_lacet</literal> apparaît "
+"deux fois dans la table d'échelles où cela pourrait être réduit à une seule "
+"occurrence. Le planificateur ne gère pas ceci et, du coup, le plan "
+"d'exécution de la sortie du système de règles pour <command>insert</command> "
+"sera&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:1904
+msgid "while omitting the extra range table entry would result in a"
+msgstr ""
+"alors qu'omettre la table d'échelles supplémentaire résulterait en un&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:1916
+msgid ""
+"which produces exactly the same entries in the log table. Thus, the rule "
+"system caused one extra scan on the table <literal>shoelace_data</literal> "
+"that is absolutely not necessary. And the same redundant scan is done once "
+"more in the <command>UPDATE</command>. But it was a really hard job to make "
+"that all possible at all."
+msgstr ""
+"qui produit exactement les mêmes entrées dans la table des traces. Du coup, "
+"le système de règles a causé un parcours supplémentaire dans la table "
+"<literal>donnees_lacet</literal> qui n'est absolument pas nécessaire. Et le "
+"même parcours redondant est fait une fois de plus dans "
+"l'<command>update</command>. Mais ce fut réellement un travail difficile de "
+"rendre tout ceci possible."
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:1925
+msgid ""
+"Now we make a final demonstration of the "
+"<productname>PostgreSQL</productname> rule system and its power. Say you add "
+"some shoelaces with extraordinary colors to your database:"
+msgstr ""
+"Maintenant, nous faisons une démonstration finale du système de règles de "
+"<productname>PostgreSQL</productname> et de sa puissance. disons que nous "
+"ajoutons quelques lacets avec des couleurs extraordinaires à votre base de "
+"données&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:1935
+msgid ""
+"We would like to make a view to check which <literal>shoelace</literal> "
+"entries do not fit any shoe in color. The view for this is:"
+msgstr ""
+"Nous voulons créer une vue vérifiant les entrées <literal>lacet</literal> qui"
+" ne correspondent à aucune chaussure pour la couleur. Voici la vue&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:1945
+msgid "Its output is:"
+msgstr "Sa sortie est&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:1958
+msgid ""
+"Now we want to set it up so that mismatching shoelaces that are not in stock "
+"are deleted from the database. To make it a little harder for "
+"<productname>PostgreSQL</productname>, we don't delete it directly. Instead "
+"we create one more view:"
+msgstr ""
+"Maintenant, nous voulons la configurer pour que les lacets qui ne "
+"correspondent pas et qui ne sont pas en stock soient supprimés de la base de "
+"données. Pour rendre la chose plus difficile à "
+"<productname>PostgreSQL</productname>, nous ne les supprimons pas "
+"directement. À la place, nous créons une vue supplémentaire&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:1968
+msgid "and do it this way:"
+msgstr "et le faisons de cette façon&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:1976
+msgid "The results are:"
+msgstr "Les résultats sont&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:1997
+msgid ""
+"A <command>DELETE</command> on a view, with a subquery qualification that in "
+"total uses 4 nesting/joined views, where one of them itself has a subquery "
+"qualification containing a view and where calculated view columns are used, "
+"gets rewritten into one single query tree that deletes the requested data "
+"from a real table."
+msgstr ""
+"Un <command>delete</command> sur une vue, avec une qualification de sous-"
+"requête qui utilise au total quatre vues imbriquées/jointes, où l'une d'entre"
+" elles a une qualification de sous-requête contenant une vue et où les "
+"colonnes des vues calculées sont utilisées, est réécrite en un seul arbre de "
+"requête qui supprime les données demandées sur la vraie table."
+
+#. chapter/sect1/sect2/para
+#: rules.sgml:2007
+msgid ""
+"There are probably only a few situations out in the real world where such a "
+"construct is necessary. But it makes you feel comfortable that it works."
+msgstr ""
+"Il existe probablement seulement quelques situations dans le vrai monde où "
+"une telle construction est nécessaire. Mais, vous vous sentez mieux quand "
+"cela fonctionne."
+
+#. chapter/sect1/title
+#: rules.sgml:2016
+msgid "Rules and Privileges"
+msgstr "Règles et droits"
+
+#. chapter/sect1/indexterm/primary
+#: rules.sgml:2019 rules.sgml:2024
+msgid "privilege"
+msgstr "droit"
+
+#. chapter/sect1/indexterm/secondary
+#: rules.sgml:2020
+msgid "with rules"
+msgstr "avec les règles"
+
+#. chapter/sect1/indexterm/secondary
+#: rules.sgml:2025
+msgid "with views"
+msgstr "avec les vues"
+
+#. chapter/sect1/para
+#: rules.sgml:2029
+msgid ""
+"Due to rewriting of queries by the <productname>PostgreSQL</productname> rule"
+" system, other tables/views than those used in the original query get "
+"accessed. When update rules are used, this can include write access to "
+"tables."
+msgstr ""
+"À cause de la réécriture des requêtes par le système de règles de "
+"<productname>PostgreSQL</productname>, d'autres tables/vues que celles "
+"utilisées dans la requête originale pourraient être accédées. Lorsque des "
+"règles de mise à jour sont utilisées, ceci peut inclure des droits d'écriture"
+" sur les tables."
+
+#. chapter/sect1/para
+#: rules.sgml:2036
+msgid ""
+"Rewrite rules don't have a separate owner. The owner of a relation (table or "
+"view) is automatically the owner of the rewrite rules that are defined for "
+"it. The <productname>PostgreSQL</productname> rule system changes the "
+"behavior of the default access control system. With the exception of "
+"<literal>SELECT</literal> rules associated with security invoker views (see "
+"<link linkend=\"sql-createview\"><command>CREATE VIEW</command></link>), all "
+"relations that are used due to rules get checked against the privileges of "
+"the rule owner, not the user invoking the rule. This means that, except for "
+"security invoker views, users only need the required privileges for the "
+"tables/views that are explicitly named in their queries."
+msgstr ""
+"Les règles de réécriture n'ont pas de propriétaire séparé. Le propriétaire "
+"d'une relation (table ou vue) est automatiquement le propriétaire des règles "
+"de réécriture qui lui sont définies. Le système de règles de "
+"<productname>PostgreSQL</productname> modifie le comportement du système de "
+"contrôle d'accès par défaut. Avec l'exception des règles "
+"<literal>SELECT</literal> associées aux vues en mode <foreignphrase>security "
+"invoker</foreignphrase> (voir <link linkend=\"sql-"
+"createview\"><command>CREATE VIEW</command></link>), toutes les relations "
+"utilisées pour la vérification des règles sont vérifiées de nouveau avec les "
+"droits du propriétaire de la règle, et non pas avec ceux de l'utilisateur "
+"ayant appelé la règle. Ceci signifie que, sauf pour les vues en mode "
+"<foreignphrase>security invoker</foreignphrase>, les utilisateurs ont "
+"seulement besoin des droits pour les tables/vues qui sont explicitement "
+"nommées dans leur requêtes."
+
+#. chapter/sect1/para
+#: rules.sgml:2051
+msgid ""
+"For example: A user has a list of phone numbers where some of them are "
+"private, the others are of interest for the assistant of the office. The user"
+" can construct the following:"
+msgstr ""
+"Par exemple&nbsp;: un utilisateur a une liste de numéros de téléphone dont "
+"certains sont privés, les autres étant d'intérêt pour l'assistant du bureau. "
+"Il peut construire de cette façon&nbsp;:"
+
+#. chapter/sect1/para
+#: rules.sgml:2063
+msgid ""
+"Nobody except that user (and the database superusers) can access the "
+"<literal>phone_data</literal> table. But because of the "
+"<command>GRANT</command>, the assistant can run a <command>SELECT</command> "
+"on the <literal>phone_number</literal> view. The rule system will rewrite the"
+" <command>SELECT</command> from <literal>phone_number</literal> into a "
+"<command>SELECT</command> from <literal>phone_data</literal>. Since the user "
+"is the owner of <literal>phone_number</literal> and therefore the owner of "
+"the rule, the read access to <literal>phone_data</literal> is now checked "
+"against the user's privileges and the query is permitted. The check for "
+"accessing <literal>phone_number</literal> is also performed, but this is done"
+" against the invoking user, so nobody but the user and the assistant can use "
+"it."
+msgstr ""
+"Personne en dehors de cet utilisateur (et les superutilisateurs de la base de"
+" données) ne peut accéder à la table <literal>phone_data</literal>. Mais, à "
+"cause du <command>grant</command>, l'assistant peut lancer un "
+"<command>select</command> sur la vue <literal>phone_number</literal>. Le "
+"système de règles réécrira le <command>select</command> sur "
+"<literal>phone_number</literal> en un <command>select</command> sur "
+"<literal>phone_data</literal>. Comme l'utilisateur est le propriétaire de "
+"<literal>phone_number</literal> et du coup le propriétaire de la règle, le "
+"droit de lecture de <literal>phone_data</literal> est maintenant vérifié avec"
+" ses propres privilèges et la requête est autorisée. La vérification de "
+"l'accès à <literal>phone_number</literal> est aussi réalisée mais ceci est "
+"fait avec l'utilisateur appelant, donc personne sauf l'utilisateur et "
+"l'assistant ne peut l'utiliser."
+
+#. chapter/sect1/para
+#: rules.sgml:2079
+msgid ""
+"The privileges are checked rule by rule. So the assistant is for now the only"
+" one who can see the public phone numbers. But the assistant can set up "
+"another view and grant access to that to the public. Then, anyone can see the"
+" <literal>phone_number</literal> data through the assistant's view. What the "
+"assistant cannot do is to create a view that directly accesses "
+"<literal>phone_data</literal>. (Actually the assistant can, but it will not "
+"work since every access will be denied during the permission checks.) And as "
+"soon as the user notices that the assistant opened their "
+"<literal>phone_number</literal> view, the user can revoke the assistant's "
+"access. Immediately, any access to the assistant's view would fail."
+msgstr ""
+"Les droits sont vérifiés règle par règle. Donc, l'assistant est actuellement "
+"le seul à pouvoir voir les numéros de téléphone publiques. Mais l'assistant "
+"peut configurer une autre vue et autoriser l'accès au public. Du coup, tout "
+"le monde peut voir les données de <literal>phone_number</literal> via la vue "
+"de l'assistant. Ce que l'assistant ne peut pas faire est de créer une vue qui"
+" accède directement à <literal>phone_data</literal> (en fait, il le peut mais"
+" cela ne fonctionnera pas car tous les accès seront refusés lors de la "
+"vérification des droits). Dès que l'utilisateur s'en rendra compte, du fait "
+"que l'assistant a ouvert la vue <literal>phone_number</literal> à tout le "
+"monde, il peut révoquer son accès. Immédiatement, tous les accès de la vue de"
+" l'assistant échoueront."
+
+#. chapter/sect1/para
+#: rules.sgml:2092
+msgid ""
+"One might think that this rule-by-rule checking is a security hole, but in "
+"fact it isn't. But if it did not work this way, the assistant could set up a "
+"table with the same columns as <literal>phone_number</literal> and copy the "
+"data to there once per day. Then it's the assistant's own data and the "
+"assistant can grant access to everyone they want. A <command>GRANT</command> "
+"command means, <quote>I trust you</quote>. If someone you trust does the "
+"thing above, it's time to think it over and then use "
+"<command>REVOKE</command>."
+msgstr ""
+"Il pourrait être dit que cette vérification règle par règle est une brèche de"
+" sécurité mais ce n'est pas le cas. Si cela ne fonctionne pas de cette façon,"
+" l'assistant pourrait copier une table avec les mêmes colonnes que "
+"<literal>phone_number</literal> et y copier les données une fois par jour. Du"
+" coup, ce sont ces propres données et il peut accorder l'accès à tout le "
+"monde si il le souhaite. Une commande <command>grant</command> signifie "
+"<quote>j'ai confiance en vous</quote>. Si quelqu'un en qui vous avez "
+"confiance se comporte ainsi, il est temps d'y réfléchir et d'utiliser "
+"<command>revoke</command>."
+
+#. chapter/sect1/para
+#: rules.sgml:2103
+msgid ""
+"Note that while views can be used to hide the contents of certain columns "
+"using the technique shown above, they cannot be used to reliably conceal the "
+"data in unseen rows unless the <literal>security_barrier</literal> flag has "
+"been set. For example, the following view is insecure:"
+msgstr ""
+"Notez que, bien que les vues puissent être utilisées pour cacher le contenu "
+"de certaines colonnes en utilisant la technique montrée ci-dessus, elles ne "
+"peuvent pas être utilisées de manière fiable pour cacher des données dans des"
+" lignes invisibles sauf si le drapeau <literal>security_barrier</literal> a "
+"été initialisé. Par exemple, la vue suivante n'est pas sécurisée&nbsp;:"
+
+#. chapter/sect1/para
+#: rules.sgml:2112
+msgid ""
+"This view might seem secure, since the rule system will rewrite any "
+"<command>SELECT</command> from <literal>phone_number</literal> into a "
+"<command>SELECT</command> from <literal>phone_data</literal> and add the "
+"qualification that only entries where <literal>phone</literal> does not begin"
+" with 412 are wanted. But if the user can create their own functions, it is "
+"not difficult to convince the planner to execute the user-defined function "
+"prior to the <function>NOT LIKE</function> expression. For example:"
+msgstr ""
+"Cette vue peut sembler sécurisée car le système de règles va réécrire tout "
+"<command>SELECT</command> à partir de <literal>phone_number</literal> dans un"
+" <command>SELECT</command> à partir de <literal>phone_data</literal> et "
+"ajouter la qualification permettant de filter les enregistrements dont la "
+"colonne <literal>phone</literal> ne commence pas par 412. Mais si "
+"l'utilisateur peut créer ses propres fonctions, il n'est pas difficile de "
+"convaincre le planificateur d'exécuter la fonction définie par l'utilisateur "
+"avant l'expression <function>NOT LIKE</function>."
+
+#. chapter/sect1/para
+#: rules.sgml:2130
+msgid ""
+"Every person and phone number in the <literal>phone_data</literal> table will"
+" be printed as a <literal>NOTICE</literal>, because the planner will choose "
+"to execute the inexpensive <function>tricky</function> function before the "
+"more expensive <function>NOT LIKE</function>. Even if the user is prevented "
+"from defining new functions, built-in functions can be used in similar "
+"attacks. (For example, most casting functions include their input values in "
+"the error messages they produce.)"
+msgstr ""
+"Chaque personne et chaque numéro de téléphone de la table "
+"<literal>phone_data</literal> sera affiché dans un <literal>NOTICE</literal> "
+"car le planificateur choisira d'exécuter la procédure "
+"<function>tricky</function> avant le <function>NOT LIKE</function> car elle "
+"est moins coûteuse. Même si l'utilisateur ne peut pas définir des nouvelles "
+"fonctions, les fonctions internes peuvent être utilisées pour des attaques "
+"similaires. (Par exemple, la plupart des fonctions de conversions affichent "
+"les valeurs en entrée dans le message d'erreur qu'elles fournissent.)"
+
+#. chapter/sect1/para
+#: rules.sgml:2140
+msgid ""
+"Similar considerations apply to update rules. In the examples of the previous"
+" section, the owner of the tables in the example database could grant the "
+"privileges <literal>SELECT</literal>, <literal>INSERT</literal>, "
+"<literal>UPDATE</literal>, and <literal>DELETE</literal> on the "
+"<literal>shoelace</literal> view to someone else, but only "
+"<literal>SELECT</literal> on <literal>shoelace_log</literal>. The rule action"
+" to write log entries will still be executed successfully, and that other "
+"user could see the log entries. But they could not create fake entries, nor "
+"could they manipulate or remove existing ones. In this case, there is no "
+"possibility of subverting the rules by convincing the planner to alter the "
+"order of operations, because the only rule which references "
+"<literal>shoelace_log</literal> is an unqualified <literal>INSERT</literal>. "
+"This might not be true in more complex scenarios."
+msgstr ""
+"Des considérations similaires s'appliquent aussi aux règles de mise à jour. "
+"Dans les exemples de la section précédente, le propriétaire des tables de la "
+"base de données d'exemple pourrait accorder les droits "
+"<literal>select</literal>, <literal>insert</literal>, "
+"<literal>update</literal> et <literal>delete</literal> sur la vue "
+"<literal>lacet</literal> à quelqu'un d'autre mais seulement "
+"<literal>select</literal> sur <literal>lacet_log</literal>. L'action de la "
+"règle pourrait écrire des entrées de trace qui seraient toujours exécutées "
+"avec succès et que l'autre utilisateur pourrait voir. Mais il ne peut pas "
+"créer de fausses entrées, pas plus qu'il ne peut manipuler ou supprimer "
+"celles qui existent. Dans ce cas, il n'existe pas de possibilité de subvertir"
+" les règles en convainquant le planificateur de modifier l'ordre des "
+"opérations car la seule règle qui fait référence à "
+"<literal>shoelace_log</literal> est un <literal>INSERT</literal> non "
+"qualifié. Ceci pourrait ne plus être vrai dans les scénarios complexes."
+
+#. chapter/sect1/para
+#: rules.sgml:2156
+msgid ""
+"When it is necessary for a view to provide row-level security, the "
+"<literal>security_barrier</literal> attribute should be applied to the view. "
+"This prevents maliciously-chosen functions and operators from being passed "
+"values from rows until after the view has done its work. For example, if the "
+"view shown above had been created like this, it would be secure:"
+msgstr ""
+"Lorsqu'il est nécessaire qu'une vue fournisse une sécurité au niveau des "
+"lignes, l'attribut <literal>security_barrier</literal> doit être appliqué à "
+"la vue. Ceci empêche des fonctions et des opérateurs choisis spécialement de "
+"voir des valeurs de lignes jusqu'à ce que la vue ait fait son travail. Par "
+"exemple, si la vue montrée ci-dessus a été créée ainsi, elle serait "
+"sécurisée&nbsp;:"
+
+#. chapter/sect1/para
+#: rules.sgml:2166
+msgid ""
+"Views created with the <literal>security_barrier</literal> may perform far "
+"worse than views created without this option. In general, there is no way to "
+"avoid this: the fastest possible plan must be rejected if it may compromise "
+"security. For this reason, this option is not enabled by default."
+msgstr ""
+"Les vues créées avec l'attribut <literal>security_barrier</literal> peuvent "
+"avoir de bien pires performances que les vues créées sans cette option. En "
+"général, il n'y a pas de moyen de l'éviter&nbsp;: le plan le plus rapide doit"
+" être éviter si cela compromet la sécurité. Pour cette raison, cette option "
+"n'est pas activée par défaut."
+
+#. chapter/sect1/para
+#: rules.sgml:2174
+msgid ""
+"The query planner has more flexibility when dealing with functions that have "
+"no side effects. Such functions are referred to as "
+"<literal>LEAKPROOF</literal>, and include many simple, commonly used "
+"operators, such as many equality operators. The query planner can safely "
+"allow such functions to be evaluated at any point in the query execution "
+"process, since invoking them on rows invisible to the user will not leak any "
+"information about the unseen rows. Further, functions which do not take "
+"arguments or which are not passed any arguments from the security barrier "
+"view do not have to be marked as <literal>LEAKPROOF</literal> to be pushed "
+"down, as they never receive data from the view. In contrast, a function that "
+"might throw an error depending on the values received as arguments (such as "
+"one that throws an error in the event of overflow or division by zero) is not"
+" leakproof, and could provide significant information about the unseen rows "
+"if applied before the security view's row filters."
+msgstr ""
+"Le planificateur de requêtes a plus de flexibilité lorsqu'il s'occupe de "
+"fonctions qui n'ont pas d'effets de bord. Ces fonctions sont qualifiées de "
+"<literal>LEAKPROOF</literal> et incluent de nombreux opérateurs simples "
+"fréquemment utilisés, comme les opérateurs d'égalité. Le planificateur de "
+"requêtes peut en tout sécurité permettre à de telles fonctions d'être "
+"évaluées à tout moment dans l'exécution de la requête car les appeler sur des"
+" lignes invisibles à l'utilisateur ne pourra pas faire transpirer ces "
+"informations sur les lignes invisibles. De plus, les fonctions qui ne "
+"prennent pas d'arguments ou à qui aucun argument n'est passé à partir de la "
+"vue disposant de l'option security_barrier n'ont pas besoin d'être marquées "
+"<literal>LEAKPROOF</literal> pour être exécutées avant car elles ne reçoivent"
+" jamais des données de la vue. En contraste complet, une fonction qui peut "
+"envoyer des erreurs dépendant des valeurs reçues en argument (comme les "
+"fonctions qui renvoient une erreur dans le cas d'un dépassement de capacité "
+"ou de division par zéro) ne sont pas <literal>LEAKPROOF</literal>, et "
+"risquent de fournir des informations sur les lignes invisibles si elles sont "
+"exécutées avant que la vue ne les filtre."
+
+#. chapter/sect1/para
+#: rules.sgml:2191
+msgid ""
+"For example, an index scan cannot be selected for queries on security barrier"
+" views (or tables with row-level security policies) if an operator used in "
+"the <literal>WHERE</literal> clause is associated with the operator family of"
+" the index, but its underlying function is not marked "
+"<literal>LEAKPROOF</literal>. The <xref linkend=\"app-psql\"/> program's "
+"<command><link linkend=\"app-psql-meta-command-dao\">\\dAo+</link></command> "
+"meta-command is useful to list operator families and determine which of their"
+" operators are marked as leakproof."
+msgstr ""
+"Par exemple, un parcours d'index ne peut pas être utilisé pour des requêtes "
+"sur des vues avec barrière de sécurité (ou des tables avec des politiques de "
+"sécurité au niveau ligne) si un opérateur utilisé dans la clause "
+"<literal>WHERE</literal> est associé avec la famille d'opérateur de l'index "
+"mais que la fonction sous-jacente n'est pas marquée "
+"<literal>LEAKPROOF</literal>. La méta-commande <command><link linkend=\"app-"
+"psql-meta-command-dao\">\\dAo+</link></command> de <xref linkend=\"app-"
+"psql\"/> est utile pour lister les familles d'opérateurs et déterminer lequel"
+" de ces opérateurs est marqué <foreignphrase>leakproof</foreignphrase>."
+
+#. chapter/sect1/para
+#: rules.sgml:2202
+msgid ""
+"It is important to understand that even a view created with the "
+"<literal>security_barrier</literal> option is intended to be secure only in "
+"the limited sense that the contents of the invisible tuples will not be "
+"passed to possibly-insecure functions. The user may well have other means of "
+"making inferences about the unseen data; for example, they can see the query "
+"plan using <command>EXPLAIN</command>, or measure the run time of queries "
+"against the view. A malicious attacker might be able to infer something about"
+" the amount of unseen data, or even gain some information about the data "
+"distribution or most common values (since these things may affect the run "
+"time of the plan; or even, since they are also reflected in the optimizer "
+"statistics, the choice of plan). If these types of \"covert channel\" attacks"
+" are of concern, it is probably unwise to grant any access to the data at "
+"all."
+msgstr ""
+"Il est important de comprendre que, même une vue créée avec l'option "
+"<literal>security_barrier</literal> est supposée être sécurisée dans le sens "
+"où le contenu de lignes invisibles ne sera pas passé à des fonctions "
+"supposées non sécurisées. L'utilisateur pourrait bien avoir d'autres moyens "
+"pour accéder aux données non vues&nbsp;; par exemple, ils peuvent voir le "
+"plan d'exécution en utilisant <command>EXPLAIN</command> ou mesurer la durée "
+"d'exécution de requêtes sur la vue. Un attaquant pourrait être capable de "
+"deviner certaines informations comme la quantité de données invisibles, voire"
+" obtenir des informations sur la distribution des données ou les valeurs les "
+"plus communes (ces informations affectent la durée d'exécution de la "
+"requête&nbsp;; ou même, comme elles font partie des statistiques de "
+"l'optimiseur, du choix du plan). Si ces types d'attaques vous posent "
+"problème, il est alors déconseillé de donner l'accès aux données."
+
+#. chapter/sect1/title
+#: rules.sgml:2219
+msgid "Rules and Command Status"
+msgstr "Règles et statut de commande"
+
+#. chapter/sect1/para
+#: rules.sgml:2222
+msgid ""
+"The <productname>PostgreSQL</productname> server returns a command status "
+"string, such as <literal>INSERT 149592 1</literal>, for each command it "
+"receives. This is simple enough when there are no rules involved, but what "
+"happens when the query is rewritten by rules?"
+msgstr ""
+"Le serveur <productname>PostgreSQL</productname> renvoie une chaîne de statut"
+" de commande, comme <literal>insert 149592 1</literal>, pour chaque commande "
+"qu'il reçoit. C'est assez simple lorsqu'il n'y a pas de règles impliquées. "
+"Mais qu'arrive-t'il lorsque la requête est réécrite par des règles&nbsp;?"
+
+#. chapter/sect1/para
+#: rules.sgml:2229
+msgid "Rules affect the command status as follows:"
+msgstr "Les règles affectent le statut de la commande de cette façon&nbsp;:"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: rules.sgml:2234
+msgid ""
+"If there is no unconditional <literal>INSTEAD</literal> rule for the query, "
+"then the originally given query will be executed, and its command status will"
+" be returned as usual. (But note that if there were any conditional "
+"<literal>INSTEAD</literal> rules, the negation of their qualifications will "
+"have been added to the original query. This might reduce the number of rows "
+"it processes, and if so the reported status will be affected.)"
+msgstr ""
+"S'il n'y a pas de règle <literal>instead</literal> inconditionnelle pour la "
+"requête, alors la requête donnée originellement sera exécutée et son statut "
+"de commande sera renvoyé comme d'habitude. (Mais notez que s'il y avait des "
+"règles <literal>instead</literal> conditionnelles, la négation de leur "
+"qualifications sera ajouté à la requête initiale. Ceci pourrait réduire le "
+"nombre de lignes qu'il traite et, si c'est le cas, le statut rapporté en sera"
+" affecté.)"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: rules.sgml:2246
+msgid ""
+"If there is any unconditional <literal>INSTEAD</literal> rule for the query, "
+"then the original query will not be executed at all. In this case, the server"
+" will return the command status for the last query that was inserted by an "
+"<literal>INSTEAD</literal> rule (conditional or unconditional) and is of the "
+"same command type (<command>INSERT</command>, <command>UPDATE</command>, or "
+"<command>DELETE</command>) as the original query. If no query meeting those "
+"requirements is added by any rule, then the returned command status shows the"
+" original query type and zeroes for the row-count and OID fields."
+msgstr ""
+"S'il y a des règles <literal>instead</literal> inconditionnelles pour la "
+"requête, alors la requête originale ne sera pas exécutée du tout. Dans ce "
+"cas, le serveur renverra le statut de la commande pour la dernière requête "
+"qui a été insérée par une règle <literal>instead</literal> (conditionnelle ou"
+" non) et est du même type de commande (<command>insert</command>, "
+"<command>update</command> ou <command>delete</command>) que la requête "
+"originale. Si aucune requête ne rencontrant ces pré-requis n'est ajoutée à "
+"une règle, alors le statut de commande renvoyé affiche le type de requête "
+"original et annule le compteur de ligne et le champ OID."
+
+#. chapter/sect1/para
+#: rules.sgml:2262
+msgid ""
+"The programmer can ensure that any desired <literal>INSTEAD</literal> rule is"
+" the one that sets the command status in the second case, by giving it the "
+"alphabetically last rule name among the active rules, so that it gets applied"
+" last."
+msgstr ""
+"Le programmeur peut s'assurer que toute règle <literal>instead</literal> "
+"désirée est celle qui initialise le statut de commande dans le deuxième cas "
+"en lui donnant un nom de règle étant le dernier en ordre alphabétique parmi "
+"les règles actives pour qu'elle soit appliquée en dernier."
+
+#. chapter/sect1/title
+#: rules.sgml:2270
+msgid "Rules Versus Triggers"
+msgstr "Règles contre triggers"
+
+#. chapter/sect1/indexterm/secondary
+#: rules.sgml:2274
+msgid "compared with triggers"
+msgstr "comparée aux triggers"
+
+#. chapter/sect1/indexterm/primary
+#: rules.sgml:2278
+msgid "trigger"
+msgstr "trigger"
+
+#. chapter/sect1/indexterm/secondary
+#: rules.sgml:2279
+msgid "compared with rules"
+msgstr "comparé aux règles"
+
+#. chapter/sect1/para
+#: rules.sgml:2283
+msgid ""
+"Many things that can be done using triggers can also be implemented using the"
+" <productname>PostgreSQL</productname> rule system. One of the things that "
+"cannot be implemented by rules are some kinds of constraints, especially "
+"foreign keys. It is possible to place a qualified rule that rewrites a "
+"command to <literal>NOTHING</literal> if the value of a column does not "
+"appear in another table. But then the data is silently thrown away and that's"
+" not a good idea. If checks for valid values are required, and in the case of"
+" an invalid value an error message should be generated, it must be done by a "
+"trigger."
+msgstr ""
+"Beaucoup de choses pouvant se faire avec des triggers peuvent aussi être "
+"implémentées en utilisant le système de règles de "
+"<productname>PostgreSQL</productname>. Un des points qui ne pourra pas être "
+"implémenté par les règles en certains types de contraintes, notamment les "
+"clés étrangères. Il est possible de placer une règle qualifiée qui réécrit "
+"une commande en <literal>nothing</literal> si la valeur d'une colonne "
+"n'apparaît pas dans l'autre table. Mais alors les données sont jetées et ce "
+"n'est pas une bonne idée. Si des vérifications de valeurs valides sont "
+"requises et dans le cas où il y a une erreur invalide, un message d'erreur "
+"devrait être généré et cela devra se faire avec un trigger."
+
+#. chapter/sect1/para
+#: rules.sgml:2296
+msgid ""
+"In this chapter, we focused on using rules to update views. All of the update"
+" rule examples in this chapter can also be implemented using <literal>INSTEAD"
+" OF</literal> triggers on the views. Writing such triggers is often easier "
+"than writing rules, particularly if complex logic is required to perform the "
+"update."
+msgstr ""
+"Dans ce chapitre, nous avons ciblé l'utilisation des règles pour mettre à "
+"jour des vues. Tous les exemples de règles de mise à jour de ce chapitre "
+"peuvent aussi être implémentés en utilisant les triggers <literal>INSTEAD "
+"OF</literal> sur les vues. Écrire ce type de triggers est souvent plus facile"
+" qu'écrire des règles, tout particulièrement si une logique complexe est "
+"requise pour réaliser la mise à jour."
+
+#. chapter/sect1/para
+#: rules.sgml:2304
+msgid ""
+"For the things that can be implemented by both, which is best depends on the "
+"usage of the database. A trigger is fired once for each affected row. A rule "
+"modifies the query or generates an additional query. So if many rows are "
+"affected in one statement, a rule issuing one extra command is likely to be "
+"faster than a trigger that is called for every single row and must re-"
+"determine what to do many times. However, the trigger approach is "
+"conceptually far simpler than the rule approach, and is easier for novices to"
+" get right."
+msgstr ""
+"Pour les éléments qui peuvent être implémentés par les deux, ce qui sera le "
+"mieux dépend de l'utilisation de la base de données. Un trigger est exécuté "
+"une fois pour chaque ligne affectée. Une règle modifie la requête ou en "
+"génère une autre. Donc, si un grand nombre de lignes sont affectées pour une "
+"instruction, une règle lançant une commande supplémentaire sera certainement "
+"plus rapide qu'un trigger appelé pour chaque ligne et qui devra exécuter ces "
+"opérations autant de fois. Néanmoins, l'approche du trigger est "
+"conceptuellement plus simple que l'approche de la règle et est plus facile à "
+"utiliser pour les novices."
+
+#. chapter/sect1/para
+#: rules.sgml:2316
+msgid ""
+"Here we show an example of how the choice of rules versus triggers plays out "
+"in one situation. There are two tables:"
+msgstr ""
+"Ici, nous montrons un exemple où le choix d'une règle ou d'un trigger joue "
+"sur une situation. Voici les deux tables&nbsp;:"
+
+#. chapter/sect1/para
+#: rules.sgml:2331
+msgid ""
+"Both tables have many thousands of rows and the indexes on "
+"<structfield>hostname</structfield> are unique. The rule or trigger should "
+"implement a constraint that deletes rows from <literal>software</literal> "
+"that reference a deleted computer. The trigger would use this command:"
+msgstr ""
+"Les deux tables ont plusieurs milliers de lignes et les index sur "
+"<structfield>nom_hote</structfield> sont uniques. La règle ou le trigger "
+"devrait implémenter une contrainte qui supprime les lignes de "
+"<literal>logiciel</literal> référençant un ordinateur supprimé. Le trigger "
+"utiliserait cette commande&nbsp;:"
+
+#. chapter/sect1/para
+#: rules.sgml:2340
+msgid ""
+"Since the trigger is called for each individual row deleted from "
+"<literal>computer</literal>, it can prepare and save the plan for this "
+"command and pass the <structfield>hostname</structfield> value in the "
+"parameter. The rule would be written as:"
+msgstr ""
+"Comme le trigger est appelé pour chaque ligne individuelle supprimée à partir"
+" de <literal>ordinateur</literal>, il peut préparer et sauvegarder le plan "
+"pour cette commande et passer la valeur <structfield>nom_hote</structfield> "
+"dans le paramètre. La règle devra être réécrite ainsi&nbsp;:"
+
+#. chapter/sect1/para
+#: rules.sgml:2352
+msgid "Now we look at different types of deletes. In the case of a:"
+msgstr ""
+"Maintenant, nous apercevons différents types de suppressions. Dans le cas "
+"d'un&nbsp;:"
+
+#. chapter/sect1/para
+#: rules.sgml:2358
+msgid ""
+"the table <structname>computer</structname> is scanned by index (fast), and "
+"the command issued by the trigger would also use an index scan (also fast). "
+"The extra command from the rule would be:"
+msgstr ""
+"la table <structname>ordinateur</structname> est parcourue par l'index "
+"(rapide), et la commande lancée par le trigger pourrait aussi utiliser un "
+"parcours d'index (aussi rapide). La commande supplémentaire provenant de la "
+"règle serait&nbsp;:"
+
+#. chapter/sect1/para
+#: rules.sgml:2367
+msgid ""
+"Since there are appropriate indexes set up, the planner will create a plan of"
+msgstr ""
+"Comme il y a une configuration appropriée des index, le planificateur créera "
+"un plan&nbsp;:"
+
+#. chapter/sect1/para
+#: rules.sgml:2376
+msgid ""
+"So there would be not that much difference in speed between the trigger and "
+"the rule implementation."
+msgstr ""
+"Donc, il n'y aurait pas trop de différence de performance entre le trigger et"
+" l'implémentation de la règle."
+
+#. chapter/sect1/para
+#: rules.sgml:2381
+msgid ""
+"With the next delete we want to get rid of all the 2000 computers where the "
+"<structfield>hostname</structfield> starts with <literal>old</literal>. There"
+" are two possible commands to do that. One is:"
+msgstr ""
+"Avec la prochaine suppression, nous voulons nous débarrasser des 2000 "
+"ordinateurs où <structfield>nom_hote</structfield> commence avec "
+"<literal>old</literal>. Il existe deux commandes possibles pour ce faire. "
+"Voici l'une d'elle&nbsp;:"
+
+#. chapter/sect1/para
+#: rules.sgml:2391
+msgid "The command added by the rule will be:"
+msgstr "La commande ajoutée par la règle sera&nbsp;:"
+
+#. chapter/sect1/para
+#: rules.sgml:2398
+msgid "with the plan"
+msgstr "avec le plan&nbsp;:"
+
+#. chapter/sect1/para
+#: rules.sgml:2407
+msgid "The other possible command is:"
+msgstr "L'autre commande possible est&nbsp;:"
+
+#. chapter/sect1/para
+#: rules.sgml:2413
+msgid ""
+"which results in the following executing plan for the command added by the "
+"rule:"
+msgstr ""
+"ce qui finira dans le plan d'exécution suivant pour la commande ajoutée par "
+"la règle&nbsp;:"
+
+#. chapter/sect1/para
+#: rules.sgml:2439
+msgid "The last command we look at is:"
+msgstr "La dernière commande que nous regardons est&nbsp;:"
+
+#. chapter/sect1/para
+#: rules.sgml:2445
+msgid ""
+"Again this could result in many rows to be deleted from "
+"<structname>computer</structname>. So the trigger will again run many "
+"commands through the executor. The command generated by the rule will be:"
+msgstr ""
+"De nouveau, ceci pourrait résulter en de nombreuses lignes à supprimer dans "
+"<structname>ordinateur</structname>. Donc, le trigger lancera de nouveau de "
+"nombreuses commandes via l'exécuteur. La commande générée par la règle "
+"sera&nbsp;:"
+
+#. chapter/sect1/para
+#: rules.sgml:2454
+msgid ""
+"The plan for that command will again be the nested loop over two index scans,"
+" only using a different index on <structname>computer</structname>:"
+msgstr ""
+"Le plan pour cette commande sera encore la boucle imbriquée sur les deux "
+"parcours d'index, en utilisant seulement un index différent sur "
+"<structname>ordinateur</structname>&nbsp;:"
+
+#. chapter/sect1/para
+#: rules.sgml:2463
+msgid ""
+"In any of these cases, the extra commands from the rule system will be more "
+"or less independent from the number of affected rows in a command."
+msgstr ""
+"Dans chacun de ces cas, les commandes supplémentaires provenant du système de"
+" règles seront plus ou moins indépendantes du nombre de lignes affectées en "
+"une commande."
+
+#. chapter/sect1/para
+#: rules.sgml:2469
+msgid ""
+"The summary is, rules will only be significantly slower than triggers if "
+"their actions result in large and badly qualified joins, a situation where "
+"the planner fails."
+msgstr ""
+"Voici le résumé, les règles seront seulement significativement plus lentes "
+"que les triggers si leur actions résultent en des jointures larges et mal "
+"qualifiées, une situation où le planificateur échoue."

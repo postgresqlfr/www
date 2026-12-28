@@ -1,0 +1,752 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 6 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. refentry/refsect1/para
+#: ref/pg_rewind.sgml:53
+msgid ""
+"After a successful rewind, the state of the target data directory is "
+"analogous to a base backup of the source data directory. Unlike taking a new "
+"base backup or using a tool like <application>rsync</application>, "
+"<application>pg_rewind</application> does not require comparing or copying "
+"unchanged relation blocks in the cluster:"
+msgstr ""
+
+#. refentry/refsect1/itemizedlist/listitem/para
+#: ref/pg_rewind.sgml:62
+msgid "Only changed blocks from existing relation files are copied."
+msgstr ""
+
+#. refentry/refsect1/itemizedlist/listitem/para
+#: ref/pg_rewind.sgml:67
+msgid ""
+"WAL segments prior to the point where the source and target servers have "
+"diverged are not copied. WAL segments generated after the source and target "
+"servers have diverged are copied in full."
+msgstr ""
+
+#. refentry/refsect1/itemizedlist/listitem/para
+#: ref/pg_rewind.sgml:74
+msgid ""
+"All other files, including new relation files and configuration files, are "
+"copied in full."
+msgstr ""
+
+#. refentry/refsect1/para
+#: ref/pg_rewind.sgml:80
+msgid ""
+"As such, the rewind operation is significantly faster than other approaches "
+"when the database is large and only a small fraction of blocks differ between"
+" the clusters."
+msgstr ""
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_rewind.sgml:315
+msgid ""
+"When set to <literal>fsync</literal>, which is the default, "
+"<command>pg_rewind</command> will recursively open and synchronize all files "
+"in the data directory. The search for files will follow symbolic links for "
+"the WAL directory and each configured tablespace."
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 2 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_rewind.sgml:168
+#, fuzzy
+#| msgid ""
+#| "<option>--target-pgdata=<replaceable "
+#| "class=\"parameter\">directory</replaceable></option>"
+msgid ""
+"<option>--target-pgdata=<replaceable "
+"class=\"parameter\">datadir</replaceable></option>"
+msgstr ""
+"<option>--source-pgdata=<replaceable "
+"class=\"parameter\">répertoire</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_rewind.sgml:179
+#, fuzzy
+#| msgid ""
+#| "<option>--source-pgdata=<replaceable "
+#| "class=\"parameter\">directory</replaceable></option>"
+msgid ""
+"<option>--source-pgdata=<replaceable "
+"class=\"parameter\">datadir</replaceable></option>"
+msgstr ""
+"<option>--source-server=<replaceable class=\"parameter\">chaine de "
+"connexion</replaceable></option>"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 62 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/pg_rewind.sgml:8
+msgid "pg_rewind"
+msgstr "pg_rewind"
+
+#. refentry/refmeta/refentrytitle
+#: ref/pg_rewind.sgml:12
+msgid "<application>pg_rewind</application>"
+msgstr "<application>pg_rewind</application>"
+
+#. refentry/refmeta
+#: ref/pg_rewind.sgml:13
+msgid "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+msgstr "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/pg_rewind.sgml:18
+msgid "<refname>pg_rewind</refname>"
+msgstr "<refname>pg_rewind</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/pg_rewind.sgml:19
+msgid ""
+"synchronize a <productname>PostgreSQL</productname> data directory with "
+"another data directory that was forked from it"
+msgstr ""
+"synchronise le répertoire des données de "
+"<productname>PostgreSQL</productname> avec un autre répertoire de données"
+
+#. refentry/refsect1/title
+#: ref/pg_rewind.sgml:43
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/pg_rewind.sgml:46
+msgid ""
+"<application>pg_rewind</application> is a tool for synchronizing a PostgreSQL"
+" cluster with another copy of the same cluster, after the clusters' timelines"
+" have diverged. A typical scenario is to bring an old primary server back "
+"online after failover as a standby that follows the new primary."
+msgstr ""
+"<application>pg_rewind</application> est un outil qui permet de synchroniser "
+"une instance PostgreSQL avec une copie de cette même instance, a postériori "
+"de la séparation des timelines. Le scénario classique consiste à réactiver un"
+" ancien serveur primaire, après une bascule, en tant que serveur secondaire "
+"répliqué depuis le nouveau serveur primaire."
+
+#. refentry/refsect1/para
+#: ref/pg_rewind.sgml:86
+msgid ""
+"<application>pg_rewind</application> examines the timeline histories of the "
+"source and target clusters to determine the point where they diverged, and "
+"expects to find WAL in the target cluster's <filename>pg_wal</filename> "
+"directory reaching all the way back to the point of divergence. The point of "
+"divergence can be found either on the target timeline, the source timeline, "
+"or their common ancestor. In the typical failover scenario where the target "
+"cluster was shut down soon after the divergence, this is not a problem, but "
+"if the target cluster ran for a long time after the divergence, its old WAL "
+"files might no longer be present. In this case, you can manually copy them "
+"from the WAL archive to the <filename>pg_wal</filename> directory, or run "
+"<application>pg_rewind</application> with the <literal>-c</literal> option to"
+" automatically retrieve them from the WAL archive. The use of "
+"<application>pg_rewind</application> is not limited to failover, e.g., a "
+"standby server can be promoted, run some write transactions, and then rewound"
+" to become a standby again."
+msgstr ""
+"<application>pg_rewind</application> inspecte l'historique de la timeline de "
+"l'instance source et de l'instance cible pour déterminer à quel moment a eu "
+"lieu la séparation, et s'attend à trouver tous les fichiers WAL jusqu'au "
+"moment de la bascule dans le répertoire <filename>pg_wal</filename>. Le point"
+" de divergence peut être trouvé soit sur la ligne de temps cible, soit sur la"
+" ligne de temps source, soit sur leur ancêtre commun. Dans un scénario de "
+"bascule classique, où l'instance cible a été arrêtée peu après le changement,"
+" cela ne pose aucun problème. En revanche, si l'instance cible a travaillé un"
+" certain temps après le changement, les anciens fichiers WAL peuvent ne plus "
+"être présents dans le répertoire <filename>pg_wal</filename>. Dans ce cas, "
+"ils peuvent être copiés à la main depuis les fichiers WAL archivés vers le "
+"répertoire <filename>pg_wal</filename> ou être réexécutés par "
+"<application>pg_rewind</application> avec l'option <literal>-c</literal> pour"
+" automatiquement les récupérer de l'archive WAL. L'utilisation de "
+"<application>pg_rewind</application> n'est pas limitée au failover&nbsp;: un "
+"serveur standby peut être promu, écrire quelques transactions, puis "
+"transformé de nouveau en standby avec cet outil."
+
+#. refentry/refsect1/para
+#: ref/pg_rewind.sgml:104
+msgid ""
+"After running <application>pg_rewind</application>, WAL replay needs to "
+"complete for the data directory to be in a consistent state. When the target "
+"server is started again it will enter archive recovery and replay all WAL "
+"generated in the source server from the last checkpoint before the point of "
+"divergence. If some of the WAL was no longer available in the source server "
+"when <application>pg_rewind</application> was run, and therefore could not be"
+" copied by the <application>pg_rewind</application> session, it must be made "
+"available when the target server is started. This can be done by creating a "
+"<filename>recovery.signal</filename> file in the target data directory and by"
+" configuring a suitable <xref linkend=\"guc-restore-command\"/> in "
+"<filename>postgresql.conf</filename>."
+msgstr ""
+"Après avoir exécuté <application>pg_rewind</application>, il est nécessaire "
+"que la réapplication des WAL se termine pour que le répertoire de données "
+"soit dans un état cohérent. Quand le serveur cible est redémarré, il va "
+"entrer en récupération d'archive et rejouer tous les WAL générés sur le "
+"serveur source depuis le dernier checkpoint avant le point de divergence. Si "
+"certains WAL ne sont plus disponibles sur le serveur source quand "
+"<application>pg_rewind</application> a été exécutée, et par conséquent ne "
+"peuvent plus être copiés par la session <application>pg_rewind</application>,"
+" ils doivent être rendus disponible quand le serveur cible est démarré. Ceci "
+"peut être effectué en créant un fichier <filename>recovery.signal</filename> "
+"dans le répertoire de données cible et en configurant un <xref linkend=\"guc-"
+"restore-command\"/> approprié dans <filename>postgresql.conf</filename>."
+
+#. refentry/refsect1/para
+#: ref/pg_rewind.sgml:119
+msgid ""
+"<application>pg_rewind</application> requires that the target server either "
+"has the <xref linkend=\"guc-wal-log-hints\"/> option enabled in "
+"<filename>postgresql.conf</filename> or data checksums enabled when the "
+"cluster was initialized with <application>initdb</application> (the default)."
+" <xref linkend=\"guc-full-page-writes\"/> must also be set to "
+"<literal>on</literal>, but is enabled by default."
+msgstr ""
+"<application>pg_rewind</application> nécessite que l'instance cible ait "
+"l'option <xref linkend=\"guc-wal-log-hints\"/> activée dans le fichier de "
+"configuration <filename>postgresql.conf</filename> ou que les sommes de "
+"contrôle sur les données aient été activées lorsque l'instance a été "
+"initialisée par la commande <application>initdb</application> (le défaut). Le"
+" paramètre <xref linkend=\"guc-full-page-writes\"/> doit lui aussi être "
+"activé. Il l'est par défaut."
+
+#. refentry/refsect1/warning/title
+#: ref/pg_rewind.sgml:128
+msgid "Warning: Failures While Rewinding"
+msgstr "Attention&nbsp;: échecs lors du retour en arrière"
+
+#. refentry/refsect1/warning/para
+#: ref/pg_rewind.sgml:130
+msgid ""
+"If <application>pg_rewind</application> fails while processing, then the data"
+" folder of the target is likely not in a state that can be recovered. In such"
+" a case, taking a new fresh backup is recommended."
+msgstr ""
+"Si <application>pg_rewind</application> échoue lors du traitement, le "
+"répertoire des données de la cible est très probablement dans un état "
+"inutilisable. Dans ce cas, réaliser une nouvelle sauvegarde est recommandé."
+
+#. refentry/refsect1/warning/para
+#: ref/pg_rewind.sgml:136
+msgid ""
+"As <application>pg_rewind</application> copies configuration files entirely "
+"from the source, it may be required to correct the configuration used for "
+"recovery before restarting the target server, especially if the target is "
+"reintroduced as a standby of the source. If you restart the server after the "
+"rewind operation has finished but without configuring recovery, the target "
+"may again diverge from the primary."
+msgstr ""
+"Comme <application>pg_rewind</application> copie entièrement les fichiers de "
+"configuration de la source, il peut être requis de corriger la configuration "
+"employée pour la reprise avant de redémarrer le serveur cible, "
+"particulièrement si la cible est réintroduite comme un standby de la source. "
+"Si vous redémarrez le serveur après que l'opération de synchronisation soit "
+"terminée mais sans reprendre la configuration, la cible peut diverger du "
+"primaire."
+
+#. refentry/refsect1/warning/para
+#: ref/pg_rewind.sgml:145
+msgid ""
+"<application>pg_rewind</application> will fail immediately if it finds files "
+"it cannot write directly to. This can happen for example when the source and "
+"the target server use the same file mapping for read-only SSL keys and "
+"certificates. If such files are present on the target server it is "
+"recommended to remove them before running "
+"<application>pg_rewind</application>. After doing the rewind, some of those "
+"files may have been copied from the source, in which case it may be necessary"
+" to remove the data copied and restore back the set of links used before the "
+"rewind."
+msgstr ""
+"<application>pg_rewind</application> échouera immédiatement s'il trouve des "
+"fichiers qu'il ne peut pas modifier. Ceci peut arriver quand les serveurs "
+"source et cible utilisent les mêmes emplacements pour les clés et les "
+"certificats SSL qui sont habituellement en lecture seule. Si de tels fichiers"
+" sont présents sur le serveur cible, il est recommandé de les supprimer avant"
+" d'exécuter <application>pg_rewind</application>. Après l'avoir exécuté, "
+"certains de ces fichiers devront peut-être être copiés de la source, auquel "
+"cas il pourrait être nécessaire de supprimer les données copiées et de "
+"restaurer l'ensemble des liens utilisés avant l'exécution de l'outil."
+
+#. refentry/refsect1/title
+#: ref/pg_rewind.sgml:159
+msgid "Options"
+msgstr "Options"
+
+#. refentry/refsect1/para
+#: ref/pg_rewind.sgml:162
+msgid ""
+"<application>pg_rewind</application> accepts the following command-line "
+"arguments:"
+msgstr ""
+"<application>pg_rewind</application> accepte les arguments suivants en ligne "
+"de commande&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_rewind.sgml:167
+msgid "<option>-D <replaceable class=\"parameter\">datadir</replaceable></option>"
+msgstr ""
+"<option>-D <replaceable "
+"class=\"parameter\">répertoire_données</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_rewind.sgml:171
+msgid ""
+"This option specifies the target data directory that is synchronized with the"
+" source. The target server must be shut down cleanly before running "
+"<application>pg_rewind</application>"
+msgstr ""
+"Cette option définit le répertoire de données source qui va être synchronisé "
+"avec le répertoire cible. Si cette option est utilisée, l'instance source "
+"doit être arrêtée proprement."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_rewind.sgml:182
+msgid ""
+"Specifies the file system path to the data directory of the source server to "
+"synchronize the target with. This option requires the source server to be "
+"cleanly shut down."
+msgstr ""
+"Définit une chaine de connexion libpq permettant d'accéder à l'instance "
+"<productname>PostgreSQL</productname> source de façon à pouvoir la "
+"synchroniser avec la cible. Cette option requiert l'utilisation d'une "
+"connexion standard avec un rôle ayant les droits suffisants pour exécuter les"
+" fonctions utilisées par <application>pg_rewind</application> sur le serveur "
+"source (voir la section Notes pour les détails) ou un rôle superutilisateur."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_rewind.sgml:190
+msgid ""
+"<option>--source-server=<replaceable "
+"class=\"parameter\">connstr</replaceable></option>"
+msgstr "<option>--no-ensure-shutdown</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_rewind.sgml:193
+msgid ""
+"Specifies a libpq connection string to connect to the source "
+"<productname>PostgreSQL</productname> server to synchronize the target with. "
+"The connection must be a normal (non-replication) connection with a role "
+"having sufficient permissions to execute the functions used by "
+"<application>pg_rewind</application> on the source server (see Notes section "
+"for details) or a superuser role. This option requires the source server to "
+"be running and accepting connections."
+msgstr ""
+"<application>pg_rewind</application> requiert que le serveur cible soit "
+"proprement arrêté avant d'être synchronisé. Par défaut, si le serveur cible "
+"n'est pas proprement arrêté, <application>pg_rewind</application> le démarre "
+"en mode simple-utilisateur pour effectuer d'abord une récupération après "
+"accident, et l'arrête. En utilisant cette option, "
+"<application>pg_rewind</application> ignore cela et tombe en erreur "
+"immédiatement si le serveur n'est pas proprement stoppé. Les utilisateurs "
+"doivent s'attendre à gérer la situation eux-même dans ce cas."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_rewind.sgml:205
+msgid "<option>-R</option>"
+msgstr "<option>-R</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_rewind.sgml:206
+msgid "<option>--write-recovery-conf</option>"
+msgstr "<option>--write-recovery-conf</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_rewind.sgml:209
+msgid ""
+"Create <filename>standby.signal</filename> and append connection settings to "
+"<filename>postgresql.auto.conf</filename> in the output directory. The dbname"
+" will be recorded only if the dbname was specified explicitly in the "
+"connection string or <link linkend=\"libpq-envars\"> environment "
+"variable</link>. <literal>--source-server</literal> is mandatory with this "
+"option."
+msgstr ""
+"Crée <filename>standby.signal</filename> et ajoute les paramètres de "
+"connexion à <filename>postgresql.auto.conf</filename> dans le répertoire de "
+"sortie. Le paramètre dbname sera enregistré uniquement s'il a été indiqué "
+"explicitement dans la chaîne de connexion ou dans les <link linkend=\"libpq-"
+"envars\">variables d'environnement</link>. <literal>--source-server</literal>"
+" est obligatoire avec cette option."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_rewind.sgml:220
+msgid "<option>-n</option>"
+msgstr "<option>-n</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_rewind.sgml:221
+msgid "<option>--dry-run</option>"
+msgstr "<option>--dry-run</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_rewind.sgml:224
+msgid "Do everything except actually modifying the target directory."
+msgstr "Fait tout, sauf modifier le répertoire cible."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_rewind.sgml:230
+msgid "<option>-N</option>"
+msgstr "<option>-N</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_rewind.sgml:231
+msgid "<option>--no-sync</option>"
+msgstr "<option>--no-sync</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_rewind.sgml:234
+msgid ""
+"By default, <command>pg_rewind</command> will wait for all files to be "
+"written safely to disk. This option causes <command>pg_rewind</command> to "
+"return without waiting, which is faster, but means that a subsequent "
+"operating system crash can leave the data directory corrupt. Generally, this "
+"option is useful for testing but should not be used on a production "
+"installation."
+msgstr ""
+"Par défaut, <command>pg_rewind</command> attendra l'écriture certaine de tous"
+" les fichiers sur disque. Cette option permet de forcer le retour de "
+"<command>pg_rewind</command> sans attente, ce qui est plus rapide, mais "
+"signifie qu'un crash ultérieur du système d'exploitation pourrait laisser le "
+"répertoire des données dans un état corrompu. En général, cette option est "
+"utile pour des tests, mais ne devrait pas être utilisée pour créer un serveur"
+" en production."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_rewind.sgml:246
+msgid "<option>-P</option>"
+msgstr "<option>-P</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_rewind.sgml:247
+msgid "<option>--progress</option>"
+msgstr "<option>--progress</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_rewind.sgml:250
+msgid ""
+"Enables progress reporting. Turning this on will deliver an approximate "
+"progress report while copying data from the source cluster."
+msgstr ""
+"Permet d'activer les traces. Activer cette option vous fournira les "
+"informations au fil de l'eau sur l'avancée de la copie des données depuis "
+"l'instance source."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_rewind.sgml:257
+msgid "<option>-c</option>"
+msgstr "<option>-c</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_rewind.sgml:258
+msgid "<option>--restore-target-wal</option>"
+msgstr "<option>--restore-target-wal</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_rewind.sgml:261
+msgid ""
+"Use <varname>restore_command</varname> defined in the target cluster "
+"configuration to retrieve WAL files from the WAL archive if these files are "
+"no longer available in the <filename>pg_wal</filename> directory."
+msgstr ""
+"Utilise <varname>restore_command</varname> définie dans la configuration de "
+"l'instance cible pour reprendre les fichiers WAL depuis l'archive WAL si ces "
+"fichiers ne sont plus disponibles dans le répertoire "
+"<filename>pg_wal</filename>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_rewind.sgml:270
+msgid ""
+"<option>--config-file=<replaceable "
+"class=\"parameter\">filename</replaceable></option>"
+msgstr ""
+"<option>--config-file=<replaceable "
+"class=\"parameter\">nom_fichier</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_rewind.sgml:273
+msgid ""
+"Use the specified main server configuration file for the target cluster. This"
+" affects <application>pg_rewind</application> when it uses internally the "
+"<application>postgres</application> command for the rewind operation on this "
+"cluster (when retrieving <varname>restore_command</varname> with the option "
+"<option>-c/--restore-target-wal</option> and when forcing a completion of "
+"crash recovery)."
+msgstr ""
+"Utilise le fichier de configuration du serveur indiqué pour l'instance cible."
+" Ceci affecte <application>pg_rewind</application> quand il utilise en "
+"interne la commande <application>postgres</application> pour l'opération sur "
+"cette instance (lors de la récupération de <varname>restore_command</varname>"
+" avec l'option <option>-c/--restore-target-wal</option> et quand il force la "
+"fin d'une restauration après un crash)."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_rewind.sgml:285
+msgid "<option>--debug</option>"
+msgstr "<option>--debug</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_rewind.sgml:288
+msgid ""
+"Print verbose debugging output that is mostly useful for developers debugging"
+" <application>pg_rewind</application>."
+msgstr ""
+"Affiche les détails de la sortie de débogage, ce qui est surtout utile aux "
+"développeurs qui travaillent sur <application>pg_rewind</application>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_rewind.sgml:295
+msgid "<option>--no-ensure-shutdown</option>"
+msgstr ""
+"<option>--sync-method=<replaceable "
+"class=\"parameter\">methode</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_rewind.sgml:298
+msgid ""
+"<application>pg_rewind</application> requires that the target server is "
+"cleanly shut down before rewinding. By default, if the target server is not "
+"shut down cleanly, <application>pg_rewind</application> starts the target "
+"server in single-user mode to complete crash recovery first, and stops it. By"
+" passing this option, <application>pg_rewind</application> skips this and "
+"errors out immediately if the server is not cleanly shut down. Users are "
+"expected to handle the situation themselves in that case."
+msgstr ""
+"Quand il est initialisé à <literal>fsync</literal>, qui est la valeur par "
+"défaut, <command>pg_rewind</command> va ouvrir récursivement tous les "
+"fichiers du répertoire de données et les synchroniser sur disque. La "
+"recherche des fichiers suivra les liens symboliques pour le répertoire des "
+"journaux de transactions et chaque tablespace configuré."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_rewind.sgml:312
+msgid ""
+"<option>--sync-method=<replaceable "
+"class=\"parameter\">method</replaceable></option>"
+msgstr ""
+"<option>--sync-method=<replaceable "
+"class=\"parameter\">method</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_rewind.sgml:321
+msgid ""
+"On Linux, <literal>syncfs</literal> may be used instead to ask the operating "
+"system to synchronize the whole file systems that contain the data directory,"
+" the WAL files, and each tablespace. See <xref linkend=\"guc-recovery-init-"
+"sync-method\"/> for information about the caveats to be aware of when using "
+"<literal>syncfs</literal>."
+msgstr ""
+"Sur Linux, <literal>syncfs</literal> peut être utilisé à la place pour "
+"demander au système d'exploitation de synchroniser les systèmes de fichiers "
+"complets qui contiennent le répertoire des données, les journaux de "
+"transactions et chaque tablespace. Voir <xref linkend=\"guc-recovery-init-"
+"sync-method\"/> pour plus d'informations sur les points importants à "
+"connaître lors de l'utilisation de <literal>syncfs</literal>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_rewind.sgml:328
+msgid "This option has no effect when <option>--no-sync</option> is used."
+msgstr ""
+"Cette option n'a aucun effet quand <option>--no-sync</option> est utilisé."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_rewind.sgml:334
+msgid "<option>-V</option>"
+msgstr "<option>-V</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_rewind.sgml:335
+msgid "<option>--version</option>"
+msgstr "<option>--version</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_rewind.sgml:336
+msgid "Display version information, then exit."
+msgstr "Affiche les informations de version, puis quitte."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_rewind.sgml:341
+msgid "<option>--help</option>"
+msgstr "<option>--help</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_rewind.sgml:342
+msgid "Show help, then exit."
+msgstr "Affiche l'aide, puis quitte."
+
+#. refentry/refsect1/title
+#: ref/pg_rewind.sgml:350
+msgid "Environment"
+msgstr "Environnement"
+
+#. refentry/refsect1/para
+#: ref/pg_rewind.sgml:353
+msgid ""
+"When <option>--source-server</option> option is used, "
+"<application>pg_rewind</application> also uses the environment variables "
+"supported by <application>libpq</application> (see <xref linkend=\"libpq-"
+"envars\"/>)."
+msgstr ""
+"Lorsque l'option <option>--source-server</option> est utilisée, "
+"<application>pg_rewind</application> utilise aussi les variables "
+"d'environnement supportées par la bibliothèque "
+"<application>libpq</application> (voir <xref linkend=\"libpq-envars\"/>)."
+
+#. refentry/refsect1/para
+#: ref/pg_rewind.sgml:359
+msgid ""
+"The environment variable <envar>PG_COLOR</envar> specifies whether to use "
+"color in diagnostic messages. Possible values are <literal>always</literal>, "
+"<literal>auto</literal> and <literal>never</literal>."
+msgstr ""
+"La variable d'environnement <envar>PG_COLOR</envar> indique s'il faut "
+"utiliser la couleur dans les messages de diagnostic. Les valeurs possibles "
+"sont <literal>always</literal>, <literal>auto</literal> et "
+"<literal>never</literal>."
+
+#. refentry/refsect1/title
+#: ref/pg_rewind.sgml:367
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/pg_rewind.sgml:370
+msgid ""
+"When executing <application>pg_rewind</application> using an online cluster "
+"as source, a role having sufficient permissions to execute the functions used"
+" by <application>pg_rewind</application> on the source cluster can be used "
+"instead of a superuser. Here is how to create such a role, named "
+"<literal>rewind_user</literal> here:"
+msgstr ""
+"Lors de l'exécution de <application>pg_rewind</application> sur une instance "
+"en ligne comme source, un rôle doté des droits suffisants pour exécuter les "
+"fonctions utilisées par <application>pg_rewind</application> sur l'instance "
+"source peut être utilisé à la place d'un superutilisateur. Voici comment "
+"créer ce rôle, nommé ici <literal>rewind_user</literal>&nbsp;:"
+
+#. refentry/refsect1/refsect2/title
+#: ref/pg_rewind.sgml:385
+msgid "How It Works"
+msgstr "Comment cela fonctionne"
+
+#. refentry/refsect1/refsect2/para
+#: ref/pg_rewind.sgml:388
+msgid ""
+"The basic idea is to copy all file system-level changes from the source "
+"cluster to the target cluster:"
+msgstr ""
+"L'idée de base est de copier toutes les modifications de fichiers au niveau "
+"système de fichiers de l'instance source vers l'instance cible&nbsp;:"
+
+#. refentry/refsect1/refsect2/procedure/step/para
+#: ref/pg_rewind.sgml:395
+msgid ""
+"Scan the WAL log of the target cluster, starting from the last checkpoint "
+"before the point where the source cluster's timeline history forked off from "
+"the target cluster. For each WAL record, record each data block that was "
+"touched. This yields a list of all the data blocks that were changed in the "
+"target cluster, after the source cluster forked off. If some of the WAL files"
+" are no longer available, try re-running <application>pg_rewind</application>"
+" with the <option>-c</option> option to search for the missing files in the "
+"WAL archive."
+msgstr ""
+"Parcourir les journaux de transactions de l'instance cible, en commençant du "
+"dernier checkpoint avant le moment où l'historique de timeline de l'instance "
+"source a dévié de celle de l'instance cible. Pour chaque enregistrement dans "
+"les journaux de transactions, enregistrer chaque bloc de données modifié. "
+"Ceci a pour résultat une liste de tous les blocs de données modifiés dans "
+"l'instance cible, après la séparation avec l'instance source. Si certains "
+"fichiers WAL ne sont plus disponibles, essayez de ré-exécuter "
+"<application>pg_rewind</application> avec l'option <option>-c</option> pour "
+"chercher les fichiers manquants dans l'archive WAL."
+
+#. refentry/refsect1/refsect2/procedure/step/para
+#: ref/pg_rewind.sgml:408
+msgid ""
+"Copy all those changed blocks from the source cluster to the target cluster, "
+"either using direct file system access (<option>--source-pgdata</option>) or "
+"SQL (<option>--source-server</option>). Relation files are now in a state "
+"equivalent to the moment of the last completed checkpoint prior to the point "
+"at which the WAL timelines of the source and target diverged plus the current"
+" state on the source of any blocks changed on the target after that "
+"divergence."
+msgstr ""
+"Copier tous les blocs modifiés de l'instance source vers l'instance cible, "
+"soit en utilisant un accès direct au système de fichiers (<option>--source-"
+"pgdata</option>) soit en SQL (<option>--source-server</option>). Les fichiers"
+" de relations sont maintenant dans un état équivalent au moment du dernier "
+"checkpoint effectué avant le point où les timelines WAL de la source et de la"
+" cible divergent, plus l'état actuel sur la source où il existe des blocs "
+"modifiés sur la cible après divergence."
+
+#. refentry/refsect1/refsect2/procedure/step/para
+#: ref/pg_rewind.sgml:419
+msgid ""
+"Copy all other files, including new relation files, WAL segments, "
+"<filename>pg_xact</filename>, and configuration files from the source cluster"
+" to the target cluster. Similarly to base backups, the contents of the "
+"directories <filename>pg_dynshmem/</filename>, "
+"<filename>pg_notify/</filename>, <filename>pg_replslot/</filename>, "
+"<filename>pg_serial/</filename>, <filename>pg_snapshots/</filename>, "
+"<filename>pg_stat_tmp/</filename>, and <filename>pg_subtrans/</filename> are "
+"omitted from the data copied from the source cluster. The files "
+"<filename>backup_label</filename>, <filename>tablespace_map</filename>, "
+"<filename>pg_internal.init</filename>, <filename>postmaster.opts</filename>, "
+"<filename>postmaster.pid</filename> and <filename>.DS_Store</filename> as "
+"well as any file or directory beginning with <filename>pgsql_tmp</filename>, "
+"are omitted."
+msgstr ""
+"Copier tous les autres fichiers, incluant les nouveaux fichiers de relation, "
+"les segments WAL, <filename>pg_xact</filename>, et les fichiers de "
+"configuration de l'instance source sur l'instance cible. De manière "
+"similaire, les sauvegardes de base, le contenu des répertoires "
+"<filename>pg_dynshmem/</filename>, <filename>pg_notify/</filename>, "
+"<filename>pg_replslot/</filename>, <filename>pg_serial/</filename>, "
+"<filename>pg_snapshots/</filename>, <filename>pg_stat_tmp/</filename> et "
+"<filename>pg_subtrans/</filename> sont omis des données copiées depuis le "
+"serveur source. Les fichiers <filename>backup_label</filename>, "
+"<filename>tablespace_map</filename>, <filename>pg_internal.init</filename>, "
+"<filename>postmaster.opts</filename>, et <filename>postmaster.pid</filename> "
+"et <filename>.DS_Store</filename>, aussi bien que tous fichiers ou "
+"répertoires commençant par <filename>pgsql_tmp</filename>, sont omis."
+
+#. refentry/refsect1/refsect2/procedure/step/para
+#: ref/pg_rewind.sgml:438
+msgid ""
+"Create a <filename>backup_label</filename> file to specify where WAL replay "
+"must begin, and configure the <filename>pg_control</filename> file with a "
+"minimum consistency LSN. This LSN is obtained after copying the files. For a "
+"live primary, it is the result of "
+"<function>pg_current_wal_flush_lsn()</function>; for a live standby, it is "
+"the source's minimum recovery point; for a stopped source, it is the last "
+"checkpoint LSN."
+msgstr ""
+"Crée un ficher <filename>backup_label</filename> pour débuter la reprise des "
+"WAL au checkpoint créé lors de la bascule et configure le fichier "
+"<filename>pg_control</filename> avec une cohérence minimale du LSN définie "
+"comme le résultat de <literal>pg_current_wal_insert_lsn()</literal> lorsque "
+"la synchronisation s'effectue depuis une source activée ou le dernier "
+"checkpoint LSN quand la synchronisation s'effectue depuis une source stoppée."
+
+#. refentry/refsect1/refsect2/procedure/step/para
+#: ref/pg_rewind.sgml:449
+msgid ""
+"When starting the target, <productname>PostgreSQL</productname> replays all "
+"the required WAL, resulting in a data directory in a consistent state."
+msgstr ""
+"Quand la cible est démarrée, <productname>PostgreSQL</productname> reprend "
+"tous les WAL nécessaires, donnant ainsi un répertoire de données à un état "
+"cohérent."

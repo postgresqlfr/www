@@ -1,0 +1,123 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 11 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. appendix/title
+#: sourcerepo.sgml:4
+msgid "The Source Code Repository"
+msgstr "Dépôt du code source"
+
+#. appendix/indexterm/primary
+#: sourcerepo.sgml:6 sourcerepo.sgml:32
+msgid "Git"
+msgstr "Git"
+
+#. appendix/para
+#: sourcerepo.sgml:9
+msgid ""
+"The <productname>PostgreSQL</productname> source code is stored and managed "
+"using the <productname>Git</productname> version control system. A public "
+"mirror of the master repository is available; it is updated within a minute "
+"of any change to the master repository."
+msgstr ""
+"Le code source de <productname>PostgreSQL</productname> est stocké et géré en"
+" utilisant le système de contrôle de version appelé "
+"<productname>Git</productname>. Un miroir public du dépôt maître est "
+"disponible&nbsp;; il est mis à jour une minute après chaque changement du "
+"dépôt maître."
+
+#. appendix/para
+#: sourcerepo.sgml:16
+msgid ""
+"Our wiki, <ulink "
+"url=\"https://wiki.postgresql.org/wiki/Working_with_Git\"></ulink>, has some "
+"discussion on working with Git."
+msgstr ""
+"Notre wiki, <ulink "
+"url=\"https://wiki.postgresql.org/wiki/Working_with_Git\"></ulink>, contient "
+"des informations sur l'utilisation de Git."
+
+#. appendix/sect1/title
+#: sourcerepo.sgml:22
+msgid "Getting the Source via <productname>Git</productname>"
+msgstr "Récupérer les sources via <productname>Git</productname>"
+
+#. appendix/sect1/para
+#: sourcerepo.sgml:25
+msgid ""
+"With <productname>Git</productname> you will make a copy of the entire code "
+"repository on your local machine, so you will have access to all history and "
+"branches offline. This is the fastest and most flexible way to develop or "
+"test patches."
+msgstr ""
+"Avec <productname>Git</productname>, vous devez avoir une copie du dépôt de "
+"code sur votre machine locale, pour que vous ayez accès à tout l'historique "
+"et les branches sans avoir besoin d'être en ligne. C'est le moyen le plus "
+"rapide et le plus flexible pour développer ou tester des correctifs."
+
+#. appendix/sect1/procedure/step/para
+#: sourcerepo.sgml:36
+msgid ""
+"You will need an installed version of <productname>Git</productname>, which "
+"you can get from <ulink url=\"https://git-scm.com\"></ulink>. Many systems "
+"already have a recent version of <application>Git</application> installed by "
+"default, or available in their package distribution system."
+msgstr ""
+"Vous aurez besoin d'une version installée de <productname>Git</productname>, "
+"que vous pouvez obtenir sur <ulink url=\"https://git-scm.com\"></ulink>. La "
+"plupart des systèmes ont actuellement une version récente de "
+"<application>Git</application> installée par défaut ou disponible dans le "
+"système de paquets."
+
+#. appendix/sect1/procedure/step/para
+#: sourcerepo.sgml:45
+msgid ""
+"To begin using the <productname>Git</productname> repository, make a clone of"
+" the official mirror:"
+msgstr ""
+"Pour commencer à utiliser le dépôt <productname>Git</productname>, commencez "
+"par faire un clone du miroir officiel&nbsp;:"
+
+#. appendix/sect1/procedure/step/para
+#: sourcerepo.sgml:51
+msgid ""
+"This will copy the full repository to your local machine, so it may take a "
+"while to complete, especially if you have a slow Internet connection. The "
+"files will be placed in a new subdirectory <filename>postgresql</filename> of"
+" your current directory."
+msgstr ""
+"Ceci va copier intégralement le dépôt sur votre machine locale, ce qui "
+"prendra un peu de temps, notamment si vous avez une connexion lente. Les "
+"fichiers seront placés dans un nouveau sous-répertoire de votre répertoire "
+"courant, qui sera nommé <filename>postgresql</filename>."
+
+#. appendix/sect1/procedure/step/para
+#: sourcerepo.sgml:60
+msgid ""
+"Whenever you want to get the latest updates in the system, "
+"<command>cd</command> into the repository, and run:"
+msgstr ""
+"À chaque fois que vous voulez obtenir les dernières mises à jour, allez dans "
+"le dépôt avec la commande <command>cd</command> et exécutez la commande qui "
+"suit&nbsp;:"
+
+#. appendix/sect1/para
+#: sourcerepo.sgml:71
+msgid ""
+"<productname>Git</productname> can do a lot more things than just fetch the "
+"source. For more information, consult the <productname>Git</productname> man "
+"pages, or see the website at <ulink url=\"https://git-scm.com\"></ulink>."
+msgstr ""
+"<productname>Git</productname> peut faire bien plus de choses que de "
+"simplement récupérer les sources. Pour plus d'informations, consultez les "
+"pages de manuel de <productname>Git</productname> ou visitez le site <ulink "
+"url=\"https://git-scm.com\"></ulink>."

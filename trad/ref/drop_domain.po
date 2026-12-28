@@ -1,0 +1,137 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 20 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/drop_domain.sgml:8 ref/drop_domain.sgml:12
+msgid "DROP DOMAIN"
+msgstr "DROP DOMAIN"
+
+#. refentry/refmeta
+#: ref/drop_domain.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/drop_domain.sgml:18
+msgid "<refname>DROP DOMAIN</refname>"
+msgstr "<refname>DROP DOMAIN</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/drop_domain.sgml:19
+msgid "remove a domain"
+msgstr "Supprimer un domaine"
+
+#. refentry/refsect1/title
+#: ref/drop_domain.sgml:29
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/drop_domain.sgml:32
+msgid ""
+"<command>DROP DOMAIN</command> removes a domain. Only the owner of a domain "
+"can remove it."
+msgstr ""
+"<command>DROP DOMAIN</command> supprime un domaine. Seul le propriétaire d'un"
+" domaine peut le supprimer."
+
+#. refentry/refsect1/title
+#: ref/drop_domain.sgml:38
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_domain.sgml:42
+msgid "<literal>IF EXISTS</literal>"
+msgstr "<literal>IF EXISTS</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_domain.sgml:45
+msgid ""
+"Do not throw an error if the domain does not exist. A notice is issued in "
+"this case."
+msgstr ""
+"Ne pas renvoyer une erreur si l'agrégat n'existe pas. Un message "
+"d'avertissement est affiché dans ce cas."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_domain.sgml:52
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_domain.sgml:55
+msgid "The name (optionally schema-qualified) of an existing domain."
+msgstr "Le nom (éventuellement qualifié du nom du schéma) d'un domaine."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_domain.sgml:61
+msgid "<literal>CASCADE</literal>"
+msgstr "<literal>CASCADE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_domain.sgml:64
+msgid ""
+"Automatically drop objects that depend on the domain (such as table columns),"
+" and in turn all objects that depend on those objects (see <xref "
+"linkend=\"ddl-depend\"/>)."
+msgstr ""
+"Les objets qui dépendent du domaine (les colonnes de table, par exemple) sont"
+" automatiquement supprimés, ainsi que tous les objets dépendants de ces "
+"objets (voir <xref linkend=\"ddl-depend\"/>)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_domain.sgml:73
+msgid "<literal>RESTRICT</literal>"
+msgstr "<literal>RESTRICT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_domain.sgml:76
+msgid ""
+"Refuse to drop the domain if any objects depend on it. This is the default."
+msgstr ""
+"Le domaine n'est pas supprimé si un objet en dépend. Comportement par défaut."
+
+#. refentry/refsect1/title
+#: ref/drop_domain.sgml:85
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/drop_domain.sgml:88
+msgid "To remove the domain <type>box</type>:"
+msgstr "Supprimer le domaine <type>boite</type>&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/drop_domain.sgml:96
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/drop_domain.sgml:99
+msgid ""
+"This command conforms to the SQL standard, except for the <literal>IF "
+"EXISTS</literal> option, which is a <productname>PostgreSQL</productname> "
+"extension."
+msgstr ""
+"Cette commande est conforme au standard SQL, à l'exception de l'option "
+"<literal>IF EXISTS</literal> qui est une extension "
+"<productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/title
+#: ref/drop_domain.sgml:106
+msgid "See Also"
+msgstr "Voir aussi"

@@ -1,0 +1,1559 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 2 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:562
+msgid "Number of times the statement has been executed using a generic plan"
+msgstr ""
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:571
+msgid "Number of times the statement has been executed using a custom plan"
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 2 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:559
+#, fuzzy
+#| msgid "<structfield>plans</structfield> <type>bigint</type>"
+msgid "<structfield>generic_plan_calls</structfield> <type>bigint</type>"
+msgstr "<structfield>plans</structfield> <type>bigint</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:568
+#, fuzzy
+#| msgid "<structfield>plans</structfield> <type>bigint</type>"
+msgid "<structfield>custom_plan_calls</structfield> <type>bigint</type>"
+msgstr "<structfield>plans</structfield> <type>bigint</type>"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 164 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: pgstatstatements.sgml:4
+msgid ""
+"pg_stat_statements &mdash; track statistics of SQL planning and execution"
+msgstr ""
+"pg_stat_statements &mdash; récupérer les statistiques de planification et "
+"d'exécution de requêtes SQL"
+
+#. sect1/indexterm/primary
+#: pgstatstatements.sgml:7 pgstatstatements.sgml:868
+msgid "pg_stat_statements"
+msgstr "pg_stat_statements"
+
+#. sect1/para
+#: pgstatstatements.sgml:11
+msgid ""
+"The <filename>pg_stat_statements</filename> module provides a means for "
+"tracking planning and execution statistics of all SQL statements executed by "
+"a server."
+msgstr ""
+"Le module <filename>pg_stat_statements</filename> fournit un moyen de "
+"surveiller les statistiques d'optimisation et d'exécution de tous les ordres "
+"SQL exécutés par un serveur."
+
+#. sect1/para
+#: pgstatstatements.sgml:17
+msgid ""
+"The module must be loaded by adding <literal>pg_stat_statements</literal> to "
+"<xref linkend=\"guc-shared-preload-libraries\"/> in "
+"<filename>postgresql.conf</filename>, because it requires additional shared "
+"memory. This means that a server restart is needed to add or remove the "
+"module. In addition, query identifier calculation must be enabled in order "
+"for the module to be active, which is done automatically if <xref "
+"linkend=\"guc-compute-query-id\"/> is set to <literal>auto</literal> or "
+"<literal>on</literal>, or any third-party module that calculates query "
+"identifiers is loaded."
+msgstr ""
+"Le module doit être chargé par l'ajout de "
+"<literal>pg_stat_statements</literal> à <xref linkend=\"guc-shared-preload-"
+"libraries\"/> dans le fichier de configuration "
+"<filename>postgresql.conf</filename> parce qu'il a besoin de mémoire partagée"
+" supplémentaire. Ceci signifie qu'il faut redémarrer le serveur pour ajouter "
+"ou supprimer le module. De plus, le calcul de l'identifiant de requête doit "
+"être activé pour que le module soit actif, ce qui est fait automatiquement si"
+" <xref linkend=\"guc-compute-query-id\"/> est configuré à "
+"<literal>auto</literal> ou <literal>on</literal>, ou tout autre module tiers "
+"chargé qui calcule les identifiants de requête."
+
+#. sect1/para
+#: pgstatstatements.sgml:28
+msgid ""
+"When <filename>pg_stat_statements</filename> is active, it tracks statistics "
+"across all databases of the server. To access and manipulate these "
+"statistics, the module provides views "
+"<structname>pg_stat_statements</structname> and "
+"<structname>pg_stat_statements_info</structname>, and the utility functions "
+"<function>pg_stat_statements_reset</function> and "
+"<function>pg_stat_statements</function>. These are not available globally but"
+" can be enabled for a specific database with <command>CREATE EXTENSION "
+"pg_stat_statements</command>."
+msgstr ""
+"Quand <filename>pg_stat_statements</filename> est actif, il récupère des "
+"statistiques sur toutes les bases de données du serveur. Pour y accéder et "
+"les manipuler, le module fournit les vues "
+"<structname>pg_stat_statements</structname> et "
+"<structname>pg_stat_statements_info</structname>, et les fonctions "
+"<function>pg_stat_statements_reset</function> et "
+"<function>pg_stat_statements</function>. Elles ne sont pas disponibles "
+"globalement mais peuvent être activées pour une base de données spécifique "
+"avec l'instruction <command>CREATE EXTENSION pg_stat_statements</command>."
+
+#. sect1/sect2/title
+#: pgstatstatements.sgml:40
+msgid "The <structname>pg_stat_statements</structname> View"
+msgstr "La vue <structname>pg_stat_statements</structname>"
+
+#. sect1/sect2/para
+#: pgstatstatements.sgml:43
+msgid ""
+"The statistics gathered by the module are made available via a view named "
+"<structname>pg_stat_statements</structname>. This view contains one row for "
+"each distinct combination of database ID, user ID, query ID and whether it's "
+"a top-level statement or not (up to the maximum number of distinct statements"
+" that the module can track). The columns of the view are shown in <xref "
+"linkend=\"pgstatstatements-columns\"/>."
+msgstr ""
+"Les statistiques collectées par le module sont rendues disponibles par une "
+"vue nommée <structname>pg_stat_statements</structname>. Cette vue contient "
+"une ligne pour chaque combinaison d'un identifiant de base de données, d'un "
+"identifiant utilisateur, d'un identifiant de requête et s'il s'agit d'une "
+"requête principale ou non (jusqu'au nombre maximum d'ordres distincts que le "
+"module peut surveiller). Les colonnes de la vue sont affichées dans <xref "
+"linkend=\"pgstatstatements-columns\"/>."
+
+#. sect1/sect2/table/title
+#: pgstatstatements.sgml:53
+msgid "<structname>pg_stat_statements</structname> Columns"
+msgstr "Colonnes de <structname>pg_stat_statements</structname>"
+
+#. sect1/sect2/table/tgroup/thead/row/entry/para
+#: pgstatstatements.sgml:58 pgstatstatements.sgml:783
+msgid "Column Type"
+msgstr "Type"
+
+#. sect1/sect2/table/tgroup/thead/row/entry/para
+#: pgstatstatements.sgml:61 pgstatstatements.sgml:786
+msgid "Description"
+msgstr "Description"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:69
+msgid ""
+"<structfield>userid</structfield> <type>oid</type> (references <link "
+"linkend=\"catalog-pg-"
+"authid\"><structname>pg_authid</structname></link>.<structfield>oid</structfield>)"
+msgstr ""
+"<structfield>userid</structfield> <type>oid</type> (référence <link "
+"linkend=\"catalog-pg-"
+"authid\"><structname>pg_authid</structname></link>.<structfield>oid</structfield>)"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:73
+msgid "OID of user who executed the statement"
+msgstr "OID de l'utilisateur qui a exécuté la requête"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:79
+msgid ""
+"<structfield>dbid</structfield> <type>oid</type> (references <link "
+"linkend=\"catalog-pg-"
+"database\"><structname>pg_database</structname></link>.<structfield>oid</structfield>)"
+msgstr ""
+"<structfield>dbid</structfield> <type>oid</type> (référence <link "
+"linkend=\"catalog-pg-"
+"database\"><structname>pg_database</structname></link>.<structfield>oid</structfield>)"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:83
+msgid "OID of database in which the statement was executed"
+msgstr "OID de la base dans laquelle a été exécutée la requête"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:89
+msgid "<structfield>toplevel</structfield> <type>bool</type>"
+msgstr "<structfield>toplevel</structfield> <type>bool</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:92
+msgid ""
+"True if the query was executed as a top-level statement (always true if "
+"<varname>pg_stat_statements.track</varname> is set to <literal>top</literal>)"
+msgstr ""
+"True si la requête a été exécutée comme instruction de haut niveau (toujours "
+"true si <varname>pg_stat_statements.track</varname> est configuré à "
+"<literal>top</literal>)"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:100
+msgid "<structfield>queryid</structfield> <type>bigint</type>"
+msgstr "<structfield>queryid</structfield> <type>bigint</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:103
+msgid "Hash code to identify identical normalized queries."
+msgstr "Code de hachage, calculé à partir de l'arbre d'analyse de la requête"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:109
+msgid "<structfield>query</structfield> <type>text</type>"
+msgstr "<structfield>query</structfield> <type>text</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:112
+msgid "Text of a representative statement"
+msgstr "Texte d'une requête représentative"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:118
+msgid "<structfield>plans</structfield> <type>bigint</type>"
+msgstr "<structfield>plans</structfield> <type>bigint</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:121
+msgid ""
+"Number of times the statement was planned (if "
+"<varname>pg_stat_statements.track_planning</varname> is enabled, otherwise "
+"zero)"
+msgstr ""
+"Nombre d'optimisations de la requête (si "
+"<varname>pg_stat_statements.track_planning</varname> est activé, sinon zéro)"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:129
+msgid ""
+"<structfield>total_plan_time</structfield> <type>double precision</type>"
+msgstr ""
+"<structfield>total_plan_time</structfield> <type>double precision</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:132
+msgid ""
+"Total time spent planning the statement, in milliseconds (if "
+"<varname>pg_stat_statements.track_planning</varname> is enabled, otherwise "
+"zero)"
+msgstr ""
+"Durée totale passée à optimiser la requête, en millisecondes (si "
+"<varname>pg_stat_statements.track_planning</varname> est activé, sinon zéro)"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:140
+msgid "<structfield>min_plan_time</structfield> <type>double precision</type>"
+msgstr "<structfield>min_plan_time</structfield> <type>double precision</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:143
+msgid ""
+"Minimum time spent planning the statement, in milliseconds. This field will "
+"be zero if <varname>pg_stat_statements.track_planning</varname> is disabled, "
+"or if the counter has been reset using the "
+"<function>pg_stat_statements_reset</function> function with the "
+"<structfield>minmax_only</structfield> parameter set to "
+"<literal>true</literal> and never been planned since."
+msgstr ""
+"Durée minimale passée à optimiser la requête, en millisecondes. Ce champ "
+"vaudra zéro si <varname>pg_stat_statements.track_planning</varname> est "
+"désactivé ou si le compteur a été réinitialisé en utilisant la fonction "
+"<function>pg_stat_statements_reset</function> avec le paramètre "
+"<structfield>minmax_only</structfield> initialisé à <literal>true</literal> "
+"et que la requête n'a pas été exécutée depuis."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:154
+msgid "<structfield>max_plan_time</structfield> <type>double precision</type>"
+msgstr "<structfield>max_plan_time</structfield> <type>double precision</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:157
+msgid ""
+"Maximum time spent planning the statement, in milliseconds. This field will "
+"be zero if <varname>pg_stat_statements.track_planning</varname> is disabled, "
+"or if the counter has been reset using the "
+"<function>pg_stat_statements_reset</function> function with the "
+"<structfield>minmax_only</structfield> parameter set to "
+"<literal>true</literal> and never been planned since."
+msgstr ""
+"Durée maximale passée à optimiser la requête, en millisecondes. Ce champ "
+"vaudra zéro si <varname>pg_stat_statements.track_planning</varname> est "
+"désactivé ou si le compteur a été réinitialisé en utilisant la fonction "
+"<function>pg_stat_statements_reset</function> avec le paramètre "
+"<structfield>minmax_only</structfield> initialisé à <literal>true</literal> "
+"et que la requête n'a pas été exécutée depuis."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:168
+msgid "<structfield>mean_plan_time</structfield> <type>double precision</type>"
+msgstr ""
+"<structfield>mean_plan_time</structfield> <type>double precision</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:171
+msgid ""
+"Mean time spent planning the statement, in milliseconds (if "
+"<varname>pg_stat_statements.track_planning</varname> is enabled, otherwise "
+"zero)"
+msgstr ""
+"Durée moyenne passée à optimiser la requête, en millisecondes (si "
+"<varname>pg_stat_statements.track_planning</varname> est activé, sinon zéro)"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:179
+msgid ""
+"<structfield>stddev_plan_time</structfield> <type>double precision</type>"
+msgstr ""
+"<structfield>stddev_plan_time</structfield> <type>double precision</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:182
+msgid ""
+"Population standard deviation of time spent planning the statement, in "
+"milliseconds (if <varname>pg_stat_statements.track_planning</varname> is "
+"enabled, otherwise zero)"
+msgstr ""
+"Déviation standard de la durée passée à optimiser la requête, en "
+"millisecondes (si <varname>pg_stat_statements.track_planning</varname> est "
+"activé, sinon zéro)"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:191
+msgid "<structfield>calls</structfield> <type>bigint</type>"
+msgstr "<structfield>calls</structfield> <type>bigint</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:194
+msgid "Number of times the statement was executed"
+msgstr "Nombre d'exécutions de la requête"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:200
+msgid ""
+"<structfield>total_exec_time</structfield> <type>double precision</type>"
+msgstr ""
+"<structfield>total_exec_time</structfield> <type>double precision</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:203
+msgid "Total time spent executing the statement, in milliseconds"
+msgstr "Durée totale passée à exécuter la requête, en millisecondes"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:209
+msgid "<structfield>min_exec_time</structfield> <type>double precision</type>"
+msgstr "<structfield>min_exec_time</structfield> <type>double precision</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:212
+msgid ""
+"Minimum time spent executing the statement, in milliseconds, this field will "
+"be zero until this statement is executed first time after reset performed by "
+"the <function>pg_stat_statements_reset</function> function with the "
+"<structfield>minmax_only</structfield> parameter set to "
+"<literal>true</literal>"
+msgstr ""
+"Durée minimale passée à exécuter la requête, en millisecondes. Ce champ "
+"vaudra zéro jusqu'à ce que cette requête soit exécutée pour la première fois "
+"après la réinitialisation réalisée par la fonction "
+"<function>pg_stat_statements_reset</function> avec le paramètre "
+"<structfield>minmax_only</structfield> initialisé à <literal>true</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:222
+msgid "<structfield>max_exec_time</structfield> <type>double precision</type>"
+msgstr "<structfield>max_exec_time</structfield> <type>double precision</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:225
+msgid ""
+"Maximum time spent executing the statement, in milliseconds, this field will "
+"be zero until this statement is executed first time after reset performed by "
+"the <function>pg_stat_statements_reset</function> function with the "
+"<structfield>minmax_only</structfield> parameter set to "
+"<literal>true</literal>"
+msgstr ""
+"Durée maximale passée à exécuter la requête, en millisecondes. Ce champ "
+"vaudra zéro jusqu'à ce que cette requête soit exécutée pour la première fois "
+"après la réinitialisation réalisée par la fonction "
+"<function>pg_stat_statements_reset</function> avec le paramètre "
+"<structfield>minmax_only</structfield> initialisé à <literal>true</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:235
+msgid "<structfield>mean_exec_time</structfield> <type>double precision</type>"
+msgstr ""
+"<structfield>mean_exec_time</structfield> <type>double precision</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:238
+msgid "Mean time spent executing the statement, in milliseconds"
+msgstr "Durée moyenne passée à exécuter la requête, en millisecondes"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:244
+msgid ""
+"<structfield>stddev_exec_time</structfield> <type>double precision</type>"
+msgstr ""
+"<structfield>stddev_exec_time</structfield> <type>double precision</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:247
+msgid ""
+"Population standard deviation of time spent executing the statement, in "
+"milliseconds"
+msgstr ""
+"Déviation standard de la durée passée à exécuter la requête, en millisecondes"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:253
+msgid "<structfield>rows</structfield> <type>bigint</type>"
+msgstr "<structfield>rows</structfield> <type>bigint</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:256
+msgid "Total number of rows retrieved or affected by the statement"
+msgstr "Nombre total de lignes récupérées ou affectées par la requête"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:262
+msgid "<structfield>shared_blks_hit</structfield> <type>bigint</type>"
+msgstr "<structfield>shared_blks_hit</structfield> <type>bigint</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:265
+msgid "Total number of shared block cache hits by the statement"
+msgstr "Nombre total de blocs lus dans le cache partagé par la requête"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:271
+msgid "<structfield>shared_blks_read</structfield> <type>bigint</type>"
+msgstr "<structfield>shared_blks_read</structfield> <type>bigint</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:274
+msgid "Total number of shared blocks read by the statement"
+msgstr "Nombre total de blocs lus hors cache partagé par la requête"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:280
+msgid "<structfield>shared_blks_dirtied</structfield> <type>bigint</type>"
+msgstr "<structfield>shared_blks_dirtied</structfield> <type>bigint</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:283
+msgid "Total number of shared blocks dirtied by the statement"
+msgstr "Nombre total de blocs modifiés dans le cache partagé par la requête"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:289
+msgid "<structfield>shared_blks_written</structfield> <type>bigint</type>"
+msgstr "<structfield>shared_blks_written</structfield> <type>bigint</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:292
+msgid "Total number of shared blocks written by the statement"
+msgstr "Nombre total de blocs du cache partagé écrit sur disque par la requête"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:298
+msgid "<structfield>local_blks_hit</structfield> <type>bigint</type>"
+msgstr "<structfield>local_blks_hit</structfield> <type>bigint</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:301
+msgid "Total number of local block cache hits by the statement"
+msgstr "Nombre total de blocs lus dans le cache local par la requête"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:307
+msgid "<structfield>local_blks_read</structfield> <type>bigint</type>"
+msgstr "<structfield>local_blks_read</structfield> <type>bigint</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:310
+msgid "Total number of local blocks read by the statement"
+msgstr "Nombre total de blocs lus hors du cache local par la requête"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:316
+msgid "<structfield>local_blks_dirtied</structfield> <type>bigint</type>"
+msgstr "<structfield>local_blks_dirtied</structfield> <type>bigint</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:319
+msgid "Total number of local blocks dirtied by the statement"
+msgstr "Nombre total de blocs modifiés dans le cache local par la requête"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:325
+msgid "<structfield>local_blks_written</structfield> <type>bigint</type>"
+msgstr "<structfield>local_blks_written</structfield> <type>bigint</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:328
+msgid "Total number of local blocks written by the statement"
+msgstr "Nombre total de blocs du cache local écrit sur disque par la requête"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:334
+msgid "<structfield>temp_blks_read</structfield> <type>bigint</type>"
+msgstr "<structfield>temp_blks_read</structfield> <type>bigint</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:337
+msgid "Total number of temp blocks read by the statement"
+msgstr "Nombre total de blocs lus dans les fichiers temporaires par la requête"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:343
+msgid "<structfield>temp_blks_written</structfield> <type>bigint</type>"
+msgstr "<structfield>temp_blks_written</structfield> <type>bigint</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:346
+msgid "Total number of temp blocks written by the statement"
+msgstr ""
+"Nombre total de blocs écrits dans les fichiers temporaires par la requête"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:352
+msgid ""
+"<structfield>shared_blk_read_time</structfield> <type>double precision</type>"
+msgstr ""
+"<structfield>shared_blk_read_time</structfield> <type>double precision</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:355
+msgid ""
+"Total time the statement spent reading shared blocks, in milliseconds (if "
+"<xref linkend=\"guc-track-io-timing\"/> is enabled, otherwise zero)"
+msgstr ""
+"Durée totale de lecture des blocs des fichiers de données (hors cache) par la"
+" requête, en millisecondes (si <xref linkend=\"guc-track-io-timing\"/> est "
+"activé, sinon zéro)"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:362
+msgid ""
+"<structfield>shared_blk_write_time</structfield> <type>double "
+"precision</type>"
+msgstr ""
+"<structfield>shared_blk_write_time</structfield> <type>double "
+"precision</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:365
+msgid ""
+"Total time the statement spent writing shared blocks, in milliseconds (if "
+"<xref linkend=\"guc-track-io-timing\"/> is enabled, otherwise zero)"
+msgstr ""
+"Durée totale de l'écriture des blocs des fichiers de données (hors cache) par"
+" la requête, en millisecondes (si <xref linkend=\"guc-track-io-timing\"/> est"
+" activé, sinon zéro)"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:372
+msgid ""
+"<structfield>local_blk_read_time</structfield> <type>double precision</type>"
+msgstr ""
+"<structfield>local_blk_read_time</structfield> <type>double precision</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:375
+msgid ""
+"Total time the statement spent reading local blocks, in milliseconds (if "
+"<xref linkend=\"guc-track-io-timing\"/> is enabled, otherwise zero)"
+msgstr ""
+"Durale totale de lecture de blocs locaux, en millisecondes (si <xref "
+"linkend=\"guc-track-io-timing\"/> est activé, sinon zéro)"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:382
+msgid ""
+"<structfield>local_blk_write_time</structfield> <type>double precision</type>"
+msgstr ""
+"<structfield>local_blk_write_time</structfield> <type>double precision</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:385
+msgid ""
+"Total time the statement spent writing local blocks, in milliseconds (if "
+"<xref linkend=\"guc-track-io-timing\"/> is enabled, otherwise zero)"
+msgstr ""
+"Durale totale d'écriture de blocs locaux, en millisecondes (si <xref "
+"linkend=\"guc-track-io-timing\"/> est activé, sinon zéro)"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:392
+msgid ""
+"<structfield>temp_blk_read_time</structfield> <type>double precision</type>"
+msgstr ""
+"<structfield>temp_blk_read_time</structfield> <type>double precision</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:395
+msgid ""
+"Total time the statement spent reading temporary file blocks, in milliseconds"
+" (if <xref linkend=\"guc-track-io-timing\"/> is enabled, otherwise zero)"
+msgstr ""
+"Durée totale des lectures des blocs de fichiers temporaires en millisecondes "
+"(si <xref linkend=\"guc-track-io-timing\"/> est activé, sinon zéro)"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:403
+msgid ""
+"<structfield>temp_blk_write_time</structfield> <type>double precision</type>"
+msgstr ""
+"<structfield>temp_blk_write_time</structfield> <type>double precision</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:406
+msgid ""
+"Total time the statement spent writing temporary file blocks, in milliseconds"
+" (if <xref linkend=\"guc-track-io-timing\"/> is enabled, otherwise zero)"
+msgstr ""
+"Durée totale des écritures des blocs de fichiers temporaires en millisecondes"
+" (si <xref linkend=\"guc-track-io-timing\"/> est activé, sinon zéro)"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:414
+msgid "<structfield>wal_records</structfield> <type>bigint</type>"
+msgstr "<structfield>wal_records</structfield> <type>bigint</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:417
+msgid "Total number of WAL records generated by the statement"
+msgstr "Nombre total d'enregistrements générés dans les WAL par la requête"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:423
+msgid "<structfield>wal_fpi</structfield> <type>bigint</type>"
+msgstr "<structfield>wal_fpi</structfield> <type>bigint</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:426
+msgid "Total number of WAL full page images generated by the statement"
+msgstr ""
+"Nombre total d'images complètes de blocs (<foreignphrase>full page "
+"images</foreignphrase>) générés dans les WAL par la requête"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:432
+msgid "<structfield>wal_bytes</structfield> <type>numeric</type>"
+msgstr "<structfield>wal_bytes</structfield> <type>numeric</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:435
+msgid "Total amount of WAL generated by the statement in bytes"
+msgstr "Nombre total d'octets générés dans les WAL par la requête"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:441
+msgid "<structfield>wal_buffers_full</structfield> <type>bigint</type>"
+msgstr "<structfield>wal_buffers_full</structfield> <type>bigint</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:444
+msgid "Number of times the WAL buffers became full"
+msgstr "Nombre de fois que les buffers WAL étaient complets"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:450
+msgid "<structfield>jit_functions</structfield> <type>bigint</type>"
+msgstr "<structfield>jit_functions</structfield> <type>bigint</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:453
+msgid "Total number of functions JIT-compiled by the statement"
+msgstr "Nombre total de fonctions compilées par JIT pour cette requête"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:459
+msgid ""
+"<structfield>jit_generation_time</structfield> <type>double precision</type>"
+msgstr ""
+"<structfield>jit_generation_time</structfield> <type>double precision</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:462
+msgid ""
+"Total time spent by the statement on generating JIT code, in milliseconds"
+msgstr ""
+"Durée totale passée par la requête sur la génération de code JIT, en "
+"millisecondes"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:468
+msgid "<structfield>jit_inlining_count</structfield> <type>bigint</type>"
+msgstr "<structfield>jit_inlining_count</structfield> <type>bigint</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:471
+msgid "Number of times functions have been inlined"
+msgstr "Nombre de fois où les fonctions ont été incluses"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:477
+msgid ""
+"<structfield>jit_inlining_time</structfield> <type>double precision</type>"
+msgstr ""
+"<structfield>jit_inlining_time</structfield> <type>double precision</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:480
+msgid ""
+"Total time spent by the statement on inlining functions, in milliseconds"
+msgstr ""
+"Durée totale passée par la requête sur l'inclusion de fonctions, en "
+"millisecondes"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:486
+msgid "<structfield>jit_optimization_count</structfield> <type>bigint</type>"
+msgstr "<structfield>jit_optimization_count</structfield> <type>bigint</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:489
+msgid "Number of times the statement has been optimized"
+msgstr "Nombre de fois où la requête a été optimisée"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:495
+msgid ""
+"<structfield>jit_optimization_time</structfield> <type>double "
+"precision</type>"
+msgstr ""
+"<structfield>jit_optimization_time</structfield> <type>double "
+"precision</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:498
+msgid "Total time spent by the statement on optimizing, in milliseconds"
+msgstr "Durée totale passée sur l'optimisation de la requête, en millisecondes"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:504
+msgid "<structfield>jit_emission_count</structfield> <type>bigint</type>"
+msgstr "<structfield>jit_emission_count</structfield> <type>bigint</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:507
+msgid "Number of times code has been emitted"
+msgstr "Nombre de fois où du code a été émis"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:513
+msgid ""
+"<structfield>jit_emission_time</structfield> <type>double precision</type>"
+msgstr ""
+"<structfield>jit_emission_time</structfield> <type>double precision</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:516
+msgid "Total time spent by the statement on emitting code, in milliseconds"
+msgstr ""
+"Durée totale passée par la requête sur de l'émission de code, en "
+"millisecondes"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:522
+msgid "<structfield>jit_deform_count</structfield> <type>bigint</type>"
+msgstr "<structfield>jit_deform_count</structfield> <type>bigint</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:525
+msgid "Total number of tuple deform functions JIT-compiled by the statement"
+msgstr ""
+"Nombre total de fonctions deform de lignes pour le code compilé par JIT pour "
+"la requête"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:531
+msgid ""
+"<structfield>jit_deform_time</structfield> <type>double precision</type>"
+msgstr ""
+"<structfield>jit_deform_time</structfield> <type>double precision</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:534
+msgid ""
+"Total time spent by the statement on JIT-compiling tuple deform functions, in"
+" milliseconds"
+msgstr ""
+"Durée totale passée par la requête sur les fonctions deform pour le code "
+"compilé par JIT, en millisecondes"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:541
+msgid ""
+"<structfield>parallel_workers_to_launch</structfield> <type>bigint</type>"
+msgstr ""
+"<structfield>parallel_workers_to_launch</structfield> <type>bigint</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:544
+msgid "Number of parallel workers planned to be launched"
+msgstr "Nombre de workers de parallélisation planifiés"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:550
+msgid ""
+"<structfield>parallel_workers_launched</structfield> <type>bigint</type>"
+msgstr ""
+"<structfield>parallel_workers_launched</structfield> <type>bigint</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:553
+msgid "Number of parallel workers actually launched"
+msgstr "Nombre de workers de parallélisation réellement lancés"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:577
+msgid ""
+"<structfield>stats_since</structfield> <type>timestamp with time zone</type>"
+msgstr ""
+"<structfield>stats_since</structfield> <type>timestamp with time zone</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:580
+msgid "Time at which statistics gathering started for this statement"
+msgstr ""
+"Moment à partir duquel les statistiques ont commencé à être récupérées pour "
+"cette requête"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:586
+msgid ""
+"<structfield>minmax_stats_since</structfield> <type>timestamp with time "
+"zone</type>"
+msgstr ""
+"<structfield>minmax_stats_since</structfield> <type>timestamp with time "
+"zone</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:589
+msgid ""
+"Time at which min/max statistics gathering started for this statement (fields"
+" <structfield>min_plan_time</structfield>, "
+"<structfield>max_plan_time</structfield>, "
+"<structfield>min_exec_time</structfield> and "
+"<structfield>max_exec_time</structfield>)"
+msgstr ""
+"Moment à partir duquel les statistiques min/max ont commencé à être "
+"récupérées pour cette requête (champs "
+"<structfield>min_plan_time</structfield>, "
+"<structfield>max_plan_time</structfield>, "
+"<structfield>min_exec_time</structfield> et "
+"<structfield>max_exec_time</structfield>)"
+
+#. sect1/sect2/para
+#: pgstatstatements.sgml:601
+msgid ""
+"For security reasons, only superusers and roles with privileges of the "
+"<literal>pg_read_all_stats</literal> role are allowed to see the SQL text and"
+" <structfield>queryid</structfield> of queries executed by other users. Other"
+" users can see the statistics, however, if the view has been installed in "
+"their database."
+msgstr ""
+"Pour raisons de sécurité, seuls les superutilisateurs et les rôles disposant "
+"des droits du rôle <literal>pg_read_all_stats</literal> sont autorisé à voir "
+"le texte SQL ainsi que le champ <structfield>queryid</structfield> des "
+"requêtes exécutées par d'autres utilisateurs. Les autres utilisateurs peuvent"
+" cependant voir les statistiques, si la vue a été installée dans leur base de"
+" données."
+
+#. sect1/sect2/para
+#: pgstatstatements.sgml:609
+msgid ""
+"Plannable queries (that is, <command>SELECT</command>, "
+"<command>INSERT</command>, <command>UPDATE</command>, "
+"<command>DELETE</command>, and <command>MERGE</command>) and utility commands"
+" are combined into a single <structname>pg_stat_statements</structname> entry"
+" whenever they have identical query structures according to an internal hash "
+"calculation. Typically, two queries will be considered the same for this "
+"purpose if they are semantically equivalent except for the values of literal "
+"constants appearing in the query."
+msgstr ""
+"Les requêtes qui disposent d'un plan d'exécution (c'est-à-dire "
+"<command>SELECT</command>, <command>INSERT</command>, "
+"<command>UPDATE</command>, <command>DELETE</command> et "
+"<command>MERGE</command>) et les commandes utilitaires sont combinées en une "
+"entrée unique dans <structname>pg_stat_statements</structname> lorsqu'elles "
+"ont un plan d'exécution similaire (d'après leur hachage). En substance, cela "
+"signifie que deux requêtes seront considérées comme équivalentes si elles "
+"sont sémantiquement les mêmes mais disposent de valeurs littérales "
+"différentes dans la requête."
+
+#. sect1/sect2/note/para
+#: pgstatstatements.sgml:621
+msgid ""
+"The following details about constant replacement and "
+"<structfield>queryid</structfield> only apply when <xref linkend=\"guc-"
+"compute-query-id\"/> is enabled. If you use an external module instead to "
+"compute <structfield>queryid</structfield>, you should refer to its "
+"documentation for details."
+msgstr ""
+"Les détails suivant sur le remplacement des constantes et le "
+"<structfield>queryid</structfield> s'appliquent seulement si <xref "
+"linkend=\"guc-compute-query-id\"/> est activé. Si vous utilisez un module "
+"externe pour calculer <structfield>queryid</structfield>, vous devez vous "
+"référer à sa documentation pour les détails."
+
+#. sect1/sect2/para
+#: pgstatstatements.sgml:630
+msgid ""
+"When a constant's value has been ignored for purposes of matching the query "
+"to other queries, the constant is replaced by a parameter symbol, such as "
+"<literal>$1</literal>, in the <structname>pg_stat_statements</structname> "
+"display. The rest of the query text is that of the first query that had the "
+"particular <structfield>queryid</structfield> hash value associated with the "
+"<structname>pg_stat_statements</structname> entry."
+msgstr ""
+"Quand la valeur d'une constante a été ignorée pour pouvoir comparer la "
+"requête à d'autres requêtes, la constante est remplacée par un symbole de "
+"paramètre, tel que <literal>$1</literal>, dans l'affichage de "
+"<structname>pg_stat_statements</structname>. Le reste du texte de la requête "
+"est tel qu'était la première requête ayant la valeur de hashage "
+"<structfield>queryid</structfield> spécifique associée à l'entrée dans "
+"<structname>pg_stat_statements</structname>."
+
+#. sect1/sect2/para
+#: pgstatstatements.sgml:640
+msgid ""
+"Queries on which normalization can be applied may be observed with constant "
+"values in <structname>pg_stat_statements</structname>, especially when there "
+"is a high rate of entry deallocations. To reduce the likelihood of this "
+"happening, consider increasing <varname>pg_stat_statements.max</varname>. The"
+" <structname>pg_stat_statements_info</structname> view, discussed below in "
+"<xref linkend=\"pgstatstatements-pg-stat-statements-info\"/>, provides "
+"statistics about entry deallocations."
+msgstr ""
+"Les requêtes sur lesquelles la normalisation peut être appliquée peuvent être"
+" observées avec des valeurs constantes dans "
+"<structname>pg_stat_statements</structname>, principalement quand il y a un "
+"taux élevé de désallocations d'entrées. Pour réduire ce risque, pensez à "
+"augmenter <varname>pg_stat_statements.max</varname>. La vue "
+"<structname>pg_stat_statements_info</structname>, discutée ci-dessous dans "
+"<xref linkend=\"pgstatstatements-pg-stat-statements-info\"/>, fournit des "
+"statistiques sur les désallocations d'entrées."
+
+#. sect1/sect2/para
+#: pgstatstatements.sgml:650
+msgid ""
+"In some cases, queries with visibly different texts might get merged into a "
+"single <structname>pg_stat_statements</structname> entry; as explained above,"
+" this is expected to happen for semantically equivalent queries. In addition,"
+" if the only difference between queries is the number of elements in a list "
+"of constants, the list will get squashed down to a single element but shown "
+"with a commented-out list indicator:"
+msgstr ""
+"Dans certains cas, les requêtes SQL avec des textes différents peuvent être "
+"fusionnés en une seule entrée <structname>pg_stat_statements</structname>. "
+"Comme expliqué ci-dessus, cela doit arriver pour des requêtes sémantiquement "
+"équivalentes. De plus, si la seule différence entre les requêtes est le "
+"nombre d'éléments dans une liste de constantes, la liste sera diminuée à un "
+"seul élément mais montrée comme un indicateur de liste commenté&nbsp;:"
+
+#. sect1/sect2/para
+#: pgstatstatements.sgml:668
+msgid ""
+"In addition to these cases, there is a small chance of hash collisions "
+"causing unrelated queries to be merged into one entry. (This cannot happen "
+"for queries belonging to different users or databases, however.)"
+msgstr ""
+"En plus de ces cas, il existe un petit risque de collisions des hachages "
+"causant des requêtes différentes à être assemblées en une seule entrée. "
+"Normalement, cela n'arrive que pour les requêtes dont la sémantique est "
+"équivalente, mais il y a une petite chance que des collisions de l'algorithme"
+" de hachage aient pour conséquence la fusion de requêtes sans rapport en une "
+"entrée. (Cela ne peut cependant pas arriver pour des requêtes appartenant à "
+"des utilisateurs différents ou des bases de données différentes)."
+
+#. sect1/sect2/para
+#: pgstatstatements.sgml:675
+msgid ""
+"Since the <structfield>queryid</structfield> hash value is computed on the "
+"post-parse-analysis representation of the queries, the opposite is also "
+"possible: queries with identical texts might appear as separate entries, if "
+"they have different meanings as a result of factors such as different "
+"<varname>search_path</varname> settings."
+msgstr ""
+"Puisque la valeur de hachage <structfield>queryid</structfield> est calculée "
+"sur la représentation de la requête après analyse, l'inverse est également "
+"possible&nbsp;: des requêtes avec un texte identique peuvent apparaître comme"
+" des entrées séparées, si elles ont des significations différentes en "
+"fonction de facteurs externes, comme des réglages de "
+"<varname>search_path</varname> différents."
+
+#. sect1/sect2/para
+#: pgstatstatements.sgml:683
+msgid ""
+"Consumers of <structname>pg_stat_statements</structname> may wish to use "
+"<structfield>queryid</structfield> (perhaps in combination with "
+"<structfield>dbid</structfield> and <structfield>userid</structfield>) as a "
+"more stable and reliable identifier for each entry than its query text. "
+"However, it is important to understand that there are only limited guarantees"
+" around the stability of the <structfield>queryid</structfield> hash value. "
+"Since the identifier is derived from the post-parse-analysis tree, its value "
+"is a function of, among other things, the internal object identifiers "
+"appearing in this representation. This has some counterintuitive "
+"implications. For example, <filename>pg_stat_statements</filename> will "
+"consider two apparently-identical queries to be distinct, if they reference "
+"for example a function that was dropped and recreated between the executions "
+"of the two queries. Conversely, if a table is dropped and recreated between "
+"the executions of queries, two apparently-identical queries may be considered"
+" the same. However, if the alias for a table is different for otherwise-"
+"similar queries, these queries will be considered distinct. The hashing "
+"process is also sensitive to differences in machine architecture and other "
+"facets of the platform. Furthermore, it is not safe to assume that "
+"<structfield>queryid</structfield> will be stable across major versions of "
+"<productname>PostgreSQL</productname>."
+msgstr ""
+"Les programmes utilisant <structname>pg_stat_statements</structname> "
+"pourraient préférer utiliser <structfield>queryid</structfield> (peut-être en"
+" association avec <structfield>dbid</structfield> et "
+"<structfield>userid</structfield>) pour disposer d'un identifiant plus stable"
+" et plus sûr pour chaque entrée plutôt que le texte de la requête. Cependant,"
+" il est important de comprendre qu'il n'y a qu'une garantie limitée sur la "
+"stabilité de la valeur de hachage de <structfield>queryid</structfield>. "
+"Puisque l'identifiant est dérivé de l'arbre après analyse, sa valeur est une "
+"fonction, entre autres choses, des identifiants d'objet interne apparaissant "
+"dans cette représentation. Cela a des implications paradoxales. Par exemple, "
+"<filename>pg_stat_statements</filename> considérera deux requêtes apparemment"
+" identiques comme distinctes, si elles font référence par exemple à une "
+"fonction qui a été supprimée puis recréée entre les exécutions des deux "
+"requêtes. Inversement, si une table est supprimée puis recréée entre les "
+"exécutions de requêtes, deux requêtes apparemment identiques peuvent être "
+"considérées identiques. Néanmoins, si l'alias pour une table est différent "
+"pour des requêtes similaires sur les autres points, ces requêtes seront "
+"considérées comme distinctes. Le processus de hachage est également sensible "
+"aux différences d'architecture des machines ainsi que d'autres facettes de la"
+" plateforme. De plus, il n'est pas sûr de partir du principe que "
+"<structfield>queryid</structfield> restera stable entre des versions majeures"
+" de <productname>PostgreSQL</productname>."
+
+#. sect1/sect2/para
+#: pgstatstatements.sgml:708
+msgid ""
+"Two servers participating in replication based on physical WAL replay can be "
+"expected to have identical <structfield>queryid</structfield> values for the "
+"same query. However, logical replication schemes do not promise to keep "
+"replicas identical in all relevant details, so "
+"<structfield>queryid</structfield> will not be a useful identifier for "
+"accumulating costs across a set of logical replicas. If in doubt, direct "
+"testing is recommended."
+msgstr ""
+"Deux serveurs participant à une réplication basée sur le rejeu physique des "
+"journaux de transactions devraient avoir des valeurs de "
+"<structfield>queryid</structfield> identiques pour la même requête. "
+"Cependant, les systèmes de réplication logique ne promettent pas de conserver"
+" des réplicas identiques surtout les détails intéressants, donc "
+"<structfield>queryid</structfield> ne sera pas un identifiant utile pour "
+"accumuler les coûts dans un ensemble de réplicas logiques. En cas de doute, "
+"un test direct est recommandé."
+
+#. sect1/sect2/para
+#: pgstatstatements.sgml:718
+msgid ""
+"Generally, it can be assumed that <structfield>queryid</structfield> values "
+"are stable between minor version releases of "
+"<productname>PostgreSQL</productname>, providing that instances are running "
+"on the same machine architecture and the catalog metadata details match. "
+"Compatibility will only be broken between minor versions as a last resort."
+msgstr ""
+"En règle général, il peut être supposé que les valeurs "
+"<structfield>queryid</structfield> sont stables entre des versions mineures "
+"de <productname>PostgreSQL</productname>, en supposant que les instances sont"
+" exécutées sur la même architecture matérielle et que les détails de "
+"métadonnées du catalogue correspondent. La compatibilité entre versions "
+"mineures ne sera cassée qu'en cas de dernière extrémité."
+
+#. sect1/sect2/para
+#: pgstatstatements.sgml:726
+msgid ""
+"The parameter symbols used to replace constants in representative query texts"
+" start from the next number after the highest "
+"<literal>$</literal><replaceable>n</replaceable> parameter in the original "
+"query text, or <literal>$1</literal> if there was none. It's worth noting "
+"that in some cases there may be hidden parameter symbols that affect this "
+"numbering. For example, <application>PL/pgSQL</application> uses hidden "
+"parameter symbols to insert values of function local variables into queries, "
+"so that a <application>PL/pgSQL</application> statement like <literal>SELECT "
+"i + 1 INTO j</literal> would have representative text like <literal>SELECT i "
+"+ $2</literal>."
+msgstr ""
+"Le symbole de paramètre utilité pour remplacer les constantes dans le texte "
+"représentatif de la requête démarre après le plus grand paramètre "
+"<literal>$</literal><replaceable>n</replaceable> dans le texte de la requête "
+"originale, ou <literal>$1</literal> s'il n'y en avait pas. Il est intéressant"
+" de noter que dans certains cas il pourrait y avoir un symbole de paramètre "
+"caché qui affecte cette numérotation. Par exemple, "
+"<application>PL/pgSQL</application> utilise des symbole de paramètre cachés "
+"pour insérer des valeurs de variables locales à la fonction dans les "
+"requêtes, ainsi un ordre <application>PL/pgSQL</application> comme "
+"<literal>SELECT i + 1 INTO j</literal> aurait un texte représentatif tel que "
+"<literal>SELECT i + $2</literal>."
+
+#. sect1/sect2/para
+#: pgstatstatements.sgml:738
+msgid ""
+"The representative query texts are kept in an external disk file, and do not "
+"consume shared memory. Therefore, even very lengthy query texts can be stored"
+" successfully. However, if many long query texts are accumulated, the "
+"external file might grow unmanageably large. As a recovery method if that "
+"happens, <filename>pg_stat_statements</filename> may choose to discard the "
+"query texts, whereupon all existing entries in the "
+"<structname>pg_stat_statements</structname> view will show null "
+"<structfield>query</structfield> fields, though the statistics associated "
+"with each <structfield>queryid</structfield> are preserved. If this happens, "
+"consider reducing <varname>pg_stat_statements.max</varname> to prevent "
+"recurrences."
+msgstr ""
+"Les textes des requêtes sont conservées dans un fichier texte externe et ne "
+"consomment pas de mémoire partagée. De ce fait, même les textes très longs de"
+" requêtes peuvent être enregistrés avec succès. Néanmoins, si beaucoup de "
+"textes très longs de requêtes sont accumulées, le fichier externe peut "
+"devenir suffisamment gros pour ne plus être gérable. Si cela survient, comme "
+"méthode de restauration, <filename>pg_stat_statements</filename> peut choisir"
+" d'ignorer les textes de requêtes. Dans ce cas, le champ "
+"<structfield>query</structfield> apparaitra vide sur les lignes de la vue "
+"<structname>pg_stat_statements</structname> mais les statistiques associées "
+"seront préservées. Si cela arrive, réfléchissez à réduire la valeur du "
+"paramètre <varname>pg_stat_statements.max</varname> pour empêcher que cela ne"
+" recommence."
+
+#. sect1/sect2/para
+#: pgstatstatements.sgml:752
+msgid ""
+"<structfield>plans</structfield> and <structfield>calls</structfield> aren't "
+"always expected to match because planning and execution statistics are "
+"updated at their respective end phase, and only for successful operations. "
+"For example, if a statement is successfully planned but fails during the "
+"execution phase, only its planning statistics will be updated. If planning is"
+" skipped because a cached plan is used, only its execution statistics will be"
+" updated."
+msgstr ""
+"<structfield>plans</structfield> et <structfield>calls</structfield> peuvent "
+"différer car les statistiques d'optimisation/planification et d'exécution "
+"sont mises à jours à leur fin respective, et seulement si elles ont réussi. "
+"Par exemple, si une requête est optimisée avec succès mais échoue sur la "
+"phase d'exécution, seules les statistiques d'optimisation/planification "
+"seront modifiées. Si l'optimisation/planification est ignorée parce qu'un "
+"plan en cache est utilisé, seules les statistiques d'exécution seront mises à"
+" jour."
+
+#. sect1/sect2/title
+#: pgstatstatements.sgml:763
+msgid "The <structname>pg_stat_statements_info</structname> View"
+msgstr "La vue <structname>pg_stat_statements_info</structname>"
+
+#. sect1/sect2/indexterm/primary
+#: pgstatstatements.sgml:766
+msgid "pg_stat_statements_info"
+msgstr "pg_stat_statements_info"
+
+#. sect1/sect2/para
+#: pgstatstatements.sgml:770
+msgid ""
+"The statistics of the <filename>pg_stat_statements</filename> module itself "
+"are tracked and made available via a view named "
+"<structname>pg_stat_statements_info</structname>. This view contains only a "
+"single row. The columns of the view are shown in <xref "
+"linkend=\"pgstatstatementsinfo-columns\"/>."
+msgstr ""
+"Les statistiques du module <filename>pg_stat_statements</filename> lui-même "
+"sont tracées et rendues disponibles via une vue nommée "
+"<structname>pg_stat_statements_info</structname>. Cette vue contient une "
+"seule ligne. Les colonnes de la vue sont affichées dans <xref "
+"linkend=\"pgstatstatementsinfo-columns\"/>."
+
+#. sect1/sect2/table/title
+#: pgstatstatements.sgml:778
+msgid "<structname>pg_stat_statements_info</structname> Columns"
+msgstr "Colonnes de <structname>pg_stat_statements_info</structname>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:794
+msgid "<structfield>dealloc</structfield> <type>bigint</type>"
+msgstr "<structfield>dealloc</structfield> <type>bigint</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:797
+msgid ""
+"Total number of times <structname>pg_stat_statements</structname> entries "
+"about the least-executed statements were deallocated because more distinct "
+"statements than <varname>pg_stat_statements.max</varname> were observed"
+msgstr ""
+"Nombre total de fois où les enregistrements de "
+"<structname>pg_stat_statements</structname> pour les requêtes les moins "
+"exécutées ont été désallouées parce que plus de "
+"<varname>pg_stat_statements.max</varname> requêtes distinctes ont été "
+"observées"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:805
+msgid ""
+"<structfield>stats_reset</structfield> <type>timestamp with time zone</type>"
+msgstr ""
+"<structfield>stats_reset</structfield> <type>timestamp with time zone</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgstatstatements.sgml:808
+msgid ""
+"Time at which all statistics in the "
+"<structname>pg_stat_statements</structname> view were last reset."
+msgstr ""
+"Horodatage de la dernière réinitialisation de toutes les statistiques de "
+"<structname>pg_stat_statements</structname>."
+
+#. sect1/sect2/title
+#: pgstatstatements.sgml:819
+msgid "Functions"
+msgstr "Fonctions"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pgstatstatements.sgml:824
+msgid ""
+"<function>pg_stat_statements_reset(userid Oid, dbid Oid, queryid bigint, "
+"minmax_only boolean) returns timestamp with time zone</function>"
+msgstr ""
+"<function>pg_stat_statements_reset(userid Oid, dbid Oid, queryid bigint, "
+"minmax_only boolean) returns void</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pgstatstatements.sgml:827
+msgid "pg_stat_statements_reset"
+msgstr "pg_stat_statements_reset"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgstatstatements.sgml:833
+msgid ""
+"<function>pg_stat_statements_reset</function> discards statistics gathered so"
+" far by <filename>pg_stat_statements</filename> corresponding to the "
+"specified <structfield>userid</structfield>, <structfield>dbid</structfield> "
+"and <structfield>queryid</structfield>. If any of the parameters are not "
+"specified, the default value <literal>0</literal>(invalid) is used for each "
+"of them and the statistics that match with other parameters will be reset. If"
+" no parameter is specified or all the specified parameters are "
+"<literal>0</literal>(invalid), it will discard all statistics. If all "
+"statistics in the <filename>pg_stat_statements</filename> view are discarded,"
+" it will also reset the statistics in the "
+"<structname>pg_stat_statements_info</structname> view. When "
+"<structfield>minmax_only</structfield> is <literal>true</literal> only the "
+"values of minimum and maximum planning and execution time will be reset (i.e."
+" <structfield>min_plan_time</structfield>, "
+"<structfield>max_plan_time</structfield>, "
+"<structfield>min_exec_time</structfield> and "
+"<structfield>max_exec_time</structfield> fields). The default value for "
+"<structfield>minmax_only</structfield> parameter is <literal>false</literal>."
+" Time of last min/max reset performed is shown in "
+"<structfield>minmax_stats_since</structfield> field of the "
+"<structname>pg_stat_statements</structname> view. This function returns the "
+"time of a reset. This time is saved to <structfield>stats_reset</structfield>"
+" field of <structname>pg_stat_statements_info</structname> view or to "
+"<structfield>minmax_stats_since</structfield> field of the "
+"<structname>pg_stat_statements</structname> view if the corresponding reset "
+"was actually performed. By default, this function can only be executed by "
+"superusers. Access may be granted to others using <command>GRANT</command>."
+msgstr ""
+"<function>pg_stat_statements_reset</function> annule les statistiques "
+"récupérées jusqu'à maintenant par <filename>pg_stat_statements</filename> "
+"correspondant aux <structfield>userid</structfield>, "
+"<structfield>dbid</structfield> et <structfield>queryid</structfield> "
+"indiqués. Si un de ces paramètres n'est pas spécifié, la valeur par défaut "
+"<literal>0</literal> (invalide) est utilisée pour chacun d'entre eux et les "
+"statistiques qui correspondent avec les autres paramètres seront "
+"réinitialisées. Si aucun paramètre n'est spécifié ou si tous les paramètres "
+"spécifiés sont à <literal>0</literal> (invalide), elle annulera toutes les "
+"statistiques. Si toutes les statistiques de la vue "
+"<filename>pg_stat_statements</filename> sont annulées, cela va aussi "
+"réinitialiser les statistiques de la vue "
+"<structname>pg_stat_statements_info</structname>. Quand "
+"<structfield>minmax_only</structfield> vaut <literal>true</literal>, seules "
+"les valeurs des durées minimales et maximales, d'optimisation comme "
+"d'exécution, seront réinitialisées (c'est-à-dire les champs "
+"<structfield>min_plan_time</structfield>, "
+"<structfield>max_plan_time</structfield>, "
+"<structfield>min_exec_time</structfield> et "
+"<structfield>max_exec_time</structfield> fields). La valeur par défaut du "
+"paramètre <structfield>minmax_only</structfield> est "
+"<literal>false</literal>. Le moment où ces statistiques ont été "
+"réinitialisées est indiqué dans le champ "
+"<structfield>minmax_stats_since</structfield> de la vue "
+"<structname>pg_stat_statements</structname>. Cette fonction renvoie le moment"
+" d'une réinitialisation. Ce moment est sauvegardé dans le champ "
+"<structfield>stats_reset</structfield> de la vue "
+"<structname>pg_stat_statements_info</structname> ou le champ "
+"<structfield>minmax_stats_since</structfield> de la vue "
+"<structname>pg_stat_statements</structname> si la réinitialisation "
+"correspondante a été réellement effectuée. Par défaut, cette fonction peut "
+"seulement être exécutée par les superutilisateurs. L'accès peut être donné à "
+"d'autres utilisateurs en utilisant la commande <command>GRANT</command>."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pgstatstatements.sgml:866
+msgid ""
+"<function>pg_stat_statements(showtext boolean) returns setof "
+"record</function>"
+msgstr ""
+"<function>pg_stat_statements(showtext boolean) returns setof "
+"record</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/secondary
+#: pgstatstatements.sgml:869
+msgid "function"
+msgstr "fonction"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgstatstatements.sgml:875
+msgid ""
+"The <structname>pg_stat_statements</structname> view is defined in terms of a"
+" function also named <function>pg_stat_statements</function>. It is possible "
+"for clients to call the <function>pg_stat_statements</function> function "
+"directly, and by specifying <literal>showtext := false</literal> have query "
+"text be omitted (that is, the <literal>OUT</literal> argument that "
+"corresponds to the view's <structfield>query</structfield> column will return"
+" nulls). This feature is intended to support external tools that might wish "
+"to avoid the overhead of repeatedly retrieving query texts of indeterminate "
+"length. Such tools can instead cache the first query text observed for each "
+"entry themselves, since that is all <filename>pg_stat_statements</filename> "
+"itself does, and then retrieve query texts only as needed. Since the server "
+"stores query texts in a file, this approach may reduce physical I/O for "
+"repeated examination of the <structname>pg_stat_statements</structname> data."
+msgstr ""
+"La vue <structname>pg_stat_statements</structname> est basée sur une fonction"
+" également nommée <function>pg_stat_statements</function>. Les clients "
+"peuvent appeler la fonction <function>pg_stat_statements</function> "
+"directement, et peuvent en spécifiant <literal>showtext := false</literal> ne"
+" pas récupérer le texte de la requête (ce qui veut dire que l'argument "
+"<literal>OUT</literal> qui correspond à la colonne "
+"<structfield>query</structfield> de la vue retournera des NULL). Cette "
+"fonctionnalité est prévue pour le support d'outils externes qui pourraient "
+"vouloir éviter le surcoût de récupérer de manière répétée les textes des "
+"requêtes de longueur indéterminées. De tels outils peuvent à la place eux-"
+"même mettre le premier texte de requête récupéré pour chaque entrée, puisque "
+"c'est déjà ce que fait <filename>pg_stat_statements</filename> lui-même, et "
+"ensuite récupérer les textes de requêtes uniquement si nécessaire. Puisque le"
+" serveur stocke les textes de requête dans un fichier, cette approche "
+"pourrait réduire les entrée/sorties physiques pour des vérifications répétées"
+" des données de <structname>pg_stat_statements</structname>."
+
+#. sect1/sect2/title
+#: pgstatstatements.sgml:897
+msgid "Configuration Parameters"
+msgstr "Paramètres de configuration"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pgstatstatements.sgml:902
+msgid "<varname>pg_stat_statements.max</varname> (<type>integer</type>)"
+msgstr "<varname>pg_stat_statements.max</varname> (<type>integer</type>)"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pgstatstatements.sgml:904
+msgid "<varname>pg_stat_statements.max</varname> configuration parameter"
+msgstr "paramètre de configuration <varname>pg_stat_statements.max</varname>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgstatstatements.sgml:910
+msgid ""
+"<varname>pg_stat_statements.max</varname> is the maximum number of statements"
+" tracked by the module (i.e., the maximum number of rows in the "
+"<structname>pg_stat_statements</structname> view). If more distinct "
+"statements than that are observed, information about the least-executed "
+"statements is discarded. The number of times such information was discarded "
+"can be seen in the <structname>pg_stat_statements_info</structname> view. The"
+" default value is 5000. This parameter can only be set at server start."
+msgstr ""
+"<varname>pg_stat_statements.max</varname> est le nombre maximum d'ordres "
+"tracés par le module (c'est-à-dire le nombre maximum de lignes dans la vue "
+"<structname>pg_stat_statements</structname>). Si un nombre supérieur d'ordres"
+" SQL distincts a été observé, c'est l'information sur les ordres les moins "
+"exécutés qui est ignorée. Le nombre de fois où une telle information est "
+"ignorée est consultable dans la vu "
+"<structname>pg_stat_statements_info</structname>. La valeur par défaut est "
+"5000. Ce paramètre peut uniquement être positionné au démarrage du serveur."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pgstatstatements.sgml:925
+msgid "<varname>pg_stat_statements.track</varname> (<type>enum</type>)"
+msgstr "<varname>pg_stat_statements.track</varname> (<type>enum</type>)"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pgstatstatements.sgml:927
+msgid "<varname>pg_stat_statements.track</varname> configuration parameter"
+msgstr "paramètre de configuration <varname>pg_stat_statements.track</varname>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgstatstatements.sgml:933
+msgid ""
+"<varname>pg_stat_statements.track</varname> controls which statements are "
+"counted by the module. Specify <literal>top</literal> to track top-level "
+"statements (those issued directly by clients), <literal>all</literal> to also"
+" track nested statements (such as statements invoked within functions), or "
+"<literal>none</literal> to disable statement statistics collection. The "
+"default value is <literal>top</literal>. Only superusers can change this "
+"setting."
+msgstr ""
+"<varname>pg_stat_statements.track</varname> contrôle quels sont les ordres "
+"comptabilisés par le module. Spécifiez <literal>top</literal> pour suivre les"
+" ordres de plus haut niveau (ceux qui sont soumis directement par les "
+"clients), <literal>all</literal> pour suivre également les ordres imbriqués "
+"(tels que les ordres invoqués dans les fonctions) ou <literal>none</literal> "
+"pour désactiver la récupération des statistiques sur les requêtes. La valeur "
+"par défaut est <literal>top</literal>. Seuls les superutilisateurs peuvent "
+"changer ce paramétrage."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pgstatstatements.sgml:947
+msgid ""
+"<varname>pg_stat_statements.track_utility</varname> (<type>boolean</type>)"
+msgstr ""
+"<varname>pg_stat_statements.track_utility</varname> (<type>boolean</type>)"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pgstatstatements.sgml:949
+msgid ""
+"<varname>pg_stat_statements.track_utility</varname> configuration parameter"
+msgstr ""
+"paramètre de configuration "
+"<varname>pg_stat_statements.track_utility</varname>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgstatstatements.sgml:955
+msgid ""
+"<varname>pg_stat_statements.track_utility</varname> controls whether utility "
+"commands are tracked by the module. Utility commands are all those other than"
+" <command>SELECT</command>, <command>INSERT</command>, "
+"<command>UPDATE</command>, <command>DELETE</command>, and "
+"<command>MERGE</command>. The default value is <literal>on</literal>. Only "
+"superusers can change this setting."
+msgstr ""
+"<varname>pg_stat_statements.track_utility</varname> contrôle si les commandes"
+" utilitaires sont tracées par le module. Les commandes utilitaires sont "
+"toutes les commandes SQL sauf <command>SELECT</command>, "
+"<command>INSERT</command>, <command>UPDATE</command>, "
+"<command>DELETE</command> et <command>MERGE</command>. La valeur par défaut "
+"est <literal>on</literal>. Seuls les superutilisateurs peuvent modifier cette"
+" configuration."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pgstatstatements.sgml:967
+msgid ""
+"<varname>pg_stat_statements.track_planning</varname> (<type>boolean</type>)"
+msgstr ""
+"<varname>pg_stat_statements.track_planning</varname> (<type>boolean</type>)"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pgstatstatements.sgml:969
+msgid ""
+"<varname>pg_stat_statements.track_planning</varname> configuration parameter"
+msgstr ""
+"paramètre de configuration "
+"<varname>pg_stat_statements.track_planning</varname>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgstatstatements.sgml:975
+msgid ""
+"<varname>pg_stat_statements.track_planning</varname> controls whether "
+"planning operations and duration are tracked by the module. Enabling this "
+"parameter may incur a noticeable performance penalty, especially when "
+"statements with identical query structure are executed by many concurrent "
+"connections which compete to update a small number of "
+"<structname>pg_stat_statements</structname> entries. The default value is "
+"<literal>off</literal>. Only superusers can change this setting."
+msgstr ""
+"<varname>pg_stat_statements.track_planning</varname> contrôle si les "
+"opérations d'optimisation/planification et leur durée sont tracées par ce "
+"module. Activer ce paramètre pourrait résulter en une perte visible de "
+"performance, spécialement quand les requêtes avec des structures identiques "
+"sont exécutées par de nombreuses connexions concurrentes, ce qui pousse à "
+"mettre à jour un petit nombre d'entrées de "
+"<structname>pg_stat_statements</structname>. La valeur par défaut est "
+"<literal>off</literal>. Seuls les superutilisateurs peuvent modifier cette "
+"configuration."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pgstatstatements.sgml:989
+msgid "<varname>pg_stat_statements.save</varname> (<type>boolean</type>)"
+msgstr "<varname>pg_stat_statements.save</varname> (<type>boolean</type>)"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pgstatstatements.sgml:991
+msgid "<varname>pg_stat_statements.save</varname> configuration parameter"
+msgstr "paramètre de configuration <varname>pg_stat_statements.save</varname>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgstatstatements.sgml:997
+msgid ""
+"<varname>pg_stat_statements.save</varname> specifies whether to save "
+"statement statistics across server shutdowns. If it is <literal>off</literal>"
+" then statistics are not saved at shutdown nor reloaded at server start. The "
+"default value is <literal>on</literal>. This parameter can only be set in the"
+" <filename>postgresql.conf</filename> file or on the server command line."
+msgstr ""
+"<varname>pg_stat_statements.save</varname> précise s'il faut sauvegarder les "
+"statistiques lors des arrêts du serveur. S'il est <literal>off</literal>, "
+"alors les statistiques ne sont pas sauvegardées lors de l'arrêt ni rechargées"
+" au démarrage du serveur. La valeur par défaut est <literal>on</literal>. Ce "
+"paramètre peut uniquement être positionné dans le fichier "
+"<filename>postgresql.conf</filename> ou sur la ligne de commande du serveur."
+
+#. sect1/sect2/para
+#: pgstatstatements.sgml:1010
+msgid ""
+"The module requires additional shared memory proportional to "
+"<varname>pg_stat_statements.max</varname>. Note that this memory is consumed "
+"whenever the module is loaded, even if "
+"<varname>pg_stat_statements.track</varname> is set to "
+"<literal>none</literal>."
+msgstr ""
+"Le module a besoin de mémoire partagée supplémentaire proportionnelle à "
+"<varname>pg_stat_statements.max</varname>. Notez que cette mémoire est "
+"consommée quand le module est chargé, même si "
+"<varname>pg_stat_statements.track</varname> est positionné à "
+"<literal>none</literal>."
+
+#. sect1/sect2/para
+#: pgstatstatements.sgml:1017
+msgid ""
+"These parameters must be set in <filename>postgresql.conf</filename>. Typical"
+" usage might be:"
+msgstr ""
+"Ces paramètres doivent être configurés dans le fichier "
+"<filename>postgresql.conf</filename>. Voici un exemple typique "
+"d'utilisation&nbsp;:"
+
+#. sect1/sect2/title
+#: pgstatstatements.sgml:1032
+msgid "Sample Output"
+msgstr "Affichage en sortie"
+
+#. sect1/sect2/title
+#: pgstatstatements.sgml:1137
+msgid "Authors"
+msgstr "Auteurs"
+
+#. sect1/sect2/para
+#: pgstatstatements.sgml:1140
+msgid ""
+"Takahiro Itagaki <email>itagaki.takahiro@oss.ntt.co.jp</email>. Query "
+"normalization added by Peter Geoghegan <email>peter@2ndquadrant.com</email>."
+msgstr ""
+"Takahiro Itagaki <email>itagaki.takahiro@oss.ntt.co.jp</email>. La "
+"normalisation des requêtes a été ajoutée par Peter Geoghegan "
+"<email>peter@2ndquadrant.com</email>."

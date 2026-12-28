@@ -2,7 +2,7 @@
 title: "7.2. Expressions de table"
 ---
 
-<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 15.19</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="queries.html">Requêtes</a></span> » <span class="breadcrumb-node">Expressions de table</span><div class="supported-versions">Supported Versions: <a href="../18/queries-table-expressions.html">18</a> / <a href="../17/queries-table-expressions.html">17</a> / <a href="../16/queries-table-expressions.html">16</a> / <strong>15</strong></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="queries-overview.html" title="7.1. Aperçu">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="queries.html" title="Chapitre 7. Requêtes">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="queries-select-lists.html" title="7.3. Listes de sélection">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">7.1. Aperçu </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 15.19">Sommaire</a></td><td width="40%" align="right" valign="top"> 7.3. Listes de sélection</td></tr></table></div></div>
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 15.19</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="queries.html">Requêtes</a></span> » <span class="breadcrumb-node">Expressions de table</span><div class="supported-versions">Supported Versions: <a href="../18/queries-table-expressions.html">18</a> / <a href="../17/queries-table-expressions.html">17</a> / <a href="../16/queries-table-expressions.html">16</a> / <strong>15</strong></div><nav class="pg-nav"><a class="pg-nav-prev" href="queries-overview.html" title="7.1. Aperçu"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> 7.1. Aperçu</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 15.19"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="queries.html" title="Chapitre 7. Requêtes"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/15/queries-table-expressions.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="queries-select-lists.html" title="7.3. Listes de sélection">7.3. Listes de sélection <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav></div>
 
 ## 7\.2\. Expressions de table { id="QUERIES-TABLE-EXPRESSIONS" }
 
@@ -325,22 +325,39 @@ title: "7.2. Expressions de table"
      Une application typique des alias de table est l'affectation d'identifiants
      courts pour les noms de tables longs, ce qui permet de garder des clauses de
      jointures lisibles. Par exemple :
-</p><pre class="programlisting">SELECT * FROM nom_de_table_tres_tres_long s
-  JOIN un_autre_nom_tres_long a ON s.id = a.no;</pre><p>
+</p></div>
+
+```sql
+SELECT * FROM nom_de_table_tres_tres_long s
+  JOIN un_autre_nom_tres_long a ON s.id = a.no;
+```
+
+<div class="pgContent"><p>
     </p><p>
      L'alias devient le nouveau nom de la table en ce qui concerne la requête
      en cours  --  il n'est pas autorisé de faire référence à la table par
      son nom original où que ce soit dans la requête. Du coup, ceci n'est pas
      valide :
-</p><pre class="programlisting">
-SELECT * FROM mon_table AS m WHERE mon_table.a &gt; 5;    -- mauvais
-     </pre><p>
+</p></div>
+
+```sql
+SELECT * FROM mon_table AS m WHERE mon_table.a > 5;    -- mauvais
+     
+```
+
+<div class="pgContent"><p>
     </p><p>
      Les alias de table sont disponibles principalement pour aider à l'écriture
      de requête, mais ils deviennent nécessaires pour joindre une table avec
      elle-même, par exemple :
-     </p><pre class="programlisting">SELECT * FROM personnes AS mere JOIN personnes AS enfant ON mere.id = enfant.mere_id;
-     </pre><p>
+     </p></div>
+
+```sql
+SELECT * FROM personnes AS mere JOIN personnes AS enfant ON mere.id = enfant.mere_id;
+     
+```
+
+<div class="pgContent"><p>
      De plus, un alias est requis si la référence de la table est une
      sous-requête (voir la <a class="xref" href="queries-table-expressions.html#QUERIES-SUBQUERIES" title="7.2.1.3. Sous-requêtes">Section 7.2.1.3</a>).
     </p><p>
@@ -348,8 +365,14 @@ SELECT * FROM mon_table AS m WHERE mon_table.a &gt; 5;    -- mauvais
      suivant, la première instruction affecte l'alias <code class="literal">b</code> à la
      deuxième instance de <code class="literal">ma_table</code>, mais la deuxième instruction
      affecte l'alias au résultat de la jonction :
-     </p><pre class="programlisting">SELECT * FROM ma_table AS a CROSS JOIN ma_table AS b ...
-SELECT * FROM (ma_table AS a CROSS JOIN ma_table) AS b ...</pre><p>
+     </p></div>
+
+```sql
+SELECT * FROM ma_table AS a CROSS JOIN ma_table AS b ...
+SELECT * FROM (ma_table AS a CROSS JOIN ma_table) AS b ...
+```
+
+<div class="pgContent"><p>
     </p><p>
      Une autre forme d'alias de tables donne des noms temporaires aux colonnes
      de la table ainsi qu'à la table :
@@ -362,9 +385,21 @@ SELECT * FROM (ma_table AS a CROSS JOIN ma_table) AS b ...</pre><p>
      Quand un alias est appliqué à la sortie d'une clause <code class="literal">JOIN</code>,
      l'alias cache le nom original référencé à l'intérieur du
      <code class="literal">JOIN</code>. Par exemple :
-</p><pre class="programlisting">SELECT a.* FROM ma_table AS a JOIN ta_table AS b ON ...</pre><p>
+</p></div>
+
+```sql
+SELECT a.* FROM ma_table AS a JOIN ta_table AS b ON ...
+```
+
+<div class="pgContent"><p>
      est du SQL valide, mais :
-</p><pre class="programlisting">SELECT a.* FROM (ma_table AS a JOIN ta_table AS b ON ...) AS c</pre><p>
+</p></div>
+
+```sql
+SELECT a.* FROM (ma_table AS a JOIN ta_table AS b ON ...) AS c
+```
+
+<div class="pgContent"><p>
      n'est pas valide ; l'alias de table <code class="literal">a</code> n'est pas visible
      en dehors de l'alias <code class="literal">c</code>.
     </p></div>
@@ -443,7 +478,10 @@ UNNEST( <em class="replaceable"><code>expression_tableau</code></em> [<span clas
      type.
     </p><p>
      Quelques exemples :
-     </p><pre class="programlisting">CREATE TABLE truc (trucid int, trucsousid int, trucnom text);
+     </p></div>
+
+```sql
+CREATE TABLE truc (trucid int, trucsousid int, trucnom text);
 
 CREATE FUNCTION recuptruc(int) RETURNS SETOF truc AS $$
     SELECT * FROM truc WHERE trucid = $1;
@@ -458,7 +496,10 @@ SELECT * FROM truc
                         WHERE z.trucid = truc.trucid);
 
 CREATE VIEW vue_recuptruc AS SELECT * FROM recuptruc(1);
-SELECT * FROM vue_recuptruc;</pre><p>
+SELECT * FROM vue_recuptruc;
+```
+
+<div class="pgContent"><p>
     </p><p>
      Dans certains cas, il est utile de définir des fonctions de table pouvant
      renvoyer des ensembles de colonnes différentes suivant la façon dont
@@ -486,10 +527,16 @@ ROWS FROM( ... <em class="replaceable"><code>appel_fonction</code></em> AS (<em 
       la liste d'alias de colonnes suivant <code class="literal">ROWS FROM()</code>.
      </p><p>
       Considérez cet exemple :
-      </p><pre class="programlisting">SELECT *
+      </p></div>
+
+```sql
+SELECT *
     FROM dblink('dbname=mabd', 'SELECT proname, prosrc FROM pg_proc')
       AS t1(proname nom, prosrc text)
-    WHERE proname LIKE 'bytea%';</pre><p>
+    WHERE proname LIKE 'bytea%';
+```
+
+<div class="pgContent"><p>
      La fonction <a class="xref" href="contrib-dblink-function.html" title="dblink"><span class="refentrytitle">dblink</span></a> (qui fait partie du
      module <a class="xref" href="dblink.html" title="F.12. dblink">dblink</a>) exécute une requête distante. Elle
      déclare renvoyer le type
@@ -499,7 +546,9 @@ ROWS FROM( ... <em class="replaceable"><code>appel_fonction</code></em> AS (<em 
      étendre <code class="literal">*</code>.
     </p><p>
      Cet exemple utilise <code class="literal">ROWS FROM</code> :
-</p><pre class="programlisting">
+</p></div>
+
+```sql
 SELECT *
 FROM ROWS FROM
     (
@@ -514,7 +563,10 @@ ORDER BY p;
   40 | foo | 1
  100 | bar | 2
      |     | 3
-      </pre><p>
+      
+```
+
+<div class="pgContent"><p>
       Il joint deux fonctions en une seule cible <code class="literal">FROM</code>.
       <code class="function">json_to_recordset()</code> doit renvoyer deux colonnes, la
       première de type <code class="type">integer</code> et la seconde de type
@@ -556,14 +608,24 @@ ORDER BY p;
       ligne ou ensemble de lignes provenant de la table source.
      </p><p>
       Un exemple trivial de <code class="literal">LATERAL</code> est
-      </p><pre class="programlisting">
+      </p></div>
+
+```sql
 SELECT * FROM foo, LATERAL (SELECT * FROM bar WHERE bar.id = foo.bar_id) ss;
-      </pre><p>
+      
+```
+
+<div class="pgContent"><p>
       Ceci n'est pas vraiment utile, car cela revient exactement au même résultat
       que cette écriture plus conventionnelle :
-      </p><pre class="programlisting">
+      </p></div>
+
+```sql
 SELECT * FROM foo, bar WHERE bar.id = foo.bar_id;
-      </pre><p>
+      
+```
+
+<div class="pgContent"><p>
       <code class="literal">LATERAL</code> est principalement utile lorsqu'une colonne
       référencée est nécessaire pour calculer la colonne à joindre. Une
       utilisation habituelle est de fournir une valeur d'un argument à une
@@ -571,20 +633,30 @@ SELECT * FROM foo, bar WHERE bar.id = foo.bar_id;
       <code class="function">vertices(polygon)</code> renvoie l'ensemble de sommets d'un
       polygone, nous pouvons identifier les sommets proches des polygones
       stockés dans une table avec la requête suivante :
-      </p><pre class="programlisting">
+      </p></div>
+
+```sql
 SELECT p1.id, p2.id, v1, v2
 FROM polygones p1, polygones p2,
      LATERAL vertices(p1.poly) v1,
      LATERAL vertices(p2.poly) v2
-WHERE (v1 &lt;-&gt; v2) &lt; 10 AND p1.id != p2.id;
-      </pre><p>
+WHERE (v1 <-> v2) < 10 AND p1.id != p2.id;
+      
+```
+
+<div class="pgContent"><p>
       Cette requête pourrait aussi être écrite ainsi :
-      </p><pre class="programlisting">
+      </p></div>
+
+```sql
 SELECT p1.id, p2.id, v1, v2
 FROM polygons p1 CROSS JOIN LATERAL vertices(p1.poly) v1,
      polygons p2 CROSS JOIN LATERAL vertices(p2.poly) v2
-WHERE (v1 &lt;-&gt; v2) &lt; 10 AND p1.id != p2.id;
-      </pre><p>
+WHERE (v1 <-> v2) < 10 AND p1.id != p2.id;
+      
+```
+
+<div class="pgContent"><p>
       ou dans diverses autres formulations équivalentes. (Nous l'avons déjà
       mentionné, le mot-clé <code class="literal">LATERAL</code> est inutile dans cet
       exemple, mais nous l'utilisons pour plus de clarté.)
@@ -597,11 +669,16 @@ WHERE (v1 &lt;-&gt; v2) &lt; 10 AND p1.id != p2.id;
       réalisés par un manufacturier, mais que quelques manufacturiers dans
       notre table ne réalisent aucun produit, nous pourrions les trouver avec
       cette requête :
-      </p><pre class="programlisting">
+      </p></div>
+
+```sql
 SELECT m.name
 FROM manufacturers m LEFT JOIN LATERAL get_product_names(m.id) pname ON true
 WHERE pname IS NULL;
-      </pre><p>
+      
+```
+
+<div class="pgContent"><p>
      </p></div>
 
 ### 7\.2\.2\. Clause <code class="literal">WHERE</code> { id="QUERIES-WHERE" }
@@ -643,7 +720,10 @@ WHERE pname IS NULL;
      final.
     </p></div><p>
     Voici quelques exemples de clauses <code class="literal">WHERE</code> :
-</p><pre class="programlisting">SELECT ... FROM fdt WHERE c1 &gt; 5
+</p></div>
+
+```sql
+SELECT ... FROM fdt WHERE c1 > 5
 
 SELECT ... FROM fdt WHERE c1 IN (1, 2, 3)
 
@@ -653,7 +733,10 @@ SELECT ... FROM fdt WHERE c1 IN (SELECT c3 FROM t2 WHERE c2 = fdt.c1 + 10)
 
 SELECT ... FROM fdt WHERE c1 BETWEEN (SELECT c3 FROM t2 WHERE c2 = fdt.c1 + 10) AND 100
 
-SELECT ... FROM fdt WHERE EXISTS (SELECT c1 FROM t2 WHERE c2 &gt; fdt.c1)</pre><p>
+SELECT ... FROM fdt WHERE EXISTS (SELECT c1 FROM t2 WHERE c2 > fdt.c1)
+```
+
+<div class="pgContent"><p>
     <code class="literal">fdt</code> est la table dérivée dans la clause
     <code class="literal">FROM</code>. Les lignes qui ne correspondent pas à la condition de
     recherche de la clause <code class="literal">WHERE</code> sont éliminées de la table
@@ -732,9 +815,15 @@ SELECT ... FROM fdt WHERE EXISTS (SELECT c1 FROM t2 WHERE c2 &gt; fdt.c1)</pre><
     </p></div><p>
     Voici un autre exemple : il calcule les ventes totales pour chaque
     produit (plutôt que le total des ventes sur tous les produits) :
-</p><pre class="programlisting">SELECT id_produit, p.nom, (sum(v.unite) * p.prix) AS ventes
+</p></div>
+
+```sql
+SELECT id_produit, p.nom, (sum(v.unite) * p.prix) AS ventes
     FROM produits p LEFT JOIN ventes v USING (id_produit)
-    GROUP BY id_produit, p.nom, p.prix;</pre><p>
+    GROUP BY id_produit, p.nom, p.prix;
+```
+
+<div class="pgContent"><p>
     Dans cet exemple, les colonnes <code class="literal">id_produit</code>,
     <code class="literal">p.nom</code> et <code class="literal">p.prix</code> doivent être dans la
     clause <code class="literal">GROUP BY</code>, car elles sont référencées dans la liste de
@@ -785,11 +874,17 @@ SELECT ... FROM fdt WHERE EXISTS (SELECT c1 FROM t2 WHERE c2 &gt; fdt.c1)</pre><
 (2 rows)</pre><p>
    </p><p>
     De nouveau, un exemple plus réaliste :
-</p><pre class="programlisting">SELECT id_produit, p.nom, (sum(v.unite) * (p.prix - p.cout)) AS profit
+</p></div>
+
+```sql
+SELECT id_produit, p.nom, (sum(v.unite) * (p.prix - p.cout)) AS profit
     FROM produits p LEFT JOIN ventes v USING (id_produit)
-    WHERE v.date &gt; CURRENT_DATE - INTERVAL '4 weeks'
+    WHERE v.date > CURRENT_DATE - INTERVAL '4 weeks'
     GROUP BY id_produit, p.nom, p.prix, p.cout
-    HAVING sum(p.prix * s.unite) &gt; 5000;</pre><p>
+    HAVING sum(p.prix * s.unite) > 5000;
+```
+
+<div class="pgContent"><p>
     Dans l'exemple ci-dessus, la clause <code class="literal">WHERE</code> sélectionne les
     lignes par une colonne qui n'est pas groupée (l'expression est vraie
     seulement pour les ventes des quatre dernières semaines) alors que la
@@ -1041,4 +1136,4 @@ GROUP BY GROUPING SETS (
      Il n'est toutefois pas recommandé de s'en servir. Utilisez une clause
      <code class="literal">ORDER BY</code> au plus haut niveau de la requête si vous
      voulez être sûr que vos résultats soient triés d'une certaine façon.
-    </p></div>
+    </p><nav class="pg-nav pg-nav-bottom"><a class="pg-nav-prev" href="queries-overview.html" title="7.1. Aperçu"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> 7.1. Aperçu</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 15.19"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="queries.html" title="Chapitre 7. Requêtes"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/15/queries-table-expressions.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="queries-select-lists.html" title="7.3. Listes de sélection">7.3. Listes de sélection <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav><div class="pg-correction"><p class="pg-correction-title">Proposer une correction</p><ul><li><strong>Sur le fond</strong> : si vous voyez quelque chose dans la documentation qui n'est pas correct, qui ne correspond pas à votre expérience de la fonctionnalité concernée ou qui demande à être précisé, utilisez <a href="https://www.postgresql.org/account/comments/new/15/queries-table-expressions.html">ce formulaire</a> pour signaler un problème de documentation au projet PostgreSQL (en anglais).</li><li><strong>Sur la traduction</strong> : si la traduction française est fausse, maladroite ou incomplète, <a href="https://github.com/postgresqlfr/www/edit/main/trad/queries.po">modifiez le fichier de traduction</a> sur GitHub.</li></ul></div></div>

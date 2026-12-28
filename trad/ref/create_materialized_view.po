@@ -1,0 +1,272 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 28 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/create_materialized_view.sgml:8 ref/create_materialized_view.sgml:12
+msgid "CREATE MATERIALIZED VIEW"
+msgstr "CREATE MATERIALIZED VIEW"
+
+#. refentry/refmeta
+#: ref/create_materialized_view.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/create_materialized_view.sgml:18
+msgid "<refname>CREATE MATERIALIZED VIEW</refname>"
+msgstr "<refname>CREATE MATERIALIZED VIEW</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/create_materialized_view.sgml:19
+msgid "define a new materialized view"
+msgstr "définir une nouvelle vue matérialisée"
+
+#. refentry/refsect1/title
+#: ref/create_materialized_view.sgml:35
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/create_materialized_view.sgml:38
+msgid ""
+"<command>CREATE MATERIALIZED VIEW</command> defines a materialized view of a "
+"query. The query is executed and used to populate the view at the time the "
+"command is issued (unless <command>WITH NO DATA</command> is used) and may be"
+" refreshed later using <command>REFRESH MATERIALIZED VIEW</command>."
+msgstr ""
+"<command>CREATE MATERIALIZED VIEW</command> définit une vue matérialisée à "
+"partir d'une requête. La requête est exécutée et utilisée pour peupler la vue"
+" à l'exécution de la commande (sauf si la clause <command>WITH NO "
+"DATA</command> est utilisé) et peut être rafraichi plus tard en utilisant "
+"<command>REFRESH MATERIALIZED VIEW</command>."
+
+#. refentry/refsect1/para
+#: ref/create_materialized_view.sgml:45
+msgid ""
+"<command>CREATE MATERIALIZED VIEW</command> is similar to <command>CREATE "
+"TABLE AS</command>, except that it also remembers the query used to "
+"initialize the view, so that it can be refreshed later upon demand. A "
+"materialized view has many of the same properties as a table, but there is no"
+" support for temporary materialized views."
+msgstr ""
+"<command>CREATE MATERIALIZED VIEW</command> est similaire à <command>CREATE "
+"TABLE AS</command>, sauf qu'il se rappelle aussi de la requête utilisée pour "
+"initialiser la vue pour qu'elle puisse être rafraichie à la demande. Une vue "
+"matérialisée a plusieurs propriétés communes avec une table mais il n'y a pas"
+" de support pour les vues matérialisées temporaires."
+
+#. refentry/refsect1/para
+#: ref/create_materialized_view.sgml:53
+msgid ""
+"<command>CREATE MATERIALIZED VIEW</command> requires "
+"<literal>CREATE</literal> privilege on the schema used for the materialized "
+"view."
+msgstr ""
+"<command>CREATE MATERIALIZED VIEW</command> nécessite le droit "
+"<literal>CREATE</literal> sur le schéma utilisé par la vue matérialisée."
+
+#. refentry/refsect1/title
+#: ref/create_materialized_view.sgml:60
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_materialized_view.sgml:64
+msgid "<literal>IF NOT EXISTS</literal>"
+msgstr "<literal>IF NOT EXISTS</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_materialized_view.sgml:67
+msgid ""
+"Do not throw an error if a materialized view with the same name already "
+"exists. A notice is issued in this case. Note that there is no guarantee that"
+" the existing materialized view is anything like the one that would have been"
+" created."
+msgstr ""
+"Ne renvoie pas une erreur si une vue matérialisée portant le même nom existe "
+"déjà. Un message d'avertissement est renvoyé dans ce cas. Notez qu'il n'y a "
+"aucune garantie que la vue matérialisée existante ressemble à celle qui "
+"aurait dû être créée."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_materialized_view.sgml:76
+msgid "<replaceable>table_name</replaceable>"
+msgstr "<replaceable>nom_table</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_materialized_view.sgml:79
+msgid ""
+"The name (optionally schema-qualified) of the materialized view to be "
+"created. The name must be distinct from the name of any other relation "
+"(table, sequence, index, view, materialized view, or foreign table) in the "
+"same schema."
+msgstr ""
+"Le nom de la vue matérialisée (potentiellement qualifié du schéma) à créer. "
+"Le nom doit être distinct du nom des autres relations (table, séquence, "
+"index, vue, vue matérialisée, ou table externe) du même schéma."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_materialized_view.sgml:88
+msgid "<replaceable>column_name</replaceable>"
+msgstr "<replaceable>nom_colonne</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_materialized_view.sgml:91
+msgid ""
+"The name of a column in the new materialized view. If column names are not "
+"provided, they are taken from the output column names of the query."
+msgstr ""
+"Le nom d'une colonne dans la nouvelle vue matérialisée. Si les noms des "
+"colonnes ne sont pas fournis, ils sont pris des noms de colonne en sortie de "
+"la requête."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_materialized_view.sgml:98
+msgid ""
+"<literal>USING <replaceable "
+"class=\"parameter\">method</replaceable></literal>"
+msgstr ""
+"<literal>USING <replaceable "
+"class=\"parameter\">méthode</replaceable></literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_materialized_view.sgml:101
+msgid ""
+"This optional clause specifies the table access method to use to store the "
+"contents for the new materialized view; the method needs be an access method "
+"of type <literal>TABLE</literal>. See <xref linkend=\"tableam\"/> for more "
+"information. If this option is not specified, the default table access method"
+" is chosen for the new materialized view. See <xref linkend=\"guc-default-"
+"table-access-method\"/> for more information."
+msgstr ""
+"Cette clause optionnelle indique la méthode d'accès à la table à utiliser "
+"pour stocker le contenu de la nouvelle vue matérialisée&nbsp;; la méthode "
+"doit être une méthode d'accès de type <literal>TABLE</literal>. Voir <xref "
+"linkend=\"tableam\"/> pour plus d'informations. Si cette option n'est pas "
+"spécifiée, la méthode d'accès par défaut à la table est choisie pour la "
+"nouvelle vue matérialisée. Voir <xref linkend=\"guc-default-table-access-"
+"method\"/> pour plus d'informations."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_materialized_view.sgml:113
+msgid ""
+"<literal>WITH ( <replaceable "
+"class=\"parameter\">storage_parameter</replaceable> [= <replaceable "
+"class=\"parameter\">value</replaceable>] [, ... ] )</literal>"
+msgstr ""
+"<literal>WITH ( <replaceable "
+"class=\"parameter\">paramètre_stockage</replaceable> [= <replaceable "
+"class=\"parameter\">valeur</replaceable>] [, ... ] )</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_materialized_view.sgml:116
+msgid ""
+"This clause specifies optional storage parameters for the new materialized "
+"view; see <xref linkend=\"sql-createtable-storage-parameters\"/> in the <xref"
+" linkend=\"sql-createtable\"/> documentation for more information. All "
+"parameters supported for <literal>CREATE TABLE</literal> are also supported "
+"for <literal>CREATE MATERIALIZED VIEW</literal>. See <xref linkend=\"sql-"
+"createtable\"/> for more information."
+msgstr ""
+"Cette clause indique les paramètres de stockage optionnels pour la nouvelle "
+"vue matérialisée&nbsp;; voir <xref linkend=\"sql-createtable-storage-"
+"parameters\"/> dans la documentation de <xref linkend=\"sql-createtable\"/> "
+"pour plus d'informations. Tous les paramètres acceptés par <literal>CREATE "
+"TABLE</literal> sont aussi acceptés par <literal>CREATE MATERIALIZED "
+"VIEW</literal>. Voir <xref linkend=\"sql-createtable\"/> pour plus "
+"d'informations."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_materialized_view.sgml:129
+msgid ""
+"<literal>TABLESPACE <replaceable "
+"class=\"parameter\">tablespace_name</replaceable></literal>"
+msgstr ""
+"<literal>TABLESPACE <replaceable "
+"class=\"parameter\">nom_tablespace</replaceable></literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_materialized_view.sgml:132
+msgid ""
+"The <replaceable class=\"parameter\">tablespace_name</replaceable> is the "
+"name of the tablespace in which the new materialized view is to be created. "
+"If not specified, <xref linkend=\"guc-default-tablespace\"/> is consulted."
+msgstr ""
+"<replaceable class=\"parameter\">nom_tablespace</replaceable> est le nom du "
+"tablespace dans lequel la nouvelle vue matérialisée sera créée. S'il n'est "
+"pas indiqué, <xref linkend=\"guc-default-tablespace\"/> est consulté."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_materialized_view.sgml:140
+msgid "<replaceable>query</replaceable>"
+msgstr "<replaceable>query</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_materialized_view.sgml:143
+msgid ""
+"A <link linkend=\"sql-select\"><command>SELECT</command></link>, <link "
+"linkend=\"sql-table\"><command>TABLE</command></link>, or <link "
+"linkend=\"sql-values\"><command>VALUES</command></link> command. This query "
+"will run within a security-restricted operation; in particular, calls to "
+"functions that themselves create temporary tables will fail. Also, while the "
+"query is running, the <xref linkend=\"guc-search-path\"/> is temporarily "
+"changed to <literal>pg_catalog, pg_temp</literal>."
+msgstr ""
+"Une commande <link linkend=\"sql-select\"><command>SELECT</command></link>, "
+"<link linkend=\"sql-table\"><command>TABLE</command></link>, ou <link "
+"linkend=\"sql-values\"><command>VALUES</command></link>. Cette requête sera "
+"exécutée dans une opération restreinte au niveau sécurité. En particulier, "
+"les appels aux fonctions qui elles-même créent des tables temporaires "
+"échoueront. De plus, pendant que la requête est en cours d'exécution, le "
+"<xref linkend=\"guc-search-path\"/> est modifié temporairement en "
+"<literal>pg_catalog, pg_temp</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_materialized_view.sgml:154
+msgid "<literal>WITH [ NO ] DATA</literal>"
+msgstr "<literal>WITH [ NO ] DATA</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_materialized_view.sgml:157
+msgid ""
+"This clause specifies whether or not the materialized view should be "
+"populated at creation time. If not, the materialized view will be flagged as "
+"unscannable and cannot be queried until <command>REFRESH MATERIALIZED "
+"VIEW</command> is used."
+msgstr ""
+"Cette clause indique si la vue matérialisée doit être peuplée ou non lors de "
+"sa création. Si elle ne l'est pas, la vue matérialisée sera marquée comme non"
+" parcourable et ne pourra pas être lu jusqu'à ce que <command>REFRESH "
+"MATERIALIZED VIEW</command> soit utilisé."
+
+#. refentry/refsect1/title
+#: ref/create_materialized_view.sgml:169
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/create_materialized_view.sgml:172
+msgid ""
+"<command>CREATE MATERIALIZED VIEW</command> is a "
+"<productname>PostgreSQL</productname> extension."
+msgstr ""
+"<command>CREATE MATERIALIZED VIEW</command> est une extension "
+"<productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/title
+#: ref/create_materialized_view.sgml:178
+msgid "See Also"
+msgstr "Voir aussi"

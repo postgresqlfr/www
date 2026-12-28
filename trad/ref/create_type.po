@@ -1,0 +1,1546 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 121 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/create_type.sgml:8 ref/create_type.sgml:12
+msgid "CREATE TYPE"
+msgstr "CREATE TYPE"
+
+#. refentry/refmeta
+#: ref/create_type.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/create_type.sgml:18
+msgid "<refname>CREATE TYPE</refname>"
+msgstr "<refname>CREATE TYPE</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/create_type.sgml:19
+msgid "define a new data type"
+msgstr "définit un nouveau type de données"
+
+#. refentry/refsect1/title
+#: ref/create_type.sgml:66
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/create_type.sgml:69
+msgid ""
+"<command>CREATE TYPE</command> registers a new data type for use in the "
+"current database. The user who defines a type becomes its owner."
+msgstr ""
+"<command>CREATE TYPE</command> enregistre un nouveau type de données "
+"utilisable dans la base courante. L'utilisateur qui définit un type en "
+"devient le propriétaire."
+
+#. refentry/refsect1/para
+#: ref/create_type.sgml:75
+msgid ""
+"If a schema name is given then the type is created in the specified schema. "
+"Otherwise it is created in the current schema. The type name must be distinct"
+" from the name of any existing type or domain in the same schema. (Because "
+"tables have associated data types, the type name must also be distinct from "
+"the name of any existing table in the same schema.)"
+msgstr ""
+"Si un nom de schéma est précisé, le type est créé dans ce schéma. Sinon, il "
+"est créé dans le schéma courant. Le nom du type doit être distinct du nom de "
+"tout type ou domaine existant dans le même schéma. Les tables possèdent des "
+"types de données associés. Il est donc nécessaire que le nom du type soit "
+"également distinct du nom de toute table existant dans le même schéma."
+
+#. refentry/refsect1/para
+#: ref/create_type.sgml:84
+msgid ""
+"There are five forms of <command>CREATE TYPE</command>, as shown in the "
+"syntax synopsis above. They respectively create a <firstterm>composite "
+"type</firstterm>, an <firstterm>enum type</firstterm>, a <firstterm>range "
+"type</firstterm>, a <firstterm>base type</firstterm>, or a <firstterm>shell "
+"type</firstterm>. The first four of these are discussed in turn below. A "
+"shell type is simply a placeholder for a type to be defined later; it is "
+"created by issuing <command>CREATE TYPE</command> with no parameters except "
+"for the type name. Shell types are needed as forward references when creating"
+" range types and base types, as discussed in those sections."
+msgstr ""
+"Il existe cinq formes de <command>CREATE TYPE</command>, comme indiqué dans "
+"la syntaxe ci-dessus. Elles créent respectivement un <firstterm>type "
+"composite</firstterm>, un <firstterm>type enum</firstterm>, un "
+"<firstterm>type range (intervalle)</firstterm>, un <firstterm>type de "
+"base</firstterm> ou un <firstterm>type shell</firstterm>. Les autre premiers "
+"sont discutés dans l'ordre ci-dessous. Un type shell est un simple conteneur "
+"de type qui sera défini ultérieurement. Il est créé en lançant "
+"<command>CREATE TYPE</command> sans paramètre en dehors de son nom. Les types"
+" shell sont nécessaires comme référence lors de la création de types "
+"intervalles et de types de base, comme indiqué dans ces sections."
+
+#. refentry/refsect1/refsect2/title
+#: ref/create_type.sgml:96
+msgid "Composite Types"
+msgstr "Types Composite"
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_type.sgml:99
+msgid ""
+"The first form of <command>CREATE TYPE</command> creates a composite type. "
+"The composite type is specified by a list of attribute names and data types. "
+"An attribute's collation can be specified too, if its data type is "
+"collatable. A composite type is essentially the same as the row type of a "
+"table, but using <command>CREATE TYPE</command> avoids the need to create an "
+"actual table when all that is wanted is to define a type. A stand-alone "
+"composite type is useful, for example, as the argument or return type of a "
+"function."
+msgstr ""
+"La première forme de <command>CREATE TYPE</command> crée un type composite. "
+"Le type composite est défini par une liste de noms d'attributs et de types de"
+" données. Un collationnement d'attribute peut aussi être spécifié si son type"
+" de données est collationnable. Un type composite est essentiellement le même"
+" que le type ligne (NDT&nbsp;: <foreignphrase>row type</foreignphrase> en "
+"anglais) d'une table, mais l'utilisation de <command>CREATE TYPE</command> "
+"permet d'éviter la création d'une table réelle quand seule la définition d'un"
+" type est voulue. Un type composite autonome est utile, par exemple, comme "
+"type d'argument ou de retour d'une fonction."
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_type.sgml:111
+msgid ""
+"To be able to create a composite type, you must have <literal>USAGE</literal>"
+" privilege on all attribute types."
+msgstr ""
+"Pour pouvoir créer un type composite, vous devez avoir le droit "
+"<literal>USAGE</literal> sur les types de tous les attributs."
+
+#. refentry/refsect1/refsect2/title
+#: ref/create_type.sgml:117
+msgid "Enumerated Types"
+msgstr "Types énumération"
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_type.sgml:120
+msgid ""
+"The second form of <command>CREATE TYPE</command> creates an enumerated "
+"(enum) type, as described in <xref linkend=\"datatype-enum\"/>. Enum types "
+"take a list of quoted labels, each of which must be less than "
+"<symbol>NAMEDATALEN</symbol> bytes long (64 bytes in a standard "
+"<productname>PostgreSQL</productname> build). (It is possible to create an "
+"enumerated type with zero labels, but such a type cannot be used to hold "
+"values before at least one label is added using <link linkend=\"sql-"
+"altertype\"><command>ALTER TYPE</command></link>.)"
+msgstr ""
+"La seconde forme de <command>CREATE TYPE</command> crée un type énuméré "
+"(enum), comme décrit dans <xref linkend=\"datatype-enum\"/>. Les types enum "
+"prennent une liste de plusieurs labels entre guillemets, chacun devant faire "
+"moins de <symbol>NAMEDATALEN</symbol> octets (64 octets dans une installation"
+" <productname>PostgreSQL</productname> standard). (Il est possible de créer "
+"un type énuméré avec zéro label, mais un tel type ne peut pas être utilisé "
+"pour contenir des valeurs avant qu'au moins un label soit ajouté en utilisant"
+" <link linkend=\"sql-altertype\"><command>ALTER TYPE</command></link>.)"
+
+#. refentry/refsect1/refsect2/title
+#: ref/create_type.sgml:132
+msgid "Range Types"
+msgstr "Types intervalle de valeurs"
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_type.sgml:135
+msgid ""
+"The third form of <command>CREATE TYPE</command> creates a new range type, as"
+" described in <xref linkend=\"rangetypes\"/>."
+msgstr ""
+"La troisième forme de <command>CREATE TYPE</command> crée un type intervalle,"
+" comme décrit dans <xref linkend=\"rangetypes\"/>."
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_type.sgml:140
+msgid ""
+"The range type's <replaceable class=\"parameter\">subtype</replaceable> can "
+"be any type with an associated b-tree operator class (to determine the "
+"ordering of values for the range type). Normally the subtype's default b-tree"
+" operator class is used to determine ordering; to use a non-default operator "
+"class, specify its name with <replaceable "
+"class=\"parameter\">subtype_opclass</replaceable>. If the subtype is "
+"collatable, and you want to use a non-default collation in the range's "
+"ordering, specify the desired collation with the <replaceable "
+"class=\"parameter\">collation</replaceable> option."
+msgstr ""
+"Le <replaceable class=\"parameter\">sous-type</replaceable> du type "
+"intervalle peut être de tout type qui soit associé avec une classe "
+"d'opérateurs B-tree (pour déterminer l'ordre des valeurs pour le type "
+"intervalle). Habituellement, la classe d'opérateurs par défaut du sous-type "
+"est utilisée pour déterminer l'ordre. Pour utiliser un opérateur de classe "
+"autre que celle par défaut, indiquez son nom avec <replaceable "
+"class=\"parameter\">classe_operateur_sous_type</replaceable>. Si le sous-type"
+" est collationnable et que vous voulez utiliser un collationnement autre que "
+"celui par défaut dans l'ordre de l'intervalle, indiquez le collationnement "
+"souhaité avec l'option <replaceable "
+"class=\"parameter\">collationnement</replaceable>."
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_type.sgml:152
+msgid ""
+"The optional <replaceable class=\"parameter\">canonical</replaceable> "
+"function must take one argument of the range type being defined, and return a"
+" value of the same type. This is used to convert range values to a canonical "
+"form, when applicable. See <xref linkend=\"rangetypes-defining\"/> for more "
+"information. Creating a <replaceable "
+"class=\"parameter\">canonical</replaceable> function is a bit tricky, since "
+"it must be defined before the range type can be declared. To do this, you "
+"must first create a shell type, which is a placeholder type that has no "
+"properties except a name and an owner. This is done by issuing the command "
+"<literal>CREATE TYPE <replaceable>name</replaceable></literal>, with no "
+"additional parameters. Then the function can be declared using the shell type"
+" as argument and result, and finally the range type can be declared using the"
+" same name. This automatically replaces the shell type entry with a valid "
+"range type."
+msgstr ""
+"La fonction optionnelle <replaceable "
+"class=\"parameter\">canonique</replaceable> prend un argument du type "
+"intervalle défini, et renvoie une valeur du même type. C'est utilisé pour "
+"convertir les valeurs intervalles en leur forme canonique, lorsque c'est "
+"applicable. Voir <xref linkend=\"rangetypes-defining\"/> pour plus "
+"d'informations. Créer une fonction <replaceable "
+"class=\"parameter\">canonique</replaceable> peut être un peu compliqué car il"
+" doit être défini avant que le type intervalle ne soit défini. Pour cela, "
+"vous devez tout d'abord créer un type shell, qui est un coquille vide qui n'a"
+" aucune propriété en dehors de son nom et propriétaire. Cela se crée en "
+"exécutant la commande <literal>CREATE TYPE "
+"<replaceable>nom</replaceable></literal>, sans paramètre supplémentaire. "
+"Ensuite, la fonction peut être déclarée en utilisant le type shell comme "
+"argument et résultat. Enfin, le type intervalle peut être déclaré en "
+"utilisant le même nom. Ceci remplace automatiquement l'entrée du type shell "
+"avec un type intervalle valide."
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_type.sgml:169
+msgid ""
+"The optional <replaceable class=\"parameter\">subtype_diff</replaceable> "
+"function must take two values of the <replaceable "
+"class=\"parameter\">subtype</replaceable> type as argument, and return a "
+"<type>double precision</type> value representing the difference between the "
+"two given values. While this is optional, providing it allows much greater "
+"efficiency of GiST indexes on columns of the range type. See <xref "
+"linkend=\"rangetypes-defining\"/> for more information."
+msgstr ""
+"La fonction optionnelle <replaceable "
+"class=\"parameter\">diff_sous_type</replaceable> doit prendre deux valeurs du"
+" type <replaceable class=\"parameter\">sous-type</replaceable> comme "
+"arguments, et renvoie une valeur de type <type>double precision</type> "
+"représentant la différence entre les deux valeurs données. Bien que cela soit"
+" optionnel, la fournir autorise une plus grande efficacité des index GiST sur"
+" les colonnes du type intervalle. Voir <xref linkend=\"rangetypes-"
+"defining\"/> pour plus d'informations."
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_type.sgml:180
+msgid ""
+"The optional <replaceable "
+"class=\"parameter\">multirange_type_name</replaceable> parameter specifies "
+"the name of the corresponding multirange type. If not specified, this name is"
+" chosen automatically as follows. If the range type name contains the "
+"substring <literal>range</literal>, then the multirange type name is formed "
+"by replacement of the <literal>range</literal> substring with "
+"<literal>multirange</literal> in the range type name. Otherwise, the "
+"multirange type name is formed by appending a <literal>_multirange</literal> "
+"suffix to the range type name."
+msgstr ""
+"Le paramètre optionnel <replaceable "
+"class=\"parameter\">nom_type_multirange</replaceable> indique le nom du type "
+"multirange correspondant. Si non specifié, ce nom est choisi automatiquement "
+"comme suit. Si le type de type range contient la sous-chaîne "
+"<literal>range</literal>, alors le nom du type multirange est formé par le "
+"remplacement de la sous-chaîne avec <literal>multirange</literal> dans le nom"
+" du type range. Sinon le nom du type multirange est formé en ajoutant le "
+"suffixe <literal>_multirange</literal> au nom du type range."
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_type.sgml:191
+msgid ""
+"To be able to create a range type, you must have <literal>USAGE</literal> "
+"privilege on the subtype."
+msgstr ""
+"Pour être capable de créer un type range, vous devez avoir le droit "
+"<literal>USAGE</literal> sur le sous-type."
+
+#. refentry/refsect1/refsect2/title
+#: ref/create_type.sgml:197
+msgid "Base Types"
+msgstr "Les types de base"
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_type.sgml:200
+msgid ""
+"The fourth form of <command>CREATE TYPE</command> creates a new base type "
+"(scalar type). To create a new base type, you must be a superuser. (This "
+"restriction is made because an erroneous type definition could confuse or "
+"even crash the server.)"
+msgstr ""
+"La <replaceable class=\"parameter\">fonction_entrée</replaceable> convertit "
+"la représentation textuelle externe du type en représentation interne "
+"utilisée par les opérateurs et fonctions définis pour le type. La "
+"<replaceable class=\"parameter\">fonction_sortie</replaceable> réalise la "
+"transformation inverse. La fonction entrée peut être déclarée avec un "
+"argument de type <type>cstring</type> ou trois arguments de types "
+"<type>cstring</type>, <type>oid</type>, <type>integer</type>. Le premier "
+"argument est le texte en entrée sous la forme d'une chaîne C, le second "
+"argument est l'OID du type (sauf dans le cas des types tableau où il s'agit "
+"de l'OID du type de l'élément) et le troisième est le "
+"<literal>typmod</literal> de la colonne destination, s'il est connu (-1 "
+"sinon). La fonction entrée doit renvoyer une valeur du nouveau type de "
+"données. Habituellement, une fonction d'entrée devrait être déclarée comme "
+"STRICT&nbsp; si ce n'est pas le cas, elle sera appelée avec un premier "
+"paramètre NULL à la lecture d'une valeur NULL en entrée. La fonction doit "
+"toujours envoyer NULL dans ce cas, sauf si une erreur est rapportée. (Ce cas "
+"a pour but de supporter les fonctions d'entrée des domaines qui ont besoin de"
+" rejeter les entrées NULL.) La fonction sortie doit prendre un argument du "
+"nouveau type de données, et retourner le type <type>cstring</type>. Les "
+"fonctions sortie ne sont pas appelées pour des valeurs NULL."
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_type.sgml:207
+msgid ""
+"The parameters can appear in any order, not only that illustrated above, and "
+"most are optional. You must register two or more functions (using "
+"<command>CREATE FUNCTION</command>) before defining the type. The support "
+"functions <replaceable class=\"parameter\">input_function</replaceable> and "
+"<replaceable class=\"parameter\">output_function</replaceable> are required, "
+"while the functions <replaceable "
+"class=\"parameter\">receive_function</replaceable>, <replaceable "
+"class=\"parameter\">send_function</replaceable>, <replaceable "
+"class=\"parameter\">type_modifier_input_function</replaceable>, <replaceable "
+"class=\"parameter\">type_modifier_output_function</replaceable>, <replaceable"
+" class=\"parameter\">analyze_function</replaceable>, and <replaceable "
+"class=\"parameter\">subscript_function</replaceable> are optional. Generally "
+"these functions have to be coded in C or another low-level language."
+msgstr ""
+"La <replaceable class=\"parameter\">fonction_réception</replaceable>, "
+"optionnelle, convertit la représentation binaire externe du type en "
+"représentation interne."
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_type.sgml:225
+msgid ""
+"The <replaceable class=\"parameter\">input_function</replaceable> converts "
+"the type's external textual representation to the internal representation "
+"used by the operators and functions defined for the type. <replaceable "
+"class=\"parameter\">output_function</replaceable> performs the reverse "
+"transformation. The input function can be declared as taking one argument of "
+"type <type>cstring</type>, or as taking three arguments of types "
+"<type>cstring</type>, <type>oid</type>, <type>integer</type>. The first "
+"argument is the input text as a C string, the second argument is the type's "
+"own OID (except for array types, which instead receive their element type's "
+"OID), and the third is the <literal>typmod</literal> of the destination "
+"column, if known (-1 will be passed if not). The input function must return a"
+" value of the data type itself. Usually, an input function should be declared"
+" STRICT; if it is not, it will be called with a NULL first parameter when "
+"reading a NULL input value. The function must still return NULL in this case,"
+" unless it raises an error. (This case is mainly meant to support domain "
+"input functions, which might need to reject NULL inputs.) The output function"
+" must be declared as taking one argument of the new data type. The output "
+"function must return type <type>cstring</type>. Output functions are not "
+"invoked for NULL values."
+msgstr ""
+"Si cette fonction n'est pas fournie, le type n'accepte pas d'entrée binaire. "
+"La représentation binaire est choisie de telle sorte que sa conversion en "
+"forme interne soit peu coûteuse, tout en restant portable. (Par exemple, les "
+"types de données standard entiers utilisent l'ordre réseau des octets comme "
+"représentation binaire externe alors que la représentation interne est dans "
+"l'ordre natif des octets de la machine.) La fonction de réception réalise les"
+" vérifications adéquates pour s'assurer que la valeur est valide. Elle peut "
+"être déclarée avec un argument de type <type>internal</type> ou trois "
+"arguments de types <type>internal</type>, <type>integer</type> et "
+"<type>oid</type>. Le premier argument est un pointeur vers un tampon "
+"<type>StringInfo</type> qui contient la chaîne d'octets reçue&nbsp;; les "
+"arguments optionnels sont les mêmes que pour la fonction entrée de type "
+"texte. La fonction de réception retourne une valeur du type de données. "
+"Habituellement, une fonction de réception devrait être déclarée comme "
+"STRICT&nbsp; si ce n'est pas le cas, elle sera appelée avec un premier "
+"paramètre NULL à la lecture d'une valeur NULL en entrée. La fonction doit "
+"toujours envoyer NULL dans ce cas, sauf si une erreur est rapportée. (Ce cas "
+"a pour but de supporter les fonctions de réception des domaines qui ont "
+"besoin de rejeter les entrées NULL.) De façon similaire, la <replaceable "
+"class=\"parameter\">fonction_envoi</replaceable>, optionnelle, convertit la "
+"représentation interne en représentation binaire externe. Si cette fonction "
+"n'est pas fournie, le type"
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_type.sgml:252
+msgid ""
+"The optional <replaceable class=\"parameter\">receive_function</replaceable> "
+"converts the type's external binary representation to the internal "
+"representation. If this function is not supplied, the type cannot participate"
+" in binary input. The binary representation should be chosen to be cheap to "
+"convert to internal form, while being reasonably portable. (For example, the "
+"standard integer data types use network byte order as the external binary "
+"representation, while the internal representation is in the machine's native "
+"byte order.) The receive function should perform adequate checking to ensure "
+"that the value is valid. The receive function can be declared as taking one "
+"argument of type <type>internal</type>, or as taking three arguments of types"
+" <type>internal</type>, <type>oid</type>, <type>integer</type>. The first "
+"argument is a pointer to a <type>StringInfo</type> buffer holding the "
+"received byte string; the optional arguments are the same as for the text "
+"input function. The receive function must return a value of the data type "
+"itself. Usually, a receive function should be declared STRICT; if it is not, "
+"it will be called with a NULL first parameter when reading a NULL input "
+"value. The function must still return NULL in this case, unless it raises an "
+"error. (This case is mainly meant to support domain receive functions, which "
+"might need to reject NULL inputs.) Similarly, the optional <replaceable "
+"class=\"parameter\">send_function</replaceable> converts from the internal "
+"representation to the external binary representation. If this function is not"
+" supplied, the type cannot participate in binary output. The send function "
+"must be declared as taking one argument of the new data type. The send "
+"function must return type <type>bytea</type>. Send functions are not invoked "
+"for NULL values."
+msgstr ""
+"n'accepte pas de sortie binaire. La fonction d'envoi doit être déclarée avec "
+"un argument du nouveau type de données et retourner le type "
+"<type>bytea</type>. Les fonctions réception ne sont pas appelées pour des "
+"valeurs NULL."
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_type.sgml:286
+msgid ""
+"You should at this point be wondering how the input and output functions can "
+"be declared to have results or arguments of the new type, when they have to "
+"be created before the new type can be created. The answer is that the type "
+"should first be defined as a <firstterm>shell type</firstterm>, which is a "
+"placeholder type that has no properties except a name and an owner. This is "
+"done by issuing the command <literal>CREATE TYPE "
+"<replaceable>name</replaceable></literal>, with no additional parameters. "
+"Then the C I/O functions can be defined referencing the shell type. Finally, "
+"<command>CREATE TYPE</command> with a full definition replaces the shell "
+"entry with a complete, valid type definition, after which the new type can be"
+" used normally."
+msgstr ""
+"À ce moment-là, vous pouvez vous demander comment les fonctions d'entrée et "
+"de sortie peuvent être déclarées avoir un résultat ou un argument du nouveau "
+"type alors qu'elles sont à créer avant que le nouveau type ne soit créé. La "
+"réponse est que le type sera tout d'abord défini en tant que <firstterm>type "
+"squelette</firstterm> (<foreignphrase>shell type</foreignphrase>), une "
+"ébauche de type sans propriété à part un nom et un propriétaire. Ceci se fait"
+" en exécutant la commande <literal>CREATE TYPE "
+"<replaceable>nom</replaceable></literal> sans paramètres supplémentaires. "
+"Ensuite, les fonctions d'entrée/sortie C peuvent être définies en référençant"
+" le squelette. Enfin, le <command>CREATE TYPE</command> avec une définition "
+"complète remplace le squelette avec une définition complète et valide du "
+"type, après quoi le nouveau type peut être utilisé normalement."
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_type.sgml:300
+msgid ""
+"The optional <replaceable "
+"class=\"parameter\">type_modifier_input_function</replaceable> and "
+"<replaceable class=\"parameter\">type_modifier_output_function</replaceable> "
+"are needed if the type supports modifiers, that is optional constraints "
+"attached to a type declaration, such as <literal>char(5)</literal> or "
+"<literal>numeric(30,2)</literal>. <productname>PostgreSQL</productname> "
+"allows user-defined types to take one or more simple constants or identifiers"
+" as modifiers. However, this information must be capable of being packed into"
+" a single non-negative integer value for storage in the system catalogs. The "
+"<replaceable class=\"parameter\">type_modifier_input_function</replaceable> "
+"is passed the declared modifier(s) in the form of a <type>cstring</type> "
+"array. It must check the values for validity (throwing an error if they are "
+"wrong), and if they are correct, return a single non-negative "
+"<type>integer</type> value that will be stored as the column "
+"<quote>typmod</quote>. Type modifiers will be rejected if the type does not "
+"have a <replaceable "
+"class=\"parameter\">type_modifier_input_function</replaceable>. The "
+"<replaceable class=\"parameter\">type_modifier_output_function</replaceable> "
+"converts the internal integer typmod value back to the correct form for user "
+"display. It must return a <type>cstring</type> value that is the exact string"
+" to append to the type name; for example <type>numeric</type>'s function "
+"might return <literal>(30,2)</literal>. It is allowed to omit the "
+"<replaceable class=\"parameter\">type_modifier_output_function</replaceable>,"
+" in which case the default display format is just the stored typmod integer "
+"value enclosed in parentheses."
+msgstr ""
+"Les fonctions optionnelles <replaceable "
+"class=\"parameter\">type_modifier_input_function</replaceable> et "
+"<replaceable class=\"parameter\">type_modifier_output_function</replaceable> "
+"sont nécessaires si le type supporte des modificateurs, c'est-à-dire des "
+"contraintes optionnelles attachées à une déclaration de type comme "
+"<literal>char(5)</literal> ou <literal>numeric(30,2)</literal>. "
+"<productname>PostgreSQL</productname> autorise les types définis par "
+"l'utilisateur à prendre une ou plusieurs constantes ou identifiants comme "
+"modifieurs&nbsp;; néanmoins, cette information doit être capable d'être "
+"englobée dans une seule valeur entière positive pour son stockage dans les "
+"catalogues système. <replaceable "
+"class=\"parameter\">type_modifier_input_function</replaceable> se voit "
+"fournir le modifieur déclaré de la forme d'un tableau de "
+"<type>cstring</type>. Il doit vérifier la validité des valeurs et renvoyer "
+"une erreur si elles sont invalides. Dans le cas contraire, il renvoie une "
+"valeur entière positive qui sera stockée dans la colonne "
+"<quote>typmod</quote>. Les modifieurs de type seront rejetés si le type n'a "
+"pas de <replaceable "
+"class=\"parameter\">type_modifier_input_function</replaceable>. <replaceable "
+"class=\"parameter\">type_modifier_output_function</replaceable> convertit la "
+"valeur typmod integer en une forme correcte pour l'affichage. Il doit "
+"renvoyer une valeur de type <type>cstring</type> qui est la chaîne exacte à "
+"ajouter au nom du type&nbsp;; par exemple la fonction de <type>numeric</type>"
+" pourrait renvoyer <literal>(30,2)</literal>. Il est permis d'omettre le "
+"<replaceable class=\"parameter\">type_modifier_output_function</replaceable>,"
+" auquel cas le format d'affichage par défaut est simplement la valeur typmod "
+"stockée entre parenthèses."
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_type.sgml:328
+msgid ""
+"The optional <replaceable class=\"parameter\">analyze_function</replaceable> "
+"performs type-specific statistics collection for columns of the data type. By"
+" default, <command>ANALYZE</command> will attempt to gather statistics using "
+"the type's <quote>equals</quote> and <quote>less-than</quote> operators, if "
+"there is a default b-tree operator class for the type. For non-scalar types "
+"this behavior is likely to be unsuitable, so it can be overridden by "
+"specifying a custom analysis function. The analysis function must be declared"
+" to take a single argument of type <type>internal</type>, and return a "
+"<type>boolean</type> result. The detailed API for analysis functions appears "
+"in <filename>src/include/commands/vacuum.h</filename>."
+msgstr ""
+"La <replaceable class=\"parameter\">fonction_analyse</replaceable>, "
+"optionnelle, calcule des statistiques spécifiques au type de données pour les"
+" colonnes de ce type. Par défaut, <command>ANALYZE</command> tente de "
+"récupérer des statistiques à l'aide des opérateurs d'<quote>égalité</quote> "
+"et d'<quote>infériorité</quote> du type, s'il existe une classe d'opérateurs "
+"B-tree par défaut pour le type. Ce comportement est inadapté aux types non-"
+"scalaires&nbsp;; il peut être surchargé à l'aide d'une fonction d'analyse "
+"personnalisée. La fonction d'analyse doit être déclarée avec un seul argument"
+" de type <type>internal</type> et un résultat de type <type>boolean</type>. "
+"L'API détaillée des fonctions d'analyses est présentée dans "
+"<filename>src/include/commands/vacuum.h</filename>."
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_type.sgml:341
+msgid ""
+"The optional <replaceable "
+"class=\"parameter\">subscript_function</replaceable> allows the data type to "
+"be subscripted in SQL commands. Specifying this function does not cause the "
+"type to be considered a <quote>true</quote> array type; for example, it will "
+"not be a candidate for the result type of <literal>ARRAY[]</literal> "
+"constructs. But if subscripting a value of the type is a natural notation for"
+" extracting data from it, then a <replaceable "
+"class=\"parameter\">subscript_function</replaceable> can be written to define"
+" what that means. The subscript function must be declared to take a single "
+"argument of type <type>internal</type>, and return an <type>internal</type> "
+"result, which is a pointer to a struct of methods (functions) that implement "
+"subscripting. The detailed API for subscript functions appears in "
+"<filename>src/include/nodes/subscripting.h</filename>. It may also be useful "
+"to read the array implementation in "
+"<filename>src/backend/utils/adt/arraysubs.c</filename>, or the simpler code "
+"in <filename>contrib/hstore/hstore_subs.c</filename>. Additional information "
+"appears in <xref linkend=\"sql-createtype-array\"/> below."
+msgstr ""
+"La fonction optionnelle <replaceable "
+"class=\"parameter\">fonction_indice</replaceable> autorise l'utilisation "
+"d'indice pour le type de données dans les commandes SQL. Indiquer cette "
+"fonction ne fait pas en sorte que le type soit considéré comme un "
+"<quote>vrai</quote> type tableau&nbsp;; par exemple, il ne sera pas un "
+"candidat pour le type résultat de constructions <literal>ARRAY []</literal>. "
+"Mais si indicer une valeur du type est une notation naturelle pour en "
+"extraire des données, alors une <replaceable "
+"class=\"parameter\">fonction_indice</replaceable> peut être écrite pour "
+"définir la signification. La fonction d'indice doit être déclarée comme "
+"prenant un seul argument de type <type>internal</type>, et renvoyer un "
+"résultat de type <type>internal</type>, qui est un pointeur vers une "
+"structure de méthodes (fonctions) qui implémentent l'indiçage. L'API "
+"détaillée pour les fonctions d'indice apparaît dans in "
+"<filename>src/include/nodes/subscripting.h</filename>. Il pourrait aussi être"
+" utile de lire l'implémentation des tableaux dans "
+"<filename>src/backend/utils/adt/arraysubs.c</filename>, ou le code simple de "
+"<filename>contrib/hstore/hstore_subs.c</filename>. Des informations "
+"supplémentaires apparaissent dans <xref linkend=\"sql-createtype-array\"/>, "
+"ci-dessous."
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_type.sgml:363
+msgid ""
+"While the details of the new type's internal representation are only known to"
+" the I/O functions and other functions you create to work with the type, "
+"there are several properties of the internal representation that must be "
+"declared to <productname>PostgreSQL</productname>. Foremost of these is "
+"<replaceable class=\"parameter\">internallength</replaceable>. Base data "
+"types can be fixed-length, in which case <replaceable "
+"class=\"parameter\">internallength</replaceable> is a positive integer, or "
+"variable-length, indicated by setting <replaceable "
+"class=\"parameter\">internallength</replaceable> to "
+"<literal>VARIABLE</literal>. (Internally, this is represented by setting "
+"<literal>typlen</literal> to -1.) The internal representation of all "
+"variable-length types must start with a 4-byte integer giving the total "
+"length of this value of the type. (Note that the length field is often "
+"encoded, as described in <xref linkend=\"storage-toast\"/>; it's unwise to "
+"access it directly.)"
+msgstr ""
+"Alors que les détails de la représentation interne du nouveau type ne sont "
+"connus que des fonctions d'entrées/sorties et des fonctions utilisateurs "
+"d'interaction avec le type, plusieurs propriétés de la représentation interne"
+" doivent être déclarées à <productname>PostgreSQL</productname>. La première "
+"est <replaceable class=\"parameter\">longueurinterne</replaceable>. Les types"
+" de données basiques peuvent être de longueur fixe (dans ce cas, <replaceable"
+" class=\"parameter\">longueurinterne</replaceable> est un entier positif) ou "
+"de longueur variable (indiquée par le positionnement de <replaceable "
+"class=\"parameter\">longueurinterne</replaceable> à "
+"<literal>VARIABLE</literal>&nbsp;; en interne, cela est représenté en "
+"initialisant <literal>typlen</literal> à -1). La représentation interne de "
+"tous les types de longueur variable doit commencer par un entier de quatre "
+"octets indiquant la longueur totale de cette valeur. (Notez que le champ "
+"length est souvent encodé, comme décrit dans <xref linkend=\"storage-"
+"toast\"/>&nbsp;; il n'est pas conseillé d'y accéder directement.)"
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_type.sgml:382
+msgid ""
+"The optional flag <literal>PASSEDBYVALUE</literal> indicates that values of "
+"this data type are passed by value, rather than by reference. Types passed by"
+" value must be fixed-length, and their internal representation cannot be "
+"larger than the size of the <type>Datum</type> type (4 bytes on some "
+"machines, 8 bytes on others)."
+msgstr ""
+"Le drapeau optionnel <literal>PASSEDBYVALUE</literal> indique que les valeurs"
+" de ce type de données sont passées par valeur plutôt que par référence. Les "
+"types dont la représentation interne est plus grande que la taille du type "
+"<type>Datum</type> (quatre octets sur la plupart des machines, huit sur "
+"quelques-unes) ne doivent pas être passés par valeur. Les types passés par "
+"valeur doivent avoir une longueur fixe et leur représentation interne ne peut"
+" pas être plus large que la taille du type <type>Datum</type> (4 octets sur "
+"certaines machines, 8 octets sur d'autres)."
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_type.sgml:390
+msgid ""
+"The <replaceable class=\"parameter\">alignment</replaceable> parameter "
+"specifies the storage alignment required for the data type. The allowed "
+"values equate to alignment on 1, 2, 4, or 8 byte boundaries. Note that "
+"variable-length types must have an alignment of at least 4, since they "
+"necessarily contain an <type>int4</type> as their first component."
+msgstr ""
+"Le paramètre <replaceable class=\"parameter\">alignement</replaceable> "
+"spécifie l'alignement de stockage requis pour le type de données. Les valeurs"
+" permises sont des alignements sur 1, 2, 4 ou 8 octets. Les types de "
+"longueurs variables ont un alignement d'au moins quatre octets car leur "
+"premier composant est nécessairement un <type>int4</type>."
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_type.sgml:398
+msgid ""
+"The <replaceable class=\"parameter\">storage</replaceable> parameter allows "
+"selection of storage strategies for variable-length data types. (Only "
+"<literal>plain</literal> is allowed for fixed-length types.) "
+"<literal>plain</literal> specifies that data of the type will always be "
+"stored in-line and not compressed. <literal>extended</literal> specifies that"
+" the system will first try to compress a long data value, and will move the "
+"value out of the main table row if it's still too long. "
+"<literal>external</literal> allows the value to be moved out of the main "
+"table, but the system will not try to compress it. <literal>main</literal> "
+"allows compression, but discourages moving the value out of the main table. "
+"(Data items with this storage strategy might still be moved out of the main "
+"table if there is no other way to make a row fit, but they will be kept in "
+"the main table preferentially over <literal>extended</literal> and "
+"<literal>external</literal> items.)"
+msgstr ""
+"Le paramètre <replaceable class=\"parameter\">stockage</replaceable> permet "
+"de choisir une stratégie de stockage pour les types de données de longueur "
+"variable. (Seul <literal>plain</literal> est autorisé pour les types de "
+"longueur fixe.) <literal>plain</literal> indique des données stockées en "
+"ligne et non compressées. Dans le cas d'<literal>extended</literal> le "
+"système essaie tout d'abord de compresser une valeur longue et déplace la "
+"valeur hors de la ligne de la table principale si elle est toujours trop "
+"longue. <literal>external</literal> permet à la valeur d'être déplacée hors "
+"de la table principale mais le système ne tente pas de la compresser. "
+"<literal>main</literal> autorise la compression mais ne déplace la valeur "
+"hors de la table principale qu'en dernier recours. (Ils seront déplacés s'il "
+"n'est pas possible de placer la ligne dans la table principale, mais sont "
+"préférentiellement conservés dans la table principale, contrairement aux "
+"éléments <literal>extended</literal> et <literal>external</literal>.)"
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_type.sgml:417
+msgid ""
+"All <replaceable class=\"parameter\">storage</replaceable> values other than "
+"<literal>plain</literal> imply that the functions of the data type can handle"
+" values that have been <firstterm>toasted</firstterm>, as described in <xref "
+"linkend=\"storage-toast\"/> and <xref linkend=\"xtypes-toast\"/>. The "
+"specific other value given merely determines the default TOAST storage "
+"strategy for columns of a toastable data type; users can pick other "
+"strategies for individual columns using <literal>ALTER TABLE SET "
+"STORAGE</literal>."
+msgstr ""
+"Toutes les valeurs <replaceable class=\"parameter\">storage</replaceable> "
+"autres que <literal>plain</literal> impliquent que les fonctions du type de "
+"données peuvent gérer les valeurs placées en <firstterm>TOAST</firstterm>, "
+"comme décrit dans <xref linkend=\"storage-toast\"/> et <xref "
+"linkend=\"xtypes-toast\"/>. L'aure valeur spécifique détermine la stratégie "
+"de stockage par défaut pour les colonnes d'un type de données "
+"externalisable&nbsp;; les utilisateurs peuvent sélectionner les autres "
+"stratégies pour les colonnes individuelles en utilisant <literal>ALTER TABLE "
+"SET STORAGE</literal>."
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_type.sgml:428
+msgid ""
+"The <replaceable class=\"parameter\">like_type</replaceable> parameter "
+"provides an alternative method for specifying the basic representation "
+"properties of a data type: copy them from some existing type. The values of "
+"<replaceable class=\"parameter\">internallength</replaceable>, <replaceable "
+"class=\"parameter\">passedbyvalue</replaceable>, <replaceable "
+"class=\"parameter\">alignment</replaceable>, and <replaceable "
+"class=\"parameter\">storage</replaceable> are copied from the named type. (It"
+" is possible, though usually undesirable, to override some of these values by"
+" specifying them along with the <literal>LIKE</literal> clause.) Specifying "
+"representation this way is especially useful when the low-level "
+"implementation of the new type <quote>piggybacks</quote> on an existing type "
+"in some fashion."
+msgstr ""
+"Le paramètre <replaceable class=\"parameter\">type_like</replaceable> fournit"
+" une méthode alternative pour spécifier les propriétés de représentation de "
+"base d'un type de données&nbsp;: les copier depuis un type existant. Les "
+"valeurs de <replaceable class=\"parameter\">longueurinterne</replaceable>, "
+"<replaceable class=\"parameter\">passedbyvalue</replaceable>, <replaceable "
+"class=\"parameter\">alignement</replaceable> et <replaceable "
+"class=\"parameter\">stockage</replaceable> sont copiées du type indiqué. "
+"(C'est possible, mais habituellement non souhaité, d'écraser certaines de ces"
+" valeurs en les spécifiant en même temps que la clause "
+"<literal>LIKE</literal>.) Spécifier la représentation de cette façon est "
+"particulièrement pratique quand l'implémentation de bas niveau du nouveau "
+"type emprunte celle d'un type existant d'une façon ou d'une autre."
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_type.sgml:443
+msgid ""
+"The <replaceable class=\"parameter\">category</replaceable> and <replaceable "
+"class=\"parameter\">preferred</replaceable> parameters can be used to help "
+"control which implicit cast will be applied in ambiguous situations. Each "
+"data type belongs to a category named by a single ASCII character, and each "
+"type is either <quote>preferred</quote> or not within its category. The "
+"parser will prefer casting to preferred types (but only from other types "
+"within the same category) when this rule is helpful in resolving overloaded "
+"functions or operators. For more details see <xref linkend=\"typeconv\"/>. "
+"For types that have no implicit casts to or from any other types, it is "
+"sufficient to leave these settings at the defaults. However, for a group of "
+"related types that have implicit casts, it is often helpful to mark them all "
+"as belonging to a category and select one or two of the <quote>most "
+"general</quote> types as being preferred within the category. The "
+"<replaceable class=\"parameter\">category</replaceable> parameter is "
+"especially useful when adding a user-defined type to an existing built-in "
+"category, such as the numeric or string types. However, it is also possible "
+"to create new entirely-user-defined type categories. Select any ASCII "
+"character other than an upper-case letter to name such a category."
+msgstr ""
+"Les paramètres <replaceable class=\"parameter\">catégorie</replaceable> et "
+"<replaceable class=\"parameter\">préféré</replaceable> peuvent être utilisés "
+"pour aider à contrôler la conversion implicite appliquée en cas d'ambiguïté. "
+"Chaque type de données appartient à une catégorie identifiée par un seul "
+"caractère ASCII, et chaque type est <quote>préféré</quote> ou pas de sa "
+"catégorie. L'analyseur préfèrera convertir vers des types préférés (mais "
+"seulement à partir d'autres types dans la même catégorie) quand cette règle "
+"peut servir à résoudre des fonctions ou opérateurs surchargés. Pour plus de "
+"détails, voir <xref linkend=\"typeconv\"/>. Pour les types qui n'ont pas de "
+"conversion implicite de ou vers d'autres types, on peut se contenter de "
+"laisser ces paramètres aux valeurs par défaut. Par contre, pour un groupe de "
+"types liés entre eux qui ont des conversions implicites, il est souvent "
+"pratique de les marquer tous comme faisant partie d'une même catégorie, et de"
+" choisir un ou deux des types les <quote>plus généraux</quote> comme étant "
+"les types préférés de la catégorie. Le paramètre <replaceable "
+"class=\"parameter\">catégorie</replaceable> est particulièrement utile quand "
+"on ajoute un type défini par l'utilisateur à un type interne, comme un type "
+"numérique ou chaîne. Toutefois, c'est aussi tout à fait possible de créer des"
+" catégories de types entièrement nouvelles. Choisissez un caractère ASCII "
+"autre qu'une lettre en majuscule pour donner un nom à une catégorie de ce "
+"genre."
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_type.sgml:464
+msgid ""
+"A default value can be specified, in case a user wants columns of the data "
+"type to default to something other than the null value. Specify the default "
+"with the <literal>DEFAULT</literal> key word. (Such a default can be "
+"overridden by an explicit <literal>DEFAULT</literal> clause attached to a "
+"particular column.)"
+msgstr ""
+"Une valeur par défaut peut être spécifiée dans le cas où l'utilisateur "
+"souhaite que cette valeur soit différente de NULL pour les colonnes de ce "
+"type. La valeur par défaut est précisée à l'aide du mot clé "
+"<literal>DEFAULT</literal>. (Une telle valeur par défaut peut être surchargée"
+" par une clause <literal>DEFAULT</literal> explicite attachée à une colonne "
+"particulière.)"
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_type.sgml:472
+msgid ""
+"To indicate that a type is a fixed-length array type, specify the type of the"
+" array elements using the <literal>ELEMENT</literal> key word. For example, "
+"to define an array of 4-byte integers (<type>int4</type>), specify "
+"<literal>ELEMENT = int4</literal>. For more details, see <xref linkend=\"sql-"
+"createtype-array\"/> below."
+msgstr ""
+"Pour indiquer qu'un type est un tableau de taille fixe, le type des éléments "
+"du tableau est précisé par le mot clé <literal>ELEMENT</literal>. Par "
+"exemple, pour définir un tableau d'entiers de quatre octets "
+"(<type>int4</type>), <literal>ELEMENT = int4</literal> est utilisé. Pour plus"
+" de détails, voir <xref linkend=\"sql-createtype-array\"/> ci-dessous."
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_type.sgml:481
+msgid ""
+"To indicate the delimiter to be used between values in the external "
+"representation of arrays of this type, <replaceable "
+"class=\"parameter\">delimiter</replaceable> can be set to a specific "
+"character. The default delimiter is the comma (<literal>,</literal>). Note "
+"that the delimiter is associated with the array element type, not the array "
+"type itself."
+msgstr ""
+"Pour préciser le délimiteur de valeurs utilisé dans la représentation externe"
+" des tableaux de ce type, <replaceable "
+"class=\"parameter\">délimiteur</replaceable> peut être positionné à un "
+"caractère particulier. Le délimiteur par défaut est la virgule "
+"(<literal>,</literal>). Le délimiteur est associé avec le type élément de "
+"tableau, pas avec le type tableau."
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_type.sgml:490
+msgid ""
+"If the optional Boolean parameter <replaceable "
+"class=\"parameter\">collatable</replaceable> is true, column definitions and "
+"expressions of the type may carry collation information through use of the "
+"<literal>COLLATE</literal> clause. It is up to the implementations of the "
+"functions operating on the type to actually make use of the collation "
+"information; this does not happen automatically merely by marking the type "
+"collatable."
+msgstr ""
+"Si le paramètre booléen optionnel <replaceable "
+"class=\"parameter\">collatable</replaceable> vaut true, les définitions et "
+"expressions de colonnes du type peuvent embarquer une information de "
+"collationnement via la clause <literal>COLLATE</literal>. C'est aux "
+"implémentations des fonctions du type de faire bon usage de cette "
+"information. Cela n'arrive pas automatiquement en marquant le type "
+"collationnable."
+
+#. refentry/refsect1/refsect2/title
+#: ref/create_type.sgml:502
+msgid "Array Types"
+msgstr "Types tableau"
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_type.sgml:505
+msgid ""
+"Whenever a user-defined type is created, "
+"<productname>PostgreSQL</productname> automatically creates an associated "
+"array type, whose name consists of the element type's name prepended with an "
+"underscore, and truncated if necessary to keep it less than "
+"<symbol>NAMEDATALEN</symbol> bytes long. (If the name so generated collides "
+"with an existing type name, the process is repeated until a non-colliding "
+"name is found.) This implicitly-created array type is variable length and "
+"uses the built-in input and output functions <literal>array_in</literal> and "
+"<literal>array_out</literal>. Furthermore, this type is what the system uses "
+"for constructs such as <literal>ARRAY[]</literal> over the user-defined type."
+" The array type tracks any changes in its element type's owner or schema, and"
+" is dropped if the element type is."
+msgstr ""
+"À chaque fois qu'un type défini par un utilisateur est créé, "
+"<productname>PostgreSQL</productname> crée automatiquement un type tableau "
+"associé dont le nom est composé à partir du type de base préfixé d'un tiret "
+"bas et tronqué si nécessaire pour que le nom généré fasse moins de "
+"<symbol>NAMEDATALEN</symbol> octets. (Si le nom généré est en conflit avec un"
+" autre nom, le traitement est répété jusqu'à ce qu'un nom sans conflit soit "
+"trouvé.) Ce type tableau créé implicitement est de longueur variable et "
+"utilise les fonctions d'entrée et sortie <literal>array_in</literal> et "
+"<literal>array_out</literal>. De plus, ce type est ce que le système utilise "
+"pour les constructions telles que <literal>ARRAY[]</literal> sur le type "
+"défini par l'utilisateur. Le type tableau trace tout changement dans du type "
+"de base pour le propriétaire et le schéma. Il est aussi supprimé quand le "
+"type de base l'est."
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_type.sgml:521
+msgid ""
+"You might reasonably ask why there is an <option>ELEMENT</option> option, if "
+"the system makes the correct array type automatically. The main case where "
+"it's useful to use <option>ELEMENT</option> is when you are making a fixed-"
+"length type that happens to be internally an array of a number of identical "
+"things, and you want to allow these things to be accessed directly by "
+"subscripting, in addition to whatever operations you plan to provide for the "
+"type as a whole. For example, type <type>point</type> is represented as just "
+"two floating-point numbers, which can be accessed using "
+"<literal>point[0]</literal> and <literal>point[1]</literal>. Note that this "
+"facility only works for fixed-length types whose internal form is exactly a "
+"sequence of identical fixed-length fields. For historical reasons (i.e., this"
+" is clearly wrong but it's far too late to change it), subscripting of fixed-"
+"length array types starts from zero, rather than from one as for variable-"
+"length arrays."
+msgstr ""
+"Pourquoi existe-t-il une option <option>ELEMENT</option> si le système "
+"fabrique automatiquement le bon type tableau ? L'utilité principale "
+"d'<option>ELEMENT</option> est la création d'un type de longueur fixe "
+"représenté en interne par un tableau d'éléments identiques auxquels on "
+"souhaite accéder directement par leurs indices (en plus de toute autre "
+"opération effectuée sur le type dans sa globalité). Par exemple, le type "
+"<type>point</type> est représenté par deux nombres à virgule flottante, qui "
+"sont accessibles par <literal>point[0]</literal> et "
+"<literal>point[1]</literal>. Cette fonctionnalité n'est possible qu'avec les "
+"types de longueur fixe dont la forme interne est strictement une séquence de "
+"champs de longueur fixée. Pour des raisons historiques (c'est-à-dire pour de "
+"mauvaises raisons, mais il est trop tard pour changer) les indices des "
+"tableaux de types de longueur fixe commencent à zéro et non à un comme c'est "
+"le cas pour les tableaux de longueur variable."
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_type.sgml:539
+msgid ""
+"Specifying the <option>SUBSCRIPT</option> option allows a data type to be "
+"subscripted, even though the system does not otherwise regard it as an array "
+"type. The behavior just described for fixed-length arrays is actually "
+"implemented by the <option>SUBSCRIPT</option> handler function "
+"<function>raw_array_subscript_handler</function>, which is used automatically"
+" if you specify <option>ELEMENT</option> for a fixed-length type without also"
+" writing <option>SUBSCRIPT</option>."
+msgstr ""
+"Ajouter l'option <option>SUBSCRIPT</option> permet au type de données "
+"d'utiliser des indices, même si le système ne le gère pas comme un type "
+"tableau. Le comportement tout juste décrit pour les tableaux à longueur fixe "
+"est en fait implémenté par la fonction gestionnaire "
+"<option>SUBSCRIPT</option> appelée "
+"<function>raw_array_subscript_handler</function>, qui est utilisée "
+"automatiquement si vous indiquez <option>ELEMENT</option> pour un type de "
+"longueur fixe sans écrire aussi <option>SUBSCRIPT</option>."
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_type.sgml:549
+msgid ""
+"When specifying a custom <option>SUBSCRIPT</option> function, it is not "
+"necessary to specify <option>ELEMENT</option> unless the "
+"<option>SUBSCRIPT</option> handler function needs to consult "
+"<structfield>typelem</structfield> to find out what to return. Be aware that "
+"specifying <option>ELEMENT</option> causes the system to assume that the new "
+"type contains, or is somehow physically dependent on, the element type; thus "
+"for example changing properties of the element type won't be allowed if there"
+" are any columns of the dependent type."
+msgstr ""
+"Lors de l'indication explicite d'une fonction <option>SUBSCRIPT</option>, il "
+"n'est pas nécessaire d'indiquer <option>ELEMENT</option> sauf si la fonction "
+"gestionnaire <option>SUBSCRIPT</option> a besoin de consulter "
+"<structfield>typelem</structfield> pour savoir ce qu'elle renvoie. Faites "
+"attentent qu'indiquer <option>ELEMENT</option> cause le système à assumer que"
+" le nouveau type contient ou est quelque part physiquement dépendant, du type"
+" élément&nbsp;; de ce fait, changer par exemple les propriétés du type "
+"élément n'est pas autorisé s'il y a des colonnes du type dépendant."
+
+#. refentry/refsect1/title
+#: ref/create_type.sgml:562
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_type.sgml:566
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_type.sgml:569
+msgid "The name (optionally schema-qualified) of a type to be created."
+msgstr "Le nom (éventuellement qualifié du nom du schéma) du type à créer."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_type.sgml:575
+msgid "<replaceable class=\"parameter\">attribute_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_attribut</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_type.sgml:578
+msgid "The name of an attribute (column) for the composite type."
+msgstr "Le nom d'un attribut (colonne) du type composite."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_type.sgml:584
+msgid "<replaceable class=\"parameter\">data_type</replaceable>"
+msgstr "<replaceable class=\"parameter\">type_données</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_type.sgml:587
+msgid ""
+"The name of an existing data type to become a column of the composite type."
+msgstr ""
+"Le nom d'un type de données existant utilisé comme colonne du type composite."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_type.sgml:594
+msgid "<replaceable class=\"parameter\">collation</replaceable>"
+msgstr "<replaceable class=\"parameter\">collation</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_type.sgml:597
+msgid ""
+"The name of an existing collation to be associated with a column of a "
+"composite type, or with a range type."
+msgstr ""
+"Le nom d'un collationnement existant à associer avec une colonne d'un type "
+"composite ou avec un type intervalle."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_type.sgml:604
+msgid "<replaceable class=\"parameter\">label</replaceable>"
+msgstr "<replaceable class=\"parameter\">label</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_type.sgml:607
+msgid ""
+"A string literal representing the textual label associated with one value of "
+"an enum type."
+msgstr "Une chaîne représentant le label associé à une valeur du type enum."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_type.sgml:614
+msgid "<replaceable class=\"parameter\">subtype</replaceable>"
+msgstr "<replaceable class=\"parameter\">sous_type</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_type.sgml:617
+msgid ""
+"The name of the element type that the range type will represent ranges of."
+msgstr ""
+"Le nom du type élément dont le type intervalle va représenter des "
+"intervalles."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_type.sgml:624
+msgid "<replaceable class=\"parameter\">subtype_operator_class</replaceable>"
+msgstr "<replaceable class=\"parameter\">classe_operateur_sous_type</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_type.sgml:627
+msgid "The name of a b-tree operator class for the subtype."
+msgstr "Le nom d'une classe d'opérateurs B-tree pour le sous-type."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_type.sgml:633
+msgid "<replaceable class=\"parameter\">canonical_function</replaceable>"
+msgstr "<replaceable class=\"parameter\">fonction_canonique</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_type.sgml:636
+msgid "The name of the canonicalization function for the range type."
+msgstr "Le nom de la fonction canonique pour le type intervalle."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_type.sgml:642
+msgid "<replaceable class=\"parameter\">subtype_diff_function</replaceable>"
+msgstr "<replaceable class=\"parameter\">fonction_diff_sous_type</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_type.sgml:645
+msgid "The name of a difference function for the subtype."
+msgstr "Le nom de la fonction de différence pour le sous-type."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_type.sgml:651
+msgid "<replaceable class=\"parameter\">multirange_type_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">multirange_type_name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_type.sgml:654
+msgid "The name of the corresponding multirange type."
+msgstr "Le nom du type multirange correspondant."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_type.sgml:660
+msgid "<replaceable class=\"parameter\">input_function</replaceable>"
+msgstr "<replaceable class=\"parameter\">fonction_entrée</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_type.sgml:663
+msgid ""
+"The name of a function that converts data from the type's external textual "
+"form to its internal form."
+msgstr ""
+"Le nom d'une fonction de conversion des données de la forme textuelle externe"
+" du type en forme interne."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_type.sgml:670
+msgid "<replaceable class=\"parameter\">output_function</replaceable>"
+msgstr "<replaceable class=\"parameter\">fonction_sortie</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_type.sgml:673
+msgid ""
+"The name of a function that converts data from the type's internal form to "
+"its external textual form."
+msgstr ""
+"Le nom d'une fonction de conversion des données de la forme interne du type "
+"en forme textuelle externe."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_type.sgml:680
+msgid "<replaceable class=\"parameter\">receive_function</replaceable>"
+msgstr "<replaceable class=\"parameter\">fonction_réception</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_type.sgml:683
+msgid ""
+"The name of a function that converts data from the type's external binary "
+"form to its internal form."
+msgstr ""
+"Le nom d'une fonction de conversion des données de la forme binaire externe "
+"du type en forme interne."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_type.sgml:690
+msgid "<replaceable class=\"parameter\">send_function</replaceable>"
+msgstr "<replaceable class=\"parameter\">fonction_envoi</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_type.sgml:693
+msgid ""
+"The name of a function that converts data from the type's internal form to "
+"its external binary form."
+msgstr ""
+"Le nom d'une fonction de conversion des données de la forme interne du type "
+"en forme binaire externe."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_type.sgml:700
+msgid "<replaceable class=\"parameter\">type_modifier_input_function</replaceable>"
+msgstr ""
+"<replaceable class=\"parameter\">type_modifier_input_function</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_type.sgml:703
+msgid ""
+"The name of a function that converts an array of modifier(s) for the type "
+"into internal form."
+msgstr ""
+"Le nom d'une fonction qui convertit un tableau de modifieurs pour le type "
+"vers sa forme interne."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_type.sgml:710
+msgid ""
+"<replaceable class=\"parameter\">type_modifier_output_function</replaceable>"
+msgstr ""
+"<replaceable class=\"parameter\">type_modifier_output_function</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_type.sgml:713
+msgid ""
+"The name of a function that converts the internal form of the type's "
+"modifier(s) to external textual form."
+msgstr ""
+"Le nom d'une fonction qui convertit la forme interne des modifieurs du type "
+"vers leur forme textuelle externe."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_type.sgml:720
+msgid "<replaceable class=\"parameter\">analyze_function</replaceable>"
+msgstr "<replaceable class=\"parameter\">fonction_analyze</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_type.sgml:723
+msgid ""
+"The name of a function that performs statistical analysis for the data type."
+msgstr "Le nom d'une fonction d'analyses statistiques pour le type de données."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_type.sgml:730
+msgid "<replaceable class=\"parameter\">subscript_function</replaceable>"
+msgstr "<replaceable class=\"parameter\">fonction_indice</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_type.sgml:733
+msgid ""
+"The name of a function that defines what subscripting a value of the data "
+"type does."
+msgstr ""
+"Le nom d'une fonction qui définit ce qu'indicer une valeur de ce type de "
+"données signifie."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_type.sgml:740
+msgid "<replaceable class=\"parameter\">internallength</replaceable>"
+msgstr "<replaceable class=\"parameter\">longueur_interne</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_type.sgml:743
+msgid ""
+"A numeric constant that specifies the length in bytes of the new type's "
+"internal representation. The default assumption is that it is variable-"
+"length."
+msgstr ""
+"Une constante numérique qui précise la longueur en octets de la "
+"représentation interne du nouveau type. Supposée variable par défaut."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_type.sgml:751
+msgid "<replaceable class=\"parameter\">alignment</replaceable>"
+msgstr "<replaceable class=\"parameter\">alignement</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_type.sgml:754
+msgid ""
+"The storage alignment requirement of the data type. If specified, it must be "
+"<literal>char</literal>, <literal>int2</literal>, <literal>int4</literal>, or"
+" <literal>double</literal>; the default is <literal>int4</literal>."
+msgstr ""
+"La spécification d'alignement du stockage du type de données. Peut être "
+"<literal>char</literal>, <literal>int2</literal>, <literal>int4</literal> ou "
+"<literal>double</literal>&nbsp;; <literal>int4</literal> par défaut."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_type.sgml:763
+msgid "<replaceable class=\"parameter\">storage</replaceable>"
+msgstr "<replaceable class=\"parameter\">stockage</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_type.sgml:766
+msgid ""
+"The storage strategy for the data type. If specified, must be "
+"<literal>plain</literal>, <literal>external</literal>, "
+"<literal>extended</literal>, or <literal>main</literal>; the default is "
+"<literal>plain</literal>."
+msgstr ""
+"La stratégie de stockage du type de données. Peut être "
+"<literal>plain</literal>, <literal>external</literal>, "
+"<literal>extended</literal> ou <literal>main</literal>&nbsp;; "
+"<literal>plain</literal> par défaut."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_type.sgml:775
+msgid "<replaceable class=\"parameter\">like_type</replaceable>"
+msgstr "<replaceable class=\"parameter\">type_like</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_type.sgml:778
+msgid ""
+"The name of an existing data type that the new type will have the same "
+"representation as. The values of <replaceable "
+"class=\"parameter\">internallength</replaceable>, <replaceable "
+"class=\"parameter\">passedbyvalue</replaceable>, <replaceable "
+"class=\"parameter\">alignment</replaceable>, and <replaceable "
+"class=\"parameter\">storage</replaceable> are copied from that type, unless "
+"overridden by explicit specification elsewhere in this <command>CREATE "
+"TYPE</command> command."
+msgstr ""
+"Le nom d'un type de données existant dont le nouveau type partagera la "
+"représentation. Les valeurs de <replaceable "
+"class=\"parameter\">longueurinterne</replaceable>, <replaceable "
+"class=\"parameter\">passedbyvalue</replaceable>, <replaceable "
+"class=\"parameter\">alignement</replaceable> et <replaceable "
+"class=\"parameter\">stockage</replaceable> sont recopiées à partir de ce "
+"type, sauf si elles sont écrasées explicitement ailleurs dans la même "
+"commande <command>CREATE TYPE</command>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_type.sgml:791
+msgid "<replaceable class=\"parameter\">category</replaceable>"
+msgstr "<replaceable class=\"parameter\">catégorie</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_type.sgml:794
+msgid ""
+"The category code (a single ASCII character) for this type. The default is "
+"<literal>'U'</literal> for <quote>user-defined type</quote>. Other standard "
+"category codes can be found in <xref linkend=\"catalog-typcategory-table\"/>."
+" You may also choose other ASCII characters in order to create custom "
+"categories."
+msgstr ""
+"Le code de catégorie (un unique caractère ASCII) pour ce type. La valeur par "
+"défaut est <literal>U</literal> pour <quote>user-defined type</quote> (type "
+"défini par l'utilisateur). Les autres codes standard de catégorie peuvent "
+"être trouvés dans <xref linkend=\"catalog-typcategory-table\"/>. Vous pouvez "
+"aussi choisir d'autres caractères ASCII pour créer vos propres catégories "
+"personnalisées."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_type.sgml:804
+msgid "<replaceable class=\"parameter\">preferred</replaceable>"
+msgstr "<replaceable class=\"parameter\">préféré</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_type.sgml:807
+msgid ""
+"True if this type is a preferred type within its type category, else false. "
+"The default is false. Be very careful about creating a new preferred type "
+"within an existing type category, as this could cause surprising changes in "
+"behavior."
+msgstr ""
+"True si ce type est un type préféré dans sa catégorie de types, sinon false. "
+"La valeur par défaut est false. Faites très attention en créant un nouveau "
+"type préféré à l'intérieur d'une catégorie existante car cela pourrait créer "
+"des modifications surprenantes de comportement."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_type.sgml:816
+msgid "<replaceable class=\"parameter\">default</replaceable>"
+msgstr "<replaceable class=\"parameter\">défaut</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_type.sgml:819
+msgid ""
+"The default value for the data type. If this is omitted, the default is null."
+msgstr "La valeur par défaut du type de données. Omise, elle est NULL."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_type.sgml:826
+msgid "<replaceable class=\"parameter\">element</replaceable>"
+msgstr "<replaceable class=\"parameter\">élément</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_type.sgml:829
+msgid ""
+"The type being created is an array; this specifies the type of the array "
+"elements."
+msgstr "Type des éléments du type tableau créé."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_type.sgml:836
+msgid "<replaceable class=\"parameter\">delimiter</replaceable>"
+msgstr "<replaceable class=\"parameter\">délimiteur</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_type.sgml:839
+msgid ""
+"The delimiter character to be used between values in arrays made of this "
+"type."
+msgstr "Le caractère délimiteur des valeurs des tableaux de ce type."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_type.sgml:846
+msgid "<replaceable class=\"parameter\">collatable</replaceable>"
+msgstr "<replaceable class=\"parameter\">collatable</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_type.sgml:849
+msgid ""
+"True if this type's operations can use collation information. The default is "
+"false."
+msgstr ""
+"Vrai si les opérations de ce type peuvent utiliser les informations de "
+"collationnement. Par défaut, à faux."
+
+#. refentry/refsect1/title
+#: ref/create_type.sgml:858
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/create_type.sgml:861
+msgid ""
+"Because there are no restrictions on use of a data type once it's been "
+"created, creating a base type or range type is tantamount to granting public "
+"execute permission on the functions mentioned in the type definition. This is"
+" usually not an issue for the sorts of functions that are useful in a type "
+"definition. But you might want to think twice before designing a type in a "
+"way that would require <quote>secret</quote> information to be used while "
+"converting it to or from external form."
+msgstr ""
+"Comme il n'y a pas de restrictions à l'utilisation d'un type de données une "
+"fois qu'il a été créé, créer un type de base ou un type range est équivalent "
+"à donner les droits d'exécution sur les fonctions mentionnées dans la "
+"définition du type. Ce n'est pas un problème habituellement pour le genre de "
+"fonctions utiles dans la définition d'un type mais réfléchissez bien avant de"
+" concevoir un type d'une façon qui nécessiterait que des informations "
+"<quote>secrètes</quote> soient utilisées lors de sa convertion vers ou à "
+"partir d'une forme externe."
+
+#. refentry/refsect1/para
+#: ref/create_type.sgml:872
+msgid ""
+"Before <productname>PostgreSQL</productname> version 8.3, the name of a "
+"generated array type was always exactly the element type's name with one "
+"underscore character (<literal>_</literal>) prepended. (Type names were "
+"therefore restricted in length to one fewer character than other names.) "
+"While this is still usually the case, the array type name may vary from this "
+"in case of maximum-length names or collisions with user type names that begin"
+" with underscore. Writing code that depends on this convention is therefore "
+"deprecated. Instead, use "
+"<structname>pg_type</structname>.<structfield>typarray</structfield> to "
+"locate the array type associated with a given type."
+msgstr ""
+"Avant <productname>PostgreSQL</productname> version 8.3, le nom d'un type "
+"tableau généré était toujours exactement le nom du type élément avec un "
+"caractère tiret bas (<literal>_</literal>) en préfixe. (Les noms des types "
+"étaient du coup limités en longueur à un caractère de moins que les autres "
+"noms.) Bien que cela soit toujours le cas, le nom d'un type tableau peut "
+"varier entre ceci dans le cas des noms de taille maximum et les collisions "
+"avec des noms de type utilisateur qui commencent avec un tiret bas. Écrire du"
+" code qui dépend de cette convention est du coup obsolète. À la place, "
+"utilisez <structname>pg_type</structname>.<structfield>typarray</structfield>"
+" pour situer le type tableau associé avec un type donné."
+
+#. refentry/refsect1/para
+#: ref/create_type.sgml:885
+msgid ""
+"It may be advisable to avoid using type and table names that begin with "
+"underscore. While the server will change generated array type names to avoid "
+"collisions with user-given names, there is still risk of confusion, "
+"particularly with old client software that may assume that type names "
+"beginning with underscores always represent arrays."
+msgstr ""
+"Il est conseillé d'éviter d'utiliser des noms de table et de type qui "
+"commencent avec un tiret bas. Alors que le serveur changera les noms des "
+"types tableau générés pour éviter les collisions avec les noms donnés par un "
+"utilisateur, il reste toujours un risque de confusion, particulièrement avec "
+"les anciens logiciels clients qui pourraient supposer que les noms de type "
+"commençant avec un tiret bas représentent toujours des tableaux."
+
+#. refentry/refsect1/para
+#: ref/create_type.sgml:893
+msgid ""
+"Before <productname>PostgreSQL</productname> version 8.2, the shell-type "
+"creation syntax <literal>CREATE TYPE "
+"<replaceable>name</replaceable></literal> did not exist. The way to create a "
+"new base type was to create its input function first. In this approach, "
+"<productname>PostgreSQL</productname> will first see the name of the new data"
+" type as the return type of the input function. The shell type is implicitly "
+"created in this situation, and then it can be referenced in the definitions "
+"of the remaining I/O functions. This approach still works, but is deprecated "
+"and might be disallowed in some future release. Also, to avoid accidentally "
+"cluttering the catalogs with shell types as a result of simple typos in "
+"function definitions, a shell type will only be made this way when the input "
+"function is written in C."
+msgstr ""
+"Avant <productname>PostgreSQL</productname> version 8.2, la syntaxe de "
+"création d'un type shell <literal>CREATE TYPE "
+"<replaceable>nom</replaceable></literal> n'existait pas. La façon de créer un"
+" nouveau type de base était de créer en premier les fonctions paramètres. "
+"Dans cette optique, <productname>PostgreSQL</productname> verra tout d'abord "
+"le nom d'un nouveau type de données comme type de retour de la fonction en "
+"entrée. Le type shell est créé implicitement dans ce cas et il est ensuite "
+"référencé dans le reste des fonctions d'entrée/sortie. Cette approche "
+"fonctionne toujours mais est obsolète et pourrait être interdite dans une "
+"version future. De plus, pour éviter de faire grossir les catalogues de façon"
+" accidentelle avec des squelettes de type erronés, un squelette sera "
+"seulement créé quand la fonction en entrée est écrit en C."
+
+#. refentry/refsect1/para
+#: ref/create_type.sgml:909
+msgid ""
+"In <productname>PostgreSQL</productname> version 16 and later, it is "
+"desirable for base types' input functions to return <quote>soft</quote> "
+"errors using the new "
+"<function>errsave()</function>/<function>ereturn()</function> mechanism, "
+"rather than throwing <function>ereport()</function> exceptions as in previous"
+" versions. See <filename>src/backend/utils/fmgr/README</filename> for more "
+"information."
+msgstr ""
+"À partir de <productname>PostgreSQL</productname> 16, il est préférable que "
+"les fonctions en entrée des types de base renvoient des erreurs "
+"<quote>douces</quote> en utilisant le nouveau mécanisme "
+"<function>errsave()</function>/<function>ereturn()</function> plutôt qu'en "
+"renvoyant des exceptions <function>ereport()</function> comme dans les "
+"versions précédentes. Voir <filename>src/backend/utils/fmgr/README</filename>"
+" pour plus d'informations."
+
+#. refentry/refsect1/title
+#: ref/create_type.sgml:922
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/create_type.sgml:925
+msgid ""
+"This example creates a composite type and uses it in a function definition:"
+msgstr ""
+"Créer un type composite utilisé dans la définition d'une fonction&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_type.sgml:937
+msgid ""
+"This example creates an enumerated type and uses it in a table definition:"
+msgstr ""
+"Cet exemple crée un type énuméré et l'utilise dans la création d'une "
+"table&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_type.sgml:951
+msgid "This example creates a range type:"
+msgstr "Cet exemple crée un type intervalle&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_type.sgml:958
+msgid ""
+"This example creates the base data type <type>box</type> and then uses the "
+"type in a table definition:"
+msgstr ""
+"Créer le type de données basique <type>box</type> utilisé dans la définition "
+"d'une table&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_type.sgml:980
+msgid ""
+"If the internal structure of <type>box</type> were an array of four "
+"<type>float4</type> elements, we might instead use:"
+msgstr ""
+"Si la structure interne de <type>box</type> est un tableau de quatre éléments"
+" <type>float4</type>, on peut écrire&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_type.sgml:990
+msgid ""
+"which would allow a box value's component numbers to be accessed by "
+"subscripting. Otherwise the type behaves the same as before."
+msgstr ""
+"ce qui permet d'accéder aux nombres composant la valeur d'une boîte par les "
+"indices. Le comportement du type n'est pas modifié."
+
+#. refentry/refsect1/para
+#: ref/create_type.sgml:995
+msgid ""
+"This example creates a large object type and uses it in a table definition:"
+msgstr "Créer un objet large utilisé dans la définition d'une table&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_type.sgml:1010
+msgid ""
+"More examples, including suitable input and output functions, are in <xref "
+"linkend=\"xtypes\"/>."
+msgstr ""
+"D'autres exemples, intégrant des fonctions utiles d'entrée et de sortie, "
+"peuvent être consultés dans <xref linkend=\"xtypes\"/>."
+
+#. refentry/refsect1/title
+#: ref/create_type.sgml:1016
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/create_type.sgml:1019
+msgid ""
+"The first form of the <command>CREATE TYPE</command> command, which creates a"
+" composite type, conforms to the <acronym>SQL</acronym> standard. The other "
+"forms are <productname>PostgreSQL</productname> extensions. The "
+"<command>CREATE TYPE</command> statement in the <acronym>SQL</acronym> "
+"standard also defines other forms that are not implemented in "
+"<productname>PostgreSQL</productname>."
+msgstr ""
+"La première forme de la commande <command>CREATE TYPE</command>, qui crée un "
+"type composite, est conforme au standard <acronym>SQL</acronym>. Les autres "
+"formes sont des extensions de <productname>PostgreSQL</productname>. "
+"L'instruction <command>CREATE TYPE</command> du standard "
+"<acronym>SQL</acronym> définit aussi d'autres formes qui ne sont pas "
+"implémentées dans <productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/para
+#: ref/create_type.sgml:1028
+msgid ""
+"The ability to create a composite type with zero attributes is a "
+"<productname>PostgreSQL</productname>-specific deviation from the standard "
+"(analogous to the same case in <command>CREATE TABLE</command>)."
+msgstr ""
+"La possibilité de créer un type composite sans attributs est une différence "
+"spécifique de <productname>PostgreSQL</productname> que le standard ne "
+"propose pas (de façon analogue au <command>CREATE TABLE</command>)."
+
+#. refentry/refsect1/title
+#: ref/create_type.sgml:1035
+msgid "See Also"
+msgstr "Voir aussi"

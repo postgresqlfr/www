@@ -1,0 +1,810 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 8 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. sect1/sect2/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: pgstattuple.sgml:206
+msgid "B-tree version number"
+msgstr ""
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: pgstattuple.sgml:212
+msgid "Tree level of the root page"
+msgstr ""
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: pgstattuple.sgml:218
+msgid "Total index size in bytes"
+msgstr ""
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: pgstattuple.sgml:224
+msgid "Location of root page (zero if none)"
+msgstr ""
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: pgstattuple.sgml:230
+msgid "Number of <quote>internal</quote> (upper-level) pages"
+msgstr ""
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: pgstattuple.sgml:254
+msgid "Average density of leaf pages"
+msgstr ""
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: pgstattuple.sgml:260
+msgid "Leaf page fragmentation"
+msgstr ""
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgstattuple.sgml:269
+msgid ""
+"The reported <literal>index_size</literal> will normally correspond to one "
+"more page than is accounted for by <literal>internal_pages + leaf_pages + "
+"empty_pages + deleted_pages</literal>, because it also includes the index's "
+"metapage. <literal>avg_leaf_density</literal> is the fraction of the index "
+"size that is taken up by user data. Since indexes have a default fillfactor "
+"of 90, this should be around 90 for newly built indexes of non-negligible "
+"size, but usually deteriorates over time. "
+"<literal>leaf_fragmentation</literal> represents a measure of disorder. A "
+"higher <literal>leaf_fragmentation</literal> indicates that the physical "
+"order of the index leaf pages increasingly deviates from their logical order."
+" This can have a significant impact if a large part of the index is read from"
+" disk."
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 14 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. sect1/sect2/variablelist/varlistentry/term
+#: pgstattuple.sgml:35
+#, fuzzy
+#| msgid ""
+#| "<function>pgstattuple_approx(regclass) returns record</function>"
+msgid "<function>pgstattuple(regclass) returns record</function>"
+msgstr "<function>pgstattuple_approx(regclass) returns record</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pgstattuple.sgml:166
+#, fuzzy
+#| msgid "<function>pgstatginindex(regclass) returns record</function>"
+msgid "<function>pgstatindex(regclass) returns record</function>"
+msgstr "<function>pgstatginindex(regclass) returns record</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: pgstattuple.sgml:210
+#, fuzzy
+#| msgid "<structfield>tuple_len</structfield>"
+msgid "<structfield>tree_level</structfield>"
+msgstr "<structfield>tuple_len</structfield>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: pgstattuple.sgml:216
+#, fuzzy
+#| msgid "<structfield>live_items</structfield>"
+msgid "<structfield>index_size</structfield>"
+msgstr "<structfield>live_items</structfield>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: pgstattuple.sgml:222
+#, fuzzy
+#| msgid "<structfield>table_len</structfield>"
+msgid "<structfield>root_block_no</structfield>"
+msgstr "<structfield>table_len</structfield>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: pgstattuple.sgml:228
+#, fuzzy
+#| msgid "<structfield>bitmap_pages</structfield>"
+msgid "<structfield>internal_pages</structfield>"
+msgstr "<structfield>bitmap_pages</structfield>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: pgstattuple.sgml:234
+#, fuzzy
+#| msgid "<structfield>overflow_pages</structfield>"
+msgid "<structfield>leaf_pages</structfield>"
+msgstr "<structfield>overflow_pages</structfield>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: pgstattuple.sgml:236
+#, fuzzy
+#| msgid "Number of overflow pages"
+msgid "Number of leaf pages"
+msgstr "Nombre de pages overflow"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: pgstattuple.sgml:240
+#, fuzzy
+#| msgid "<structfield>bucket_pages</structfield>"
+msgid "<structfield>empty_pages</structfield>"
+msgstr "<structfield>bucket_pages</structfield>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: pgstattuple.sgml:242
+#, fuzzy
+#| msgid "Number of bucket pages"
+msgid "Number of empty pages"
+msgstr "Nombre de pages bucket"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: pgstattuple.sgml:246
+#, fuzzy
+#| msgid "<structfield>unused_pages</structfield>"
+msgid "<structfield>deleted_pages</structfield>"
+msgstr "<structfield>unused_pages</structfield>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: pgstattuple.sgml:248
+#, fuzzy
+#| msgid "Number of unused pages"
+msgid "Number of deleted pages"
+msgstr "Nombre de pages inutilisées"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: pgstattuple.sgml:252
+#, fuzzy
+#| msgid "<structfield>table_len</structfield>"
+msgid "<structfield>avg_leaf_density</structfield>"
+msgstr "<structfield>table_len</structfield>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: pgstattuple.sgml:258
+#, fuzzy
+#| msgid "<structfield>version</structfield>"
+msgid "<structfield>leaf_fragmentation</structfield>"
+msgstr "<structfield>version</structfield>"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 96 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: pgstattuple.sgml:4
+msgid "pgstattuple &mdash; obtain tuple-level statistics"
+msgstr "pgstattuple &mdash; obtenir des statistiques au niveau ligne"
+
+#. sect1/indexterm/primary
+#: pgstattuple.sgml:7 pgstattuple.sgml:33
+msgid "pgstattuple"
+msgstr "pgstattuple"
+
+#. sect1/para
+#: pgstattuple.sgml:11
+msgid ""
+"The <filename>pgstattuple</filename> module provides various functions to "
+"obtain tuple-level statistics."
+msgstr ""
+"Le module <filename>pgstattuple</filename> fournit plusieurs fonctions pour "
+"obtenir des statistiques au niveau ligne."
+
+#. sect1/para
+#: pgstattuple.sgml:16
+msgid ""
+"Because these functions return detailed page-level information, access is "
+"restricted by default. By default, only the role "
+"<literal>pg_stat_scan_tables</literal> has <literal>EXECUTE</literal> "
+"privilege. Superusers of course bypass this restriction. After the extension "
+"has been installed, users may issue <command>GRANT</command> commands to "
+"change the privileges on the functions to allow others to execute them. "
+"However, it might be preferable to add those users to the "
+"<literal>pg_stat_scan_tables</literal> role instead."
+msgstr ""
+"Comme ces fonctions renvoient des informations détaillées au niveau page, "
+"l'accès est restreint par défaut. Par défaut, seul le rôle "
+"<literal>pg_stat_scan_tables</literal> a le droit <literal>EXECUTE</literal>."
+" Bien sûr, les superutilisateurs contournent cette restriction. Après "
+"l'installation de l'extension, les utilisateurs peuvent exécuter des "
+"commandes <command>GRANT</command> pour modifier les droits sur les "
+"fonctions, pour permettre à d'autres rôles de les exécuter. Néanmoins, il "
+"serait préférable d'ajouter ces utilisateurs au rôle "
+"<literal>pg_stat_scan_tables</literal>."
+
+#. sect1/sect2/title
+#: pgstattuple.sgml:27
+msgid "Functions"
+msgstr "Fonctions"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgstattuple.sgml:40
+msgid ""
+"<function>pgstattuple</function> returns a relation's physical length, "
+"percentage of <quote>dead</quote> tuples, and other info. This may help users"
+" to determine whether vacuum is necessary or not. The argument is the target "
+"relation's name (optionally schema-qualified) or OID. For example:"
+msgstr ""
+"<function>pgstattuple</function> renvoie la longueur physique d'une relation,"
+" le pourcentage des lignes <quote>mortes</quote>, et d'autres informations. "
+"Ceci peut aider les utilisateurs à déterminer si une opération de VACUUM est "
+"nécessaire. L'argument est le nom de la relation cible (qui peut être "
+"qualifié par le nom du schéma) ou l'OID. Par exemple&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgstattuple.sgml:58
+msgid ""
+"The output columns are described in <xref linkend=\"pgstattuple-columns\"/>."
+msgstr ""
+"Les colonnes en sortie sont décrites dans <xref linkend=\"pgstattuple-"
+"columns\"/>."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/title
+#: pgstattuple.sgml:62
+msgid "<function>pgstattuple</function> Output Columns"
+msgstr "Colonnes de <function>pgstattuple</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/thead/row/entry
+#: pgstattuple.sgml:66 pgstattuple.sgml:196 pgstattuple.sgml:335
+#: pgstattuple.sgml:400 pgstattuple.sgml:555
+msgid "Column"
+msgstr "Colonne"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/thead/row/entry
+#: pgstattuple.sgml:67 pgstattuple.sgml:197 pgstattuple.sgml:336
+#: pgstattuple.sgml:401 pgstattuple.sgml:556
+msgid "Type"
+msgstr "Type"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/thead/row/entry
+#: pgstattuple.sgml:68 pgstattuple.sgml:198 pgstattuple.sgml:337
+#: pgstattuple.sgml:402 pgstattuple.sgml:557
+msgid "Description"
+msgstr "Description"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: pgstattuple.sgml:74 pgstattuple.sgml:563
+msgid "<structfield>table_len</structfield>"
+msgstr "<structfield>table_len</structfield>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: pgstattuple.sgml:75 pgstattuple.sgml:80 pgstattuple.sgml:85
+#: pgstattuple.sgml:95 pgstattuple.sgml:100 pgstattuple.sgml:110
+#: pgstattuple.sgml:217 pgstattuple.sgml:223 pgstattuple.sgml:229
+#: pgstattuple.sgml:235 pgstattuple.sgml:241 pgstattuple.sgml:247
+#: pgstattuple.sgml:356 pgstattuple.sgml:415 pgstattuple.sgml:421
+#: pgstattuple.sgml:427 pgstattuple.sgml:433 pgstattuple.sgml:439
+#: pgstattuple.sgml:445 pgstattuple.sgml:564 pgstattuple.sgml:574
+#: pgstattuple.sgml:580 pgstattuple.sgml:590 pgstattuple.sgml:595
+#: pgstattuple.sgml:605
+msgid "<type>bigint</type>"
+msgstr "<type>bigint</type>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: pgstattuple.sgml:76
+msgid "Physical relation length in bytes"
+msgstr "Longueur physique de la relation en octets"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: pgstattuple.sgml:79
+msgid "<structfield>tuple_count</structfield>"
+msgstr "<structfield>tuple_count</structfield>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: pgstattuple.sgml:81 pgstattuple.sgml:440
+msgid "Number of live tuples"
+msgstr "Nombre de lignes vivantes"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: pgstattuple.sgml:84
+msgid "<structfield>tuple_len</structfield>"
+msgstr "<structfield>tuple_len</structfield>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: pgstattuple.sgml:86
+msgid "Total length of live tuples in bytes"
+msgstr "Longueur totale des lignes vivantes en octets"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: pgstattuple.sgml:89
+msgid "<structfield>tuple_percent</structfield>"
+msgstr "<structfield>tuple_percent</structfield>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: pgstattuple.sgml:90 pgstattuple.sgml:105 pgstattuple.sgml:115
+#: pgstattuple.sgml:253 pgstattuple.sgml:259 pgstattuple.sgml:569
+#: pgstattuple.sgml:585 pgstattuple.sgml:600 pgstattuple.sgml:610
+msgid "<type>float8</type>"
+msgstr "<type>float8</type>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: pgstattuple.sgml:91 pgstattuple.sgml:586
+msgid "Percentage of live tuples"
+msgstr "Pourcentage des lignes vivantes"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: pgstattuple.sgml:94 pgstattuple.sgml:589
+msgid "<structfield>dead_tuple_count</structfield>"
+msgstr "<structfield>dead_tuple_count</structfield>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: pgstattuple.sgml:96 pgstattuple.sgml:446
+msgid "Number of dead tuples"
+msgstr "Nombre de lignes mortes"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: pgstattuple.sgml:99 pgstattuple.sgml:594
+msgid "<structfield>dead_tuple_len</structfield>"
+msgstr "<structfield>dead_tuple_len</structfield>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: pgstattuple.sgml:101
+msgid "Total length of dead tuples in bytes"
+msgstr "Longueur totale des lignes mortes en octets"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: pgstattuple.sgml:104 pgstattuple.sgml:599
+msgid "<structfield>dead_tuple_percent</structfield>"
+msgstr "<structfield>dead_tuple_percent</structfield>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: pgstattuple.sgml:106 pgstattuple.sgml:601
+msgid "Percentage of dead tuples"
+msgstr "Pourcentage des lignes mortes"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: pgstattuple.sgml:109
+msgid "<structfield>free_space</structfield>"
+msgstr "<structfield>free_space</structfield>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: pgstattuple.sgml:111
+msgid "Total free space in bytes"
+msgstr "Espace libre total en octets"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: pgstattuple.sgml:114 pgstattuple.sgml:450
+msgid "<structfield>free_percent</structfield>"
+msgstr "<structfield>free_percent</structfield>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: pgstattuple.sgml:116 pgstattuple.sgml:452 pgstattuple.sgml:611
+msgid "Percentage of free space"
+msgstr "Pourcentage de l'espace libre"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/note/para
+#: pgstattuple.sgml:125
+msgid ""
+"The <literal>table_len</literal> will always be greater than the sum of the "
+"<literal>tuple_len</literal>, <literal>dead_tuple_len</literal> and "
+"<literal>free_space</literal>. The difference is accounted for by fixed page "
+"overhead, the per-page table of pointers to tuples, and padding to ensure "
+"that tuples are correctly aligned."
+msgstr ""
+"La valeur de la colonne <literal>table_len</literal> sera toujours supérieure"
+" à la somme des colonnes <literal>tuple_len</literal>, "
+"<literal>dead_tuple_len</literal> et <literal>free_space</literal>. La "
+"différence correspond aux données systèmes comme la table de pointeurs vers "
+"les lignes (une table par bloc) et aux octets d'alignements permettant de "
+"s'assurer que les lignes sont correctement alignées."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgstattuple.sgml:134
+msgid ""
+"<function>pgstattuple</function> acquires only a read lock on the relation. "
+"So the results do not reflect an instantaneous snapshot; concurrent updates "
+"will affect them."
+msgstr ""
+"<function>pgstattuple</function> acquiert seulement un verrou en lecture sur "
+"la relation. Les résultats ne reflètent donc pas une image instantanée, des "
+"mises à jour en parallèle pouvant en effet les affecter."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgstattuple.sgml:140
+msgid ""
+"<function>pgstattuple</function> judges a tuple is <quote>dead</quote> if "
+"<function>HeapTupleSatisfiesDirty</function> returns false."
+msgstr ""
+"<function>pgstattuple</function> juge qu'une ligne est <quote>morte</quote> "
+"si <function>HeapTupleSatisfiesDirty</function> renvoie false."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pgstattuple.sgml:148
+msgid "<function>pgstattuple(text) returns record</function>"
+msgstr "<function>pgstattuple(text) returns record</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgstattuple.sgml:153
+msgid ""
+"This is the same as <function>pgstattuple(regclass)</function>, except that "
+"the target relation is specified as TEXT. This function is kept because of "
+"backward-compatibility so far, and will be deprecated in some future release."
+msgstr ""
+"Identique à <function>pgstattuple(regclass)</function>, sauf que la relation "
+"cible est désignée en tant que TEXT. Cette fonction est conservée pour raison"
+" de compatibilité ascendante, et sera dépréciée dans une prochaine version."
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pgstattuple.sgml:164
+msgid "pgstatindex"
+msgstr "pgstatindex"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgstattuple.sgml:171
+msgid ""
+"<function>pgstatindex</function> returns a record showing information about a"
+" B-tree index. For example:"
+msgstr ""
+"<function>pgstatindex</function> renvoie un enregistrement affichant des "
+"informations sur un index B-Tree. Par exemple&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgstattuple.sgml:190 pgstattuple.sgml:329 pgstattuple.sgml:394
+msgid "The output columns are:"
+msgstr "En voici les colonnes&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: pgstattuple.sgml:204 pgstattuple.sgml:343 pgstattuple.sgml:408
+msgid "<structfield>version</structfield>"
+msgstr "<structfield>version</structfield>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: pgstattuple.sgml:205 pgstattuple.sgml:211 pgstattuple.sgml:344
+#: pgstattuple.sgml:350 pgstattuple.sgml:409
+msgid "<type>integer</type>"
+msgstr "<type>integer</type>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgstattuple.sgml:285
+msgid ""
+"As with <function>pgstattuple</function>, the results are accumulated page-"
+"by-page, and should not be expected to represent an instantaneous snapshot of"
+" the whole index."
+msgstr ""
+"Comme pour <function>pgstattuple</function>, les résultats sont accumulés "
+"page par page, et ne représentent pas forcément une image instantanée de "
+"l'index complet."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pgstattuple.sgml:294
+msgid "<function>pgstatindex(text) returns record</function>"
+msgstr "<function>pgstatindex(text) returns record</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgstattuple.sgml:299
+msgid ""
+"This is the same as <function>pgstatindex(regclass)</function>, except that "
+"the target index is specified as TEXT. This function is kept because of "
+"backward-compatibility so far, and will be deprecated in some future release."
+msgstr ""
+"Identique à <function>pgstatindex(regclass)</function>, sauf que l'index "
+"cible est spécifié en tant que TEXT. Cette fonction est conservée pour raison"
+" de compatibilité ascendante, et sera dépréciée dans une prochaine version."
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pgstattuple.sgml:310
+msgid "pgstatginindex"
+msgstr "pgstatginindex"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pgstattuple.sgml:312
+msgid "<function>pgstatginindex(regclass) returns record</function>"
+msgstr "<function>pgstatginindex(regclass) returns record</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgstattuple.sgml:317
+msgid ""
+"<function>pgstatginindex</function> returns a record showing information "
+"about a GIN index. For example:"
+msgstr ""
+"<function>pgstatginindex</function> renvoie un enregistrement montrant les "
+"informations sur un index GIN. Par exemple&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: pgstattuple.sgml:345
+msgid "GIN version number"
+msgstr "Numéro de version GIN"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: pgstattuple.sgml:349
+msgid "<structfield>pending_pages</structfield>"
+msgstr "<structfield>pending_pages</structfield>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: pgstattuple.sgml:351
+msgid "Number of pages in the pending list"
+msgstr "Nombre de pages dans la liste en attente"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: pgstattuple.sgml:355
+msgid "<structfield>pending_tuples</structfield>"
+msgstr "<structfield>pending_tuples</structfield>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: pgstattuple.sgml:357
+msgid "Number of tuples in the pending list"
+msgstr "Nombre de lignes dans la liste en attente"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pgstattuple.sgml:370
+msgid "pgstathashindex"
+msgstr "pgstathashindex"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pgstattuple.sgml:372
+msgid "<function>pgstathashindex(regclass) returns record</function>"
+msgstr "<function>pgstathashindex(regclass) returns record</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgstattuple.sgml:377
+msgid ""
+"<function>pgstathashindex</function> returns a record showing information "
+"about a HASH index. For example:"
+msgstr ""
+"<function>pgstathashindex</function> retourne un enregistrement montrant des "
+"informations à propos d'un index HASH. Par exemple&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: pgstattuple.sgml:410
+msgid "HASH version number"
+msgstr "Numéro de version de HASH"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: pgstattuple.sgml:414
+msgid "<structfield>bucket_pages</structfield>"
+msgstr "<structfield>bucket_pages</structfield>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: pgstattuple.sgml:416
+msgid "Number of bucket pages"
+msgstr "Nombre de pages bucket"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: pgstattuple.sgml:420
+msgid "<structfield>overflow_pages</structfield>"
+msgstr "<structfield>overflow_pages</structfield>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: pgstattuple.sgml:422
+msgid "Number of overflow pages"
+msgstr "Nombre de pages overflow"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: pgstattuple.sgml:426
+msgid "<structfield>bitmap_pages</structfield>"
+msgstr "<structfield>bitmap_pages</structfield>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: pgstattuple.sgml:428
+msgid "Number of bitmap pages"
+msgstr "Nombre de pages bitmap"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: pgstattuple.sgml:432
+msgid "<structfield>unused_pages</structfield>"
+msgstr "<structfield>unused_pages</structfield>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: pgstattuple.sgml:434
+msgid "Number of unused pages"
+msgstr "Nombre de pages inutilisées"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: pgstattuple.sgml:438
+msgid "<structfield>live_items</structfield>"
+msgstr "<structfield>live_items</structfield>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: pgstattuple.sgml:444
+msgid "<structfield>dead_tuples</structfield>"
+msgstr "<structfield>dead_tuples</structfield>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: pgstattuple.sgml:451
+msgid "<type>float</type>"
+msgstr "<type>float</type>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pgstattuple.sgml:465
+msgid "pg_relpages"
+msgstr "pg_relpages"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pgstattuple.sgml:467
+msgid "<function>pg_relpages(regclass) returns bigint</function>"
+msgstr "<function>pg_relpages(regclass) returns bigint</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgstattuple.sgml:472
+msgid ""
+"<function>pg_relpages</function> returns the number of pages in the relation."
+msgstr ""
+"<function>pg_relpages</function> renvoie le nombre de pages dans la relation."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pgstattuple.sgml:480
+msgid "<function>pg_relpages(text) returns bigint</function>"
+msgstr "<function>pg_relpages(text) returns bigint</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgstattuple.sgml:485
+msgid ""
+"This is the same as <function>pg_relpages(regclass)</function>, except that "
+"the target relation is specified as TEXT. This function is kept because of "
+"backward-compatibility so far, and will be deprecated in some future release."
+msgstr ""
+"Identique à <function>pg_relpages(regclass)</function>, sauf que la relation "
+"cible est spécifiée en tant que TEXT. Cette fonction est conservée pour "
+"raison de compatibilité ascendante, et sera dépréciée dans une prochaine "
+"version."
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pgstattuple.sgml:496
+msgid "pgstattuple_approx"
+msgstr "pgstattuple_approx"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pgstattuple.sgml:498
+msgid "<function>pgstattuple_approx(regclass) returns record</function>"
+msgstr "<function>pgstattuple_approx(regclass) returns record</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgstattuple.sgml:503
+msgid ""
+"<function>pgstattuple_approx</function> is a faster alternative to "
+"<function>pgstattuple</function> that returns approximate results. The "
+"argument is the target relation's name or OID. For example:"
+msgstr ""
+"<function>pgstattuple_approx</function> est une alternative plus rapide à "
+"<function>pgstattuple</function> qui retourne des estimations. L'argument est"
+" le nom ou l'OID de la relation visée. Par exemple&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgstattuple.sgml:521
+msgid ""
+"The output columns are described in <xref linkend=\"pgstatapprox-columns\"/>."
+msgstr ""
+"Les colonnes en sortie sont décrites dans <xref linkend=\"pgstatapprox-"
+"columns\"/>."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgstattuple.sgml:525
+msgid ""
+"Whereas <function>pgstattuple</function> always performs a full-table scan "
+"and returns an exact count of live and dead tuples (and their sizes) and free"
+" space, <function>pgstattuple_approx</function> tries to avoid the full-table"
+" scan and returns exact dead tuple statistics along with an approximation of "
+"the number and size of live tuples and free space."
+msgstr ""
+"Alors que <function>pgstattuple</function> effectue toujours un parcours "
+"séquentiel complet de la table et renvoie un décompte exact des lignes "
+"vivantes et supprimées (et de leur taille) ainsi que de l'espace libre, "
+"<function>pgstattuple_approx</function> essaie d'éviter un parcours "
+"séquentiel complet et retourne un décompte exact des lignes supprimées avec "
+"une approximation du nombre de lignes et de la taille des lignes vivantes et "
+"de l'espace libre."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgstattuple.sgml:534
+msgid ""
+"It does this by skipping pages that have only visible tuples according to the"
+" visibility map (if a page has the corresponding VM bit set, then it is "
+"assumed to contain no dead tuples). For such pages, it derives the free space"
+" value from the free space map, and assumes that the rest of the space on the"
+" page is taken up by live tuples."
+msgstr ""
+"Il réalise ceci en sautant les pages qui n'ont que des lignes visibles selon "
+"la carte de visibilité (si une page a son bit positionné dans la carte de "
+"visibilité, elle est considérée comme ne possédant pas de lignes supprimées)."
+" Pour ces pages, il déduit l'espace libre correspondant à partir de la carte "
+"des espaces libres, et suppose que le reste de la page est occupé par des "
+"lignes vivantes."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgstattuple.sgml:543
+msgid ""
+"For pages that cannot be skipped, it scans each tuple, recording its presence"
+" and size in the appropriate counters, and adding up the free space on the "
+"page. At the end, it estimates the total number of live tuples based on the "
+"number of pages and tuples scanned (in the same way that VACUUM estimates "
+"pg_class.reltuples)."
+msgstr ""
+"Pour les pages qui ne sont pas sautées, il balaie chaque ligne, en "
+"enregistrant son existence et sa taille dans les compteurs correspondants, et"
+" ajoute l'espace libre de la page. À la fin, il estime le nombre de lignes "
+"vivantes en se basant sur le nombre de pages et de lignes visitées (de la "
+"même manière que VACUUM estime pg_class.reltuples)."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/title
+#: pgstattuple.sgml:551
+msgid "<function>pgstattuple_approx</function> Output Columns"
+msgstr "Colonnes de <function>pgstattuple_approx</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: pgstattuple.sgml:565
+msgid "Physical relation length in bytes (exact)"
+msgstr "Longueur physique de la relation en octets (exact)"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: pgstattuple.sgml:568
+msgid "<structfield>scanned_percent</structfield>"
+msgstr "<structfield>scanned_percent</structfield>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: pgstattuple.sgml:570
+msgid "Percentage of table scanned"
+msgstr "Pourcentage parcouru de la table"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: pgstattuple.sgml:573
+msgid "<structfield>approx_tuple_count</structfield>"
+msgstr "<structfield>approx_tuple_count</structfield>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: pgstattuple.sgml:575
+msgid ""
+"Number of live tuples (estimated), or zero if there is not enough information"
+" to estimate it"
+msgstr "Nombre de lignes vivantes (estimé)"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: pgstattuple.sgml:579
+msgid "<structfield>approx_tuple_len</structfield>"
+msgstr "<structfield>approx_tuple_len</structfield>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: pgstattuple.sgml:581
+msgid "Total length of live tuples in bytes (estimated)"
+msgstr "Longueur totale des lignes vivantes en octets (estimé)"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: pgstattuple.sgml:584
+msgid "<structfield>approx_tuple_percent</structfield>"
+msgstr "<structfield>approx_tuple_percent</structfield>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: pgstattuple.sgml:591
+msgid "Number of dead tuples (exact)"
+msgstr "Nombre de lignes mortes (exact)"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: pgstattuple.sgml:596
+msgid "Total length of dead tuples in bytes (exact)"
+msgstr "Longueur totale des lignes mortes en octets (exact)"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: pgstattuple.sgml:604
+msgid "<structfield>approx_free_space</structfield>"
+msgstr "<structfield>approx_free_space</structfield>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: pgstattuple.sgml:606
+msgid "Total free space in bytes (estimated)"
+msgstr "Espace libre total en octets (estimé)"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: pgstattuple.sgml:609
+msgid "<structfield>approx_free_percent</structfield>"
+msgstr "<structfield>approx_free_percent</structfield>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgstattuple.sgml:619
+msgid ""
+"In the above output, the free space figures may not match the "
+"<function>pgstattuple</function> output exactly, because the free space map "
+"gives us an exact figure, but is not guaranteed to be accurate to the byte."
+msgstr ""
+"Dans la sortie ci-dessus, l'espace libre indiqué peut ne pas correspondre "
+"exactement à la sortie de <function>pgstattuple</function> car la carte des "
+"espaces libres donne un chiffre exact mais pas à l'octet près."
+
+#. sect1/sect2/title
+#: pgstattuple.sgml:632
+msgid "Authors"
+msgstr "Auteurs"
+
+#. sect1/sect2/para
+#: pgstattuple.sgml:635
+msgid "Tatsuo Ishii, Satoshi Nagayasu and Abhijit Menon-Sen"
+msgstr "Tatsuo Ishii, Satoshi Nagayasu et Abhijit Menon-Sen"

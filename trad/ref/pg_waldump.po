@@ -1,0 +1,709 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 2 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_waldump.sgml:152
+msgid ""
+"If a tar archive is provided and its WAL segment files are not in sequential "
+"order, those files will be written to a temporary directory named starting "
+"with <filename>waldump_tmp</filename>. This directory will be created inside "
+"the directory specified by the <envar>TMPDIR</envar> environment variable if "
+"it is set; otherwise, it will be created within the same directory as the tar"
+" archive."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_waldump.sgml:399
+msgid ""
+"Directory in which to create temporary files when reading WAL from a tar "
+"archive with out-of-order segment files. If not set, the temporary directory "
+"is created within the same directory as the tar archive."
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 1 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_waldump.sgml:144
+#, fuzzy
+#| msgid ""
+#| "Specifies a directory to search for WAL segment files or a directory with a "
+#| "<literal>pg_wal</literal> subdirectory that contains such files. The default "
+#| "is to search in the current directory, the <literal>pg_wal</literal> "
+#| "subdirectory of the current directory, and the <literal>pg_wal</literal> "
+#| "subdirectory of <envar>PGDATA</envar>."
+msgid ""
+"Specifies a tar archive or a directory to search for WAL segment files or a "
+"directory with a <literal>pg_wal</literal> subdirectory that contains such "
+"files. The default is to search in the current directory, the "
+"<literal>pg_wal</literal> subdirectory of the current directory, and the "
+"<literal>pg_wal</literal> subdirectory of <envar>PGDATA</envar>."
+msgstr ""
+"Indique un répertoire où rechercher les segments de journaux de transactions "
+"ou un répertoire contenant un sous-répertoire <literal>pg_wal</literal> qui "
+"contient ces fichiers. Par défaut, l'outil recherche dans le répertoire "
+"courant, dans le sous-répertoire <literal>pg_wal</literal> du répertoire "
+"courant et dans le sous-répertoire <literal>pg_wal</literal> du répertoire "
+"ciblé par <envar>PGDATA</envar>."
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 94 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/pg_waldump.sgml:8
+msgid "pg_waldump"
+msgstr "pg_waldump"
+
+#. refentry/refmeta/refentrytitle
+#: ref/pg_waldump.sgml:12
+msgid "<application>pg_waldump</application>"
+msgstr "<application>pg_waldump</application>"
+
+#. refentry/refmeta
+#: ref/pg_waldump.sgml:13
+msgid "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+msgstr "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/pg_waldump.sgml:18
+msgid "<refname>pg_waldump</refname>"
+msgstr "<refname>pg_waldump</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/pg_waldump.sgml:19
+msgid ""
+"display a human-readable rendering of the write-ahead log of a "
+"<productname>PostgreSQL</productname> database cluster"
+msgstr ""
+"affiche une version lisible du contenu des fichiers WAL (journaux de "
+"transactions) d'une instance <productname>PostgreSQL</productname>"
+
+#. refentry/refsect1/title
+#: ref/pg_waldump.sgml:31 ref/pg_waldump.sgml:303
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/pg_waldump.sgml:33
+msgid ""
+"<command>pg_waldump</command> displays the write-ahead log (WAL) and is "
+"mainly useful for debugging or educational purposes."
+msgstr ""
+"<command>pg_waldump</command> affiche une version lisible des journaux de "
+"transactions (appelés aussi fichiers WAL), ce qui peut être très utile pour "
+"le debugging ou l'apprentissage."
+
+#. refentry/refsect1/para
+#: ref/pg_waldump.sgml:38
+msgid ""
+"This utility can only be run by the user who installed the server, because it"
+" requires read-only access to the data directory."
+msgstr ""
+"Cet utilitaire peut seulement être lancé par l'utilisateur qui a installé "
+"l'instance car il nécessite un accès en lecture seule sur le répertoire "
+"principal des données."
+
+#. refentry/refsect1/title
+#: ref/pg_waldump.sgml:44
+msgid "Options"
+msgstr "Options"
+
+#. refentry/refsect1/para
+#: ref/pg_waldump.sgml:47
+msgid ""
+"The following command-line options control the location and format of the "
+"output:"
+msgstr ""
+"Les options de ligne de commande suivantes contrôlent l'emplacement et le "
+"format du résultat."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_waldump.sgml:53
+msgid "<replaceable class=\"parameter\">startseg</replaceable>"
+msgstr "<replaceable class=\"parameter\">startseg</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_waldump.sgml:56
+msgid ""
+"Start reading at the specified WAL segment file. This implicitly determines "
+"the path in which files will be searched for, and the timeline to use."
+msgstr ""
+"On commence à lire au niveau du segment de journal spécifié. Implicitement, "
+"cela détermine le chemin dans lequel les fichiers vont être cherchés et la "
+"timeline à utiliser."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_waldump.sgml:63
+msgid "<replaceable class=\"parameter\">endseg</replaceable>"
+msgstr "<replaceable class=\"parameter\">endseg</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_waldump.sgml:66
+msgid "Stop after reading the specified WAL segment file."
+msgstr "On arrête de lire au niveau du segment de journal spécifié."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_waldump.sgml:72
+msgid "<option>-b</option>"
+msgstr "<option>-b</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_waldump.sgml:73
+msgid "<option>--bkp-details</option>"
+msgstr "<option>--bkp-details</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_waldump.sgml:76
+msgid "Output detailed information about backup blocks."
+msgstr ""
+"Permet de renvoyer des informations détaillées sur les blocs de sauvegarde."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_waldump.sgml:82
+msgid "<option>-B <replaceable>block</replaceable></option>"
+msgstr "<option>-B <replaceable>block</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_waldump.sgml:83
+msgid "<option>--block=<replaceable>block</replaceable></option>"
+msgstr "<option>--block=<replaceable>block</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_waldump.sgml:86
+msgid ""
+"Only display records that modify the given block. The relation must also be "
+"provided with <option>--relation</option> or <option>-R</option>."
+msgstr ""
+"Affiche seulement les enregistrements qui modifient le bloc indiqué. La "
+"relation doit aussi être indiquée avec les arguments "
+"<option>--relation</option> ou <option>-R</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_waldump.sgml:94
+msgid "<option>-e <replaceable>end</replaceable></option>"
+msgstr "<option>-e <replaceable>end</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_waldump.sgml:95
+msgid "<option>--end=<replaceable>end</replaceable></option>"
+msgstr "<option>--end=<replaceable>end</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_waldump.sgml:98
+msgid ""
+"Stop reading at the specified WAL location, instead of reading to the end of "
+"the log stream."
+msgstr ""
+"Arrête la lecture à une position dans le journal spécifié, au lieu de lire "
+"jusqu'à la fin du flux."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_waldump.sgml:105
+msgid "<option>-f</option>"
+msgstr "<option>-f</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_waldump.sgml:106
+msgid "<option>--follow</option>"
+msgstr "<option>--follow</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_waldump.sgml:109
+msgid ""
+"After reaching the end of valid WAL, keep polling once per second for new WAL"
+" to appear."
+msgstr ""
+"Après avoir atteint la fin d'un fichier WAL valide, la commande vérifie "
+"toutes les secondes si un nouveau fichier WAL est apparu."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_waldump.sgml:116
+msgid "<option>-F <replaceable>fork</replaceable></option>"
+msgstr "<option>-F <replaceable>fork</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_waldump.sgml:117
+msgid "<option>--fork=<replaceable>fork</replaceable></option>"
+msgstr "<option>--fork=<replaceable>fork</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_waldump.sgml:120
+msgid ""
+"Only display records that modify blocks in the given fork. The valid values "
+"are <literal>main</literal> for the main fork, <literal>fsm</literal> for the"
+" free space map, <literal>vm</literal> for the visibility map, and "
+"<literal>init</literal> for the init fork."
+msgstr ""
+"Affiche seulement les enregistrements qui modifient des blocs dans le "
+"<foreignphrase>fork</foreignphrase> donné. Les valeurs valides sont "
+"<literal>main</literal> pour la partie principale, <literal>fsm</literal> "
+"pour la carte des espaces libres, <literal>vm</literal> pour la carte de "
+"visibilité, et <literal>init</literal> pour la partie init."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_waldump.sgml:130
+msgid "<option>-n <replaceable>limit</replaceable></option>"
+msgstr "<option>-n <replaceable>limite</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_waldump.sgml:131
+msgid "<option>--limit=<replaceable>limit</replaceable></option>"
+msgstr "<option>--limit=<replaceable>limite</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_waldump.sgml:134
+msgid "Display the specified number of records, then stop."
+msgstr "Affiche seulement le nombre spécifié d'enregistrements, puis s'arrête."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_waldump.sgml:140
+msgid "<option>-p <replaceable>path</replaceable></option>"
+msgstr "<option>-p <replaceable>chemin</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_waldump.sgml:141
+msgid "<option>--path=<replaceable>path</replaceable></option>"
+msgstr "<option>--path=<replaceable>chemin</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_waldump.sgml:163
+msgid "<option>-q</option>"
+msgstr "<option>-q</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_waldump.sgml:164
+msgid "<option>--quiet</option>"
+msgstr "<option>--quiet</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_waldump.sgml:167
+msgid ""
+"Do not print any output, except for errors. This option can be useful when "
+"you want to know whether a range of WAL records can be successfully parsed "
+"but don't care about the record contents."
+msgstr ""
+"N'affiche aucun message, sauf en cas d'erreurs. Cette option peut être utile "
+"quand vous voulez connaître l'intervalle d'enregistrements pouvant être "
+"analysés mais que vous n'ayez pas besoin du contenu des enregistrements."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_waldump.sgml:175
+msgid "<option>-r <replaceable>rmgr</replaceable></option>"
+msgstr "<option>-r <replaceable>rmgr</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_waldump.sgml:176
+msgid "<option>--rmgr=<replaceable>rmgr</replaceable></option>"
+msgstr "<option>--rmgr=<replaceable>rmgr</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_waldump.sgml:179
+msgid ""
+"Only display records generated by the specified resource manager. You can "
+"specify the option multiple times to select multiple resource managers. If "
+"<literal>list</literal> is passed as name, print a list of valid resource "
+"manager names, and exit."
+msgstr ""
+"N'affiche que les enregistrements générés par le gestionnaire de ressources "
+"spécifié. Vous pouvez indiquer l'option plusieurs fois pour sélectionner "
+"plusieurs gestionnaires de ressources. Si <literal>list</literal> est "
+"positionné comme un nom, alors cela affiche la liste des gestionnaires "
+"valides, puis quitte."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_waldump.sgml:185
+msgid ""
+"Extensions may define custom resource managers, but "
+"<application>pg_waldump</application> does not load the extension module and "
+"therefore does not recognize custom resource managers by name. Instead, you "
+"can specify the custom resource managers as <literal>custom###</literal> "
+"where <replaceable>###</replaceable> is the three-digit resource manager ID. "
+"Names of this form will always be considered valid."
+msgstr ""
+"Les extensions peuvent définir des gestionnaires personnalisés de ressources,"
+" mais <application>pg_waldump</application> ne charge pas le module "
+"d'extension et de ce fait, ne reconnaît pas les gestionnaires personnalisés "
+"de ressources par nom. À la place, vous pouvez indiquer les gestionnaires "
+"personnalisés de ressource comme <literal>custom###</literal> où "
+"<literal>###</literal> est l'identifiant du gestionnaire de ressources sur "
+"trois chiffres. Les noms de cette forme seront toujours considérés valides."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_waldump.sgml:197
+msgid ""
+"<option>-R "
+"<replaceable>tblspc</replaceable>/<replaceable>db</replaceable>/<replaceable>rel</replaceable></option>"
+msgstr ""
+"<option>-R "
+"<replaceable>tblspc</replaceable>/<replaceable>db</replaceable>/<replaceable>rel</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_waldump.sgml:198
+msgid ""
+"<option>--relation=<replaceable>tblspc</replaceable>/<replaceable>db</replaceable>/<replaceable>rel</replaceable></option>"
+msgstr ""
+"<option>--relation=<replaceable>tblspc</replaceable>/<replaceable>db</replaceable>/<replaceable>rel</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_waldump.sgml:201
+msgid ""
+"Only display records that modify blocks in the given relation. The relation "
+"is specified with tablespace OID, database OID, and relfilenode separated by "
+"slashes, for example <literal>1234/12345/12345</literal>. This is the same "
+"format used for relations in the program's output."
+msgstr ""
+"Affiche seulement les enregistrements qui modifient des blocs dans la "
+"relation indiquée. La relation est indiquée avec l'OID du tablespace, l'OID "
+"de la base et le relfilenode, séparés par des slashs, par exemple "
+"<literal>1234/12345/12345</literal>. C'est le même format utilisé pour les "
+"relations dans la sortie du programme."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_waldump.sgml:210
+msgid "<option>-s <replaceable>start</replaceable></option>"
+msgstr "<option>-s <replaceable>début</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_waldump.sgml:211
+msgid "<option>--start=<replaceable>start</replaceable></option>"
+msgstr "<option>--start=<replaceable>début</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_waldump.sgml:214
+msgid ""
+"WAL location at which to start reading. The default is to start reading the "
+"first valid WAL record found in the earliest file found."
+msgstr ""
+"Position dans le journal de début de lecture. Par défaut, la lecture commence"
+" au premier enregistrement valide trouvé dans le fichier le plus ancien "
+"trouvé."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_waldump.sgml:221
+msgid "<option>-t <replaceable>timeline</replaceable></option>"
+msgstr "<option>-t <replaceable>timeline</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_waldump.sgml:222
+msgid "<option>--timeline=<replaceable>timeline</replaceable></option>"
+msgstr "<option>--timeline=<replaceable>timeline</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_waldump.sgml:225
+msgid ""
+"Timeline from which to read WAL records. The default is to use the value in "
+"<replaceable>startseg</replaceable>, if that is specified; otherwise, the "
+"default is 1. The value can be specified in decimal or hexadecimal, for "
+"example <literal>17</literal> or <literal>0x11</literal>."
+msgstr ""
+"La timeline des journaux depuis laquelle on lit les enregistrements. Le "
+"comportement par défaut prendra la valeur trouvée dans "
+"<replaceable>startseg</replaceable>, s'il est spécifié, sinon la valeur par "
+"défaut sera 1. La valeur peut être spécifiée en décimal ou hexadécimal, par "
+"exemple <literal>17</literal> or <literal>0x11</literal>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_waldump.sgml:234
+msgid "<option>-V</option>"
+msgstr "<option>-V</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_waldump.sgml:235
+msgid "<option>--version</option>"
+msgstr "<option>--version</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_waldump.sgml:238
+msgid "Print the <application>pg_waldump</application> version and exit."
+msgstr ""
+"Affiche la version de <application>pg_waldump</application>, puis quitte."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_waldump.sgml:244
+msgid "<option>-w</option>"
+msgstr "<option>-w</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_waldump.sgml:245
+msgid "<option>--fullpage</option>"
+msgstr "<option>--fullpage</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_waldump.sgml:248
+msgid "Only display records that include full page images."
+msgstr ""
+"Affiche seulement les enregistrements qui incluent des images de bloc "
+"complet."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_waldump.sgml:254
+msgid "<option>-x <replaceable>xid</replaceable></option>"
+msgstr "<option>-x <replaceable>xid</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_waldump.sgml:255
+msgid "<option>--xid=<replaceable>xid</replaceable></option>"
+msgstr "<option>--xid=<replaceable>xid</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_waldump.sgml:258
+msgid "Only display records marked with the given transaction ID."
+msgstr ""
+"N'affiche que les enregistrements marqués avec l'identifiant de transaction "
+"donné."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_waldump.sgml:264
+msgid "<option>-z</option>"
+msgstr "<option>-z</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_waldump.sgml:265
+msgid "<option>--stats[=record]</option>"
+msgstr "<option>--stats[=enregistrement]</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_waldump.sgml:268
+msgid ""
+"Display summary statistics (number and size of records and full-page images) "
+"instead of individual records. Optionally generate statistics per-record "
+"instead of per-rmgr."
+msgstr ""
+"Affiche un résumé des statistiques (nombre, taille des enregistrements et "
+"bloc complet) au lieu des enregistrements individuels. En option, il peut "
+"générer les statistiques par enregistrement plutôt que par gestionnaire de "
+"ressources."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_waldump.sgml:274
+msgid ""
+"If <application>pg_waldump</application> is terminated by signal "
+"<systemitem>SIGINT</systemitem> (<keycombo "
+"action=\"simul\"><keycap>Control</keycap><keycap>C</keycap></keycombo>), the "
+"summary of the statistics computed is displayed up to the termination point. "
+"This operation is not supported on <productname>Windows</productname>."
+msgstr ""
+"Si <application>pg_waldump</application> est terminé par le signal "
+"<systemitem>SIGINT</systemitem> (<keycombo "
+"action=\"simul\"><keycap>Control</keycap><keycap>C</keycap></keycombo>), le "
+"résumé des statistiques calculées est affiché jusqu'à ce moment. Cette "
+"opération n'est pas supportée sur <productname>Windows</productname>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_waldump.sgml:285
+msgid "<option>--save-fullpage=<replaceable>save_path</replaceable></option>"
+msgstr "<option>--save-fullpage=<replaceable>save_path</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_waldump.sgml:288
+msgid ""
+"Save full page images found in the WAL records to the "
+"<replaceable>save_path</replaceable> directory. The images saved are subject "
+"to the same filtering and limiting criteria as the records displayed."
+msgstr ""
+"Sauvegarde des images complètes de blocs trouvées dans les enregistrements "
+"des journaux de transaction. Les images sont stockées dans le répertoire "
+"<replaceable>save_path</replaceable>. Elles sont sujettes aux mêmes critères "
+"de filtre et de limitation que les enregistrements affichés."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_waldump.sgml:294
+msgid ""
+"The full page images are saved with the following file name format: "
+"<literal><replaceable>TIMELINE</replaceable>-<replaceable>LSN</replaceable>.<replaceable>RELTABLESPACE</replaceable>.<replaceable>DATOID</replaceable>.<replaceable>RELNODE</replaceable>.<replaceable>BLKNO</replaceable>_<replaceable>FORK</replaceable></literal>"
+" The file names are composed of the following parts:"
+msgstr ""
+"Les images complètes de bloc sont sauvegardées avec le format de nom de "
+"fichier suivant&nbsp;: "
+"<literal><replaceable>TIMELINE</replaceable>-<replaceable>LSN</replaceable>.<replaceable>RELTABLESPACE</replaceable>.<replaceable>DATOID</replaceable>.<replaceable>RELNODE</replaceable>.<replaceable>BLKNO</replaceable>_<replaceable>FORK</replaceable></literal>"
+" Les noms de fichiers sont composés des parties suivantes&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/informaltable/tgroup/thead/row/entry
+#: ref/pg_waldump.sgml:302
+msgid "Component"
+msgstr "Composant"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: ref/pg_waldump.sgml:309
+msgid "TIMELINE"
+msgstr "TIMELINE"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: ref/pg_waldump.sgml:310
+msgid ""
+"The timeline of the WAL segment file where the record is located formatted as"
+" one 8-character hexadecimal number <literal>%08X</literal>"
+msgstr ""
+"La timeline du fichier segment où l'enregistrement est situé, formatée sous "
+"la forme d'un nombre hexadécimal sur 8 caractères <literal>%08X</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: ref/pg_waldump.sgml:316
+msgid "LSN"
+msgstr "LSN"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: ref/pg_waldump.sgml:317
+msgid ""
+"The <acronym>LSN</acronym> of the record with this image, formatted as two "
+"8-character hexadecimal numbers <literal>%08X-%08X</literal>"
+msgstr ""
+"Le <acronym>LSN</acronym> de l'enregistrement pour cette image, formaté sous "
+"la forme d'un nombre hexadécimal sur 8 caractères "
+"<literal>%08X-%08X</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: ref/pg_waldump.sgml:323
+msgid "RELTABLESPACE"
+msgstr "RELTABLESPACE"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: ref/pg_waldump.sgml:324
+msgid "tablespace OID of the block"
+msgstr "OID du tablespace du bloc"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: ref/pg_waldump.sgml:328
+msgid "DATOID"
+msgstr "DATOID"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: ref/pg_waldump.sgml:329
+msgid "database OID of the block"
+msgstr "OID de la base du bloc"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: ref/pg_waldump.sgml:333
+msgid "RELNODE"
+msgstr "RELNODE"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: ref/pg_waldump.sgml:334
+msgid "filenode of the block"
+msgstr "numéro de fichier du bloc"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: ref/pg_waldump.sgml:338
+msgid "BLKNO"
+msgstr "BLKNO"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: ref/pg_waldump.sgml:339
+msgid "block number of the block"
+msgstr "numéro de bloc"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: ref/pg_waldump.sgml:343
+msgid "FORK"
+msgstr "FORK"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/informaltable/tgroup/tbody/row/entry
+#: ref/pg_waldump.sgml:345
+msgid ""
+"The name of the fork the full page image came from, such as "
+"<literal>main</literal>, <literal>fsm</literal>, <literal>vm</literal>, or "
+"<literal>init</literal>."
+msgstr ""
+"Le nom du fork d'où provient l'image complète de bloc, par exemple "
+"<literal>main</literal>, <literal>fsm</literal>, <literal>vm</literal> ou "
+"<literal>init</literal>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_waldump.sgml:359
+msgid "<option>--help</option>"
+msgstr "<option>--help</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_waldump.sgml:362
+msgid ""
+"Show help about <application>pg_waldump</application> command line arguments,"
+" and exit."
+msgstr ""
+"Affiche l'aide sur les arguments en ligne de commande de "
+"<application>pg_waldump</application> puis quitte."
+
+#. refentry/refsect1/title
+#: ref/pg_waldump.sgml:372
+msgid "Environment"
+msgstr "Environnement"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_waldump.sgml:376
+msgid "<envar>PGDATA</envar>"
+msgstr "<envar>PGDATA</envar>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_waldump.sgml:379
+msgid "Data directory; see also the <option>-p</option> option."
+msgstr "Répertoire des données&nbsp;; voir aussi l'option <option>-p</option>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_waldump.sgml:385
+msgid "<envar>PG_COLOR</envar>"
+msgstr "<envar>PG_COLOR</envar>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_waldump.sgml:388
+msgid ""
+"Specifies whether to use color in diagnostic messages. Possible values are "
+"<literal>always</literal>, <literal>auto</literal> and "
+"<literal>never</literal>."
+msgstr ""
+"Spécifie s'il faut utiliser de la couleur dans les messages de diagnostic. "
+"Les valeurs possibles sont <literal>always</literal>, "
+"<literal>auto</literal>, <literal>never</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_waldump.sgml:396
+msgid "<envar>TMPDIR</envar>"
+msgstr "<envar>TMPDIR</envar>"
+
+#. refentry/refsect1/title
+#: ref/pg_waldump.sgml:409
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/pg_waldump.sgml:411
+msgid "Can give wrong results when the server is running."
+msgstr "Les résultats peuvent être erronés lorsque le serveur est démarré."
+
+#. refentry/refsect1/para
+#: ref/pg_waldump.sgml:415
+msgid ""
+"Only the specified timeline is displayed (or the default, if none is "
+"specified). Records in other timelines are ignored."
+msgstr ""
+"Seule la timeline spécifiée est affichée (ou celle par défaut s'il n'y en a "
+"pas de spécifiée). Les enregistrements des autres timelines sont ignorés."
+
+#. refentry/refsect1/para
+#: ref/pg_waldump.sgml:420
+msgid ""
+"<application>pg_waldump</application> cannot read WAL files with suffix "
+"<literal>.partial</literal>. If those files need to be read, "
+"<literal>.partial</literal> suffix needs to be removed from the file name."
+msgstr ""
+"<application>pg_waldump</application> ne peut pas lire les fichiers suffixés "
+"avec <literal>.partial</literal>. Si ces fichiers ont tout de même besoin "
+"d'être lus, le suffixe <literal>.partial</literal> doit être retiré du nom du"
+" fichier."
+
+#. refentry/refsect1/title
+#: ref/pg_waldump.sgml:427
+msgid "See Also"
+msgstr "Voir aussi"

@@ -1,0 +1,1257 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 4 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. sect1/sect2/para
+#: sepgsql.sgml:254
+msgid ""
+"After completing the tests, it's recommended you disable the "
+"<literal>sepgsql_regression_test_mode</literal> parameter:"
+msgstr ""
+
+#. sect1/sect2/para
+#: sepgsql.sgml:263
+msgid ""
+"You might prefer to remove the <filename>sepgsql-regtest</filename> policy "
+"entirely:"
+msgstr ""
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: sepgsql.sgml:280
+msgid "<varname>sepgsql.permissive</varname> configuration parameter"
+msgstr ""
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: sepgsql.sgml:304
+msgid "<varname>sepgsql.debug_audit</varname> configuration parameter"
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 1 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. sect1/sect2/sect3/para
+#: sepgsql.sgml:443
+#, fuzzy
+#| msgid ""
+#| "The default database privilege system allows database superusers to modify "
+#| "system catalogs using DML commands, and reference or modify toast tables. "
+#| "These operations are prohibited when <filename>sepgsql</filename> is enabled."
+msgid ""
+"The default database privilege system allows database superusers to modify "
+"system catalogs using DML commands, and reference or modify TOAST tables. "
+"These operations are prohibited when <filename>sepgsql</filename> is enabled."
+msgstr ""
+"Le système des droits de la base, par défaut, autorise les superutilisateurs "
+"de la base à modifier les catalogues systèmes en utilisant des commandes DML,"
+" et de référencer ou modifier les tables TOAST. Ces opérations sont "
+"interdites quand <filename>sepgsql</filename> est activé."
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 107 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: sepgsql.sgml:4
+msgid ""
+"sepgsql &mdash; SELinux-, label-based mandatory access control (MAC) security"
+" module"
+msgstr ""
+"sepgsql &mdash; module de sécurité SELinux pour le contrôle d'accès basé sur "
+"les labels"
+
+#. sect1/indexterm/primary
+#: sepgsql.sgml:8
+msgid "sepgsql"
+msgstr "sepgsql"
+
+#. sect1/para
+#: sepgsql.sgml:12
+msgid ""
+"<filename>sepgsql</filename> is a loadable module that supports label-based "
+"mandatory access control (MAC) based on <productname>SELinux</productname> "
+"security policy."
+msgstr ""
+"<filename>sepgsql</filename> est un module chargeable ajoutant le support des"
+" contrôles d'accès par label basé sur la politique de sécurité de "
+"<productname>SELinux</productname>."
+
+#. sect1/warning/para
+#: sepgsql.sgml:19
+msgid ""
+"The current implementation has significant limitations, and does not enforce "
+"mandatory access control for all actions. See <xref linkend=\"sepgsql-"
+"limitations\"/>."
+msgstr ""
+"L'implémentation actuelle a des limitations importantes et ne force pas le "
+"contrôle d'accès pour toutes les actions. Voir <xref linkend=\"sepgsql-"
+"limitations\"/>."
+
+#. sect1/sect2/title
+#: sepgsql.sgml:26
+msgid "Overview"
+msgstr "Aperçu"
+
+#. sect1/sect2/para
+#: sepgsql.sgml:29
+msgid ""
+"This module integrates with <productname>SELinux</productname> to provide an "
+"additional layer of security checking above and beyond what is normally "
+"provided by <productname>PostgreSQL</productname>. From the perspective of "
+"<productname>SELinux</productname>, this module allows "
+"<productname>PostgreSQL</productname> to function as a user-space object "
+"manager. Each table or function access initiated by a DML query will be "
+"checked against the system security policy. This check is in addition to the "
+"usual SQL permissions checking performed by "
+"<productname>PostgreSQL</productname>."
+msgstr ""
+"Ce module s'intègre avec <productname>SELinux</productname> pour fournir une "
+"couche de vérification de sécurité supplémentaire qui va au-delà de ce qui "
+"est déjà fourni par <productname>PostgreSQL</productname>. De la perspective "
+"de <productname>SELinux</productname>, ce module permet à "
+"<productname>PostgreSQL</productname> de fonctionner comme un gestionnaire "
+"d'objet en espace utilisateur. Chaque accès à une table ou à une fonction "
+"initié par une requête DML sera vérifié par rapport à la politique de "
+"sécurité du système. Cette vérification est en plus des vérifications de "
+"droits SQL habituels effectuées par <productname>PostgreSQL</productname>."
+
+#. sect1/sect2/para
+#: sepgsql.sgml:41
+msgid ""
+"<productname>SELinux</productname> access control decisions are made using "
+"security labels, which are represented by strings such as "
+"<literal>system_u:object_r:sepgsql_table_t:s0</literal>. Each access control "
+"decision involves two labels: the label of the subject attempting to perform "
+"the action, and the label of the object on which the operation is to be "
+"performed. Since these labels can be applied to any sort of object, access "
+"control decisions for objects stored within the database can be (and, with "
+"this module, are) subjected to the same general criteria used for objects of "
+"any other type, such as files. This design is intended to allow a centralized"
+" security policy to protect information assets independent of the particulars"
+" of how those assets are stored."
+msgstr ""
+"Les décisions de contrôle d'accès de <productname>SELinux</productname> sont "
+"faites en utilisant les labels de sécurité qui sont représentés par des "
+"chaînes comme <literal>system_u:object_r:sepgsql_table_t:s0</literal>. Chaque"
+" décision de contrôle d'accès implique deux labels&nbsp;: celui de "
+"l'utilisateur tentant de réaliser l'action et celui de l'objet sur lequel "
+"l'action est réalisée. Comme ces labels peuvent être appliqués sur tout type "
+"d'objet, les décisions de contrôle d'accès pour les objets stockés dans la "
+"base peuvent être (et avec ce module, sont) sujets au même critère général "
+"utilisé pour les objets de tout type (par exemple les fichiers). Ce concept a"
+" pour but de permettre la mise en place d'une politique centralisée pour "
+"protéger l'information quelle que soit la façon dont l'information est "
+"stockée."
+
+#. sect1/sect2/para
+#: sepgsql.sgml:55
+msgid ""
+"The <link linkend=\"sql-security-label\"><command>SECURITY "
+"LABEL</command></link> statement allows assignment of a security label to a "
+"database object."
+msgstr ""
+"L'instruction <link linkend=\"sql-security-label\"><command>SECURITY "
+"LABEL</command></link> permet d'affecter un label de sécurité à un objet de "
+"la base de données."
+
+#. sect1/sect2/title
+#: sepgsql.sgml:61
+msgid "Installation"
+msgstr "Installation"
+
+#. sect1/sect2/para
+#: sepgsql.sgml:64
+msgid ""
+"<filename>sepgsql</filename> can only be used on "
+"<productname>Linux</productname> 2.6.28 or higher with "
+"<productname>SELinux</productname> enabled. It is not available on any other "
+"platform. You will also need <productname>libselinux</productname> 2.1.10 or "
+"higher and <productname>selinux-policy</productname> 3.9.13 or higher "
+"(although some distributions may backport the necessary rules into older "
+"policy versions)."
+msgstr ""
+"<filename>sepgsql</filename> peut seulement être utilisé sur "
+"<productname>Linux</productname> 2.6.28 ou ultérieur, avec "
+"<productname>SELinux</productname> activé. Il n'est pas disponible sur les "
+"autres plateformes. Vous aurez aussi besoin de "
+"<productname>libselinux</productname> ou ultérieur et de "
+"<productname>selinux-policy</productname> 2.1.10 ou ultérieur (même si "
+"certaines distributions peuvent proposer les règles nécessaires dans des "
+"versions antérieures de politique)."
+
+#. sect1/sect2/para
+#: sepgsql.sgml:74
+msgid ""
+"The <command>sestatus</command> command allows you to check the status of "
+"<productname>SELinux</productname>. A typical display is:"
+msgstr ""
+"La commande <command>sestatus</command> vous permet de vérifier le statut de "
+"<productname>SELinux</productname>. Voici un affichage standard&nbsp;:"
+
+#. sect1/sect2/para
+#: sepgsql.sgml:85
+msgid ""
+"If <productname>SELinux</productname> is disabled or not installed, you must "
+"set that product up first before installing this module."
+msgstr ""
+"Si <productname>SELinux</productname> est désactivé ou non installé, vous "
+"devez tout d'abord configurer ce produit avant d'utiliser ce module."
+
+#. sect1/sect2/para
+#: sepgsql.sgml:90
+msgid ""
+"To build this module, specify <xref linkend=\"configure-option-with-"
+"sepgsql\"/> (when using <link linkend=\"install-make\">make and "
+"autoconf</link> ) or <xref linkend=\"configure-with-sepgsql-meson\"/> (when "
+"using <link linkend=\"install-meson\">meson</link>). Be sure that the "
+"<filename>libselinux-devel</filename> RPM is installed at build time."
+msgstr ""
+"Pour construire ce module, indiquez <xref linkend=\"configure-option-with-"
+"sepgsql\"/> (lors de l'utilisation de <link linkend=\"install-make\">make et "
+"autoconf</link> ) ou <xref linkend=\"configure-with-sepgsql-meson\"/> (si "
+"vous utilisez <link linkend=\"install-meson\">meson</link>). Assurez-vous que"
+" le RPM <filename>libselinux-devel</filename> est installé au moment de la "
+"construction."
+
+#. sect1/sect2/para
+#: sepgsql.sgml:101
+msgid ""
+"To use this module, you must include <literal>sepgsql</literal> in the <xref "
+"linkend=\"guc-shared-preload-libraries\"/> parameter in "
+"<filename>postgresql.conf</filename>. The module will not function correctly "
+"if loaded in any other manner. Once the module is loaded, you should execute "
+"<filename>sepgsql.sql</filename> in each database. This will install "
+"functions needed for security label management, and assign initial security "
+"labels."
+msgstr ""
+"Pour utiliser ce module, vous devez ajouter <literal>sepgsql</literal> dans "
+"le paramètre <xref linkend=\"guc-shared-preload-libraries\"/> du fichier "
+"<filename>postgresql.conf</filename>. Le module ne fonctionnera pas "
+"correctement s'il est chargé d'une autre façon. Une fois que le module est "
+"chargé, vous devez exécuter <filename>sepgsql.sql</filename> dans chaque base"
+" de données. Cela installera les fonctions nécessaires à la gestion des "
+"labels de sécurité et affectera des labels initiaux de sécurité."
+
+#. sect1/sect2/para
+#: sepgsql.sgml:111
+msgid ""
+"Here is an example showing how to initialize a fresh database cluster with "
+"<filename>sepgsql</filename> functions and security labels installed. Adjust "
+"the paths shown as appropriate for your installation:"
+msgstr ""
+"Voici un exemple montrant comment initialiser un répertoire de données avec "
+"les fonctions <filename>sepgsql</filename> et les labels de sécurité "
+"installés. Ajustez les chemins de façon appropriée pour que cela corresponde "
+"à votre installation&nbsp;:"
+
+#. sect1/sect2/para
+#: sepgsql.sgml:131
+msgid ""
+"Please note that you may see some or all of the following notifications "
+"depending on the particular versions you have of "
+"<productname>libselinux</productname> and <productname>selinux-"
+"policy</productname>:"
+msgstr ""
+"Notez que vous pourriez voir les notifications suivantes, suivant la "
+"combinaison de versions particulières de "
+"<productname>libselinux</productname> et de <productname>selinux-"
+"policy</productname>."
+
+#. sect1/sect2/para
+#: sepgsql.sgml:142
+msgid "These messages are harmless and should be ignored."
+msgstr "Ces messages ne sont graves et peuvent être ignorés sans conséquence."
+
+#. sect1/sect2/para
+#: sepgsql.sgml:146
+msgid ""
+"If the installation process completes without error, you can now start the "
+"server normally."
+msgstr ""
+"Si le processus d'installation se termine sans erreurs, vous pouvez commencer"
+" à lancer le serveur normalement."
+
+#. sect1/sect2/title
+#: sepgsql.sgml:152
+msgid "Regression Tests"
+msgstr "Tests de régression"
+
+#. sect1/sect2/para
+#: sepgsql.sgml:155
+msgid ""
+"The <filename>sepgsql</filename> test suite is run if "
+"<literal>PG_TEST_EXTRA</literal> contains <literal>sepgsql</literal> (see "
+"<xref linkend=\"regress-additional\"/>). This method is suitable during "
+"development of <productname>PostgreSQL</productname>. Alternatively, there is"
+" a way to run the tests to checks whether a database instance has been set up"
+" properly for <literal>sepgsql</literal>."
+msgstr ""
+"La suite de tests <filename>sepgsql</filename> est exécutée si "
+"<literal>PG_TEST_EXTRA</literal> contient <literal>sepgsql</literal> (voir "
+"<xref linkend=\"regress-additional\"/>). Cette méthode convient lors du "
+"développement de <productname>PostgreSQL</productname>. Il existe aussi une "
+"façon de lancer les tests pour vérifier si une instance a été configurée "
+"correctement pour l'utilisation de <literal>sepgsql</literal>."
+
+#. sect1/sect2/para
+#: sepgsql.sgml:164
+msgid ""
+"Due to the nature of <productname>SELinux</productname>, running the "
+"regression tests for <filename>sepgsql</filename> requires several extra "
+"configuration steps, some of which must be done as root."
+msgstr ""
+"Dû à la nature de <productname>SELinux</productname>, exécuter les tests de "
+"régression pour <filename>sepgsql</filename> nécessite quelques étapes de "
+"configuration supplémentaires, certaines se faisant en tant qu'utilisateur "
+"root."
+
+#. sect1/sect2/para
+#: sepgsql.sgml:170
+msgid ""
+"The manual tests must be run in the <filename>contrib/sepgsql</filename> "
+"directory of a configured PostgreSQL build tree. Although they require a "
+"build tree, the tests are designed to be executed against an installed "
+"server, that is they are comparable to <literal>make installcheck</literal> "
+"not <literal>make check</literal>."
+msgstr ""
+"Les tests manuels s'exécuteront dans le répertoire "
+"<filename>contrib/sepgsql</filename> du répertoire des sources de PostgreSQL,"
+" préalablement configuré. Bien que cela nécessite un arbre de construction, "
+"les tests sont conçus pour être exécutés par un serveur déjà installé, donc "
+"comparable à <literal>make installcheck</literal>, et non pas <literal>make "
+"check</literal>."
+
+#. sect1/sect2/para
+#: sepgsql.sgml:178
+msgid ""
+"First, set up <filename>sepgsql</filename> in a working database according to"
+" the instructions in <xref linkend=\"sepgsql-installation\"/>. Note that the "
+"current operating system user must be able to connect to the database as "
+"superuser without password authentication."
+msgstr ""
+"Tout d'abord, configurez <filename>sepgsql</filename> dans une base de "
+"données fonctionnelle d'après les instructions comprises dans <xref "
+"linkend=\"sepgsql-installation\"/>. Notez que l'utilisateur du système "
+"d'exploitation doit être capable de se connecter à la base de données en tant"
+" que superutilisateur sans authentification par mot de passe."
+
+#. sect1/sect2/para
+#: sepgsql.sgml:185
+msgid ""
+"Second, build and install the policy package for the regression test. The "
+"<filename>sepgsql-regtest</filename> policy is a special purpose policy "
+"package which provides a set of rules to be allowed during the regression "
+"tests. It should be built from the policy source file <filename>sepgsql-"
+"regtest.te</filename>, which is done using <command>make</command> with a "
+"Makefile supplied by SELinux. You will need to locate the appropriate "
+"Makefile on your system; the path shown below is only an example. (This "
+"Makefile is usually supplied by the <filename>selinux-policy-devel</filename>"
+" or <filename>selinux-policy</filename> RPM.) Once built, install this policy"
+" package using the <command>semodule</command> command, which loads supplied "
+"policy packages into the kernel. If the package is correctly installed, "
+"<literal><command>semodule</command> -l</literal> should list "
+"<literal>sepgsql-regtest</literal> as an available policy package:"
+msgstr ""
+"Ensuite, construisez et installez le paquet de politique pour les tests de "
+"régression. Le fichier <filename>sepgsql-regtest</filename> est un paquet de "
+"politique à but spécial. Il fournit un ensemble de règles à autoriser pendant"
+" les tests de régression. Il doit être construit à partir du fichier source "
+"de politique <filename>sepgsql-regtest.te</filename>, ce qui se fait en "
+"utilisant <command>make</command> avec un fichier Makefile fourni par "
+"SELinux. Vous aurez besoin de localiser le Makefile approprié sur votre "
+"système&nbsp;; le chemin affiché ci-dessous est seulement un exemple. (Ce "
+"fichier Makefile est habituellement fourni avec le RPM <filename>selinux-"
+"policy-devel</filename> ou <filename>selinux-policy</filename>.) Une fois "
+"construit, installez ce paquet de politique en utilisant la commande "
+"<command>semodule</command>, qui charge les paquets de politique fournis dans"
+" le noyau. Si ce paquet est correctement installé, "
+"<literal><command>semodule</command> -l</literal> doit lister "
+"<literal>sepgsql-regtest</literal> comme un paquet de politique "
+"disponible&nbsp;:"
+
+#. sect1/sect2/para
+#: sepgsql.sgml:212
+msgid ""
+"Third, turn on <literal>sepgsql_regression_test_mode</literal>. For security "
+"reasons, the rules in <filename>sepgsql-regtest</filename> are not enabled by"
+" default; the <literal>sepgsql_regression_test_mode</literal> parameter "
+"enables the rules needed to launch the regression tests. It can be turned on "
+"using the <command>setsebool</command> command:"
+msgstr ""
+"Pour des raisons de sécurité, les règles de <filename>sepgsql-"
+"regtest</filename> ne sont pas activés par défaut. Le paramètre "
+"<literal>sepgsql_regression_test_mode</literal> active les règles pour le "
+"lancement des tests de régression. Il peut être activé en utilisant la "
+"commande <command>setsebool</command>&nbsp;:"
+
+#. sect1/sect2/para
+#: sepgsql.sgml:227
+msgid ""
+"Fourth, verify your shell is operating in the <literal>unconfined_t</literal>"
+" domain:"
+msgstr ""
+"Ensuite, vérifiez que votre shell est exécuté dans le domaine "
+"<literal>unconfined_t</literal>&nbsp;:"
+
+#. sect1/sect2/para
+#: sepgsql.sgml:236
+msgid ""
+"See <xref linkend=\"sepgsql-resources\"/> for details on adjusting your "
+"working domain, if necessary."
+msgstr ""
+"Ce script tentera de vérifier que vous avez fait correctement toutes les "
+"étapes de configuration, puis il lancera les tests de régression du module "
+"<filename>sepgsql</filename>."
+
+#. sect1/sect2/para
+#: sepgsql.sgml:241
+msgid "Finally, run the regression test script:"
+msgstr ""
+"Une fois les tests terminés, il est recommandé de désactiver le paramètre "
+"<literal>sepgsql_regression_test_mode</literal>&nbsp;:"
+
+#. sect1/sect2/para
+#: sepgsql.sgml:248
+msgid ""
+"This script will attempt to verify that you have done all the configuration "
+"steps correctly, and then it will run the regression tests for the "
+"<filename>sepgsql</filename> module."
+msgstr ""
+"Vous pouvez préférer supprimer complètement la politique <filename>sepgsql-"
+"regtest</filename>&nbsp;:"
+
+#. sect1/sect2/title
+#: sepgsql.sgml:273
+msgid "GUC Parameters"
+msgstr "Paramètres GUC"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: sepgsql.sgml:278
+msgid "<varname>sepgsql.permissive</varname> (<type>boolean</type>)"
+msgstr "<varname>sepgsql.permissive</varname> (<type>boolean</type>)"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: sepgsql.sgml:285
+msgid ""
+"This parameter enables <filename>sepgsql</filename> to function in permissive"
+" mode, regardless of the system setting. The default is off. This parameter "
+"can only be set in the <filename>postgresql.conf</filename> file or on the "
+"server command line."
+msgstr ""
+"Ce paramètre active <productname>sepgsql</productname> pour qu'il fonctionne "
+"en mode permissif, quelle que soit la configuration du système. La valeur par"
+" défaut est off. Ce paramètre est configurable dans le fichier "
+"<filename>postgresql.conf</filename> et sur la ligne de commande."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: sepgsql.sgml:293
+msgid ""
+"When this parameter is on, <filename>sepgsql</filename> functions in "
+"permissive mode, even if SELinux in general is working in enforcing mode. "
+"This parameter is primarily useful for testing purposes."
+msgstr ""
+"Quand ce paramètre est activé, <productname>sepgsql</productname> fonctionne "
+"en mode permissif, même si SELinux fonctionne en mode forcé. Ce paramètre est"
+" utile principalement pour des tests."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: sepgsql.sgml:302
+msgid "<varname>sepgsql.debug_audit</varname> (<type>boolean</type>)"
+msgstr "<varname>sepgsql.debug_audit</varname> (<type>boolean</type>)"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: sepgsql.sgml:309
+msgid ""
+"This parameter enables the printing of audit messages regardless of the "
+"system policy settings. The default is off, which means that messages will be"
+" printed according to the system settings."
+msgstr ""
+"Ce paramètre active l'affichage de messages d'audit quelle que soit la "
+"configuration de la politique. La valeur par défaut est off, autrement dit "
+"les messages seront affichés suivant la configuration du système."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: sepgsql.sgml:316
+msgid ""
+"The security policy of <productname>SELinux</productname> also has rules to "
+"control whether or not particular accesses are logged. By default, access "
+"violations are logged, but allowed accesses are not."
+msgstr ""
+"La politique de sécurité de <productname>SELinux</productname> a aussi des "
+"règles pour contrôler la trace des accès. Par défaut, les violations d'accès "
+"sont tracées, contrairement aux accès autorisés."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: sepgsql.sgml:323
+msgid ""
+"This parameter forces all possible logging to be turned on, regardless of the"
+" system policy."
+msgstr ""
+"Ce paramètre force l'activation de toutes les traces, quelle que soit la "
+"politique du système."
+
+#. sect1/sect2/title
+#: sepgsql.sgml:332
+msgid "Features"
+msgstr "Fonctionnalités"
+
+#. sect1/sect2/sect3/title
+#: sepgsql.sgml:334
+msgid "Controlled Object Classes"
+msgstr "Classes d'objet contrôlé"
+
+#. sect1/sect2/sect3/para
+#: sepgsql.sgml:336
+msgid ""
+"The security model of <productname>SELinux</productname> describes all the "
+"access control rules as relationships between a subject entity (typically, a "
+"client of the database) and an object entity (such as a database object), "
+"each of which is identified by a security label. If access to an unlabeled "
+"object is attempted, the object is treated as if it were assigned the label "
+"<literal>unlabeled_t</literal>."
+msgstr ""
+"Le modèle de sécurité <productname>SELinux</productname> décrit toutes les "
+"règles de contrôle d'accès comme des relations entre une entité sujet "
+"(habituellement le client d'une base) et une entité objet (tel que l'objet "
+"base de données). Les deux sont identifiés par un label de sécurité. Si un "
+"accès à un objet sans label est tenté, l'objet est traité comme si le label "
+"<literal>unlabeled_t</literal> lui est affecté."
+
+#. sect1/sect2/sect3/para
+#: sepgsql.sgml:346
+msgid ""
+"Currently, <filename>sepgsql</filename> allows security labels to be assigned"
+" to schemas, tables, columns, sequences, views, and functions. When "
+"<filename>sepgsql</filename> is in use, security labels are automatically "
+"assigned to supported database objects at creation time. This label is called"
+" a default security label, and is decided according to the system security "
+"policy, which takes as input the creator's label, the label assigned to the "
+"new object's parent object and optionally name of the constructed object."
+msgstr ""
+"Actuellement, <filename>sepgsql</filename> autorise l'affectation de label de"
+" sécurité aux schémas, tables, colonnes, séquences, vues et fonctions. Quand "
+"<filename>sepgsql</filename> est en cours d'utilisation, des labels de "
+"sécurité sont automatiquement affectés aux objets de la base au moment de "
+"leur création. Ce label est appelé un label de sécurité par défaut et est "
+"configuré par la politique de sécurité du système, qui prend en entrée le "
+"label du créateur, le label affecté à l'objet parent du nouvel objet et en "
+"option le nom de l'objet construit."
+
+#. sect1/sect2/sect3/para
+#: sepgsql.sgml:357
+msgid ""
+"A new database object basically inherits the security label of the parent "
+"object, except when the security policy has special rules known as type-"
+"transition rules, in which case a different label may be applied. For "
+"schemas, the parent object is the current database; for tables, sequences, "
+"views, and functions, it is the containing schema; for columns, it is the "
+"containing table."
+msgstr ""
+"Un nouvel objet base de données hérite en gros du label de sécurité de "
+"l'objet parent, sauf quand la politique de sécurité a des règles spéciales, "
+"connues sous le nom de règles de transition, auquel cas un label différent "
+"est affecté. Pour les schémas, l'objet parent est la base de données&nbsp;; "
+"pour les tables, séquences, vues et fonctions, il s'agit du schéma&nbsp;; "
+"pour les colonnes, il s'agit de la table."
+
+#. sect1/sect2/sect3/title
+#: sepgsql.sgml:367
+msgid "DML Permissions"
+msgstr "Droits DML"
+
+#. sect1/sect2/sect3/para
+#: sepgsql.sgml:370
+msgid ""
+"For tables, <literal>db_table:select</literal>, "
+"<literal>db_table:insert</literal>, <literal>db_table:update</literal> or "
+"<literal>db_table:delete</literal> are checked for all the referenced target "
+"tables depending on the kind of statement; in addition, "
+"<literal>db_table:select</literal> is also checked for all the tables that "
+"contain columns referenced in the <literal>WHERE</literal> or "
+"<literal>RETURNING</literal> clause, as a data source for "
+"<literal>UPDATE</literal>, and so on."
+msgstr ""
+"Les droits au niveau colonne seront aussi vérifiés pour chaque colonne "
+"référencée. <literal>column_db:select</literal> est vérifié sur les colonnes "
+"lues en utilisant <literal>SELECT</literal>, mais aussi celles référencées "
+"dans d'autres instructions DML&nbsp;; <literal>column_db:update</literal> ou "
+"<literal>column_db:insert</literal> sear aussi vérifié pour les colonnes "
+"modifiées par <literal>UPDATE</literal> ou <literal>INSERT</literal>."
+
+#. sect1/sect2/sect3/para
+#: sepgsql.sgml:380
+msgid ""
+"Column-level permissions will also be checked for each referenced column. "
+"<literal>db_column:select</literal> is checked on not only the columns being "
+"read using <literal>SELECT</literal>, but those being referenced in other DML"
+" statements; <literal>db_column:update</literal> or "
+"<literal>db_column:insert</literal> will also be checked for columns being "
+"modified by <literal>UPDATE</literal> or <literal>INSERT</literal>."
+msgstr ""
+"Bien sûr, il vérifie aussi <literal>db_column:update</literal> ou "
+"<literal>db_column:insert</literal> sur la colonne en cours de modification "
+"par <literal>UPDATE</literal> ou <literal>INSERT</literal>."
+
+#. sect1/sect2/sect3/para
+#: sepgsql.sgml:389
+msgid "For example, consider:"
+msgstr "Par exemple&nbsp;:"
+
+#. sect1/sect2/sect3/para
+#: sepgsql.sgml:394
+msgid ""
+"Here, <literal>db_column:update</literal> will be checked for "
+"<literal>t1.x</literal>, since it is being updated, "
+"<literal>db_column:{select update}</literal> will be checked for "
+"<literal>t1.y</literal>, since it is both updated and referenced, and "
+"<literal>db_column:select</literal> will be checked for "
+"<literal>t1.z</literal>, since it is only referenced. "
+"<literal>db_table:{select update}</literal> will also be checked at the table"
+" level."
+msgstr ""
+"Ici, <literal>column_db:update</literal> sera vérifié pour "
+"<literal>t1.x</literal> car elle est mise à jour, <literal>column_db:{select "
+"update}</literal> sera vérifié pour <literal>t1.y</literal> car elle est à la"
+" fois mise à jour et référencée, et <literal>column_db:select</literal> sera "
+"vérifié pour <literal>t1.z</literal> car elle est référencée. "
+"<literal>db_table:{select update}</literal> vérifiera aussi la table."
+
+#. sect1/sect2/sect3/para
+#: sepgsql.sgml:405
+msgid ""
+"For sequences, <literal>db_sequence:get_value</literal> is checked when we "
+"reference a sequence object using <literal>SELECT</literal>; however, note "
+"that we do not currently check permissions on execution of corresponding "
+"functions such as <literal>lastval()</literal>."
+msgstr ""
+"Pour les séquences, <literal>db_sequence:get_value</literal> est vérifié "
+"quand nous référençons un objet séquence en utilisant "
+"<literal>SELECT</literal>&nbsp;; néanmoins, notez que nous ne vérifions pas "
+"les droits d'exécution sur les fonctions correspondantes, par exemple "
+"<literal>lastval()</literal>."
+
+#. sect1/sect2/sect3/para
+#: sepgsql.sgml:412
+msgid ""
+"For views, <literal>db_view:expand</literal> will be checked, then any other "
+"required permissions will be checked on the objects being expanded from the "
+"view, individually."
+msgstr ""
+"Pour les vues, <literal>db_view:expand</literal> devrait être vérifié, et "
+"ensuite tous les autres droits des objets dus à l'aplatissement de la vue, "
+"individuellement."
+
+#. sect1/sect2/sect3/para
+#: sepgsql.sgml:418
+msgid ""
+"For functions, <literal>db_procedure:{execute}</literal> will be checked when"
+" user tries to execute a function as a part of query, or using fast-path "
+"invocation. If this function is a trusted procedure, it also checks "
+"<literal>db_procedure:{entrypoint}</literal> permission to check whether it "
+"can perform as entry point of trusted procedure."
+msgstr ""
+"Pour les fonctions, <literal>db_procedure:{execute}</literal> sera vérifié "
+"quand un utilisateur essaie d'exécuter une fonction dans une requête ou en "
+"utilisant l'appel « fast-path ». Si cette fonction est déclarée comme étant "
+"de confiance, il vérifie aussi le droit "
+"<literal>db_procedure:{entrypoint}</literal> pour s'assurer qu'il peut "
+"s'exécuter comme un point d'entrée d'une procédure de confiance."
+
+#. sect1/sect2/sect3/para
+#: sepgsql.sgml:426
+msgid ""
+"In order to access any schema object, <literal>db_schema:search</literal> "
+"permission is required on the containing schema. When an object is referenced"
+" without schema qualification, schemas on which this permission is not "
+"present will not be searched (just as if the user did not have "
+"<literal>USAGE</literal> privilege on the schema). If an explicit schema "
+"qualification is present, an error will occur if the user does not have the "
+"requisite permission on the named schema."
+msgstr ""
+"Pour accéder à tout objet d'un schéma, le droit "
+"<literal>db_schema:search</literal> est requis sur le schéma contenant "
+"l'objet. Quand un objet est référencé sans le nom du schéma, les schémas qui "
+"n'ont pas ce droit ne seront pas recherchés (exactement le même comportement "
+"que l'absence du droit <literal>USAGE</literal> sur le schéma). Si une "
+"qualification explicite du schéma est présent, une erreur surviendra si "
+"l'utilisateur n'a pas le droit requis sur le schéma nommé."
+
+#. sect1/sect2/sect3/para
+#: sepgsql.sgml:436
+msgid ""
+"The client must be allowed to access all referenced tables and columns, even "
+"if they originated from views which were then expanded, so that we apply "
+"consistent access control rules independent of the manner in which the table "
+"contents are referenced."
+msgstr ""
+"Le client doit être autorisé à accéder à toutes les tables et colonnes "
+"référencées, même si elles proviennent de vues qui ont été aplaties, pour "
+"pouvoir appliquer des règles de contrôles d'accès cohérentes indépendamment "
+"de la manière dont le contenu des tables est référencé."
+
+#. sect1/sect2/sect3/title
+#: sepgsql.sgml:451
+msgid "DDL Permissions"
+msgstr "Droits DDL"
+
+#. sect1/sect2/sect3/para
+#: sepgsql.sgml:453
+msgid ""
+"<productname>SELinux</productname> defines several permissions to control "
+"common operations for each object type; such as creation, alter, drop and "
+"relabel of security label. In addition, several object types have special "
+"permissions to control their characteristic operations; such as addition or "
+"deletion of name entries within a particular schema."
+msgstr ""
+"<productname>SELinux</productname> définit plusieurs droits pour contrôler "
+"les opérations standards pour chaque type d'objet&nbsp;: création, "
+"modification, suppression et changement du label de sécurité. De plus, "
+"certains types d'objet ont des droits spéciaux pour contrôler leurs "
+"opérations caractéristiques&nbsp;: ajout ou suppression d'entrées dans un "
+"schéma particulier."
+
+#. sect1/sect2/sect3/para
+#: sepgsql.sgml:460
+msgid ""
+"Creating a new database object requires <literal>create</literal> permission."
+" <productname>SELinux</productname> will grant or deny this permission based "
+"on the client's security label and the proposed security label for the new "
+"object. In some cases, additional privileges are required:"
+msgstr ""
+"Créer un objet de bases de données nécessite le droit "
+"<literal>create</literal>. <productname>SELinux</productname> acceptera ou "
+"refusera ce droit en se basant sur le label de sécurité du client et sur le "
+"label de sécurité proposé pour le nouvel objet. Dans certains cas, des droits"
+" supplémentaires sont demandés&nbsp;:"
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: sepgsql.sgml:469
+msgid ""
+"<link linkend=\"sql-createdatabase\"><command>CREATE "
+"DATABASE</command></link> additionally requires <literal>getattr</literal> "
+"permission for the source or template database."
+msgstr ""
+"<link linkend=\"sql-createdatabase\"><command>CREATE "
+"DATABASE</command></link> requiert en plus le droit "
+"<literal>getattr</literal> pour la base de données source ou modèle."
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: sepgsql.sgml:475
+msgid ""
+"Creating a schema object additionally requires <literal>add_name</literal> "
+"permission on the parent schema."
+msgstr ""
+"Créer un schéma requiert en plus le droit <literal>add_name</literal> sur le "
+"schéma parent."
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: sepgsql.sgml:481
+msgid ""
+"Creating a table additionally requires permission to create each individual "
+"table column, just as if each table column were a separate top-level object."
+msgstr ""
+"Créer une table requiert en plus le droit de créer chaque colonne de la "
+"table, tout comme si chaque colonne de la table était un objet séparé de "
+"haut-niveau."
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: sepgsql.sgml:488
+msgid ""
+"Creating a function marked as <literal>LEAKPROOF</literal> additionally "
+"requires <literal>install</literal> permission. (This permission is also "
+"checked when <literal>LEAKPROOF</literal> is set for an existing function.)"
+msgstr ""
+"Créer une fonction marquée <literal>LEAKPROOF</literal> requiert en plus le "
+"droit <literal>install</literal>. (Ce droit est aussi vérifié quand "
+"<literal>LEAKPROOF</literal> est configuré pour une fonction existante.)"
+
+#. sect1/sect2/sect3/para
+#: sepgsql.sgml:496
+msgid ""
+"When <literal>DROP</literal> command is executed, <literal>drop</literal> "
+"will be checked on the object being removed. Permissions will be also checked"
+" for objects dropped indirectly via <literal>CASCADE</literal>. Deletion of "
+"objects contained within a particular schema (tables, views, sequences and "
+"procedures) additionally requires <literal>remove_name</literal> on the "
+"schema."
+msgstr ""
+"Quand la commande <literal>DROP</literal> est exécutée, "
+"<literal>drop</literal> sera vérifié sur l'objet qui doit être supprimé. Les "
+"droits seront aussi vérifiés pour les objets supprimés indirectement via "
+"<literal>CASCADE</literal>. La suppression des objets contenus dans un schéma"
+" particulier (tables, vues, séquences et fonctions) nécessite habituellement "
+"<literal>remove_name</literal> sur le schéma."
+
+#. sect1/sect2/sect3/para
+#: sepgsql.sgml:504
+msgid ""
+"When <literal>ALTER</literal> command is executed, <literal>setattr</literal>"
+" will be checked on the object being modified for each object types, except "
+"for subsidiary objects such as the indexes or triggers of a table, where "
+"permissions are instead checked on the parent object. In some cases, "
+"additional permissions are required:"
+msgstr ""
+"Quand la commande <literal>ALTER</literal> est exécutée, "
+"<literal>setattr</literal> sera vérifié sur l'objet en cours de modification "
+"pour chaque type d'objet, sauf pour les objets sous-jacents comme les index "
+"ou les triggers d'une table. Pour ces derniers, les droits sont vérifiés sur "
+"l'objet parent. Dans certains cas, des droits supplémentaires sont "
+"réclamés&nbsp;:"
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: sepgsql.sgml:514
+msgid ""
+"Moving an object to a new schema additionally requires "
+"<literal>remove_name</literal> permission on the old schema and "
+"<literal>add_name</literal> permission on the new one."
+msgstr ""
+"Déplacer un objet vers un nouveau schéma réclame en plus le droit "
+"<literal>remove_name</literal> sur l'ancien schéma et le droit "
+"<literal>add_name</literal> sur le nouveau schéma."
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: sepgsql.sgml:521
+msgid ""
+"Setting the <literal>LEAKPROOF</literal> attribute on a function requires "
+"<literal>install</literal> permission."
+msgstr ""
+"Configurer l'attribut <literal>LEAKPROOF</literal> sur une fonction requiert "
+"le droit <literal>install</literal>."
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: sepgsql.sgml:527
+msgid ""
+"Using <link linkend=\"sql-security-label\"><command>SECURITY "
+"LABEL</command></link> on an object additionally requires "
+"<literal>relabelfrom</literal> permission for the object in conjunction with "
+"its old security label and <literal>relabelto</literal> permission for the "
+"object in conjunction with its new security label. (In cases where multiple "
+"label providers are installed and the user tries to set a security label, but"
+" it is not managed by <productname>SELinux</productname>, only "
+"<literal>setattr</literal> should be checked here. This is currently not done"
+" due to implementation restrictions.)"
+msgstr ""
+"Utiliser <link linkend=\"sql-security-label\"><command>SECURITY "
+"LABEL</command></link> sur un objet requiert en plus le droit "
+"<literal>relabelfrom</literal> pour l'objet en conjonction avec son ancien "
+"label et le droit <literal>relabelto</literal> pour l'objet en conjonction "
+"avec son nouveau label. (Dans les cas où plusieurs fournisseurs de label sont"
+" installés et que l'utilisateur essaie de configurer un label de sécurité "
+"mais qui est géré par <productname>SELinux</productname>, seul "
+"<literal>setattr</literal> peut être vérifié ici. Cela ne peut pas se faire "
+"actuellement à cause des restrictions de l'implémentation.)"
+
+#. sect1/sect2/sect3/title
+#: sepgsql.sgml:542
+msgid "Trusted Procedures"
+msgstr "Procédures de confiance"
+
+#. sect1/sect2/sect3/para
+#: sepgsql.sgml:544
+msgid ""
+"Trusted procedures are similar to security definer functions or setuid "
+"commands. <productname>SELinux</productname> provides a feature to allow "
+"trusted code to run using a security label different from that of the client,"
+" generally for the purpose of providing highly controlled access to sensitive"
+" data (e.g., rows might be omitted, or the precision of stored values might "
+"be reduced). Whether or not a function acts as a trusted procedure is "
+"controlled by its security label and the operating system security policy. "
+"For example:"
+msgstr ""
+"Les procédures de confiance sont similaires aux fonctions dont la sécurité "
+"est définie à la création ou aux commandes set-uid. "
+"<productname>SELinux</productname> propose une fonctionnalité qui permet "
+"d'autoriser un code de confiance à s'exécuter en utilisant un label de "
+"sécurité différent de celui du client, généralement pour donner un accès "
+"hautement contrôlé à des données sensibles (par exemple, des lignes peuvent "
+"être omises ou la précision des valeurs stockées peut être réduite). Que la "
+"fonction agisse ou pas comme une procédure de confiance est contrôlé par son "
+"label de sécurité et la politique de sécurité du système d'exploitation. Par "
+"exemple&nbsp;:"
+
+#. sect1/sect2/sect3/para
+#: sepgsql.sgml:575
+msgid "The above operations should be performed by an administrative user."
+msgstr ""
+"Les opérations ci-dessus doivent être réalisées par un utilisateur "
+"administrateur."
+
+#. sect1/sect2/sect3/para
+#: sepgsql.sgml:590
+msgid ""
+"In this case, a regular user cannot reference "
+"<literal>customer.credit</literal> directly, but a trusted procedure "
+"<literal>show_credit</literal> allows the user to print the credit card "
+"numbers of customers with some of the digits masked out."
+msgstr ""
+"Dans ce cas, un utilisateur standard ne peut pas faire référence à "
+"<literal>customer.credit</literal> directement mais une procédure de "
+"confiance comme <literal>show_credit</literal> lui permet d'afficher le "
+"numéro de carte de crédit des clients, avec quelques chiffres masqués."
+
+#. sect1/sect2/sect3/title
+#: sepgsql.sgml:598
+msgid "Dynamic Domain Transitions"
+msgstr "Transitions de domaine dynamique"
+
+#. sect1/sect2/sect3/para
+#: sepgsql.sgml:600
+msgid ""
+"It is possible to use SELinux's dynamic domain transition feature to switch "
+"the security label of the client process, the client domain, to a new "
+"context, if that is allowed by the security policy. The client domain needs "
+"the <literal>setcurrent</literal> permission and also "
+"<literal>dyntransition</literal> from the old to the new domain."
+msgstr ""
+"Il est possible d'utiliser la fonctionnalité de transition de domaine "
+"dynamique de SELinux pour basculer le label de sécurité du processus client, "
+"le domaine client, vers un nouveau contexte, s'il s'avère que c'est autorisé "
+"par la politique de sécurité. Le domaine client a besoin du droit "
+"<literal>setcurrent</literal> ainsi que du droit "
+"<literal>dyntransition</literal> de l'ancien domaine vers le nouveau domaine."
+
+#. sect1/sect2/sect3/para
+#: sepgsql.sgml:607
+msgid ""
+"Dynamic domain transitions should be considered carefully, because they allow"
+" users to switch their label, and therefore their privileges, at their "
+"option, rather than (as in the case of a trusted procedure) as mandated by "
+"the system. Thus, the <literal>dyntransition</literal> permission is only "
+"considered safe when used to switch to a domain with a smaller set of "
+"privileges than the original one. For example:"
+msgstr ""
+"Les transitions de domaine dynamique doivent être considérées avec attention "
+"car elles permettent aux utilisateurs de basculer leur label, et du coup "
+"leurs droits, quand ils le souhaitent, plutôt que (dans le cas d'une "
+"procédure de confiance) lorsque c'est demandé par le système. Du coup, le "
+"droit <literal>dyntransition</literal> est seulement considéré sûr quand il "
+"est utilisé pour basculer vers un domaine avec un plus petit ensemble de "
+"droits que le domaine original. Par exemple&nbsp;:"
+
+#. sect1/sect2/sect3/para
+#: sepgsql.sgml:632
+msgid ""
+"In this example above we were allowed to switch from the larger MCS range "
+"<literal>c1.c1023</literal> to the smaller range <literal>c1.c4</literal>, "
+"but switching back was denied."
+msgstr ""
+"Dans l'exemple ci-dessus, nous sommes autorisés à basculer du gros intervalle"
+" MCS <literal>c1.c1023</literal> vers l'intervalle <literal>c1.c4</literal> "
+"beaucoup plus petit. Par contre, la bascule inverse est interdite."
+
+#. sect1/sect2/sect3/para
+#: sepgsql.sgml:637
+msgid ""
+"A combination of dynamic domain transition and trusted procedure enables an "
+"interesting use case that fits the typical process life-cycle of connection "
+"pooling software. Even if your connection pooling software is not allowed to "
+"run most of SQL commands, you can allow it to switch the security label of "
+"the client using the <literal>sepgsql_setcon()</literal> function from within"
+" a trusted procedure; that should take some credential to authorize the "
+"request to switch the client label. After that, this session will have the "
+"privileges of the target user, rather than the connection pooler. The "
+"connection pooler can later revert the security label change by again using "
+"<literal>sepgsql_setcon()</literal> with <literal>NULL</literal> argument, "
+"again invoked from within a trusted procedure with appropriate permissions "
+"checks. The point here is that only the trusted procedure actually has "
+"permission to change the effective security label, and only does so when "
+"given proper credentials. Of course, for secure operation, the credential "
+"store (table, procedure definition, or whatever) must be protected from "
+"unauthorized access."
+msgstr ""
+"Une combinaison de transition de domaine dynamique et de procédure de "
+"confiance permet un cas d'utilisation intéressant qui correspond au cycle de "
+"vie typique d'un processus pour un logiciel de pooling de connexions. Même si"
+" votre pooler de connexions n'est pas autorisé à exécuter la plupart des "
+"commandes SQL, vous pouvez l'autoriser à basculer le label de sécurité du "
+"client en utilisant la fonction <literal>sepgsql_setcon()</literal> à "
+"l'intérieur d'une procédure de confiance. Après cela, cette session aura les "
+"droits de l'utilisateur cible plutôt que ceux du pooler de connexions. Le "
+"pooler de connexions peut ensuite annuler le changement du label de sécurité "
+"en utilisant de nouveau <literal>sepgsql_setcon()</literal> avec l'argument "
+"<literal>NULL</literal>, encore une fois en l'appelant à partir d'une "
+"procédure de confiance avec les droits appropriés. Le point ici est que seule"
+" la procédure de confiance a réellement le droit de modifier le label de "
+"sécurité en cours et ne le fait que si autorisé. Bien sûr, pour un traitement"
+" sécurisé, le stockage des autorisations (table, définition de procédure, ou "
+"autres) doit être protégé des accès non autorisés."
+
+#. sect1/sect2/sect3/title
+#: sepgsql.sgml:660
+msgid "Miscellaneous"
+msgstr "Divers"
+
+#. sect1/sect2/sect3/para
+#: sepgsql.sgml:662
+msgid ""
+"We reject the <link linkend=\"sql-load\"><command>LOAD</command></link> "
+"command across the board, because any module loaded could easily circumvent "
+"security policy enforcement."
+msgstr ""
+"Nous rejetons la commande <link linkend=\"sql-"
+"load\"><command>LOAD</command></link> car tout module chargé pourrait "
+"facilement court-circuiter la politique de sécurité."
+
+#. sect1/sect2/title
+#: sepgsql.sgml:670 sepgsql.sgml:676
+msgid "Sepgsql Functions"
+msgstr "Fonctions Sepgsql"
+
+#. sect1/sect2/para
+#: sepgsql.sgml:672
+msgid "<xref linkend=\"sepgsql-functions-table\"/> shows the available functions."
+msgstr ""
+"<xref linkend=\"sepgsql-functions-table\"/> affiche la liste des fonctions "
+"disponibles."
+
+#. sect1/sect2/table/tgroup/thead/row/entry/para
+#: sepgsql.sgml:681
+msgid "Function"
+msgstr "Fonction"
+
+#. sect1/sect2/table/tgroup/thead/row/entry/para
+#: sepgsql.sgml:684
+msgid "Description"
+msgstr "Description"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: sepgsql.sgml:692
+msgid "<function>sepgsql_getcon</function> () <returnvalue>text</returnvalue>"
+msgstr "<function>sepgsql_getcon</function> () <returnvalue>text</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: sepgsql.sgml:696
+msgid "Returns the client domain, the current security label of the client."
+msgstr "Renvoie le domaine client, le label de sécurité actuel du client."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: sepgsql.sgml:702
+msgid ""
+"<function>sepgsql_setcon</function> ( <type>text</type> ) "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<function>sepgsql_setcon</function> ( <type>text</type> ) "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: sepgsql.sgml:706
+msgid ""
+"Switches the client domain of the current session to the new domain, if "
+"allowed by the security policy. It also accepts <literal>NULL</literal> input"
+" as a request to transition to the client's original domain."
+msgstr ""
+"Bascule le domaine client de la session actuelle sur un autre domaine, si "
+"cela est autorisé par la politique de sécurité. Cette fonction accepte aussi "
+"<literal>NULL</literal> en entrée comme demande de transaction vers le "
+"domaine original du client."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: sepgsql.sgml:715
+msgid ""
+"<function>sepgsql_mcstrans_in</function> ( <type>text</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>sepgsql_mcstrans_in</function> ( <type>text</type> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: sepgsql.sgml:719
+msgid ""
+"Translates the given qualified MLS/MCS range into raw format if the mcstrans "
+"daemon is running."
+msgstr ""
+"Traduit l'intervalle MLS/MCS donné en un format brut si le démon mcstrans est"
+" en cours d'exécution."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: sepgsql.sgml:726
+msgid ""
+"<function>sepgsql_mcstrans_out</function> ( <type>text</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>sepgsql_mcstrans_out</function> ( <type>text</type> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: sepgsql.sgml:730
+msgid ""
+"Translates the given raw MLS/MCS range into qualified format if the mcstrans "
+"daemon is running."
+msgstr ""
+"Traduit l'intervalle MCS/MCS brut donné en son format qualifié si le démon "
+"mcstrans est en cours d'exécution."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: sepgsql.sgml:737
+msgid ""
+"<function>sepgsql_restorecon</function> ( <type>text</type> ) "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<function>sepgsql_restorecon</function> ( <type>text</type> ) "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: sepgsql.sgml:741
+msgid ""
+"Sets up initial security labels for all objects within the current database. "
+"The argument may be <literal>NULL</literal>, or the name of a specfile to be "
+"used as alternative of the system default."
+msgstr ""
+"Configure les labels de sécurité initiaux pour tous les objets à l'intérieur "
+"de la base de données actuelle. L'argument peut être NULL ou le nom d'un "
+"specfile à utiliser comme alternative du fichier système par défaut."
+
+#. sect1/sect2/title
+#: sepgsql.sgml:752
+msgid "Limitations"
+msgstr "Limitations"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: sepgsql.sgml:756
+msgid "Data Definition Language (DDL) Permissions"
+msgstr "Droits DDL"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: sepgsql.sgml:759
+msgid ""
+"Due to implementation restrictions, some DDL operations do not check "
+"permissions."
+msgstr ""
+"À cause de restrictions d'implémentations, certaines opérations DDL ne "
+"vérifient pas les droits."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: sepgsql.sgml:766
+msgid "Data Control Language (DCL) Permissions"
+msgstr "Droits DCL"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: sepgsql.sgml:769
+msgid ""
+"Due to implementation restrictions, DCL operations do not check permissions."
+msgstr ""
+"À cause de restrictions d'implémentations, les droits DCL ne vérifient pas "
+"les droits."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: sepgsql.sgml:776
+msgid "Row-level access control"
+msgstr "Contrôle d'accès au niveau ligne"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: sepgsql.sgml:779
+msgid ""
+"<productname>PostgreSQL</productname> supports row-level access, but "
+"<filename>sepgsql</filename> does not."
+msgstr ""
+"<productname>PostgreSQL</productname> propose le contrôle d'accès au niveau "
+"ligne. Cependant, <filename>sepgsql</filename> ne le supporte pas."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: sepgsql.sgml:786
+msgid "Covert channels"
+msgstr "Canaux cachés"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: sepgsql.sgml:789
+msgid ""
+"<filename>sepgsql</filename> does not try to hide the existence of a certain "
+"object, even if the user is not allowed to reference it. For example, we can "
+"infer the existence of an invisible object as a result of primary key "
+"conflicts, foreign key violations, and so on, even if we cannot obtain the "
+"contents of the object. The existence of a top secret table cannot be hidden;"
+" we only hope to conceal its contents."
+msgstr ""
+"<filename>sepgsql</filename> n'essaie pas de cacher l'existence d'un objet "
+"particulier, même si l'utilisateur n'est pas autorisé à y accéder. Par "
+"exemple, nous pouvons inférer l'existence d'un objet invisible suite à un "
+"conflit de clé primaire, à des violations de clés étrangères et ainsi de "
+"suite, même si nous ne pouvons pas accéder au contenu de ces objets. "
+"L'existence d'une table secrète ne peut pas être caché. Nous ne faisons que "
+"verrouiller l'accès à son contenu."
+
+#. sect1/sect2/title
+#: sepgsql.sgml:803
+msgid "External Resources"
+msgstr "Ressources externes"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: sepgsql.sgml:806
+msgid ""
+"<ulink url=\"https://wiki.postgresql.org/wiki/SEPostgreSQL_Introduction\">SE-"
+"PostgreSQL Introduction</ulink>"
+msgstr ""
+"<ulink url=\"https://wiki.postgresql.org/wiki/SEPostgreSQL_Introduction\">SE-"
+"PostgreSQL Introduction</ulink>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: sepgsql.sgml:809
+msgid ""
+"This wiki page provides a brief overview, security design, architecture, "
+"administration and upcoming features."
+msgstr ""
+"Cette page wiki fournit un bref aperçu, le concept de la sécurité, "
+"l'architecture, l'administration et les fonctionnalités futures."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: sepgsql.sgml:815
+msgid ""
+"<ulink url=\"https://access.redhat.com/documentation/en-"
+"us/red_hat_enterprise_linux/7/html/selinux_users_and_administrators_guide/index\">SELinux"
+" User's and Administrator's Guide</ulink>"
+msgstr ""
+"<ulink url=\"https://access.redhat.com/documentation/en-"
+"us/red_hat_enterprise_linux/7/html/selinux_users_and_administrators_guide/index\">SELinux"
+" User's and Administrator's Guide</ulink>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: sepgsql.sgml:818
+msgid ""
+"This document provides a wide spectrum of knowledge to administer "
+"<productname>SELinux</productname> on your systems. It focuses primarily on "
+"Red Hat operating systems, but is not limited to them."
+msgstr ""
+"Ce document fournit une connaissance large pour administrer "
+"<productname>SELinux</productname> sur vos systèmes. Il cible principalement "
+"les systèmes d'exploitation Red Hat mais n'y est pas limité."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: sepgsql.sgml:825
+msgid ""
+"<ulink url=\"https://fedoraproject.org/wiki/SELinux_FAQ\">Fedora SELinux "
+"FAQ</ulink>"
+msgstr ""
+"<ulink url=\"https://fedoraproject.org/wiki/SELinux_FAQ\">Fedora SELinux "
+"FAQ</ulink>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: sepgsql.sgml:828
+msgid ""
+"This document answers frequently asked questions about "
+"<productname>SELinux</productname>. It focuses primarily on Fedora, but is "
+"not limited to Fedora."
+msgstr ""
+"Ce document répond aux questions fréquemment posées sur "
+"<productname>SELinux</productname>. Il cible principalement Fedora mais n'y "
+"est pas limité."
+
+#. sect1/sect2/title
+#: sepgsql.sgml:838
+msgid "Author"
+msgstr "Auteur"
+
+#. sect1/sect2/para
+#: sepgsql.sgml:840
+msgid "KaiGai Kohei <email>kaigai@ak.jp.nec.com</email>"
+msgstr "KaiGai Kohei <email>kaigai@ak.jp.nec.com</email>"

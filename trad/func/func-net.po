@@ -1,0 +1,944 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 116 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: func/func-net.sgml:2
+msgid "Network Address Functions and Operators"
+msgstr "Fonctions et opérateurs pour les adresses réseau"
+
+#. sect1/para
+#: func/func-net.sgml:5
+msgid ""
+"The IP network address types, <type>cidr</type> and <type>inet</type>, "
+"support the usual comparison operators shown in <xref linkend=\"functions-"
+"comparison-op-table\"/> as well as the specialized operators and functions "
+"shown in <xref linkend=\"cidr-inet-operators-table\"/> and <xref "
+"linkend=\"cidr-inet-functions-table\"/>."
+msgstr ""
+"Les types pour les adresses réseau IP, <type>cidr</type> et "
+"<type>inet</type>, supportent les opérateurs de comparaison habituels "
+"indiqués dans <xref linkend=\"functions-comparison-op-table\"/> ainsi que les"
+" opérateurs et fonctions spécialisés indiqués dans <xref linkend=\"cidr-inet-"
+"operators-table\"/> et <xref linkend=\"cidr-inet-functions-table\"/>."
+
+#. sect1/para
+#: func/func-net.sgml:14
+msgid ""
+"Any <type>cidr</type> value can be cast to <type>inet</type> implicitly; "
+"therefore, the operators and functions shown below as operating on "
+"<type>inet</type> also work on <type>cidr</type> values. (Where there are "
+"separate functions for <type>inet</type> and <type>cidr</type>, it is because"
+" the behavior should be different for the two cases.) Also, it is permitted "
+"to cast an <type>inet</type> value to <type>cidr</type>. When this is done, "
+"any bits to the right of the netmask are silently zeroed to create a valid "
+"<type>cidr</type> value."
+msgstr ""
+"Toute valeur <type>cidr</type> peut être convertie implicitement en "
+"<type>inet</type>&nbsp;; de ce fait, les opérateurs et fonctions indiqués ici"
+" comme travaillant sur des valeurs <type>inet</type> fonctionnent aussi sur "
+"des valeurs <type>cidr</type>. (Quand il y a des fonctions séparées pour "
+"<type>inet</type> et <type>cidr</type>, c'est dû au comportement différent "
+"pour les deux cas.) De plus, il est permis de convertir une valeur "
+"<type>inet</type> en une valeur <type>cidr</type>. Quand cela se fait, tout "
+"bit à droite du masque réseau est mis à zéro silencieusement pour créer une "
+"valeur <type>cidr</type> valide."
+
+#. sect1/table/title
+#: func/func-net.sgml:25
+msgid "IP Address Operators"
+msgstr "Opérateurs d'adresse IP"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-net.sgml:30
+msgid "Operator"
+msgstr "Opérateur"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-net.sgml:33 func/func-net.sgml:242 func/func-net.sgml:527
+msgid "Description"
+msgstr "Description"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-net.sgml:36 func/func-net.sgml:245 func/func-net.sgml:530
+msgid "Example(s)"
+msgstr "Exemple(s)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:44
+msgid ""
+"<type>inet</type> <literal>&lt;&lt;</literal> <type>inet</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>inet</type> <literal>&lt;&lt;</literal> <type>inet</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:48
+msgid ""
+"Is subnet strictly contained by subnet? This operator, and the next four, "
+"test for subnet inclusion. They consider only the network parts of the two "
+"addresses (ignoring any bits to the right of the netmasks) and determine "
+"whether one network is identical to or a subnet of the other."
+msgstr ""
+"Le sous-réseau est-il strictement contenu dans l'autre sous-réseau&nbsp;? Cet"
+" opérateur, et les quatre suivants, testent l'inclusion du sous-réseau. Ils "
+"considèrent seulement les parties réseau des deux adresses (ignorant tout bit"
+" à droite des masques réseau), et déterminent si un réseau est identique ou "
+"un sous-réseau de l'autre."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:55
+msgid ""
+"<literal>inet '192.168.1.5' &lt;&lt; inet '192.168.1/24'</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>inet '192.168.1.5' &lt;&lt; inet '192.168.1/24'</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:59
+msgid ""
+"<literal>inet '192.168.0.5' &lt;&lt; inet '192.168.1/24'</literal> "
+"<returnvalue>f</returnvalue>"
+msgstr ""
+"<literal>inet '192.168.0.5' &lt;&lt; inet '192.168.1/24'</literal> "
+"<returnvalue>f</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:63
+msgid ""
+"<literal>inet '192.168.1/24' &lt;&lt; inet '192.168.1/24'</literal> "
+"<returnvalue>f</returnvalue>"
+msgstr ""
+"<literal>inet '192.168.1/24' &lt;&lt; inet '192.168.1/24'</literal> "
+"<returnvalue>f</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:70
+msgid ""
+"<type>inet</type> <literal>&lt;&lt;=</literal> <type>inet</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>inet</type> <literal>&lt;&lt;=</literal> <type>inet</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:74
+msgid "Is subnet contained by or equal to subnet?"
+msgstr ""
+"Est-ce que le sous-réseau est contenu dans ou égal au sous-réseau&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:77
+msgid ""
+"<literal>inet '192.168.1/24' &lt;&lt;= inet '192.168.1/24'</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>inet '192.168.1/24' &lt;&lt;= inet '192.168.1/24'</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:84
+msgid ""
+"<type>inet</type> <literal>&gt;&gt;</literal> <type>inet</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>inet</type> <literal>&gt;&gt;</literal> <type>inet</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:88
+msgid "Does subnet strictly contain subnet?"
+msgstr ""
+"Est-ce que ce sous-réseau est contenu strictement dans le sous-réseau&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:91
+msgid ""
+"<literal>inet '192.168.1/24' &gt;&gt; inet '192.168.1.5'</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>inet '192.168.1/24' &gt;&gt; inet '192.168.1.5'</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:98
+msgid ""
+"<type>inet</type> <literal>&gt;&gt;=</literal> <type>inet</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>inet</type> <literal>&gt;&gt;=</literal> <type>inet</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:102
+msgid "Does subnet contain or equal subnet?"
+msgstr "Est-ce que le sous-réseau contient ou est égal au sous-réseau&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:105
+msgid ""
+"<literal>inet '192.168.1/24' &gt;&gt;= inet '192.168.1/24'</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>inet '192.168.1/24' &gt;&gt;= inet '192.168.1/24'</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:112
+msgid ""
+"<type>inet</type> <literal>&amp;&amp;</literal> <type>inet</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>inet</type> <literal>&amp;&amp;</literal> <type>inet</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:116
+msgid "Does either subnet contain or equal the other?"
+msgstr "Est-ce qu'un des sous-réseaux contient ou est égale à l'autre&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:119
+msgid ""
+"<literal>inet '192.168.1/24' &amp;&amp; inet '192.168.1.80/28'</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>inet '192.168.1/24' &amp;&amp; inet '192.168.1.80/28'</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:123
+msgid ""
+"<literal>inet '192.168.1/24' &amp;&amp; inet '192.168.2.0/28'</literal> "
+"<returnvalue>f</returnvalue>"
+msgstr ""
+"<literal>inet '192.168.1/24' &amp;&amp; inet '192.168.2.0/28'</literal> "
+"<returnvalue>f</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:130
+msgid "<literal>~</literal> <type>inet</type> <returnvalue>inet</returnvalue>"
+msgstr "<literal>~</literal> <type>inet</type> <returnvalue>inet</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:134
+msgid "Computes bitwise NOT."
+msgstr "Calcule un NOT bit à bit."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:137
+msgid ""
+"<literal>~ inet '192.168.1.6'</literal> "
+"<returnvalue>63.87.254.249</returnvalue>"
+msgstr ""
+"<literal>~ inet '192.168.1.6'</literal> "
+"<returnvalue>63.87.254.249</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:144
+msgid ""
+"<type>inet</type> <literal>&amp;</literal> <type>inet</type> "
+"<returnvalue>inet</returnvalue>"
+msgstr ""
+"<type>inet</type> <literal>&amp;</literal> <type>inet</type> "
+"<returnvalue>inet</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:148
+msgid "Computes bitwise AND."
+msgstr "Calcule un AND bit à bit."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:151
+msgid ""
+"<literal>inet '192.168.1.6' &amp; inet '0.0.0.255'</literal> "
+"<returnvalue>0.0.0.6</returnvalue>"
+msgstr ""
+"<literal>inet '192.168.1.6' &amp; inet '0.0.0.255'</literal> "
+"<returnvalue>0.0.0.6</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:158
+msgid ""
+"<type>inet</type> <literal>|</literal> <type>inet</type> "
+"<returnvalue>inet</returnvalue>"
+msgstr ""
+"<type>inet</type> <literal>|</literal> <type>inet</type> "
+"<returnvalue>inet</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:162
+msgid "Computes bitwise OR."
+msgstr "Calcule un OR bit à bit."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:165
+msgid ""
+"<literal>inet '192.168.1.6' | inet '0.0.0.255'</literal> "
+"<returnvalue>192.168.1.255</returnvalue>"
+msgstr ""
+"<literal>inet '192.168.1.6' | inet '0.0.0.255'</literal> "
+"<returnvalue>192.168.1.255</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:172
+msgid ""
+"<type>inet</type> <literal>+</literal> <type>bigint</type> "
+"<returnvalue>inet</returnvalue>"
+msgstr ""
+"<type>inet</type> <literal>+</literal> <type>bigint</type> "
+"<returnvalue>inet</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:176 func/func-net.sgml:190
+msgid "Adds an offset to an address."
+msgstr "Ajoute un décalage à une adresse."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:179
+msgid ""
+"<literal>inet '192.168.1.6' + 25</literal> "
+"<returnvalue>192.168.1.31</returnvalue>"
+msgstr ""
+"<literal>inet '192.168.1.6' + 25</literal> "
+"<returnvalue>192.168.1.31</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:186
+msgid ""
+"<type>bigint</type> <literal>+</literal> <type>inet</type> "
+"<returnvalue>inet</returnvalue>"
+msgstr ""
+"<type>bigint</type> <literal>+</literal> <type>inet</type> "
+"<returnvalue>inet</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:193
+msgid ""
+"<literal>200 + inet '::ffff:fff0:1'</literal> "
+"<returnvalue>::ffff:255.240.0.201</returnvalue>"
+msgstr ""
+"<literal>200 + inet '::ffff:fff0:1'</literal> "
+"<returnvalue>::ffff:255.240.0.201</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:200
+msgid ""
+"<type>inet</type> <literal>-</literal> <type>bigint</type> "
+"<returnvalue>inet</returnvalue>"
+msgstr ""
+"<type>inet</type> <literal>-</literal> <type>bigint</type> "
+"<returnvalue>inet</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:204
+msgid "Subtracts an offset from an address."
+msgstr "Soustrait un décalage à une adresse."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:207
+msgid ""
+"<literal>inet '192.168.1.43' - 36</literal> "
+"<returnvalue>192.168.1.7</returnvalue>"
+msgstr ""
+"<literal>inet '192.168.1.43' - 36</literal> "
+"<returnvalue>192.168.1.7</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:214
+msgid ""
+"<type>inet</type> <literal>-</literal> <type>inet</type> "
+"<returnvalue>bigint</returnvalue>"
+msgstr ""
+"<type>inet</type> <literal>-</literal> <type>inet</type> "
+"<returnvalue>bigint</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:218
+msgid "Computes the difference of two addresses."
+msgstr "Calcule la différence de deux adresses."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:221
+msgid ""
+"<literal>inet '192.168.1.43' - inet '192.168.1.19'</literal> "
+"<returnvalue>24</returnvalue>"
+msgstr ""
+"<literal>inet '192.168.1.43' - inet '192.168.1.19'</literal> "
+"<returnvalue>24</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:225
+msgid ""
+"<literal>inet '::1' - inet '::ffff:1'</literal> "
+"<returnvalue>-4294901760</returnvalue>"
+msgstr ""
+"<literal>inet '::1' - inet '::ffff:1'</literal> "
+"<returnvalue>-4294901760</returnvalue>"
+
+#. sect1/table/title
+#: func/func-net.sgml:234
+msgid "IP Address Functions"
+msgstr "Fonctions des adresses IP"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-net.sgml:239 func/func-net.sgml:524
+msgid "Function"
+msgstr "Fonction"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-net.sgml:254
+msgid "abbrev"
+msgstr "abbrev"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:256
+msgid ""
+"<function>abbrev</function> ( <type>inet</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>abbrev</function> ( <type>inet</type> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:260
+msgid ""
+"Creates an abbreviated display format as text. (The result is the same as the"
+" <type>inet</type> output function produces; it is <quote>abbreviated</quote>"
+" only in comparison to the result of an explicit cast to <type>text</type>, "
+"which for historical reasons will never suppress the netmask part.)"
+msgstr ""
+"Crée un format d'affichage abrévié sous la forme d'un texte. (Le résultat est"
+" le même que ce que produit la fonction de sortie du type "
+"<type>inet</type>&nbsp;; c'est <quote>abrévié</quote> seulement en "
+"comparaison du résultat d'une conversion explicite vers du <type>text</type> "
+"qui, pour des raisons historiques, ne supprimera jamais la partie du masque "
+"réseau.)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:267
+msgid ""
+"<literal>abbrev(inet '10.1.0.0/32')</literal> "
+"<returnvalue>10.1.0.0</returnvalue>"
+msgstr ""
+"<literal>abbrev(inet '10.1.0.0/32')</literal> "
+"<returnvalue>10.1.0.0</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:274
+msgid ""
+"<function>abbrev</function> ( <type>cidr</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>abbrev</function> ( <type>cidr</type> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:278
+msgid ""
+"Creates an abbreviated display format as text. (The abbreviation consists of "
+"dropping all-zero octets to the right of the netmask; more examples are in "
+"<xref linkend=\"datatype-net-cidr-table\"/>.)"
+msgstr ""
+"Crée un format d'affichage abrévié sous la forme d'un texte. (L'abréviation "
+"consiste en la suppression des octets zéro à droite du masque réseau&nbsp;; "
+"il y a plus d'exemples dans <xref linkend=\"datatype-net-cidr-table\"/>.)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:284
+msgid ""
+"<literal>abbrev(cidr '10.1.0.0/16')</literal> "
+"<returnvalue>10.1/16</returnvalue>"
+msgstr ""
+"<literal>abbrev(cidr '10.1.0.0/16')</literal> "
+"<returnvalue>10.1/16</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-net.sgml:292
+msgid "broadcast"
+msgstr "broadcast"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:294
+msgid ""
+"<function>broadcast</function> ( <type>inet</type> ) "
+"<returnvalue>inet</returnvalue>"
+msgstr ""
+"<function>broadcast</function> ( <type>inet</type> ) "
+"<returnvalue>inet</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:298
+msgid "Computes the broadcast address for the address's network."
+msgstr "Calcule l'adresse de broadcast pour le réseau de l'adresse."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:301
+msgid ""
+"<literal>broadcast(inet '192.168.1.5/24')</literal> "
+"<returnvalue>192.168.1.255/24</returnvalue>"
+msgstr ""
+"<literal>broadcast(inet '192.168.1.5/24')</literal> "
+"<returnvalue>192.168.1.255/24</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-net.sgml:309
+msgid "family"
+msgstr "family"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:311
+msgid ""
+"<function>family</function> ( <type>inet</type> ) "
+"<returnvalue>integer</returnvalue>"
+msgstr ""
+"<function>family</function> ( <type>inet</type> ) "
+"<returnvalue>integer</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:315
+msgid ""
+"Returns the address's family: <literal>4</literal> for IPv4, "
+"<literal>6</literal> for IPv6."
+msgstr ""
+"Renvoie la famille de l'adresse&nbsp;: <literal>4</literal> pour IPv4, "
+"<literal>6</literal> pour IPv6."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:319
+msgid "<literal>family(inet '::1')</literal> <returnvalue>6</returnvalue>"
+msgstr "<literal>family(inet '::1')</literal> <returnvalue>6</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-net.sgml:327
+msgid "host"
+msgstr "host"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:329
+msgid ""
+"<function>host</function> ( <type>inet</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>host</function> ( <type>inet</type> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:333
+msgid "Returns the IP address as text, ignoring the netmask."
+msgstr ""
+"Renvoie l'adresse IP sous forme de texte, en ignorant le masque réseau."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:336
+msgid ""
+"<literal>host(inet '192.168.1.0/24')</literal> "
+"<returnvalue>192.168.1.0</returnvalue>"
+msgstr ""
+"<literal>host(inet '192.168.1.0/24')</literal> "
+"<returnvalue>192.168.1.0</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-net.sgml:344
+msgid "hostmask"
+msgstr "hostmask"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:346
+msgid ""
+"<function>hostmask</function> ( <type>inet</type> ) "
+"<returnvalue>inet</returnvalue>"
+msgstr ""
+"<function>hostmask</function> ( <type>inet</type> ) "
+"<returnvalue>inet</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:350
+msgid "Computes the host mask for the address's network."
+msgstr "Calcule le masque de l'hôte pour le réseau de l'adresse."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:353
+msgid ""
+"<literal>hostmask(inet '192.168.23.20/30')</literal> "
+"<returnvalue>0.0.0.3</returnvalue>"
+msgstr ""
+"<literal>hostmask(inet '192.168.23.20/30')</literal> "
+"<returnvalue>0.0.0.3</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-net.sgml:361
+msgid "inet_merge"
+msgstr "inet_merge"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:363
+msgid ""
+"<function>inet_merge</function> ( <type>inet</type>, <type>inet</type> ) "
+"<returnvalue>cidr</returnvalue>"
+msgstr ""
+"<function>inet_merge</function> ( <type>inet</type>, <type>inet</type> ) "
+"<returnvalue>cidr</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:367
+msgid "Computes the smallest network that includes both of the given networks."
+msgstr "Calcule le plus petit réseau qui inclut les deux réseaux donnés."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:370
+msgid ""
+"<literal>inet_merge(inet '192.168.1.5/24', inet '192.168.2.5/24')</literal> "
+"<returnvalue>192.168.0.0/22</returnvalue>"
+msgstr ""
+"<literal>inet_merge(inet '192.168.1.5/24', inet '192.168.2.5/24')</literal> "
+"<returnvalue>192.168.0.0/22</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-net.sgml:378
+msgid "inet_same_family"
+msgstr "inet_same_family"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:380
+msgid ""
+"<function>inet_same_family</function> ( <type>inet</type>, <type>inet</type> "
+") <returnvalue>boolean</returnvalue>"
+msgstr ""
+"<function>inet_same_family</function> ( <type>inet</type>, <type>inet</type> "
+") <returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:384
+msgid "Tests whether the addresses belong to the same IP family."
+msgstr "Teste si les adresses appartiennent à la même famille IP."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:387
+msgid ""
+"<literal>inet_same_family(inet '192.168.1.5/24', inet '::1')</literal> "
+"<returnvalue>f</returnvalue>"
+msgstr ""
+"<literal>inet_same_family(inet '192.168.1.5/24', inet '::1')</literal> "
+"<returnvalue>f</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-net.sgml:395
+msgid "masklen"
+msgstr "masklen"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:397
+msgid ""
+"<function>masklen</function> ( <type>inet</type> ) "
+"<returnvalue>integer</returnvalue>"
+msgstr ""
+"<function>masklen</function> ( <type>inet</type> ) "
+"<returnvalue>integer</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:401
+msgid "Returns the netmask length in bits."
+msgstr "Renvoie la longueur du masque réseau en bits."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:404
+msgid ""
+"<literal>masklen(inet '192.168.1.5/24')</literal> "
+"<returnvalue>24</returnvalue>"
+msgstr ""
+"<literal>masklen(inet '192.168.1.5/24')</literal> "
+"<returnvalue>24</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-net.sgml:412
+msgid "netmask"
+msgstr "netmask"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:414
+msgid ""
+"<function>netmask</function> ( <type>inet</type> ) "
+"<returnvalue>inet</returnvalue>"
+msgstr ""
+"<function>netmask</function> ( <type>inet</type> ) "
+"<returnvalue>inet</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:418
+msgid "Computes the network mask for the address's network."
+msgstr "Calcule le masque réseau pour le réseau de l'adresse."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:421
+msgid ""
+"<literal>netmask(inet '192.168.1.5/24')</literal> "
+"<returnvalue>255.255.255.0</returnvalue>"
+msgstr ""
+"<literal>netmask(inet '192.168.1.5/24')</literal> "
+"<returnvalue>255.255.255.0</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-net.sgml:429
+msgid "network"
+msgstr "réseau"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:431
+msgid ""
+"<function>network</function> ( <type>inet</type> ) "
+"<returnvalue>cidr</returnvalue>"
+msgstr ""
+"<function>network</function> ( <type>inet</type> ) "
+"<returnvalue>cidr</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:435
+msgid ""
+"Returns the network part of the address, zeroing out whatever is to the right"
+" of the netmask. (This is equivalent to casting the value to "
+"<type>cidr</type>.)"
+msgstr ""
+"Renvoie la partie réseau de l'adresse, mettant à zéro tout ce qui se trouve à"
+" droit du masque réseau. (Ceci est équivalent à convertir la valeur en "
+"<type>cidr</type>.)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:440
+msgid ""
+"<literal>network(inet '192.168.1.5/24')</literal> "
+"<returnvalue>192.168.1.0/24</returnvalue>"
+msgstr ""
+"<literal>network(inet '192.168.1.5/24')</literal> "
+"<returnvalue>192.168.1.0/24</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-net.sgml:448
+msgid "set_masklen"
+msgstr "set_masklen"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:450
+msgid ""
+"<function>set_masklen</function> ( <type>inet</type>, <type>integer</type> ) "
+"<returnvalue>inet</returnvalue>"
+msgstr ""
+"<function>set_masklen</function> ( <type>inet</type>, <type>integer</type> ) "
+"<returnvalue>inet</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:454
+msgid ""
+"Sets the netmask length for an <type>inet</type> value. The address part does"
+" not change."
+msgstr ""
+"Configure la longueur du masque réseau pour une valeur <type>inet</type>. La "
+"partie adresse ne change pas."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:458
+msgid ""
+"<literal>set_masklen(inet '192.168.1.5/24', 16)</literal> "
+"<returnvalue>192.168.1.5/16</returnvalue>"
+msgstr ""
+"<literal>set_masklen(inet '192.168.1.5/24', 16)</literal> "
+"<returnvalue>192.168.1.5/16</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:465
+msgid ""
+"<function>set_masklen</function> ( <type>cidr</type>, <type>integer</type> ) "
+"<returnvalue>cidr</returnvalue>"
+msgstr ""
+"<function>set_masklen</function> ( <type>cidr</type>, <type>integer</type> ) "
+"<returnvalue>cidr</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:469
+msgid ""
+"Sets the netmask length for a <type>cidr</type> value. Address bits to the "
+"right of the new netmask are set to zero."
+msgstr ""
+"Configure la longueur du masque réseau pour une valeur <type>cidr</type>. Les"
+" bits d'adresse à droit du nouveau masque réseau sont configurés à zéro."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:473
+msgid ""
+"<literal>set_masklen(cidr '192.168.1.0/24', 16)</literal> "
+"<returnvalue>192.168.0.0/16</returnvalue>"
+msgstr ""
+"<literal>set_masklen(cidr '192.168.1.0/24', 16)</literal> "
+"<returnvalue>192.168.0.0/16</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-net.sgml:481
+msgid "text"
+msgstr "text"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:483
+msgid ""
+"<function>text</function> ( <type>inet</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>text</function> ( <type>inet</type> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:487
+msgid ""
+"Returns the unabbreviated IP address and netmask length as text. (This has "
+"the same result as an explicit cast to <type>text</type>.)"
+msgstr ""
+"Renvoie l'adresse IP non abrévié et la longueur du masque réseau en texte. "
+"(Ceci a le même résultat qu'une conversion explicite vers <type>text</type>.)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:491
+msgid ""
+"<literal>text(inet '192.168.1.5')</literal> "
+"<returnvalue>192.168.1.5/32</returnvalue>"
+msgstr ""
+"<literal>text(inet '192.168.1.5')</literal> "
+"<returnvalue>192.168.1.5/32</returnvalue>"
+
+#. sect1/tip/para
+#: func/func-net.sgml:501
+msgid ""
+"The <function>abbrev</function>, <function>host</function>, and "
+"<function>text</function> functions are primarily intended to offer "
+"alternative display formats for IP addresses."
+msgstr ""
+"Les fonctions <function>abbrev</function>, <function>host</function> et "
+"<function>text</function> ont pour but principal d'offrir des formats "
+"d'affichage alternatifs pour les adresses IP."
+
+#. sect1/para
+#: func/func-net.sgml:508
+msgid ""
+"The MAC address types, <type>macaddr</type> and <type>macaddr8</type>, "
+"support the usual comparison operators shown in <xref linkend=\"functions-"
+"comparison-op-table\"/> as well as the specialized functions shown in <xref "
+"linkend=\"macaddr-functions-table\"/>. In addition, they support the bitwise "
+"logical operators <literal>~</literal>, <literal>&amp;</literal> and "
+"<literal>|</literal> (NOT, AND and OR), just as shown above for IP addresses."
+msgstr ""
+"Les types d'adresse MAC, <type>macaddr</type> et <type>macaddr8</type>, "
+"supportent les opérateurs de comparaison habituels indiqués dans <xref "
+"linkend=\"functions-comparison-op-table\"/> ainsi que les fonctions "
+"spécialisées indiquées dans <xref linkend=\"macaddr-functions-table\"/>. De "
+"plus, ils supportent les opérateurs logiques bit à bit <literal>~</literal>, "
+"<literal>&amp;</literal> et <literal>|</literal> (NOT, AND et OR), comme "
+"indiqué ci-dessus pour les adresses IP."
+
+#. sect1/table/title
+#: func/func-net.sgml:519
+msgid "MAC Address Functions"
+msgstr "Fonctions pour les adresses MAC"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-net.sgml:539
+msgid "trunc"
+msgstr "trunc"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:541
+msgid ""
+"<function>trunc</function> ( <type>macaddr</type> ) "
+"<returnvalue>macaddr</returnvalue>"
+msgstr ""
+"<function>trunc</function> ( <type>macaddr</type> ) "
+"<returnvalue>macaddr</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:545
+msgid ""
+"Sets the last 3 bytes of the address to zero. The remaining prefix can be "
+"associated with a particular manufacturer (using data not included in "
+"<productname>PostgreSQL</productname>)."
+msgstr ""
+"Configure les trois derniers octets de l'adresse à zéro. Le préfixe restant "
+"peut être associé avec un manufacturier particulier (en utilisant les données"
+" non inclus dans <productname>PostgreSQL</productname>)."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:550
+msgid ""
+"<literal>trunc(macaddr '12:34:56:78:90:ab')</literal> "
+"<returnvalue>12:34:56:00:00:00</returnvalue>"
+msgstr ""
+"<literal>trunc(macaddr '12:34:56:78:90:ab')</literal> "
+"<returnvalue>12:34:56:00:00:00</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:557
+msgid ""
+"<function>trunc</function> ( <type>macaddr8</type> ) "
+"<returnvalue>macaddr8</returnvalue>"
+msgstr ""
+"<function>trunc</function> ( <type>macaddr8</type> ) "
+"<returnvalue>macaddr8</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:561
+msgid ""
+"Sets the last 5 bytes of the address to zero. The remaining prefix can be "
+"associated with a particular manufacturer (using data not included in "
+"<productname>PostgreSQL</productname>)."
+msgstr ""
+"Configure les 5 derniers octets de l'adresse à zéro. Le préfixe restant peut "
+"être associé à un manufacturier particulier (en utilisant des données non "
+"inclus dans <productname>PostgreSQL</productname>)."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:566
+msgid ""
+"<literal>trunc(macaddr8 '12:34:56:78:90:ab:cd:ef')</literal> "
+"<returnvalue>12:34:56:00:00:00:00:00</returnvalue>"
+msgstr ""
+"<literal>trunc(macaddr8 '12:34:56:78:90:ab:cd:ef')</literal> "
+"<returnvalue>12:34:56:00:00:00:00:00</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-net.sgml:574
+msgid "macaddr8_set7bit"
+msgstr "macaddr8_set7bit"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:576
+msgid ""
+"<function>macaddr8_set7bit</function> ( <type>macaddr8</type> ) "
+"<returnvalue>macaddr8</returnvalue>"
+msgstr ""
+"<function>macaddr8_set7bit</function> ( <type>macaddr8</type> ) "
+"<returnvalue>macaddr8</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:580
+msgid ""
+"Sets the 7th bit of the address to one, creating what is known as modified "
+"EUI-64, for inclusion in an IPv6 address."
+msgstr ""
+"Configure le 7è bit de l'adresse à un, créant ce qui est connu comme un "
+"EUI-64 modifié, pour inclusion dans une adresse IPv6."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-net.sgml:584
+msgid ""
+"<literal>macaddr8_set7bit(macaddr8 '00:34:56:ab:cd:ef')</literal> "
+"<returnvalue>02:34:56:ff:fe:ab:cd:ef</returnvalue>"
+msgstr ""
+"<literal>macaddr8_set7bit(macaddr8 '00:34:56:ab:cd:ef')</literal> "
+"<returnvalue>02:34:56:ff:fe:ab:cd:ef</returnvalue>"

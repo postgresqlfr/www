@@ -1,0 +1,248 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 27 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/create_tablespace.sgml:8 ref/create_tablespace.sgml:12
+msgid "CREATE TABLESPACE"
+msgstr "CREATE TABLESPACE"
+
+#. refentry/refmeta
+#: ref/create_tablespace.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/create_tablespace.sgml:18
+msgid "<refname>CREATE TABLESPACE</refname>"
+msgstr "<refname>CREATE TABLESPACE</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/create_tablespace.sgml:19
+msgid "define a new tablespace"
+msgstr "Définir un nouvel tablespace"
+
+#. refentry/refsect1/title
+#: ref/create_tablespace.sgml:32
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/create_tablespace.sgml:35
+msgid ""
+"<command>CREATE TABLESPACE</command> registers a new cluster-wide tablespace."
+" The tablespace name must be distinct from the name of any existing "
+"tablespace in the database cluster."
+msgstr ""
+"<command>CREATE TABLESPACE</command> enregistre un nouveau tablespace pour la"
+" grappe de bases de données. Le nom du tablespace doit être distinct du nom "
+"de tout autre tablespace de la grappe."
+
+#. refentry/refsect1/para
+#: ref/create_tablespace.sgml:41
+msgid ""
+"A tablespace allows superusers to define an alternative location on the file "
+"system where the data files containing database objects (such as tables and "
+"indexes) can reside."
+msgstr ""
+"Un tablespace permet aux superutilisateurs de définir un nouvel emplacement "
+"sur le système de fichiers pour le stockage des fichiers de données contenant"
+" des objets de la base (comme les tables et les index)."
+
+#. refentry/refsect1/para
+#: ref/create_tablespace.sgml:47
+msgid ""
+"A user with appropriate privileges can pass <replaceable "
+"class=\"parameter\">tablespace_name</replaceable> to <command>CREATE "
+"DATABASE</command>, <command>CREATE TABLE</command>, <command>CREATE "
+"INDEX</command> or <command>ADD CONSTRAINT</command> to have the data files "
+"for these objects stored within the specified tablespace."
+msgstr ""
+"Un utilisateur disposant des droits appropriés peut passer <replaceable "
+"class=\"parameter\">nom_tablespace</replaceable> comme paramètre de "
+"<command>CREATE DATABASE</command>, <command>CREATE TABLE</command>, "
+"<command>CREATE INDEX</command> ou <command>ADD CONSTRAINT</command> pour que"
+" les fichiers de données de ces objets soient stockés à l'intérieur du "
+"tablespace spécifié."
+
+#. refentry/refsect1/warning/para
+#: ref/create_tablespace.sgml:56
+msgid ""
+"A tablespace cannot be used independently of the cluster in which it is "
+"defined; see <xref linkend=\"manage-ag-tablespaces\"/>."
+msgstr ""
+"Un tablespace ne peut pas être utilisé indépendamment de l'instance dans "
+"laquelle il a été défini&nbsp;; voir <xref linkend=\"manage-ag-"
+"tablespaces\"/>."
+
+#. refentry/refsect1/title
+#: ref/create_tablespace.sgml:64
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_tablespace.sgml:68
+msgid "<replaceable class=\"parameter\">tablespace_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_tablespace</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_tablespace.sgml:71
+msgid ""
+"The name of a tablespace to be created. The name cannot begin with "
+"<literal>pg_</literal>, as such names are reserved for system tablespaces."
+msgstr ""
+"Le nom du tablespace à créer. Le nom ne peut pas commencer par "
+"<literal>pg_</literal>, de tels noms sont réservés pour les tablespaces "
+"système."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_tablespace.sgml:79
+msgid "<replaceable class=\"parameter\">user_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_utilisateur</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_tablespace.sgml:82
+msgid ""
+"The name of the user who will own the tablespace. If omitted, defaults to the"
+" user executing the command. Only superusers can create tablespaces, but they"
+" can assign ownership of tablespaces to non-superusers."
+msgstr ""
+"Le nom de l'utilisateur, propriétaire du tablespace. En cas d'omission, il "
+"s'agit de l'utilisateur ayant exécuté la commande. Seuls les "
+"superutilisateurs peuvent créer des tablespaces mais ils peuvent en donner la"
+" propriété à des utilisateurs standard."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_tablespace.sgml:91
+msgid "<replaceable class=\"parameter\">directory</replaceable>"
+msgstr "<replaceable class=\"parameter\">répertoire</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_tablespace.sgml:94
+msgid ""
+"The directory that will be used for the tablespace. The directory must exist "
+"(<command>CREATE TABLESPACE</command> will not create it), should be empty, "
+"and must be owned by the <productname>PostgreSQL</productname> system user. "
+"The directory must be specified by an absolute path name."
+msgstr ""
+"Le répertoire qui sera utilisé pour le tablespace. Le répertoire doit exister"
+" (<command>CREATE TABLESPACE</command> ne le créera pas), doit être vide et "
+"doit appartenir à l'utilisateur système "
+"<productname>PostgreSQL</productname>. Le répertoire doit être spécifié par "
+"un chemin absolu."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_tablespace.sgml:104
+msgid "<replaceable class=\"parameter\">tablespace_option</replaceable>"
+msgstr "<replaceable class=\"parameter\">option_tablespace</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_tablespace.sgml:107
+msgid ""
+"A tablespace parameter to be set or reset. Currently, the only available "
+"parameters are <varname>seq_page_cost</varname>, "
+"<varname>random_page_cost</varname>, "
+"<varname>effective_io_concurrency</varname> and "
+"<varname>maintenance_io_concurrency</varname>. Setting these values for a "
+"particular tablespace will override the planner's usual estimate of the cost "
+"of reading pages from tables in that tablespace, and how many concurrent I/Os"
+" are issued, as established by the configuration parameters of the same name "
+"(see <xref linkend=\"guc-seq-page-cost\"/>, <xref linkend=\"guc-random-page-"
+"cost\"/>, <xref linkend=\"guc-effective-io-concurrency\"/>, <xref "
+"linkend=\"guc-maintenance-io-concurrency\"/>). This may be useful if one "
+"tablespace is located on a disk which is faster or slower than the remainder "
+"of the I/O subsystem."
+msgstr ""
+"Un paramètre du tablespace à configurer ou réinitialiser. Actuellement, les "
+"seuls paramètres disponibles sont <varname>seq_page_cost</varname> "
+"<varname>random_page_cost</varname>, "
+"<varname>effective_io_concurrency</varname> et "
+"<varname>maintenance_io_concurrency</varname>. Configurer une valeur pour un "
+"tablespace particulier surchargera l'estimation habituelle du planificateur "
+"pour le coût de lecture de pages pour les tables du tablespace, et le nombre "
+"d'I/O en parallèle, comme indiqué par les paramètres de configuration du même"
+" nom (voir <xref linkend=\"guc-seq-page-cost\"/>, <xref linkend=\"guc-random-"
+"page-cost\"/>, <xref linkend=\"guc-effective-io-concurrency\"/>, <xref "
+"linkend=\"guc-maintenance-io-concurrency\"/>). Ceci peut être utile si un "
+"tablespace se trouve sur un disque qui est plus rapide ou plus lent du reste "
+"du système d'entrées/sorties."
+
+#. refentry/refsect1/title
+#: ref/create_tablespace.sgml:128
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/create_tablespace.sgml:131
+msgid ""
+"<command>CREATE TABLESPACE</command> cannot be executed inside a transaction "
+"block."
+msgstr ""
+"<command>CREATE TABLESPACE</command> ne peut pas être exécuté à l'intérieur "
+"d'un bloc de transactions."
+
+#. refentry/refsect1/title
+#: ref/create_tablespace.sgml:137
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/create_tablespace.sgml:140
+msgid ""
+"To create a tablespace <literal>dbspace</literal> at file system location "
+"<literal>/data/dbs</literal>, first create the directory using operating "
+"system facilities and set the correct ownership:"
+msgstr ""
+"Pour créer un tablespace <literal>dbspace</literal> à l'emplacement "
+"<literal>/data/dbs</literal> du système de fichiers, créer d'abord le "
+"répertoire en utilisant les commandes du système d'exploitation et lui donner"
+" le propriétaire adéquat&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_tablespace.sgml:147
+msgid ""
+"Then issue the tablespace creation command inside "
+"<productname>PostgreSQL</productname>:"
+msgstr ""
+"Puis passer la commande de création de tablespace dans "
+"<productname>PostgreSQL</productname>:"
+
+#. refentry/refsect1/para
+#: ref/create_tablespace.sgml:155
+msgid ""
+"To create a tablespace owned by a different database user, use a command like"
+" this:"
+msgstr ""
+"Pour créer un tablespace appartenant à un autre utilisateur de base de "
+"données, utiliser une commande comme ceci&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/create_tablespace.sgml:163
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/create_tablespace.sgml:166
+msgid ""
+"<command>CREATE TABLESPACE</command> is a "
+"<productname>PostgreSQL</productname> extension."
+msgstr ""
+"<command>CREATE TABLESPACE</command> est une extension "
+"<productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/title
+#: ref/create_tablespace.sgml:172
+msgid "See Also"
+msgstr "Voir aussi"

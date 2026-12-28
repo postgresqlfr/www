@@ -1,0 +1,183 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 26 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/alter_trigger.sgml:8 ref/alter_trigger.sgml:12
+msgid "ALTER TRIGGER"
+msgstr "ALTER TRIGGER"
+
+#. refentry/refmeta
+#: ref/alter_trigger.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/alter_trigger.sgml:18
+msgid "<refname>ALTER TRIGGER</refname>"
+msgstr "<refname>ALTER TRIGGER</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/alter_trigger.sgml:19
+msgid "change the definition of a trigger"
+msgstr "Modifier la définition d'un trigger"
+
+#. refentry/refsect1/title
+#: ref/alter_trigger.sgml:30
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/alter_trigger.sgml:33
+msgid ""
+"<command>ALTER TRIGGER</command> changes properties of an existing trigger."
+msgstr "<command>ALTER TRIGGER</command> modifie les propriétés d'un trigger."
+
+#. refentry/refsect1/para
+#: ref/alter_trigger.sgml:38
+msgid ""
+"The <literal>RENAME</literal> clause changes the name of the given trigger "
+"without otherwise changing the trigger definition. If the table that the "
+"trigger is on is a partitioned table, then corresponding clone triggers in "
+"the partitions are renamed too."
+msgstr ""
+"La clause <literal>RENAME</literal> renomme le trigger sans en changer la "
+"définition. Si la table du trigger est une table partitionnée, alors les "
+"triggers clones correspondants dans les partitions sont aussi renommés."
+
+#. refentry/refsect1/para
+#: ref/alter_trigger.sgml:47
+msgid ""
+"The <literal>DEPENDS ON EXTENSION</literal> clause marks the trigger as "
+"dependent on an extension, such that if the extension is dropped, the trigger"
+" will automatically be dropped as well."
+msgstr ""
+"La clause <literal>DEPENDS ON EXTENSION</literal> marque le trigger comme "
+"dépendance de l'extension, pour qu'en cas de suppression de l'extension, le "
+"trigger soit lui-aussi supprimé automatiquement."
+
+#. refentry/refsect1/para
+#: ref/alter_trigger.sgml:53
+msgid ""
+"You must own the table on which the trigger acts to be allowed to change its "
+"properties."
+msgstr ""
+"Seul le propriétaire de la table sur laquelle le trigger agit peut modifier "
+"ses propriétés."
+
+#. refentry/refsect1/title
+#: ref/alter_trigger.sgml:58
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_trigger.sgml:62
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_trigger.sgml:65
+msgid "The name of an existing trigger to alter."
+msgstr "Le nom d'un trigger existant à modifier."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_trigger.sgml:71
+msgid "<replaceable class=\"parameter\">table_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_table</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_trigger.sgml:74
+msgid "The name of the table on which this trigger acts."
+msgstr "La table sur laquelle le trigger agit."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_trigger.sgml:80
+msgid "<replaceable class=\"parameter\">new_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_nom</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_trigger.sgml:83
+msgid "The new name for the trigger."
+msgstr "Le nouveau nom du trigger."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_trigger.sgml:89
+msgid "<replaceable class=\"parameter\">extension_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_extension</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_trigger.sgml:92
+msgid ""
+"The name of the extension that the trigger is to depend on (or no longer "
+"dependent on, if <literal>NO</literal> is specified). A trigger that's marked"
+" as dependent on an extension is automatically dropped when the extension is "
+"dropped."
+msgstr ""
+"Le nom de l'extension dont le trigger dépend (ou dont le trigger ne dépend "
+"plus si le mot-clé <literal>NO</literal> est ajouté). Un trigger dépendant "
+"d'une extension est automatiquement supprimé quand l'extension est supprimée."
+
+#. refentry/refsect1/title
+#: ref/alter_trigger.sgml:103
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/alter_trigger.sgml:106
+msgid ""
+"The ability to temporarily enable or disable a trigger is provided by <link "
+"linkend=\"sql-altertable\"><command>ALTER TABLE</command></link>, not by "
+"<command>ALTER TRIGGER</command>, because <command>ALTER TRIGGER</command> "
+"has no convenient way to express the option of enabling or disabling all of a"
+" table's triggers at once."
+msgstr ""
+"La possibilité d'activer ou de désactiver temporairement un trigger est "
+"offerte par <link linkend=\"sql-altertable\"><command>ALTER "
+"TABLE</command></link>, et non par <command>ALTER TRIGGER</command> qui ne "
+"permet pas d'agir sur tous les triggers d'une table en une seule opération."
+
+#. refentry/refsect1/title
+#: ref/alter_trigger.sgml:115
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/alter_trigger.sgml:118
+msgid "To rename an existing trigger:"
+msgstr "Renommer un trigger&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_trigger.sgml:124
+msgid "To mark a trigger as being dependent on an extension:"
+msgstr "Pour marquer un trigger comme dépendant d'une extension&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/alter_trigger.sgml:131
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/alter_trigger.sgml:134
+msgid ""
+"<command>ALTER TRIGGER</command> is a <productname>PostgreSQL</productname> "
+"extension of the SQL standard."
+msgstr ""
+"<command>ALTER TRIGGER</command> est une extension "
+"<productname>PostgreSQL</productname> au standard SQL."
+
+#. refentry/refsect1/title
+#: ref/alter_trigger.sgml:140
+msgid "See Also"
+msgstr "Voir aussi"

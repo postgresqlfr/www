@@ -1,0 +1,65 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 6 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: test-decoding.sgml:4
+msgid ""
+"test_decoding &mdash; SQL-based test/example module for WAL logical decoding"
+msgstr ""
+"test_decoding &mdash; module d'exemple et de test pour le décodage logique "
+"des journaux de transactions en SQL"
+
+#. sect1/indexterm/primary
+#: test-decoding.sgml:7
+msgid "test_decoding"
+msgstr "test_decoding"
+
+#. sect1/para
+#: test-decoding.sgml:11
+msgid ""
+"<filename>test_decoding</filename> is an example of a logical decoding output"
+" plugin. It doesn't do anything especially useful, but can serve as a "
+"starting point for developing your own output plugin."
+msgstr ""
+"<filename>test_decoding</filename> est un exemple de plugin de sortie pour le"
+" décodage logique. Il ne fait rien de particulièrement utile, mais peut "
+"servir de point de départ pour créer votre propre plugin de sortie."
+
+#. sect1/para
+#: test-decoding.sgml:17
+msgid ""
+"<filename>test_decoding</filename> receives WAL through the logical decoding "
+"mechanism and decodes it into text representations of the operations "
+"performed."
+msgstr ""
+"<filename>test_decoding</filename> reçoit les journaux de transactions à "
+"travers les mécanismes de décodage logique, et les décode sous forme de "
+"représentation au format texte des opérations effectuées."
+
+#. sect1/para
+#: test-decoding.sgml:23
+msgid ""
+"Typical output from this plugin, used over the SQL logical decoding "
+"interface, might be:"
+msgstr ""
+"La sortie typique de ce plugin, utilisé sur l'interface de décodage logique "
+"SQL, serait&nbsp;:"
+
+#. sect1/para
+#: test-decoding.sgml:43
+msgid ""
+"We can also get the changes of the in-progress transaction, and the typical "
+"output might be:"
+msgstr ""
+"Nous pouvons aussi obtenir les changements de transactions en cours. La "
+"sortie ressemblerait typiquement à ceci&nbsp;:"

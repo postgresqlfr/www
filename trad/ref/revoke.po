@@ -1,0 +1,399 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 1 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. refentry/refsect1/para
+#: ref/revoke.sgml:178
+msgid ""
+"If <literal>GRANTED BY</literal> is specified, only privileges granted by the"
+" specified role are revoked. A role can only revoke grants by another role if"
+" it inherits the privileges of that role."
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 1 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. refentry/refsect1/para
+#: ref/revoke.sgml:281
+#, fuzzy
+#| msgid ""
+#| "If the role executing <command>REVOKE</command> holds privileges indirectly "
+#| "via more than one role membership path, it is unspecified which containing "
+#| "role will be used to perform the command. In such cases it is best practice "
+#| "to use <command>SET ROLE</command> to become the specific role you want to do"
+#| " the <command>REVOKE</command> as. Failure to do so might lead to revoking "
+#| "privileges other than the ones you intended, or not revoking anything at all."
+msgid ""
+"If the role executing <command>REVOKE</command> holds privileges indirectly "
+"via more than one role membership path, it is unspecified which containing "
+"role will be used to perform the command. In such cases it is best practice "
+"to use <literal>GRANTED BY</literal> to specify which role you want to do the"
+" <command>REVOKE</command> as. Failure to do so might lead to revoking "
+"privileges other than the ones you intended, or not revoking anything at all."
+msgstr ""
+"Si le rôle exécutant <command>REVOKE</command> détient les droits "
+"indirectement via plus d'un chemin d'appartenance, le rôle indiqué comme "
+"ayant effectué la commande est non déterminable à l'avance. Dans de tels cas,"
+" il est préférable d'utiliser <command>SET ROLE</command> pour devenir le "
+"rôle que vous souhaitez voir exécuter la commande <command>REVOKE</command>. "
+"Ne pas faire cela peut avoir comme résultat de supprimer des droits autres "
+"que ceux que vous vouliez, voire même de ne rien supprimer du tout."
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 27 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/revoke.sgml:8 ref/revoke.sgml:12
+msgid "REVOKE"
+msgstr "REVOKE"
+
+#. refentry/refmeta
+#: ref/revoke.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/revoke.sgml:18
+msgid "<refname>REVOKE</refname>"
+msgstr "<refname>REVOKE</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/revoke.sgml:19
+msgid "remove access privileges"
+msgstr "supprime les droits d'accès"
+
+#. refentry/refsect1/title
+#: ref/revoke.sgml:144
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/revoke.sgml:147
+msgid ""
+"The <command>REVOKE</command> command revokes previously granted privileges "
+"from one or more roles. The key word <literal>PUBLIC</literal> refers to the "
+"implicitly defined group of all roles."
+msgstr ""
+"La commande <command>REVOKE</command> retire des droits précédemment "
+"attribués à un ou plusieurs rôles. Le mot clé <literal>PUBLIC</literal> fait "
+"référence au groupe implicitement défini de tous les rôles."
+
+#. refentry/refsect1/para
+#: ref/revoke.sgml:154
+msgid ""
+"See the description of the <link linkend=\"sql-"
+"grant\"><command>GRANT</command></link> command for the meaning of the "
+"privilege types."
+msgstr ""
+"Voir la description de la commande <link linkend=\"sql-"
+"grant\"><command>GRANT</command></link> pour connaître la signification des "
+"types de droits."
+
+#. refentry/refsect1/para
+#: ref/revoke.sgml:159
+msgid ""
+"Note that any particular role will have the sum of privileges granted "
+"directly to it, privileges granted to any role it is presently a member of, "
+"and privileges granted to <literal>PUBLIC</literal>. Thus, for example, "
+"revoking <literal>SELECT</literal> privilege from <literal>PUBLIC</literal> "
+"does not necessarily mean that all roles have lost <literal>SELECT</literal> "
+"privilege on the object: those who have it granted directly or via another "
+"role will still have it. Similarly, revoking <literal>SELECT</literal> from a"
+" user might not prevent that user from using <literal>SELECT</literal> if "
+"<literal>PUBLIC</literal> or another membership role still has "
+"<literal>SELECT</literal> rights."
+msgstr ""
+"Notez qu'un rôle possède la somme des droits qui lui ont été donnés "
+"directement, des droits qui ont été donnés à un rôle dont il est membre et "
+"des droits donnés à <literal>PUBLIC</literal>. Ainsi, par exemple, retirer "
+"les droits de <literal>SELECT</literal> à <literal>PUBLIC</literal> ne veut "
+"pas nécessairement dire que plus aucun rôle n'a le droit de faire de "
+"<literal>SELECT</literal> sur l'objet&nbsp;: ceux qui en avaient obtenu le "
+"droit directement ou via un autre rôle l'ont toujours. De même, révoquer "
+"<literal>SELECT</literal> d'un utilisateur ne l'empêchera peut-être pas "
+"d'utiliser <literal>SELECT</literal> si <literal>PUBLIC</literal> ou un autre"
+" de ses rôle a toujours les droits <literal>SELECT</literal>."
+
+#. refentry/refsect1/para
+#: ref/revoke.sgml:172
+msgid ""
+"If <literal>GRANT OPTION FOR</literal> is specified, only the grant option "
+"for the privilege is revoked, not the privilege itself. Otherwise, both the "
+"privilege and the grant option are revoked."
+msgstr ""
+"Si <literal>GRANT OPTION FOR</literal> est précisé, seul l'option de "
+"transmission de droit (grant option) est supprimée, pas le droit lui même. "
+"Sinon, le droit et l'option de transmission de droits sont révoqués."
+
+#. refentry/refsect1/para
+#: ref/revoke.sgml:184
+msgid ""
+"If a user holds a privilege with grant option and has granted it to other "
+"users then the privileges held by those other users are called dependent "
+"privileges. If the privilege or the grant option held by the first user is "
+"being revoked and dependent privileges exist, those dependent privileges are "
+"also revoked if <literal>CASCADE</literal> is specified; if it is not, the "
+"revoke action will fail. This recursive revocation only affects privileges "
+"that were granted through a chain of users that is traceable to the user that"
+" is the subject of this <literal>REVOKE</literal> command. Thus, the affected"
+" users might effectively keep the privilege if it was also granted through "
+"other users."
+msgstr ""
+"Si un utilisateur détient un privilège avec le droit de le transmettre, et "
+"qu'il l'a transmis à d'autres utilisateurs, alors les droits de ceux-ci sont "
+"appelés des droits dépendants. Si les droits ou le droit de transmettre du "
+"premier utilisateur sont supprimés, et que des droits dépendants existent, "
+"alors ces droits dépendants sont aussi supprimés si l'option "
+"<literal>CASCADE</literal> est utilisée. Dans le cas contraire, la "
+"suppression de droits est refusée. Cette révocation récursive n'affecte que "
+"les droits qui avaient été attribués à travers une chaîne d'utilisateurs "
+"traçable jusqu'à l'utilisateur qui subit la commande "
+"<literal>REVOKE</literal>. Du coup, les utilisateurs affectés peuvent "
+"finalement garder le droit s'il avait aussi été attribué via d'autres "
+"utilisateurs."
+
+#. refentry/refsect1/para
+#: ref/revoke.sgml:198
+msgid ""
+"When revoking privileges on a table, the corresponding column privileges (if "
+"any) are automatically revoked on each column of the table, as well. On the "
+"other hand, if a role has been granted privileges on a table, then revoking "
+"the same privileges from individual columns will have no effect."
+msgstr ""
+"En cas de révocation des droits sur une table, les droits sur les colonnes "
+"correspondantes (s'il y en a) sont automatiquement révoqués pour toutes les "
+"colonnes de la table en même temps. D'un autre côté, si un rôle a des droits "
+"sur une table, supprimer les mêmes droits pour des colonnes individuelles "
+"n'aura aucun effet."
+
+#. refentry/refsect1/para
+#: ref/revoke.sgml:205
+msgid ""
+"When revoking membership in a role, <literal>GRANT OPTION</literal> is "
+"instead called <literal>ADMIN OPTION</literal>, but the behavior is similar. "
+"Note that, in releases prior to <productname>PostgreSQL</productname> 16, "
+"dependent privileges were not tracked for grants of role membership, and thus"
+" <literal>CASCADE</literal> had no effect for role membership. This is no "
+"longer the case. Note also that this form of the command does not allow the "
+"noise word <literal>GROUP</literal> in <replaceable "
+"class=\"parameter\">role_specification</replaceable>."
+msgstr ""
+"Lors de la révocation de l'appartenance d'un rôle, <literal>GRANT "
+"OPTION</literal> est appelé <literal>ADMIN OPTION</literal> mais le "
+"comportement est similaire. Notez que, dans les versions antérieures à "
+"<productname>PostgreSQL</productname> 16, les droits dépendants n'étaient pas"
+" tracés pour l'ajout de membres et, de ce fait, <literal>CASCADE</literal> "
+"n'avait pas d'effet sur les membres. Ce n'est plus le cas. Notez aussi que "
+"cette forme de la commande ne permet pas le mot <literal>GROUP</literal>. "
+"dans <replaceable class=\"parameter\">role_specification</replaceable>."
+
+#. refentry/refsect1/para
+#: ref/revoke.sgml:217
+msgid ""
+"Just as <literal>ADMIN OPTION</literal> can be removed from an existing role "
+"grant, it is also possible to revoke <literal>INHERIT OPTION</literal> or "
+"<literal>SET OPTION</literal>. This is equivalent to setting the value of the"
+" corresponding option to <literal>FALSE</literal>."
+msgstr ""
+"Tout comme <literal>ADMIN OPTION</literal> peut être supprimé d'un don "
+"existant de rôle, il est aussi possible de révoquer <literal>INHERIT "
+"OPTION</literal> ou <literal>SET OPTION</literal>. Ceci est équivalent à "
+"configurer la valeur de l'option correspondante à <literal>FALSE</literal>."
+
+#. refentry/refsect1/title
+#: ref/revoke.sgml:225
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/revoke.sgml:228
+msgid ""
+"A user can only revoke privileges that were granted directly by that user. "
+"If, for example, user A has granted a privilege with grant option to user B, "
+"and user B has in turn granted it to user C, then user A cannot revoke the "
+"privilege directly from C. Instead, user A could revoke the grant option from"
+" user B and use the <literal>CASCADE</literal> option so that the privilege "
+"is in turn revoked from user C. For another example, if both A and B have "
+"granted the same privilege to C, A can revoke their own grant but not B's "
+"grant, so C will still effectively have the privilege."
+msgstr ""
+"Un utilisateur ne peut révoquer que les droits qu'il a donnés directement. "
+"Si, par exemple, un utilisateur A a donné un droit et la possibilité de le "
+"transmettre à un utilisateur B, et que B à son tour l'a donné à C, alors A ne"
+" peut pas retirer directement le droit de C. À la place, il peut supprimer le"
+" droit de transmettre à B et utiliser l'option <literal>CASCADE</literal> "
+"pour que le droit soit automatiquement supprimé à C. Autre exemple, si A et B"
+" ont donné le même droit à C, A peut révoquer son propre don de droit mais "
+"pas celui de B, donc C dispose toujours de ce droit."
+
+#. refentry/refsect1/para
+#: ref/revoke.sgml:240
+msgid ""
+"When a non-owner of an object attempts to <command>REVOKE</command> "
+"privileges on the object, the command will fail outright if the user has no "
+"privileges whatsoever on the object. As long as some privilege is available, "
+"the command will proceed, but it will revoke only those privileges for which "
+"the user has grant options. The <command>REVOKE ALL PRIVILEGES</command> "
+"forms will issue a warning message if no grant options are held, while the "
+"other forms will issue a warning if grant options for any of the privileges "
+"specifically named in the command are not held. (In principle these "
+"statements apply to the object owner as well, but since the owner is always "
+"treated as holding all grant options, the cases can never occur.)"
+msgstr ""
+"Lorsqu'un utilisateur, non propriétaire de l'objet, essaie de révoquer "
+"(<command>REVOKE</command>) des droits sur l'objet, la commande échoue si "
+"l'utilisateur n'a aucun droit sur l'objet. Tant que certains droits sont "
+"disponibles, la commande s'exécute mais ne sont supprimés que les droits dont"
+" l'utilisateur a l'option de transmission. La forme <command>REVOKE ALL "
+"PRIVILEGES</command> affiche un message d'avertissement si les options de "
+"transmissions pour un des droits nommés spécifiquement dans la commande ne "
+"sont pas possédés. (En principe, ces instructions s'appliquent aussi au "
+"propriétaire de l'objet mais comme le propriétaire est toujours traité comme "
+"celui détenant toutes les options de transmission, ces cas n'arrivent "
+"jamais.)"
+
+#. refentry/refsect1/para
+#: ref/revoke.sgml:254
+msgid ""
+"If a superuser chooses to issue a <command>GRANT</command> or "
+"<command>REVOKE</command> command, the command is performed as though it were"
+" issued by the owner of the affected object. (Since roles do not have owners,"
+" in the case of a <command>GRANT</command> of role membership, the command is"
+" performed as though it were issued by the bootstrap superuser.) Since all "
+"privileges ultimately come from the object owner (possibly indirectly via "
+"chains of grant options), it is possible for a superuser to revoke all "
+"privileges, but this might require use of <literal>CASCADE</literal> as "
+"stated above."
+msgstr ""
+"Si un superutilisateur choisit d'exécuter une commande "
+"<command>GRANT</command> ou <command>REVOKE</command>, la commande est "
+"exécutée comme si elle était lancée par le propriétaire de l'objet affecté. "
+"(Comme les rôles n'ont pas de propriétaires, dans le cas d'un "
+"<command>GRANT</command> pour un rôle, la commande est réalisée comme si elle"
+" avait été exécuté par le premier superutilisateur.) Comme tous les droits "
+"proviennent du propriétaire d'un objet (directement ou via une chaîne de "
+"transmissions de droits), un superutilisateur peut supprimer tous les droits "
+"sur un objet mais cela peut nécessiter l'utilisation de "
+"<literal>CASCADE</literal> comme expliqué précédemment."
+
+#. refentry/refsect1/para
+#: ref/revoke.sgml:266
+msgid ""
+"<command>REVOKE</command> can also be done by a role that is not the owner of"
+" the affected object, but is a member of the role that owns the object, or is"
+" a member of a role that holds privileges <literal>WITH GRANT "
+"OPTION</literal> on the object. In this case the command is performed as "
+"though it were issued by the containing role that actually owns the object or"
+" holds the privileges <literal>WITH GRANT OPTION</literal>. For example, if "
+"table <literal>t1</literal> is owned by role <literal>g1</literal>, of which "
+"role <literal>u1</literal> is a member, then <literal>u1</literal> can revoke"
+" privileges on <literal>t1</literal> that are recorded as being granted by "
+"<literal>g1</literal>. This would include grants made by "
+"<literal>u1</literal> as well as by other members of role "
+"<literal>g1</literal>."
+msgstr ""
+"<command>REVOKE</command> peut aussi être effectué par un rôle qui n'est pas "
+"le propriétaire de l'objet affecté mais qui est un membre du rôle qui possède"
+" l'objet ou qui est un membre d'un rôle qui détient les droits <literal>WITH "
+"GRANT OPTION</literal> sur cet objet. Dans ce cas, la commande est exécutée "
+"comme si elle avait été exécutée par le rôle qui possède réellement l'objet "
+"ou détient les droits <literal>WITH GRANT OPTION</literal>. Par exemple, si "
+"la table <literal>t1</literal> est possédée par le rôle "
+"<literal>g1</literal>, dont le rôle <literal>u1</literal> est membre, alors "
+"<literal>u1</literal> peut supprimer des droits sur <literal>t1</literal> qui"
+" sont enregistrés comme donnés par <literal>g1</literal>. Ceci incluera les "
+"dons de droits effectués par <literal>u1</literal> ainsi que ceux effectués "
+"par les autres membres du rôle <literal>g1</literal>."
+
+#. refentry/refsect1/para
+#: ref/revoke.sgml:291
+msgid ""
+"See <xref linkend=\"ddl-priv\"/> for more information about specific "
+"privilege types, as well as how to inspect objects' privileges."
+msgstr ""
+"Voir <xref linkend=\"ddl-priv\"/> pour plus d'informations sur les types de "
+"droit spécifiques, ainsi que sur la façon d'inspecter les droits sur les "
+"objets."
+
+#. refentry/refsect1/title
+#: ref/revoke.sgml:297
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/revoke.sgml:300
+msgid ""
+"Revoke insert privilege for the public on table <literal>films</literal>:"
+msgstr ""
+"Enlève au groupe public le droit d'insérer des lignes dans la table "
+"<literal>films</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/revoke.sgml:309
+msgid ""
+"Revoke all privileges from user <literal>manuel</literal> on view "
+"<literal>kinds</literal>:"
+msgstr ""
+"Supprime tous les droits de l'utilisateur <literal>manuel</literal> sur la "
+"vue <literal>genres</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/revoke.sgml:316
+msgid ""
+"Note that this actually means <quote>revoke all privileges that I "
+"granted</quote>."
+msgstr ""
+"Notez que ceci signifie en fait <quote>révoque tous les droits que j'ai "
+"donné</quote>."
+
+#. refentry/refsect1/para
+#: ref/revoke.sgml:321
+msgid ""
+"Revoke membership in role <literal>admins</literal> from user "
+"<literal>joe</literal>:"
+msgstr ""
+"Supprime l'appartenance de l'utilisateur <literal>joe</literal> au rôle "
+"<literal>admins</literal>&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/revoke.sgml:329
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/revoke.sgml:332
+msgid ""
+"The compatibility notes of the <link linkend=\"sql-"
+"grant\"><command>GRANT</command></link> command apply analogously to "
+"<command>REVOKE</command>. The keyword <literal>RESTRICT</literal> or "
+"<literal>CASCADE</literal> is required according to the standard, but "
+"<productname>PostgreSQL</productname> assumes <literal>RESTRICT</literal> by "
+"default."
+msgstr ""
+"La note de compatibilité de la commande <link linkend=\"sql-"
+"grant\"><command>GRANT</command></link> s'applique par analogie à "
+"<command>REVOKE</command>. Les mots clés <literal>RESTRICT</literal> ou "
+"<literal>CASCADE</literal> sont requis d'après le standard, mais "
+"<productname>PostgreSQL</productname> utilise <literal>RESTRICT</literal> par"
+" défaut."
+
+#. refentry/refsect1/title
+#: ref/revoke.sgml:341
+msgid "See Also"
+msgstr "Voir aussi"

@@ -9,6 +9,12 @@ Les derniers articles des blogs francophones consacrés à PostgreSQL.
 Flux Atom : <https://postgresqlfr.github.io/planete/feed.atom>
 
 
+## [Traqueur et travailleur bloqué](http://pgphil.ovh)
+
+*pgphil.ovh — 2026/12/28 19:10*
+
+Démonstration d'une fonctionnalité améliorée du traqueur dans l'analyse des verrous : propagation des bloqueurs finaux d'un worker enfant (ici le REPACK decoding worker de PostgreSQL 19) vers la session cliente leader [Lire plus…](http://pgphil.ovh)
+
 ## [PostgreSQL Conference Europe 2026](https://www.loxodata.com/post/pgconf-eu-2026-report/)
 
 *www.loxodata.com — 2026/12/22 10:00*
@@ -20,12 +26,6 @@ Retour sur la PostgreSQL Conference Europe 2026 Cette année, la PostgreSQL Conf
 *blog.dalibo.com — 2026/12/21 07:00*
 
 Lyon, le 21 décembre 2026 CloudNativePG ou comment embarquer un éléphant sur un porte-conteneurs ! Jusqu’ici, la modification des quantités de RAM ou de CPU sur nos Clusters entraînait systématiquement le redémarrage des instances. Depuis la version 1.35 de Kubernetes, une nouvelle fonctionnalité (In-Place Pod Resize) nous permet de limiter ce comportement ! Voyons comment CloudNativePG en tire partie 🔍. Comportement actuel Si vous utilisez CloudNativePG actuellement, vous savez que si un changement survient sur le paramètre requests.cpu ou limits.memory d’un Cluster, les instances de celui-ci doivent redémarrer. L’opérateur fait en sorte de le faire en mode Rolling Update. C’est… [Lire plus…](https://blog.dalibo.com//2026/12/21/cnpg-14.html)
-
-## [Plongez dans le monde de CloudNativePG #14 - resourcesUpdateStrategy: inPlace expliqué](https://blog.dalibo.com//2026/12/18/cnpg-14.html)
-
-*blog.dalibo.com — 2026/12/18 07:00*
-
-Lyon, le 17 décembre 2026 CloudNativePG ou comment embarquer un éléphant sur un porte-conteneurs ! Jusqu’ici, la modification des quantités de RAM ou de CPU sur nos Clusters entraînait systématiquement le redémarrage des instances. Depuis la version 1.35 de Kubernetes, une nouvelle fonctionnalité (In-Place Pod Resize) nous permet de limiter ce comportement ! Voyons comment CloudNativePG en tire parti 🔍. Comportement actuel Si vous utilisez CloudNativePG actuellement, vous savez que si un changement survient sur le paramètre requests.cpu ou limits.memory d’un Cluster, les instances de celui-ci doivent redémarrer. L’opérateur fait en sorte de le faire en mode Rolling Update. C’est… [Lire plus…](https://blog.dalibo.com//2026/12/18/cnpg-14.html)
 
 ## [Traqueur et verrouillage passé](http://pgphil.ovh/traqueur_19_13.php)
 
@@ -75,12 +75,6 @@ Version v11.00.00-alpha du traqueur pour PostgreSQL 15 à 19. Première version 
 
 Un cas d'usage du traqueur : diagnostiquer un blocage lors d'une mise à jour applicative (DDL) à chaud, quelques conseils pour y remédier [Lire plus…](http://pgphil.ovh/traqueur_17_01.php)
 
-## [Concepts](http://pgphil.ovh/concepts_2026.php)
-
-*pgphil.ovh — 2026/11/27 13:30*
-
-Mise à jour de mes concepts sur les bases de données, le rôle du DBA avec le Cloud, l'IA et les nouveaux défis [Lire plus…](http://pgphil.ovh/concepts_2026.php)
-
 ## [Retour sur le DevFest Toulouse 2026](https://www.loxodata.com/post/devfest-toulouse-2026/)
 
 *www.loxodata.com — 2026/11/23 15:00*
@@ -122,6 +116,12 @@ Lu ces dernières semaines : Postgres 19: How Our Advice Has Changed Since We Wr
 *www.loxodata.com — 2026/10/20 09:30*
 
 Le PostgreSQL Global Development Group a annoncé la publication de la première Release Candidate de PostgreSQL 19. En tant que Release Candidate, la version de PostgreSQL 19 RC1 sera quasiment identique à la publication initiale de PostgreSQL 19, cependant, des corrections pourront être appliquées avant la mise à disposition de la version finale de PostgreSQL 19. La prochaine mise à jour planifiée pour les versions supportées de PostgreSQL, prévue le 12 novembre 2026, inclura un grand nombre de correctifs. Pour cette raison, l’équipe de publication a décidé d’intégrer ces correctifs dans PostgreSQL 19 avant sa sortie officielle. Cela signifie qu’une… [Lire plus…](https://www.loxodata.com/post/postgresql-19-rc1/)
+
+## [Plongez dans le monde de CloudNativePG #13 - OOM Kill et QoS](https://blog.dalibo.com//2026/10/02/cnpg-13.html)
+
+*blog.dalibo.com — 2026/10/02 07:00*
+
+Lyon, le 2 octobre 2026 CloudNativePG ou comment embarquer un éléphant sur un porte-conteneurs ! Il faut s’attendre à de nombreux changements lorsqu’une instance est déployée dans Kubernetes. L’un d’eux concerne la gestion de la mémoire et plus spécifiquement le mécanisme d’éviction en cas de surconsommation mémoire. Regardons cela de plus près ! Good old days L’installation sur serveur physique et celle sur machine virtuelle étaient, jusqu’à peu, les méthodes privilégiées pour déployer PostgreSQL. Dans la majorité des cas, les machines utilisées étaient, et sont encore, dédiées à nos bases de données. Une machine = une instance PostgreSQL. Le principe… [Lire plus…](https://blog.dalibo.com//2026/10/02/cnpg-13.html)
 
 ## [Inspecter un catalogue avec pg\_migrate](https://fljd.in/2026/09/15/inspecter-un-catalogue-avec-pg_migrate/)
 

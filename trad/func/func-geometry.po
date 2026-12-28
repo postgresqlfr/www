@@ -1,0 +1,2058 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 244 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: func/func-geometry.sgml:2
+msgid "Geometric Functions and Operators"
+msgstr "Fonctions et opérateurs de géométrie"
+
+#. sect1/para
+#: func/func-geometry.sgml:5
+msgid ""
+"The geometric types <type>point</type>, <type>box</type>, <type>lseg</type>, "
+"<type>line</type>, <type>path</type>, <type>polygon</type>, and "
+"<type>circle</type> have a large set of native support functions and "
+"operators, shown in <xref linkend=\"functions-geometry-op-table\"/>, <xref "
+"linkend=\"functions-geometry-func-table\"/>, and <xref linkend=\"functions-"
+"geometry-conv-table\"/>."
+msgstr ""
+"Les types géométriques <type>point</type>, <type>box</type>, "
+"<type>lseg</type>, <type>line</type>, <type>path</type>, <type>polygon</type>"
+" et <type>circle</type> ont un large ensemble des fonctions et opérateurs de "
+"support natifs, affichés dans <xref linkend=\"functions-geometry-op-"
+"table\"/>, <xref linkend=\"functions-geometry-func-table\"/> et <xref "
+"linkend=\"functions-geometry-conv-table\"/>."
+
+#. sect1/table/title
+#: func/func-geometry.sgml:15
+msgid "Geometric Operators"
+msgstr "Opérateurs géométriques"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-geometry.sgml:20
+msgid "Operator"
+msgstr "Opérateur"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-geometry.sgml:23 func/func-geometry.sgml:650
+#: func/func-geometry.sgml:917
+msgid "Description"
+msgstr "Description"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-geometry.sgml:26 func/func-geometry.sgml:653
+#: func/func-geometry.sgml:920
+msgid "Example(s)"
+msgstr "Exemple(s)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:34
+msgid ""
+"<replaceable>geometric_type</replaceable> <literal>+</literal> "
+"<type>point</type> "
+"<returnvalue><replaceable>geometric_type</replaceable></returnvalue>"
+msgstr ""
+"<replaceable>geometric_type</replaceable> <literal>+</literal> "
+"<type>point</type> "
+"<returnvalue><replaceable>geometric_type</replaceable></returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:38
+msgid ""
+"Adds the coordinates of the second <type>point</type> to those of each point "
+"of the first argument, thus performing translation. Available for "
+"<type>point</type>, <type>box</type>, <type>path</type>, <type>circle</type>."
+msgstr ""
+"Ajoute les coordonnées du deuxième <type>point</type> à celles du premier "
+"argument, réalisant ainsi la translation. Disponible pour les types "
+"<type>point</type>, <type>box</type>, <type>path</type>, <type>circle</type>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:44
+msgid ""
+"<literal>box '(1,1),(0,0)' + point '(2,0)'</literal> "
+"<returnvalue>(3,1),(2,0)</returnvalue>"
+msgstr ""
+"<literal>box '(1,1),(0,0)' + point '(2,0)'</literal> "
+"<returnvalue>(3,1),(2,0)</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:51
+msgid ""
+"<type>path</type> <literal>+</literal> <type>path</type> "
+"<returnvalue>path</returnvalue>"
+msgstr ""
+"<type>path</type> <literal>+</literal> <type>path</type> "
+"<returnvalue>path</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:55
+msgid "Concatenates two open paths (returns NULL if either path is closed)."
+msgstr ""
+"Concatène deux chemins ouverts (renvoie NULL si un des chemins est fermé)."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:58
+msgid ""
+"<literal>path '[(0,0),(1,1)]' + path '[(2,2),(3,3),(4,4)]'</literal> "
+"<returnvalue>[(0,0),(1,1),(2,2),(3,3),(4,4)]</returnvalue>"
+msgstr ""
+"<literal>path '[(0,0),(1,1)]' + path '[(2,2),(3,3),(4,4)]'</literal> "
+"<returnvalue>[(0,0),(1,1),(2,2),(3,3),(4,4)]</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:65
+msgid ""
+"<replaceable>geometric_type</replaceable> <literal>-</literal> "
+"<type>point</type> "
+"<returnvalue><replaceable>geometric_type</replaceable></returnvalue>"
+msgstr ""
+"<replaceable>geometric_type</replaceable> <literal>-</literal> "
+"<type>point</type> "
+"<returnvalue><replaceable>geometric_type</replaceable></returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:69
+msgid ""
+"Subtracts the coordinates of the second <type>point</type> from those of each"
+" point of the first argument, thus performing translation. Available for "
+"<type>point</type>, <type>box</type>, <type>path</type>, <type>circle</type>."
+msgstr ""
+"Soustrait les coordonnées du deuxième <type>point</type> de celle de chaque "
+"point du premier argument, réalisant ainsi la translation. Disponible pour "
+"les types <type>point</type>, <type>box</type>, <type>path</type>, "
+"<type>circle</type>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:75
+msgid ""
+"<literal>box '(1,1),(0,0)' - point '(2,0)'</literal> "
+"<returnvalue>(-1,1),(-2,0)</returnvalue>"
+msgstr ""
+"<literal>box '(1,1),(0,0)' - point '(2,0)'</literal> "
+"<returnvalue>(-1,1),(-2,0)</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:82
+msgid ""
+"<replaceable>geometric_type</replaceable> <literal>*</literal> "
+"<type>point</type> "
+"<returnvalue><replaceable>geometric_type</replaceable></returnvalue>"
+msgstr ""
+"<replaceable>geometric_type</replaceable> <literal>*</literal> "
+"<type>point</type> "
+"<returnvalue><replaceable>geometric_type</replaceable></returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:86
+msgid ""
+"Multiplies each point of the first argument by the second <type>point</type> "
+"(treating a point as being a complex number represented by real and imaginary"
+" parts, and performing standard complex multiplication). If one interprets "
+"the second <type>point</type> as a vector, this is equivalent to scaling the "
+"object's size and distance from the origin by the length of the vector, and "
+"rotating it counterclockwise around the origin by the vector's angle from the"
+" <replaceable>x</replaceable> axis. Available for <type>point</type>, "
+"<type>box</type>,"
+msgstr ""
+"Multiplie chaque point du premier argument avec le second <type>point</type> "
+"(traitant un point comme étant un nombre complexe représenté par une partie "
+"réelle et une partie imaginaire, et réalisant ainsi une multiplication "
+"standard complexe). Si on interprète le deuxième <type>point</type> comme un "
+"vecteur, ceci est équivalent à mettre à l'échelle la taille et la distance de"
+" l'objet de l'origine par la longueur de la vecteur, et en faisant une "
+"rotation en sens inverse de l'horloge autour de l'origine par l'angle du "
+"vecteur sur l'axe <replaceable>x</replaceable>. Disponible pour les types "
+"<type>point</type>, <type>box</type>,"
+
+#. sect1/table/tgroup/tbody/row/entry/para/footnote/para
+#: func/func-geometry.sgml:95
+msgid ""
+"<quote>Rotating</quote> a box with these operators only moves its corner "
+"points: the box is still considered to have sides parallel to the axes. Hence"
+" the box's size is not preserved, as a true rotation would do."
+msgstr ""
+"Faire une <quote>Rotation</quote> d'une boîte avec ces opérateurs déplace "
+"seulement ses coins&nbsp;: la boîte est toujours considérée avoir des côtés "
+"parallèles sur les axes. De ce fait, la taille de la boîte n'est pas "
+"préservée, bien qu'une vraie rotation le ferait."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:99
+msgid "<type>path</type>, <type>circle</type>."
+msgstr "<type>path</type>, <type>circle</type>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:102
+msgid ""
+"<literal>path '((0,0),(1,0),(1,1))' * point '(3.0,0)'</literal> "
+"<returnvalue>((0,0),(3,0),(3,3))</returnvalue>"
+msgstr ""
+"<literal>path '((0,0),(1,0),(1,1))' * point '(3.0,0)'</literal> "
+"<returnvalue>((0,0),(3,0),(3,3))</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:106
+msgid ""
+"<literal>path '((0,0),(1,0),(1,1))' * point(cosd(45), sind(45))</literal> "
+"<returnvalue>((0,0),&zwsp;(0.7071067811865475,0.7071067811865475),&zwsp;(0,1.414213562373095))</returnvalue>"
+msgstr ""
+"<literal>path '((0,0),(1,0),(1,1))' * point(cosd(45), sind(45))</literal> "
+"<returnvalue>((0,0),&zwsp;(0.7071067811865475,0.7071067811865475),&zwsp;(0,1.414213562373095))</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:113
+msgid ""
+"<replaceable>geometric_type</replaceable> <literal>/</literal> "
+"<type>point</type> "
+"<returnvalue><replaceable>geometric_type</replaceable></returnvalue>"
+msgstr ""
+"<replaceable>geometric_type</replaceable> <literal>/</literal> "
+"<type>point</type> "
+"<returnvalue><replaceable>geometric_type</replaceable></returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:117
+msgid ""
+"Divides each point of the first argument by the second <type>point</type> "
+"(treating a point as being a complex number represented by real and imaginary"
+" parts, and performing standard complex division). If one interprets the "
+"second <type>point</type> as a vector, this is equivalent to scaling the "
+"object's size and distance from the origin down by the length of the vector, "
+"and rotating it clockwise around the origin by the vector's angle from the "
+"<replaceable>x</replaceable> axis. Available for <type>point</type>, "
+"<type>box</type>,<footnoteref linkend=\"functions-geometry-rotation-fn\"/> "
+"<type>path</type>, <type>circle</type>."
+msgstr ""
+"Divise chaque point du premier argument par le deuxième <type>point</type> "
+"(traitant un point comme étant un nombre complexe représenté par les parties "
+"réelle et imaginaire, et réalisant la division complexe standard). Si on "
+"interprète le deuxième <type>point</type> comme un vecteur, ceci est "
+"équivalent à mettre à l'échelle la taille et la distance de l'objet à partir "
+"de l'origine sur la longueur du vecteur et en faisant une rotation en sens "
+"inverse de l'horloge autour de l'origine par l'angle du vecteur sur l'axe "
+"<replaceable>x</replaceable>. Disponible pour les types <type>point</type>, "
+"<type>box</type>,<footnoteref linkend=\"functions-geometry-rotation-fn\"/> "
+"<type>path</type>, <type>circle</type>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:130
+msgid ""
+"<literal>path '((0,0),(1,0),(1,1))' / point '(2.0,0)'</literal> "
+"<returnvalue>((0,0),(0.5,0),(0.5,0.5))</returnvalue>"
+msgstr ""
+"<literal>path '((0,0),(1,0),(1,1))' / point '(2.0,0)'</literal> "
+"<returnvalue>((0,0),(0.5,0),(0.5,0.5))</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:134
+msgid ""
+"<literal>path '((0,0),(1,0),(1,1))' / point(cosd(45), sind(45))</literal> "
+"<returnvalue>((0,0),&zwsp;(0.7071067811865476,-0.7071067811865476),&zwsp;(1.4142135623730951,0))</returnvalue>"
+msgstr ""
+"<literal>path '((0,0),(1,0),(1,1))' / point(cosd(45), sind(45))</literal> "
+"<returnvalue>((0,0),&zwsp;(0.7071067811865476,-0.7071067811865476),&zwsp;(1.4142135623730951,0))</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:141
+msgid ""
+"<literal>@-@</literal> <replaceable>geometric_type</replaceable> "
+"<returnvalue>double precision</returnvalue>"
+msgstr ""
+"<literal>@-@</literal> <replaceable>geometric_type</replaceable> "
+"<returnvalue>double precision</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:145 func/func-geometry.sgml:793
+msgid ""
+"Computes the total length. Available for <type>lseg</type>, "
+"<type>path</type>."
+msgstr ""
+"Calcule la longueur totale. Disponible pour les types <type>lseg</type>, "
+"<type>path</type>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:149
+msgid ""
+"<literal>@-@ path '[(0,0),(1,0),(1,1)]'</literal> "
+"<returnvalue>2</returnvalue>"
+msgstr ""
+"<literal>@-@ path '[(0,0),(1,0),(1,1)]'</literal> "
+"<returnvalue>2</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:156
+msgid ""
+"<literal>@@</literal> <replaceable>geometric_type</replaceable> "
+"<returnvalue>point</returnvalue>"
+msgstr ""
+"<literal>@@</literal> <replaceable>geometric_type</replaceable> "
+"<returnvalue>point</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:160
+msgid ""
+"Computes the center point. Available for <type>box</type>, <type>lseg</type>,"
+" <type>polygon</type>, <type>circle</type>."
+msgstr ""
+"Calcule le point central. Disponible pour les types <type>box</type>, "
+"<type>lseg</type>, <type>path</type>, <type>polygon</type>, "
+"<type>circle</type>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:165
+msgid ""
+"<literal>@@ box '(2,2),(0,0)'</literal> <returnvalue>(1,1)</returnvalue>"
+msgstr ""
+"<literal>@@ box '(2,2),(0,0)'</literal> <returnvalue>(1,1)</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:172
+msgid ""
+"<literal>#</literal> <replaceable>geometric_type</replaceable> "
+"<returnvalue>integer</returnvalue>"
+msgstr ""
+"<literal>#</literal> <replaceable>geometric_type</replaceable> "
+"<returnvalue>integer</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:176 func/func-geometry.sgml:811
+msgid ""
+"Returns the number of points. Available for <type>path</type>, "
+"<type>polygon</type>."
+msgstr ""
+"Renvoie le nombre de points. Disponible pour les types <type>path</type>, "
+"<type>polygon</type>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:180
+msgid ""
+"<literal># path '((1,0),(0,1),(-1,0))'</literal> <returnvalue>3</returnvalue>"
+msgstr ""
+"<literal># path '((1,0),(0,1),(-1,0))'</literal> <returnvalue>3</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:187
+msgid ""
+"<replaceable>geometric_type</replaceable> <literal>#</literal> "
+"<replaceable>geometric_type</replaceable> <returnvalue>point</returnvalue>"
+msgstr ""
+"<replaceable>geometric_type</replaceable> <literal>#</literal> "
+"<replaceable>geometric_type</replaceable> <returnvalue>point</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:191
+msgid ""
+"Computes the point of intersection, or NULL if there is none. Available for "
+"<type>lseg</type>, <type>line</type>."
+msgstr ""
+"Calcule le point d'intersection, ou NULL s'il n'y en a pas. Disponible pour "
+"les types <type>lseg</type>, <type>line</type>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:195
+msgid ""
+"<literal>lseg '[(0,0),(1,1)]' # lseg '[(1,0),(0,1)]'</literal> "
+"<returnvalue>(0.5,0.5)</returnvalue>"
+msgstr ""
+"<literal>lseg '[(0,0),(1,1)]' # lseg '[(1,0),(0,1)]'</literal> "
+"<returnvalue>(0.5,0.5)</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:202
+msgid ""
+"<type>box</type> <literal>#</literal> <type>box</type> "
+"<returnvalue>box</returnvalue>"
+msgstr ""
+"<type>box</type> <literal>#</literal> <type>box</type> "
+"<returnvalue>box</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:206
+msgid "Computes the intersection of two boxes, or NULL if there is none."
+msgstr "Calcule l'intersection de deux boîtes, ou NULL s'il n'y en a pas."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:209
+msgid ""
+"<literal>box '(2,2),(-1,-1)' # box '(1,1),(-2,-2)'</literal> "
+"<returnvalue>(1,1),(-1,-1)</returnvalue>"
+msgstr ""
+"<literal>box '(2,2),(-1,-1)' # box '(1,1),(-2,-2)'</literal> "
+"<returnvalue>(1,1),(-1,-1)</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:216
+msgid ""
+"<replaceable>geometric_type</replaceable> <literal>##</literal> "
+"<replaceable>geometric_type</replaceable> <returnvalue>point</returnvalue>"
+msgstr ""
+"<replaceable>geometric_type</replaceable> <literal>##</literal> "
+"<replaceable>geometric_type</replaceable> <returnvalue>point</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:220
+msgid ""
+"Computes the closest point to the first object on the second object. "
+"Available for these pairs of types: (<type>point</type>, <type>box</type>), "
+"(<type>point</type>, <type>lseg</type>), (<type>point</type>, "
+"<type>line</type>), (<type>lseg</type>, <type>box</type>), "
+"(<type>lseg</type>, <type>lseg</type>), (<type>line</type>, "
+"<type>lseg</type>)."
+msgstr ""
+"Calcule le point le plus proche du premier objet à partir du deuxième objet. "
+"Disponible pour ces paires de types&nbsp;: (<type>point</type>, "
+"<type>box</type>), (<type>point</type>, <type>lseg</type>), "
+"(<type>point</type>, <type>line</type>), (<type>lseg</type>, "
+"<type>box</type>), (<type>lseg</type>, <type>lseg</type>), "
+"(<type>line</type>, <type>lseg</type>)."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:230
+msgid ""
+"<literal>point '(0,0)' ## lseg '[(2,0),(0,2)]'</literal> "
+"<returnvalue>(1,1)</returnvalue>"
+msgstr ""
+"<literal>point '(0,0)' ## lseg '[(2,0),(0,2)]'</literal> "
+"<returnvalue>(1,1)</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:237
+msgid ""
+"<replaceable>geometric_type</replaceable> <literal>&lt;-&gt;</literal> "
+"<replaceable>geometric_type</replaceable> <returnvalue>double "
+"precision</returnvalue>"
+msgstr ""
+"<replaceable>geometric_type</replaceable> <literal>&lt;-&gt;</literal> "
+"<replaceable>geometric_type</replaceable> <returnvalue>double "
+"precision</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:241
+msgid ""
+"Computes the distance between the objects. Available for all seven geometric "
+"types, for all combinations of <type>point</type> with another geometric "
+"type, and for these additional pairs of types: (<type>box</type>, "
+"<type>lseg</type>), (<type>lseg</type>, <type>line</type>), "
+"(<type>polygon</type>, <type>circle</type>) (and the commutator cases)."
+msgstr ""
+"Calcule la distance entre les objets. Disponible pour les sept types "
+"géométriques, pour toutes les combinaisons du <type>point</type> avec un "
+"autre type géométrique, et pour ces paires supplémentaires de types&nbsp;: "
+"(<type>box</type>, <type>lseg</type>), (<type>lseg</type>, "
+"<type>line</type>), (<type>polygon</type>, <type>circle</type>) (et les cas "
+"de commutation)."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:251
+msgid ""
+"<literal>circle '&lt;(0,0),1&gt;' &lt;-&gt; circle "
+"'&lt;(5,0),1&gt;'</literal> <returnvalue>3</returnvalue>"
+msgstr ""
+"<literal>circle '&lt;(0,0),1&gt;' &lt;-&gt; circle "
+"'&lt;(5,0),1&gt;'</literal> <returnvalue>3</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:258
+msgid ""
+"<replaceable>geometric_type</replaceable> <literal>@&gt;</literal> "
+"<replaceable>geometric_type</replaceable> <returnvalue>boolean</returnvalue>"
+msgstr ""
+"<replaceable>geometric_type</replaceable> <literal>@&gt;</literal> "
+"<replaceable>geometric_type</replaceable> <returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:262
+msgid ""
+"Does first object contain second? Available for these pairs of types: "
+"(<literal>box</literal>, <literal>point</literal>), (<literal>box</literal>, "
+"<literal>box</literal>), (<literal>path</literal>, <literal>point</literal>),"
+" (<literal>polygon</literal>, <literal>point</literal>), "
+"(<literal>polygon</literal>, <literal>polygon</literal>), "
+"(<literal>circle</literal>, <literal>point</literal>), "
+"(<literal>circle</literal>, <literal>circle</literal>)."
+msgstr ""
+"Est-ce que le premier objet contient le second&nbsp;? Disponible pour ces "
+"paires de types&nbsp;: (<literal>box</literal>, <literal>point</literal>), "
+"(<literal>box</literal>, <literal>box</literal>), (<literal>path</literal>, "
+"<literal>point</literal>), (<literal>polygon</literal>, "
+"<literal>point</literal>), (<literal>polygon</literal>, "
+"<literal>polygon</literal>), (<literal>circle</literal>, "
+"<literal>point</literal>), (<literal>circle</literal>, "
+"<literal>circle</literal>)."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:273
+msgid ""
+"<literal>circle '&lt;(0,0),2&gt;' @&gt; point '(1,1)'</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>circle '&lt;(0,0),2&gt;' @&gt; point '(1,1)'</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:280
+msgid ""
+"<replaceable>geometric_type</replaceable> <literal>&lt;@</literal> "
+"<replaceable>geometric_type</replaceable> <returnvalue>boolean</returnvalue>"
+msgstr ""
+"<replaceable>geometric_type</replaceable> <literal>&lt;@</literal> "
+"<replaceable>geometric_type</replaceable> <returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:284
+msgid ""
+"Is first object contained in or on second? Available for these pairs of "
+"types: (<literal>point</literal>, <literal>box</literal>), "
+"(<literal>point</literal>, <literal>lseg</literal>), "
+"(<literal>point</literal>, <literal>line</literal>), "
+"(<literal>point</literal>, <literal>path</literal>), "
+"(<literal>point</literal>, <literal>polygon</literal>), "
+"(<literal>point</literal>, <literal>circle</literal>), "
+"(<literal>box</literal>, <literal>box</literal>), (<literal>lseg</literal>, "
+"<literal>box</literal>), (<literal>lseg</literal>, <literal>line</literal>), "
+"(<literal>polygon</literal>, <literal>polygon</literal>), "
+"(<literal>circle</literal>, <literal>circle</literal>)."
+msgstr ""
+"Est-ce que le premier objet est contenu dans le second&nbsp;? Disponibles "
+"pour ces paires de types&nbsp;: (<literal>point</literal>, "
+"<literal>box</literal>), (<literal>point</literal>, <literal>lseg</literal>),"
+" (<literal>point</literal>, <literal>line</literal>), "
+"(<literal>point</literal>, <literal>path</literal>), "
+"(<literal>point</literal>, <literal>polygon</literal>), "
+"(<literal>point</literal>, <literal>circle</literal>), "
+"(<literal>box</literal>, <literal>box</literal>), (<literal>lseg</literal>, "
+"<literal>box</literal>), (<literal>lseg</literal>, <literal>line</literal>), "
+"(<literal>polygon</literal>, <literal>polygon</literal>), "
+"(<literal>circle</literal>, <literal>circle</literal>)."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:299
+msgid ""
+"<literal>point '(1,1)' &lt;@ circle '&lt;(0,0),2&gt;'</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>point '(1,1)' &lt;@ circle '&lt;(0,0),2&gt;'</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:306
+msgid ""
+"<replaceable>geometric_type</replaceable> <literal>&amp;&amp;</literal> "
+"<replaceable>geometric_type</replaceable> <returnvalue>boolean</returnvalue>"
+msgstr ""
+"<replaceable>geometric_type</replaceable> <literal>&amp;&amp;</literal> "
+"<replaceable>geometric_type</replaceable> <returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:310
+msgid ""
+"Do these objects overlap? (One point in common makes this true.) Available "
+"for <type>box</type>, <type>polygon</type>, <type>circle</type>."
+msgstr ""
+"Est-ce que ces objets se surchargent&nbsp;? (Un point en commun rend ceci "
+"vrai.) Disponible pour <type>box</type>, <type>polygon</type>, "
+"<type>circle</type>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:315
+msgid ""
+"<literal>box '(1,1),(0,0)' &amp;&amp; box '(2,2),(0,0)'</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>box '(1,1),(0,0)' &amp;&amp; box '(2,2),(0,0)'</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:322
+msgid ""
+"<replaceable>geometric_type</replaceable> <literal>&lt;&lt;</literal> "
+"<replaceable>geometric_type</replaceable> <returnvalue>boolean</returnvalue>"
+msgstr ""
+"<replaceable>geometric_type</replaceable> <literal>&lt;&lt;</literal> "
+"<replaceable>geometric_type</replaceable> <returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:326
+msgid ""
+"Is first object strictly left of second? Available for <type>point</type>, "
+"<type>box</type>, <type>polygon</type>, <type>circle</type>."
+msgstr ""
+"Est-ce que le premier objet est strictement à gauche du second&nbsp;? "
+"Disponible pour <type>point</type>, <type>box</type>, <type>polygon</type>, "
+"<type>circle</type>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:331
+msgid ""
+"<literal>circle '&lt;(0,0),1&gt;' &lt;&lt; circle '&lt;(5,0),1&gt;'</literal>"
+" <returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>circle '&lt;(0,0),1&gt;' &lt;&lt; circle '&lt;(5,0),1&gt;'</literal>"
+" <returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:338
+msgid ""
+"<replaceable>geometric_type</replaceable> <literal>&gt;&gt;</literal> "
+"<replaceable>geometric_type</replaceable> <returnvalue>boolean</returnvalue>"
+msgstr ""
+"<replaceable>geometric_type</replaceable> <literal>&gt;&gt;</literal> "
+"<replaceable>geometric_type</replaceable> <returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:342
+msgid ""
+"Is first object strictly right of second? Available for <type>point</type>, "
+"<type>box</type>, <type>polygon</type>, <type>circle</type>."
+msgstr ""
+"Est-ce que le premier objet est strictement à droite du second&nbsp;? "
+"Disponible pour <type>point</type>, <type>box</type>, <type>polygon</type>, "
+"<type>circle</type>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:347
+msgid ""
+"<literal>circle '&lt;(5,0),1&gt;' &gt;&gt; circle '&lt;(0,0),1&gt;'</literal>"
+" <returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>circle '&lt;(5,0),1&gt;' &gt;&gt; circle '&lt;(0,0),1&gt;'</literal>"
+" <returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:354
+msgid ""
+"<replaceable>geometric_type</replaceable> <literal>&amp;&lt;</literal> "
+"<replaceable>geometric_type</replaceable> <returnvalue>boolean</returnvalue>"
+msgstr ""
+"<replaceable>geometric_type</replaceable> <literal>&amp;&lt;</literal> "
+"<replaceable>geometric_type</replaceable> <returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:358
+msgid ""
+"Does first object not extend to the right of second? Available for "
+"<type>box</type>, <type>polygon</type>, <type>circle</type>."
+msgstr ""
+"Est-ce que le premier objet ne s'étend pas à droite du second&nbsp;? "
+"Disponible pour <type>box</type>, <type>polygon</type>, <type>circle</type>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:363
+msgid ""
+"<literal>box '(1,1),(0,0)' &amp;&lt; box '(2,2),(0,0)'</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>box '(1,1),(0,0)' &amp;&lt; box '(2,2),(0,0)'</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:370
+msgid ""
+"<replaceable>geometric_type</replaceable> <literal>&amp;&gt;</literal> "
+"<replaceable>geometric_type</replaceable> <returnvalue>boolean</returnvalue>"
+msgstr ""
+"<replaceable>geometric_type</replaceable> <literal>&amp;&gt;</literal> "
+"<replaceable>geometric_type</replaceable> <returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:374
+msgid ""
+"Does first object not extend to the left of second? Available for "
+"<type>box</type>, <type>polygon</type>, <type>circle</type>."
+msgstr ""
+"Est-ce que le premier objet ne s'étend pas à gauche du second&nbsp;? "
+"Disponible pour <type>box</type>, <type>polygon</type>, <type>circle</type>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:379
+msgid ""
+"<literal>box '(3,3),(0,0)' &amp;&gt; box '(2,2),(0,0)'</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>box '(3,3),(0,0)' &amp;&gt; box '(2,2),(0,0)'</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:386
+msgid ""
+"<replaceable>geometric_type</replaceable> <literal>&lt;&lt;|</literal> "
+"<replaceable>geometric_type</replaceable> <returnvalue>boolean</returnvalue>"
+msgstr ""
+"<replaceable>geometric_type</replaceable> <literal>&lt;&lt;|</literal> "
+"<replaceable>geometric_type</replaceable> <returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:390
+msgid ""
+"Is first object strictly below second? Available for <type>point</type>, "
+"<type>box</type>, <type>polygon</type>, <type>circle</type>."
+msgstr ""
+"Est-ce que le premier objet se trouve strictement en dessous du second&nbsp;?"
+" Disponible pour <type>point</type>, <type>box</type>, <type>polygon</type>, "
+"<type>circle</type>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:395
+msgid ""
+"<literal>box '(3,3),(0,0)' &lt;&lt;| box '(5,5),(3,4)'</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>box '(3,3),(0,0)' &lt;&lt;| box '(5,5),(3,4)'</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:402
+msgid ""
+"<replaceable>geometric_type</replaceable> <literal>|&gt;&gt;</literal> "
+"<replaceable>geometric_type</replaceable> <returnvalue>boolean</returnvalue>"
+msgstr ""
+"<replaceable>geometric_type</replaceable> <literal>|&gt;&gt;</literal> "
+"<replaceable>geometric_type</replaceable> <returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:406
+msgid ""
+"Is first object strictly above second? Available for <type>point</type>, "
+"<type>box</type>, <type>polygon</type>, <type>circle</type>."
+msgstr ""
+"Est-ce que le premier objet se trouve strictement au-dessus du second&nbsp;? "
+"Disponible pour <type>point</type>, <type>box</type>, <type>polygon</type>, "
+"<type>circle</type>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:411
+msgid ""
+"<literal>box '(5,5),(3,4)' |&gt;&gt; box '(3,3),(0,0)'</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>box '(5,5),(3,4)' |&gt;&gt; box '(3,3),(0,0)'</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:418
+msgid ""
+"<replaceable>geometric_type</replaceable> <literal>&amp;&lt;|</literal> "
+"<replaceable>geometric_type</replaceable> <returnvalue>boolean</returnvalue>"
+msgstr ""
+"<replaceable>geometric_type</replaceable> <literal>&amp;&lt;|</literal> "
+"<replaceable>geometric_type</replaceable> <returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:422
+msgid ""
+"Does first object not extend above second? Available for <type>box</type>, "
+"<type>polygon</type>, <type>circle</type>."
+msgstr ""
+"Est-ce que le premier objet ne s'étend pas au-dessus du second&nbsp;? "
+"Disponible pour <type>box</type>, <type>polygon</type>, <type>circle</type>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:427
+msgid ""
+"<literal>box '(1,1),(0,0)' &amp;&lt;| box '(2,2),(0,0)'</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>box '(1,1),(0,0)' &amp;&lt;| box '(2,2),(0,0)'</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:434
+msgid ""
+"<replaceable>geometric_type</replaceable> <literal>|&amp;&gt;</literal> "
+"<replaceable>geometric_type</replaceable> <returnvalue>boolean</returnvalue>"
+msgstr ""
+"<replaceable>geometric_type</replaceable> <literal>|&amp;&gt;</literal> "
+"<replaceable>geometric_type</replaceable> <returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:438
+msgid ""
+"Does first object not extend below second? Available for <type>box</type>, "
+"<type>polygon</type>, <type>circle</type>."
+msgstr ""
+"Est-ce que le premier objet ne s'étend pas en dessous du second&nbsp;? "
+"Disponible pour <type>box</type>, <type>polygon</type>, <type>circle</type>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:443
+msgid ""
+"<literal>box '(3,3),(0,0)' |&amp;&gt; box '(2,2),(0,0)'</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>box '(3,3),(0,0)' |&amp;&gt; box '(2,2),(0,0)'</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:450
+msgid ""
+"<type>box</type> <literal>&lt;^</literal> <type>box</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>box</type> <literal>&lt;^</literal> <type>box</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:454
+msgid "Is first object below second (allows edges to touch)?"
+msgstr ""
+"Est-ce que le premier objet est en-dessous du second (les coins peuvent se "
+"toucher)&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:457
+msgid ""
+"<literal>box '((1,1),(0,0))' &lt;^ box '((2,2),(1,1))'</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>box '((1,1),(0,0))' &lt;^ box '((2,2),(1,1))'</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:464
+msgid ""
+"<type>box</type> <literal>&gt;^</literal> <type>box</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>box</type> <literal>&gt;^</literal> <type>box</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:468
+msgid "Is first object above second (allows edges to touch)?"
+msgstr ""
+"Est-ce que le premier objet se trouve au dessus du second (les coins peuvent "
+"se toucher)&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:471
+msgid ""
+"<literal>box '((2,2),(1,1))' &gt;^ box '((1,1),(0,0))'</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>box '((2,2),(1,1))' &gt;^ box '((1,1),(0,0))'</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:478
+msgid ""
+"<replaceable>geometric_type</replaceable> <literal>?#</literal> "
+"<replaceable>geometric_type</replaceable> <returnvalue>boolean</returnvalue>"
+msgstr ""
+"<replaceable>geometric_type</replaceable> <literal>?#</literal> "
+"<replaceable>geometric_type</replaceable> <returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:482
+msgid ""
+"Do these objects intersect? Available for these pairs of types: "
+"(<type>box</type>, <type>box</type>), (<type>lseg</type>, <type>box</type>), "
+"(<type>lseg</type>, <type>lseg</type>), (<type>lseg</type>, "
+"<type>line</type>), (<type>line</type>, <type>box</type>), "
+"(<type>line</type>, <type>line</type>), (<type>path</type>, "
+"<type>path</type>)."
+msgstr ""
+"Est-ce que ces objets s'intersectent&nbsp;? Disponible pour ces paires de "
+"types&nbsp;: (<type>box</type>, <type>box</type>), (<type>lseg</type>, "
+"<type>box</type>), (<type>lseg</type>, <type>lseg</type>), "
+"(<type>lseg</type>, <type>line</type>), (<type>line</type>, "
+"<type>box</type>), (<type>line</type>, <type>line</type>), "
+"(<type>path</type>, <type>path</type>)."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:493
+msgid ""
+"<literal>lseg '[(-1,0),(1,0)]' ?# box '(2,2),(-2,-2)'</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>lseg '[(-1,0),(1,0)]' ?# box '(2,2),(-2,-2)'</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:500
+msgid ""
+"<literal>?-</literal> <type>line</type> <returnvalue>boolean</returnvalue>"
+msgstr ""
+"<literal>?-</literal> <type>line</type> <returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:504
+msgid ""
+"<literal>?-</literal> <type>lseg</type> <returnvalue>boolean</returnvalue>"
+msgstr ""
+"<literal>?-</literal> <type>lseg</type> <returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:508
+msgid "Is line horizontal?"
+msgstr "La lign est-elle horizontale&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:511
+msgid ""
+"<literal>?- lseg '[(-1,0),(1,0)]'</literal> <returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>?- lseg '[(-1,0),(1,0)]'</literal> <returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:518
+msgid ""
+"<type>point</type> <literal>?-</literal> <type>point</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>point</type> <literal>?-</literal> <type>point</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:522
+msgid "Are points horizontally aligned (that is, have same y coordinate)?"
+msgstr ""
+"Les points sont-ils alignés horizontalement (autrement dit, même coordonnée "
+"y)&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:525
+msgid ""
+"<literal>point '(1,0)' ?- point '(0,0)'</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>point '(1,0)' ?- point '(0,0)'</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:532
+msgid ""
+"<literal>?|</literal> <type>line</type> <returnvalue>boolean</returnvalue>"
+msgstr ""
+"<literal>?|</literal> <type>line</type> <returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:536
+msgid ""
+"<literal>?|</literal> <type>lseg</type> <returnvalue>boolean</returnvalue>"
+msgstr ""
+"<literal>?|</literal> <type>lseg</type> <returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:540
+msgid "Is line vertical?"
+msgstr "La ligne est-elle verticale&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:543
+msgid ""
+"<literal>?| lseg '[(-1,0),(1,0)]'</literal> <returnvalue>f</returnvalue>"
+msgstr ""
+"<literal>?| lseg '[(-1,0),(1,0)]'</literal> <returnvalue>f</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:550
+msgid ""
+"<type>point</type> <literal>?|</literal> <type>point</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>point</type> <literal>?|</literal> <type>point</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:554
+msgid "Are points vertically aligned (that is, have same x coordinate)?"
+msgstr ""
+"Les points sont-ils alignés verticalement (autrement dit, même coordonnée "
+"x)&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:557
+msgid ""
+"<literal>point '(0,1)' ?| point '(0,0)'</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>point '(0,1)' ?| point '(0,0)'</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:564
+msgid ""
+"<type>line</type> <literal>?-|</literal> <type>line</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>line</type> <literal>?-|</literal> <type>line</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:568
+msgid ""
+"<type>lseg</type> <literal>?-|</literal> <type>lseg</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>lseg</type> <literal>?-|</literal> <type>lseg</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:572
+msgid "Are lines perpendicular?"
+msgstr "Les lignes sont-elles perpendiculaires&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:575
+msgid ""
+"<literal>lseg '[(0,0),(0,1)]' ?-| lseg '[(0,0),(1,0)]'</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>lseg '[(0,0),(0,1)]' ?-| lseg '[(0,0),(1,0)]'</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:582
+msgid ""
+"<type>line</type> <literal>?||</literal> <type>line</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>line</type> <literal>?||</literal> <type>line</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:586
+msgid ""
+"<type>lseg</type> <literal>?||</literal> <type>lseg</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>lseg</type> <literal>?||</literal> <type>lseg</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:590
+msgid "Are lines parallel?"
+msgstr "Les lignes sont-elles parallèles&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:593
+msgid ""
+"<literal>lseg '[(-1,0),(1,0)]' ?|| lseg '[(-1,2),(1,2)]'</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>lseg '[(-1,0),(1,0)]' ?|| lseg '[(-1,2),(1,2)]'</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:600
+msgid ""
+"<replaceable>geometric_type</replaceable> <literal>~=</literal> "
+"<replaceable>geometric_type</replaceable> <returnvalue>boolean</returnvalue>"
+msgstr ""
+"<replaceable>geometric_type</replaceable> <literal>~=</literal> "
+"<replaceable>geometric_type</replaceable> <returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:604
+msgid ""
+"Are these objects the same? Available for <type>point</type>, "
+"<type>box</type>, <type>polygon</type>, <type>circle</type>."
+msgstr ""
+"Ces objets sont-ils les mêmes&nbsp;? Disponible pour <type>point</type>, "
+"<type>box</type>, <type>polygon</type>, <type>circle</type>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:609
+msgid ""
+"<literal>polygon '((0,0),(1,1))' ~= polygon '((1,1),(0,0))'</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>polygon '((0,0),(1,1))' ~= polygon '((1,1),(0,0))'</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/caution/para
+#: func/func-geometry.sgml:619
+msgid ""
+"Note that the <quote>same as</quote> operator, <literal>~=</literal>, "
+"represents the usual notion of equality for the <type>point</type>, "
+"<type>box</type>, <type>polygon</type>, and <type>circle</type> types. Some "
+"of the geometric types also have an <literal>=</literal> operator, but "
+"<literal>=</literal> compares for equal <emphasis>areas</emphasis> only. The "
+"other scalar comparison operators (<literal>&lt;=</literal> and so on), where"
+" available for these types, likewise compare areas."
+msgstr ""
+"Notez que l'opérateur <quote>same as</quote>, <literal>~=</literal>, "
+"représente la notion habituelle d'égalité pour les types <type>point</type>, "
+"<type>box</type>, <type>polygon</type> et <type>circle</type>. Certains types"
+" géométriques ont aussi un opérateur <literal>=</literal> mais "
+"<literal>=</literal> compare seulement des <emphasis>aires</emphasis> égales."
+" Les autres opérateurs de comparaison scalaires (<literal>&lt;=</literal> et "
+"ainsi de suite), si disponibles pour ces types, comparent aussi des aires."
+
+#. sect1/note/para
+#: func/func-geometry.sgml:631
+msgid ""
+"Before <productname>PostgreSQL</productname> 14, the point is strictly "
+"below/above comparison operators <type>point</type> "
+"<literal>&lt;&lt;|</literal> <type>point</type> and <type>point</type> "
+"<literal>|&gt;&gt;</literal> <type>point</type> were respectively called "
+"<literal>&lt;^</literal> and <literal>&gt;^</literal>. These names are still "
+"available, but are deprecated and will eventually be removed."
+msgstr ""
+"Avant <productname>PostgreSQL</productname> 14, les opérateurs de comparaison"
+" au-dessus / en dessous <type>point</type> <literal>&lt;&lt;|</literal> "
+"<type>point</type> et <type>point</type> <literal>|&gt;&gt;</literal> "
+"<type>point</type> étaient respectivement appelés <literal>&lt;^</literal> et"
+" <literal>&gt;^</literal>. Ces noms sont toujours disponibles, mais sont "
+"dépréciés et seront éventuellement supprimés."
+
+#. sect1/table/title
+#: func/func-geometry.sgml:642
+msgid "Geometric Functions"
+msgstr "Fonctions géométriques"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-geometry.sgml:647 func/func-geometry.sgml:914
+msgid "Function"
+msgstr "Fonction"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-geometry.sgml:662
+msgid "area"
+msgstr "area"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:664
+msgid ""
+"<function>area</function> ( <replaceable>geometric_type</replaceable> ) "
+"<returnvalue>double precision</returnvalue>"
+msgstr ""
+"<function>area</function> ( <replaceable>geometric_type</replaceable> ) "
+"<returnvalue>double precision</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:668
+msgid ""
+"Computes area. Available for <type>box</type>, <type>path</type>, "
+"<type>circle</type>. A <type>path</type> input must be closed, else NULL is "
+"returned. Also, if the <type>path</type> is self-intersecting, the result may"
+" be meaningless."
+msgstr ""
+"Calcule l'aire. Disponible pour <type>box</type>, <type>path</type>, "
+"<type>circle</type>. Une entrée <type>path</type> doit être terminée, sinon "
+"NULL est renvoyé. De plus, si <type>path</type> s'intersecte lui-même, le "
+"résultat pourrait ne pas avoir de signification."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:675
+msgid "<literal>area(box '(2,2),(0,0)')</literal> <returnvalue>4</returnvalue>"
+msgstr ""
+"<literal>area(box '(2,2),(0,0)')</literal> <returnvalue>4</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-geometry.sgml:683
+msgid "center"
+msgstr "center"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:685
+msgid ""
+"<function>center</function> ( <replaceable>geometric_type</replaceable> ) "
+"<returnvalue>point</returnvalue>"
+msgstr ""
+"<function>center</function> ( <replaceable>geometric_type</replaceable> ) "
+"<returnvalue>point</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:689
+msgid ""
+"Computes center point. Available for <type>box</type>, <type>circle</type>."
+msgstr ""
+"Calcule le point central. Disponible pour <type>box</type>, "
+"<type>lseg</type>, <type>polygon</type>, <type>circle</type>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:693
+msgid ""
+"<literal>center(box '(1,2),(0,0)')</literal> "
+"<returnvalue>(0.5,1)</returnvalue>"
+msgstr ""
+"<literal>center(box '(1,2),(0,0)')</literal> "
+"<returnvalue>(0.5,1)</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-geometry.sgml:701
+msgid "diagonal"
+msgstr "diagonal"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:703
+msgid ""
+"<function>diagonal</function> ( <type>box</type> ) "
+"<returnvalue>lseg</returnvalue>"
+msgstr ""
+"<function>diagonal</function> ( <type>box</type> ) "
+"<returnvalue>lseg</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:707
+msgid ""
+"Extracts box's diagonal as a line segment (same as "
+"<function>lseg(box)</function>)."
+msgstr ""
+"Extrait la diagonale de la boîte sous la forme d'un segment de ligne "
+"(identique à <function>lseg(box)</function>)."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:711
+msgid ""
+"<literal>diagonal(box '(1,2),(0,0)')</literal> "
+"<returnvalue>[(1,2),(0,0)]</returnvalue>"
+msgstr ""
+"<literal>diagonal(box '(1,2),(0,0)')</literal> "
+"<returnvalue>[(1,2),(0,0)]</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-geometry.sgml:719
+msgid "diameter"
+msgstr "diameter"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:721
+msgid ""
+"<function>diameter</function> ( <type>circle</type> ) <returnvalue>double "
+"precision</returnvalue>"
+msgstr ""
+"<function>diameter</function> ( <type>circle</type> ) <returnvalue>double "
+"precision</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:725
+msgid "Computes diameter of circle."
+msgstr "Calcule le diamètre d'un cercle."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:728
+msgid ""
+"<literal>diameter(circle '&lt;(0,0),2&gt;')</literal> "
+"<returnvalue>4</returnvalue>"
+msgstr ""
+"<literal>diameter(circle '&lt;(0,0),2&gt;')</literal> "
+"<returnvalue>4</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-geometry.sgml:736
+msgid "height"
+msgstr "height"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:738
+msgid ""
+"<function>height</function> ( <type>box</type> ) <returnvalue>double "
+"precision</returnvalue>"
+msgstr ""
+"<function>height</function> ( <type>box</type> ) <returnvalue>double "
+"precision</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:742
+msgid "Computes vertical size of box."
+msgstr "Calcule la taille verticale d'une boîte."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:745
+msgid ""
+"<literal>height(box '(1,2),(0,0)')</literal> <returnvalue>2</returnvalue>"
+msgstr ""
+"<literal>height(box '(1,2),(0,0)')</literal> <returnvalue>2</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-geometry.sgml:753
+msgid "isclosed"
+msgstr "isclosed"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:755
+msgid ""
+"<function>isclosed</function> ( <type>path</type> ) "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<function>isclosed</function> ( <type>path</type> ) "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:759
+msgid "Is path closed?"
+msgstr "Le chemin est-il fermé&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:762
+msgid ""
+"<literal>isclosed(path '((0,0),(1,1),(2,0))')</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>isclosed(path '((0,0),(1,1),(2,0))')</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-geometry.sgml:770
+msgid "isopen"
+msgstr "isopen"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:772
+msgid ""
+"<function>isopen</function> ( <type>path</type> ) "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<function>isopen</function> ( <type>path</type> ) "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:776
+msgid "Is path open?"
+msgstr "Le chemin est-il ouvert&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:779
+msgid ""
+"<literal>isopen(path '[(0,0),(1,1),(2,0)]')</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>isopen(path '[(0,0),(1,1),(2,0)]')</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-geometry.sgml:787
+msgid "length"
+msgstr "longueur"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:789
+msgid ""
+"<function>length</function> ( <replaceable>geometric_type</replaceable> ) "
+"<returnvalue>double precision</returnvalue>"
+msgstr ""
+"<function>length</function> ( <replaceable>geometric_type</replaceable> ) "
+"<returnvalue>double precision</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:797
+msgid ""
+"<literal>length(path '((-1,0),(1,0))')</literal> <returnvalue>4</returnvalue>"
+msgstr ""
+"<literal>length(path '((-1,0),(1,0))')</literal> <returnvalue>4</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-geometry.sgml:805
+msgid "npoints"
+msgstr "npoints"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:807
+msgid ""
+"<function>npoints</function> ( <replaceable>geometric_type</replaceable> ) "
+"<returnvalue>integer</returnvalue>"
+msgstr ""
+"<function>npoints</function> ( <replaceable>geometric_type</replaceable> ) "
+"<returnvalue>integer</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:815
+msgid ""
+"<literal>npoints(path '[(0,0),(1,1),(2,0)]')</literal> "
+"<returnvalue>3</returnvalue>"
+msgstr ""
+"<literal>npoints(path '[(0,0),(1,1),(2,0)]')</literal> "
+"<returnvalue>3</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-geometry.sgml:823
+msgid "pclose"
+msgstr "pclose"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:825
+msgid ""
+"<function>pclose</function> ( <type>path</type> ) "
+"<returnvalue>path</returnvalue>"
+msgstr ""
+"<function>pclose</function> ( <type>path</type> ) "
+"<returnvalue>path</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:829
+msgid "Converts path to closed form."
+msgstr "Convertit le chemin en un chemin fermé."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:832
+msgid ""
+"<literal>pclose(path '[(0,0),(1,1),(2,0)]')</literal> "
+"<returnvalue>((0,0),(1,1),(2,0))</returnvalue>"
+msgstr ""
+"<literal>pclose(path '[(0,0),(1,1),(2,0)]')</literal> "
+"<returnvalue>((0,0),(1,1),(2,0))</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-geometry.sgml:840
+msgid "popen"
+msgstr "popen"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:842
+msgid ""
+"<function>popen</function> ( <type>path</type> ) "
+"<returnvalue>path</returnvalue>"
+msgstr ""
+"<function>popen</function> ( <type>path</type> ) "
+"<returnvalue>path</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:846
+msgid "Converts path to open form."
+msgstr "Convertit le chemin en un chemin ouvert."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:849
+msgid ""
+"<literal>popen(path '((0,0),(1,1),(2,0))')</literal> "
+"<returnvalue>[(0,0),(1,1),(2,0)]</returnvalue>"
+msgstr ""
+"<literal>popen(path '((0,0),(1,1),(2,0))')</literal> "
+"<returnvalue>[(0,0),(1,1),(2,0)]</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-geometry.sgml:857
+msgid "radius"
+msgstr "radius"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:859
+msgid ""
+"<function>radius</function> ( <type>circle</type> ) <returnvalue>double "
+"precision</returnvalue>"
+msgstr ""
+"<function>radius</function> ( <type>circle</type> ) <returnvalue>double "
+"precision</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:863
+msgid "Computes radius of circle."
+msgstr "Calcule le rayon du cercle."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:866
+msgid ""
+"<literal>radius(circle '&lt;(0,0),2&gt;')</literal> "
+"<returnvalue>2</returnvalue>"
+msgstr ""
+"<literal>radius(circle '&lt;(0,0),2&gt;')</literal> "
+"<returnvalue>2</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-geometry.sgml:874
+msgid "slope"
+msgstr "slope"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:876
+msgid ""
+"<function>slope</function> ( <type>point</type>, <type>point</type> ) "
+"<returnvalue>double precision</returnvalue>"
+msgstr ""
+"<function>slope</function> ( <type>point</type>, <type>point</type> ) "
+"<returnvalue>double precision</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:880
+msgid "Computes slope of a line drawn through the two points."
+msgstr "Calcule la pente d'une ligne tracée entre les deux points."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:883
+msgid ""
+"<literal>slope(point '(0,0)', point '(2,1)')</literal> "
+"<returnvalue>0.5</returnvalue>"
+msgstr ""
+"<literal>slope(point '(0,0)', point '(2,1)')</literal> "
+"<returnvalue>0.5</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-geometry.sgml:891
+msgid "width"
+msgstr "width"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:893
+msgid ""
+"<function>width</function> ( <type>box</type> ) <returnvalue>double "
+"precision</returnvalue>"
+msgstr ""
+"<function>width</function> ( <type>box</type> ) <returnvalue>double "
+"precision</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:897
+msgid "Computes horizontal size of box."
+msgstr "Calcule la taille horizontale d'une boîte."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:900
+msgid ""
+"<literal>width(box '(1,2),(0,0)')</literal> <returnvalue>1</returnvalue>"
+msgstr ""
+"<literal>width(box '(1,2),(0,0)')</literal> <returnvalue>1</returnvalue>"
+
+#. sect1/table/title
+#: func/func-geometry.sgml:909
+msgid "Geometric Type Conversion Functions"
+msgstr "Fonctions de conversion de type géométrique"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-geometry.sgml:929
+msgid "box"
+msgstr "box"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:931
+msgid ""
+"<function>box</function> ( <type>circle</type> ) "
+"<returnvalue>box</returnvalue>"
+msgstr ""
+"<function>box</function> ( <type>circle</type> ) "
+"<returnvalue>box</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:935
+msgid "Computes box inscribed within the circle."
+msgstr "Calcule la boîte inscrite dans un cercle."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:938
+msgid ""
+"<literal>box(circle '&lt;(0,0),2&gt;')</literal> "
+"<returnvalue>(1.414213562373095,1.414213562373095),&zwsp;(-1.414213562373095,-1.414213562373095)</returnvalue>"
+msgstr ""
+"<literal>box(circle '&lt;(0,0),2&gt;')</literal> "
+"<returnvalue>(1.414213562373095,1.414213562373095),&zwsp;(-1.414213562373095,-1.414213562373095)</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:945
+msgid ""
+"<function>box</function> ( <type>point</type> ) "
+"<returnvalue>box</returnvalue>"
+msgstr ""
+"<function>box</function> ( <type>point</type> ) "
+"<returnvalue>box</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:949
+msgid "Converts point to empty box."
+msgstr "Convertit le point en boîte vide."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:952
+msgid ""
+"<literal>box(point '(1,0)')</literal> <returnvalue>(1,0),(1,0)</returnvalue>"
+msgstr ""
+"<literal>box(point '(1,0)')</literal> <returnvalue>(1,0),(1,0)</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:959
+msgid ""
+"<function>box</function> ( <type>point</type>, <type>point</type> ) "
+"<returnvalue>box</returnvalue>"
+msgstr ""
+"<function>box</function> ( <type>point</type>, <type>point</type> ) "
+"<returnvalue>box</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:963
+msgid "Converts any two corner points to box."
+msgstr "Convertit deux points (utilisés comme coins) en une boîte."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:966
+msgid ""
+"<literal>box(point '(0,1)', point '(1,0)')</literal> "
+"<returnvalue>(1,1),(0,0)</returnvalue>"
+msgstr ""
+"<literal>box(point '(0,1)', point '(1,0)')</literal> "
+"<returnvalue>(1,1),(0,0)</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:973
+msgid ""
+"<function>box</function> ( <type>polygon</type> ) "
+"<returnvalue>box</returnvalue>"
+msgstr ""
+"<function>box</function> ( <type>polygon</type> ) "
+"<returnvalue>box</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:977
+msgid "Computes bounding box of polygon."
+msgstr "Calcule la boîte englobante d'un polygone."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:980
+msgid ""
+"<literal>box(polygon '((0,0),(1,1),(2,0))')</literal> "
+"<returnvalue>(2,1),(0,0)</returnvalue>"
+msgstr ""
+"<literal>box(polygon '((0,0),(1,1),(2,0))')</literal> "
+"<returnvalue>(2,1),(0,0)</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-geometry.sgml:988
+msgid "bound_box"
+msgstr "bound_box"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:990
+msgid ""
+"<function>bound_box</function> ( <type>box</type>, <type>box</type> ) "
+"<returnvalue>box</returnvalue>"
+msgstr ""
+"<function>bound_box</function> ( <type>box</type>, <type>box</type> ) "
+"<returnvalue>box</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:994
+msgid "Computes bounding box of two boxes."
+msgstr "Calcule la boîte englobante de deux boîtes."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:997
+msgid ""
+"<literal>bound_box(box '(1,1),(0,0)', box '(4,4),(3,3)')</literal> "
+"<returnvalue>(4,4),(0,0)</returnvalue>"
+msgstr ""
+"<literal>bound_box(box '(1,1),(0,0)', box '(4,4),(3,3)')</literal> "
+"<returnvalue>(4,4),(0,0)</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-geometry.sgml:1005
+msgid "circle"
+msgstr "circle"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1007
+msgid ""
+"<function>circle</function> ( <type>box</type> ) "
+"<returnvalue>circle</returnvalue>"
+msgstr ""
+"<function>circle</function> ( <type>box</type> ) "
+"<returnvalue>circle</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1011
+msgid "Computes smallest circle enclosing box."
+msgstr "Calcule le plus petit cercle englobant une boîte."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1014
+msgid ""
+"<literal>circle(box '(1,1),(0,0)')</literal> "
+"<returnvalue>&lt;(0.5,0.5),0.7071067811865476&gt;</returnvalue>"
+msgstr ""
+"<literal>circle(box '(1,1),(0,0)')</literal> "
+"<returnvalue>&lt;(0.5,0.5),0.7071067811865476&gt;</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1021
+msgid ""
+"<function>circle</function> ( <type>point</type>, <type>double "
+"precision</type> ) <returnvalue>circle</returnvalue>"
+msgstr ""
+"<function>circle</function> ( <type>point</type>, <type>double "
+"precision</type> ) <returnvalue>circle</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1025
+msgid "Constructs circle from center and radius."
+msgstr "Calcule le cercle à partir de son centre et de son rayon."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1028
+msgid ""
+"<literal>circle(point '(0,0)', 2.0)</literal> "
+"<returnvalue>&lt;(0,0),2&gt;</returnvalue>"
+msgstr ""
+"<literal>circle(point '(0,0)', 2.0)</literal> "
+"<returnvalue>&lt;(0,0),2&gt;</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1035
+msgid ""
+"<function>circle</function> ( <type>polygon</type> ) "
+"<returnvalue>circle</returnvalue>"
+msgstr ""
+"<function>circle</function> ( <type>polygon</type> ) "
+"<returnvalue>circle</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1039
+msgid ""
+"Converts polygon to circle. The circle's center is the mean of the positions "
+"of the polygon's points, and the radius is the average distance of the "
+"polygon's points from that center."
+msgstr ""
+"Convertit un poligône en cercle. Le centre du cercle est la moyenne des "
+"positions des points du polygone, et le rayon est la distance moyenne des "
+"points du polygone à partir de ce centre."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1044
+msgid ""
+"<literal>circle(polygon '((0,0),(1,3),(2,0))')</literal> "
+"<returnvalue>&lt;(1,1),1.6094757082487299&gt;</returnvalue>"
+msgstr ""
+"<literal>circle(polygon '((0,0),(1,3),(2,0))')</literal> "
+"<returnvalue>&lt;(1,1),1.6094757082487299&gt;</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-geometry.sgml:1052
+msgid "line"
+msgstr "line"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1054
+msgid ""
+"<function>line</function> ( <type>point</type>, <type>point</type> ) "
+"<returnvalue>line</returnvalue>"
+msgstr ""
+"<function>line</function> ( <type>point</type>, <type>point</type> ) "
+"<returnvalue>line</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1058
+msgid "Converts two points to the line through them."
+msgstr "Convertit deux points en une ligne qui les traverse."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1061
+msgid ""
+"<literal>line(point '(-1,0)', point '(1,0)')</literal> "
+"<returnvalue>{0,-1,0}</returnvalue>"
+msgstr ""
+"<literal>line(point '(-1,0)', point '(1,0)')</literal> "
+"<returnvalue>{0,-1,0}</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-geometry.sgml:1069
+msgid "lseg"
+msgstr "lseg"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1071
+msgid ""
+"<function>lseg</function> ( <type>box</type> ) "
+"<returnvalue>lseg</returnvalue>"
+msgstr ""
+"<function>lseg</function> ( <type>box</type> ) "
+"<returnvalue>lseg</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1075
+msgid "Extracts box's diagonal as a line segment."
+msgstr "Extrait la diagonale de la boîte en un segment de ligne."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1078
+msgid ""
+"<literal>lseg(box '(1,0),(-1,0)')</literal> "
+"<returnvalue>[(1,0),(-1,0)]</returnvalue>"
+msgstr ""
+"<literal>lseg(box '(1,0),(-1,0)')</literal> "
+"<returnvalue>[(1,0),(-1,0)]</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1085
+msgid ""
+"<function>lseg</function> ( <type>point</type>, <type>point</type> ) "
+"<returnvalue>lseg</returnvalue>"
+msgstr ""
+"<function>lseg</function> ( <type>point</type>, <type>point</type> ) "
+"<returnvalue>lseg</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1089
+msgid "Constructs line segment from two endpoints."
+msgstr "Construit le segment de ligne à partir de deux points finaux."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1092
+msgid ""
+"<literal>lseg(point '(-1,0)', point '(1,0)')</literal> "
+"<returnvalue>[(-1,0),(1,0)]</returnvalue>"
+msgstr ""
+"<literal>lseg(point '(-1,0)', point '(1,0)')</literal> "
+"<returnvalue>[(-1,0),(1,0)]</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-geometry.sgml:1100
+msgid "path"
+msgstr "path"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1102
+msgid ""
+"<function>path</function> ( <type>polygon</type> ) "
+"<returnvalue>path</returnvalue>"
+msgstr ""
+"<function>path</function> ( <type>polygon</type> ) "
+"<returnvalue>path</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1106
+msgid "Converts polygon to a closed path with the same list of points."
+msgstr "Convertit un polygone en un chemin fermé avec la même liste de points."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1109
+msgid ""
+"<literal>path(polygon '((0,0),(1,1),(2,0))')</literal> "
+"<returnvalue>((0,0),(1,1),(2,0))</returnvalue>"
+msgstr ""
+"<literal>path(polygon '((0,0),(1,1),(2,0))')</literal> "
+"<returnvalue>((0,0),(1,1),(2,0))</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-geometry.sgml:1117
+msgid "point"
+msgstr "point"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1119
+msgid ""
+"<function>point</function> ( <type>double precision</type>, <type>double "
+"precision</type> ) <returnvalue>point</returnvalue>"
+msgstr ""
+"<function>point</function> ( <type>double precision</type>, <type>double "
+"precision</type> ) <returnvalue>point</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1123
+msgid "Constructs point from its coordinates."
+msgstr "Calcule un point à partir de ses coordonnées."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1126
+msgid ""
+"<literal>point(23.4, -44.5)</literal> <returnvalue>(23.4,-44.5)</returnvalue>"
+msgstr ""
+"<literal>point(23.4, -44.5)</literal> <returnvalue>(23.4,-44.5)</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1133
+msgid ""
+"<function>point</function> ( <type>box</type> ) "
+"<returnvalue>point</returnvalue>"
+msgstr ""
+"<function>point</function> ( <type>box</type> ) "
+"<returnvalue>point</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1137
+msgid "Computes center of box."
+msgstr "Calcule le centre d'une boîte."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1140
+msgid ""
+"<literal>point(box '(1,0),(-1,0)')</literal> <returnvalue>(0,0)</returnvalue>"
+msgstr ""
+"<literal>point(box '(1,0),(-1,0)')</literal> <returnvalue>(0,0)</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1147
+msgid ""
+"<function>point</function> ( <type>circle</type> ) "
+"<returnvalue>point</returnvalue>"
+msgstr ""
+"<function>point</function> ( <type>circle</type> ) "
+"<returnvalue>point</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1151
+msgid "Computes center of circle."
+msgstr "Calcule le centre d'un cercle."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1154
+msgid ""
+"<literal>point(circle '&lt;(0,0),2&gt;')</literal> "
+"<returnvalue>(0,0)</returnvalue>"
+msgstr ""
+"<literal>point(circle '&lt;(0,0),2&gt;')</literal> "
+"<returnvalue>(0,0)</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1161
+msgid ""
+"<function>point</function> ( <type>lseg</type> ) "
+"<returnvalue>point</returnvalue>"
+msgstr ""
+"<function>point</function> ( <type>lseg</type> ) "
+"<returnvalue>point</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1165
+msgid "Computes center of line segment."
+msgstr "Calcule le centre d'un segment de ligne."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1168
+msgid ""
+"<literal>point(lseg '[(-1,0),(1,0)]')</literal> "
+"<returnvalue>(0,0)</returnvalue>"
+msgstr ""
+"<literal>point(lseg '[(-1,0),(1,0)]')</literal> "
+"<returnvalue>(0,0)</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1175
+msgid ""
+"<function>point</function> ( <type>polygon</type> ) "
+"<returnvalue>point</returnvalue>"
+msgstr ""
+"<function>point</function> ( <type>polygon</type> ) "
+"<returnvalue>point</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1179
+msgid ""
+"Computes center of polygon (the mean of the positions of the polygon's "
+"points)."
+msgstr ""
+"Calcule le centre d'un polygone (la moyenne des positions des points du "
+"polygone)."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1183
+msgid ""
+"<literal>point(polygon '((0,0),(1,1),(2,0))')</literal> "
+"<returnvalue>(1,0.3333333333333333)</returnvalue>"
+msgstr ""
+"<literal>point(polygon '((0,0),(1,1),(2,0))')</literal> "
+"<returnvalue>(1,0.3333333333333333)</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-geometry.sgml:1191
+msgid "polygon"
+msgstr "polygon"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1193
+msgid ""
+"<function>polygon</function> ( <type>box</type> ) "
+"<returnvalue>polygon</returnvalue>"
+msgstr ""
+"<function>polygon</function> ( <type>box</type> ) "
+"<returnvalue>polygon</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1197
+msgid "Converts box to a 4-point polygon."
+msgstr "Convertit une boîte en un polygone à 4 points."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1200
+msgid ""
+"<literal>polygon(box '(1,1),(0,0)')</literal> "
+"<returnvalue>((0,0),(0,1),(1,1),(1,0))</returnvalue>"
+msgstr ""
+"<literal>polygon(box '(1,1),(0,0)')</literal> "
+"<returnvalue>((0,0),(0,1),(1,1),(1,0))</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1207
+msgid ""
+"<function>polygon</function> ( <type>circle</type> ) "
+"<returnvalue>polygon</returnvalue>"
+msgstr ""
+"<function>polygon</function> ( <type>circle</type> ) "
+"<returnvalue>polygon</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1211
+msgid "Converts circle to a 12-point polygon."
+msgstr "Convertit un cercle en un polygone à 12 points."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1214
+msgid ""
+"<literal>polygon(circle '&lt;(0,0),2&gt;')</literal> "
+"<returnvalue>((-2,0),&zwsp;(-1.7320508075688774,0.9999999999999999),&zwsp;(-1.0000000000000002,1.7320508075688772),&zwsp;(-1.2246063538223773e-16,2),&zwsp;(0.9999999999999996,1.7320508075688774),&zwsp;(1.732050807568877,1.0000000000000007),&zwsp;(2,2.4492127076447545e-16),&zwsp;(1.7320508075688776,-0.9999999999999994),&zwsp;(1.0000000000000009,-1.7320508075688767),&zwsp;(3.673819061467132e-16,-2),&zwsp;(-0.9999999999999987,-1.732050807568878),&zwsp;(-1.7320508075688767,-1.0000000000000009))</returnvalue>"
+msgstr ""
+"<literal>polygon(circle '&lt;(0,0),2&gt;')</literal> "
+"<returnvalue>((-2,0),&zwsp;(-1.7320508075688774,0.9999999999999999),&zwsp;(-1.0000000000000002,1.7320508075688772),&zwsp;(-1.2246063538223773e-16,2),&zwsp;(0.9999999999999996,1.7320508075688774),&zwsp;(1.732050807568877,1.0000000000000007),&zwsp;(2,2.4492127076447545e-16),&zwsp;(1.7320508075688776,-0.9999999999999994),&zwsp;(1.0000000000000009,-1.7320508075688767),&zwsp;(3.673819061467132e-16,-2),&zwsp;(-0.9999999999999987,-1.732050807568878),&zwsp;(-1.7320508075688767,-1.0000000000000009))</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1221
+msgid ""
+"<function>polygon</function> ( <type>integer</type>, <type>circle</type> ) "
+"<returnvalue>polygon</returnvalue>"
+msgstr ""
+"<function>polygon</function> ( <type>integer</type>, <type>circle</type> ) "
+"<returnvalue>polygon</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1225
+msgid "Converts circle to an <replaceable>n</replaceable>-point polygon."
+msgstr ""
+"Convertit un cercle en un polygone à <replaceable>n</replaceable> points."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1228
+msgid ""
+"<literal>polygon(4, circle '&lt;(3,0),1&gt;')</literal> "
+"<returnvalue>((2,0),&zwsp;(3,1),&zwsp;(4,1.2246063538223773e-16),&zwsp;(3,-1))</returnvalue>"
+msgstr ""
+"<literal>polygon(4, circle '&lt;(3,0),1&gt;')</literal> "
+"<returnvalue>((2,0),&zwsp;(3,1),&zwsp;(4,1.2246063538223773e-16),&zwsp;(3,-1))</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1235
+msgid ""
+"<function>polygon</function> ( <type>path</type> ) "
+"<returnvalue>polygon</returnvalue>"
+msgstr ""
+"<function>polygon</function> ( <type>path</type> ) "
+"<returnvalue>polygon</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1239
+msgid "Converts closed path to a polygon with the same list of points."
+msgstr "Convertit un chemin fermé en un polygone avec la même liste de points."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-geometry.sgml:1242
+msgid ""
+"<literal>polygon(path '((0,0),(1,1),(2,0))')</literal> "
+"<returnvalue>((0,0),(1,1),(2,0))</returnvalue>"
+msgstr ""
+"<literal>polygon(path '((0,0),(1,1),(2,0))')</literal> "
+"<returnvalue>((0,0),(1,1),(2,0))</returnvalue>"
+
+#. sect1/para
+#: func/func-geometry.sgml:1252
+msgid ""
+"It is possible to access the two component numbers of a <type>point</type> as"
+" though the point were an array with indexes 0 and 1. For example, if "
+"<literal>t.p</literal> is a <type>point</type> column then <literal>SELECT "
+"p[0] FROM t</literal> retrieves the X coordinate and <literal>UPDATE t SET "
+"p[1] = ...</literal> changes the Y coordinate. In the same way, a value of "
+"type <type>box</type> or <type>lseg</type> can be treated as an array of two "
+"<type>point</type> values."
+msgstr ""
+"Il est possible d'accéder aux deux nombres composants d'un <type>point</type>"
+" comme si le point était un tableau avec les index 0 et 1. Par exemple, si "
+"<literal>t.p</literal> est une colonne <type>point</type>, alors "
+"<literal>SELECT p[0] FROM t</literal> récupère la coordonnée X et "
+"<literal>UPDATE t SET p[1] = ...</literal> modifie la coordonnée Y. De la "
+"même façon, une valeur de type <type>box</type> ou <type>lseg</type> peut "
+"être traitée comme un tableau de deux valeurs <type>point</type>."

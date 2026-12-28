@@ -1,0 +1,372 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 2 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. sect1/sect2/indexterm/primary
+#: history.sgml:30
+msgid "POSTGRES"
+msgstr ""
+
+#. sect1/sect2/indexterm/primary
+#: history.sgml:97
+msgid "Postgres95"
+msgstr ""
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 25 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: history.sgml:4
+msgid "A Brief History of <productname>PostgreSQL</productname>"
+msgstr "Bref historique de <productname>PostgreSQL</productname>"
+
+#. sect1/indexterm/primary
+#: history.sgml:7
+msgid "history"
+msgstr "historique"
+
+#. sect1/indexterm/secondary
+#: history.sgml:8
+msgid "of PostgreSQL"
+msgstr "de PostgreSQL"
+
+#. sect1/para
+#: history.sgml:12
+msgid ""
+"The object-relational database management system now known as "
+"<productname>PostgreSQL</productname> is derived from the "
+"<productname>POSTGRES</productname> package written at the University of "
+"California at Berkeley. With decades of development behind it, "
+"<productname>PostgreSQL</productname> is now the most advanced open-source "
+"database available anywhere."
+msgstr ""
+"Le système de bases de données relationnelles objet "
+"<productname>PostgreSQL</productname> est issu de "
+"<productname>POSTGRES</productname>, programme écrit à l'Université de "
+"Californie à Berkeley. Après plus d'une vingtaine d'années de développement, "
+"<productname>PostgreSQL</productname> annonce être devenu la base de données "
+"libre de référence."
+
+#. sect1/para
+#: history.sgml:21
+msgid ""
+"Another take on the history presented here can be found in Dr. Joe "
+"Hellerstein's paper <quote>Looking Back at Postgres</quote> <xref "
+"linkend=\"hell18\"/>."
+msgstr ""
+"Une autre présentation de l'histoire est disponible dans le papier de Dr. Joe"
+" Hellerstein intitulé <quote>Looking Back at Postgres</quote> <xref "
+"linkend=\"hell18\"/>."
+
+#. sect1/sect2/title
+#: history.sgml:27
+msgid "The Berkeley <productname>POSTGRES</productname> Project"
+msgstr "Le projet <productname>POSTGRES</productname> à Berkeley"
+
+#. sect1/sect2/para
+#: history.sgml:34
+msgid ""
+"The <productname>POSTGRES</productname> project, led by Professor Michael "
+"Stonebraker, was sponsored by the Defense Advanced Research Projects Agency "
+"(<acronym>DARPA</acronym>), the Army Research Office "
+"(<acronym>ARO</acronym>), the National Science Foundation "
+"(<acronym>NSF</acronym>), and ESL, Inc. The implementation of "
+"<productname>POSTGRES</productname> began in 1986. The initial concepts for "
+"the system were presented in <xref linkend=\"ston86\"/>, and the definition "
+"of the initial data model appeared in <xref linkend=\"rowe87\"/>. The design "
+"of the rule system at that time was described in <xref linkend=\"ston87a\"/>."
+" The rationale and architecture of the storage manager were detailed in <xref"
+" linkend=\"ston87b\"/>."
+msgstr ""
+"Le projet <productname>POSTGRES</productname>, mené par le professeur Michael"
+" Stonebraker, était sponsorisé par le <acronym>DARPA</acronym> (acronyme de "
+"<foreignphrase>Defense Advanced Research Projects Agency</foreignphrase>), "
+"l'<acronym>ARO</acronym> (acronyme de <foreignphrase>Army Research "
+"Office</foreignphrase>), la <acronym>NSF</acronym> (acronyme de "
+"<foreignphrase>National Science Foundation</foreignphrase>) et ESL, Inc. Le "
+"développement de <productname>POSTGRES</productname> a débuté en 1986. Les "
+"concepts initiaux du système ont été présentés dans <xref "
+"linkend=\"ston86\"/> et la définition du modèle de données initial apparut "
+"dans <xref linkend=\"rowe87\"/>. Le système de règles fut décrit dans <xref "
+"linkend=\"ston87a\"/> et l'architecture du gestionnaire de stockage dans "
+"<xref linkend=\"ston87b\"/>."
+
+#. sect1/sect2/para
+#: history.sgml:49
+msgid ""
+"<productname>POSTGRES</productname> has undergone several major releases "
+"since then. The first <quote>demoware</quote> system became operational in "
+"1987 and was shown at the 1988 <acronym>ACM-SIGMOD</acronym> Conference. "
+"Version 1, described in <xref linkend=\"ston90a\"/>, was released to a few "
+"external users in June 1989. In response to a critique of the first rule "
+"system (<xref linkend=\"ston89\"/>), the rule system was redesigned (<xref "
+"linkend=\"ston90b\"/>), and Version 2 was released in June 1990 with the new "
+"rule system. Version 3 appeared in 1991 and added support for multiple "
+"storage managers, an improved query executor, and a rewritten rule system. "
+"For the most part, subsequent releases until "
+"<productname>Postgres95</productname> (see below) focused on portability and "
+"reliability."
+msgstr ""
+"Depuis, plusieurs versions majeures de <productname>POSTGRES</productname> "
+"ont vu le jour. La première <quote>démo</quote> devint opérationnelle en 1987"
+" et fut présentée en 1988 lors de la conférence <acronym>ACM-"
+"SIGMOD</acronym>. La version 1, décrite dans <xref linkend=\"ston90a\"/>, fut"
+" livrée à quelques utilisateurs externes en juin 1989. Suite à la critique du"
+" premier mécanisme de règles (<xref linkend=\"ston89\"/>), celui-ci fut "
+"réécrit (<xref linkend=\"ston90b\"/>) pour la version 2, présentée en juin "
+"1990. La version 3 apparut en 1991. Elle apporta le support de plusieurs "
+"gestionnaires de stockage, un exécuteur de requêtes amélioré et une "
+"réécriture du gestionnaire de règles. La plupart des versions qui suivirent, "
+"jusqu'à <productname>Postgres95</productname> (voir plus loin), portèrent sur"
+" la portabilité et la fiabilité."
+
+#. sect1/sect2/para
+#: history.sgml:65
+msgid ""
+"<productname>POSTGRES</productname> has been used to implement many different"
+" research and production applications. These include: a financial data "
+"analysis system, a jet engine performance monitoring package, an asteroid "
+"tracking database, a medical information database, and several geographic "
+"information systems. <productname>POSTGRES</productname> has also been used "
+"as an educational tool at several universities. Finally, Illustra Information"
+" Technologies (later merged into <ulink "
+"url=\"https://www.ibm.com/analytics/informix\"><productname>Informix</productname></ulink>,"
+" which is now owned by <ulink url=\"https://www.ibm.com/\">IBM</ulink>) "
+"picked up the code and commercialized it. In late 1992, "
+"<productname>POSTGRES</productname> became the primary data manager for the "
+"Sequoia 2000 scientific computing project described in <xref "
+"linkend=\"ston92\"/>."
+msgstr ""
+"<productname>POSTGRES</productname> fut utilisé dans plusieurs applications, "
+"en recherche et en production. On peut citer, par exemple&nbsp;: un système "
+"d'analyse de données financières, un programme de suivi des performances d'un"
+" moteur à réaction, une base de données de suivi d'astéroïdes, une base de "
+"données médicale et plusieurs systèmes d'informations géographiques. "
+"<productname>POSTGRES</productname> a aussi été utilisé comme support de "
+"formation dans plusieurs universités. Illustra Information Technologies "
+"(devenu <ulink "
+"url=\"https://www.ibm.com/analytics/informix\"><productname>Informix</productname></ulink>,"
+" maintenant détenu par <ulink url=\"https://www.ibm.com/\">IBM</ulink>) a "
+"repris le code et l'a commercialisé. Fin 1992, "
+"<productname>POSTGRES</productname> est devenu le gestionnaire de données "
+"principal du projet de calcul scientifique Sequoia 2000 décrit dans <xref "
+"linkend=\"ston92\"/>."
+
+#. sect1/sect2/para
+#: history.sgml:83
+msgid ""
+"The size of the external user community nearly doubled during 1993. It became"
+" increasingly obvious that maintenance of the prototype code and support was "
+"taking up large amounts of time that should have been devoted to database "
+"research. In an effort to reduce this support burden, the Berkeley "
+"<productname>POSTGRES</productname> project officially ended with Version "
+"4.2."
+msgstr ""
+"La taille de la communauté d'utilisateurs doubla quasiment au cours de "
+"l'année 1993. De manière évidente, la maintenance du prototype et le support "
+"prenaient un temps considérable, temps qui aurait dû être employé à la "
+"recherche en bases de données. Dans un souci de réduction du travail de "
+"support, le projet <productname>POSTGRES</productname> de Berkeley se termina"
+" officiellement avec la version 4.2."
+
+#. sect1/sect2/title
+#: history.sgml:94
+msgid "<productname>Postgres95</productname>"
+msgstr "<productname>Postgres95</productname>"
+
+#. sect1/sect2/para
+#: history.sgml:101
+msgid ""
+"In 1994, Andrew Yu and Jolly Chen added an SQL language interpreter to "
+"<productname>POSTGRES</productname>. Under a new name, "
+"<productname>Postgres95</productname> was subsequently released to the web to"
+" find its own way in the world as an open-source descendant of the original "
+"<productname>POSTGRES</productname> Berkeley code."
+msgstr ""
+"En 1994, Andrew Yu et Jolly Chen ajoutèrent un interpréteur de langage SQL à "
+"<productname>POSTGRES</productname>. Sous le nouveau nom de "
+"<productname>Postgres95</productname>, le projet fut publié sur le Web comme "
+"descendant libre (Open Source) du code source initial de "
+"<productname>POSTGRES</productname>, version Berkeley."
+
+#. sect1/sect2/para
+#: history.sgml:110
+msgid ""
+"<productname>Postgres95</productname> code was completely ANSI C and trimmed "
+"in size by 25%. Many internal changes improved performance and "
+"maintainability. <productname>Postgres95</productname> release 1.0.x ran "
+"about 30&ndash;50% faster on the Wisconsin Benchmark compared to "
+"<productname>POSTGRES</productname>, Version 4.2. Apart from bug fixes, the "
+"following were the major enhancements:"
+msgstr ""
+"Le code de <productname>Postgres95</productname> était écrit en pur C ANSI et"
+" réduit de 25%. De nombreux changements internes améliorèrent les "
+"performances et la maintenabilité. Les versions 1.0.x de "
+"<productname>Postgres95</productname> passèrent le Wisconsin Benchmark avec "
+"des performances meilleures de 30 à 50% par rapport à "
+"<productname>POSTGRES</productname>, version 4.2. À part les correctifs de "
+"bogues, les principales améliorations furent les suivantes&nbsp;:"
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: history.sgml:121
+msgid ""
+"The query language PostQUEL was replaced with <acronym>SQL</acronym> "
+"(implemented in the server). (Interface library <link "
+"linkend=\"libpq\">libpq</link> was named after PostQUEL.) Subqueries were not"
+" supported until <productname>PostgreSQL</productname> (see below), but they "
+"could be imitated in <productname>Postgres95</productname> with user-defined "
+"<acronym>SQL</acronym> functions. Aggregate functions were re-implemented. "
+"Support for the <literal>GROUP BY</literal> query clause was also added."
+msgstr ""
+"le langage PostQUEL est remplacé par <acronym>SQL</acronym> (implémenté sur "
+"le serveur). (La bibliothèque d'interface <link "
+"linkend=\"libpq\">libpq</link> a été nommée à partir du langage PostQUEL.) "
+"Les requêtes imbriquées n'ont pas été supportées avant "
+"<productname>PostgreSQL</productname> (voir plus loin), mais elles pouvaient "
+"être imitées dans <productname>Postgres95</productname> à l'aide de fonctions"
+" <acronym>SQL</acronym> utilisateur&nbsp;; les agrégats furent reprogrammés, "
+"la clause GROUP BY ajoutée&nbsp;;"
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: history.sgml:136
+msgid ""
+"A new program (<application>psql</application>) was provided for interactive "
+"SQL queries, which used <acronym>GNU</acronym> "
+"<application>Readline</application>. This largely superseded the old "
+"<application>monitor</application> program."
+msgstr ""
+"un nouveau programme, <application>psql</application>, qui utilise "
+"<acronym>GNU</acronym> <application>Readline</application>, permet "
+"l'exécution interactive de requêtes SQL&nbsp;; c'est la fin du programme "
+"<application>monitor</application>&nbsp;;"
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: history.sgml:146
+msgid ""
+"A new front-end library, <filename>libpgtcl</filename>, supported "
+"<acronym>Tcl</acronym>-based clients. A sample shell, "
+"<command>pgtclsh</command>, provided new Tcl commands to interface "
+"<application>Tcl</application> programs with the "
+"<productname>Postgres95</productname> server."
+msgstr ""
+"une nouvelle bibliothèque cliente, <filename>libpgtcl</filename>, supporte "
+"les programmes écrits en <acronym>Tcl</acronym>&nbsp;; un shell exemple, "
+"<command>pgtclsh</command>, fournit de nouvelles commandes Tcl pour "
+"interfacer des programmes <application>Tcl</application> avec "
+"<productname>Postgres95</productname>&nbsp;;"
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: history.sgml:156
+msgid ""
+"The large-object interface was overhauled. The inversion large objects were "
+"the only mechanism for storing large objects. (The inversion file system was "
+"removed.)"
+msgstr ""
+"l'interface de gestion des <quote>Large Objects</quote> est réécrite&nbsp;; "
+"jusque-là, le seul mécanisme de stockage de ces objets passait par le système"
+" de fichiers Inversion (&laquo;&nbsp;Inversion file "
+"system&nbsp;&raquo;)&nbsp;; ce système est abandonné&nbsp;;"
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: history.sgml:164
+msgid ""
+"The instance-level rule system was removed. Rules were still available as "
+"rewrite rules."
+msgstr ""
+"le système de règles d'instance est supprimé&nbsp;; les règles sont toujours "
+"disponibles en tant que règles de réécriture&nbsp;;"
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: history.sgml:171
+msgid ""
+"A short tutorial introducing regular <acronym>SQL</acronym> features as well "
+"as those of <productname>Postgres95</productname> was distributed with the "
+"source code."
+msgstr ""
+"un bref tutoriel présentant les possibilités du <acronym>SQL</acronym> ainsi "
+"que celles spécifiques à <productname>Postgres95</productname> est distribué "
+"avec les sources&nbsp;;"
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: history.sgml:180
+msgid ""
+"<acronym>GNU</acronym> make (instead of <acronym>BSD</acronym> make) was used"
+" for the build. Also, <productname>Postgres95</productname> could be compiled"
+" with an unpatched <productname>GCC</productname> (data alignment of doubles "
+"was fixed)."
+msgstr ""
+"la version <acronym>GNU</acronym> de make est utilisée pour la construction à"
+" la place de la version <acronym>BSD</acronym>&nbsp;; "
+"<productname>Postgres95</productname> peut également être compilé avec un "
+"<productname>GCC</productname> sans correctif (l'alignement des doubles est "
+"corrigé)."
+
+#. sect1/sect2/title
+#: history.sgml:192
+msgid "<productname>PostgreSQL</productname>"
+msgstr "<productname>PostgreSQL</productname>"
+
+#. sect1/sect2/para
+#: history.sgml:195
+msgid ""
+"By 1996, it became clear that the name <quote>Postgres95</quote> would not "
+"stand the test of time. We chose a new name, "
+"<productname>PostgreSQL</productname>, to reflect the relationship between "
+"the original <productname>POSTGRES</productname> and the more recent versions"
+" with <acronym>SQL</acronym> capability. At the same time, we set the version"
+" numbering to start at 6.0, putting the numbers back into the sequence "
+"originally begun by the Berkeley <productname>POSTGRES</productname> project."
+msgstr ""
+"En 1996, le nom <quote>Postgres95</quote> commence à mal vieillir. Le nom "
+"choisi, <productname>PostgreSQL</productname>, souligne le lien entre "
+"<productname>POSTGRES</productname> et les versions suivantes qui intègrent "
+"le <acronym>SQL</acronym>. En parallèle, la version est numérotée 6.0 pour "
+"reprendre la numérotation du projet <productname>POSTGRES</productname> de "
+"Berkeley."
+
+#. sect1/sect2/para
+#: history.sgml:206
+msgid ""
+"<productname>Postgres</productname> is still considered an official project "
+"name, both because of tradition and because people find it easier to "
+"pronounce <productname>Postgres</productname> than "
+"<productname>PostgreSQL</productname>."
+msgstr ""
+"<productname>Postgres</productname> est toujours considéré comme le nom "
+"officiel du projet, à la fois à cause de la tradition et parce que les gens "
+"le trouvent plus simple à prononcer <productname>Postgres</productname> que "
+"<productname>PostgreSQL</productname>."
+
+#. sect1/sect2/para
+#: history.sgml:213
+msgid ""
+"The emphasis during development of <productname>Postgres95</productname> was "
+"on identifying and understanding existing problems in the server code. With "
+"<productname>PostgreSQL</productname>, the emphasis has shifted to augmenting"
+" features and capabilities, although work continues in all areas."
+msgstr ""
+"Lors du développement de <productname>Postgres95</productname>, l'effort "
+"était axé sur l'identification et la compréhension des problèmes dans le "
+"code. Avec <productname>PostgreSQL</productname>, l'accent est mis sur les "
+"nouvelles fonctionnalités, sans pour autant abandonner les autres domaines."
+
+#. sect1/sect2/para
+#: history.sgml:222
+msgid ""
+"Details about what has happened in each <productname>PostgreSQL</productname>"
+" release since then can be found at <ulink "
+"url=\"https://www.postgresql.org/docs/release/\">https://www.postgresql.org/docs/release/</ulink>."
+msgstr ""
+"L'historique de chaque version de <productname>PostgreSQL</productname> à "
+"partir de ce moment est disponible dans <ulink "
+"url=\"https://www.postgresql.org/docs/release/\">https://www.postgresql.org/docs/release/</ulink>."

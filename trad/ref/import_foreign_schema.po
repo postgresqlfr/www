@@ -1,0 +1,225 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 27 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/import_foreign_schema.sgml:8 ref/import_foreign_schema.sgml:12
+msgid "IMPORT FOREIGN SCHEMA"
+msgstr "IMPORT FOREIGN SCHEMA"
+
+#. refentry/refmeta
+#: ref/import_foreign_schema.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/import_foreign_schema.sgml:18
+msgid "<refname>IMPORT FOREIGN SCHEMA</refname>"
+msgstr "<refname>IMPORT FOREIGN SCHEMA</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/import_foreign_schema.sgml:19
+msgid "import table definitions from a foreign server"
+msgstr "importe les définitions d'une table d'une instance différente"
+
+#. refentry/refsect1/title
+#: ref/import_foreign_schema.sgml:33
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/import_foreign_schema.sgml:36
+msgid ""
+"<command>IMPORT FOREIGN SCHEMA</command> creates foreign tables that "
+"represent tables existing on a foreign server. The new foreign tables will be"
+" owned by the user issuing the command and are created with the correct "
+"column definitions and options to match the remote tables."
+msgstr ""
+"<command>IMPORT FOREIGN SCHEMA</command> crée une table externe qui "
+"représente une table existant dans une autre instance. L'utilisateur qui "
+"lance la commande sera propriétaire de la nouvelle table externe. La table "
+"sera créée avec des définition de colonnes et options en cohérence avec ce "
+"qui est définit pour l'instance distante."
+
+#. refentry/refsect1/para
+#: ref/import_foreign_schema.sgml:43
+msgid ""
+"By default, all tables and views existing in a particular schema on the "
+"foreign server are imported. Optionally, the list of tables can be limited to"
+" a specified subset, or specific tables can be excluded. The new foreign "
+"tables are all created in the target schema, which must already exist."
+msgstr ""
+"Par défaut, toutes les tables et vues, existantes dans un schéma particulier "
+"de l'instance distante, sont importées. Il est possible de limiter la liste "
+"des tables à un sous ensemble, ou d'exclure des tables spécifiques. Les "
+"nouvelles tables externes sont toutes créées dans le schéma cible, qui doit "
+"déjà exister."
+
+#. refentry/refsect1/para
+#: ref/import_foreign_schema.sgml:50
+msgid ""
+"To use <command>IMPORT FOREIGN SCHEMA</command>, the user must have "
+"<literal>USAGE</literal> privilege on the foreign server, as well as "
+"<literal>CREATE</literal> privilege on the target schema."
+msgstr ""
+"Pour utiliser <command>IMPORT FOREIGN SCHEMA</command>, l'utilisateur doit "
+"avoir le droit <literal>USAGE</literal> sur l'instance distante, ainsi que le"
+" droit <literal>CREATE</literal> sur le schéma cible."
+
+#. refentry/refsect1/title
+#: ref/import_foreign_schema.sgml:57
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/import_foreign_schema.sgml:62
+msgid "<replaceable class=\"parameter\">remote_schema</replaceable>"
+msgstr "<replaceable class=\"parameter\">schema_distant</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/import_foreign_schema.sgml:65
+msgid ""
+"The remote schema to import from. The specific meaning of a remote schema "
+"depends on the foreign data wrapper in use."
+msgstr ""
+"C'est le schéma distant depuis lequel on réalise l'import. La signification "
+"spécifique d'un schéma distant dépend du wrapper de données distantes "
+"(foreign data wrapper) en cours d'utilisation."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/import_foreign_schema.sgml:72
+msgid ""
+"<literal>LIMIT TO ( <replaceable class=\"parameter\">table_name</replaceable>"
+" [, ...] )</literal>"
+msgstr ""
+"<literal>LIMIT TO ( <replaceable class=\"parameter\">nom_table</replaceable> "
+"[, ...] )</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/import_foreign_schema.sgml:75
+msgid ""
+"Import only foreign tables matching one of the given table names. Other "
+"tables existing in the foreign schema will be ignored."
+msgstr ""
+"Importe seulement les tables distantes qui ont été spécifiées. Toutes les "
+"autres tables du schéma distant seront ignorées."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/import_foreign_schema.sgml:82
+msgid ""
+"<literal>EXCEPT ( <replaceable class=\"parameter\">table_name</replaceable> "
+"[, ...] )</literal>"
+msgstr ""
+"<literal>EXCEPT ( <replaceable class=\"parameter\">nom_table</replaceable> [,"
+" ...] )</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/import_foreign_schema.sgml:85
+msgid ""
+"Exclude specified foreign tables from the import. All tables existing in the "
+"foreign schema will be imported except the ones listed here."
+msgstr ""
+"Exclut toutes les tables distantes qui ont été spécifiées. Toutes les tables "
+"du schéma distant seront importées sauf celles définies dans cette liste."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/import_foreign_schema.sgml:93
+msgid "<replaceable class=\"parameter\">server_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_serveur</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/import_foreign_schema.sgml:96
+msgid "The foreign server to import from."
+msgstr "Le serveur distant depuis lequel on importe."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/import_foreign_schema.sgml:102
+msgid "<replaceable class=\"parameter\">local_schema</replaceable>"
+msgstr "<replaceable class=\"parameter\">schéma_local</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/import_foreign_schema.sgml:105
+msgid "The schema in which the imported foreign tables will be created."
+msgstr ""
+"Le schéma dans lequel sont créées les tables externes pour y importer les "
+"données distantes."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/import_foreign_schema.sgml:111
+msgid ""
+"<literal>OPTIONS ( <replaceable class=\"parameter\">option</replaceable> "
+"'<replaceable class=\"parameter\">value</replaceable>' [, ...] )</literal>"
+msgstr ""
+"<literal>OPTIONS ( <replaceable class=\"parameter\">option</replaceable> "
+"'<replaceable class=\"parameter\">valeur</replaceable>' [, ...] )</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/import_foreign_schema.sgml:114
+msgid ""
+"Options to be used during the import. The allowed option names and values are"
+" specific to each foreign data wrapper."
+msgstr ""
+"Options à utiliser lors de l'import. Les noms et valeurs autorisés d'options "
+"sont spécifiques à chaque wrapper de données distantes."
+
+#. refentry/refsect1/title
+#: ref/import_foreign_schema.sgml:124
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/import_foreign_schema.sgml:127
+msgid ""
+"Import table definitions from a remote schema "
+"<structname>foreign_films</structname> on server "
+"<structname>film_server</structname>, creating the foreign tables in local "
+"schema <structname>films</structname>:"
+msgstr ""
+"On importe la définition des tables depuis un schéma distant "
+"<structname>films_distants</structname> du serveur <structname> "
+"serveur_film</structname>, en créant une table étrangère dans le schéma local"
+" <structname>films</structname>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/import_foreign_schema.sgml:138
+msgid ""
+"As above, but import only the two tables <structname>actors</structname> and "
+"<literal>directors</literal> (if they exist):"
+msgstr ""
+"Comme précédemment mais en important seulement les deux tables "
+"<structname>acteurs</structname> et <literal>réalisateurs</literal> (s'ils "
+"existent)&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/import_foreign_schema.sgml:148
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/import_foreign_schema.sgml:151
+msgid ""
+"The <command>IMPORT FOREIGN SCHEMA</command> command conforms to the "
+"<acronym>SQL</acronym> standard, except that the <literal>OPTIONS</literal> "
+"clause is a <productname>PostgreSQL</productname> extension."
+msgstr ""
+"La commande <command>IMPORT FOREIGN SCHEMA</command> se conforme au standard "
+"<acronym>SQL</acronym> standard, sauf sur la clause "
+"<literal>OPTIONS</literal> qui est une extension "
+"<productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/title
+#: ref/import_foreign_schema.sgml:159
+msgid "See Also"
+msgstr "Voir aussi"

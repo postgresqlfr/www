@@ -1,0 +1,864 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 72 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/reindex.sgml:8 ref/reindex.sgml:12
+msgid "REINDEX"
+msgstr "REINDEX"
+
+#. refentry/refmeta
+#: ref/reindex.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/reindex.sgml:18
+msgid "<refname>REINDEX</refname>"
+msgstr "<refname>REINDEX</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/reindex.sgml:19
+msgid "rebuild indexes"
+msgstr "reconstruit les index"
+
+#. refentry/refsect1/title
+#: ref/reindex.sgml:36
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/reindex.sgml:39
+msgid ""
+"<command>REINDEX</command> rebuilds an index using the data stored in the "
+"index's table, replacing the old copy of the index. There are several "
+"scenarios in which to use <command>REINDEX</command>:"
+msgstr ""
+"<command>REINDEX</command> reconstruit un index en utilisant les données "
+"stockées dans la table, remplaçant l'ancienne copie de l'index. Il y a "
+"plusieurs raisons pour utiliser <command>REINDEX</command>&nbsp;:"
+
+#. refentry/refsect1/para/itemizedlist/listitem/para
+#: ref/reindex.sgml:46
+msgid ""
+"An index has become corrupted, and no longer contains valid data. Although in"
+" theory this should never happen, in practice indexes can become corrupted "
+"due to software bugs or hardware failures. <command>REINDEX</command> "
+"provides a recovery method."
+msgstr ""
+"Un index a été corrompu et ne contient plus de données valides. Bien qu'en "
+"théorie, ceci ne devrait jamais arriver, en pratique, les index peuvent se "
+"corrompre à cause de bogues dans le logiciel ou d'échecs matériels. "
+"<command>REINDEX</command> fournit une méthode de récupération."
+
+#. refentry/refsect1/para/itemizedlist/listitem/para
+#: ref/reindex.sgml:56
+msgid ""
+"An index has become <quote>bloated</quote>, that is it contains many empty or"
+" nearly-empty pages. This can occur with B-tree indexes in "
+"<productname>PostgreSQL</productname> under certain uncommon access patterns."
+" <command>REINDEX</command> provides a way to reduce the space consumption of"
+" the index by writing a new version of the index without the dead pages. See "
+"<xref linkend=\"routine-reindex\"/> for more information."
+msgstr ""
+"L'index en question a <quote>explosé</quote>, c'est-à-dire qu'il contient "
+"beaucoup de pages d'index mortes ou presque mortes. Ceci peut arriver avec "
+"des index B-tree dans <productname>PostgreSQL</productname> sous certains "
+"modèles d'accès inhabituels. <command>REINDEX</command> fournit un moyen de "
+"réduire la consommation d'espace de l'index en écrivant une nouvelle version "
+"de l'index sans les pages mortes. Voir <xref linkend=\"routine-reindex\"/> "
+"pour plus d'informations."
+
+#. refentry/refsect1/para/itemizedlist/listitem/para
+#: ref/reindex.sgml:68
+msgid ""
+"You have altered a storage parameter (such as fillfactor) for an index, and "
+"wish to ensure that the change has taken full effect."
+msgstr ""
+"Vous avez modifié un paramètre de stockage (par exemple, fillfactor) pour un "
+"index et vous souhaitez vous assurer que la modification a été prise en "
+"compte."
+
+#. refentry/refsect1/para/itemizedlist/listitem/para
+#: ref/reindex.sgml:75
+msgid ""
+"If an index build fails with the <literal>CONCURRENTLY</literal> option, this"
+" index is left as <quote>invalid</quote>. Such indexes are useless but it can"
+" be convenient to use <command>REINDEX</command> to rebuild them. Note that "
+"only <command>REINDEX INDEX</command> is able to perform a concurrent build "
+"on an invalid index."
+msgstr ""
+"Si la création d'un index échoue avec l'option "
+"<literal>CONCURRENTLY</literal>, cet index est laissé comme "
+"<quote>invalide</quote>. De tels index sont inutilisables mais il peut être "
+"pratique d'utiliser alors <command>REINDEX</command> pour les reconstruire. "
+"Il est à noter que seul <command>REINDEX INDEX</command> peut reconstruire un"
+" index invalide en parallèle."
+
+#. refentry/refsect1/title
+#: ref/reindex.sgml:87
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/reindex.sgml:91
+msgid "<literal>INDEX</literal>"
+msgstr "<literal>INDEX</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/reindex.sgml:94
+msgid ""
+"Recreate the specified index. This form of <command>REINDEX</command> cannot "
+"be executed inside a transaction block when used with a partitioned index."
+msgstr ""
+"Recrée l'index spécifié. Cette forme de <command>REINDEX</command> ne peut "
+"pas être exécutée à l'intérieur d'un bloc de transaction quand elle est "
+"utilisée avec un index partitionné."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/reindex.sgml:102
+msgid "<literal>TABLE</literal>"
+msgstr "<literal>TABLE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/reindex.sgml:105
+msgid ""
+"Recreate all indexes of the specified table. If the table has a secondary "
+"<quote>TOAST</quote> table, that is reindexed as well. This form of "
+"<command>REINDEX</command> cannot be executed inside a transaction block when"
+" used with a partitioned table."
+msgstr ""
+"Recrée tous les index de la table spécifiée. Si la table a une seconde table "
+"<quote>TOAST</quote>, elle est aussi ré-indexée. Cette forme de "
+"<command>REINDEX</command> ne peut pas être exécutée à l'intérieur d'un bloc "
+"de transaction quand elle est utilisée avec un index partitionné."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/reindex.sgml:114
+msgid "<literal>SCHEMA</literal>"
+msgstr "<literal>SCHEMA</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/reindex.sgml:117
+msgid ""
+"Recreate all indexes of the specified schema. If a table of this schema has a"
+" secondary <quote>TOAST</quote> table, that is reindexed as well. Indexes on "
+"shared system catalogs are also processed. This form of "
+"<command>REINDEX</command> cannot be executed inside a transaction block."
+msgstr ""
+"Recrée tous les index du schéma spécifié. Si une table de ce schéma a une "
+"table secondaire (<quote>TOAST</quote>), elle est aussi ré-indexée. Les index"
+" sur les catalogues systèmes partagés sont aussi traités. Cette forme de "
+"<command>REINDEX</command> ne peut pas être exécutée dans un bloc de "
+"transaction."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/reindex.sgml:127
+msgid "<literal>DATABASE</literal>"
+msgstr "<literal>DATABASE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/reindex.sgml:130
+msgid ""
+"Recreate all indexes within the current database, except system catalogs. "
+"Indexes on system catalogs are not processed. This form of "
+"<command>REINDEX</command> cannot be executed inside a transaction block."
+msgstr ""
+"Recrée tous les index de la base de données en cours, sauf les catalogues "
+"systèmes. Les index des catalogues systèmes ne sont pas traités. Cette forme "
+"de <command>REINDEX</command> ne peut pas être exécutée à l'intérieur d'un "
+"bloc de transaction."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/reindex.sgml:140
+msgid "<literal>SYSTEM</literal>"
+msgstr "<literal>SYSTEM</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/reindex.sgml:143
+msgid ""
+"Recreate all indexes on system catalogs within the current database. Indexes "
+"on shared system catalogs are included. Indexes on user tables are not "
+"processed. This form of <command>REINDEX</command> cannot be executed inside "
+"a transaction block."
+msgstr ""
+"Recrée tous les index des catalogues système à l'intérieur de la base de "
+"données en cours. Les index sur les catalogues système partagés sont aussi "
+"inclus. Les index des tables utilisateur ne sont pas traités. Cette forme de "
+"<command>REINDEX</command> ne peut pas être exécutée à l'intérieur d'un bloc "
+"de transaction."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/reindex.sgml:153
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/reindex.sgml:156
+msgid ""
+"The name of the specific index, table, or database to be reindexed. Index and"
+" table names can be schema-qualified. Presently, <command>REINDEX "
+"DATABASE</command> and <command>REINDEX SYSTEM</command> can only reindex the"
+" current database. Their parameter is optional, and it must match the current"
+" database's name."
+msgstr ""
+"Le nom de l'index, de la table ou de la base de données spécifique à ré-"
+"indexer. Les noms de table et d'index peuvent être qualifiés du nom du "
+"schéma. Actuellement, <command>REINDEX DATABASE</command> et <command>REINDEX"
+" SYSTEM</command> ne peuvent ré-indexer que la base de données en cours. Leur"
+" paramètre est optionnel, et, s'il est donné, il doit correspondre au nom de "
+"la base actuelle."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/reindex.sgml:166
+msgid "<literal>CONCURRENTLY</literal>"
+msgstr "<literal>CONCURRENTLY</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/reindex.sgml:169
+msgid ""
+"When this option is used, <productname>PostgreSQL</productname> will rebuild "
+"the index without taking any locks that prevent concurrent inserts, updates, "
+"or deletes on the table; whereas a standard index rebuild locks out writes "
+"(but not reads) on the table until it's done. There are several caveats to be"
+" aware of when using this option &mdash; see <xref linkend=\"sql-reindex-"
+"concurrently\"/> below."
+msgstr ""
+"Lorsque cette option est utilisée, <productname>PostgreSQL</productname> va "
+"reconstruire l'index sans prendre de verrou pouvant empêcher les insertions, "
+"mises à jour et suppressions en parallèle sur la table&nbsp;; alors qu'une "
+"réindexation standard empêche les écritures (mais pas les lectures) sur la "
+"table jusqu'à ce qu'elle soit terminée. Certaines mises en garde sont à "
+"prendre en compte lors de l'utilisation de cette option &mdash; voir <xref "
+"linkend=\"sql-reindex-concurrently\"/>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/reindex.sgml:177
+msgid ""
+"For temporary tables, <command>REINDEX</command> is always non-concurrent, as"
+" no other session can access them, and non-concurrent reindex is cheaper."
+msgstr ""
+"Pour les tables temporaires, <command>REINDEX</command> est toujours non "
+"concurrent car aucune autre session ne peut y accéder, et qu'une réindexation"
+" non concurrente est moins coûteuse."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/reindex.sgml:185
+msgid "<literal>TABLESPACE</literal>"
+msgstr "<literal>TABLESPACE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/reindex.sgml:188
+msgid "Specifies that indexes will be rebuilt on a new tablespace."
+msgstr "Spécifie le nouveau tablespace des index une fois reconstruits."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/reindex.sgml:194
+msgid "<literal>VERBOSE</literal>"
+msgstr "<literal>VERBOSE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/reindex.sgml:197
+msgid ""
+"Prints a progress report as each index is reindexed at "
+"<literal>INFO</literal> level."
+msgstr ""
+"Affiche un message de progression à chaque index traité au niveau "
+"<literal>INFO</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/reindex.sgml:204
+msgid "<replaceable class=\"parameter\">boolean</replaceable>"
+msgstr "<replaceable class=\"parameter\">booléen</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/reindex.sgml:207
+msgid ""
+"Specifies whether the selected option should be turned on or off. You can "
+"write <literal>TRUE</literal>, <literal>ON</literal>, or <literal>1</literal>"
+" to enable the option, and <literal>FALSE</literal>, <literal>OFF</literal>, "
+"or <literal>0</literal> to disable it. The <replaceable "
+"class=\"parameter\">boolean</replaceable> value can also be omitted, in which"
+" case <literal>TRUE</literal> is assumed."
+msgstr ""
+"Indique si l'option sélectionnée doit être activée ou désactivée. Vous pouvez"
+" écrire <literal>TRUE</literal>, <literal>ON</literal> ou "
+"<literal>1</literal> pour activer l'option, et <literal>FALSE</literal>, "
+"<literal>OFF</literal> ou <literal>0</literal> pour la désactiver. La valeur "
+"<replaceable class=\"parameter\">booléen</replaceable> peut aussi être omise,"
+" auquel cas <literal>TRUE</literal> est supposé."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/reindex.sgml:218
+msgid "<replaceable class=\"parameter\">new_tablespace</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_tablespace</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/reindex.sgml:221
+msgid "The tablespace where indexes will be rebuilt."
+msgstr "Le tablespace où les index seront reconstruits."
+
+#. refentry/refsect1/title
+#: ref/reindex.sgml:229
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/reindex.sgml:232
+msgid ""
+"If you suspect corruption of an index on a user table, you can simply rebuild"
+" that index, or all indexes on the table, using <command>REINDEX "
+"INDEX</command> or <command>REINDEX TABLE</command>."
+msgstr ""
+"Si vous suspectez la corruption d'un index sur une table utilisateur, vous "
+"pouvez simplement reconstruire cet index, ou tous les index de la table, en "
+"utilisant <command>REINDEX INDEX</command> ou <command>REINDEX "
+"TABLE</command>."
+
+#. refentry/refsect1/para
+#: ref/reindex.sgml:238
+msgid ""
+"Things are more difficult if you need to recover from corruption of an index "
+"on a system table. In this case it's important for the system to not have "
+"used any of the suspect indexes itself. (Indeed, in this sort of scenario you"
+" might find that server processes are crashing immediately at start-up, due "
+"to reliance on the corrupted indexes.) To recover safely, the server must be "
+"started with the <option>-P</option> option, which prevents it from using "
+"indexes for system catalog lookups."
+msgstr ""
+"Les choses sont plus difficiles si vous avez besoin de récupérer la "
+"corruption d'un index sur une table système. Dans ce cas, il est important "
+"pour le système de ne pas avoir utilisé lui-même un des index suspects. (En "
+"fait, dans ce type de scénario, vous pourriez constater que les processus "
+"serveur s'arrêtent brutalement au lancement du service, mettant en cause "
+"l'utilisation des index corrompus.) Pour récupérer proprement, le serveur "
+"doit être lancé avec l'option <option>-P</option>, qui inhibe l'utilisation "
+"des index pour les recherches dans les catalogues système."
+
+#. refentry/refsect1/para
+#: ref/reindex.sgml:249
+msgid ""
+"One way to do this is to shut down the server and start a single-user "
+"<productname>PostgreSQL</productname> server with the <option>-P</option> "
+"option included on its command line. Then, <command>REINDEX "
+"DATABASE</command>, <command>REINDEX SYSTEM</command>, <command>REINDEX "
+"TABLE</command>, or <command>REINDEX INDEX</command> can be issued, depending"
+" on how much you want to reconstruct. If in doubt, use <command>REINDEX "
+"SYSTEM</command> to select reconstruction of all system indexes in the "
+"database. Then quit the single-user server session and restart the regular "
+"server. See the <xref linkend=\"app-postgres\"/> reference page for more "
+"information about how to interact with the single-user server interface."
+msgstr ""
+"Une autre façon est d'arrêter le serveur et de relancer le serveur "
+"<productname>PostgreSQL</productname> en mode simple utilisateur avec "
+"l'option <option>-P</option> placée sur la ligne de commande. Ensuite, "
+"<command>REINDEX DATABASE</command>, <command>REINDEX SYSTEM</command>, "
+"<command>REINDEX TABLE</command> ou <command>REINDEX INDEX</command> peuvent "
+"être lancés suivant ce que vous souhaitez reconstruire. En cas de doute, "
+"utilisez la commande <command>REINDEX SYSTEM</command> pour activer la "
+"reconstruction de tous les index système de la base de données. Enfin, "
+"quittez la session simple utilisateur du serveur et relancez le serveur en "
+"mode normal. Voir la page de référence de <xref linkend=\"app-postgres\"/> "
+"pour plus d'informations sur l'interaction avec l'interface du serveur en "
+"mode simple utilisateur."
+
+#. refentry/refsect1/para
+#: ref/reindex.sgml:264
+msgid ""
+"Alternatively, a regular server session can be started with "
+"<option>-P</option> included in its command line options. The method for "
+"doing this varies across clients, but in all "
+"<application>libpq</application>-based clients, it is possible to set the "
+"<envar>PGOPTIONS</envar> environment variable to <literal>-P</literal> before"
+" starting the client. Note that while this method does not require locking "
+"out other clients, it might still be wise to prevent other users from "
+"connecting to the damaged database until repairs have been completed."
+msgstr ""
+"Une session standard du serveur peut aussi être lancée avec "
+"<option>-P</option> dans les options de la ligne de commande. La méthode pour"
+" ce faire varie entre les clients mais dans tous les clients basés sur "
+"<application>libpq</application>, il est possible de configurer la variable "
+"d'environnement <envar>PGOPTIONS</envar> à <literal>-P</literal> avant de "
+"lancer le client. Notez que, bien que cette méthode ne verrouille pas les "
+"autres clients, il est conseillé d'empêcher les autres utilisateurs de se "
+"connecter à la base de données endommagée jusqu'à la fin des réparations."
+
+#. refentry/refsect1/para
+#: ref/reindex.sgml:276
+msgid ""
+"<command>REINDEX</command> is similar to a drop and recreate of the index in "
+"that the index contents are rebuilt from scratch. However, the locking "
+"considerations are rather different. <command>REINDEX</command> locks out "
+"writes but not reads of the index's parent table. It also takes an "
+"<literal>ACCESS EXCLUSIVE</literal> lock on the specific index being "
+"processed, which will block reads that attempt to use that index. In "
+"particular, the query planner tries to take an <literal>ACCESS "
+"SHARE</literal> lock on every index of the table, regardless of the query, "
+"and so <command>REINDEX</command> blocks virtually any queries except for "
+"some prepared queries whose plan has been cached and which don't use this "
+"very index. In contrast, <command>DROP INDEX</command> momentarily takes an "
+"<literal>ACCESS EXCLUSIVE</literal> lock on the parent table, blocking both "
+"writes and reads. The subsequent <command>CREATE INDEX</command> locks out "
+"writes but not reads; since the index is not there, no read will attempt to "
+"use it, meaning that there will be no blocking but reads might be forced into"
+" expensive sequential scans."
+msgstr ""
+"<command>REINDEX</command> est similaire à une suppression et à une nouvelle "
+"création de l'index. Dans les faits, le contenu de l'index est complètement "
+"recréé. Néanmoins, les considérations de verrouillage sont assez différentes."
+" <command>REINDEX</command> verrouille les écritures mais pas les lectures de"
+" la table mère de l'index. Il positionne également un verrou de type "
+"<literal>ACCESS EXCLUSIVE</literal> sur l'index en cours de traitement, ce "
+"qui bloque les lectures qui tentent de l'utiliser. En particulier, "
+"l'optimiseur de requêtes essaie de prendre un verrou <literal>ACCESS "
+"SHARE</literal> sur chaque index de la table, quelque soit la requête, et de "
+"ce fait, <command>REINDEX</command> bloque virtuellement toute requête sauf "
+"certaines requêtes préparées dont le plan a été mis en cache et qui n'utilise"
+" pas cet index. Au contraire, <command>DROP INDEX</command> prends "
+"temporairement un verrou de type <literal>ACCESS EXCLUSIVE</literal> sur la "
+"table parent, bloquant ainsi écritures et lectures. Le <command>CREATE "
+"INDEX</command> qui suit verrouille les écritures mais pas les "
+"lectures&nbsp;; comme l'index n'existe pas, aucune lecture ne peut être "
+"tentée, signifiant qu'il n'y a aucun blocage et que les lectures sont "
+"probablement forcées de réaliser des parcours séquentiels complets."
+
+#. refentry/refsect1/para
+#: ref/reindex.sgml:296
+msgid ""
+"While <command>REINDEX</command> is running, the <xref linkend=\"guc-search-"
+"path\"/> is temporarily changed to <literal>pg_catalog, pg_temp</literal>."
+msgstr ""
+"Lors de l'exécution de <command>REINDEX</command>, le paramètre <xref "
+"linkend=\"guc-search-path\"/> est modifié temporairement en "
+"<literal>pg_catalog, pg_temp</literal>."
+
+#. refentry/refsect1/para
+#: ref/reindex.sgml:302
+msgid ""
+"Reindexing a single index or table requires having the "
+"<literal>MAINTAIN</literal> privilege on the table. Note that while "
+"<command>REINDEX</command> on a partitioned index or table requires having "
+"the <literal>MAINTAIN</literal> privilege on the partitioned table, such "
+"commands skip the privilege checks when processing the individual partitions."
+" Reindexing a schema or database requires being the owner of that schema or "
+"database or having privileges of the <xref linkend=\"predefined-role-pg-"
+"maintain\"/> role. Note specifically that it's thus possible for non-"
+"superusers to rebuild indexes of tables owned by other users. However, as a "
+"special exception, <command>REINDEX DATABASE</command>, <command>REINDEX "
+"SCHEMA</command>, and <command>REINDEX SYSTEM</command> will skip indexes on "
+"shared catalogs unless the user has the <literal>MAINTAIN</literal> privilege"
+" on the catalog."
+msgstr ""
+"Réindexer un seul index ou une table nécessite d'avoir le droit "
+"<literal>MAINTAIN</literal> sur la table. Notez que, bien qu'exécuter "
+"<command>REINDEX</command> sur un index ou une table partitionné nécessite "
+"d'avoir le droit <literal>MAINTAIN</literal> sur la table partitionnée, de "
+"telles commandes ignorent la vérification du droit lors du traitement des "
+"partitions individuelles. Réindex un schéma ou une base nécessite d'être le "
+"propriétaire du schéma ou de la base, ou d'avoir les droits du rôle <xref "
+"linkend=\"predefined-role-pg-maintain\"/>. Notez que, du coup, il est parfois"
+" possible pour des utilisateurs standards de reconstruire les index de tables"
+" dont ils ne sont pas propriétaires Néanmoins, une exception spéciale&nbsp;; "
+"<command>REINDEX DATABASE</command>, <command>REINDEX SCHEMA</command>, et "
+"<command>REINDEX SYSTEM</command> ignoreront les index des catalogues "
+"partagés sauf si l'utilisateur a le droit <literal>MAINTAIN</literal> sur le "
+"catalogue."
+
+#. refentry/refsect1/para
+#: ref/reindex.sgml:320
+msgid ""
+"Reindexing partitioned indexes or partitioned tables is supported with "
+"<command>REINDEX INDEX</command> or <command>REINDEX TABLE</command>, "
+"respectively. Each partition of the specified partitioned relation is "
+"reindexed in a separate transaction. Those commands cannot be used inside a "
+"transaction block when working on a partitioned table or index."
+msgstr ""
+"Réindexer des index partitionnés ou des tables partitionnées est supporté "
+"avec les commandes respectives <command>REINDEX INDEX</command> et "
+"<command>REINDEX TABLE</command>. Chaque partition de la relation "
+"partitionnée est réindexée dans une transaction séparée. Ces commandes ne "
+"peuvent pas être utilisées à l'intérieur d'un bloc de transaction lors d'un "
+"travail sur une table partitionnée ou sur un index partitionnée."
+
+#. refentry/refsect1/para
+#: ref/reindex.sgml:328
+msgid ""
+"When using the <literal>TABLESPACE</literal> clause with "
+"<command>REINDEX</command> on a partitioned index or table, only the "
+"tablespace references of the leaf partitions are updated. As partitioned "
+"indexes are not updated, it is recommended to separately use <command>ALTER "
+"TABLE ONLY</command> on them so as any new partitions attached inherit the "
+"new tablespace. On failure, it may not have moved all the indexes to the new "
+"tablespace. Re-running the command will rebuild all the leaf partitions and "
+"move previously-unprocessed indexes to the new tablespace."
+msgstr ""
+"Lors de l'utilisation de la clause <literal>TABLESPACE</literal> avec "
+"<command>REINDEX</command> sur une table ou un index partitionné, seules les "
+"références du tablespace des partitions feuilles sont mises à jour. Comme les"
+" index partitionnées ne sont pas mis à jour, il est recommandé d'utiliser "
+"séparément <command>ALTER TABLE ONLY</command> sur celles-ci pour que toute "
+"nouvelle partition attachée hérite du nouveau tablespace. En cas d'échec, il "
+"pourrait ne pas avoir déplacer tous les index vers le nouveau tablespace. Ré-"
+"exécuter la commande reconstruira les partitions feuilles et déplacera les "
+"index non traités précédemment vers le nouveau tablespace."
+
+#. refentry/refsect1/para
+#: ref/reindex.sgml:340
+msgid ""
+"If <literal>SCHEMA</literal>, <literal>DATABASE</literal> or "
+"<literal>SYSTEM</literal> is used with <literal>TABLESPACE</literal>, system "
+"relations are skipped and a single <literal>WARNING</literal> will be "
+"generated. Indexes on TOAST tables are rebuilt, but not moved to the new "
+"tablespace."
+msgstr ""
+"Si <literal>SCHEMA</literal>, <literal>DATABASE</literal> ou "
+"<literal>SYSTEM</literal> sont utilisés avec <literal>TABLESPACE</literal>, "
+"les relations systèmes sont ignorés et un simple message "
+"<literal>WARNING</literal> sera généré. Les index sur les tables TOAST sont "
+"reconstruits, mais pas déplacés dans le nouveau tablespace."
+
+#. refentry/refsect1/refsect2/title
+#: ref/reindex.sgml:348
+msgid "Rebuilding Indexes Concurrently"
+msgstr "Reconstruire des index en parallèle"
+
+#. refentry/refsect1/refsect2/indexterm/primary
+#: ref/reindex.sgml:351
+msgid "index"
+msgstr "index"
+
+#. refentry/refsect1/refsect2/indexterm/secondary
+#: ref/reindex.sgml:352
+msgid "rebuilding concurrently"
+msgstr "reconstruction en parallèle"
+
+#. refentry/refsect1/refsect2/para
+#: ref/reindex.sgml:356
+msgid ""
+"Rebuilding an index can interfere with regular operation of a database. "
+"Normally <productname>PostgreSQL</productname> locks the table whose index is"
+" rebuilt against writes and performs the entire index build with a single "
+"scan of the table. Other transactions can still read the table, but if they "
+"try to insert, update, or delete rows in the table they will block until the "
+"index rebuild is finished. This could have a severe effect if the system is a"
+" live production database. Very large tables can take many hours to be "
+"indexed, and even for smaller tables, an index rebuild can lock out writers "
+"for periods that are unacceptably long for a production system."
+msgstr ""
+"Recréer un index peut interférer avec les opérations normales d'une base de "
+"données. Habituellement, <productname>PostgreSQL</productname> verrouille la "
+"table dont dépend l'index à reconstruire pour la protéger des écritures et "
+"reconstruit l'index complet avec un seul parcours de la table. Les autres "
+"transactions peuvent toujours lire la table mais si elles essaient d'insérer,"
+" mettre à jour ou supprimer des lignes dans la table, elles seront bloquées "
+"jusqu'à la fin de la reconstruction de l'index. Ceci peut avoir un effet "
+"sérieux si le système est une base en production. Les très grosses tables "
+"peuvent demander plusieurs heures pour être indexées. Même pour les petites "
+"tables, une reconstruction d'index peut bloquer les processus qui voudraient "
+"écrire dans la table pendant des périodes longues inacceptables sur un "
+"système de production."
+
+#. refentry/refsect1/refsect2/para
+#: ref/reindex.sgml:368
+msgid ""
+"<productname>PostgreSQL</productname> supports rebuilding indexes with "
+"minimum locking of writes. This method is invoked by specifying the "
+"<literal>CONCURRENTLY</literal> option of <command>REINDEX</command>. When "
+"this option is used, <productname>PostgreSQL</productname> must perform two "
+"scans of the table for each index that needs to be rebuilt and wait for "
+"termination of all existing transactions that could potentially use the "
+"index. This method requires more total work than a standard index rebuild and"
+" takes significantly longer to complete as it needs to wait for unfinished "
+"transactions that might modify the index. However, since it allows normal "
+"operations to continue while the index is being rebuilt, this method is "
+"useful for rebuilding indexes in a production environment. Of course, the "
+"extra CPU, memory and I/O load imposed by the index rebuild may slow down "
+"other operations."
+msgstr ""
+"<productname>PostgreSQL</productname> supporte la reconstruction des index "
+"sans verrouillage des écritures. Cette méthode est appelée en précisant "
+"l'option <literal>CONCURRENTLY</literal> de <command>REINDEX</command>. Quand"
+" cette option est utilisée, <productname>PostgreSQL</productname> doit "
+"réaliser deux parcours de table pour chaque index à reconstruire et doit "
+"attendre la fin de toutes les transactions existantes qui peuvent utiliser "
+"cet index. Du coup, cette méthode requiert plus de travail qu'une "
+"reconstruction standard de l'index et est bien plus longue à se terminer "
+"puisqu'elle doit également attendre la fin des transactions en cours qui "
+"pourraient modifier cet index. Néanmoins, comme cela autorise la poursuite "
+"des opérations pendant la reconstruction de l'index, cette méthode est utile "
+"pour reconstruire des index dans un environnement en production. Bien sûr, la"
+" charge CPU et I/O supplémentaire imposée par la recréation de l'index peut "
+"ralentir les autres opérations."
+
+#. refentry/refsect1/refsect2/para
+#: ref/reindex.sgml:384
+msgid ""
+"The following steps occur in a concurrent reindex. Each step is run in a "
+"separate transaction. If there are multiple indexes to be rebuilt, then each "
+"step loops through all the indexes before moving to the next step."
+msgstr ""
+"Les étapes suivantes interviennent dans la ré-indexation en parallèle. Chaque"
+" étape se déroule dans une transaction séparée. Si plusieurs index doivent "
+"être reconstruits, alors chaque étape itérera sur l'ensemble des index avant "
+"de passer à l'étape suivante."
+
+#. refentry/refsect1/refsect2/para/orderedlist/listitem/para
+#: ref/reindex.sgml:391
+msgid ""
+"A new transient index definition is added to the catalog "
+"<literal>pg_index</literal>. This definition will be used to replace the old "
+"index. A <literal>SHARE UPDATE EXCLUSIVE</literal> lock at session level is "
+"taken on the indexes being reindexed as well as their associated tables to "
+"prevent any schema modification while processing."
+msgstr ""
+"Une nouvelle définition transitoire de l'index est ajoutée au catalogue "
+"<literal>pg_index</literal>. Cette définition sera utilisée pour remplacer "
+"celle de l'ancien index. Un verrou <literal>SHARE UPDATE EXCLUSIVE</literal> "
+"est posé au niveau de la session sur les index reconstruits ainsi que sur les"
+" tables qui leurs sont associées pour éviter toute modification de structure "
+"pendant le processus."
+
+#. refentry/refsect1/refsect2/para/orderedlist/listitem/para
+#: ref/reindex.sgml:401
+msgid ""
+"A first pass to build the index is done for each new index. Once the index is"
+" built, its flag <literal>pg_index.indisready</literal> is switched to "
+"<quote>true</quote> to make it ready for inserts, making it visible to other "
+"sessions once the transaction that performed the build is finished. This step"
+" is done in a separate transaction for each index."
+msgstr ""
+"Une première itération de construction de l'index est réalisée pour chaque "
+"nouvel index. Dès que l'index est construit, son marqueur "
+"<literal>pg_index.indisready</literal> est positionné à <quote>true</quote> "
+"pour le rendre disponible aux insertions et visible aux autres transactions "
+"dès que la session ayant procédé à la construction est terminée. Cette étape "
+"est réalisée dans une transaction séparée pour chaque index."
+
+#. refentry/refsect1/refsect2/para/orderedlist/listitem/para
+#: ref/reindex.sgml:412
+msgid ""
+"Then a second pass is performed to add tuples that were added while the first"
+" pass was running. This step is also done in a separate transaction for each "
+"index."
+msgstr ""
+"Ensuite, une seconde itération est réalisée pour ajouter les enregistrements "
+"qui ont été créés pendant que la première itération était exécutée. Cette "
+"étape est également réalisée dans une transaction séparée pour chaque index."
+
+#. refentry/refsect1/refsect2/para/orderedlist/listitem/para
+#: ref/reindex.sgml:420
+msgid ""
+"All the constraints that refer to the index are changed to refer to the new "
+"index definition, and the names of the indexes are changed. At this point, "
+"<literal>pg_index.indisvalid</literal> is switched to <quote>true</quote> for"
+" the new index and to <quote>false</quote> for the old, and a cache "
+"invalidation is done causing all sessions that referenced the old index to be"
+" invalidated."
+msgstr ""
+"Toutes les contraintes qui font référence à l'index reconstruit sont changées"
+" pour pointer sur la nouvelle définition d'index, et le nom des index sont "
+"également changés. À ce stade, <literal>pg_index.indisvalid</literal> est "
+"positionné à <quote>true</quote> pour le nouvel index et à "
+"<quote>false</quote> pour l'ancien. Une invalidation de cache est alors "
+"demandée entraînant l'annulation de toutes les sessions référençant l'ancien "
+"index."
+
+#. refentry/refsect1/refsect2/para/orderedlist/listitem/para
+#: ref/reindex.sgml:431
+msgid ""
+"The old indexes have <literal>pg_index.indisready</literal> switched to "
+"<quote>false</quote> to prevent any new tuple insertions, after waiting for "
+"running queries that might reference the old index to complete."
+msgstr ""
+"Les anciens index voient leurs marqueurs "
+"<literal>pg_index.indisready</literal> positionnés à <quote>false</quote> "
+"pour y empêcher tout nouvel ajout d'enregistrement, après avoir attendu que "
+"les requêtes en cours qui pourraient faire référence à ces index se "
+"terminent."
+
+#. refentry/refsect1/refsect2/para/orderedlist/listitem/para
+#: ref/reindex.sgml:439
+msgid ""
+"The old indexes are dropped. The <literal>SHARE UPDATE EXCLUSIVE</literal> "
+"session locks for the indexes and the table are released."
+msgstr ""
+"Les anciens index sont supprimés. Les verrous de session <literal>SHARE "
+"UPDATE EXCLUSIVE</literal> pour les index et leurs tables sont relâchés."
+
+#. refentry/refsect1/refsect2/para
+#: ref/reindex.sgml:448
+msgid ""
+"If a problem arises while rebuilding the indexes, such as a uniqueness "
+"violation in a unique index, the <command>REINDEX</command> command will fail"
+" but leave behind an <quote>invalid</quote> new index in addition to the pre-"
+"existing one. This index will be ignored for querying purposes because it "
+"might be incomplete; however it will still consume update overhead. The "
+"<application>psql</application> <command>\\d</command> command will report "
+"such an index as <literal>INVALID</literal>:"
+msgstr ""
+"Si un problème survient pendant la recréation des index, comme une violation "
+"d'unicité dans un index unique par exemple, la commande "
+"<command>REINDEX</command> va échouer mais laisser le nouvel index "
+"<quote>invalide</quote> en plus de celui qui existait déjà. L'index sera "
+"ignoré par les requêtes car il pourrait être incomplet&nbsp;; cependant, il "
+"entraînera encore un surcoût lors des mises à jour. La commande "
+"<application>psql</application> <command>\\d</command> rapportera un tel "
+"index comme <literal>INVALID</literal>&nbsp;:"
+
+#. refentry/refsect1/refsect2/para
+#: ref/reindex.sgml:467
+msgid ""
+"If the index marked <literal>INVALID</literal> is suffixed "
+"<literal>_ccnew</literal>, then it corresponds to the transient index created"
+" during the concurrent operation, and the recommended recovery method is to "
+"drop it using <literal>DROP INDEX</literal>, then attempt <command>REINDEX "
+"CONCURRENTLY</command> again. If the invalid index is instead suffixed "
+"<literal>_ccold</literal>, it corresponds to the original index which could "
+"not be dropped; the recommended recovery method is to just drop said index, "
+"since the rebuild proper has been successful. A nonzero number may be "
+"appended to the suffix of the invalid index names to keep them unique, like "
+"<literal>_ccnew1</literal>, <literal>_ccold2</literal>, etc."
+msgstr ""
+"Si l'index marqué <literal>INVALID</literal> a pour suffixe "
+"<literal>_ccnew</literal>, alors il correspond à l'index transitoire créé "
+"pendant l'opération concurrente, et la méthode de récupération recommandée "
+"est de le supprimer en utilisant <literal>DROP INDEX</literal>, puis de "
+"tenter de nouveau un <command>REINDEX CONCURRENTLY</command>. Si l'index "
+"invalide a pour suffixe <literal>_ccold</literal>, il correspond à l'index "
+"original qui n'a pas pu être supprimé&nbsp;; la méthode de récupération "
+"recommandé est de seulement supprimer l'index car la reconstruction a réussi."
+" Un nombre différent de zéro pourrait être ajouté au suffixe des noms d'index"
+" invalides pour garantir leur unicité, par exemple "
+"<literal>_ccnew1</literal>, <literal>_ccold2</literal>, etc."
+
+#. refentry/refsect1/refsect2/para
+#: ref/reindex.sgml:482
+msgid ""
+"Regular index builds permit other regular index builds on the same table to "
+"occur simultaneously, but only one concurrent index build can occur on a "
+"table at a time. In both cases, no other types of schema modification on the "
+"table are allowed meanwhile. Another difference is that a regular "
+"<command>REINDEX TABLE</command> or <command>REINDEX INDEX</command> command "
+"can be performed within a transaction block, but <command>REINDEX "
+"CONCURRENTLY</command> cannot."
+msgstr ""
+"La construction normale d'index permet d'autres constructions d'index sur la "
+"même table simultanément, mais uniquement une seule création d'index en "
+"parallèle peut être réalisée sur une table à la fois. Dans les deux cas, il "
+"n'est pas permis de procéder à une modification de structure de la table "
+"pendant l'opération. Une autre différence est que les commandes "
+"<command>REINDEX TABLE</command> ou <command>REINDEX INDEX</command> "
+"classiques peuvent être exécutées à l'intérieur d'un bloc de transaction, "
+"alors que ce n'est pas le cas avec <command>REINDEX CONCURRENTLY</command>."
+
+#. refentry/refsect1/refsect2/para
+#: ref/reindex.sgml:492
+msgid ""
+"Like any long-running transaction, <command>REINDEX</command> on a table can "
+"affect which tuples can be removed by concurrent <command>VACUUM</command> on"
+" any other table."
+msgstr ""
+"Comme toute transaction longue, <command>REINDEX</command> sur une table peut"
+" affecter les lignes supprimables par un <command>VACUUM</command> concurrent"
+" sur toute autre table."
+
+#. refentry/refsect1/refsect2/para
+#: ref/reindex.sgml:498
+msgid ""
+"<command>REINDEX SYSTEM</command> does not support "
+"<command>CONCURRENTLY</command> since system catalogs cannot be reindexed "
+"concurrently."
+msgstr ""
+"<command>REINDEX SYSTEM</command> ne supporte pas "
+"<command>CONCURRENTLY</command> puisque les catalogues systèmes ne peuvent "
+"pas être re-indexés en parallèle."
+
+#. refentry/refsect1/refsect2/para
+#: ref/reindex.sgml:504
+msgid ""
+"Furthermore, indexes for exclusion constraints cannot be reindexed "
+"concurrently. If such an index is named directly in this command, an error is"
+" raised. If a table or database with exclusion constraint indexes is "
+"reindexed concurrently, those indexes will be skipped. (It is possible to "
+"reindex such indexes without the <command>CONCURRENTLY</command> option.)"
+msgstr ""
+"En outre, les index des contraintes d'exclusion ne peuvent pas être "
+"reconstruits en parallèle. Si un tel index est appelé directement dans cette "
+"commande, une erreur est soulevée. Si une table ou base de données avec des "
+"index de contraintes d'exclusion est ré-indexée en parallèle, ces index "
+"seront ignorés. (Il est toutefois possible de reconstruire de tels index sans"
+" l'option <command>CONCURRENTLY</command>.)"
+
+#. refentry/refsect1/refsect2/para
+#: ref/reindex.sgml:512
+msgid ""
+"Each backend running <command>REINDEX</command> will report its progress in "
+"the <structname>pg_stat_progress_create_index</structname> view. See <xref "
+"linkend=\"create-index-progress-reporting\"/> for details."
+msgstr ""
+"Chaque processus exécutant <command>REINDEX</command> indiquera sa "
+"progression dans la vue "
+"<structname>pg_stat_progress_create_index</structname>. Voir <xref "
+"linkend=\"create-index-progress-reporting\"/> pour les détails."
+
+#. refentry/refsect1/title
+#: ref/reindex.sgml:520
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/reindex.sgml:523
+msgid "Rebuild a single index:"
+msgstr "Reconstruit un index simple&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/reindex.sgml:531
+msgid "Rebuild all the indexes on the table <structname>my_table</structname>:"
+msgstr "Recrée les index sur la table <structname>ma_table</structname>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/reindex.sgml:539
+msgid ""
+"Rebuild all indexes in a particular database, without trusting the system "
+"indexes to be valid already:"
+msgstr ""
+"Reconstruit tous les index d'une base de données particulière sans faire "
+"confiance à la validité des index système&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/reindex.sgml:551
+msgid ""
+"Rebuild indexes for a table, without blocking read and write operations on "
+"involved relations while reindexing is in progress:"
+msgstr ""
+"Reconstruit les index d'une table tout en ne bloquant pas les opérations de "
+"lectures et d'écriture sur les relations impliquées lors de la "
+"réindexation&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/reindex.sgml:560
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/reindex.sgml:563
+msgid "There is no <command>REINDEX</command> command in the SQL standard."
+msgstr ""
+"Il n'existe pas de commande <command>REINDEX</command> dans le standard SQL."
+
+#. refentry/refsect1/title
+#: ref/reindex.sgml:568
+msgid "See Also"
+msgstr "Voir aussi"

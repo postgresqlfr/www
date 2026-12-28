@@ -1,0 +1,197 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 26 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/drop_opclass.sgml:8 ref/drop_opclass.sgml:12
+msgid "DROP OPERATOR CLASS"
+msgstr "DROP OPERATOR CLASS"
+
+#. refentry/refmeta
+#: ref/drop_opclass.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/drop_opclass.sgml:18
+msgid "<refname>DROP OPERATOR CLASS</refname>"
+msgstr "<refname>DROP OPERATOR CLASS</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/drop_opclass.sgml:19
+msgid "remove an operator class"
+msgstr "Supprimer une classe d'opérateurs"
+
+#. refentry/refsect1/title
+#: ref/drop_opclass.sgml:29
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/drop_opclass.sgml:32
+msgid ""
+"<command>DROP OPERATOR CLASS</command> drops an existing operator class. To "
+"execute this command you must be the owner of the operator class."
+msgstr ""
+"<command>DROP OPERATOR CLASS</command> supprime une classe d'opérateurs. Seul"
+" le propriétaire de la classe peut la supprimer."
+
+#. refentry/refsect1/para
+#: ref/drop_opclass.sgml:37
+msgid ""
+"<command>DROP OPERATOR CLASS</command> does not drop any of the operators or "
+"functions referenced by the class. If there are any indexes depending on the "
+"operator class, you will need to specify <literal>CASCADE</literal> for the "
+"drop to complete."
+msgstr ""
+"<command>DROP OPERATOR CLASS</command> ne supprime aucun des opérateurs et "
+"aucune des fonctions référencés par la classe. Si un index dépend de la "
+"classe d'opérateurs, vous devez indiquer <literal>CASCADE</literal> pour que "
+"la suppression se fasse réellement."
+
+#. refentry/refsect1/title
+#: ref/drop_opclass.sgml:45
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_opclass.sgml:50
+msgid "<literal>IF EXISTS</literal>"
+msgstr "<literal>IF EXISTS</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_opclass.sgml:53
+msgid ""
+"Do not throw an error if the operator class does not exist. A notice is "
+"issued in this case."
+msgstr ""
+"Ne pas renvoyer une erreur si l'agrégat n'existe pas. Un message "
+"d'avertissement est affiché dans ce cas."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_opclass.sgml:60
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_opclass.sgml:63
+msgid "The name (optionally schema-qualified) of an existing operator class."
+msgstr "Le nom d'une classe d'opérateurs."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_opclass.sgml:69
+msgid "<replaceable class=\"parameter\">index_method</replaceable>"
+msgstr "<replaceable class=\"parameter\">méthode_indexage</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_opclass.sgml:72
+msgid "The name of the index access method the operator class is for."
+msgstr ""
+"Le nom de la méthode d'accès aux index pour laquelle l'opérateur est défini."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_opclass.sgml:78
+msgid "<literal>CASCADE</literal>"
+msgstr "<literal>CASCADE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_opclass.sgml:81
+msgid ""
+"Automatically drop objects that depend on the operator class (such as "
+"indexes), and in turn all objects that depend on those objects (see <xref "
+"linkend=\"ddl-depend\"/>)."
+msgstr ""
+"Les objets qui dépendent de cette classe sont automatiquement supprimés (tels"
+" que les index), ainsi que tous les objets dépendants de ces objets (voir "
+"<xref linkend=\"ddl-depend\"/>)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_opclass.sgml:89
+msgid "<literal>RESTRICT</literal>"
+msgstr "<literal>RESTRICT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_opclass.sgml:92
+msgid ""
+"Refuse to drop the operator class if any objects depend on it. This is the "
+"default."
+msgstr ""
+"La classe d'opérateurs n'est pas supprimée si un objet en dépend. "
+"Comportement par défaut."
+
+#. refentry/refsect1/title
+#: ref/drop_opclass.sgml:101
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/drop_opclass.sgml:104
+msgid ""
+"<command>DROP OPERATOR CLASS</command> will not drop the operator family "
+"containing the class, even if there is nothing else left in the family (in "
+"particular, in the case where the family was implicitly created by "
+"<command>CREATE OPERATOR CLASS</command>). An empty operator family is "
+"harmless, but for the sake of tidiness you might wish to remove the family "
+"with <command>DROP OPERATOR FAMILY</command>; or perhaps better, use "
+"<command>DROP OPERATOR FAMILY</command> in the first place."
+msgstr ""
+"<command>DROP OPERATOR CLASS</command> ne supprimera pas la famille "
+"d'opérateur contenant la classe, même si la famille en devient vide (en "
+"particulier, dans le cas où la famille a été implicitement créée par "
+"<command>CREATE OPERATOR CLASS</command>). Avoir une famille d'opérateur vide"
+" est sans risque. Pour plus de clareté, il est préférable de supprimer la "
+"famille avec <command>DROP OPERATOR FAMILY</command>&nbsp;; ou encore mieux, "
+"utilisez <command>DROP OPERATOR FAMILY</command> dès le début."
+
+#. refentry/refsect1/title
+#: ref/drop_opclass.sgml:115
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/drop_opclass.sgml:118
+msgid "Remove the B-tree operator class <literal>widget_ops</literal>:"
+msgstr ""
+"Supprimer la classe d'opérateurs <literal>widget_ops</literal> des index de "
+"type arbre-balancé (B-tree)&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/drop_opclass.sgml:124
+msgid ""
+"This command will not succeed if there are any existing indexes that use the "
+"operator class. Add <literal>CASCADE</literal> to drop such indexes along "
+"with the operator class."
+msgstr ""
+"La commande échoue si un index utilise la classe d'opérateur. "
+"<literal>CASCADE</literal> permet de supprimer ces index simultanément."
+
+#. refentry/refsect1/title
+#: ref/drop_opclass.sgml:131
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/drop_opclass.sgml:134
+msgid ""
+"There is no <command>DROP OPERATOR CLASS</command> statement in the SQL "
+"standard."
+msgstr ""
+"Il n'existe pas d'instruction <command>DROP OPERATOR CLASS</command> dans le "
+"standard SQL."
+
+#. refentry/refsect1/title
+#: ref/drop_opclass.sgml:140
+msgid "See Also"
+msgstr "Voir aussi"

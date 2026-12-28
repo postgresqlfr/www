@@ -1,0 +1,1232 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 1 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. sect1/sect2/itemizedlist/listitem/para
+#: ltree.sgml:691
+msgid "Note: This index type is lossy."
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 1 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. sect1/sect2/itemizedlist/listitem/para
+#: ltree.sgml:643
+#, fuzzy
+#| msgid ""
+#| "<literal>gist_ltree_ops</literal> GiST opclass approximates a set of path "
+#| "labels as a bitmap signature. Its optional integer parameter "
+#| "<literal>siglen</literal> determines the signature length in bytes. The "
+#| "default signature length is 8 bytes. The length must be a positive multiple "
+#| "of <type>int</type> alignment (4 bytes on most machines)) up to 2024. Longer "
+#| "signatures lead to a more precise search (scanning a smaller fraction of the "
+#| "index and fewer heap pages), at the cost of a larger index."
+msgid ""
+"<literal>gist_ltree_ops</literal> GiST opclass approximates a set of path "
+"labels as a bitmap signature. Its optional integer parameter "
+"<literal>siglen</literal> determines the signature length in bytes. The "
+"default signature length is 8 bytes. The length must be a positive multiple "
+"of <type>int</type> alignment (4 bytes on most machines) up to 2024. Longer "
+"signatures lead to a more precise search (scanning a smaller fraction of the "
+"index and fewer heap pages), at the cost of a larger index."
+msgstr ""
+"La classe d'opérateurs GiST <literal>gist_ltree_ops</literal> effectue une "
+"approximation sur un ensemble de chemins de labels sous format de signature "
+"bitmap. La taille de la signature par défaut est 8 octets. La longueur doit "
+"être un multiple positif de l'alignement d'un type <type>int</type> (4 octets"
+" sur la plupart des machines) jusqu'à 2024. Des tailles de signatures plus "
+"longues permettent une recherche plus précise (en parcourant une fraction "
+"plus petite de l'index et moins de pages heap), au coût d'un plus large "
+"index."
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 136 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: ltree.sgml:4
+msgid "ltree &mdash; hierarchical tree-like data type"
+msgstr "ltree &mdash; type de données hiérarchique style arbre"
+
+#. sect1/indexterm/primary
+#: ltree.sgml:7
+msgid "ltree"
+msgstr "ltree"
+
+#. sect1/para
+#: ltree.sgml:11
+msgid ""
+"This module implements a data type <type>ltree</type> for representing labels"
+" of data stored in a hierarchical tree-like structure. Extensive facilities "
+"for searching through label trees are provided."
+msgstr ""
+"Ce module implémente le type de données <type>ltree</type> pour représenter "
+"des labels de données stockés dans une structure hiérarchique de type arbre. "
+"Des fonctionnalités étendues de recherche sont fournies."
+
+#. sect1/para
+#: ltree.sgml:17
+msgid ""
+"This module is considered <quote>trusted</quote>, that is, it can be "
+"installed by non-superusers who have <literal>CREATE</literal> privilege on "
+"the current database."
+msgstr ""
+"Ce module est considéré comme <quote>trusted</quote>, ce qui signifie qu'il "
+"peut être installé par des utilisateurs simples (sans attribut "
+"<literal>SUPERUSER</literal>) et qui ont l'attribut <literal>CREATE</literal>"
+" sur la base de données courante."
+
+#. sect1/sect2/title
+#: ltree.sgml:23
+msgid "Definitions"
+msgstr "Définitions"
+
+#. sect1/sect2/para
+#: ltree.sgml:26
+msgid ""
+"A <firstterm>label</firstterm> is a sequence of alphanumeric characters, "
+"underscores, and hyphens. Valid alphanumeric character ranges are dependent "
+"on the database locale. For example, in C locale, the characters "
+"<literal>A-Za-z0-9_-</literal> are allowed. Labels must be no more than 1000 "
+"characters long."
+msgstr ""
+"Un <firstterm>label</firstterm> est une séquence de caractères "
+"alphanumériques, tirets bas, et traits d'union. L'ensemble des caractères "
+"alphanumériques valides est dépendant de la locale de la base. Par exemple, "
+"dans la locale C, les caractères <literal>A-Za-z0-9_-</literal> sont "
+"autorisés. Les labels ne doivent pas avoir plus de 1000 caractères."
+
+#. sect1/sect2/para
+#: ltree.sgml:34
+msgid "Examples: <literal>42</literal>, <literal>Personal_Services</literal>"
+msgstr ""
+"Exemples&nbsp;: <literal>42</literal>, <literal>Personal_Services</literal>"
+
+#. sect1/sect2/para
+#: ltree.sgml:38
+msgid ""
+"A <firstterm>label path</firstterm> is a sequence of zero or more labels "
+"separated by dots, for example <literal>L1.L2.L3</literal>, representing a "
+"path from the root of a hierarchical tree to a particular node. The length of"
+" a label path cannot exceed 65535 labels."
+msgstr ""
+"Le <firstterm>chemin de label</firstterm> est une séquence de zéro ou "
+"plusieurs labels séparés par des points, par exemple "
+"<literal>L1.L2.L3</literal>, ce qui représente le chemin de la racine jusqu'à"
+" un nœud particulier. La longueur d'un chemin est limitée à 65535 labels."
+
+#. sect1/sect2/para
+#: ltree.sgml:45
+msgid "Example: <literal>Top.Countries.Europe.Russia</literal>"
+msgstr "Exemple&nbsp;: <literal>Top.Countries.Europe.Russia</literal>"
+
+#. sect1/sect2/para
+#: ltree.sgml:49
+msgid "The <filename>ltree</filename> module provides several data types:"
+msgstr ""
+"Le module <filename>ltree</filename> fournit plusieurs types de "
+"données&nbsp;:"
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: ltree.sgml:55
+msgid "<type>ltree</type> stores a label path."
+msgstr "<type>ltree</type> stocke un chemin de label."
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: ltree.sgml:61
+msgid ""
+"<type>lquery</type> represents a regular-expression-like pattern for matching"
+" <type>ltree</type> values. A simple word matches that label within a path. A"
+" star symbol (<literal>*</literal>) matches zero or more labels. These can be"
+" joined with dots to form a pattern that must match the whole label path. For"
+" example:"
+msgstr ""
+"<type>lquery</type> représente un type d'expression rationnelle du chemin "
+"pour la correspondance de valeurs de type <type>ltree</type>. Un mot simple "
+"établit une correspondance avec ce label dans un chemin. Le caractère joker "
+"(<literal>*</literal>) est utilisé pour spécifier tout nombre de labels "
+"(niveaux). Ils peuvent être liés avec des points pour former des motifs qui "
+"doivent correspondre au chemin entier du label. Par exemple&nbsp;:"
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: ltree.sgml:74
+msgid ""
+"Both star symbols and simple words can be quantified to restrict how many "
+"labels they can match:"
+msgstr ""
+"Les caractères joker et les mots simples peuvent être quantifiés pour "
+"restreindre le nombre de labels de la correspondance&nbsp;:"
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: ltree.sgml:84
+msgid ""
+"In the absence of any explicit quantifier, the default for a star symbol is "
+"to match any number of labels (that is, <literal>{,}</literal>) while the "
+"default for a non-star item is to match exactly once (that is, "
+"<literal>{1}</literal>)."
+msgstr ""
+"En absence d'un quantificateur explicite, le défaut pour un symbole étoile "
+"est de correspondre à n'importe quel nombre de labels (c'est-à-dire "
+"<literal>{,}</literal>) tandis que le défaut pour un élément non-étoile est "
+"qu'il doit correspondre exactement une fois (c'est-à-dire "
+"<literal>{1}</literal>)."
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: ltree.sgml:91
+msgid ""
+"There are several modifiers that can be put at the end of a non-star "
+"<type>lquery</type> item to make it match more than just the exact match:"
+msgstr ""
+"Il existe plusieurs modificateurs qui peuvent être placés à la fin d'un "
+"élément <type>lquery</type> sans joker pour que la correspondance se fasse "
+"sur plus que la correspondance exacte&nbsp;:"
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: ltree.sgml:98
+msgid ""
+"The behavior of <literal>%</literal> is a bit complicated. It tries to match "
+"words rather than the entire label. For example <literal>foo_bar%</literal> "
+"matches <literal>foo_bar_baz</literal> but not <literal>foo_barbaz</literal>."
+" If combined with <literal>*</literal>, prefix matching applies to each word "
+"separately, for example <literal>foo_bar%*</literal> matches "
+"<literal>foo1_bar2_baz</literal> but not <literal>foo1_br2_baz</literal>."
+msgstr ""
+"Le comportement de <literal>%</literal> est un peu complexe. Il tente "
+"d'établir une correspondance avec des mots plutôt qu'avec un label complet. "
+"Par exemple, <literal>foo_bar%</literal> établit une correspondance avec "
+"<literal>foo_bar_baz</literal> mais pas avec <literal>foo_barbaz</literal>. "
+"S'il est combiné avec <literal>*</literal>, la correspondance du préfixe "
+"s'applique à chaque mot séparément. Par exemple, <literal>foo_bar%*</literal>"
+" établit une correspondance avec <literal>foo1_bar2_baz</literal>, mais pas "
+"avec <literal>foo1_br2_baz</literal>."
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: ltree.sgml:108
+msgid ""
+"Also, you can write several possibly-modified non-star items separated with "
+"<literal>|</literal> (OR) to match any of those items, and you can put "
+"<literal>!</literal> (NOT) at the start of a non-star group to match any "
+"label that doesn't match any of the alternatives. A quantifier, if any, goes "
+"at the end of the group; it means some number of matches for the group as a "
+"whole (that is, some number of labels matching or not matching any of the "
+"alternatives)."
+msgstr ""
+"Vous pouvez aussi écrire de nombreux éléments non-étoiles, modifiés ou non, "
+"séparés avec <literal>|</literal> (OR) pour correspondre à au moins un de ces"
+" éléments, et vous pouvez mettre un <literal>!</literal> (NOT) au début d'un "
+"groupe non-étoile pour correspondre à tout label qui ne correspond à aucune "
+"alternative. Un quantificateur, s'il y a, va toujours à la fin du "
+"groupe&nbsp;; cela signifie un certain nombre de correspondances pour le "
+"groupe entier (c'est-à-dire, un certain nombre de labels correspondants ou "
+"non correspondants à n'importe quelle alternative.)"
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: ltree.sgml:118
+msgid "Here's an annotated example of <type>lquery</type>:"
+msgstr "Voici un exemple annoté d'une <type>lquery</type>&nbsp;:"
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: ltree.sgml:123
+msgid "This query will match any label path that:"
+msgstr "Cette requête établira une correspondance avec tout chemin qui&nbsp;:"
+
+#. sect1/sect2/itemizedlist/listitem/orderedlist/listitem/para
+#: ltree.sgml:128
+msgid "begins with the label <literal>Top</literal>"
+msgstr "commence avec le label <literal>Top</literal>"
+
+#. sect1/sect2/itemizedlist/listitem/orderedlist/listitem/para
+#: ltree.sgml:133
+msgid "and next has zero to two labels before"
+msgstr "et suit avec zéro ou deux labels jusqu'à"
+
+#. sect1/sect2/itemizedlist/listitem/orderedlist/listitem/para
+#: ltree.sgml:138
+msgid ""
+"a label beginning with the case-insensitive prefix <literal>sport</literal>"
+msgstr ""
+"un label commençant avec le préfixe <literal>sport</literal> quelque soit la "
+"casse"
+
+#. sect1/sect2/itemizedlist/listitem/orderedlist/listitem/para
+#: ltree.sgml:143
+msgid ""
+"then has one or more labels, none of which match <literal>football</literal> "
+"nor <literal>tennis</literal>"
+msgstr ""
+"puis un ou plusieurs labels, dont aucun ne correspond ni à "
+"<literal>football</literal> ni à <literal>tennis</literal>"
+
+#. sect1/sect2/itemizedlist/listitem/orderedlist/listitem/para
+#: ltree.sgml:149
+msgid ""
+"and then ends with a label beginning with <literal>Russ</literal> or exactly "
+"matching <literal>Spain</literal>."
+msgstr ""
+"et se termine enfin avec un label commençant par <literal>Russ</literal> ou "
+"correspond strictement à <literal>Spain</literal>."
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: ltree.sgml:157
+msgid ""
+"<type>ltxtquery</type> represents a full-text-search-like pattern for "
+"matching <type>ltree</type> values. An <type>ltxtquery</type> value contains "
+"words, possibly with the modifiers <literal>@</literal>, "
+"<literal>*</literal>, <literal>%</literal> at the end; the modifiers have the"
+" same meanings as in <type>lquery</type>. Words can be combined with "
+"<literal>&amp;</literal> (AND), <literal>|</literal> (OR), "
+"<literal>!</literal> (NOT), and parentheses. The key difference from "
+"<type>lquery</type> is that <type>ltxtquery</type> matches words without "
+"regard to their position in the label path."
+msgstr ""
+"<type>ltxtquery</type> représente en quelque sorte une recherche plein texte "
+"pour la correspondance de valeurs <type>ltree</type>. Une valeur "
+"<type>ltxtquery</type> contient des mots, quelque fois avec les modificateurs"
+" <literal>@</literal>, <literal>*</literal>, <literal>%</literal> à la "
+"fin&nbsp;; les modifications ont la même signification que dans un "
+"<type>lquery</type>. Les mots peuvent être combinés avec "
+"<literal>&amp;</literal> (AND), <literal>|</literal> (OR), "
+"<literal>!</literal> (NOT) et des parenthèses. La différence clé d'une "
+"<type>lquery</type> est que <type>ltxtquery</type> établit une correspondance"
+" avec des mots sans relation avec leur position dans le chemin de labels."
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: ltree.sgml:170
+msgid "Here's an example <type>ltxtquery</type>:"
+msgstr "Voici un exemple de <type>ltxtquery</type>&nbsp;:"
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: ltree.sgml:174
+msgid ""
+"This will match paths that contain the label <literal>Europe</literal> and "
+"any label beginning with <literal>Russia</literal> (case-insensitive), but "
+"not paths containing the label <literal>Transportation</literal>. The "
+"location of these words within the path is not important. Also, when "
+"<literal>%</literal> is used, the word can be matched to any underscore-"
+"separated word within a label, regardless of position."
+msgstr ""
+"Ceci établira une correspondance avec les chemins contenant le label "
+"<literal>Europe</literal> et tout label commençant par "
+"<literal>Russia</literal> (quelque soit la casse), mais pas les chemins "
+"contenant le label <literal>Transportation</literal>. L'emplacement de ces "
+"mots dans le chemin n'est pas important. De plus, quand <literal>%</literal> "
+"est utilisé, le mot peut établir une correspondance avec tout mot séparé par "
+"un tiret bas dans un label, quelque soit sa position."
+
+#. sect1/sect2/para
+#: ltree.sgml:186
+msgid ""
+"Note: <type>ltxtquery</type> allows whitespace between symbols, but "
+"<type>ltree</type> and <type>lquery</type> do not."
+msgstr ""
+"Note&nbsp;: <type>ltxtquery</type> autorise un espace blanc entre des "
+"symboles mais <type>ltree</type> et <type>lquery</type> ne le permettent pas."
+
+#. sect1/sect2/title
+#: ltree.sgml:192
+msgid "Operators and Functions"
+msgstr "Opérateurs et fonctions"
+
+#. sect1/sect2/para
+#: ltree.sgml:195
+msgid ""
+"Type <type>ltree</type> has the usual comparison operators "
+"<literal>=</literal>, <literal>&lt;&gt;</literal>, <literal>&lt;</literal>, "
+"<literal>&gt;</literal>, <literal>&lt;=</literal>, <literal>&gt;=</literal>. "
+"Comparison sorts in the order of a tree traversal, with the children of a "
+"node sorted by label text. In addition, the specialized operators shown in "
+"<xref linkend=\"ltree-op-table\"/> are available."
+msgstr ""
+"Le type <type>ltree</type> dispose des opérateurs de comparaison habituels "
+"<literal>=</literal>, <literal>&lt;&gt;</literal>, <literal>&lt;</literal>, "
+"<literal>&gt;</literal>, <literal>&lt;=</literal>, <literal>&gt;=</literal>. "
+"Les comparaisons trient dans l'ordre du parcours d'un arbre, avec les enfants"
+" d'un nœud trié par le texte du label. De plus, les opérateurs spécialisés "
+"indiqués dans <xref linkend=\"ltree-op-table\"/> sont disponibles."
+
+#. sect1/sect2/table/title
+#: ltree.sgml:204
+msgid "<type>ltree</type> Operators"
+msgstr "Opérateurs <type>ltree</type>"
+
+#. sect1/sect2/table/tgroup/thead/row/entry/para
+#: ltree.sgml:209
+msgid "Operator"
+msgstr "Opérateur"
+
+#. sect1/sect2/table/tgroup/thead/row/entry/para
+#: ltree.sgml:212 ltree.sgml:443
+msgid "Description"
+msgstr "Description"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:220
+msgid ""
+"<type>ltree</type> <literal>@&gt;</literal> <type>ltree</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>ltree</type> <literal>@&gt;</literal> <type>ltree</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:224
+msgid "Is left argument an ancestor of right (or equal)?"
+msgstr ""
+"L'argument gauche est-il un ancêtre de l'argument droit (ou identique)&nbsp;?"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:230
+msgid ""
+"<type>ltree</type> <literal>&lt;@</literal> <type>ltree</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>ltree</type> <literal>&lt;@</literal> <type>ltree</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:234
+msgid "Is left argument a descendant of right (or equal)?"
+msgstr ""
+"L'argument gauche est-il un descendant de l'argument droit (ou "
+"identique)&nbsp;?"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:240
+msgid ""
+"<type>ltree</type> <literal>~</literal> <type>lquery</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>ltree</type> <literal>~</literal> <type>lquery</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:244
+msgid ""
+"<type>lquery</type> <literal>~</literal> <type>ltree</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>lquery</type> <literal>~</literal> <type>ltree</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:248
+msgid "Does <type>ltree</type> match <type>lquery</type>?"
+msgstr ""
+"Est-ce que <type>ltree</type> établit une correspondance avec "
+"<type>lquery</type>&nbsp;??"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:254
+msgid ""
+"<type>ltree</type> <literal>?</literal> <type>lquery[]</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>ltree</type> <literal>?</literal> <type>lquery[]</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:258
+msgid ""
+"<type>lquery[]</type> <literal>?</literal> <type>ltree</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>lquery[]</type> <literal>?</literal> <type>ltree</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:262
+msgid "Does <type>ltree</type> match any <type>lquery</type> in array?"
+msgstr ""
+"Est-ce que <type>ltree</type> établit une correspondance avec au moins un "
+"<type>lquery</type> dans ce tableau&nbsp;?"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:268
+msgid ""
+"<type>ltree</type> <literal>@</literal> <type>ltxtquery</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>ltree</type> <literal>@</literal> <type>ltxtquery</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:272
+msgid ""
+"<type>ltxtquery</type> <literal>@</literal> <type>ltree</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>ltxtquery</type> <literal>@</literal> <type>ltree</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:276
+msgid "Does <type>ltree</type> match <type>ltxtquery</type>?"
+msgstr ""
+"Est-ce que <type>ltree</type> établit une correspondance avec "
+"<type>ltxtquery</type>&nbsp;?"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:282
+msgid ""
+"<type>ltree</type> <literal>||</literal> <type>ltree</type> "
+"<returnvalue>ltree</returnvalue>"
+msgstr ""
+"<type>ltree</type> <literal>||</literal> <type>ltree</type> "
+"<returnvalue>ltree</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:286
+msgid "Concatenates <type>ltree</type> paths."
+msgstr "Concatène des chemins <type>ltree</type>."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:292
+msgid ""
+"<type>ltree</type> <literal>||</literal> <type>text</type> "
+"<returnvalue>ltree</returnvalue>"
+msgstr ""
+"<type>ltree</type> <literal>||</literal> <type>text</type> "
+"<returnvalue>ltree</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:296
+msgid ""
+"<type>text</type> <literal>||</literal> <type>ltree</type> "
+"<returnvalue>ltree</returnvalue>"
+msgstr ""
+"<type>text</type> <literal>||</literal> <type>ltree</type> "
+"<returnvalue>ltree</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:300
+msgid "Converts text to <type>ltree</type> and concatenates."
+msgstr "Convertit du texte en <type>ltree</type> et concatène."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:306
+msgid ""
+"<type>ltree[]</type> <literal>@&gt;</literal> <type>ltree</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>ltree[]</type> <literal>@&gt;</literal> <type>ltree</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:310
+msgid ""
+"<type>ltree</type> <literal>&lt;@</literal> <type>ltree[]</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>ltree</type> <literal>&lt;@</literal> <type>ltree[]</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:314
+msgid "Does array contain an ancestor of <type>ltree</type>?"
+msgstr "Est-ce que le tableau contient un ancêtre de <type>ltree</type>&nbsp;?"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:320
+msgid ""
+"<type>ltree[]</type> <literal>&lt;@</literal> <type>ltree</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>ltree[]</type> <literal>&lt;@</literal> <type>ltree</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:324
+msgid ""
+"<type>ltree</type> <literal>@&gt;</literal> <type>ltree[]</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>ltree</type> <literal>@&gt;</literal> <type>ltree[]</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:328
+msgid "Does array contain a descendant of <type>ltree</type>?"
+msgstr ""
+"Est-ce que le tableau contient un descendant de <type>ltree</type>&nbsp;??"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:334
+msgid ""
+"<type>ltree[]</type> <literal>~</literal> <type>lquery</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>ltree[]</type> <literal>~</literal> <type>lquery</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:338
+msgid ""
+"<type>lquery</type> <literal>~</literal> <type>ltree[]</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>lquery</type> <literal>~</literal> <type>ltree[]</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:342
+msgid "Does array contain any path matching <type>lquery</type>?"
+msgstr ""
+"Est-ce que le tableau contient au moins un chemin correspondant à "
+"<type>lquery</type>&nbsp;??"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:348
+msgid ""
+"<type>ltree[]</type> <literal>?</literal> <type>lquery[]</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>ltree[]</type> <literal>?</literal> <type>lquery[]</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:352
+msgid ""
+"<type>lquery[]</type> <literal>?</literal> <type>ltree[]</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>lquery[]</type> <literal>?</literal> <type>ltree[]</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:356
+msgid ""
+"Does <type>ltree</type> array contain any path matching any "
+"<type>lquery</type>?"
+msgstr ""
+"Est-ce que le tableau <type>ltree</type> contient au moins un chemin "
+"correspondant à un <type>lquery</type>&nbsp;?"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:363
+msgid ""
+"<type>ltree[]</type> <literal>@</literal> <type>ltxtquery</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>ltree[]</type> <literal>@</literal> <type>ltxtquery</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:367
+msgid ""
+"<type>ltxtquery</type> <literal>@</literal> <type>ltree[]</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>ltxtquery</type> <literal>@</literal> <type>ltree[]</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:371
+msgid "Does array contain any path matching <type>ltxtquery</type>?"
+msgstr ""
+"Est-ce que le tableau contient au moins un chemin correspondant à "
+"<type>ltxtquery</type>&nbsp;??"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:377
+msgid ""
+"<type>ltree[]</type> <literal>?@&gt;</literal> <type>ltree</type> "
+"<returnvalue>ltree</returnvalue>"
+msgstr ""
+"<type>ltree[]</type> <literal>?@&gt;</literal> <type>ltree</type> "
+"<returnvalue>ltree</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:381
+msgid ""
+"Returns first array entry that is an ancestor of <type>ltree</type>, or "
+"<literal>NULL</literal> if none."
+msgstr ""
+"Renvoie la première entrée du tableau ancêtre de <type>ltree</type> ou NULL "
+"sinon."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:388
+msgid ""
+"<type>ltree[]</type> <literal>?&lt;@</literal> <type>ltree</type> "
+"<returnvalue>ltree</returnvalue>"
+msgstr ""
+"<type>ltree[]</type> <literal>?&lt;@</literal> <type>ltree</type> "
+"<returnvalue>ltree</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:392
+msgid ""
+"Returns first array entry that is a descendant of <type>ltree</type>, or "
+"<literal>NULL</literal> if none."
+msgstr ""
+"Renvoie la première entrée du tableau qui est un descendant de "
+"<type>ltree</type> ou NULL sinon."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:399
+msgid ""
+"<type>ltree[]</type> <literal>?~</literal> <type>lquery</type> "
+"<returnvalue>ltree</returnvalue>"
+msgstr ""
+"<type>ltree[]</type> <literal>?~</literal> <type>lquery</type> "
+"<returnvalue>ltree</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:403
+msgid ""
+"Returns first array entry that matches <type>lquery</type>, or "
+"<literal>NULL</literal> if none."
+msgstr ""
+"Renvoie la première entrée du tableau établissant une correspondance avec "
+"<type>lquery</type> et NULL sinon."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:410
+msgid ""
+"<type>ltree[]</type> <literal>?@</literal> <type>ltxtquery</type> "
+"<returnvalue>ltree</returnvalue>"
+msgstr ""
+"<type>ltree[]</type> <literal>?@</literal> <type>ltxtquery</type> "
+"<returnvalue>ltree</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:414
+msgid ""
+"Returns first array entry that matches <type>ltxtquery</type>, or "
+"<literal>NULL</literal> if none."
+msgstr ""
+"Renvoie la première entrée du tableau établissant une correspondance avec "
+"<type>ltxtquery</type> et NULL sinon."
+
+#. sect1/sect2/para
+#: ltree.sgml:423
+msgid ""
+"The operators <literal>&lt;@</literal>, <literal>@&gt;</literal>, "
+"<literal>@</literal> and <literal>~</literal> have analogues "
+"<literal>^&lt;@</literal>, <literal>^@&gt;</literal>, <literal>^@</literal>, "
+"<literal>^~</literal>, which are the same except they do not use indexes. "
+"These are useful only for testing purposes."
+msgstr ""
+"Les opérateurs operators <literal>&lt;@</literal>, <literal>@&gt;</literal>, "
+"<literal>@</literal> et <literal>~</literal> ont des versions analogues "
+"<literal>^&lt;@</literal>, <literal>^@&gt;</literal>, <literal>^@</literal>, "
+"<literal>^~</literal>, qui sont identiques sauf qu'elles n'utilisent pas les "
+"index. Elles sont utiles pour tester."
+
+#. sect1/sect2/para
+#: ltree.sgml:431
+msgid "The available functions are shown in <xref linkend=\"ltree-func-table\"/>."
+msgstr ""
+"Les fonctions disponibles sont indiquées dans <xref linkend=\"ltree-func-"
+"table\"/>."
+
+#. sect1/sect2/table/title
+#: ltree.sgml:435
+msgid "<type>ltree</type> Functions"
+msgstr "Fonctions <type>ltree</type>"
+
+#. sect1/sect2/table/tgroup/thead/row/entry/para
+#: ltree.sgml:440
+msgid "Function"
+msgstr "Fonction"
+
+#. sect1/sect2/table/tgroup/thead/row/entry/para
+#: ltree.sgml:446
+msgid "Example(s)"
+msgstr "Exemple(s)"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: ltree.sgml:454
+msgid "subltree"
+msgstr "subltree"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:455
+msgid ""
+"<function>subltree</function> ( <type>ltree</type>, "
+"<parameter>start</parameter> <type>integer</type>, <parameter>end</parameter>"
+" <type>integer</type> ) <returnvalue>ltree</returnvalue>"
+msgstr ""
+"<function>subltree</function> ( <type>ltree</type>, "
+"<parameter>start</parameter> <type>integer</type>, <parameter>end</parameter>"
+" <type>integer</type> ) <returnvalue>ltree</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:459
+msgid ""
+"Returns subpath of <type>ltree</type> from position "
+"<parameter>start</parameter> to position <parameter>end</parameter>-1 "
+"(counting from 0)."
+msgstr ""
+"Retourne le sous-chemin du <type>ltree</type> à partir de la position "
+"<parameter>start</parameter> jusqu'à la position <parameter>end</parameter>-1"
+" (comptée à partir de 0)."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:464
+msgid ""
+"<literal>subltree('Top.Child1.Child2', 1, 2)</literal> "
+"<returnvalue>Child1</returnvalue>"
+msgstr ""
+"<literal>subltree('Top.Child1.Child2', 1, 2)</literal> "
+"<returnvalue>Child1</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: ltree.sgml:471
+msgid "subpath"
+msgstr "subpath"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:472
+msgid ""
+"<function>subpath</function> ( <type>ltree</type>, "
+"<parameter>offset</parameter> <type>integer</type>, "
+"<parameter>len</parameter> <type>integer</type> ) "
+"<returnvalue>ltree</returnvalue>"
+msgstr ""
+"<function>subpath</function> ( <type>ltree</type>, "
+"<parameter>offset</parameter> <type>integer</type>, "
+"<parameter>len</parameter> <type>integer</type> ) "
+"<returnvalue>ltree</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:476
+msgid ""
+"Returns subpath of <type>ltree</type> starting at position "
+"<parameter>offset</parameter>, with length <parameter>len</parameter>. If "
+"<parameter>offset</parameter> is negative, subpath starts that far from the "
+"end of the path. If <parameter>len</parameter> is negative, leaves that many "
+"labels off the end of the path."
+msgstr ""
+"Retourne le sous-ensemble du <type>ltree</type> en commençant à la position "
+"<parameter>offset</parameter>, avec une longueur <parameter>len</parameter>. "
+"Si <parameter>offset</parameter> est négatif, le sous-ensemble débute depuis "
+"la fin de chemin et s'étend vers le début. Si <parameter>len</parameter> est "
+"négatif, cela élimine ce nombre (en valeur absolue) de labels depuis la fin "
+"du chemin."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:484
+msgid ""
+"<literal>subpath('Top.Child1.Child2', 0, 2)</literal> "
+"<returnvalue>Top.Child1</returnvalue>"
+msgstr ""
+"<literal>subpath('Top.Child1.Child2', 0, 2)</literal> "
+"<returnvalue>Top.Child1</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:491
+msgid ""
+"<function>subpath</function> ( <type>ltree</type>, "
+"<parameter>offset</parameter> <type>integer</type> ) "
+"<returnvalue>ltree</returnvalue>"
+msgstr ""
+"<function>subpath</function> ( <type>ltree</type>, "
+"<parameter>offset</parameter> <type>integer</type> ) "
+"<returnvalue>ltree</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:495
+msgid ""
+"Returns subpath of <type>ltree</type> starting at position "
+"<parameter>offset</parameter>, extending to end of path. If "
+"<parameter>offset</parameter> is negative, subpath starts that far from the "
+"end of the path."
+msgstr ""
+"Retourne le sous-ensemble du <type>ltree</type> en commençant à la position "
+"<parameter>offset</parameter>, avec une longueur <parameter>len</parameter>. "
+"Si <parameter>offset</parameter> est négatif, le sous-ensemble débute depuis "
+"la fin de chemin et s'étend vers le début."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:501
+msgid ""
+"<literal>subpath('Top.Child1.Child2', 1)</literal> "
+"<returnvalue>Child1.Child2</returnvalue>"
+msgstr ""
+"<literal>subpath('Top.Child1.Child2', 1)</literal> "
+"<returnvalue>Child1.Child2</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: ltree.sgml:508
+msgid "nlevel"
+msgstr "nlevel"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:509
+msgid ""
+"<function>nlevel</function> ( <type>ltree</type> ) "
+"<returnvalue>integer</returnvalue>"
+msgstr ""
+"<function>nlevel</function> ( <type>ltree</type> ) "
+"<returnvalue>integer</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:513
+msgid "Returns number of labels in path."
+msgstr "Retourne le nombre de label dans le chemin."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:516
+msgid ""
+"<literal>nlevel('Top.Child1.Child2')</literal> <returnvalue>3</returnvalue>"
+msgstr ""
+"<literal>nlevel('Top.Child1.Child2')</literal> <returnvalue>3</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: ltree.sgml:523
+msgid "index"
+msgstr "index"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:524
+msgid ""
+"<function>index</function> ( <parameter>a</parameter> <type>ltree</type>, "
+"<parameter>b</parameter> <type>ltree</type> ) "
+"<returnvalue>integer</returnvalue>"
+msgstr ""
+"<function>index</function> ( <parameter>a</parameter> <type>ltree</type>, "
+"<parameter>b</parameter> <type>ltree</type> ) "
+"<returnvalue>integer</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:528
+msgid ""
+"Returns position of first occurrence of <parameter>b</parameter> in "
+"<parameter>a</parameter>, or -1 if not found."
+msgstr ""
+"Retourne la position de la première occurrence de <parameter>b</parameter> "
+"dans <parameter>a</parameter>, ou -1 si non trouvé."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:532
+msgid ""
+"<literal>index('0.1.2.3.5.4.5.6.8.5.6.8', '5.6')</literal> "
+"<returnvalue>6</returnvalue>"
+msgstr ""
+"<literal>index('0.1.2.3.5.4.5.6.8.5.6.8', '5.6')</literal> "
+"<returnvalue>6</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:539
+msgid ""
+"<function>index</function> ( <parameter>a</parameter> <type>ltree</type>, "
+"<parameter>b</parameter> <type>ltree</type>, <parameter>offset</parameter> "
+"<type>integer</type> ) <returnvalue>integer</returnvalue>"
+msgstr ""
+"<function>index</function> ( <parameter>a</parameter> <type>ltree</type>, "
+"<parameter>b</parameter> <type>ltree</type>, <parameter>offset</parameter> "
+"<type>integer</type> ) <returnvalue>integer</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:543
+msgid ""
+"Returns position of first occurrence of <parameter>b</parameter> in "
+"<parameter>a</parameter>, or -1 if not found. The search starts at position "
+"<parameter>offset</parameter>; negative <parameter>offset</parameter> means "
+"start <parameter>-offset</parameter> labels from the end of the path."
+msgstr ""
+"Retourne la position de la première occurrence de <parameter>b</parameter> "
+"dans <parameter>a</parameter>, ou -1 si non trouvé. La recherche débute à la "
+"position <parameter>offset</parameter>&nbsp;; un "
+"<parameter>offset</parameter> négatif indique un départ à "
+"<parameter>-offset</parameter> label depuis la fin du chemin."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:550
+msgid ""
+"<literal>index('0.1.2.3.5.4.5.6.8.5.6.8', '5.6', -4)</literal> "
+"<returnvalue>9</returnvalue>"
+msgstr ""
+"<literal>index('0.1.2.3.5.4.5.6.8.5.6.8', '5.6', -4)</literal> "
+"<returnvalue>9</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: ltree.sgml:557
+msgid "text2ltree"
+msgstr "text2ltree"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:558
+msgid ""
+"<function>text2ltree</function> ( <type>text</type> ) "
+"<returnvalue>ltree</returnvalue>"
+msgstr ""
+"<function>text2ltree</function> ( <type>text</type> ) "
+"<returnvalue>ltree</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:562
+msgid "Casts <type>text</type> to <type>ltree</type>."
+msgstr "Convertit un <type>text</type> en <type>ltree</type>."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: ltree.sgml:568
+msgid "ltree2text"
+msgstr "ltree2text"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:569
+msgid ""
+"<function>ltree2text</function> ( <type>ltree</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>ltree2text</function> ( <type>ltree</type> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:573
+msgid "Casts <type>ltree</type> to <type>text</type>."
+msgstr "Convertit un <type>ltree</type> en <type>text</type>."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: ltree.sgml:579
+msgid "lca"
+msgstr "lca"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:580
+msgid ""
+"<function>lca</function> ( <type>ltree</type> <optional>, <type>ltree</type> "
+"<optional>, ... </optional></optional> ) <returnvalue>ltree</returnvalue>"
+msgstr ""
+"<function>lca</function> ( <type>ltree</type> <optional>, <type>ltree</type> "
+"<optional>, ... </optional></optional> ) <returnvalue>ltree</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:584
+msgid ""
+"Computes longest common ancestor of paths (up to 8 arguments are supported)."
+msgstr ""
+"Calcule le plus long ancêtre commun des chemins. (8 arguments sont supportés "
+"au maximum)."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:588
+msgid ""
+"<literal>lca('1.2.3', '1.2.3.4.5.6')</literal> <returnvalue>1.2</returnvalue>"
+msgstr ""
+"<literal>lca('1.2.3', '1.2.3.4.5.6')</literal> <returnvalue>1.2</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:595
+msgid ""
+"<function>lca</function> ( <type>ltree[]</type> ) "
+"<returnvalue>ltree</returnvalue>"
+msgstr ""
+"<function>lca</function> ( <type>ltree[]</type> ) "
+"<returnvalue>ltree</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:599
+msgid "Computes longest common ancestor of paths in array."
+msgstr "Calcule le plus long ancêtre commun des chemins dans un tableau."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: ltree.sgml:602
+msgid ""
+"<literal>lca(array['1.2.3'::ltree,'1.2.3.4'])</literal> "
+"<returnvalue>1.2</returnvalue>"
+msgstr ""
+"<literal>lca(array['1.2.3'::ltree, '1.2.3.4'])</literal> "
+"<returnvalue>1.2</returnvalue>"
+
+#. sect1/sect2/title
+#: ltree.sgml:612
+msgid "Indexes"
+msgstr "Index"
+
+#. sect1/sect2/para
+#: ltree.sgml:614
+msgid ""
+"<filename>ltree</filename> supports several types of indexes that can speed "
+"up the indicated operators:"
+msgstr ""
+"<filename>ltree</filename> accepte différents types d'index pouvant améliorer"
+" les performances des opérateurs indiqués&nbsp;:"
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: ltree.sgml:621
+msgid ""
+"B-tree index over <type>ltree</type>: <literal>&lt;</literal>, "
+"<literal>&lt;=</literal>, <literal>=</literal>, <literal>&gt;=</literal>, "
+"<literal>&gt;</literal>"
+msgstr ""
+"Index B-tree sur <type>ltree</type>&nbsp;: <literal>&lt;</literal>, "
+"<literal>&lt;=</literal>, <literal>=</literal>, <literal>&gt;=</literal>, "
+"<literal>&gt;</literal>"
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: ltree.sgml:628
+msgid "Hash index over <type>ltree</type>: <literal>=</literal>"
+msgstr "Index Hash sur <type>ltree</type>&nbsp;: <literal>=</literal>"
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: ltree.sgml:635
+msgid ""
+"GiST index over <type>ltree</type> (<literal>gist_ltree_ops</literal> "
+"opclass): <literal>&lt;</literal>, <literal>&lt;=</literal>, "
+"<literal>=</literal>, <literal>&gt;=</literal>, <literal>&gt;</literal>, "
+"<literal>@&gt;</literal>, <literal>&lt;@</literal>, <literal>@</literal>, "
+"<literal>~</literal>, <literal>?</literal>"
+msgstr ""
+"Index GiST sur <type>ltree</type> (classe d'opérateurs "
+"<literal>gist_ltree_ops</literal>)&nbsp;: <literal>&lt;</literal>, "
+"<literal>&lt;=</literal>, <literal>=</literal>, <literal>&gt;=</literal>, "
+"<literal>&gt;</literal>, <literal>@&gt;</literal>, <literal>&lt;@</literal>, "
+"<literal>@</literal>, <literal>~</literal>, <literal>?</literal>"
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: ltree.sgml:653
+msgid ""
+"Example of creating such an index with the default signature length of 8 "
+"bytes:"
+msgstr ""
+"Exemple de création d'un tel index avec une taille de signature par défaut de"
+" 8 octets&nbsp;:"
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: ltree.sgml:659 ltree.sgml:685
+msgid "Example of creating such an index with a signature length of 100 bytes:"
+msgstr ""
+"Exemple de création d'un tel index avec une taille de signature de 100 "
+"octets&nbsp;:"
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: ltree.sgml:667
+msgid ""
+"GiST index over <type>ltree[]</type> (<literal>gist__ltree_ops</literal> "
+"opclass): <literal>ltree[] &lt;@ ltree</literal>, <literal>ltree @&gt; "
+"ltree[]</literal>, <literal>@</literal>, <literal>~</literal>, "
+"<literal>?</literal>"
+msgstr ""
+"Index GiST sur <type>ltree[]</type> (classe d'opérateurs "
+"<literal>gist__ltree_ops</literal>&nbsp;: <literal>ltree[] &lt;@ "
+"ltree</literal>, <literal>ltree @&gt; ltree[]</literal>, "
+"<literal>@</literal>, <literal>~</literal>, <literal>?</literal>"
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: ltree.sgml:673
+msgid ""
+"<literal>gist__ltree_ops</literal> GiST opclass works similarly to "
+"<literal>gist_ltree_ops</literal> and also takes signature length as a "
+"parameter. The default value of <literal>siglen</literal> in "
+"<literal>gist__ltree_ops</literal> is 28 bytes."
+msgstr ""
+"La classe d'opérateurs GiST <literal>gist__ltree_ops</literal> fonctionne de "
+"façon similaire à <literal>gist_ltree_ops</literal> et aussi prend une taille"
+" de signature en paramètre. La valeur par défaut de <literal>siglen</literal>"
+" dans <literal>gist__ltree_ops</literal> est 28 octets."
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: ltree.sgml:679
+msgid ""
+"Example of creating such an index with the default signature length of 28 "
+"bytes:"
+msgstr ""
+"Exemple de création d'un tel index avec la taille de signature par défaut de "
+"28 octets&nbsp;:"
+
+#. sect1/sect2/title
+#: ltree.sgml:698
+msgid "Example"
+msgstr "Exemple"
+
+#. sect1/sect2/para
+#: ltree.sgml:701
+msgid ""
+"This example uses the following data (also available in file "
+"<filename>contrib/ltree/ltreetest.sql</filename> in the source distribution):"
+msgstr ""
+"Cet exemple utilise les données suivantes (disponibles dans le fichier "
+"<filename>contrib/ltree/ltreetest.sql</filename> des sources)&nbsp;:"
+
+#. sect1/sect2/para
+#: ltree.sgml:726
+msgid ""
+"Now, we have a table <structname>test</structname> populated with data "
+"describing the hierarchy shown below:"
+msgstr ""
+"Maintenant, nous avons une table <structname>test</structname> peuplée avec "
+"des données décrivant la hiérarchie ci-dessous&nbsp;:"
+
+#. sect1/sect2/para
+#: ltree.sgml:743
+msgid "We can do inheritance:"
+msgstr "Nous pouvons faire de l'héritage&nbsp;:"
+
+#. sect1/sect2/para
+#: ltree.sgml:757
+msgid "Here are some examples of path matching:"
+msgstr "Voici quelques exemples de correspondance de chemins&nbsp;:"
+
+#. sect1/sect2/para
+#: ltree.sgml:782
+msgid "Here are some examples of full text search:"
+msgstr "Voici quelques exemples de recherche plein texte&nbsp;:"
+
+#. sect1/sect2/para
+#: ltree.sgml:804
+msgid "Path construction using functions:"
+msgstr "Construction d'un chemin en utilisant les fonctions&nbsp;:"
+
+#. sect1/sect2/para
+#: ltree.sgml:817
+msgid ""
+"We could simplify this by creating an SQL function that inserts a label at a "
+"specified position in a path:"
+msgstr ""
+"Nous pouvons simplifier ceci en créant une fonction SQL qui insère un label à"
+" une position spécifiée dans un chemin&nbsp;:"
+
+#. sect1/sect2/title
+#: ltree.sgml:836
+msgid "Transforms"
+msgstr "Transformations"
+
+#. sect1/sect2/para
+#: ltree.sgml:839
+msgid ""
+"The <literal>ltree_plpython3u</literal> extension implements transforms for "
+"the <type>ltree</type> type for PL/Python. If installed and specified when "
+"creating a function, <type>ltree</type> values are mapped to Python lists. "
+"(The reverse is currently not supported, however.)"
+msgstr ""
+"L'extension <literal>ltree_plpython3u</literal> implémente les "
+"transformations du type <type>ltree</type> pour PL/Python. Si elle est "
+"installée et indiquée lors de la création d'une fonction, les valeurs "
+"<type>ltree</type> sont converties en listes Python. Il est à noter que "
+"l'inverse n'est pas encore supportée."
+
+#. sect1/sect2/title
+#: ltree.sgml:847
+msgid "Authors"
+msgstr "Auteurs"
+
+#. sect1/sect2/para
+#: ltree.sgml:850
+msgid ""
+"All work was done by Teodor Sigaev (<email>teodor@stack.net</email>) and Oleg"
+" Bartunov (<email>oleg@sai.msu.su</email>). See <ulink "
+"url=\"http://www.sai.msu.su/~megera/postgres/gist/\"></ulink> for additional "
+"information. Authors would like to thank Eugeny Rodichev for helpful "
+"discussions. Comments and bug reports are welcome."
+msgstr ""
+"Tout le travail a été réalisé par Teodor Sigaev "
+"(<email>teodor@stack.net</email>) et Oleg Bartunov "
+"(<email>oleg@sai.msu.su</email>). Voir <ulink "
+"url=\"http://www.sai.msu.su/~megera/postgres/gist\"></ulink> pour des "
+"informations supplémentaires. Les auteurs voudraient remercier Eugeny "
+"Rodichev pour son aide. Commentaires et rapports de bogue sont les bienvenus."

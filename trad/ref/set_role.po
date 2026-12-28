@@ -1,0 +1,233 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 18 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/set_role.sgml:8 ref/set_role.sgml:12
+msgid "SET ROLE"
+msgstr "SET ROLE"
+
+#. refentry/refmeta
+#: ref/set_role.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/set_role.sgml:18
+msgid "<refname>SET ROLE</refname>"
+msgstr "<refname>SET ROLE</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/set_role.sgml:19
+msgid "set the current user identifier of the current session"
+msgstr "initialise l'identifiant utilisateur courant de la session en cours"
+
+#. refentry/refsect1/title
+#: ref/set_role.sgml:31
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/set_role.sgml:34
+msgid ""
+"This command sets the current user identifier of the current SQL session to "
+"be <replaceable class=\"parameter\">role_name</replaceable>. The role name "
+"can be written as either an identifier or a string literal. After "
+"<command>SET ROLE</command>, permissions checking for SQL commands is carried"
+" out as though the named role were the one that had logged in originally. "
+"Note that <command>SET ROLE</command> and <command>SET SESSION "
+"AUTHORIZATION</command> are exceptions; permissions checks for those continue"
+" to use the current session user and the initial session user (the "
+"<firstterm>authenticated user</firstterm>), respectively."
+msgstr ""
+"Cette commande positionne l'identifiant utilisateur courant suivant la "
+"session SQL en cours à <replaceable "
+"class=\"parameter\">nom_rôle</replaceable>. Le nom du rôle peut être un "
+"identifiant ou une chaîne littérale. Après <command>SET ROLE</command>, la "
+"vérification des droits sur les commandes SQL est identique à ce qu'elle "
+"serait si le rôle nommé s'était lui-même connecté. Notez que <command>SET "
+"ROLE</command> et <command>SET SESSION AUTHORIZATION</command> sont des "
+"exceptions&nbsp;; la vérification des droits pour ces derniers continuent "
+"d'utiliser respectivement l'utilisateur courant de la session et "
+"l'utilisateur initial de la session (l'utilisateur "
+"<firstterm>authentifié</firstterm>)."
+
+#. refentry/refsect1/para
+#: ref/set_role.sgml:47
+msgid ""
+"The current session user must have the <literal>SET</literal> option for the "
+"specified <replaceable class=\"parameter\">role_name</replaceable>, either "
+"directly or indirectly via a chain of memberships with the "
+"<literal>SET</literal> option. (If the session user is a superuser, any role "
+"can be selected.)"
+msgstr ""
+"L'utilisateur actuel de la session doit avoir l'option <literal>SET</literal>"
+" pour l'utilisateur <replaceable class=\"parameter\">nom_rôle</replaceable> "
+"indiqué, soit directement soit indirectement via une chaîne d'appartenance "
+"ayant l'option <literal>SET</literal>. (Si l'utilisateur de la session est "
+"superutilisateur, tous les rôles sont utilisables.)"
+
+#. refentry/refsect1/para
+#: ref/set_role.sgml:55
+msgid ""
+"The <literal>SESSION</literal> and <literal>LOCAL</literal> modifiers act the"
+" same as for the regular <link linkend=\"sql-"
+"set\"><command>SET</command></link> command."
+msgstr ""
+"Les modificateurs <literal>SESSION</literal> et <literal>LOCAL</literal> "
+"agissent de la même façon que pour la commande <link linkend=\"sql-"
+"set\"><command>SET</command></link>."
+
+#. refentry/refsect1/para
+#: ref/set_role.sgml:61
+msgid ""
+"<literal>SET ROLE NONE</literal> sets the current user identifier to the "
+"current session user identifier, as returned by "
+"<function>session_user</function>. <literal>RESET ROLE</literal> sets the "
+"current user identifier to the connection-time setting specified by the <link"
+" linkend=\"libpq-connect-options\">command-line options</link>, <link "
+"linkend=\"sql-alterrole\"><command>ALTER ROLE</command></link>, or <link "
+"linkend=\"sql-alterdatabase\"><command>ALTER DATABASE</command></link>, if "
+"any such settings exist. Otherwise, <literal>RESET ROLE</literal> sets the "
+"current user identifier to the current session user identifier. These forms "
+"can be executed by any user."
+msgstr ""
+"<literal>SET ROLE NONE</literal> initialise l'identifiant utilisateur courant"
+" avec l'identifiant de la session en cours, tel qu'il est renvoyé par "
+"<function>session_user</function>. <literal>RESET ROLE</literal> initialise "
+"l'identifiant de l'utilisateur courant avec le paramètre à la connexion "
+"indiqué par les <link linkend=\"libpq-connect-options\">options en ligne de "
+"commande</link>, <link linkend=\"sql-alterrole\"><command>ALTER "
+"ROLE</command></link> ou <link linkend=\"sql-alterdatabase\"><command>ALTER "
+"DATABASE</command></link>, si de tels paramètres existent. Sinon, "
+"<literal>RESET ROLE</literal> initialise l'identifiant utilisateur courant "
+"avec l'identifiant utilisateur courant. Ces formats peuvent être exécutés par"
+" tout utilisateur."
+
+#. refentry/refsect1/title
+#: ref/set_role.sgml:75
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/set_role.sgml:78
+msgid ""
+"Using this command, it is possible to either add privileges or restrict one's"
+" privileges. If the session user role has been granted memberships "
+"<literal>WITH INHERIT TRUE</literal>, it automatically has all the privileges"
+" of every such role. In this case, <command>SET ROLE</command> effectively "
+"drops all the privileges except for those which the target role directly "
+"possesses or inherits. On the other hand, if the session user role has been "
+"granted memberships <literal>WITH INHERIT FALSE</literal>, the privileges of "
+"the granted roles can't be accessed by default. However, if the role was "
+"granted <literal>WITH SET TRUE</literal>, the session user can use "
+"<command>SET ROLE</command> to drop the privileges assigned directly to the "
+"session user and instead acquire the privileges available to the named role. "
+"If the role was granted <literal>WITH INHERIT FALSE, SET FALSE</literal> then"
+" the privileges of that role cannot be exercised either with or without "
+"<literal>SET ROLE</literal>."
+msgstr ""
+"L'utilisation de cette commande permet d'étendre ou de restreindre les "
+"privilèges d'un utilisateur. Si le rôle de la session s'est vu donné des "
+"membres avec <literal>WITH INHERIT TRUE</literal>, il a automatiquement tous "
+"les droits de chacun de ces rôles. Dans ce cas, <command>SET ROLE</command> a"
+" pour effet de supprimer tous les droits sauf ceux que le rôle cible possède "
+"direcement ou hérite. D'un autre côté, si le rôle de la session s'est vu "
+"donné des membres avec <literal>WITH INHERIT FALSE</literal>, les droits des "
+"rôles donnés ne peuvent pas être utilisés par défaut. Néanmoins, si le rôle a"
+" été donné avec <literal>WITH SET TRUE</literal>, l'utilisateur de la session"
+" peut utiliser <command>SET ROLE</command> pour supprimer les droits "
+"affecttés directement à l'utilisateur de la session et acquérir à la place "
+"les droits du rôle nommé. Si le rôle a été donné avec <literal>WITH INHERIT "
+"FALSE, SET FALSE</literal>, alors les droits de ce rôle ne peuvent pas être "
+"utilisés, que ce soit avec ou sans <literal>SET ROLE</literal>."
+
+#. refentry/refsect1/para
+#: ref/set_role.sgml:95
+msgid ""
+"<command>SET ROLE</command> has effects comparable to <link linkend=\"sql-"
+"set-session-authorization\"><command>SET SESSION "
+"AUTHORIZATION</command></link>, but the privilege checks involved are quite "
+"different. Also, <command>SET SESSION AUTHORIZATION</command> determines "
+"which roles are allowable for later <command>SET ROLE</command> commands, "
+"whereas changing roles with <command>SET ROLE</command> does not change the "
+"set of roles allowed to a later <command>SET ROLE</command>."
+msgstr ""
+"<command>SET ROLE</command> a des effets comparables à <link linkend=\"sql-"
+"set-session-authorization\"><command>SET SESSION "
+"AUTHORIZATION</command></link> mais la vérification des droits diffère. De "
+"plus, <command>SET SESSION AUTHORIZATION</command> détermine les rôles "
+"autorisés dans les commandes <command>SET ROLE</command> ultérieures alors "
+"que <command>SET ROLE</command> ne modifie pas les rôles accessibles par un "
+"futur <command>SET ROLE</command>."
+
+#. refentry/refsect1/para
+#: ref/set_role.sgml:105
+msgid ""
+"<command>SET ROLE</command> does not process session variables as specified "
+"by the role's <link linkend=\"sql-alterrole\"><command>ALTER "
+"ROLE</command></link> settings; this only happens during login."
+msgstr ""
+"<command>SET ROLE</command> ne traite pas les variables de session indiqué "
+"par les paramètres du rôle (et configurés avec <link linkend=\"sql-"
+"alterrole\"><command>ALTER ROLE</command></link>&nbsp;; cela ne survient qu'à"
+" la connexion."
+
+#. refentry/refsect1/para
+#: ref/set_role.sgml:111
+msgid ""
+"<command>SET ROLE</command> cannot be used within a <literal>SECURITY "
+"DEFINER</literal> function."
+msgstr ""
+"<command>SET ROLE</command> ne peut pas être utilisé dans une fonction "
+"<literal>SECURITY DEFINER</literal>."
+
+#. refentry/refsect1/title
+#: ref/set_role.sgml:117
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/title
+#: ref/set_role.sgml:137
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/set_role.sgml:140
+msgid ""
+"<productname>PostgreSQL</productname> allows identifier syntax "
+"(<literal>\"<replaceable>rolename</replaceable>\"</literal>), while the SQL "
+"standard requires the role name to be written as a string literal. SQL does "
+"not allow this command during a transaction; "
+"<productname>PostgreSQL</productname> does not make this restriction because "
+"there is no reason to. The <literal>SESSION</literal> and "
+"<literal>LOCAL</literal> modifiers are a "
+"<productname>PostgreSQL</productname> extension, as is the "
+"<literal>RESET</literal> syntax."
+msgstr ""
+"<productname>PostgreSQL</productname> autorise la syntaxe identifiant "
+"(<literal>\"<replaceable>nom_role</replaceable>\"</literal>) alors que le SQL"
+" standard impose une chaîne littérale pour le nom du rôle. SQL n'autorise pas"
+" cette commande lors d'une transaction&nbsp;; "
+"<productname>PostgreSQL</productname> n'est pas aussi restrictif, rien ne "
+"justifie cette interdiction. Les modificateurs <literal>SESSION</literal> et "
+"<literal>LOCAL</literal> sont des extensions "
+"<productname>PostgreSQL</productname> tout comme la syntaxe "
+"<literal>RESET</literal>."
+
+#. refentry/refsect1/title
+#: ref/set_role.sgml:153
+msgid "See Also"
+msgstr "Voir aussi"

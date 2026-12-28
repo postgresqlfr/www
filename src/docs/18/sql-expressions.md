@@ -2,7 +2,7 @@
 title: "4.2. Expressions de valeurs"
 ---
 
-<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 18.6</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="sql-syntax.html">Syntaxe SQL</a></span> » <span class="breadcrumb-node">Expressions de valeurs</span><div class="supported-versions">Supported Versions: <strong>18</strong> / <a href="../17/sql-expressions.html">17</a> / <a href="../16/sql-expressions.html">16</a> / <a href="../15/sql-expressions.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-syntax-lexical.html" title="4.1. Structure lexicale">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-syntax.html" title="Chapitre 4. Syntaxe SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-syntax-calling-funcs.html" title="4.3. Fonctions appelantes">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">4.1. Structure lexicale </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 18.6">Sommaire</a></td><td width="40%" align="right" valign="top"> 4.3. Fonctions appelantes</td></tr></table></div></div>
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 18.6</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="sql-syntax.html">Syntaxe SQL</a></span> » <span class="breadcrumb-node">Expressions de valeurs</span><div class="supported-versions">Supported Versions: <strong>18</strong> / <a href="../17/sql-expressions.html">17</a> / <a href="../16/sql-expressions.html">16</a> / <a href="../15/sql-expressions.html">15</a></div><nav class="pg-nav"><a class="pg-nav-prev" href="sql-syntax-lexical.html" title="4.1. Structure lexicale"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> 4.1. Structure lexicale</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 18.6"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="sql-syntax.html" title="Chapitre 4. Syntaxe SQL"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/18/sql-expressions.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="sql-syntax-calling-funcs.html" title="4.3. Fonctions appelantes">4.3. Fonctions appelantes <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav></div>
 
 ## 4\.2\. Expressions de valeurs { id="SQL-EXPRESSIONS" }
 
@@ -95,9 +95,15 @@ title: "4.2. Expressions de valeurs"
     Par exemple, considérez la définition d'une fonction :
     <code class="function">dept</code> :
 
-</p><pre class="programlisting">CREATE FUNCTION dept(text) RETURNS dept
+</p></div>
+
+```sql
+CREATE FUNCTION dept(text) RETURNS dept
     AS $$ SELECT * FROM dept WHERE nom = $1 $$
-    LANGUAGE SQL;</pre><p>
+    LANGUAGE SQL;
+```
+
+<div class="pgContent"><p>
 
     Dans cet exemple, <code class="literal">$1</code> référence la valeur du premier
     argument de la fonction à chaque appel de cette commande.
@@ -278,28 +284,48 @@ $1.unecolonne
     expressions sont toujours des expressions simples et ne peuvent pas être
     des noms de colonne en sortie ou des numéros. Par exemple :
 
-</p><pre class="programlisting">
+</p></div>
+
+```sql
 WITH vals (v) AS ( VALUES (1),(3),(4),(3),(2) )
 SELECT array_agg(v ORDER BY v DESC) FROM vals;
   array_agg
 -------------
  {4,3,3,2,1}
-</pre><p>
+```
+
+<div class="pgContent"><p>
     Comme <code class="type">jsonb</code> conserve seulement la dernière clé correspondante, l'ordre des clés peut avoir une importance :
-</p><pre class="programlisting">
+</p></div>
+
+```sql
 WITH vals (k, v) AS ( VALUES ('key0','1'), ('key1','3'), ('key1','2') )
 SELECT jsonb_object_agg(k, v ORDER BY v) FROM vals;
       jsonb_object_agg
 ----------------------------
  {"key0": "1", "key1": "3"}
-</pre><p>
+```
+
+<div class="pgContent"><p>
    </p><p>
     Lors de l'utilisation de fonctions d'agrégat à plusieurs arguments, la
     clause <code class="literal">ORDER BY</code> arrive après tous les arguments de
     l'agrégat. Par exemple, il faut écrire ceci :
-</p><pre class="programlisting">SELECT string_agg(a, ',' ORDER BY a) FROM table;</pre><p>
+</p></div>
+
+```sql
+SELECT string_agg(a, ',' ORDER BY a) FROM table;
+```
+
+<div class="pgContent"><p>
     et non pas ceci :
-</p><pre class="programlisting">SELECT string_agg(a ORDER BY a, ',') FROM table;  -- incorrect</pre><p>
+</p></div>
+
+```sql
+SELECT string_agg(a ORDER BY a, ',') FROM table;  -- incorrect
+```
+
+<div class="pgContent"><p>
     Ce dernier exemple est syntaxiquement correct, mais il concerne un appel à
     une fonction d'agrégat à un seul argument avec deux clés pour le
     <code class="literal">ORDER BY</code> (le deuxième étant inutile, car il est constant).
@@ -308,13 +334,17 @@ SELECT jsonb_object_agg(k, v ORDER BY v) FROM vals;
     <em class="replaceable"><code>clause_order_by</code></em>, les expressions de
     l'<code class="literal">ORDER BY</code> peuvent seulement référencer les colonnes
     dans la liste <code class="literal">DISTINCT</code>. Par exemple :
-</p><pre class="programlisting">
+</p></div>
+
+```sql
 WITH vals (v) AS ( VALUES (1),(3),(4),(3),(2) )
 SELECT array_agg(DISTINCT v ORDER BY v DESC) FROM vals;
  array_agg
 -----------
  {4,3,2,1}
-</pre><p>
+```
+
+<div class="pgContent"><p>
    </p><p>
     Placer la clause <code class="literal">ORDER BY</code> dans la liste des arguments
     standards de l'agrégat, comme décrit jusqu'ici, est utilisé pour un agrégat
@@ -353,12 +383,17 @@ SELECT array_agg(DISTINCT v ORDER BY v DESC) FROM vals;
     <a id="id-1.5.3.6.15.14.1" class="indexterm"></a>
     Voici un exemple d'appel d'agrégat à ensemble trié :
 
-</p><pre class="programlisting">
+</p></div>
+
+```sql
 SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY revenu) FROM proprietes;
  percentile_cont
 -----------------
            50489
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
 
     qui obtient le 50e pourcentage ou le médian des valeurs de la colonne
     <code class="structfield">revenu</code> de la table <code class="structname">proprietes</code>.
@@ -370,15 +405,20 @@ SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY revenu) FROM proprietes;
     en entrée pour lesquelles <em class="replaceable"><code>filter_clause</code></em> est
     vraie sont envoyées à la fonction d'agrégat ; les autres lignes sont
     ignorées. Par exemple :
-    </p><pre class="programlisting">
+    </p></div>
+
+```sql
 SELECT
     count(*) AS nonfiltres,
-    count(*) FILTER (WHERE i &lt; 5) AS filtres
+    count(*) FILTER (WHERE i < 5) AS filtres
 FROM generate_series(1,10) AS s(i);
  nonfiltres | filtres
 ------------+---------
          10 |       4
-(1 row)</pre><p>
+(1 row)
+```
+
+<div class="pgContent"><p>
    </p><p>
     Les fonctions d'agrégat prédéfinies sont décrites dans la <a class="xref" href="functions-aggregate.html" title="9.21. Fonctions d'agrégat">Section 9.21</a>. D'autres fonctions d'agrégat pourraient
     être ajoutées par l'utilisateur.
@@ -697,12 +737,23 @@ EXCLUDE NO OTHERS
     Les deux utilisations principales de la clause <code class="literal">COLLATE</code>
     sont la surcharge de l'ordre de tri dans une clause <code class="literal">ORDER
     BY</code>, par exemple :
-</p><pre class="programlisting">SELECT a, b, c FROM tbl WHERE ... ORDER BY a COLLATE "C";</pre><p>
+</p></div>
+
+```sql
+SELECT a, b, c FROM tbl WHERE ... ORDER BY a COLLATE "C";
+```
+
+<div class="pgContent"><p>
     et la surcharge du collationnement d'une fonction ou d'un opérateur qui
     produit un résultat sensible à la locale, par exemple :
-</p><pre class="programlisting">
-SELECT * FROM tbl WHERE a &gt; 'foo' COLLATE "C";
-    </pre><p>
+</p></div>
+
+```sql
+SELECT * FROM tbl WHERE a > 'foo' COLLATE "C";
+    
+```
+
+<div class="pgContent"><p>
     Notez que, dans le dernier cas, la clause <code class="literal">COLLATE</code> est
     attachée à l'argument en entrée de l'opérateur. Peu importe l'argument de
     l'opérateur ou de la fonction qui a la clause <code class="literal">COLLATE</code>,
@@ -713,9 +764,21 @@ SELECT * FROM tbl WHERE a &gt; 'foo' COLLATE "C";
     différentes sur les arguments aboutit à une erreur. Pour plus de détails,
     voir la <a class="xref" href="collation.html" title="23.2. Support des collations">Section 23.2</a>.) Du coup, ceci donne le même résultat
     que l'exemple précédent :
-    </p><pre class="programlisting">SELECT * FROM tbl WHERE a COLLATE "C" &gt; 'foo';</pre><p>
+    </p></div>
+
+```sql
+SELECT * FROM tbl WHERE a COLLATE "C" > 'foo';
+```
+
+<div class="pgContent"><p>
     Mais ceci n'est pas valide :
-</p><pre class="programlisting">SELECT * FROM tbl WHERE (a &gt; 'foo') COLLATE "C";</pre><p>
+</p></div>
+
+```sql
+SELECT * FROM tbl WHERE (a > 'foo') COLLATE "C";
+```
+
+<div class="pgContent"><p>
     car cette requête cherche à appliquer un collationnement au résultat de
     l'opérateur <code class="literal">&gt;</code>, qui est du type <code class="type">boolean</code>,
     type non sujet au collationnement.
@@ -739,8 +802,14 @@ SELECT * FROM tbl WHERE a &gt; 'foo' COLLATE "C";
    </p><p>
     Par exemple, ce qui suit trouve la ville disposant de la population la plus
     importante dans chaque état :
-</p><pre class="programlisting">SELECT nom, (SELECT max(pop) FROM villes WHERE villes.etat = etat.nom)
-    FROM etats;</pre><p>
+</p></div>
+
+```sql
+SELECT nom, (SELECT max(pop) FROM villes WHERE villes.etat = etat.nom)
+    FROM etats;
+```
+
+<div class="pgContent"><p>
    </p></div>
 
 ### 4\.2\.12\. Constructeurs de tableaux { id="SQL-SYNTAX-ARRAY-CONSTRUCTORS" }
@@ -752,22 +821,34 @@ SELECT * FROM tbl WHERE a &gt; 'foo' COLLATE "C";
     <code class="literal">[</code>, une liste d'expressions (séparées par des virgules)
     pour les valeurs des éléments du tableau et finalement un crochet fermant
     <code class="literal">]</code>. Par exemple :
-</p><pre class="programlisting">SELECT ARRAY[1,2,3+4];
+</p></div>
+
+```sql
+SELECT ARRAY[1,2,3+4];
   array
 ---------
  {1,2,7}
-(1 row)</pre><p>
+(1 row)
+```
+
+<div class="pgContent"><p>
     Par défaut, le type d'élément du tableau est le type commun des expressions
     des membres, déterminé en utilisant les mêmes règles que pour les
     constructions <code class="literal">UNION</code> ou <code class="literal">CASE</code> (voir la
     <a class="xref" href="typeconv-union-case.html" title="10.5. Constructions UNION, CASE et constructions relatives">Section 10.5</a>). Vous pouvez surcharger ceci en
     convertissant explicitement le constructeur de tableau vers le type désiré.
     Par exemple :
-</p><pre class="programlisting">SELECT ARRAY[1,2,22.7]::integer[];
+</p></div>
+
+```sql
+SELECT ARRAY[1,2,22.7]::integer[];
   array
 ----------
  {1,2,23}
-(1 row)</pre><p>
+(1 row)
+```
+
+<div class="pgContent"><p>
     Ceci a le même effet que la conversion de chaque expression vers le type
     d'élément du tableau individuellement. Pour plus d'informations sur les
     conversions, voir la <a class="xref" href="sql-expressions.html#SQL-SYNTAX-TYPE-CASTS" title="4.2.9. Conversions de type">Section 4.2.9</a>.
@@ -777,7 +858,10 @@ SELECT * FROM tbl WHERE a &gt; 'foo' COLLATE "C";
     mot-clé <code class="literal">ARRAY</code> peut être omis. Par exemple, ces
     expressions produisent le même résultat :
 
-</p><pre class="programlisting">SELECT ARRAY[ARRAY[1,2], ARRAY[3,4]];
+</p></div>
+
+```sql
+SELECT ARRAY[ARRAY[1,2], ARRAY[3,4]];
      array
 ---------------
  {{1,2},{3,4}}
@@ -787,7 +871,10 @@ SELECT ARRAY[[1,2],[3,4]];
      array
 ---------------
  {{1,2},{3,4}}
-(1 row)</pre><p>
+(1 row)
+```
+
+<div class="pgContent"><p>
 
     Comme les tableaux multidimensionnels doivent être rectangulaires, les
     constructeurs internes du même niveau doivent produire des sous-tableaux
@@ -798,7 +885,10 @@ SELECT ARRAY[[1,2],[3,4]];
     Les éléments d'un constructeur de tableau multidimensionnel peuvent être
     tout ce qui récupère un tableau du bon type, pas seulement une construction
     d'un tableau imbriqué. Par exemple :
-</p><pre class="programlisting">CREATE TABLE tab(f1 int[], f2 int[]);
+</p></div>
+
+```sql
+CREATE TABLE tab(f1 int[], f2 int[]);
 
 INSERT INTO tab VALUES (ARRAY[[1,2],[3,4]], ARRAY[[5,6],[7,8]]);
 
@@ -807,23 +897,34 @@ SELECT ARRAY[f1, f2, '{{9,10},{11,12}}'::int[]] FROM tab;
 ------------------------------------------------
  {{{1,2},{3,4}},{{5,6},{7,8}},{{9,10},{11,12}}}
 (1 row)
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
    </p><p>
     Vous pouvez construire un tableau vide, mais comme il est impossible d'avoir
     un tableau sans type, vous devez convertir explicitement votre tableau vide
     dans le type désiré. Par exemple :
-    </p><pre class="programlisting">
+    </p></div>
+
+```sql
 SELECT ARRAY[]::integer[];
  array
 -------
  {}
-(1 row)</pre><p>
+(1 row)
+```
+
+<div class="pgContent"><p>
   </p><p>
    Il est aussi possible de construire un tableau à partir des résultats d'une
    sous-requête. Avec cette forme, le constructeur de tableau est écrit avec le
    mot-clé <code class="literal">ARRAY</code> suivi par une sous-requête entre
    parenthèses (et non pas des crochets). Par exemple :
-</p><pre class="programlisting">SELECT ARRAY(SELECT oid FROM pg_proc WHERE proname LIKE 'bytea%');
+</p></div>
+
+```sql
+SELECT ARRAY(SELECT oid FROM pg_proc WHERE proname LIKE 'bytea%');
                               array
 ------------------------------------------------------------------
  {2011,1954,1948,1952,1951,1244,1950,2005,1949,1953,2006,31,2412}
@@ -832,7 +933,10 @@ SELECT ARRAY(SELECT ARRAY[i, i*2] FROM generate_series(1,5) AS a(i));
               array
 ----------------------------------
  {{1,2},{2,4},{3,6},{4,8},{5,10}}
-(1 row)</pre><p>
+(1 row)
+```
+
+<div class="pgContent"><p>
    La sous-requête doit renvoyer une seule colonne. Si la sortie de la sous-
    requête n'est pas de type tableau, le tableau à une dimension résultant
    aura un élément pour chaque ligne dans le résultat de la sous-requête, avec
@@ -856,7 +960,13 @@ SELECT ARRAY(SELECT ARRAY[i, i*2] FROM generate_series(1,5) AS a(i));
       <code class="literal">ROW</code>, une parenthèse gauche, zéro ou une ou plus d'une
       expression (séparées par des virgules) pour les valeurs des champs de la
       ligne, et enfin une parenthèse droite. Par exemple :
-      </p><pre class="programlisting">SELECT ROW(1,2.5,'ceci est un test');</pre><p>
+      </p></div>
+
+```sql
+SELECT ROW(1,2.5,'ceci est un test');
+```
+
+<div class="pgContent"><p>
       Le mot-clé <code class="literal">ROW</code> est optionnel lorsqu'il y a plus d'une
       expression dans la liste.
   </p><p>
@@ -867,10 +977,15 @@ SELECT ARRAY(SELECT ARRAY[i, i*2] FROM generate_series(1,5) AS a(i));
     haut d'une liste <code class="command">SELECT</code> (voir <a class="xref" href="rowtypes.html#ROWTYPES-USAGE" title="8.16.5. Utiliser des types composites dans les requêtes">Section 8.16.5</a>). Par exemple, si la table
     <code class="literal">t</code> a les colonnes <code class="literal">f1</code> et
     <code class="literal">f2</code>, ces deux requêtes sont identiques :
-</p><pre class="programlisting">
+</p></div>
+
+```sql
 SELECT ROW(t.*, 42) FROM t;
 SELECT ROW(t.f1, t.f2, 42) FROM t;
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
    </p><div class="note"><h3 class="title">Note</h3><p>
      Avant <span class="productname">PostgreSQL</span> 8.2, la syntaxe
      <code class="literal">.*</code> n'était pas étendue dans les constructeurs de
@@ -887,7 +1002,10 @@ SELECT ROW(t.f1, t.f2, 42) FROM t;
     type composite créé avec <code class="command">CREATE TYPE AS</code>. Une conversion
     explicite pourrait être nécessaire pour éviter toute ambiguïté. Par
     exemple :
-    </p><pre class="programlisting">CREATE TABLE ma_table(f1 int, f2 float, f3 text);
+    </p></div>
+
+```sql
+CREATE TABLE ma_table(f1 int, f2 float, f3 text);
 
 CREATE FUNCTION recup_f1(ma_table) RETURNS int AS 'SELECT $1.f1' LANGUAGE SQL;
 
@@ -917,7 +1035,10 @@ SELECT recup_f1(CAST(ROW(11,'ceci est un test',2.5) AS mon_typeligne));
  getf1
 -------
  11
-(1 row)</pre><p>
+(1 row)
+```
+
+<div class="pgContent"><p>
 </p><p>
    Les constructeurs de lignes peuvent être utilisés pour construire des
    valeurs composites à stocker dans une colonne de table de type composite
@@ -939,10 +1060,22 @@ SELECT recup_f1(CAST(ROW(11,'ceci est un test',2.5) AS mon_typeligne));
     l'évaluation de certaines parties de celle-ci, alors d'autres
     sous-expressions devraient ne pas être évaluées du tout. Par exemple, si
     vous écrivez :
-</p><pre class="programlisting">SELECT true OR une_fonction();</pre><p>
+</p></div>
+
+```sql
+SELECT true OR une_fonction();
+```
+
+<div class="pgContent"><p>
     alors <code class="literal">une_fonction()</code> pourrait (probablement) ne pas être
     appelée du tout. Pareil dans le cas suivant :
-</p><pre class="programlisting">SELECT une_fonction() OR true;</pre><p>
+</p></div>
+
+```sql
+SELECT une_fonction() OR true;
+```
+
+<div class="pgContent"><p>
     Notez que ceci n'est pas identique au <span class="quote">« <span class="quote">court-circuitage</span> »</span> de
     gauche à droite des opérateurs booléens utilisé par certains langages de
     programmation.
@@ -961,9 +1094,21 @@ SELECT recup_f1(CAST(ROW(11,'ceci est un test',2.5) AS mon_typeligne));
     <code class="literal">CASE</code> (voir la <a class="xref" href="functions-conditional.html" title="9.18. Expressions conditionnelles">Section 9.18</a>)
     peut être utilisée. Voici un exemple qui ne garantit pas qu'une division
     par zéro ne soit pas faite dans une clause <code class="literal">WHERE</code> :
-</p><pre class="programlisting">SELECT ... WHERE x &gt; 0 AND y/x &gt; 1.5;</pre><p>
+</p></div>
+
+```sql
+SELECT ... WHERE x > 0 AND y/x > 1.5;
+```
+
+<div class="pgContent"><p>
     Mais ceci est sûr :
-</p><pre class="programlisting">SELECT ... WHERE CASE WHEN x &gt; 0 THEN y/x &gt; 1.5 ELSE false END;</pre><p>
+</p></div>
+
+```sql
+SELECT ... WHERE CASE WHEN x > 0 THEN y/x > 1.5 ELSE false END;
+```
+
+<div class="pgContent"><p>
     Une construction <code class="literal">CASE</code> utilisée de cette façon déjouera
     les tentatives d'optimisation, donc cela ne sera à faire que si c'est
     nécessaire (dans cet exemple particulier, il serait sans doute mieux de
@@ -974,9 +1119,14 @@ SELECT recup_f1(CAST(ROW(11,'ceci est un test',2.5) AS mon_typeligne));
     en avance des sous-expressions constantes. Comme décrit dans <a class="xref" href="xfunc-volatility.html" title="36.7. Catégories de volatilité des fonctions">Section 36.7</a>, les fonctions et les opérateurs marqués
     <code class="literal">IMMUTABLE</code> peuvent être évalués quand la requête est
     planifiée plutôt que quand elle est exécutée. Donc, par exemple :
- </p><pre class="programlisting">
- SELECT CASE WHEN x &gt; 0 THEN x ELSE 1/0 END FROM tab;
-    </pre><p>
+ </p></div>
+
+```sql
+ SELECT CASE WHEN x > 0 THEN x ELSE 1/0 END FROM tab;
+    
+```
+
+<div class="pgContent"><p>
     va produire comme résultat un échec pour division par zéro, car le
     planificateur a essayé de simplifier la sous-expression constante, même
     si chaque ligne de la table a <code class="literal">x &gt; 0</code> de façon à ce
@@ -999,12 +1149,17 @@ SELECT recup_f1(CAST(ROW(11,'ceci est un test',2.5) AS mon_typeligne));
     <code class="literal">SELECT</code> ou dans une clause <code class="literal">HAVING</code>. Par
     exemple, la requête suivante peut provoquer une erreur de division par zéro
     bien qu'elle semble protégée contre ce type d'erreurs :
-    </p><pre class="programlisting">
-SELECT CASE WHEN min(employees) &gt; 0
+    </p></div>
+
+```sql
+SELECT CASE WHEN min(employees) > 0
             THEN avg(expenses / employees)
        END
     FROM departments;
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
     Les agrégats <code class="function">min()</code> et <code class="function">avg()</code> sont
     calculés en même temps avec toutes les lignes en entrée, donc si une ligne
     a une valeur 0 pour la colonne <code class="structfield">employees</code>, l'erreur
@@ -1013,4 +1168,4 @@ SELECT CASE WHEN min(employees) &gt; 0
     <code class="literal">WHERE</code> ou une clause <code class="literal">FILTER</code> pour
     empêcher les lignes problématiques en entrée d'atteindre la fonction
     d'agrégat.
-   </p></div>
+   </p><nav class="pg-nav pg-nav-bottom"><a class="pg-nav-prev" href="sql-syntax-lexical.html" title="4.1. Structure lexicale"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> 4.1. Structure lexicale</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 18.6"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="sql-syntax.html" title="Chapitre 4. Syntaxe SQL"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/18/sql-expressions.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="sql-syntax-calling-funcs.html" title="4.3. Fonctions appelantes">4.3. Fonctions appelantes <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav><div class="pg-correction"><p class="pg-correction-title">Proposer une correction</p><ul><li><strong>Sur le fond</strong> : si vous voyez quelque chose dans la documentation qui n'est pas correct, qui ne correspond pas à votre expérience de la fonctionnalité concernée ou qui demande à être précisé, utilisez <a href="https://www.postgresql.org/account/comments/new/18/sql-expressions.html">ce formulaire</a> pour signaler un problème de documentation au projet PostgreSQL (en anglais).</li><li><strong>Sur la traduction</strong> : si la traduction française est fausse, maladroite ou incomplète, <a href="https://github.com/postgresqlfr/www/edit/main/trad/syntax.po">modifiez le fichier de traduction</a> sur GitHub.</li></ul></div></div>

@@ -1,0 +1,506 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 36 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: xtypes.sgml:4
+msgid "User-Defined Types"
+msgstr "Types utilisateur"
+
+#. sect1/indexterm/primary
+#: xtypes.sgml:7
+msgid "data type"
+msgstr "Types de données"
+
+#. sect1/indexterm/secondary
+#: xtypes.sgml:8
+msgid "user-defined"
+msgstr "extension"
+
+#. sect1/para
+#: xtypes.sgml:12
+msgid ""
+"As described in <xref linkend=\"extend-type-system\"/>, "
+"<productname>PostgreSQL</productname> can be extended to support new data "
+"types. This section describes how to define new base types, which are data "
+"types defined below the level of the <acronym>SQL</acronym> language. "
+"Creating a new base type requires implementing functions to operate on the "
+"type in a low-level language, usually C."
+msgstr ""
+"Comme cela est décrit dans la <xref linkend=\"extend-type-system\"/>, "
+"<productname>PostgreSQL</productname> peut être étendu pour supporter de "
+"nouveaux types de données. Cette section décrit la définition de nouveaux "
+"types basiques. Ces types de données sont définis en-dessous du "
+"<acronym>SQL</acronym>. Créer un nouveau type requiert d'implanter des "
+"fonctions dans un langage de bas niveau, généralement le C."
+
+#. sect1/para
+#: xtypes.sgml:21
+msgid ""
+"The examples in this section can be found in <filename>complex.sql</filename>"
+" and <filename>complex.c</filename> in the <filename>src/tutorial</filename> "
+"directory of the source distribution. See the <filename>README</filename> "
+"file in that directory for instructions about running the examples."
+msgstr ""
+"Les exemples de cette section sont disponibles dans "
+"<filename>complex.sql</filename> et <filename>complex.c</filename> du "
+"répertoire <filename>src/tutorial</filename> de la distribution. Voir le "
+"fichier <filename>README</filename> de ce répertoire pour les instructions "
+"d'exécution des exemples."
+
+#. sect1/para/indexterm/primary
+#: xtypes.sgml:30
+msgid "input function"
+msgstr "fonction d'entrée"
+
+#. sect1/para/indexterm/primary
+#: xtypes.sgml:33
+msgid "output function"
+msgstr "fonction de sortie"
+
+#. sect1/para
+#: xtypes.sgml:35
+msgid ""
+"A user-defined type must always have input and output functions. These "
+"functions determine how the type appears in strings (for input by the user "
+"and output to the user) and how the type is organized in memory. The input "
+"function takes a null-terminated character string as its argument and returns"
+" the internal (in memory) representation of the type. The output function "
+"takes the internal representation of the type as argument and returns a null-"
+"terminated character string. If we want to do anything more with the type "
+"than merely store it, we must provide additional functions to implement "
+"whatever operations we'd like to have for the type."
+msgstr ""
+"Il est possible de faire plus que stocker un type, mais il faut pour cela "
+"implanter des fonctions supplémentaires gérant les opérations souhaitées."
+
+#. sect1/para
+#: xtypes.sgml:48
+msgid ""
+"Suppose we want to define a type <type>complex</type> that represents complex"
+" numbers. A natural way to represent a complex number in memory would be the "
+"following C structure:"
+msgstr ""
+"Soit le cas d'un type <type>complex</type> représentant les nombres "
+"complexes. Une façon naturelle de représenter un nombre complexe en mémoire "
+"passe par la structure C suivante&nbsp;:"
+
+#. sect1/para
+#: xtypes.sgml:59
+msgid ""
+"We will need to make this a pass-by-reference type, since it's too large to "
+"fit into a single <type>Datum</type> value."
+msgstr ""
+"Ce type ne pouvant tenir sur une simple valeur <type>Datum</type>, il sera "
+"passé par référence."
+
+#. sect1/para
+#: xtypes.sgml:64
+msgid ""
+"As the external string representation of the type, we choose a string of the "
+"form <literal>(x,y)</literal>."
+msgstr ""
+"La représentation externe du type se fera sous la forme de la chaîne "
+"<literal>(x,y)</literal>."
+
+#. sect1/para
+#: xtypes.sgml:69
+msgid ""
+"The input and output functions are usually not hard to write, especially the "
+"output function. But when defining the external string representation of the "
+"type, remember that you must eventually write a complete and robust parser "
+"for that representation as your input function. For instance:"
+msgstr ""
+"En général, les fonctions d'entrée et de sortie ne sont pas compliquées à "
+"écrire, particulièrement la fonction de sortie. Mais lors de la définition de"
+" la représentation externe du type par une chaîne de caractères, il faudra "
+"peut-être écrire un analyseur complet et robuste, comme fonction d'entrée, "
+"pour cette représentation. Par exemple&nbsp;:"
+
+#. sect1/para
+#: xtypes.sgml:100
+msgid "The output function can simply be:"
+msgstr "La fonction de sortie peut s'écrire simplement&nbsp;:"
+
+#. sect1/para
+#: xtypes.sgml:119
+msgid ""
+"You should be careful to make the input and output functions inverses of each"
+" other. If you do not, you will have severe problems when you need to dump "
+"your data into a file and then read it back in. This is a particularly common"
+" problem when floating-point numbers are involved."
+msgstr ""
+"Il est particulièrement important de veiller à ce que les fonctions d'entrée "
+"et de sortie soient bien inversées l'une par rapport à l'autre. Dans le cas "
+"contraire, de grosses difficultés pourraient apparaître lors de la sauvegarde"
+" de la base dans un fichier en vue d'une future relecture de ce fichier. Ceci"
+" est un problème particulièrement fréquent lorsque des nombres à virgule "
+"flottante entrent en jeu."
+
+#. sect1/para
+#: xtypes.sgml:127
+msgid ""
+"Optionally, a user-defined type can provide binary input and output routines."
+" Binary I/O is normally faster but less portable than textual I/O. As with "
+"textual I/O, it is up to you to define exactly what the external binary "
+"representation is. Most of the built-in data types try to provide a machine-"
+"independent binary representation. For <type>complex</type>, we will piggy-"
+"back on the binary I/O converters for type <type>float8</type>:"
+msgstr ""
+"De manière optionnelle, un type utilisateur peut fournir des routines "
+"d'entrée et de sortie binaires. Les entrées/sorties binaires sont normalement"
+" plus rapides mais moins portables que les entrées/sorties textuelles. Comme "
+"avec les entrées/sorties textuelles, c'est l'utilisateur qui définit "
+"précisément la représentation binaire externe. La plupart des types de "
+"données intégrés tentent de fournir une représentation binaire indépendante "
+"de la machine. Dans le cas du type <type>complex</type>, des convertisseurs "
+"d'entrées/sorties binaires pour le type <type>float8</type> sont "
+"utilisés&nbsp;:"
+
+#. sect1/para
+#: xtypes.sgml:168
+msgid ""
+"Once we have written the I/O functions and compiled them into a shared "
+"library, we can define the <type>complex</type> type in SQL. First we declare"
+" it as a shell type:"
+msgstr ""
+"Lorsque les fonctions d'entrée/sortie sont écrites et compilées en une "
+"bibliothèque partagée, le type <type>complex</type> peut être défini en SQL. "
+"Tout d'abord, il est déclaré comme un type shell&nbsp;:"
+
+#. sect1/para
+#: xtypes.sgml:176
+msgid ""
+"This serves as a placeholder that allows us to reference the type while "
+"defining its I/O functions. Now we can define the I/O functions:"
+msgstr ""
+"Ceci sert de paramètre qui permet de mettre en référence le type pendant la "
+"définition de ses fonctions E/S. Les fonctions E/S peuvent alors être "
+"définies&nbsp;:"
+
+#. sect1/para
+#: xtypes.sgml:203
+msgid "Finally, we can provide the full definition of the data type:"
+msgstr ""
+"La définition du type de données peut ensuite être fournie "
+"complètement&nbsp;:"
+
+#. sect1/para/indexterm/primary
+#: xtypes.sgml:218
+msgid "array"
+msgstr "tableau"
+
+#. sect1/para/indexterm/secondary
+#: xtypes.sgml:219
+msgid "of user-defined type"
+msgstr "types utilisateur"
+
+#. sect1/para
+#: xtypes.sgml:221
+msgid ""
+"When you define a new base type, <productname>PostgreSQL</productname> "
+"automatically provides support for arrays of that type. The array type "
+"typically has the same name as the base type with the underscore character "
+"(<literal>_</literal>) prepended."
+msgstr ""
+"Quand un nouveau type de base est défini, "
+"<productname>PostgreSQL</productname> fournit automatiquement le support pour"
+" des tableaux de ce type. Le type tableau a habituellement le nom du type de "
+"base préfixé par un caractère souligné (<literal>_</literal>)."
+
+#. sect1/para
+#: xtypes.sgml:229
+msgid ""
+"Once the data type exists, we can declare additional functions to provide "
+"useful operations on the data type. Operators can then be defined atop the "
+"functions, and if needed, operator classes can be created to support indexing"
+" of the data type. These additional layers are discussed in following "
+"sections."
+msgstr ""
+"Lorsque le type de données existe, il est possible de déclarer les fonctions "
+"supplémentaires de définition des opérations utiles pour ce type. Les "
+"opérateurs peuvent alors être définis par dessus ces fonctions et, si "
+"nécessaire, des classes d'opérateurs peuvent être créées pour le support de "
+"l'indexage du type de données. Ces couches supplémentaires sont discutées "
+"dans les sections suivantes."
+
+#. sect1/para
+#: xtypes.sgml:237
+msgid ""
+"If the internal representation of the data type is variable-length, the "
+"internal representation must follow the standard layout for variable-length "
+"data: the first four bytes must be a <type>char[4]</type> field which is "
+"never accessed directly (customarily named "
+"<structfield>vl_len_</structfield>). You must use the "
+"<function>SET_VARSIZE()</function> macro to store the total size of the datum"
+" (including the length field itself) in this field and "
+"<function>VARSIZE()</function> to retrieve it. (These macros exist because "
+"the length field may be encoded depending on platform.)"
+msgstr ""
+"Si la représentation interne du type de données est de longueur variable, la "
+"représentation interne doit poursuivre l'organisation standard pour une "
+"donnée de longueur variable&nbsp;: les quatre premiers octets doivent être un"
+" champ <type>char[4]</type> qui n'est jamais accédé directement (nommé "
+"<structfield>vl_len_</structfield>). Vous devez utiliser la macro "
+"<function>SET_VARSIZE()</function> pour enregistrer la taille totale de la "
+"donnée (ceci incluant le champ de longueur lui-même) dans ce champ et "
+"<function>VARSIZE()</function> pour la récupérer. (Ces macros existent parce "
+"que le champ de longueur pourrait être encodé suivant la plateforme.)"
+
+#. sect1/para
+#: xtypes.sgml:248
+msgid ""
+"For further details see the description of the <xref linkend=\"sql-"
+"createtype\"/> command."
+msgstr ""
+"Pour plus de détails, voir la description de la commande <xref linkend=\"sql-"
+"createtype\"/>."
+
+#. sect1/sect2/title
+#: xtypes.sgml:253
+msgid "TOAST Considerations"
+msgstr "Considérations sur les TOAST"
+
+#. sect1/sect2/indexterm/primary
+#: xtypes.sgml:255
+msgid "TOAST"
+msgstr "TOAST"
+
+#. sect1/sect2/indexterm/secondary
+#: xtypes.sgml:256
+msgid "and user-defined types"
+msgstr "types utilisateur"
+
+#. sect1/sect2/para
+#: xtypes.sgml:260
+msgid ""
+"If the values of your data type vary in size (in internal form), it's usually"
+" desirable to make the data type <acronym>TOAST</acronym>-able (see <xref "
+"linkend=\"storage-toast\"/>). You should do this even if the values are "
+"always too small to be compressed or stored externally, because "
+"<acronym>TOAST</acronym> can save space on small data too, by reducing header"
+" overhead."
+msgstr ""
+"Si les valeurs du type de données varient en taille (sous la forme interne), "
+"il est généralement préférable que le type de données soit marqué comme "
+"TOAST-able (voir <xref linkend=\"storage-toast\"/>). Vous devez le faire même"
+" si les données sont trop petites pour être compressées ou stockées en "
+"externe car <acronym>TOAST</acronym> peut aussi gagner de la place sur des "
+"petites données en réduisant la surcharge de l'en-tête."
+
+#. sect1/sect2/para
+#: xtypes.sgml:269
+msgid ""
+"To support <acronym>TOAST</acronym> storage, the C functions operating on the"
+" data type must always be careful to unpack any toasted values they are "
+"handed by using <function>PG_DETOAST_DATUM</function>. (This detail is "
+"customarily hidden by defining type-specific "
+"<function>GETARG_DATATYPE_P</function> macros.) Then, when running the "
+"<command>CREATE TYPE</command> command, specify the internal length as "
+"<literal>variable</literal> and select some appropriate storage option other "
+"than <literal>plain</literal>."
+msgstr ""
+"Pour supporter un stockage <acronym>TOAST</acronym>, les fonctions C opérant "
+"sur le type de données doivent toujours faire très attention à déballer les "
+"valeurs dans le TOAST qui leur sont données par "
+"<function>PG_DETOAST_DATUM</function>. (Ce détail est généralement caché en "
+"définissant les macros <function>GETARG_DATATYPE_P</function> spécifiques au "
+"type.) Puis, lors de l'exécution de la commande <command>CREATE "
+"TYPE</command>, indiquez la longueur interne comme "
+"<literal>variable</literal> et sélectionnez certaines options de stockage "
+"spécifiques autres que <literal>plain</literal>."
+
+#. sect1/sect2/para
+#: xtypes.sgml:279
+msgid ""
+"If data alignment is unimportant (either just for a specific function or "
+"because the data type specifies byte alignment anyway) then it's possible to "
+"avoid some of the overhead of <function>PG_DETOAST_DATUM</function>. You can "
+"use <function>PG_DETOAST_DATUM_PACKED</function> instead (customarily hidden "
+"by defining a <function>GETARG_DATATYPE_PP</function> macro) and using the "
+"macros <function>VARSIZE_ANY_EXHDR</function> and "
+"<function>VARDATA_ANY</function> to access a potentially-packed datum. Again,"
+" the data returned by these macros is not aligned even if the data type "
+"definition specifies an alignment. If the alignment is important you must go "
+"through the regular <function>PG_DETOAST_DATUM</function> interface."
+msgstr ""
+"Si l'alignement n'est pas important (soit seulement pour une fonction "
+"spécifique soit parce que le type de données spécifie un alignement par "
+"octet), alors il est possible d'éviter <function>PG_DETOAST_DATUM</function>."
+" Vous pouvez utiliser <function>PG_DETOAST_DATUM_PACKED</function> à la place"
+" (habituellement caché par une macro <function>GETARG_DATATYPE_PP</function>)"
+" et utiliser les macros <function>VARSIZE_ANY_EXHDR</function> et "
+"<function>VARDATA_ANY</function> pour accéder à un datum potentiellement "
+"packagé. Encore une fois, les données renvoyées par ces macros ne sont pas "
+"alignées même si la définition du type de données indique un alignement. Si "
+"l'alignement est important pour vous, vous devez passer par l'interface "
+"habituelle, <function>PG_DETOAST_DATUM</function>."
+
+#. sect1/sect2/note/para
+#: xtypes.sgml:293
+msgid ""
+"Older code frequently declares <structfield>vl_len_</structfield> as an "
+"<type>int32</type> field instead of <type>char[4]</type>. This is OK as long "
+"as the struct definition has other fields that have at least "
+"<type>int32</type> alignment. But it is dangerous to use such a struct "
+"definition when working with a potentially unaligned datum; the compiler may "
+"take it as license to assume the datum actually is aligned, leading to core "
+"dumps on architectures that are strict about alignment."
+msgstr ""
+"Un ancien code déclare fréquemment <structfield>vl_len_</structfield> comme "
+"un champ de type <type>int32</type> au lieu de <type>char[4]</type>. C'est "
+"correct tant que la définition de la structure a d'autres champs qui ont au "
+"moins un alignement <type>int32</type>. Mais il est dangereux d'utiliser une "
+"telle définition de structure en travaillant avec un datum potentiellement "
+"mal aligné&nbsp;; le compilateur peut le prendre comme une indication pour "
+"supposer que le datum est en fait aligné, ceci amenant des « core dump » sur "
+"des architectures qui sont strictes sur l'alignement."
+
+#. sect1/sect2/para
+#: xtypes.sgml:304
+msgid ""
+"Another feature that's enabled by <acronym>TOAST</acronym> support is the "
+"possibility of having an <firstterm>expanded</firstterm> in-memory data "
+"representation that is more convenient to work with than the format that is "
+"stored on disk. The regular or <quote>flat</quote> varlena storage format is "
+"ultimately just a blob of bytes; it cannot for example contain pointers, "
+"since it may get copied to other locations in memory. For complex data types,"
+" the flat format may be quite expensive to work with, so "
+"<productname>PostgreSQL</productname> provides a way to <quote>expand</quote>"
+" the flat format into a representation that is more suited to computation, "
+"and then pass that format in-memory between functions of the data type."
+msgstr ""
+"Une autre fonctionnalité, activée par le support des <acronym>TOAST</acronym>"
+" est la possibilité d'avoir une représentation des données "
+"<firstterm>étendue</firstterm> en mémoire qui est plus agréable à utiliser "
+"que le format enregistré sur disque. Le format de stockage varlena standard "
+"ou plat (<quote>flat</quote>) est en fait juste un ensemble d'octets&nbsp;; "
+"par exemple, il ne peut pas contenir de pointeurs car il pourrait être copié "
+"à d'autres emplacements en mémoire. Pour les types de données complexes, le "
+"format plat pourrait être assez coûteux à utiliser, donc "
+"<productname>PostgreSQL</productname> fournit une façon "
+"d'<quote>étendre</quote> le format plat en une représentation qui est plus "
+"confortable à utiliser, puis passe ce format en mémoire entre les fonctions "
+"du type de données."
+
+#. sect1/sect2/para
+#: xtypes.sgml:317
+msgid ""
+"To use expanded storage, a data type must define an expanded format that "
+"follows the rules given in "
+"<filename>src/include/utils/expandeddatum.h</filename>, and provide functions"
+" to <quote>expand</quote> a flat varlena value into expanded format and "
+"<quote>flatten</quote> the expanded format back to the regular varlena "
+"representation. Then ensure that all C functions for the data type can accept"
+" either representation, possibly by converting one into the other immediately"
+" upon receipt. This does not require fixing all existing functions for the "
+"data type at once, because the standard <function>PG_DETOAST_DATUM</function>"
+" macro is defined to convert expanded inputs into regular flat format. "
+"Therefore, existing functions that work with the flat varlena format will "
+"continue to work, though slightly inefficiently, with expanded inputs; they "
+"need not be converted until and unless better performance is important."
+msgstr ""
+"Pour utiliser le stockage étendu, un type de données doit fournir un format "
+"étendu qui suit les règles données dans "
+"<filename>src/include/utils/expandeddatum.h</filename>, et fournir des "
+"fonctions pour <quote>étendre</quote> une valeur varlena plate en un format "
+"étendu et <quote>aplatir</quote> un format étendu en une représentation "
+"varlena standard. Puis s'assurer que toutes les fonctions C pour le type de "
+"données puissent accepter chaque représentation, si possible en convertissant"
+" l'une en l'autre immédiatement à réception. Ceci ne nécessite pas de "
+"corriger les fonctions existantes pour le type de données car la macro "
+"standard <function>PG_DETOAST_DATUM</function> est définie pour convertir les"
+" entrées étendues dans le format plat standard. De ce fait, les fonctions "
+"existantes qui fonctionnent avec le format varlena plat continueront de "
+"fonctionner, bien que moins efficacement, avec des entrées étendues&nbsp;; "
+"elles n'ont pas besoin d'être converties jusqu'à ou à moins que d'avoir de "
+"meilleures performances soit important."
+
+#. sect1/sect2/para
+#: xtypes.sgml:333
+msgid ""
+"C functions that know how to work with an expanded representation typically "
+"fall into two categories: those that can only handle expanded format, and "
+"those that can handle either expanded or flat varlena inputs. The former are "
+"easier to write but may be less efficient overall, because converting a flat "
+"input to expanded form for use by a single function may cost more than is "
+"saved by operating on the expanded format. When only expanded format need be "
+"handled, conversion of flat inputs to expanded form can be hidden inside an "
+"argument-fetching macro, so that the function appears no more complex than "
+"one working with traditional varlena input. To handle both types of input, "
+"write an argument-fetching function that will detoast external, short-header,"
+" and compressed varlena inputs, but not expanded inputs. Such a function can "
+"be defined as returning a pointer to a union of the flat varlena format and "
+"the expanded format. Callers can use the "
+"<function>VARATT_IS_EXPANDED_HEADER()</function> macro to determine which "
+"format they received."
+msgstr ""
+"Les fonctions C qui savent comment fonctionner avec une représentation "
+"étendue tombent typiquement dans deux catégories&nbsp;: celles qui savent "
+"seulement gérer le format étendu et celles qui peuvent gérer les deux "
+"formats. Les premières sont plus simples à écrire mais peuvent être moins "
+"performantes car la conversion d'une entrée à plat vers sa forme étendue par "
+"une seule fonction pourrait coûter plus que ce qui est gagné par le format "
+"étendu. Lorsque seul le format étendu est géré, la conversion des entrées à "
+"plat vers le format étendu peut être cachée à l'intérieur d'une macro de "
+"récupération des arguments, pour que la fonction n'apparaisse pas plus "
+"complexe qu'une fonction travaillant avec le format varlena standard. Pour "
+"gérer les deux types d'entrée, écrire une fonction de récupération des "
+"arguments qui peut enelver du toast les entrées varlena externes, à court en-"
+"tête et compressées, mais qui n'étend pas les entrées. Une telle fonction "
+"peut être définie comme renvoyant un pointeur vers une union du fichier "
+"varlena à plat et du format étendu. Ils peuvent utiliser la macro "
+"<function>VARATT_IS_EXPANDED_HEADER()</function> pour déterminer le format "
+"reçu."
+
+#. sect1/sect2/para
+#: xtypes.sgml:352
+msgid ""
+"The <acronym>TOAST</acronym> infrastructure not only allows regular varlena "
+"values to be distinguished from expanded values, but also distinguishes "
+"<quote>read-write</quote> and <quote>read-only</quote> pointers to expanded "
+"values. C functions that only need to examine an expanded value, or will only"
+" change it in safe and non-semantically-visible ways, need not care which "
+"type of pointer they receive. C functions that produce a modified version of "
+"an input value are allowed to modify an expanded input value in-place if they"
+" receive a read-write pointer, but must not modify the input if they receive "
+"a read-only pointer; in that case they have to copy the value first, "
+"producing a new value to modify. A C function that has constructed a new "
+"expanded value should always return a read-write pointer to it. Also, a C "
+"function that is modifying a read-write expanded value in-place should take "
+"care to leave the value in a sane state if it fails partway through."
+msgstr ""
+"L'infrastructure <acronym>TOAST</acronym> permet non seulement de distinguer "
+"les valeurs varlena standard des valeurs étendues, mais aussi de distinguer "
+"les pointeurs <quote>read-write</quote> et <quote>read-only</quote> vers les "
+"valeurs étendues. Les fonctions C qui ont seulement besoin d'examiner une "
+"valeur étendue ou qui vont seulement la changer d'une façon sûre et non "
+"visible sémantiquement, doivent ne pas faire attention au type de pointeur "
+"qu'elles ont reçus. Les fonctions C qui produisent une version modifiée d'une"
+" valeur en entrée sont autorisées à modifier une valeur étendue en entrée "
+"directement si elles reçoivent un pointeur read-only&nbsp;; dans ce cas, "
+"elles doivent tout d'abord copier la valeur pour produire la nouvelle valeur "
+"à modifier. Une fonction C qui a construit une nouvelle valeur étendue "
+"devrait toujours renvoyer un pointeur read-write vers ce dernier. De plus, "
+"une fonction C qui modifie une valeur étendue en read-write devrait faire "
+"attention à laisser la valeur dans un état propre s'il échoue en chemin."
+
+#. sect1/sect2/para
+#: xtypes.sgml:369
+msgid ""
+"For examples of working with expanded values, see the standard array "
+"infrastructure, particularly "
+"<filename>src/backend/utils/adt/array_expanded.c</filename>."
+msgstr ""
+"Pour des exemples de code sur des valeurs étendues, voir l'infrastructure sur"
+" les tableaux standards, tout particulièrement "
+"<filename>src/backend/utils/adt/array_expanded.c</filename>."

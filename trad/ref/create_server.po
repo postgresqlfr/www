@@ -1,0 +1,239 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 1 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. refentry/refsect1/para
+#: ref/create_server.sgml:46
+msgid ""
+"If the foreign data wrapper <replaceable>fdw_name</replaceable> is specified "
+"with a <literal>CONNECTION</literal> clause, then <xref linkend=\"sql-"
+"createsubscription\"/> may use this foreign server for connection "
+"information."
+msgstr ""
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 31 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/create_server.sgml:8 ref/create_server.sgml:12
+msgid "CREATE SERVER"
+msgstr "CREATE SERVER"
+
+#. refentry/refmeta
+#: ref/create_server.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/create_server.sgml:18
+msgid "<refname>CREATE SERVER</refname>"
+msgstr "<refname>CREATE SERVER</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/create_server.sgml:19
+msgid "define a new foreign server"
+msgstr "Définir un nouveau serveur distant"
+
+#. refentry/refsect1/title
+#: ref/create_server.sgml:31
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/create_server.sgml:34
+msgid ""
+"<command>CREATE SERVER</command> defines a new foreign server. The user who "
+"defines the server becomes its owner."
+msgstr ""
+"<command>CREATE SERVER</command> définit un nouveau serveur de données "
+"distantes. L'utilisateur qui définit le serveur devient son propriétaire."
+
+#. refentry/refsect1/para
+#: ref/create_server.sgml:39
+msgid ""
+"A foreign server typically encapsulates connection information that a "
+"foreign-data wrapper uses to access an external data resource. Additional "
+"user-specific connection information may be specified by means of user "
+"mappings."
+msgstr ""
+"Un serveur distant englobe typiquement des informations de connexion qu'un "
+"wrapper de données distantes utilise pour accéder à une ressource externe de "
+"données. Des informations de connexions supplémentaires spécifiques à "
+"l'utilisateur pourraient être fournies par l'intermédiaire des "
+"correspondances d'utilisateur."
+
+#. refentry/refsect1/para
+#: ref/create_server.sgml:53
+msgid "The server name must be unique within the database."
+msgstr "Le nom du serveur doit être unique dans la base de données."
+
+#. refentry/refsect1/para
+#: ref/create_server.sgml:57
+msgid ""
+"Creating a server requires <literal>USAGE</literal> privilege on the foreign-"
+"data wrapper being used."
+msgstr ""
+"La création d'un serveur nécessite d'avoir le droit <literal>USAGE</literal> "
+"sur le wrapper de données distant qui est utilisé."
+
+#. refentry/refsect1/title
+#: ref/create_server.sgml:63
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_server.sgml:67
+msgid "<literal>IF NOT EXISTS</literal>"
+msgstr "<literal>IF NOT EXISTS</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_server.sgml:70
+msgid ""
+"Do not throw an error if a server with the same name already exists. A notice"
+" is issued in this case. Note that there is no guarantee that the existing "
+"server is anything like the one that would have been created."
+msgstr ""
+"Ne renvoie pas d'erreur si un serveur du même nom existe déjà. Une note est "
+"affichée dans ce cas. Veuillez noter qu'il n'y a aucune garantie que le "
+"serveur existant ait quoi que ce soit à voir avec celui qui aurait été créé."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_server.sgml:79
+msgid "<replaceable class=\"parameter\">server_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_serveur</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_server.sgml:82
+msgid "The name of the foreign server to be created."
+msgstr "Nom du serveur de données distant qui sera créé."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_server.sgml:88
+msgid "<replaceable class=\"parameter\">server_type</replaceable>"
+msgstr "<replaceable class=\"parameter\">type_serveur</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_server.sgml:91
+msgid "Optional server type, potentially useful to foreign-data wrappers."
+msgstr ""
+"Type de serveur (optionnel), potentiellement utile pour les wrappers de "
+"données distantes."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_server.sgml:97
+msgid "<replaceable class=\"parameter\">server_version</replaceable>"
+msgstr "<replaceable class=\"parameter\">version_serveur</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_server.sgml:100
+msgid "Optional server version, potentially useful to foreign-data wrappers."
+msgstr ""
+"Version du serveur (optionnel), potentiellement utile pour les wrappers de "
+"données distantes."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_server.sgml:106
+msgid "<replaceable class=\"parameter\">fdw_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_fdw</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_server.sgml:109
+msgid "The name of the foreign-data wrapper that manages the server."
+msgstr "Nom du wrapper de données distantes qui gère le serveur."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_server.sgml:115
+msgid ""
+"<literal>OPTIONS ( <replaceable class=\"parameter\">option</replaceable> "
+"'<replaceable class=\"parameter\">value</replaceable>' [, ... ] )</literal>"
+msgstr ""
+"<literal>OPTIONS ( <replaceable class=\"parameter\">option</replaceable> "
+"'<replaceable class=\"parameter\">valeur</replaceable>' [, ... ] )</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_server.sgml:118
+msgid ""
+"This clause specifies the options for the server. The options typically "
+"define the connection details of the server, but the actual names and values "
+"are dependent on the server's foreign-data wrapper."
+msgstr ""
+"Cette clause spécifie les options pour le serveur. Typiquement, les options "
+"définissent les détails de connexion au serveur, mais les noms et valeurs "
+"réelles dépendent du wrapper de données distantes du serveur."
+
+#. refentry/refsect1/title
+#: ref/create_server.sgml:129
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/create_server.sgml:132
+msgid ""
+"When using the <xref linkend=\"dblink\"/> module, a foreign server's name can"
+" be used as an argument of the <xref linkend=\"contrib-dblink-connect\"/> "
+"function to indicate the connection parameters. It is necessary to have the "
+"<literal>USAGE</literal> privilege on the foreign server to be able to use it"
+" in this way."
+msgstr ""
+"Lors de l'utilisation du module <xref linkend=\"dblink\"/>, le nom du serveur"
+" distant peut être utilisé comme argument de la fonction <xref "
+"linkend=\"contrib-dblink-connect\"/> pour indiquer les paramètres de "
+"connexion. Il est nécessaire de disposer du droit <literal>USAGE</literal> "
+"sur le serveur distant pour être capable de l'utiliser de cette façon."
+
+#. refentry/refsect1/para
+#: ref/create_server.sgml:141
+msgid ""
+"If the foreign server supports sort pushdown, it is necessary for it to have "
+"the same sort ordering as the local server."
+msgstr ""
+"Si le serveur distant accepte d'envoyer le tri, il est essentiel que l'ordre "
+"de tri soit identique au serveur local."
+
+#. refentry/refsect1/title
+#: ref/create_server.sgml:147
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/create_server.sgml:150
+msgid ""
+"Create a server <literal>myserver</literal> that uses the foreign-data "
+"wrapper <literal>postgres_fdw</literal>:"
+msgstr ""
+"Créer un serveur <literal>monserveur</literal> qui utilise le wrapper de "
+"données distantes <literal>postgres_fdw</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_server.sgml:155
+msgid "See <xref linkend=\"postgres-fdw\"/> for more details."
+msgstr "Voir <xref linkend=\"postgres-fdw\"/> pour plus de détails."
+
+#. refentry/refsect1/title
+#: ref/create_server.sgml:160
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/create_server.sgml:163
+msgid "<command>CREATE SERVER</command> conforms to ISO/IEC 9075-9 (SQL/MED)."
+msgstr ""
+"<command>CREATE SERVER</command> est conforme à ISO/IEC 9075-9 (SQL/MED)."
+
+#. refentry/refsect1/title
+#: ref/create_server.sgml:168
+msgid "See Also"
+msgstr "Voir aussi"

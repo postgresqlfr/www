@@ -1,0 +1,110 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 8 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: btree-gin.sgml:4
+msgid "btree_gin &mdash; GIN operator classes with B-tree behavior"
+msgstr ""
+"btree_gin &mdash; classes d'opérateurs GIN avec un comportement de type "
+"B-tree"
+
+#. sect1/indexterm/primary
+#: btree-gin.sgml:7
+msgid "btree_gin"
+msgstr "btree_gin"
+
+#. sect1/para
+#: btree-gin.sgml:11
+msgid ""
+"<filename>btree_gin</filename> provides GIN operator classes that implement "
+"B-tree equivalent behavior for the data types <type>int2</type>, "
+"<type>int4</type>, <type>int8</type>, <type>float4</type>, "
+"<type>float8</type>, <type>timestamp with time zone</type>, <type>timestamp "
+"without time zone</type>, <type>time with time zone</type>, <type>time "
+"without time zone</type>, <type>date</type>, <type>interval</type>, "
+"<type>oid</type>, <type>money</type>, <type>\"char\"</type>, "
+"<type>varchar</type>, <type>text</type>, <type>bytea</type>, "
+"<type>bit</type>, <type>varbit</type>, <type>macaddr</type>, "
+"<type>macaddr8</type>, <type>inet</type>, <type>cidr</type>, "
+"<type>uuid</type>, <type>name</type>, <type>bool</type>, <type>bpchar</type>,"
+" and all <type>enum</type> types."
+msgstr ""
+"<filename>btree_gin</filename> fournit des classes d'opérateurs GIN qui "
+"codent un comportement équivalent à un B-tree pour les types "
+"<type>int2</type>, <type>int4</type>, <type>int8</type>, <type>float4</type>,"
+" <type>float8</type>, <type>timestamp with time zone</type>, <type>timestamp "
+"without time zone</type>, <type>time with time zone</type>, <type>time "
+"without time zone</type>, <type>date</type>, <type>interval</type>, "
+"<type>oid</type>, <type>money</type>, <type>\"char\"</type>, "
+"<type>varchar</type>, <type>text</type>, <type>bytea</type>, "
+"<type>bit</type>, <type>varbit</type>, <type>macaddr</type>, "
+"<type>macaddr8</type>, <type>inet</type>, <type>cidr</type>, "
+"<type>uuid</type>, <type>name</type>, <type>bool</type>, <type>bpchar</type> "
+"et tous les types <type>enum</type>."
+
+#. sect1/para
+#: btree-gin.sgml:25
+msgid ""
+"In general, these operator classes will not outperform the equivalent "
+"standard B-tree index methods, and they lack one major feature of the "
+"standard B-tree code: the ability to enforce uniqueness. However, they are "
+"useful for GIN testing and as a base for developing other GIN operator "
+"classes. Also, for queries that test both a GIN-indexable column and a "
+"B-tree-indexable column, it might be more efficient to create a multicolumn "
+"GIN index that uses one of these operator classes than to create two separate"
+" indexes that would have to be combined via bitmap ANDing."
+msgstr ""
+"En général, ces classes d'opérateurs ne sont pas plus rapides que les "
+"méthodes standard d'indexation B-tree équivalentes, et il leur manque une "
+"fonctionnalité majeure du code B-tree standard&nbsp;: la capacité à forcer "
+"l'unicité. Toutefois, elles sont utiles pour tester GIN et comme base pour "
+"développer d'autres classes d'opérateurs GIN. Par ailleurs, pour des requêtes"
+" qui testent à la fois une colonne indexable via GIN et une colonne indexable"
+" par B-tree, il peut être plus efficace de créer un index GIN multi-colonnes "
+"qui utilise l'une de ces classes d'opérateurs que de créer deux index séparés"
+" qui devront être combinés par une opération de bitmap ET."
+
+#. sect1/para
+#: btree-gin.sgml:36
+msgid ""
+"This module is considered <quote>trusted</quote>, that is, it can be "
+"installed by non-superusers who have <literal>CREATE</literal> privilege on "
+"the current database."
+msgstr ""
+"Ce module est considéré comme <quote>trusted</quote>, ce qui signifie qu'il "
+"peut être installé par des utilisateurs simples (sans attribut "
+"<literal>SUPERUSER</literal>) et qui ont l'attribut <literal>CREATE</literal>"
+" sur la base de données courante."
+
+#. sect1/sect2/title
+#: btree-gin.sgml:42
+msgid "Example Usage"
+msgstr "Exemple d'utilisation"
+
+#. sect1/sect2/title
+#: btree-gin.sgml:55
+msgid "Authors"
+msgstr "Auteurs"
+
+#. sect1/sect2/para
+#: btree-gin.sgml:58
+msgid ""
+"Teodor Sigaev (<email>teodor@stack.net</email>) and Oleg Bartunov "
+"(<email>oleg@sai.msu.su</email>). See <ulink "
+"url=\"http://www.sai.msu.su/~megera/oddmuse/index.cgi/Gin\"></ulink> for "
+"additional information."
+msgstr ""
+"Teodor Sigaev (<email>teodor@stack.net</email>) et Oleg Bartunov "
+"(<email>oleg@sai.msu.su</email>). Voir <ulink "
+"url=\"http://www.sai.msu.su/~megera/oddmuse/index.cgi/Gin\"></ulink> pour "
+"plus d'informations."

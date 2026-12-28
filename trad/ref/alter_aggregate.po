@@ -1,0 +1,270 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 1 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. refentry/refsect1/para
+#: ref/alter_aggregate.sgml:154
+msgid ""
+"<command>ALTER AGGREGATE</command> deals only with generic properties of an "
+"aggregate, such as its name. To change the aggregate-specific properties of "
+"an aggregate such as its support functions, replace its definition entirely "
+"with <command>CREATE OR REPLACE AGGREGATE</command>."
+msgstr ""
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 32 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/alter_aggregate.sgml:8 ref/alter_aggregate.sgml:12
+msgid "ALTER AGGREGATE"
+msgstr "ALTER AGGREGATE"
+
+#. refentry/refmeta
+#: ref/alter_aggregate.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/alter_aggregate.sgml:18
+msgid "<refname>ALTER AGGREGATE</refname>"
+msgstr "<refname>ALTER AGGREGATE</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/alter_aggregate.sgml:19
+msgid "change the definition of an aggregate function"
+msgstr "Modifier la définition d'une fonction d'agrégat"
+
+#. refentry/refsect1/title
+#: ref/alter_aggregate.sgml:38
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/alter_aggregate.sgml:41
+msgid ""
+"<command>ALTER AGGREGATE</command> changes the definition of an aggregate "
+"function."
+msgstr ""
+"<command>ALTER AGGREGATE</command> change la définition d'une fonction "
+"d'agrégat."
+
+#. refentry/refsect1/para
+#: ref/alter_aggregate.sgml:46
+msgid ""
+"You must own the aggregate function to use <command>ALTER "
+"AGGREGATE</command>. To change the schema of an aggregate function, you must "
+"also have <literal>CREATE</literal> privilege on the new schema. To alter the"
+" owner, you must be able to <literal>SET ROLE</literal> to the new owning "
+"role, and that role must have <literal>CREATE</literal> privilege on the "
+"aggregate function's schema. (These restrictions enforce that altering the "
+"owner doesn't do anything you couldn't do by dropping and recreating the "
+"aggregate function. However, a superuser can alter ownership of any aggregate"
+" function anyway.)"
+msgstr ""
+"Seul le propriétaire de la fonction d'agrégat peut utiliser <command>ALTER "
+"AGGREGATE</command>. Pour modifier le schéma d'une fonction d'agrégat, il est"
+" nécessaire de posséder le droit <literal>CREATE</literal> sur le nouveau "
+"schéma. Pour modifier le propriétaire, vous devez être capable d'utiliser "
+"<literal>SET ROLE</literal> vers le nouveau rôle propriétaire, et le rôle "
+"doit avoir le droit <literal>CREATE</literal> sur le schéma de la fonction "
+"d'agrégat. Ces restrictions assurent que la modification du propriétaire ne "
+"permet pas d'aller au-delà de ce que permet la suppression et la recréation "
+"d'une fonction d'agrégat. Toutefois, un superutilisateur peut modifier le "
+"propriétaire de n'importe quelle fonction d'agrégat."
+
+#. refentry/refsect1/title
+#: ref/alter_aggregate.sgml:60
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_aggregate.sgml:64
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_aggregate.sgml:67
+msgid ""
+"The name (optionally schema-qualified) of an existing aggregate function."
+msgstr ""
+"Le nom (éventuellement qualifié du nom du schéma) de la fonction d'agrégat."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_aggregate.sgml:73
+msgid "<replaceable class=\"parameter\">argmode</replaceable>"
+msgstr "<replaceable class=\"parameter\">mode_arg</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_aggregate.sgml:77
+msgid ""
+"The mode of an argument: <literal>IN</literal> or "
+"<literal>VARIADIC</literal>. If omitted, the default is "
+"<literal>IN</literal>."
+msgstr ""
+"Le mode d'un argument&nbsp;: <literal>IN</literal> ou "
+"<literal>VARIADIC</literal>. La valeur par défaut est <literal>IN</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_aggregate.sgml:84
+msgid "<replaceable class=\"parameter\">argname</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_arg</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_aggregate.sgml:88
+msgid ""
+"The name of an argument. Note that <command>ALTER AGGREGATE</command> does "
+"not actually pay any attention to argument names, since only the argument "
+"data types are needed to determine the aggregate function's identity."
+msgstr ""
+"Le nom d'un argument. Notez que <command>ALTER AGGREGATE</command> ne fait "
+"pas réellement attention aux noms des arguments car seuls les types de "
+"données des arguments sont nécessaires pour déterminer l'identité de la "
+"fonction d'agrégat."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_aggregate.sgml:97
+msgid "<replaceable class=\"parameter\">argtype</replaceable>"
+msgstr "<replaceable class=\"parameter\">type_arg</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_aggregate.sgml:100
+msgid ""
+"An input data type on which the aggregate function operates. To reference a "
+"zero-argument aggregate function, write <literal>*</literal> in place of the "
+"list of argument specifications. To reference an ordered-set aggregate "
+"function, write <literal>ORDER BY</literal> between the direct and aggregated"
+" argument specifications."
+msgstr ""
+"Un type de données en entrée sur lequel la fonction d'agrégat opère. Pour "
+"référencer une fonction d'agrégat sans argument, écrivez <literal>*</literal>"
+" à la place de la liste des arguments. Pour référencer une fonction d'agrégat"
+" avec ensemble trié, ajoutez <literal>ORDER BY</literal> entre les "
+"spécifications des arguments direct et agrégé."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_aggregate.sgml:111
+msgid "<replaceable class=\"parameter\">new_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_nom</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_aggregate.sgml:114
+msgid "The new name of the aggregate function."
+msgstr "Le nouveau nom de la fonction d'agrégat."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_aggregate.sgml:120
+msgid "<replaceable class=\"parameter\">new_owner</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_propriétaire</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_aggregate.sgml:123
+msgid "The new owner of the aggregate function."
+msgstr "Le nouveau propriétaire de la fonction d'agrégat."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_aggregate.sgml:129
+msgid "<replaceable class=\"parameter\">new_schema</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_schema</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_aggregate.sgml:132
+msgid "The new schema for the aggregate function."
+msgstr "Le nouveau schéma de la fonction d'agrégat."
+
+#. refentry/refsect1/title
+#: ref/alter_aggregate.sgml:140
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/alter_aggregate.sgml:143
+msgid ""
+"The recommended syntax for referencing an ordered-set aggregate is to write "
+"<literal>ORDER BY</literal> between the direct and aggregated argument "
+"specifications, in the same style as in <link linkend=\"sql-"
+"createaggregate\"><command>CREATE AGGREGATE</command></link>. However, it "
+"will also work to omit <literal>ORDER BY</literal> and just run the direct "
+"and aggregated argument specifications into a single list. In this "
+"abbreviated form, if <literal>VARIADIC \"any\"</literal> was used in both the"
+" direct and aggregated argument lists, write <literal>VARIADIC "
+"\"any\"</literal> only once."
+msgstr ""
+"La syntaxe recommandée pour référencer un agrégat dont l'ensemble est trié "
+"revient à écrire <literal>ORDER BY</literal> entre les spécifications de "
+"l'argument direct et de l'argument agrégé, dans le même style que <link "
+"linkend=\"sql-createaggregate\"><command>CREATE AGGREGATE</command></link>. "
+"Néanmoins, cela fonctionnera aussi d'omettre <literal>ORDER BY</literal> en "
+"plaçant uniquement les spécifications de l'argument direct et de l'argument "
+"agrégé. Dans cette forme abréviée, si <literal>VARIADIC \"any\"</literal> a "
+"été utilisé à la fois dans l'argument direct et l'argument agrégé, écrire "
+"<literal>VARIADIC \"any\"</literal> seulement une fois."
+
+#. refentry/refsect1/title
+#: ref/alter_aggregate.sgml:162
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/alter_aggregate.sgml:165
+msgid ""
+"To rename the aggregate function <literal>myavg</literal> for type "
+"<type>integer</type> to <literal>my_average</literal>:"
+msgstr ""
+"Renommer la fonction d'agrégat <literal>mamoyenne</literal> de type "
+"<type>integer</type> en <literal>ma_moyenne</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_aggregate.sgml:173
+msgid ""
+"To change the owner of the aggregate function <literal>myavg</literal> for "
+"type <type>integer</type> to <literal>joe</literal>:"
+msgstr ""
+"Changer le propriétaire de la fonction d'agrégat <literal>mamoyenne</literal>"
+" de type <type>integer</type> en <literal>joe</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_aggregate.sgml:181
+msgid ""
+"To move the ordered-set aggregate <literal>mypercentile</literal> with direct"
+" argument of type <type>float8</type> and aggregated argument of type "
+"<type>integer</type> into schema <literal>myschema</literal>:"
+msgstr ""
+"Pour déplacer l'agrégat <literal>mon_pourcentage</literal> dont l'argument "
+"direct est de type <type>float8</type> et l'argument agrégé de type "
+"<type>integer</type> dans le schéma <literal>mon_schema</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_aggregate.sgml:187
+msgid "This will work too:"
+msgstr "Ceci fonctionne aussi&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/alter_aggregate.sgml:194
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/alter_aggregate.sgml:197
+msgid ""
+"There is no <command>ALTER AGGREGATE</command> statement in the SQL standard."
+msgstr ""
+"Il n'y a pas de commande <command>ALTER AGGREGATE</command> dans le standard "
+"SQL."
+
+#. refentry/refsect1/title
+#: ref/alter_aggregate.sgml:203
+msgid "See Also"
+msgstr "Voir aussi"

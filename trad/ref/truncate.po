@@ -1,0 +1,345 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 1 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. refentry/refsect1/para
+#: ref/truncate.sgml:185
+msgid ""
+"Truncate the tables <structname>bigtable</structname> and "
+"<structname>fattable</structname>:"
+msgstr ""
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 32 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/truncate.sgml:8 ref/truncate.sgml:12
+msgid "TRUNCATE"
+msgstr "TRUNCATE"
+
+#. refentry/refmeta
+#: ref/truncate.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/truncate.sgml:18
+msgid "<refname>TRUNCATE</refname>"
+msgstr "<refname>TRUNCATE</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/truncate.sgml:19
+msgid "empty a table or set of tables"
+msgstr "vide une table ou un ensemble de tables"
+
+#. refentry/refsect1/title
+#: ref/truncate.sgml:30
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/truncate.sgml:33
+msgid ""
+"<command>TRUNCATE</command> quickly removes all rows from a set of tables. It"
+" has the same effect as an unqualified <command>DELETE</command> on each "
+"table, but since it does not actually scan the tables it is faster. "
+"Furthermore, it reclaims disk space immediately, rather than requiring a "
+"subsequent <command>VACUUM</command> operation. This is most useful on large "
+"tables."
+msgstr ""
+"La commande <command>TRUNCATE</command> supprime rapidement toutes les lignes"
+" d'un ensemble de tables. Elle a le même effet qu'un "
+"<command>DELETE</command> non qualifié sur chaque table, mais comme elle ne "
+"parcourt par la table, elle est plus rapide. De plus, elle récupère "
+"immédiatement l'espace disque, évitant ainsi une opération "
+"<command>VACUUM</command>. Cette commande est particulièrement utile pour les"
+" tables volumineuses."
+
+#. refentry/refsect1/title
+#: ref/truncate.sgml:43
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/truncate.sgml:47
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/truncate.sgml:50
+msgid ""
+"The name (optionally schema-qualified) of a table to truncate. If "
+"<literal>ONLY</literal> is specified before the table name, only that table "
+"is truncated. If <literal>ONLY</literal> is not specified, the table and all "
+"its descendant tables (if any) are truncated. Optionally, "
+"<literal>*</literal> can be specified after the table name to explicitly "
+"indicate that descendant tables are included."
+msgstr ""
+"Le nom d'une table à vider (pouvant être qualifié par le schéma). Si la "
+"clause <literal>ONLY</literal> est précisée avant le nom de la table, seule "
+"cette table est tronquée. Dans le cas contraire, la table et toutes ses "
+"tables filles (si elle en a) sont tronquées. En option, <literal>*</literal> "
+"peut être ajouté après le nom de la table pour indiquer explicitement que les"
+" tables filles sont inclues."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/truncate.sgml:61
+msgid "<literal>RESTART IDENTITY</literal>"
+msgstr "<literal>RESTART IDENTITY</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/truncate.sgml:64
+msgid ""
+"Automatically restart sequences owned by columns of the truncated table(s)."
+msgstr "Redémarre les séquences intégrées aux colonnes des tables tronquées."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/truncate.sgml:71
+msgid "<literal>CONTINUE IDENTITY</literal>"
+msgstr "<literal>CONTINUE IDENTITY</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/truncate.sgml:74
+msgid "Do not change the values of sequences. This is the default."
+msgstr "Ne change pas la valeur des séquences. C'est la valeur par défaut."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/truncate.sgml:80
+msgid "<literal>CASCADE</literal>"
+msgstr "<literal>CASCADE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/truncate.sgml:83
+msgid ""
+"Automatically truncate all tables that have foreign-key references to any of "
+"the named tables, or to any tables added to the group due to "
+"<literal>CASCADE</literal>."
+msgstr ""
+"Vide toutes les tables qui ont des références de clés étrangères sur une des "
+"tables nommées et sur toute table ajoutée au groupe à cause du "
+"<literal>CASCADE</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/truncate.sgml:91
+msgid "<literal>RESTRICT</literal>"
+msgstr "<literal>RESTRICT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/truncate.sgml:94
+msgid ""
+"Refuse to truncate if any of the tables have foreign-key references from "
+"tables that are not listed in the command. This is the default."
+msgstr ""
+"Refuse le vidage si une des tables a des références de clés étrangères sur "
+"une table qui ne sont pas listées dans la commande. Cette option est active "
+"par défaut."
+
+#. refentry/refsect1/title
+#: ref/truncate.sgml:103
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/truncate.sgml:106
+msgid ""
+"You must have the <literal>TRUNCATE</literal> privilege on a table to "
+"truncate it."
+msgstr ""
+"Vous devez avoir le droit <literal>TRUNCATE</literal> sur la table que vous "
+"voulez tronquer."
+
+#. refentry/refsect1/para
+#: ref/truncate.sgml:111
+msgid ""
+"<command>TRUNCATE</command> acquires an <literal>ACCESS EXCLUSIVE</literal> "
+"lock on each table it operates on, which blocks all other concurrent "
+"operations on the table. When <literal>RESTART IDENTITY</literal> is "
+"specified, any sequences that are to be restarted are likewise locked "
+"exclusively. If concurrent access to a table is required, then the "
+"<command>DELETE</command> command should be used instead."
+msgstr ""
+"<command>TRUNCATE</command> nécessite un verrou d'accès exclusif "
+"(<literal>ACCESS EXCLUSIVE</literal>) sur chaque table qu'il traite, ce qui "
+"bloque toutes les autres opérations en parallèle sur cette table. Quand "
+"<literal>RESTART IDENTITY</literal> est spécifié, toutes les séquences qui "
+"doivent être réinitialisées ont un verrou exclusif. Si un accès concurrent "
+"est nécessaire, alors la commande <command>DELETE</command> doit être "
+"utilisée."
+
+#. refentry/refsect1/para
+#: ref/truncate.sgml:120
+msgid ""
+"<command>TRUNCATE</command> cannot be used on a table that has foreign-key "
+"references from other tables, unless all such tables are also truncated in "
+"the same command. Checking validity in such cases would require table scans, "
+"and the whole point is not to do one. The <literal>CASCADE</literal> option "
+"can be used to automatically include all dependent tables &mdash; but be very"
+" careful when using this option, or else you might lose data you did not "
+"intend to! Note in particular that when the table to be truncated is a "
+"partition, siblings partitions are left untouched, but cascading occurs to "
+"all referencing tables and all their partitions with no distinction."
+msgstr ""
+"<command>TRUNCATE</command> ne peut pas être utilisé sur une table référencée"
+" par d'autres tables au travers de clés étrangères, sauf si ces tables sont "
+"aussi comprises dans la commande. Dans le cas contraire, la vérification "
+"nécessiterait des parcours complets de tables, ce qui n'est pas le but de la "
+"commande <command>TRUNCATE</command>. L'option <literal>CASCADE</literal> est"
+" utilisable pour inclure automatiquement toutes les tables dépendantes "
+"&mdash; faites attention lorsque vous utilisez cette option parce que vous "
+"pourriez perdre des données que vous auriez souhaitez conserver&nbsp;! Notez "
+"en particulier que, quand la table à tronquer est une partition, les "
+"partitions filles ne sont pas touchées mais la cascade survient pour toutes "
+"les tables référencées et toutes leurs partitions sans distinction."
+
+#. refentry/refsect1/para
+#: ref/truncate.sgml:133
+msgid ""
+"<command>TRUNCATE</command> will not fire any <literal>ON DELETE</literal> "
+"triggers that might exist for the tables. But it will fire <literal>ON "
+"TRUNCATE</literal> triggers. If <literal>ON TRUNCATE</literal> triggers are "
+"defined for any of the tables, then all <literal>BEFORE TRUNCATE</literal> "
+"triggers are fired before any truncation happens, and all <literal>AFTER "
+"TRUNCATE</literal> triggers are fired after the last truncation is performed "
+"and any sequences are reset. The triggers will fire in the order that the "
+"tables are to be processed (first those listed in the command, and then any "
+"that were added due to cascading)."
+msgstr ""
+"<command>TRUNCATE</command> ne déclenchera aucun trigger <literal>ON "
+"DELETE</literal> qui pourrait exister sur les tables. Par contre, il "
+"déclenchera les triggers <literal>ON TRUNCATE</literal>. Si des triggers "
+"<literal>ON TRUNCATE</literal> sont définis sur certaines des tables, alors "
+"tous les triggers <literal>BEFORE TRUNCATE</literal> sont déclenchés avant "
+"que le troncage n'intervienne, et tous les triggers <literal>AFTER "
+"TRUNCATE</literal> sont déclenchés après la réalisation du dernier troncage "
+"et toutes les séquences sont réinitialisées. Les triggers se déclencheront "
+"dans l'ordre de traitement des tables (tout d'abord celles listées dans la "
+"commande, puis celles ajoutées à cause des cascades)."
+
+#. refentry/refsect1/para
+#: ref/truncate.sgml:147
+msgid ""
+"<command>TRUNCATE</command> is not MVCC-safe. After truncation, the table "
+"will appear empty to concurrent transactions, if they are using a snapshot "
+"taken before the truncation occurred. See <xref linkend=\"mvcc-caveats\"/> "
+"for more details."
+msgstr ""
+"<command>TRUNCATE</command> n'est pas sûre au niveau MVCC. Après la "
+"troncature, la table apparaîtra vide aux transactions concurrentes si elles "
+"utilisent une image prise avant la troncature. Voir <xref linkend=\"mvcc-"
+"caveats\"/> pour plus de détails."
+
+#. refentry/refsect1/para
+#: ref/truncate.sgml:154
+msgid ""
+"<command>TRUNCATE</command> is transaction-safe with respect to the data in "
+"the tables: the truncation will be safely rolled back if the surrounding "
+"transaction does not commit."
+msgstr ""
+"<command>TRUNCATE</command> est compatible avec le système des transactions. "
+"Les données seront toujours disponibles si la transaction est annulée."
+
+#. refentry/refsect1/para
+#: ref/truncate.sgml:160
+msgid ""
+"When <literal>RESTART IDENTITY</literal> is specified, the implied "
+"<command>ALTER SEQUENCE RESTART</command> operations are also done "
+"transactionally; that is, they will be rolled back if the surrounding "
+"transaction does not commit. Be aware that if any additional sequence "
+"operations are done on the restarted sequences before the transaction rolls "
+"back, the effects of these operations on the sequences will be rolled back, "
+"but not their effects on <function>currval()</function>; that is, after the "
+"transaction <function>currval()</function> will continue to reflect the last "
+"sequence value obtained inside the failed transaction, even though the "
+"sequence itself may no longer be consistent with that. This is similar to the"
+" usual behavior of <function>currval()</function> after a failed transaction."
+msgstr ""
+"Quand <literal>RESTART IDENTITY</literal> est spécifié, les opérations "
+"<command>ALTER SEQUENCE RESTART</command> impliquées sont aussi réalisées de "
+"façon transactionnelles. Autrement dit, elles seront annulées si la "
+"transaction n'est pas validée. Faites attention au fait que si des opérations"
+" supplémentaires sur les séquences impliquées est faite avant l'annulation de"
+" la transaction, les effets de ces opérations sur les séquences seront aussi "
+"annulés mais pas les effets sur <function>currval()</function>&nbsp;; "
+"autrement dit, après la transaction, <function>currval()</function> "
+"continuera à refléter la dernière valeur de la séquence obtenue au sein de la"
+" transaction échouée, même si la séquence elle-même pourrait ne plus être en "
+"adéquation avec cela. C'est similaire au comportement habituel de "
+"<function>currval()</function> après une transaction échouée."
+
+#. refentry/refsect1/para
+#: ref/truncate.sgml:175
+msgid ""
+"<command>TRUNCATE</command> can be used for foreign tables if supported by "
+"the foreign data wrapper, for instance, see <xref linkend=\"postgres-fdw\"/>."
+msgstr ""
+"<command>TRUNCATE</command> peut être utilisé pour les tables distantes si "
+"c'est supporté par le <quote>Foreign Data Wrapper</quote>. Voir, par exemple,"
+" <xref linkend=\"postgres-fdw\"/>."
+
+#. refentry/refsect1/title
+#: ref/truncate.sgml:182
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/truncate.sgml:194
+msgid "The same, and also reset any associated sequence generators:"
+msgstr ""
+"La même chose, en réinitialisant les générateurs des séquences "
+"associées&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/truncate.sgml:202
+msgid ""
+"Truncate the table <structname>othertable</structname>, and cascade to any "
+"tables that reference <structname>othertable</structname> via foreign-key "
+"constraints:"
+msgstr ""
+"Vide la table <structname>uneautretable</structname>, et cascade cela à "
+"toutes les tables qui référencent <structname>uneautretable</structname> via "
+"des contraintes de clés étrangères&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/truncate.sgml:212
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/truncate.sgml:215
+msgid ""
+"The SQL:2008 standard includes a <command>TRUNCATE</command> command with the"
+" syntax <literal>TRUNCATE TABLE "
+"<replaceable>tablename</replaceable></literal>. The clauses <literal>CONTINUE"
+" IDENTITY</literal>/<literal>RESTART IDENTITY</literal> also appear in that "
+"standard, but have slightly different though related meanings. Some of the "
+"concurrency behavior of this command is left implementation-defined by the "
+"standard, so the above notes should be considered and compared with other "
+"implementations if necessary."
+msgstr ""
+"Le standard SQL:2008 inclut une commande <command>TRUNCATE</command> avec la "
+"syntaxe <literal>TRUNCATE TABLE "
+"<replaceable>nom_table</replaceable></literal>. Les clauses <literal>CONTINUE"
+" IDENTITY</literal>/<literal>RESTART IDENTITY</literal> font aussi partie du "
+"standard mais ont une signification légèrement différente, quoique en "
+"rapport. Certains des comportements de concurrence de cette commande sont "
+"laissés au choix de l'implémentation par le standard, donc les notes ci-"
+"dessus doivent être comprises et comparées avec les autres implémentations si"
+" nécessaire."
+
+#. refentry/refsect1/title
+#: ref/truncate.sgml:227
+msgid "See Also"
+msgstr "Voir aussi"

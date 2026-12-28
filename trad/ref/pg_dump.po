@@ -1,0 +1,3142 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 4 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/note/para
+#: ref/pg_dump.sgml:266
+msgid ""
+"<application>pg_dump</application> does not dump the extension's underlying "
+"installation files (such as shared libraries or control files). These must be"
+" available on the destination system for the restore to succeed."
+msgstr ""
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:343
+msgid ""
+"Output a directory-format archive suitable for input into "
+"<application>pg_restore</application>. This will create a directory with one "
+"file for each table and large object being dumped, plus a so-called Table of "
+"Contents file describing the dumped objects in a machine-readable format that"
+" <application>pg_restore</application> can read. A directory format archive "
+"can be manipulated with standard Unix tools; for example, files in an "
+"uncompressed archive can be compressed with the "
+"<application>gzip</application>, <application>lz4</application>, or "
+"<application>zstd</application> tools. This format is compressed by default "
+"using <literal>gzip</literal> and also supports parallel dumps."
+msgstr ""
+
+#. refentry/refsect1/para
+#: ref/pg_dump.sgml:1669
+msgid ""
+"When options <option>-e</option>, <option>-n</option> or <option>-t</option> "
+"are specified, <application>pg_dump</application> makes no attempt to dump "
+"any other database objects that the selected object(s) might depend upon. "
+"Therefore, there is no guarantee that the results of a dump so generated can "
+"be successfully restored by themselves into a clean database. For example, if"
+" a table whose definition includes a foreign key is specified to be restored,"
+" the table referenced by the foreign key is not automatically restored."
+msgstr ""
+
+#. refentry/refsect1/para
+#: ref/pg_dump.sgml:1689
+msgid ""
+"When creating an archive (non-text) output file, it is advisable not to "
+"restrict the set of database objects dumped, but instead plan to apply any "
+"desired object filtering when reading the archive with "
+"<application>pg_restore</application>. This will preserve flexibility and "
+"possibly avoid problems at restore time; for details see the <xref "
+"linkend=\"app-pgrestore\"/> documentation. In particular, dumping table data "
+"without the corresponding table definition (via <option>--no-schema</option> "
+"and related options) is not recommended."
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 3 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:294
+#, fuzzy
+#| msgid ""
+#| "Send output to the specified file. This parameter can be omitted for file "
+#| "based output formats, in which case the standard output is used. It must be "
+#| "given for the directory output format however, where it specifies the target "
+#| "directory instead of a file. In this case the directory is created by "
+#| "<command>pg_dump</command> and must not exist before."
+msgid ""
+"Send output to the specified file. This parameter can be omitted for file "
+"based output formats, in which case the standard output is used. It must be "
+"given for the directory output format however, where it specifies the target "
+"directory instead of a file. In this case the directory is created by "
+"<command>pg_dump</command> unless the directory exists and is empty."
+msgstr ""
+"La sortie est redirigée vers le fichier spécifié. Ce paramètre peut être omis"
+" pour les formats de sortie basés sur des fichiers, auquel cas la sortie "
+"standard sera utilisée. Par contre, il doit être précisé pour le format "
+"'directory' (répertoire), où il désigne le répertoire cible plutôt qu'un "
+"fichier. Dans ce cas, le répertoire est créé par <command>pg_dump</command> "
+"et ne doit pas exister au préalable."
+
+#. refentry/refsect1/para
+#: ref/pg_dump.sgml:1701
+#, fuzzy
+#| msgid ""
+#| "When <option>--statistics</option> is specified, <command>pg_dump</command> "
+#| "will include most optimizer statistics in the resulting dump file. This does "
+#| "not include all statistics, such as those created explicitly with <xref "
+#| "linkend=\"sql-createstatistics\"/>, custom statistics added by an extension, "
+#| "or statistics collected by the cumulative statistics system. Therefore, it "
+#| "may still be useful to run <command>ANALYZE</command> after restoring from a "
+#| "dump file to ensure optimal performance; see <xref linkend=\"vacuum-for-"
+#| "statistics\"/> and <xref linkend=\"autovacuum\"/> for more information."
+msgid ""
+"When <option>--statistics</option> is specified, <command>pg_dump</command> "
+"will include most optimizer statistics in the resulting dump file. This does "
+"not include all statistics, such as custom statistics added by an extension, "
+"or statistics collected by the cumulative statistics system. Therefore, it "
+"may still be useful to run <command>ANALYZE</command> after restoring from a "
+"dump file to ensure optimal performance; see <xref linkend=\"vacuum-for-"
+"statistics\"/> and <xref linkend=\"autovacuum\"/> for more information."
+msgstr ""
+"Quand l'option <option>--statistics</option> est spécifiée, "
+"<command>pg_dump</command> inclura la plupart des statistiques de "
+"l'optimiseur dans le fichier d'export généré. Cela n'inclut pas toutes les "
+"statistiques, telles que celles créées explicitement avec <xref "
+"linkend=\"sql-createstatistics\"/>, des statistiques personnalisées ajoutées "
+"par une extension, ou les statistiques d'activité. Il peut donc être utile "
+"d'exécuter <command>ANALYZE</command> après la restauration d'un export afin "
+"de garantir des performances optimales. Voir <xref linkend=\"vacuum-for-"
+"statistics\"/> et <xref linkend=\"autovacuum\"/> pour plus d'informations."
+
+#. refentry/refsect1/para
+#: ref/pg_dump.sgml:1879
+#, fuzzy
+#| msgid ""
+#| "To dump all tables whose names start with <literal>mytable</literal>, except "
+#| "for table <literal>mytable2</literal>, specify a filter file "
+#| "<filename>filter.txt</filename> like:"
+msgid ""
+"To dump all tables whose names start with <literal>mytable</literal>, except "
+"for table <structname>mytable2</structname>, specify a filter file "
+"<filename>filter.txt</filename> like:"
+msgstr ""
+"Pour exporter toutes les tables dont le nom commence par "
+"<literal>matable</literal>, à l'exception de la table "
+"<literal>matable2</literal>, créer un fichier <filename>filtre.txt</filename>"
+" comme suit&nbsp;:"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 288 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/pg_dump.sgml:8
+msgid "pg_dump"
+msgstr "pg_dump"
+
+#. refentry/refmeta/refentrytitle
+#: ref/pg_dump.sgml:12
+msgid "<application>pg_dump</application>"
+msgstr "<application>pg_dump</application>"
+
+#. refentry/refmeta
+#: ref/pg_dump.sgml:13
+msgid "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+msgstr "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/pg_dump.sgml:18
+msgid "<refname>pg_dump</refname>"
+msgstr "<refname>pg_dump</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/pg_dump.sgml:21
+msgid ""
+"export a <productname>PostgreSQL</productname> database as an SQL script or "
+"to other formats"
+msgstr ""
+"exporter une base de données <productname>PostgreSQL</productname> sous forme"
+" de script SQL ou dans d'autres formats"
+
+#. refentry/refsect1/title
+#: ref/pg_dump.sgml:36
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/pg_dump.sgml:39
+msgid ""
+"<application>pg_dump</application> is a utility for exporting a "
+"<productname>PostgreSQL</productname> database. It makes consistent exports "
+"even if the database is being used concurrently. "
+"<application>pg_dump</application> does not block other users accessing the "
+"database (readers or writers). Note, however, that except in simple cases, "
+"<application>pg_dump</application> is generally not the right choice for "
+"taking regular backups of production databases. See <xref "
+"linkend=\"backup\"/> for further discussion."
+msgstr ""
+"<application>pg_dump</application> est un outil d'export d'une base de "
+"données <productname>PostgreSQL</productname>. Les exports réalisés sont "
+"cohérents, même lors d'accès concurrents à la base de données. "
+"<application>pg_dump</application> ne bloque pas l'accès des autres "
+"utilisateurs (ni en lecture ni en écriture). Notez toutefois que, sauf dans "
+"des cas simples, <application>pg_dump</application> n'est généralement pas le"
+" choix le plus adapté pour effectuer des sauvegardes régulières de bases de "
+"données en production. Consultez <xref linkend=\"backup\"/> pour plus "
+"d'informations à ce sujet."
+
+#. refentry/refsect1/para
+#: ref/pg_dump.sgml:51
+msgid ""
+"<application>pg_dump</application> only dumps a single database. To export an"
+" entire cluster, or to export global objects that are common to all databases"
+" in a cluster (such as roles and tablespaces), use <xref linkend=\"app-pg-"
+"dumpall\"/>."
+msgstr ""
+"<application>pg_dump</application> n'exporte qu'une seule base de données. "
+"Pour exporter une instance complète, ou pour exporter les objets globaux "
+"communs à toutes les bases de données d'une même instance (tels que les rôles"
+" et les tablespaces), utilisez <xref linkend=\"app-pg-dumpall\"/>."
+
+#. refentry/refsect1/para
+#: ref/pg_dump.sgml:58
+msgid ""
+"Dumps can be output in script or archive file formats. Script dumps are "
+"plain-text files containing the SQL commands required to reconstruct the "
+"database to the state it was in at the time it was saved. To restore from "
+"such a script, feed it to <xref linkend=\"app-psql\"/>. Script files can be "
+"used to reconstruct the database even on other machines and other "
+"architectures; with some modifications, even on other SQL database products."
+msgstr ""
+"Les extractions peuvent être réalisées sous la forme de scripts ou de "
+"fichiers d'archive. Les scripts sont au format texte et contiennent les "
+"commandes SQL nécessaires à la reconstruction de la base de données dans "
+"l'état où elle se trouvait au moment de l'export. La restauration s'effectue "
+"en exécutant ces scripts avec <xref linkend=\"app-psql\"/>. Ces scripts "
+"permettent de reconstruire la base de données sur d'autres machines et "
+"d'autres architectures, et même, moyennant quelques modifications, sur "
+"d'autres systèmes de gestion de bases de données SQL."
+
+#. refentry/refsect1/para
+#: ref/pg_dump.sgml:69
+msgid ""
+"The alternative archive file formats must be used with <xref linkend=\"app-"
+"pgrestore\"/> to rebuild the database. They allow "
+"<application>pg_restore</application> to be selective about what is restored,"
+" or even to reorder the items prior to being restored. The archive file "
+"formats are designed to be portable across architectures."
+msgstr ""
+"La reconstruction de la base de données à partir d'autres formats de fichiers"
+" d'archive s'effectue avec <xref linkend=\"app-pgrestore\"/>. "
+"<application>pg_restore</application> permet, à partir de ces formats, de "
+"sélectionner les éléments à restaurer, voire de les réorganiser avant la "
+"restauration. Les fichiers d'archive sont conçus pour être portables entre "
+"différentes architectures."
+
+#. refentry/refsect1/para
+#: ref/pg_dump.sgml:79
+msgid ""
+"When used with one of the archive file formats and combined with "
+"<application>pg_restore</application>, <application>pg_dump</application> "
+"provides a flexible archival and transfer mechanism. "
+"<application>pg_dump</application> can be used to export an entire database, "
+"then <application>pg_restore</application> can be used to examine the archive"
+" and/or select which parts of the database are to be restored. The most "
+"flexible output file formats are the <quote>custom</quote> format "
+"(<option>-Fc</option>) and the <quote>directory</quote> format "
+"(<option>-Fd</option>). They allow for selection and reordering of all "
+"archived items, support parallel restoration, and are compressed by default. "
+"The <quote>directory</quote> format is the only format that supports parallel"
+" dumps."
+msgstr ""
+"Utilisé avec l'un des formats de fichier d'archive et combiné avec "
+"<application>pg_restore</application>, <application>pg_dump</application> "
+"fournit un mécanisme d'archivage et de transfert flexible. "
+"<application>pg_dump</application> peut être utilisé pour exporter une base "
+"de données dans son intégralité&nbsp;; <application>pg_restore</application> "
+"peut alors servir à examiner l'archive et/ou à sélectionner les parties de la"
+" base de données à restaurer. Les formats de sortie les plus flexibles sont "
+"le format <quote>custom</quote> (<option>-Fc</option>) et le format "
+"<quote>directory</quote> (<option>-Fd</option>). Ils permettent de "
+"sélectionner et de réorganiser tous les éléments archivés, prennent en charge"
+" la restauration en parallèle, et sont compressés par défaut. Le format "
+"<quote>directory</quote> est aussi le seul format à permettre les exports "
+"parallélisés."
+
+#. refentry/refsect1/para
+#: ref/pg_dump.sgml:94
+msgid ""
+"While running <application>pg_dump</application>, one should examine the "
+"output for any warnings (printed on standard error), especially in light of "
+"the limitations listed below."
+msgstr ""
+"Lors de l'exécution de <application>pg_dump</application>, il est utile de "
+"surveiller les messages d'avertissement (affichés sur la sortie erreur "
+"standard), en particulier en ce qui concerne les limitations indiquées ci-"
+"dessous."
+
+#. refentry/refsect1/warning/para
+#: ref/pg_dump.sgml:101
+msgid ""
+"Restoring a dump causes the destination to execute arbitrary code of the "
+"source superusers' choice. Partial dumps and partial restores do not limit "
+"that. If the source superusers are not trusted, the dumped SQL statements "
+"must be inspected before restoring. Non-plain-text dumps can be inspected by "
+"using <application>pg_restore</application>'s <option>--file</option> option."
+" Note that the client running the dump and restore need not trust the source "
+"or destination superusers."
+msgstr ""
+"Restaurer une sauvegarde fait que la destination exécute du code arbitraire. "
+"Les sauvegardes et restaurations partielles ne limitent pas cela. S'il n'est "
+"pas possible de faire confiance aux superutilisateurs de la source, les "
+"requêtes SQL de restauration doivent être inspectées avant d'être exécutées. "
+"Les sauvegardes binaires peuvent être inspectées en utilisant l'option "
+"<option>--file</option> de <application>pg_restore</application>. Notez que "
+"le client exécutant la sauvegarde et la restauration n'a pas besoin de faire "
+"confiance aux superutilisateurs source et destination."
+
+#. refentry/refsect1/title
+#: ref/pg_dump.sgml:114
+msgid "Options"
+msgstr "Options"
+
+#. refentry/refsect1/para
+#: ref/pg_dump.sgml:117
+msgid ""
+"The following command-line options control the content and format of the "
+"output."
+msgstr ""
+"Les options en ligne de commande suivantes contrôlent le contenu et le format"
+" de la sortie."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:122
+msgid "<replaceable class=\"parameter\">dbname</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_base</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:125
+msgid ""
+"Specifies the name of the database to be dumped. If this is not specified, "
+"the environment variable <envar>PGDATABASE</envar> is used. If that is not "
+"set, the user name specified for the connection is used."
+msgstr ""
+"Le nom de la base de données à exporter. Si ce paramètre n'est pas précisé, "
+"la variable d'environnement <envar>PGDATABASE</envar> est utilisée. Si celle-"
+"ci n'est pas définie, le nom d'utilisateur spécifié pour la connexion est "
+"utilisé."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:134
+msgid "<option>-a</option>"
+msgstr "<option>-a</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:135
+msgid "<option>--data-only</option>"
+msgstr "<option>--data-only</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:138
+msgid ""
+"Dump only the data, not the schema (data definitions) or statistics. Table "
+"data, large objects, and sequence values are dumped."
+msgstr ""
+"Seules les données sont exportées, et non le schéma (définitions des données)"
+" ni les statistiques. Les données des tables, les Large Objects, et les "
+"valeurs des séquences sont exportés."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:143
+msgid ""
+"This option is similar to, but for historical reasons not identical to, "
+"specifying <option>--section=data</option>."
+msgstr ""
+"Cette option est similaire à <option>--section=data</option> mais, pour des "
+"raisons historiques, elle n'est pas identique."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:150
+msgid "<option>-b</option>"
+msgstr "<option>-b</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:151
+msgid "<option>--large-objects</option>"
+msgstr "<option>--large-objects</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:152
+msgid "<option>--blobs</option> (deprecated)"
+msgstr "<option>--blobs</option> (obsolète)"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:155
+msgid ""
+"Include large objects in the dump. This is the default behavior except when "
+"<option>--schema</option>, <option>--table</option>, <option>--schema-"
+"only</option>, <option>--statistics-only</option>, or <option>--no-"
+"data</option> is specified. The <option>-b</option> switch is therefore only "
+"useful to add large objects to dumps where a specific schema or table has "
+"been requested. Note that large objects are considered data and therefore "
+"will be included when <option>--data-only</option> is used, but not when "
+"<option>--schema-only</option> or <option>--statistics-only</option> is."
+msgstr ""
+"Inclut les « Large Objects » dans l'export. C'est le comportement par défaut,"
+" sauf si une des options suivantes est ajoutée&nbsp;: "
+"<option>--schema</option>, <option>--table</option>, <option>--schema-"
+"only</option>, <option>--statistics-only</option> ou <option>--no-"
+"data</option>. L'option <option>-b</option> n'est de ce fait utile que pour "
+"ajouter des Large Objects aux sauvegardes pour lesquelles un schéma "
+"particulier ou une table particulière a été demandée. Notez que les Large "
+"Objects sont considérés comme des données et, de ce fait, seront inclus si "
+"<option>--data-only</option> est utilisé, mais pas quand <option>--schema-"
+"only</option> ou <option>--statistics-only</option> l'est."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:170
+msgid "<option>-B</option>"
+msgstr "<option>-B</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:171
+msgid "<option>--no-large-objects</option>"
+msgstr "<option>--no-large-objects</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:172
+msgid "<option>--no-blobs</option> (deprecated)"
+msgstr "<option>--no-blobs</option> (obsolète)"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:175
+msgid "Exclude large objects in the dump."
+msgstr "Exclut les « Large Objects » de l'export."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:179
+msgid ""
+"When both <option>-b</option> and <option>-B</option> are given, the behavior"
+" is to output large objects, when data is being dumped, see the "
+"<option>-b</option> documentation."
+msgstr ""
+"Lorsque les options <option>-b</option> et <option>-B</option> sont toutes "
+"deux spécifiées, le comportement est d'inclure les « Large Objects » lors de "
+"l'export des données. Voir la documentation de <option>-b</option> pour plus "
+"de détails."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:187
+msgid "<option>-c</option>"
+msgstr "<option>-c</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:188
+msgid "<option>--clean</option>"
+msgstr "<option>--clean</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:191
+msgid ""
+"Output commands to <command>DROP</command> all the dumped database objects "
+"prior to outputting the commands for creating them. This option is useful "
+"when the restore is to overwrite an existing database. If any of the objects "
+"do not exist in the destination database, ignorable error messages will be "
+"reported during restore, unless <option>--if-exists</option> is also "
+"specified."
+msgstr ""
+"Les commandes de suppression (<command>DROP</command>) des objets de la base "
+"sont écrites avant les commandes de création. Cette option est utile quand la"
+" restauration doit écraser une base existante. Si certains objets n'existent "
+"pas dans la base de destination, des messages d'erreur, à ignorer, seront "
+"renvoyés lors de la restauration sauf si l'option <option>--if-"
+"exists</option> est aussi précisée."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:200 ref/pg_dump.sgml:232 ref/pg_dump.sgml:498
+#: ref/pg_dump.sgml:754 ref/pg_dump.sgml:1165 ref/pg_dump.sgml:1182
+msgid ""
+"This option is ignored when emitting an archive (non-text) output file. For "
+"the archive formats, you can specify the option when you call "
+"<command>pg_restore</command>."
+msgstr ""
+"Cette option n'a d'intérêt que pour le format texte. Pour les formats "
+"archive, l'option est précisée à l'appel de <command>pg_restore</command>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:208
+msgid "<option>-C</option>"
+msgstr "<option>-C</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:209
+msgid "<option>--create</option>"
+msgstr "<option>--create</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:212
+msgid ""
+"Begin the output with a command to create the database itself and reconnect "
+"to the created database. (With a script of this form, it doesn't matter which"
+" database in the destination installation you connect to before running the "
+"script.) If <option>--clean</option> is also specified, the script drops and "
+"recreates the target database before reconnecting to it."
+msgstr ""
+"La sortie commence par une commande de création de la base de données, suivie"
+" d'une connexion à cette base nouvellement créée. Avec un tel script, peu "
+"importe la base à laquelle on est connecté avant l'exécution du script. Si "
+"<option>--clean</option> est également spécifiée, le script supprime puis "
+"recrée la base de données cible avant de s'y reconnecter."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:221
+msgid ""
+"With <option>--create</option>, the output also includes the database's "
+"comment if any, and any configuration variable settings that are specific to "
+"this database, that is, any <command>ALTER DATABASE ... SET ...</command> and"
+" <command>ALTER ROLE ... IN DATABASE ... SET ...</command> commands that "
+"mention this database. Access privileges for the database itself are also "
+"dumped, unless <option>--no-acl</option> is specified."
+msgstr ""
+"Avec <option>--create</option>, la sortie inclut aussi le commentaire associé"
+" à la base de données, s'il existe, et toute variable de configuration "
+"spécifique à cette base de données, configurée via les commandes "
+"<command>ALTER DATABASE ... SET ...</command> et <command>ALTER ROLE ... IN "
+"DATABASE ... SET ...</command> la mentionnant. Les droits d'accès à la base "
+"elle-même sont aussi exportés, sauf si <option>--no-acl</option> est "
+"spécifié."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:240
+msgid "<option>-e <replaceable class=\"parameter\">pattern</replaceable></option>"
+msgstr "<option>-e <replaceable class=\"parameter\">motif</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:241
+msgid ""
+"<option>--extension=<replaceable "
+"class=\"parameter\">pattern</replaceable></option>"
+msgstr ""
+"<option>--extension=<replaceable "
+"class=\"parameter\">motif</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:244
+msgid ""
+"Dump only extensions matching <replaceable "
+"class=\"parameter\">pattern</replaceable>. When this option is not specified,"
+" all non-system extensions in the target database will be dumped. Multiple "
+"extensions can be selected by writing multiple <option>-e</option> switches. "
+"The <replaceable class=\"parameter\">pattern</replaceable> parameter is "
+"interpreted as a pattern according to the same rules used by "
+"<application>psql</application>'s <literal>\\d</literal> commands (see <xref "
+"linkend=\"app-psql-patterns\"/>), so multiple extensions can also be selected"
+" by writing wildcard characters in the pattern. When using wildcards, be "
+"careful to quote the pattern if needed to prevent the shell from expanding "
+"the wildcards."
+msgstr ""
+"Exporte uniquement les extensions correspondantes au <replaceable "
+"class=\"parameter\">motif</replaceable> spécifié. Sans cette option, toutes "
+"les extensions non système de la base de données cible seront exportées. "
+"Plusieurs extensions peuvent être sélectionnées en répétant le paramètre "
+"<option>-e</option>. Le <replaceable class=\"parameter\">motif</replaceable> "
+"est interprété selon les mêmes règles que les commandes "
+"<literal>\\d</literal> de <application>psql</application> (voir <xref "
+"linkend=\"app-psql-patterns\"/>), ce qui permet ainsi de sélectionner "
+"plusieurs extensions à l'aide de jokers. Dans ce cas, prenez soin d'encadrer "
+"le motif de guillemets simples si nécessaire, pour empêcher le shell de les "
+"interpréter."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:259
+msgid ""
+"Any configuration relation registered by "
+"<function>pg_extension_config_dump</function> is included in the dump if its "
+"extension is specified by <option>--extension</option>."
+msgstr ""
+"Toute table de configuration enregistrée via "
+"<function>pg_extension_config_dump</function> est incluse dans l'export si "
+"son extension est spécifiée dans <option>--extension</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:276
+msgid "<option>-E <replaceable class=\"parameter\">encoding</replaceable></option>"
+msgstr "<option>-E <replaceable class=\"parameter\">locale</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:277
+msgid ""
+"<option>--encoding=<replaceable "
+"class=\"parameter\">encoding</replaceable></option>"
+msgstr ""
+"<option>--encoding=<replaceable "
+"class=\"parameter\">locale</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:280
+msgid ""
+"Create the dump in the specified character set encoding. By default, the dump"
+" is created in the database encoding. (Another way to get the same result is "
+"to set the <envar>PGCLIENTENCODING</envar> environment variable to the "
+"desired dump encoding.) The supported encodings are described in <xref "
+"linkend=\"multibyte-charset-supported\"/>."
+msgstr ""
+"L'export est créé dans l'encodage indiqué. Par défaut, l'export utilise celui"
+" de la base de données. Le même résultat peut être obtenu en définissant la "
+"variable d'environnement <envar>PGCLIENTENCODING</envar> avec l'encodage "
+"souhaité. Les encodages supportés sont décrits dans <xref "
+"linkend=\"multibyte-charset-supported\"/>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:290
+msgid "<option>-f <replaceable class=\"parameter\">file</replaceable></option>"
+msgstr "<option>-f <replaceable class=\"parameter\">fichier</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:291
+msgid "<option>--file=<replaceable class=\"parameter\">file</replaceable></option>"
+msgstr ""
+"<option>--file=<replaceable "
+"class=\"parameter\">fichier</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:305
+msgid "<option>-F <replaceable class=\"parameter\">format</replaceable></option>"
+msgstr "<option>-F <replaceable class=\"parameter\">format</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:306
+msgid ""
+"<option>--format=<replaceable "
+"class=\"parameter\">format</replaceable></option>"
+msgstr ""
+"<option>--format=<replaceable "
+"class=\"parameter\">format</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:309
+msgid ""
+"Selects the format of the output. <replaceable>format</replaceable> can be "
+"one of the following:"
+msgstr ""
+"Sélectionne le format de la sortie. <replaceable>format</replaceable> peut "
+"être l'un des éléments suivants&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:314
+msgid "<literal>p</literal>"
+msgstr "<literal>p</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:315
+msgid "<literal>plain</literal>"
+msgstr "<literal>plain</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:318
+msgid "Output a plain-text <acronym>SQL</acronym> script file (the default)."
+msgstr ""
+"Archive personnalisée utilisable par <application>pg_restore</application>. "
+"Avec le format de sortie répertoire, c'est le format le plus souple, car il "
+"permet la sélection manuelle et la réorganisation des objets archivés au "
+"moment de la restauration. Ce format est aussi compressé par défaut."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:324
+msgid "<literal>c</literal>"
+msgstr "<literal>c</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:325
+msgid "<literal>custom</literal>"
+msgstr "<literal>directory</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:328
+msgid ""
+"Output a custom-format archive suitable for input into "
+"<application>pg_restore</application>. Together with the directory output "
+"format, this is the most flexible output format in that it allows manual "
+"selection and reordering of archived items during restore. This format is "
+"also compressed by default."
+msgstr ""
+"Archive au format répertoire utilisable par "
+"<application>pg_restore</application>. Cela créera un répertoire avec un "
+"fichier pour chaque table et Large Object exporté, ainsi qu'un fichier appelé"
+" Table of Contents (table des matières) décrivant les objets exportés dans un"
+" format machine que <application>pg_restore</application> peut lire. Une "
+"archive au format répertoire peut être manipulée avec des outils Unix "
+"standard&nbsp;; par exemple, les fichiers d'une archive non-compressée "
+"peuvent être compressés avec les outils <application>gzip</application>, "
+"<application>lz4</application> ou <application>zstd</application>. Ce format "
+"est compressé par défaut en utilisant <literal>gzip</literal> et supporte "
+"aussi les exports parallélisés."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:339
+msgid "<literal>d</literal>"
+msgstr "<literal>d</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:340
+msgid "<literal>directory</literal>"
+msgstr "<literal>directory</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:360
+msgid "<literal>t</literal>"
+msgstr "<literal>t</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:361
+msgid "<literal>tar</literal>"
+msgstr "<literal>tar</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:364
+msgid ""
+"Output a <command>tar</command>-format archive suitable for input into "
+"<application>pg_restore</application>. The tar format is compatible with the "
+"directory format: extracting a tar-format archive produces a valid directory-"
+"format archive. However, the tar format does not support compression. Also, "
+"when using tar format the relative order of table data items cannot be "
+"changed during restore."
+msgstr ""
+"Archive <command>tar</command> utilisable par "
+"<application>pg_restore</application>. Le format tar est compatible avec le "
+"format répertoire&nbsp;; l'extraction d'une archive au format tar produit une"
+" archive au format répertoire valide. Toutefois, le format tar ne supporte "
+"pas la compression. Par ailleurs, lors de l'utilisation du format tar, "
+"l'ordre de restauration des données des tables ne peut pas être changé au "
+"moment de la restauration."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:379
+msgid "<option>-j <replaceable class=\"parameter\">njobs</replaceable></option>"
+msgstr "<option>-j <replaceable class=\"parameter\">njobs</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:380
+msgid ""
+"<option>--jobs=<replaceable class=\"parameter\">njobs</replaceable></option>"
+msgstr ""
+"<option>--jobs=<replaceable class=\"parameter\">njobs</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:383
+msgid ""
+"Run the dump in parallel by dumping <replaceable "
+"class=\"parameter\">njobs</replaceable> tables simultaneously. This option "
+"may reduce the time needed to perform the dump but it also increases the load"
+" on the database server. You can only use this option with the directory "
+"output format because this is the only output format where multiple processes"
+" can write their data at the same time."
+msgstr ""
+"Exécute l'export en parallèle en traitant <replaceable "
+"class=\"parameter\">njobs</replaceable> tables simultanément. Cette option "
+"peut réduire le temps nécessaire à l'export, mais elle augmente également la "
+"charge sur le serveur de base de données. Cette option n'est utilisable "
+"qu'avec le format de sortie répertoire, car c'est le seul format permettant à"
+" plusieurs processus d'écrire leurs données en parallèle."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:389
+msgid ""
+"<application>pg_dump</application> will open <replaceable "
+"class=\"parameter\">njobs</replaceable> + 1 connections to the database, so "
+"make sure your <xref linkend=\"guc-max-connections\"/> setting is high enough"
+" to accommodate all connections."
+msgstr ""
+"<application>pg_dump</application> ouvrira <replaceable "
+"class=\"parameter\">njobs</replaceable> + 1 connexions à la base de données. "
+"Assurez-vous donc que la valeur de <xref linkend=\"guc-max-connections\"/> "
+"est configurée suffisamment haut pour permettre autant de connexions."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:394
+msgid ""
+"Requesting exclusive locks on database objects while running a parallel dump "
+"could cause the dump to fail. The reason is that the "
+"<application>pg_dump</application> leader process requests shared locks "
+"(<link linkend=\"locking-tables\">ACCESS SHARE</link>) on the objects that "
+"the worker processes are going to dump later in order to make sure that "
+"nobody deletes them and makes them go away while the dump is running. If "
+"another client then requests an exclusive lock on a table, that lock will not"
+" be granted but will be queued waiting for the shared lock of the leader "
+"process to be released. Consequently any other access to the table will not "
+"be granted either and will queue after the exclusive lock request. This "
+"includes the worker process trying to dump the table. Without any precautions"
+" this would be a classic deadlock situation. To detect this conflict, the "
+"<application>pg_dump</application> worker process requests another shared "
+"lock using the <literal>NOWAIT</literal> option. If the worker process is not"
+" granted this shared lock, somebody else must have requested an exclusive "
+"lock in the meantime and there is no way to continue with the dump, so "
+"<application>pg_dump</application> has no choice but to abort the dump."
+msgstr ""
+"Réclamer des verrous exclusifs sur les objets de la base pendant un export en"
+" parallèle peut provoquer l'échec de l'export. Cela s'explique par le fait "
+"que le processus principal de <application>pg_dump</application> réclame des "
+"verrous partagés (<link linkend=\"locking-tables\">ACCESS SHARE</link>) sur "
+"les objets que les processus fils vont traiter plus tard, afin de s'assurer "
+"que personne ne les supprime pendant l'export. Si un autre client demande "
+"ensuite un verrou exclusif sur une table, ce verrou ne pourra pas être "
+"accordé immédiatement et sera mis en attente jusqu'à ce que le verrou partagé"
+" du processus principal soit libéré. Par conséquent, tout autre accès à la "
+"table ne sera pas non plus accepté et sera mis en attente, derrière la "
+"demande de verrou exclusif. Cela inclut le processus fils essayant d'exporter"
+" la table. Sans autre précaution, cela résulterait donc en un classique « "
+"deadlock ». Pour détecter ce conflit, le processus fils de "
+"<application>pg_dump</application> demande à son tour un verrou partagé, en "
+"utilisant l'option <literal>NOWAIT</literal>. Si ce verrou ne peut pas être "
+"obtenu, cela signifie qu'un autre client a probablement demandé un verrou "
+"exclusif entre-temps, et il n'est alors plus possible de poursuivre l'export."
+" Dans ce cas, <application>pg_dump</application> n'a pas d'autre choix que "
+"d'interrompre l'export."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:411
+msgid ""
+"To perform a parallel dump, the database server needs to support synchronized"
+" snapshots, a feature that was introduced in "
+"<productname>PostgreSQL</productname> 9.2 for primary servers and 10 for "
+"standbys. With this feature, database clients can ensure they see the same "
+"data set even though they use different connections. <command>pg_dump "
+"-j</command> uses multiple database connections; it connects to the database "
+"once with the leader process and once again for each worker job. Without the "
+"synchronized snapshot feature, the different worker jobs wouldn't be "
+"guaranteed to see the same data in each connection, which could lead to an "
+"inconsistent backup."
+msgstr ""
+"Pour effectuer un export en parallèle, le serveur de base de données doit "
+"supporter les instantanés (« snapshots ») synchronisées. Cette fonctionnalité"
+" a été introduite avec <productname>PostgreSQL</productname> version 9.2 pour"
+" les serveurs primaires et version 10 pour les serveurs secondaires. Grâce à "
+"cette fonctionnalité, les clients peuvent s'assurer qu'ils accèdent au même "
+"jeu de données, même s'ils utilisent des connexions différentes. "
+"<command>pg_dump -j</command> utilise plusieurs connexions à la base de "
+"données&nbsp;; une pour le processus principal, et une autre pour chaque "
+"processus fils. Sans la fonctionnalité d'instantanés synchronisées, rien ne "
+"garantit que les différents processus voient les mêmes données via leurs "
+"connexions respectives, ce qui pourrait conduire à un export incohérent."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:426
+msgid "<option>-n <replaceable class=\"parameter\">pattern</replaceable></option>"
+msgstr "<option>-n <replaceable class=\"parameter\">motif</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:427
+msgid ""
+"<option>--schema=<replaceable "
+"class=\"parameter\">pattern</replaceable></option>"
+msgstr ""
+"<option>--schema=<replaceable "
+"class=\"parameter\">motif</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:430
+msgid ""
+"Dump only schemas matching <replaceable "
+"class=\"parameter\">pattern</replaceable>; this selects both the schema "
+"itself, and all its contained objects. When this option is not specified, all"
+" non-system schemas in the target database will be dumped. Multiple schemas "
+"can be selected by writing multiple <option>-n</option> switches. The "
+"<replaceable class=\"parameter\">pattern</replaceable> parameter is "
+"interpreted as a pattern according to the same rules used by "
+"<application>psql</application>'s <literal>\\d</literal> commands (see <xref "
+"linkend=\"app-psql-patterns\"/>), so multiple schemas can also be selected by"
+" writing wildcard characters in the pattern. When using wildcards, be careful"
+" to quote the pattern if needed to prevent the shell from expanding the "
+"wildcards; see <xref linkend=\"pg-dump-examples\"/> below."
+msgstr ""
+"Exporte uniquement les schémas correspondants au <replaceable "
+"class=\"parameter\">motif</replaceable> spécifié&nbsp;; cela inclut à la fois"
+" le schéma lui-même et tous les objets qu'il contient. Quand cette option "
+"n'est pas indiquée, tous les schémas non système de la base cible sont "
+"exportés. Plusieurs schémas peuvent être indiqués en répétant l'option "
+"<option>-n</option>. Le <replaceable class=\"parameter\">motif</replaceable> "
+"est interprété selon les mêmes règles que les commandes "
+"<literal>\\d</literal> de <application>psql</application> (voir <xref "
+"linkend=\"app-psql-patterns\"/>), ce qui permet ainsi de sélectionner "
+"plusieurs schémas à l'aide de jokers. Dans ce cas, prenez soin d'encadrer le "
+"motif de guillemets simples si nécessaire, pour empêcher le shell de les "
+"interpréter. Voir <xref linkend=\"pg-dump-examples\"/> ci-dessous."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/note/para
+#: ref/pg_dump.sgml:448
+msgid ""
+"Non-schema objects such as large objects are not dumped when "
+"<option>-n</option> is specified. You can add large objects back to the dump "
+"with the <option>--large-objects</option> switch."
+msgstr ""
+"Les objets qui ne font pas partie du schéma comme les Large Objects ne sont "
+"pas exportés quand <option>-n</option> est spécifié. Ils peuvent être "
+"rajoutés avec l'option <option>--large-objects</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:458
+msgid "<option>-N <replaceable class=\"parameter\">pattern</replaceable></option>"
+msgstr "<option>-N <replaceable class=\"parameter\">motif</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:459
+msgid ""
+"<option>--exclude-schema=<replaceable "
+"class=\"parameter\">pattern</replaceable></option>"
+msgstr ""
+"<option>--exclude-schema=<replaceable "
+"class=\"parameter\">motif</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:462
+msgid ""
+"Do not dump any schemas matching <replaceable "
+"class=\"parameter\">pattern</replaceable>. The pattern is interpreted "
+"according to the same rules as for <option>-n</option>. <option>-N</option> "
+"can be given more than once to exclude schemas matching any of several "
+"patterns."
+msgstr ""
+"N'exporte aucun schéma correspondant au <replaceable "
+"class=\"parameter\">motif</replaceable> spécifié. Le motif est interprété "
+"selon les même règles que <option>-n</option>. <option>-N</option> peut aussi"
+" être répété pour exclure des schémas correspondants à différents motifs."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:470
+msgid ""
+"When both <option>-n</option> and <option>-N</option> are given, the behavior"
+" is to dump just the schemas that match at least one <option>-n</option> "
+"switch but no <option>-N</option> switches. If <option>-N</option> appears "
+"without <option>-n</option>, then schemas matching <option>-N</option> are "
+"excluded from what is otherwise a normal dump."
+msgstr ""
+"Lorsque les options <option>-n</option> et <option>-N</option> sont toutes "
+"deux spécifiées, seuls les schémas correspondants à au moins une option "
+"<option>-n</option> mais à aucune option <option>-N</option> sont exportés. "
+"Si <option>-N</option> est utilisé sans <option>-n</option>, alors les "
+"schémas correspondants à <option>-N</option> sont simplement exclus de "
+"l'export normal."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:480
+msgid "<option>-O</option>"
+msgstr "<option>-O</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:481
+msgid "<option>--no-owner</option>"
+msgstr "<option>--no-owner</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:484
+msgid ""
+"Do not output commands to set ownership of objects to match the original "
+"database. By default, <application>pg_dump</application> issues "
+"<command>ALTER OWNER</command> or <command>SET SESSION "
+"AUTHORIZATION</command> statements to set ownership of created database "
+"objects. These statements will fail when the script is run unless it is "
+"started by a superuser (or the same user that owns all of the objects in the "
+"script). To make a script that can be restored by any user, but will give "
+"that user ownership of all the objects, specify <option>-O</option>."
+msgstr ""
+"N'émet pas les commandes destinées à définir les propriétaires des objets "
+"conformément à ceux de la base de données d'origine. Par défaut, "
+"<application>pg_dump</application> génère des instructions <command>ALTER "
+"OWNER</command> ou <command>SET SESSION AUTHORIZATION</command> pour rétablir"
+" la propriété des objets créés. Ces instructions échoueront lors de "
+"l'exécution du script, sauf si celui-ci est lancé par un superutilisateur ou "
+"par l'utilisateur propriétaire de tous les objets. L'option "
+"<option>-O</option> est utilisée pour créer un script qui puisse être "
+"restauré par n'importe quel utilisateur. En revanche, c'est cet utilisateur "
+"qui devient propriétaire de tous les objets."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:506
+msgid "<option>-R</option>"
+msgstr "<option>-R</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:507
+msgid "<option>--no-reconnect</option>"
+msgstr "<option>--no-reconnect</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:510
+msgid "This option is obsolete but still accepted for backwards compatibility."
+msgstr ""
+"Cette option est obsolète mais toujours acceptée pour des raisons de "
+"compatibilité ascendante."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:517
+msgid "<option>-s</option>"
+msgstr "<option>-s</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:518
+msgid "<option>--schema-only</option>"
+msgstr "<option>--schema-only</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:521
+msgid "Dump only the object definitions (schema), not data or statistics."
+msgstr ""
+"Exporte uniquement les définitions des objets (le schéma), sans les données "
+"ni les statistiques."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:524
+msgid ""
+"This option cannot be used with <option>--data-only</option> or "
+"<option>--statistics-only</option>. It is similar to, but for historical "
+"reasons not identical to, specifying <option>--section=pre-data "
+"--section=post-data</option>."
+msgstr ""
+"Cette option ne peut pas être utilisée avec <option>--data-only</option> ni "
+"avec <option>--statistics-only</option>. Elle est similaire à "
+"<option>--section=pre-data --section=post-data</option>, mais pour des "
+"raisons historiques, elle n'est pas strictement identique."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:531
+msgid ""
+"(Do not confuse this with the <option>--schema</option> option, which uses "
+"the word <quote>schema</quote> in a different meaning.)"
+msgstr ""
+"(Ne pas la confondre avec l'option <option>--schema</option> qui utilise le "
+"mot <quote>schema</quote> dans un contexte différent.)"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:535
+msgid ""
+"To exclude table data for only a subset of tables in the database, see "
+"<option>--exclude-table-data</option>."
+msgstr ""
+"Pour exclure les données de certaines tables seulement, voir "
+"<option>--exclude-table-data</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:542
+msgid "<option>-S <replaceable class=\"parameter\">username</replaceable></option>"
+msgstr ""
+"<option>-S <replaceable "
+"class=\"parameter\">nom_utilisateur</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:543
+msgid ""
+"<option>--superuser=<replaceable "
+"class=\"parameter\">username</replaceable></option>"
+msgstr ""
+"<option>--superuser=<replaceable "
+"class=\"parameter\">nom_utilisateur</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:546
+msgid ""
+"Specify the superuser user name to use when disabling triggers. This is "
+"relevant only if <option>--disable-triggers</option> is used. (Usually, it's "
+"better to leave this out, and instead start the resulting script as "
+"superuser.)"
+msgstr ""
+"Spécifie le nom de l'utilisateur superutilisateur à utiliser lors de la "
+"désactivation des triggers. Cela n'a d'intérêt que si l'option "
+"<option>--disable-triggers</option> est précisée. (En règle générale, il est "
+"préférable de ne pas utiliser cette option et de lancer le script généré en "
+"tant que superutilisateur.)"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:555
+msgid "<option>-t <replaceable class=\"parameter\">pattern</replaceable></option>"
+msgstr "<option>-t <replaceable class=\"parameter\">motif</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:556
+msgid ""
+"<option>--table=<replaceable "
+"class=\"parameter\">pattern</replaceable></option>"
+msgstr ""
+"<option>--table=<replaceable class=\"parameter\">motif</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:559
+msgid ""
+"Dump only tables with names matching <replaceable "
+"class=\"parameter\">pattern</replaceable>. Multiple tables can be selected by"
+" writing multiple <option>-t</option> switches. The <replaceable "
+"class=\"parameter\">pattern</replaceable> parameter is interpreted as a "
+"pattern according to the same rules used by <application>psql</application>'s"
+" <literal>\\d</literal> commands (see <xref linkend=\"app-psql-patterns\"/>),"
+" so multiple tables can also be selected by writing wildcard characters in "
+"the pattern. When using wildcards, be careful to quote the pattern if needed "
+"to prevent the shell from expanding the wildcards; see <xref linkend=\"pg-"
+"dump-examples\"/> below."
+msgstr ""
+"Exporte uniquement les tables dont le nom correspond au <replaceable "
+"class=\"parameter\">motif</replaceable>. Plusieurs tables sont "
+"sélectionnables en utilisant plusieurs fois l'option <option>-t</option>. Le "
+"<replaceable class=\"parameter\">motif</replaceable> est interprété selon les"
+" mêmes règles que les commandes <literal>\\d</literal> de "
+"<application>psql</application> (voir <xref linkend=\"app-psql-patterns\"/>),"
+" ce qui permet ainsi de sélectionner plusieurs tables à l'aide de jokers. "
+"Dans ce cas, prenez soin d'encadrer le motif de guillemets simples si "
+"nécessaire, pour empêcher le shell de les interpréter. Voir <xref "
+"linkend=\"pg-dump-examples\"/> ci-dessous."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:573
+msgid ""
+"As well as tables, this option can be used to dump the definition of matching"
+" views, materialized views, foreign tables, and sequences. It will not dump "
+"the contents of views or materialized views, and the contents of foreign "
+"tables will only be dumped if the corresponding foreign server is specified "
+"with <option>--include-foreign-data</option>."
+msgstr ""
+"En plus des tables, cette option permet également d'exporter la définition "
+"des vues, vues matérialisées, tables externes et séquences correspondantes au"
+" motif. Elle n'exporte pas le contenu des vues ou des vues matérialisées, et "
+"le contenu des tables externes n'est exporté que si le serveur distant "
+"correspondant est spécifié avec l'option <option>--include-foreign-"
+"data</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:581
+msgid ""
+"The <option>-n</option> and <option>-N</option> switches have no effect when "
+"<option>-t</option> is used, because tables selected by <option>-t</option> "
+"will be dumped regardless of those switches, and non-table objects will not "
+"be dumped."
+msgstr ""
+"Les options <option>-n</option> et <option>-N</option> n'ont aucun effet "
+"quand l'option <option>-t</option> est utilisée car les tables sélectionnées "
+"par <option>-t</option> sont exportées quelle que soit la valeur des options "
+"relatives aux schémas. Les objets qui ne sont pas des tables ne sont pas "
+"exportés."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:591
+msgid "<option>-T <replaceable class=\"parameter\">pattern</replaceable></option>"
+msgstr "<option>-T <replaceable class=\"parameter\">motif</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:592
+msgid ""
+"<option>--exclude-table=<replaceable "
+"class=\"parameter\">pattern</replaceable></option>"
+msgstr ""
+"<option>--exclude-table=<replaceable "
+"class=\"parameter\">motif</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:595
+msgid ""
+"Do not dump any tables matching <replaceable "
+"class=\"parameter\">pattern</replaceable>. The pattern is interpreted "
+"according to the same rules as for <option>-t</option>. <option>-T</option> "
+"can be given more than once to exclude tables matching any of several "
+"patterns."
+msgstr ""
+"N'exporte aucune table correspondante au <replaceable "
+"class=\"parameter\">motif</replaceable> spécifié. Le motif est interprété "
+"selon les mêmes règles que pour l'option <option>-t</option>. L'option "
+"<option>-T</option> peut être répétée pour exclure plusieurs tables "
+"correspondantes à différents motifs."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:603
+msgid ""
+"When both <option>-t</option> and <option>-T</option> are given, the behavior"
+" is to dump just the tables that match at least one <option>-t</option> "
+"switch but no <option>-T</option> switches. If <option>-T</option> appears "
+"without <option>-t</option>, then tables matching <option>-T</option> are "
+"excluded from what is otherwise a normal dump."
+msgstr ""
+"Lorsque les options <option>-t</option> et <option>-T</option> sont toutes "
+"deux spécifiées, seuls les tables correspondantes à au moins une option "
+"<option>-t</option> mais à aucune option <option>-T</option> sont exportées. "
+"Si <option>-T</option> est utilisé sans <option>-t</option>, alors les tables"
+" correspondantes à <option>-N</option> sont simplement exclues de l'export "
+"normal."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:613
+msgid "<option>-v</option>"
+msgstr "<option>-v</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:614
+msgid "<option>--verbose</option>"
+msgstr "<option>--verbose</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:617
+msgid ""
+"Specifies verbose mode. This will cause <application>pg_dump</application> to"
+" output detailed object comments and start/stop times to the dump file, and "
+"progress messages to standard error. Repeating the option causes additional "
+"debug-level messages to appear on standard error."
+msgstr ""
+"Mode verbeux. <application>pg_dump</application> inclut des commentaires "
+"détaillés sur les objets et les heures de début et de fin dans le fichier "
+"d'export. Des messages de progression sont également affichés sur la sortie "
+"d'erreur standard. Répéter l'option entraîne l'apparition de messages de "
+"débogage supplémentaires sur la sortie d'erreur standard."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:628
+msgid "<option>-V</option>"
+msgstr "<option>-V</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:629
+msgid "<option>--version</option>"
+msgstr "<option>--version</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:632
+msgid "Print the <application>pg_dump</application> version and exit."
+msgstr "Affiche la version de <application>pg_dump</application> puis quitte."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:638
+msgid "<option>-x</option>"
+msgstr "<option>-x</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:639
+msgid "<option>--no-privileges</option>"
+msgstr "<option>--no-privileges</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:640
+msgid "<option>--no-acl</option>"
+msgstr "<option>--no-acl</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:643
+msgid "Prevent dumping of access privileges (grant/revoke commands)."
+msgstr "Les droits d'accès (commandes grant/revoke) ne sont pas exportés."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:649
+msgid "<option>-Z <replaceable class=\"parameter\">level</replaceable></option>"
+msgstr "<option>-Z <replaceable class=\"parameter\">niveau</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:650
+msgid ""
+"<option>-Z <replaceable "
+"class=\"parameter\">method</replaceable></option>[:<replaceable>detail</replaceable>]"
+msgstr ""
+"<option>-Z <replaceable "
+"class=\"parameter\">method</replaceable></option>[:<replaceable>detail</replaceable>]"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:651
+msgid ""
+"<option>--compress=<replaceable "
+"class=\"parameter\">level</replaceable></option>"
+msgstr ""
+"<option>--compress=<replaceable "
+"class=\"parameter\">niveau</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:652
+msgid ""
+"<option>--compress=<replaceable "
+"class=\"parameter\">method</replaceable></option>[:<replaceable>detail</replaceable>]"
+msgstr ""
+"<option>--compress=<replaceable "
+"class=\"parameter\">method</replaceable></option>[:<replaceable>detail</replaceable>]"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:655
+msgid ""
+"Specify the compression method and/or the compression level to use. The "
+"compression method can be set to <literal>gzip</literal>, "
+"<literal>lz4</literal>, <literal>zstd</literal>, or <literal>none</literal> "
+"for no compression. A compression detail string can optionally be specified. "
+"If the detail string is an integer, it specifies the compression level. "
+"Otherwise, it should be a comma-separated list of items, each of the form "
+"<literal>keyword</literal> or <literal>keyword=value</literal>. Currently, "
+"the supported keywords are <literal>level</literal> and "
+"<literal>long</literal>."
+msgstr ""
+"Spécifie la méthode de compression et/ou le niveau de compression à utiliser."
+" La méthode de compression peut être <literal>gzip</literal>, "
+"<literal>lz4</literal>, <literal>zstd</literal>, ou <literal>none</literal> "
+"pour désactiver la compression. Des détails pour la compression peuvent être "
+"précisés. Si c'est un entier, cela correspond au niveau de compression. "
+"Autrement, il s'agit d'une liste d'éléments séparés par des virgules pouvant "
+"prendre la forme <literal>clé</literal> ou <literal>clé=valeur</literal>. "
+"Actuellement, les mots clés supportés sont <literal>level</literal> et "
+"<literal>long</literal>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:668
+msgid ""
+"If no compression level is specified, the default compression level will be "
+"used. If only a level is specified without mentioning an algorithm, "
+"<literal>gzip</literal> compression will be used if the level is greater than"
+" <literal>0</literal>, and no compression will be used if the level is "
+"<literal>0</literal>."
+msgstr ""
+"Si aucun niveau de compression n'est spécifié, le niveau de compression par "
+"défaut sera utilisé. Si seul un niveau est spécifié sans mentionner "
+"d'algorithme, la compression <literal>gzip</literal> sera utilisée si le "
+"niveau est supérieur à <literal>0</literal>, et aucune compression ne sera "
+"utilisée si le niveau est <literal>0</literal>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:676
+msgid ""
+"For the custom and directory archive formats, this specifies compression of "
+"individual table-data segments, and the default is to compress using "
+"<literal>gzip</literal> at a moderate level. For plain text output, setting a"
+" nonzero compression level causes the entire output file to be compressed, as"
+" though it had been fed through <application>gzip</application>, "
+"<application>lz4</application>, or <application>zstd</application>; but the "
+"default is not to compress. With zstd compression, <literal>long</literal> "
+"mode may improve the compression ratio, at the cost of increased memory use."
+msgstr ""
+"Pour les formats <quote>custom</quote> et <quote>directory</quote>, ce "
+"paramètre spécifie la compression des segments de données de table "
+"individuellement, et par défaut la compression se fait à l'aide de "
+"<literal>gzip</literal> à un niveau modéré. Pour le format texte simple, la "
+"définition d'un niveau de compression non nul entraîne la compression de "
+"l'ensemble du fichier de sortie, comme s'il était passé par "
+"<application>gzip</application>, <application>lz4</application>, ou "
+"<application>zstd</application>&nbsp;; mais par défaut, il n'y a pas de "
+"compression. Avec la compression zstd, le mode <literal>long</literal> peut "
+"améliorer le taux de compression, au prix d'une utilisation accrue de la "
+"mémoire."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:687
+msgid "The tar archive format currently does not support compression at all."
+msgstr "Le format d'archive tar ne supporte pas la compression."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:693
+msgid "<option>--binary-upgrade</option>"
+msgstr "<option>--binary-upgrade</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:696
+msgid ""
+"This option is for use by in-place upgrade utilities. Its use for other "
+"purposes is not recommended or supported. The behavior of the option may "
+"change in future releases without notice."
+msgstr ""
+"Cette option est destinée à être utilisée par les utilitaires de mise à jour "
+"en ligne. Son utilisation dans d'autres buts n'est ni recommandée ni "
+"supportée. Le comportement de cette option peut changer dans les futures "
+"versions sans avertissement."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:705
+msgid "<option>--column-inserts</option>"
+msgstr "<option>--column-inserts</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:706
+msgid "<option>--attribute-inserts</option>"
+msgstr "<option>--attribute-inserts</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:709
+msgid ""
+"Dump data as <command>INSERT</command> commands with explicit column names "
+"(<literal>INSERT INTO <replaceable>table</replaceable> "
+"(<replaceable>column</replaceable>, ...) VALUES ...</literal>). This will "
+"make restoration very slow; it is mainly useful for making dumps that can be "
+"loaded into non-<productname>PostgreSQL</productname> databases. Any error "
+"during restoring will cause only rows that are part of the problematic "
+"<command>INSERT</command> to be lost, rather than the entire table contents."
+msgstr ""
+"Extrait les données en tant que commandes <command>INSERT</command> avec des "
+"noms de colonnes explicites (<literal>INSERT INTO "
+"<replaceable>table</replaceable> (<replaceable>colonne</replaceable>, ...) "
+"VALUES ...</literal>). Ceci rendra la restauration très lente&nbsp;; c'est "
+"surtout utile pour créer des exports qui puissent être chargés dans des bases"
+" de données autres que <productname>PostgreSQL</productname>. Toute erreur "
+"lors du rechargement causera la perte uniquement des lignes faisant partie du"
+" <command>INSERT</command> problématique, et pas du contenu complet de la "
+"table."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:724
+msgid "<option>--disable-dollar-quoting</option>"
+msgstr "<option>--disable-dollar-quoting</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:727
+msgid ""
+"This option disables the use of dollar quoting for function bodies, and "
+"forces them to be quoted using SQL standard string syntax."
+msgstr ""
+"Cette option désactive l'utilisation du caractère dollar comme délimiteur de "
+"corps de fonctions, et force leur délimitation en tant que chaîne SQL "
+"standard."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:734
+msgid "<option>--disable-triggers</option>"
+msgstr "<option>--disable-triggers</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:737
+msgid ""
+"This option is relevant only when creating a dump that includes data but does"
+" not include schema. It instructs <application>pg_dump</application> to "
+"include commands to temporarily disable triggers on the target tables while "
+"the data is restored. Use this if you have referential integrity checks or "
+"other triggers on the tables that you do not want to invoke during data "
+"restore."
+msgstr ""
+"Cette option ne s'applique que dans le cas d'un export incluant les données "
+"mais pas la structure. Ceci demande à <application>pg_dump</application> "
+"d'inclure des commandes pour désactiver temporairement les triggers sur les "
+"tables cibles pendant que les données sont rechargées. Utilisez cette option "
+"si, sur vos tables, vous avez des contraintes d'intégrité ou des triggers que"
+" vous ne voulez pas invoquer pendant le rechargement."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:747
+msgid ""
+"Presently, the commands emitted for <option>--disable-triggers</option> must "
+"be done as superuser. So, you should also specify a superuser name with "
+"<option>-S</option>, or preferably be careful to start the resulting script "
+"as a superuser."
+msgstr ""
+"À l'heure actuelle, les commandes émises par <option>--disable-"
+"triggers</option> doivent être exécutées en tant que superutilisateur. Par "
+"conséquent, vous devez aussi spécifier un nom de superutilisateur avec "
+"<option>-S</option>, ou préférablement faire attention à lancer le script "
+"généré en tant que superutilisateur."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:762
+msgid "<option>--enable-row-security</option>"
+msgstr "<option>--enable-row-security</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:765
+msgid ""
+"This option is relevant only when dumping the contents of a table which has "
+"row security. By default, <application>pg_dump</application> will set <xref "
+"linkend=\"guc-row-security\"/> to off, to ensure that all data is dumped from"
+" the table. If the user does not have sufficient privileges to bypass row "
+"security, then an error is thrown. This parameter instructs "
+"<application>pg_dump</application> to set <xref linkend=\"guc-row-"
+"security\"/> to on instead, allowing the user to dump the parts of the "
+"contents of the table that they have access to."
+msgstr ""
+"Cette option est seulement utile lors de l'export du contenu d'une table "
+"disposant du mode de sécurité niveau ligne. Par défaut, "
+"<application>pg_dump</application> configurera <xref linkend=\"guc-row-"
+"security\"/> à off pour s'assurer que toutes les données de la table soient "
+"exportées. Si l'utilisateur n'a pas les droits suffisant pour contourner la "
+"sécurité niveau ligne, alors une erreur est renvoyée. Ce paramètre force "
+"<application>pg_dump</application> à configurer <xref linkend=\"guc-row-"
+"security\"/> à on, permettant à l'utilisateur d'exporter uniquement les "
+"parties de la table auxquelles il a accès."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:776
+msgid ""
+"Note that if you use this option currently, you probably also want the dump "
+"be in <command>INSERT</command> format, as the <command>COPY FROM</command> "
+"during restore does not support row security."
+msgstr ""
+"Notez que si vous utilisez actuellement cette option, vous souhaiterez "
+"probablement que l'export soit effectué au format <command>INSERT</command> "
+"car l'instruction <command>COPY FROM</command> utilisée lors de la "
+"restauration ne prend pas en charge la sécurité niveau ligne."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:784
+msgid ""
+"<option>--exclude-extension=<replaceable "
+"class=\"parameter\">pattern</replaceable></option>"
+msgstr ""
+"<option>--exclude-extension=<replaceable "
+"class=\"parameter\">motif</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:787
+msgid ""
+"Do not dump any extensions matching <replaceable "
+"class=\"parameter\">pattern</replaceable>. The pattern is interpreted "
+"according to the same rules as for <option>-e</option>. <option>--exclude-"
+"extension</option> can be given more than once to exclude extensions matching"
+" any of several patterns."
+msgstr ""
+"N'exporte pas les extensions correspondantes au <replaceable "
+"class=\"parameter\">motif</replaceable> spécifié. Le motif est interprété "
+"selon les mêmes règles que pour l'option <option>-e</option>. "
+"<option>--exclude-extension</option> peut être utilisé plus d'une fois pour "
+"exclure des extensions dont le nom correspond à des motifs différents."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:795
+msgid ""
+"When both <option>-e</option> and <option>--exclude-extension</option> are "
+"given, the behavior is to dump just the extensions that match at least one "
+"<option>-e</option> switch but no <option>--exclude-extension</option> "
+"switches. If <option>--exclude-extension</option> appears without "
+"<option>-e</option>, then extensions matching <option>--exclude-"
+"extension</option> are excluded from what is otherwise a normal dump."
+msgstr ""
+"Lorsque les options <option>-e</option> et <option>--exclude-"
+"extension</option> sont toutes deux spécifiées, seules les extensions "
+"correspondantes à au moins une option <option>-e</option> mais à aucune "
+"option <option>--exclude-extension</option> sont exportées. Si "
+"<option>--exclude-extension</option> est utilisé sans <option>-e</option>, "
+"les extensions correspondantes sont simplement exclues de l'export normal."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:805
+msgid ""
+"<option>--exclude-table-and-children=<replaceable "
+"class=\"parameter\">pattern</replaceable></option>"
+msgstr ""
+"<option>--exclude-table-and-children=<replaceable "
+"class=\"parameter\">motif</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:808
+msgid ""
+"This is the same as the <option>-T</option>/<option>--exclude-table</option> "
+"option, except that it also excludes any partitions or inheritance child "
+"tables of the table(s) matching the <replaceable "
+"class=\"parameter\">pattern</replaceable>."
+msgstr ""
+"Cette option fonctionne de la même manière que l'option "
+"<option>-T</option>/<option>--exclude-table</option>, à l'exception qu'elle "
+"exclut également les partitions et les tables enfants des tables dont le nom "
+"correspond au <replaceable class=\"parameter\">motif</replaceable>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:818
+msgid ""
+"<option>--exclude-table-data=<replaceable "
+"class=\"parameter\">pattern</replaceable></option>"
+msgstr ""
+"<option>--exclude-table-data=<replaceable "
+"class=\"parameter\">motif</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:821
+msgid ""
+"Do not dump data for any tables matching <replaceable "
+"class=\"parameter\">pattern</replaceable>. The pattern is interpreted "
+"according to the same rules as for <option>-t</option>. <option>--exclude-"
+"table-data</option> can be given more than once to exclude tables matching "
+"any of several patterns. This option is useful when you need the definition "
+"of a particular table even though you do not need the data in it."
+msgstr ""
+"N'exporte pas les données des tables correspondantes au <replaceable "
+"class=\"parameter\">motif</replaceable> spécifié. Le motif est interprété "
+"selon les même règles que pour l'option <option>-t</option>. "
+"<option>--exclude-table-data</option> peut être répété pour exclure les "
+"données de tables dont le nom correspond à des motifs différents. Cette "
+"option est utile quand vous avez besoin de la définition d'une table "
+"particulière mais pas de ses données."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:830
+msgid ""
+"To exclude data for all tables in the database, see <option>--schema-"
+"only</option> or <option>--statistics-only</option>."
+msgstr ""
+"Pour exclure les données de toutes les tables de la base, voir "
+"<option>--schema-only</option> ou <option>--statistics-only</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:837
+msgid ""
+"<option>--exclude-table-data-and-children=<replaceable "
+"class=\"parameter\">pattern</replaceable></option>"
+msgstr ""
+"<option>--exclude-table-data-and-children=<replaceable "
+"class=\"parameter\">motif</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:840
+msgid ""
+"This is the same as the <option>--exclude-table-data</option> option, except "
+"that it also excludes data of any partitions or inheritance child tables of "
+"the table(s) matching the <replaceable "
+"class=\"parameter\">pattern</replaceable>."
+msgstr ""
+"Cette option fonctionne de la même manière que l'option <option>--exclude-"
+"table-data</option>, à la différence qu'elle exclut également les données des"
+" partitions et des tables enfants des tables dont le nom correspond au "
+"<replaceable class=\"parameter\">motif</replaceable>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:849
+msgid ""
+"<option>--extra-float-digits=<replaceable "
+"class=\"parameter\">ndigits</replaceable></option>"
+msgstr ""
+"<option>--extra-float-digits=<replaceable "
+"class=\"parameter\">nchiffres</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:852
+msgid ""
+"Use the specified value of <option>extra_float_digits</option> when dumping "
+"floating-point data, instead of the maximum available precision. Routine "
+"dumps made for backup purposes should not use this option."
+msgstr ""
+"Utilise la valeur spécifiée pour <option>extra_float_digits</option> lors de "
+"l'export de valeurs en virgule flottante, au lieu de la précision maximale "
+"disponible. Cette option ne doit pas être utilisée pour des exports de "
+"routine effectués à des fins de sauvegarde."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:860
+msgid ""
+"<option>--filter=<replaceable "
+"class=\"parameter\">filename</replaceable></option>"
+msgstr ""
+"<option>--filter=<replaceable "
+"class=\"parameter\">filename</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:863
+msgid ""
+"Specify a filename from which to read patterns for objects to include or "
+"exclude from the dump. The patterns are interpreted according to the same "
+"rules as the corresponding options: "
+"<option>-t</option>/<option>--table</option>, <option>--table-and-"
+"children</option>, <option>-T</option>/<option>--exclude-table</option>, and "
+"<option>--exclude-table-and-children</option> for tables, "
+"<option>-n</option>/<option>--schema</option> and "
+"<option>-N</option>/<option>--exclude-schema</option> for schemas, "
+"<option>--include-foreign-data</option> for data on foreign servers, "
+"<option>--exclude-table-data</option> and <option>--exclude-table-data-and-"
+"children</option> for table data, and "
+"<option>-e</option>/<option>--extension</option> and <option>--exclude-"
+"extension</option> for extensions. To read from <literal>STDIN</literal>, use"
+" <filename>-</filename> as the filename. The <option>--filter</option> option"
+" can be specified in conjunction with the above listed options for including "
+"or excluding objects, and can also be specified more than once for multiple "
+"filter files."
+msgstr ""
+"Spécifie un fichier à partir duquel lire les motifs des objets à inclure ou à"
+" exclure de l'export. Les motifs sont interprétés selon les mêmes règles que "
+"pour les options correspondantes&nbsp;: "
+"<option>-t</option>/<option>--table</option>, <option>--table-and-"
+"children</option>, <option>-T</option>/<option>--exclude-table</option> et "
+"<option>--exclude-table-and-children</option> pour les tables, "
+"<option>-n</option>/<option>--schema</option> et "
+"<option>-N</option>/<option>--exclude-schema</option> pour les schémas, "
+"<option>--include-foreign-data</option> pour les données des serveurs "
+"distants, <option>--exclude-table-data</option> et <option>--exclude-table-"
+"data-and-children</option> pour les données des tables, et "
+"<option>-e</option>/<option>--extension</option> ainsi que <option>--exclude-"
+"extension</option> pour les extensions. Pour lire depuis "
+"<literal>STDIN</literal>, utilisez <filename>-</filename> comme nom de "
+"fichier. L'option <option>--filter</option> peut être utilisée en complément "
+"des options ci-dessus pour inclure ou exclure des objets, et peut également "
+"être spécifiée plusieurs fois afin d'utiliser plusieurs fichiers de filtre."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:885
+msgid "The file lists one object pattern per row, with the following format:"
+msgstr ""
+"Le fichier contient un motif d'objet par ligne, selon le format "
+"suivant&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:892
+msgid ""
+"The first keyword specifies whether the objects matched by the pattern are to"
+" be included or excluded. The second keyword specifies the type of object to "
+"be filtered using the pattern:"
+msgstr ""
+"Le premier mot clé indique si les objets correspondants au motif doivent être"
+" inclus ou exclus. Le second mot clé précise le type d'objet à filtrer à "
+"l'aide du motif&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para
+#: ref/pg_dump.sgml:898
+msgid ""
+"<literal>extension</literal>: extensions. This works like the "
+"<option>-e</option>/<option>--extension</option> or <option>--exclude-"
+"extension</option> option."
+msgstr ""
+"<literal>extension</literal>&nbsp;: extensions. Fonctionne comme les options "
+"<option>-e</option>/<option>--extension</option> et <option>--exclude-"
+"extension</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para
+#: ref/pg_dump.sgml:905
+msgid ""
+"<literal>foreign_data</literal>: data on foreign servers. This works like the"
+" <option>--include-foreign-data</option> option. This keyword can only be "
+"used with the <literal>include</literal> keyword."
+msgstr ""
+"<literal>foreign_data</literal>&nbsp;: données sur des serveurs distants. "
+"Fonctionne comme l'option <option>--include-foreign-data</option>. Ce mot clé"
+" ne peut être utilisé qu'avec le mot clé <literal>include</literal>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para
+#: ref/pg_dump.sgml:912
+msgid ""
+"<literal>table</literal>: tables. This works like the "
+"<option>-t</option>/<option>--table</option> or "
+"<option>-T</option>/<option>--exclude-table</option> option."
+msgstr ""
+"<literal>table</literal>&nbsp;: tables. Fonctionne comme les options "
+"<option>-t</option>/<option>--table</option> et "
+"<option>-T</option>/<option>--exclude-table</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para
+#: ref/pg_dump.sgml:919
+msgid ""
+"<literal>table_and_children</literal>: tables including any partitions or "
+"inheritance child tables. This works like the <option>--table-and-"
+"children</option> or <option>--exclude-table-and-children</option> option."
+msgstr ""
+"<literal>table_and_children</literal>&nbsp;: tables, incluant les partitions "
+"ou les tables enfants par héritage. Fonctionne comme les options "
+"<option>--table-and-children</option> et <option>--exclude-table-and-"
+"children</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para
+#: ref/pg_dump.sgml:927
+msgid ""
+"<literal>table_data</literal>: table data of any tables matching "
+"<replaceable>pattern</replaceable>. This works like the <option>--exclude-"
+"table-data</option> option. This keyword can only be used with the "
+"<literal>exclude</literal> keyword."
+msgstr ""
+"<literal>table_data</literal>: données des tables correspondantes au "
+"<replaceable>pattern</replaceable>. Fonctionne comme l'option "
+"<option>--exclude-table-data</option>. Ce mot clé ne peut être utilisé "
+"qu'avec le mot clé <literal>exclude</literal>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para
+#: ref/pg_dump.sgml:935
+msgid ""
+"<literal>table_data_and_children</literal>: table data of any tables matching"
+" <replaceable>pattern</replaceable> as well as any partitions or inheritance "
+"children of the table(s). This works like the <option>--exclude-table-data-"
+"and-children</option> option. This keyword can only be used with the "
+"<literal>exclude</literal> keyword."
+msgstr ""
+"<literal>table_data_and_children</literal>&nbsp;: données des tables "
+"correspondantes au <replaceable>pattern</replaceable>, ainsi que les "
+"partitions ou les tables enfants par héritage de la table sélectionnée. "
+"Fonctionne comme l'option <option>--exclude-table-data-and-children</option>."
+" Ce mot clé ne peut être utilisé qu'avec le mot clé "
+"<literal>exclude</literal>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para
+#: ref/pg_dump.sgml:944
+msgid ""
+"<literal>schema</literal>: schemas. This works like the "
+"<option>-n</option>/<option>--schema</option> or "
+"<option>-N</option>/<option>--exclude-schema</option> option."
+msgstr ""
+"<literal>schema</literal>&nbsp;: schémas. Fonctionne comme les options "
+"<option>-n</option>/<option>--schema</option> et "
+"<option>-N</option>/<option>--exclude-schema</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:953
+msgid ""
+"Lines starting with <literal>#</literal> are considered comments and ignored."
+" Comments can be placed after an object pattern row as well. Blank lines are "
+"also ignored. See <xref linkend=\"app-psql-patterns\"/> for how to perform "
+"quoting in patterns."
+msgstr ""
+"Les lignes commençant par <literal>#</literal> sont considérées comme des "
+"commentaires et sont ignorées. Des commentaires peuvent aussi être placés à "
+"la suite d'une ligne contenant un motif d'objet. Les lignes vides sont elles-"
+"aussi ignorées. Voir <xref linkend=\"app-psql-patterns\"/> pour savoir "
+"comment réaliser l'échappement dans les motifs."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:960
+msgid ""
+"Example files are listed below in the <xref linkend=\"pg-dump-examples\"/> "
+"section."
+msgstr ""
+"Les fichiers d'exemple sont listés ci-dessous dans la section <xref "
+"linkend=\"pg-dump-examples\"/>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:968
+msgid "<option>--if-exists</option>"
+msgstr "<option>--if-exists</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:971
+msgid ""
+"Use <literal>DROP ... IF EXISTS</literal> commands to drop objects in "
+"<option>--clean</option> mode. This suppresses <quote>does not exist</quote> "
+"errors that might otherwise be reported. This option is not valid unless "
+"<option>--clean</option> is also specified."
+msgstr ""
+"Utilise des commandes <literal>DROP ... IF EXISTS</literal> pour supprimer "
+"des objets dans le mode <option>--clean</option>. Cela permet de supprimer "
+"les erreurs <quote>does not exist</quote> qui seraient renvoyées sinon. Cette"
+" option n'est pas valide sauf si <option>--clean</option> est aussi indiquée."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:981
+msgid ""
+"<option>--include-foreign-data=<replaceable "
+"class=\"parameter\">foreignserver</replaceable></option>"
+msgstr ""
+"<option>--include-foreign-data=<replaceable "
+"class=\"parameter\">foreignserver</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:984
+msgid ""
+"Dump the data for any foreign table with a foreign server matching "
+"<replaceable class=\"parameter\">foreignserver</replaceable> pattern. "
+"Multiple foreign servers can be selected by writing multiple "
+"<option>--include-foreign-data</option> switches. Also, the <replaceable "
+"class=\"parameter\">foreignserver</replaceable> parameter is interpreted as a"
+" pattern according to the same rules used by "
+"<application>psql</application>'s <literal>\\d</literal> commands (see <xref "
+"linkend=\"app-psql-patterns\"/>), so multiple foreign servers can also be "
+"selected by writing wildcard characters in the pattern. When using wildcards,"
+" be careful to quote the pattern if needed to prevent the shell from "
+"expanding the wildcards; see <xref linkend=\"pg-dump-examples\"/> below. The "
+"only exception is that an empty pattern is disallowed."
+msgstr ""
+"Exporte les données de toute table externe dont le serveur distant correspond"
+" à <replaceable class=\"parameter\">foreignserver</replaceable>. Plusieurs "
+"serveurs distants peuvent être sélectionnés en répétant l'option "
+"<option>--include-foreign-data</option>. De plus, le paramètre <replaceable "
+"class=\"parameter\">foreignserver</replaceable> est interprété comme un motif"
+" selon les mêmes règles que celles utilisées par les commandes "
+"<literal>\\d</literal> de <application>psql</application> (voir <xref "
+"linkend=\"app-psql-patterns\"/>), ce qui permet ainsi de sélectionner "
+"plusieurs serveurs distants en utilisant des caractères joker dans le motif. "
+"Lors de l'utilisation des jokers, prenez soin d'encadrer le motif de "
+"guillemets simples si nécessaire, pour empêcher le shell de les "
+"interpréter&nbsp;; voir <xref linkend=\"pg-dump-examples\"/> ci-dessous. Le "
+"seule exception est qu'un motif vide n'est pas autorisé."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/note/para
+#: ref/pg_dump.sgml:1001
+msgid ""
+"Using wildcards in <option>--include-foreign-data</option> may result in "
+"access to unexpected foreign servers. Also, to use this option securely, make"
+" sure that the named server must have a trusted owner."
+msgstr ""
+"L'utilisation de jokers dans <option>--include-foreign-data</option> pourrait"
+" donner accès à des serveurs distants inattendus. De plus, pour utiliser "
+"cette option en toute sécurité, assurez-vous que le serveur ciblé a un "
+"propriétaire de confiance."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/note/para
+#: ref/pg_dump.sgml:1009
+msgid ""
+"When <option>--include-foreign-data</option> is specified, "
+"<application>pg_dump</application> does not check that the foreign table is "
+"writable. Therefore, there is no guarantee that the results of a foreign "
+"table dump can be successfully restored."
+msgstr ""
+"Quand <option>--include-foreign-data</option> est précisé, "
+"<application>pg_dump</application> ne vérifie pas que la table externe est "
+"accessible en écriture. De ce fait, il n'y a pas de garantie que l'export des"
+" données de la table distante pourra être restauré sans erreurs."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1019
+msgid "<option>--inserts</option>"
+msgstr "<option>--inserts</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1022
+msgid ""
+"Dump data as <command>INSERT</command> commands (rather than "
+"<command>COPY</command>). This will make restoration very slow; it is mainly "
+"useful for making dumps that can be loaded into "
+"non-<productname>PostgreSQL</productname> databases. Any error during "
+"restoring will cause only rows that are part of the problematic "
+"<command>INSERT</command> to be lost, rather than the entire table contents. "
+"Note that the restore might fail altogether if you have rearranged column "
+"order. The <option>--column-inserts</option> option is safe against column "
+"order changes, though even slower."
+msgstr ""
+"Extrait les données en tant que commandes <command>INSERT</command> (plutôt "
+"que <command>COPY</command>). Ceci rendra la restauration très lente&nbsp;; "
+"c'est surtout utile pour créer des exports qui puissent être chargés dans des"
+" bases de données autres que <productname>PostgreSQL</productname>. Toute "
+"erreur lors du rechargement causera uniquement la perte des lignes faisant "
+"partie du <command>INSERT</command> problématique, et pas du contenu complet "
+"de de la table. Notez que la restauration pourrait échouer si vous avez "
+"modifié l'ordre des colonnes. L'option <option>--column-inserts</option> "
+"protège contre les changements d'ordre des colonnes au prix de lenteurs "
+"supplémentaires."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1037
+msgid "<option>--load-via-partition-root</option>"
+msgstr "<option>--load-via-partition-root</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1040
+msgid ""
+"When dumping data for a table partition, make the <command>COPY</command> or "
+"<command>INSERT</command> statements target the root of the partitioning "
+"hierarchy that contains it, rather than the partition itself. This causes the"
+" appropriate partition to be re-determined for each row when the data is "
+"loaded. This may be useful when restoring data on a server where rows do not "
+"always fall into the same partitions as they did on the original server. That"
+" could happen, for example, if the partitioning column is of type text and "
+"the two systems have different definitions of the collation used to sort the "
+"partitioning column."
+msgstr ""
+"Lors de l'export de données d'une partition, les instructions "
+"<command>COPY</command> ou <command>INSERT</command> cibleront la racine du "
+"partitionnement à laquelle elle appartient, plutôt que la partition elle-"
+"même. Cela entraîne une réévaluation de la partition appropriée pour chaque "
+"ligne au moment du chargement. Ceci peut être utile lors de la restauration "
+"sur un serveur où les lignes ne seraient pas forcément réparties dans les "
+"mêmes partitions que sur le serveur d'origine. Cela peut se produire, par "
+"exemple, si la colonne de partitionnement est de type text et que les deux "
+"systèmes ont des définitions différentes du collationnement utilisé pour "
+"trier cette colonne."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1055
+msgid ""
+"<option>--lock-wait-timeout=<replaceable "
+"class=\"parameter\">timeout</replaceable></option>"
+msgstr ""
+"<option>--lock-wait-timeout=<replaceable "
+"class=\"parameter\">expiration</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1058
+msgid ""
+"Do not wait forever to acquire shared table locks at the beginning of the "
+"dump. Instead fail if unable to lock a table within the specified "
+"<replaceable class=\"parameter\">timeout</replaceable>. The timeout may be "
+"specified in any of the formats accepted by <command>SET "
+"statement_timeout</command>. (Allowed formats vary depending on the server "
+"version you are dumping from, but an integer number of milliseconds is "
+"accepted by all versions.)"
+msgstr ""
+"Ne pas attendre indéfiniment l'acquisition de verrous partagés sur les tables"
+" au démarrage de l'export. L'opération échoue s'il est impossible de "
+"verrouiller une table dans le délai spécifié par le paramètre <replaceable "
+"class=\"parameter\">expiration</replaceable>. Le délai peut être exprimé dans"
+" l'un des formats acceptés par la commande <command>SET "
+"statement_timeout</command>. Les formats autorisés dépendent de la version du"
+" serveur sur laquelle l'export est effectué, mais une valeur entière en "
+"millisecondes est acceptée par toutes les versions."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1070
+msgid "<option>--no-comments</option>"
+msgstr "<option>--no-comments</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1073
+msgid "Do not dump <command>COMMENT</command> commands."
+msgstr "Ne pas exporter les instructions <command>COMMENT</command>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1079
+msgid "<option>--no-data</option>"
+msgstr "<option>--no-data</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1082
+msgid "Do not dump data."
+msgstr "Ne pas exporter les données."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1088
+msgid "<option>--no-policies</option>"
+msgstr "<option>--no-policies</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1091
+msgid "Do not dump row security policies."
+msgstr "Ne pas exporter les politiques de sécurité niveau ligne."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1097
+msgid "<option>--no-publications</option>"
+msgstr "<option>--no-publications</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1100
+msgid "Do not dump publications."
+msgstr "Ne pas exporter les publications."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1106
+msgid "<option>--no-schema</option>"
+msgstr "<option>--no-schema</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1109
+msgid "Do not dump schema (data definitions)."
+msgstr "Ne pas exporter les schémas (les définitions des données)."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1115
+msgid "<option>--no-security-labels</option>"
+msgstr "<option>--no-security-labels</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1118
+msgid "Do not dump security labels."
+msgstr "Ne pas exporter les labels de sécurité."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1124
+msgid "<option>--no-statistics</option>"
+msgstr "<option>--no-statistics</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1127
+msgid "Do not dump statistics. This is the default."
+msgstr "Ne pas exporter les statistiques. C'est le comportement par défaut."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1133
+msgid "<option>--no-subscriptions</option>"
+msgstr "<option>--no-subscriptions</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1136
+msgid "Do not dump subscriptions."
+msgstr "Ne pas exporter les souscriptions."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1142
+msgid "<option>--no-sync</option>"
+msgstr "<option>--no-sync</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1145
+msgid ""
+"By default, <command>pg_dump</command> will wait for all files to be written "
+"safely to disk. This option causes <command>pg_dump</command> to return "
+"without waiting, which is faster, but means that a subsequent operating "
+"system crash can leave the dump corrupt. Generally, this option is useful for"
+" testing but should not be used when dumping data from production "
+"installation."
+msgstr ""
+"Par défaut, <command>pg_dump</command> attend que tous les fichiers soient "
+"correctement écrits sur disque. Cette option permet à "
+"<command>pg_dump</command> de rendre la main immédiatement, sans attendre, ce"
+" qui est plus rapide, mais peut entraîner une corruption de l'export en cas "
+"d'arrêt brutal du système d'exploitation. De manière générale, cette option "
+"est utile pour les tests, mais ne doit pas être utilisée dans un "
+"environnement de production."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1156
+msgid "<option>--no-table-access-method</option>"
+msgstr "<option>--no-table-access-method</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1159
+msgid ""
+"Do not output commands to select table access methods. With this option, all "
+"objects will be created with whichever table access method is the default "
+"during restore."
+msgstr ""
+"Ne pas générer de commandes pour sélectionner les méthodes d'accès aux "
+"tables. Avec cette option, tous les objets seront créés en utilisant la "
+"méthode d'accès par défaut au moment de la restauration."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1173
+msgid "<option>--no-tablespaces</option>"
+msgstr "<option>--no-tablespaces</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1176
+msgid ""
+"Do not output commands to select tablespaces. With this option, all objects "
+"will be created in whichever tablespace is the default during restore."
+msgstr ""
+"Ne pas générer de commandes pour sélectionner les tablespaces. Avec cette "
+"option, tous les objets seront créés dans le tablespace par défaut au moment "
+"de la restauration."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1190
+msgid "<option>--no-toast-compression</option>"
+msgstr "<option>--no-toast-compression</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1193
+msgid ""
+"Do not output commands to set <acronym>TOAST</acronym> compression methods. "
+"With this option, all columns will be restored with the default compression "
+"setting."
+msgstr ""
+"Ne pas générer d'instructions pour définir les méthodes de compression "
+"<acronym>TOAST</acronym>. Avec cette option, toutes les colonnes seront "
+"restaurées avec la méthode de compression par défaut en vigueur au moment de "
+"la restauration."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1202
+msgid "<option>--no-unlogged-table-data</option>"
+msgstr "<option>--no-unlogged-table-data</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1205
+msgid ""
+"Do not dump the contents of unlogged tables and sequences. This option has no"
+" effect on whether or not the table and sequence definitions (schema) are "
+"dumped; it only suppresses dumping the table and sequence data. Data in "
+"unlogged tables and sequences is always excluded when dumping from a standby "
+"server."
+msgstr ""
+"Ne pas exporter le contenu des tables et séquences non journalisées "
+"(unlogged). Cette option n'a aucun effet sur l'export des définitions des "
+"tables et des séquences (le schéma)&nbsp;; elle supprime uniquement l'export "
+"des données. Les données des tables et séquences non journalisées sont "
+"toujours exclues lors d'un export depuis un serveur en standby."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1215
+msgid "<option>--on-conflict-do-nothing</option>"
+msgstr "<option>--on-conflict-do-nothing</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1218
+msgid ""
+"Add <literal>ON CONFLICT DO NOTHING</literal> to <command>INSERT</command> "
+"commands. This option is not valid unless <option>--inserts</option>, "
+"<option>--column-inserts</option> or <option>--rows-per-insert</option> is "
+"also specified."
+msgstr ""
+"Ajouter <literal>ON CONFLICT DO NOTHING</literal> aux commandes "
+"<command>INSERT</command>. Cette option n'est seulement valide que si "
+"<option>--inserts</option>, <option>--column-inserts</option> ou "
+"<option>--rows-per-insert</option> sont aussi spécifiés."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1228
+msgid "<option>--quote-all-identifiers</option>"
+msgstr "<option>--quote-all-identifiers</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1231
+msgid ""
+"Force quoting of all identifiers. This option is recommended when dumping a "
+"database from a server whose <productname>PostgreSQL</productname> major "
+"version is different from <application>pg_dump</application>'s, or when the "
+"output is intended to be loaded into a server of a different major version. "
+"By default, <application>pg_dump</application> quotes only identifiers that "
+"are reserved words in its own major version. This sometimes results in "
+"compatibility issues when dealing with servers of other versions that may "
+"have slightly different sets of reserved words. Using <option>--quote-all-"
+"identifiers</option> prevents such issues, at the price of a harder-to-read "
+"dump script."
+msgstr ""
+"Forcer la mise entre guillemets de tous les identifiants. Cette option est "
+"recommandée lorsqu'on exporte une base de données depuis un serveur dont la "
+"version majeure de <productname>PostgreSQL</productname> diffère de celle de "
+"<application>pg_dump</application>, ou lorsque l'export est destiné à être "
+"rechargé dans une version majeure différente. Par défaut, "
+"<application>pg_dump</application> ne met entre guillemets que les "
+"identifiants correspondants à des mots réservés dans sa propre version "
+"majeure. Cela peut parfois entraîner des problèmes de compatibilité avec des "
+"serveurs de versions différentes, dont la liste des mots réservés peut "
+"légèrement varier. L'utilisation de l'option <option>--quote-all-"
+"identifiers</option> permet d'éviter ce type de problème, au prix d'un script"
+" d'export moins lisible."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1246
+msgid ""
+"<option>--restrict-key=<replaceable "
+"class=\"parameter\">restrict_key</replaceable></option>"
+msgstr ""
+"<option>--restrict-key=<replaceable "
+"class=\"parameter\">restrict_key</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1249
+msgid ""
+"Use the provided string as the <application>psql</application> "
+"<command>\\restrict</command> key in the dump output. If no restrict key is "
+"specified, <application>pg_dump</application> will generate a random one as "
+"needed. Keys may contain only alphanumeric characters."
+msgstr ""
+"Utilise la chaîne fournie comme clé de <command>\\restrict</command> dans "
+"<application>psql</application> dans la sortie de la sauvegarde. Cela peut "
+"seulement être indiqué pour les sauvegardes textes, autrement dit quand "
+"<option>--format</option> être configuré à <literal>plain</literal> ou quand "
+"l'option <option>--format</option> est omise. Si aucune clé de restriction "
+"n'est indiqué, <application>pg_dump</application> en générera une "
+"aléatoirement si nécessaire. Les clés doivent contenir uniquement des "
+"caractères alphanumériques."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1256
+msgid ""
+"This option is primarily intended for testing purposes and other scenarios "
+"that require repeatable output (e.g., comparing dump files). It is not "
+"recommended for general use, as a malicious server with advance knowledge of "
+"the key may be able to inject arbitrary code that will be executed on the "
+"machine that runs <application>psql</application> with the dump output."
+msgstr ""
+"Cette option a principalement pour but des tests et d'autres scénarios "
+"nécessitant une sortie répétable (par exemple pour comparer les fichiers de "
+"sauvegarde). Ce n'est pas recommandé pour une utilisation standard, car un "
+"serveur malicieux avec une connaissance de la clé pourrait injecter un code "
+"arbitraire qui sera exécuté sur la machine qui lance "
+"<application>psql</application> avec la sauvegarde en sortie."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1267
+msgid ""
+"<option>--rows-per-insert=<replaceable "
+"class=\"parameter\">nrows</replaceable></option>"
+msgstr ""
+"<option>--rows-per-insert=<replaceable "
+"class=\"parameter\">nlignes</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1270
+msgid ""
+"Dump data as <command>INSERT</command> commands (rather than "
+"<command>COPY</command>). Controls the maximum number of rows per "
+"<command>INSERT</command> command. The value specified must be a number "
+"greater than zero. Any error during restoring will cause only rows that are "
+"part of the problematic <command>INSERT</command> to be lost, rather than the"
+" entire table contents."
+msgstr ""
+"Exporter les données sous la forme de commandes <command>INSERT</command> (au"
+" lieu de <command>COPY</command>). Contrôle le nombre maximum de lignes par "
+"commande <command>INSERT</command>. La valeur indiquée doit être strictement "
+"positive. Toute erreur lors du rechargement provoquera uniquement la perte "
+"des lignes faisant partie du <command>INSERT</command> problématique, et non "
+"pas le contenu complet de la table."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1281
+msgid ""
+"<option>--section=<replaceable "
+"class=\"parameter\">sectionname</replaceable></option>"
+msgstr ""
+"<option>--section=<replaceable "
+"class=\"parameter\">nom_section</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1284
+msgid ""
+"Only dump the named section. The section name can be <option>pre-"
+"data</option>, <option>data</option>, or <option>post-data</option>. This "
+"option can be specified more than once to select multiple sections. The "
+"default is to dump all sections."
+msgstr ""
+"N'exporter que la section spécifiée. Le nom de la section peut être "
+"<option>pre-data</option>, <option>data</option> ou <option>post-"
+"data</option>. Cette option peut être répétée pour sélectionner plusieurs "
+"sections. Par défaut, toutes les sections sont exportées."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1290
+msgid ""
+"The data section contains actual table data, large-object contents, sequence "
+"values, and statistics for tables, materialized views, and foreign tables. "
+"Post-data items include definitions of indexes, triggers, rules, statistics "
+"for indexes, and constraints other than validated check and not-null "
+"constraints. Pre-data items include all other data definition items."
+msgstr ""
+"La section data contient les données réelles des tables, le contenu des Large"
+" Objects, les valeurs des séquences et les statistiques associées aux tables,"
+" vues matérialisées et tables externes. Les éléments de la section post-data "
+"incluent la définition des index, triggers, règles, statistiques sur les "
+"index et les contraintes (autres que les contraintes de vérification validées"
+" et les contraintes NOT NULL). Les éléments de la section pre-data regroupent"
+" tous les autres éléments de définition de données."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1302
+msgid "<option>--sequence-data</option>"
+msgstr "<option>--sequence-data</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1305
+msgid ""
+"Include sequence data in the dump. This is the default behavior except when "
+"<option>--no-data</option>, <option>--schema-only</option>, or "
+"<option>--statistics-only</option> is specified."
+msgstr ""
+"Inclure les données des séquences dans l'export. Ce comportement est activé "
+"par défaut, sauf si l'on utilise les options <option>--no-data</option>, "
+"<option>--schema-only</option> ou <option>--statistics-only</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1313
+msgid "<option>--serializable-deferrable</option>"
+msgstr "<option>--serializable-deferrable</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1316
+msgid ""
+"Use a <literal>serializable</literal> transaction for the dump, to ensure "
+"that the snapshot used is consistent with later database states; but do this "
+"by waiting for a point in the transaction stream at which no anomalies can be"
+" present, so that there isn't a risk of the dump failing or causing other "
+"transactions to roll back with a <literal>serialization_failure</literal>. "
+"See <xref linkend=\"mvcc\"/> for more information about transaction isolation"
+" and concurrency control."
+msgstr ""
+"Utiliser une transaction <literal>sérialisable</literal> pour l'export, afin "
+"de garantir que l'instantané utilisé soit cohérent avec les états futurs de "
+"la base. Cela est réalisé en attendant un point dans le flux des transactions"
+" où aucune anomalie ne peut être présente, de sorte qu'il n'y ait aucun "
+"risque que l'export échoue ou provoque l'annulation d'une autre transaction "
+"pour <literal>erreur de sérialisation</literal>. Voir <xref "
+"linkend=\"mvcc\"/> pour davantage d'informations sur l'isolation des "
+"transactions et le contrôle d'accès concurrent."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1327
+msgid ""
+"This option is not beneficial for a dump which is intended only for disaster "
+"recovery. It could be useful for a dump used to load a copy of the database "
+"for reporting or other read-only load sharing while the original database "
+"continues to be updated. Without it the dump may reflect a state which is not"
+" consistent with any serial execution of the transactions eventually "
+"committed. For example, if batch processing techniques are used, a batch may "
+"show as closed in the dump without all of the items which are in the batch "
+"appearing."
+msgstr ""
+"Cette option n'est pas utile pour un export uniquement destiné à une "
+"récupération après sinistre. Elle peut en revanche être utile si l'export est"
+" utilisé pour charger une copie de la base pour du reporting ou toute autre "
+"activité en lecture seule, pendant que la base d'origine continue à être mise"
+" à jour. Sans cela, l'export serait dans un état incohérent avec l'exécution "
+"en parallèle des transactions qui auraient été validées entre temps. Par "
+"exemple, si un traitement de type batch est exécuté, un batch pourrait "
+"apparaître comme terminé dans l'export sans que tous les éléments qu'il "
+"contient y figurent."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1338
+msgid ""
+"This option will make no difference if there are no read-write transactions "
+"active when pg_dump is started. If read-write transactions are active, the "
+"start of the dump may be delayed for an indeterminate length of time. Once "
+"running, performance with or without the switch is the same."
+msgstr ""
+"Cette option n'aura aucun effet si aucune transaction en lecture-écriture "
+"n'est active au lancement de pg_dump. Si des transactions en lecture-écriture"
+" sont actives, le démarrage de l'export peut être retardé pour une durée "
+"indéterminée. Une fois l'export lancé, les performances sont identiques, que "
+"l'option soit activée ou non."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1348
+msgid ""
+"<option>--snapshot=<replaceable "
+"class=\"parameter\">snapshotname</replaceable></option>"
+msgstr ""
+"<option>--snapshot=<replaceable "
+"class=\"parameter\">nom_snapshot</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1351
+msgid ""
+"Use the specified synchronized snapshot when making a dump of the database "
+"(see <xref linkend=\"functions-snapshot-synchronization-table\"/> for more "
+"details)."
+msgstr ""
+"Utiliser l'instantané synchronisé spécifié lors de l'export de la base de "
+"données (voir <xref linkend=\"functions-snapshot-synchronization-table\"/> "
+"pour plus de détails)."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1357
+msgid ""
+"This option is useful when needing to synchronize the dump with a logical "
+"replication slot (see <xref linkend=\"logicaldecoding\"/>) or with a "
+"concurrent session."
+msgstr ""
+"Cette option est utile lorsqu'il est nécessaire de synchroniser l'export avec"
+" un slot de réplication logique (voir <xref linkend=\"logicaldecoding\"/>) ou"
+" avec une session concurrente."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1362
+msgid ""
+"In the case of a parallel dump, the snapshot name defined by this option is "
+"used rather than taking a new snapshot."
+msgstr ""
+"Dans le cas d'un export en parallèle, le nom d'instantané défini par cette "
+"option est utilisé au lieu de créer un nouvel instantané."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1369
+msgid "<option>--statistics</option>"
+msgstr "<option>--statistics</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1372
+msgid "Dump optimizer statistics."
+msgstr "Extrait les statistiques de l'optimiseur."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1378
+msgid "<option>--statistics-only</option>"
+msgstr "<option>--statistics-only</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1381
+msgid ""
+"Dump only the statistics, not the schema (data definitions) or data. "
+"Optimizer statistics for tables, materialized views, foreign tables, and "
+"indexes are dumped."
+msgstr ""
+"Extraire uniquement les statistiques, sans le schéma (définitions des "
+"données) ni les données. Les statistiques de l'optimiseur pour les tables, "
+"les vues matérialisées, les tables distantes et les index sont exportées."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1389
+msgid "<option>--strict-names</option>"
+msgstr "<option>--strict-names</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1392
+msgid ""
+"Require that each extension "
+"(<option>-e</option>/<option>--extension</option>), schema "
+"(<option>-n</option>/<option>--schema</option>) and table "
+"(<option>-t</option>/<option>--table</option>) pattern match at least one "
+"extension/schema/table in the database to be dumped. This also applies to "
+"filters used with <option>--filter</option>. Note that if none of the "
+"extension/schema/table patterns find matches, "
+"<application>pg_dump</application> will generate an error even without "
+"<option>--strict-names</option>."
+msgstr ""
+"Exiger que chaque motif d'extension (<option>-e</option>/ "
+"<option>--extension</option>), de schéma "
+"(<option>-n</option>/<option>--schema</option>) ou de table "
+"(<option>-t</option>/<option>--table</option>) corresponde à au moins une "
+"extension, un schéma ou une table dans la base de données à exporter. Cela "
+"s'applique également aux filtres utilisés avec <option>--filter</option>. "
+"Notez que si aucun des motifs d'extension, de schéma ou de table ne trouve de"
+" correspondance, <application>pg_dump</application> renverra une erreur même "
+"sans <option>--strict-names</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1403
+msgid ""
+"This option has no effect on <option>--exclude-extension</option>, "
+"<option>-N</option>/<option>--exclude-schema</option>, "
+"<option>-T</option>/<option>--exclude-table</option>, or <option>--exclude-"
+"table-data</option>. An exclude pattern failing to match any objects is not "
+"considered an error."
+msgstr ""
+"Cette option n'a pas d'effet sur <option>--exclude-extension</option>, "
+"<option>-N</option> / <option>--exclude-schema</option>, <option>-T</option> "
+"/ <option>--exclude_table</option> ou <option>--exclude-table-date</option>. "
+"Un motif d'exclusion ne correspondant à aucun objet n'est pas considéré comme"
+" une erreur."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1414
+msgid ""
+"<option>--sync-method=<replaceable "
+"class=\"parameter\">method</replaceable></option>"
+msgstr ""
+"<option>--sync-method=<replaceable "
+"class=\"parameter\">method</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1417
+msgid ""
+"When set to <literal>fsync</literal>, which is the default, <command>pg_dump "
+"--format=directory</command> will recursively open and synchronize all files "
+"in the archive directory."
+msgstr ""
+"Lorsqu'elle est définie à <literal>fsync</literal>, qui est la valeur par "
+"défaut, <command>pg_dump --format=directory</command> va ouvrir récursivement"
+" tous les fichiers du répertoire d'archives et les synchroniser sur disque."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1422
+msgid ""
+"On Linux, <literal>syncfs</literal> may be used instead to ask the operating "
+"system to synchronize the whole file system that contains the archive "
+"directory. See <xref linkend=\"guc-recovery-init-sync-method\"/> for "
+"information about the caveats to be aware of when using "
+"<literal>syncfs</literal>."
+msgstr ""
+"Sur Linux, <literal>syncfs</literal> peut être utilisé à la place pour "
+"demander au système d'exploitation de synchroniser l'ensemble du système de "
+"fichiers contenant le répertoire d'archives. Voir <xref linkend=\"guc-"
+"recovery-init-sync-method\"/> pour les précautions à connaître lors de "
+"l'utilisation de <literal>syncfs</literal>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1429
+msgid ""
+"This option has no effect when <option>--no-sync</option> is used or "
+"<option>--format</option> is not set to <literal>directory</literal>."
+msgstr ""
+"Cette option n'a aucun effet si <option>--no-sync</option> est utilisé ou si "
+"<option>--format</option> n'est pas défini à <literal>directory</literal>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1436
+msgid ""
+"<option>--table-and-children=<replaceable "
+"class=\"parameter\">pattern</replaceable></option>"
+msgstr ""
+"<option>--table-and-children=<replaceable "
+"class=\"parameter\">motif</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1439
+msgid ""
+"This is the same as the <option>-t</option>/<option>--table</option> option, "
+"except that it also includes any partitions or inheritance child tables of "
+"the table(s) matching the <replaceable "
+"class=\"parameter\">pattern</replaceable>."
+msgstr ""
+"Cette option fonctionne de la même manière que l'option "
+"<option>-t</option>/<option>--table</option>, à la différence qu'elle inclut "
+"également les partitions et les tables enfants des tables dont le nom "
+"correspond au <replaceable class=\"parameter\">motif</replaceable>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1449
+msgid "<option>--use-set-session-authorization</option>"
+msgstr "<option>--use-set-session-authorization</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1452
+msgid ""
+"Output SQL-standard <command>SET SESSION AUTHORIZATION</command> commands "
+"instead of <command>ALTER OWNER</command> commands to determine object "
+"ownership. This makes the dump more standards-compatible, but depending on "
+"the history of the objects in the dump, might not restore properly. Also, a "
+"dump using <command>SET SESSION AUTHORIZATION</command> will certainly "
+"require superuser privileges to restore correctly, whereas <command>ALTER "
+"OWNER</command> requires lesser privileges."
+msgstr ""
+"Émettre des commandes SQL standard <command>SET SESSION "
+"AUTHORIZATION</command> à la place de commandes <command>ALTER "
+"OWNER</command> pour définir la propriété des objets. Ceci rend l'extraction "
+"davantage compatible avec les standards, mais, suivant l'historique des "
+"objets exportés, la restauration pourrait ne pas fonctionner correctement. "
+"Par ailleurs, une extraction utilisant <command>SET SESSION "
+"AUTHORIZATION</command> nécessitera certainement des droits superutilisateur "
+"pour être restaurée correctement, alors que <command>ALTER OWNER</command> "
+"nécessite des droits moins élevés."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1465
+msgid "<option>--help</option>"
+msgstr "<option>--help</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1468
+msgid ""
+"Show help about <application>pg_dump</application> command line arguments, "
+"and exit."
+msgstr ""
+"Afficher l'aide sur les arguments en ligne de commande de "
+"<application>pg_dump</application>, puis quitter."
+
+#. refentry/refsect1/para
+#: ref/pg_dump.sgml:1478
+msgid ""
+"The following command-line options control the database connection "
+"parameters."
+msgstr ""
+"Les options de ligne de commande suivantes contrôlent les paramètres de "
+"connexion&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1482
+msgid "<option>-d <replaceable class=\"parameter\">dbname</replaceable></option>"
+msgstr ""
+"<option>-d <replaceable class=\"parameter\">nom_base</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1483
+msgid ""
+"<option>--dbname=<replaceable "
+"class=\"parameter\">dbname</replaceable></option>"
+msgstr ""
+"<option>--dbname=<replaceable "
+"class=\"parameter\">nom_base</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1486
+msgid ""
+"Specifies the name of the database to connect to. This is equivalent to "
+"specifying <replaceable class=\"parameter\">dbname</replaceable> as the first"
+" non-option argument on the command line. The "
+"<replaceable>dbname</replaceable> can be a <link linkend=\"libpq-"
+"connstring\">connection string</link>. If so, connection string parameters "
+"will override any conflicting command line options."
+msgstr ""
+"Indique le nom de la base de données à laquelle se connecter. Ceci revient à "
+"spécifier <replaceable class=\"parameter\">nom_base</replaceable> comme "
+"premier argument non optionnel sur la ligne de commande. Ce nom peut être "
+"remplacé par une <link linkend=\"libpq-connstring\">chaîne de "
+"connexion</link>. Dans ce cas, les paramètres de la chaîne de connexion "
+"surchargeront toute option de ligne de commande conflictuelle."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1498
+msgid "<option>-h <replaceable class=\"parameter\">host</replaceable></option>"
+msgstr "<option>-h <replaceable class=\"parameter\">hôte</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1499
+msgid "<option>--host=<replaceable class=\"parameter\">host</replaceable></option>"
+msgstr ""
+"<option>--host=<replaceable class=\"parameter\">hôte</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1502
+msgid ""
+"Specifies the host name of the machine on which the server is running. If the"
+" value begins with a slash, it is used as the directory for the Unix domain "
+"socket. The default is taken from the <envar>PGHOST</envar> environment "
+"variable, if set, else a Unix domain socket connection is attempted."
+msgstr ""
+"Indique le nom d'hôte de la machine sur laquelle le serveur de bases de "
+"données est en cours d'exécution. Si la valeur commence par une barre oblique"
+" (/), elle est interprétée comme le répertoire du socket de domaine Unix. Par"
+" défaut, la valeur est tirée de la variable d'environnement "
+"<envar>PGHOST</envar>, si elle est définie&nbsp;; sinon, une connexion via "
+"socket de domaine Unix est tentée."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1512
+msgid "<option>-p <replaceable class=\"parameter\">port</replaceable></option>"
+msgstr "<option>-p <replaceable class=\"parameter\">port</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1513
+msgid "<option>--port=<replaceable class=\"parameter\">port</replaceable></option>"
+msgstr ""
+"<option>--port=<replaceable class=\"parameter\">port</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1516
+msgid ""
+"Specifies the TCP port or local Unix domain socket file extension on which "
+"the server is listening for connections. Defaults to the "
+"<envar>PGPORT</envar> environment variable, if set, or a compiled-in default."
+msgstr ""
+"Indique le port TCP ou l'extension du fichier local de socket de domaine Unix"
+" sur lequel le serveur écoute les connexions. La valeur par défaut est "
+"fournie par la variable d'environnement <envar>PGPORT</envar>, si elle est en"
+" place&nbsp;; sinon il s'agit de la valeur fournie à la compilation."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1525
+msgid "<option>-U <replaceable>username</replaceable></option>"
+msgstr "<option>-U <replaceable>nom_utilisateur</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1526
+msgid ""
+"<option>--username=<replaceable "
+"class=\"parameter\">username</replaceable></option>"
+msgstr ""
+"<option>--username=<replaceable "
+"class=\"parameter\">nom_utilisateur</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1529
+msgid "User name to connect as."
+msgstr "Le nom de l'utilisateur utilisé pour la connexion."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1535
+msgid "<option>-w</option>"
+msgstr "<option>-w</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1536
+msgid "<option>--no-password</option>"
+msgstr "<option>--no-password</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1539
+msgid ""
+"Never issue a password prompt. If the server requires password authentication"
+" and a password is not available by other means such as a "
+"<filename>.pgpass</filename> file, the connection attempt will fail. This "
+"option can be useful in batch jobs and scripts where no user is present to "
+"enter a password."
+msgstr ""
+"Ne demande jamais un mot de passe. Si le serveur en réclame un pour "
+"l'authentification et qu'un mot de passe n'est pas disponible d'une autre "
+"façon (par exemple avec le fichier <filename>.pgpass</filename>), la "
+"tentative de connexion échouera. Cette option peut être utile pour les "
+"scripts où aucun utilisateur n'est présent pour saisir un mot de passe."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1550
+msgid "<option>-W</option>"
+msgstr "<option>-W</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1551
+msgid "<option>--password</option>"
+msgstr "<option>--password</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1554
+msgid ""
+"Force <application>pg_dump</application> to prompt for a password before "
+"connecting to a database."
+msgstr ""
+"Force <application>pg_dump</application> à demander un mot de passe avant la "
+"connexion à une base de données."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1559
+msgid ""
+"This option is never essential, since <application>pg_dump</application> will"
+" automatically prompt for a password if the server demands password "
+"authentication. However, <application>pg_dump</application> will waste a "
+"connection attempt finding out that the server wants a password. In some "
+"cases it is worth typing <option>-W</option> to avoid the extra connection "
+"attempt."
+msgstr ""
+"Cette option n'est jamais indispensable car "
+"<application>pg_dump</application> demande automatiquement un mot de passe si"
+" le serveur exige une authentification par mot de passe. Néanmoins, "
+"<application>pg_dump</application> perd une tentative de connexion pour "
+"tester si le serveur requiert un mot de passe. Dans certains cas, il est "
+"préférable d'ajouter l'option <option>-W</option> pour éviter cette tentative"
+" de connexion supplémentaire."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1571
+msgid ""
+"<option>--role=<replaceable "
+"class=\"parameter\">rolename</replaceable></option>"
+msgstr ""
+"<option>--role=<replaceable "
+"class=\"parameter\">nomrole</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1574
+msgid ""
+"Specifies a role name to be used to create the dump. This option causes "
+"<application>pg_dump</application> to issue a <command>SET ROLE</command> "
+"<replaceable class=\"parameter\">rolename</replaceable> command after "
+"connecting to the database. It is useful when the authenticated user "
+"(specified by <option>-U</option>) lacks privileges needed by "
+"<application>pg_dump</application>, but can switch to a role with the "
+"required rights. Some installations have a policy against logging in directly"
+" as a superuser, and use of this option allows dumps to be made without "
+"violating the policy."
+msgstr ""
+"Spécifie un rôle à utiliser pour réaliser l'export. Avec cette option, "
+"<application>pg_dump</application> émet une commande <command>SET "
+"ROLE</command> <replaceable class=\"parameter\">nomrole</replaceable> après "
+"s'être connecté à la base. C'est utile quand l'utilisateur authentifié "
+"(indiqué par <option>-U</option>) n'a pas les droits dont "
+"<application>pg_dump</application> a besoin, mais peut basculer vers un rôle "
+"qui les a. Certaines installations ont une politique qui est contre se "
+"connecter directement en tant que superutilisateur, et l'utilisation de cette"
+" option permet que les exports soient faits sans violer cette politique."
+
+#. refentry/refsect1/title
+#: ref/pg_dump.sgml:1591
+msgid "Environment"
+msgstr "Environnement"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1595
+msgid "<envar>PGDATABASE</envar>"
+msgstr "<envar>PGDATABASE</envar>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1596
+msgid "<envar>PGHOST</envar>"
+msgstr "<envar>PGHOST</envar>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1597
+msgid "<envar>PGOPTIONS</envar>"
+msgstr "<envar>PGOPTIONS</envar>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1598
+msgid "<envar>PGPORT</envar>"
+msgstr "<envar>PGPORT</envar>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1600
+msgid "<envar>PGUSER</envar>"
+msgstr "<envar>PGUSER</envar>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1603
+msgid "Default connection parameters."
+msgstr "Paramètres de connexion par défaut."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_dump.sgml:1610
+msgid "<envar>PG_COLOR</envar>"
+msgstr "<envar>PG_COLOR</envar>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_dump.sgml:1613
+msgid ""
+"Specifies whether to use color in diagnostic messages. Possible values are "
+"<literal>always</literal>, <literal>auto</literal> and "
+"<literal>never</literal>."
+msgstr ""
+"Spécifie s'il faut utiliser de la couleur dans les messages de diagnostic. "
+"Les valeurs possibles sont <literal>always</literal>, "
+"<literal>auto</literal>, <literal>never</literal>."
+
+#. refentry/refsect1/para
+#: ref/pg_dump.sgml:1622
+msgid ""
+"This utility, like most other <productname>PostgreSQL</productname> "
+"utilities, also uses the environment variables supported by "
+"<application>libpq</application> (see <xref linkend=\"libpq-envars\"/>)."
+msgstr ""
+"Cet utilitaire, comme la plupart des autres utilitaires "
+"<productname>PostgreSQL</productname>, utilise également les variables "
+"d'environnement supportées par <application>libpq</application> (voir <xref "
+"linkend=\"libpq-envars\"/>)."
+
+#. refentry/refsect1/title
+#: ref/pg_dump.sgml:1630
+msgid "Diagnostics"
+msgstr "Diagnostics"
+
+#. refentry/refsect1/para
+#: ref/pg_dump.sgml:1633
+msgid ""
+"<application>pg_dump</application> internally executes "
+"<command>SELECT</command> statements. If you have problems running "
+"<application>pg_dump</application>, make sure you are able to select "
+"information from the database using, for example, <xref linkend=\"app-"
+"psql\"/>. Also, any default connection settings and environment variables "
+"used by the <application>libpq</application> front-end library will apply."
+msgstr ""
+"<application>pg_dump</application> exécute intrinsèquement des instructions "
+"<command>SELECT</command>. Si des problèmes apparaissent à l'exécution de "
+"<application>pg_dump</application>, <xref linkend=\"app-psql\"/> peut être "
+"utilisé pour s'assurer qu'il est possible de sélectionner des informations "
+"dans la base de données. De plus, tout paramètre de connexion par défaut et "
+"toute variable d'environnement utilisé par la bibliothèque "
+"<application>libpq</application> s'appliquent."
+
+#. refentry/refsect1/para
+#: ref/pg_dump.sgml:1643
+msgid ""
+"The database activity of <application>pg_dump</application> is normally "
+"collected by the cumulative statistics system. If this is undesirable, you "
+"can set parameter <varname>track_counts</varname> to false via "
+"<envar>PGOPTIONS</envar> or the <literal>ALTER USER</literal> command."
+msgstr ""
+"L'activité générée par <application>pg_dump</application> dans la base de "
+"données est normalement collectée par le système de statistiques cumulées. Si"
+" c'est gênant, vous pouvez positionner le paramètre "
+"<varname>track_counts</varname> à false via <envar>PGOPTIONS</envar> ou la "
+"commande <literal>ALTER USER</literal>."
+
+#. refentry/refsect1/title
+#: ref/pg_dump.sgml:1654
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/pg_dump.sgml:1657
+msgid ""
+"If your database cluster has any local additions to the "
+"<literal>template1</literal> database, be careful to restore the output of "
+"<application>pg_dump</application> into a truly empty database; otherwise you"
+" are likely to get errors due to duplicate definitions of the added objects. "
+"To make an empty database without any local additions, copy from "
+"<literal>template0</literal> not <literal>template1</literal>, for example:"
+msgstr ""
+"Si des ajouts locaux à la base <literal>template1</literal> ont été "
+"effectués, il est impératif de s'assurer que la sortie de "
+"<application>pg_dump</application> est effectivement restaurée dans une base "
+"vide&nbsp;; dans le cas contraire, il est fort probable que la duplication "
+"des définitions des objets ajoutés engendre des erreurs. Pour obtenir une "
+"base vide de tout ajout local, on utilise <literal>template0</literal> à la "
+"place de <literal>template1</literal> comme modèle. Par exemple&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/pg_dump.sgml:1680
+msgid ""
+"When a dump without schema is chosen and the option <option>--disable-"
+"triggers</option> is used, <application>pg_dump</application> emits commands "
+"to disable triggers on user tables before inserting the data, and then "
+"commands to re-enable them after the data has been inserted. If the restore "
+"is stopped in the middle, the system catalogs might be left in the wrong "
+"state."
+msgstr ""
+"Lorsqu'une extraction sans schéma est demandée et que l'option "
+"<option>--disable-triggers</option> est utilisée, "
+"<application>pg_dump</application> émet des commandes pour désactiver les "
+"triggers sur les tables utilisateur avant l'insertion des données, puis des "
+"commandes pour les réactiver après l'insertion. Si la restauration est "
+"interrompue en cours d'exécution, les catalogues système peuvent se retrouver"
+" dans un état incohérent."
+
+#. refentry/refsect1/para
+#: ref/pg_dump.sgml:1712
+msgid ""
+"Because <application>pg_dump</application> is used to transfer data to newer "
+"versions of <productname>PostgreSQL</productname>, the output of "
+"<application>pg_dump</application> can be expected to load into "
+"<productname>PostgreSQL</productname> server versions newer than "
+"<application>pg_dump</application>'s version. "
+"<application>pg_dump</application> can also dump from "
+"<productname>PostgreSQL</productname> servers older than its own version. "
+"(Currently, servers back to version 9.2 are supported.) However, "
+"<application>pg_dump</application> cannot dump from "
+"<productname>PostgreSQL</productname> servers newer than its own major "
+"version; it will refuse to even try, rather than risk making an invalid dump."
+" Also, it is not guaranteed that <application>pg_dump</application>'s output "
+"can be loaded into a server of an older major version &mdash; not even if the"
+" dump was taken from a server of that version. Loading a dump file into an "
+"older server may require manual editing of the dump file to remove syntax not"
+" understood by the older server. Use of the <option>--quote-all-"
+"identifiers</option> option is recommended in cross-version cases, as it can "
+"prevent problems arising from varying reserved-word lists in different "
+"<productname>PostgreSQL</productname> versions."
+msgstr ""
+"Parce que <application>pg_dump</application> est utilisé pour transférer des "
+"données vers de nouvelles versions de <productname>PostgreSQL</productname>, "
+"sa sortie doit pouvoir être chargée dans des serveurs "
+"<productname>PostgreSQL</productname> plus récents que la version de "
+"<application>pg_dump</application> elle-même. "
+"<application>pg_dump</application> peut également extraire des données de "
+"serveurs <productname>PostgreSQL</productname> plus anciens que sa propre "
+"version. (Actuellement, les versions serveur prises en charge remontent "
+"jusqu'à la 9.2.) En revanche, <application>pg_dump</application> ne peut pas "
+"extraire de données depuis un serveur <productname>PostgreSQL</productname> "
+"dont la version majeure est plus récente que la sienne&nbsp;; il refusera "
+"même d'essayer, afin d'éviter de produire un export invalide. De plus, rien "
+"ne garantit que la sortie de <application>pg_dump</application> puisse être "
+"chargée dans un serveur d'une version majeure plus ancienne &nbsp;&mdash; "
+"même si les données ont été extraites depuis une telle version. Restaurer un "
+"export dans un serveur de version plus ancienne pourrait nécessiter de "
+"modifier manuellement le fichier pour retirer les syntaxes non reconnues par "
+"cette version. L'utilisation de l'option <option>--quote-all-"
+"identifiers</option> est recommandée lors de l'utilisation de versions "
+"différentes, afin d'éviter certains problèmes liés aux différences entre les "
+"listes de mots réservés d'une version à l'autre de "
+"<productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/para
+#: ref/pg_dump.sgml:1733
+msgid ""
+"When dumping logical replication subscriptions, "
+"<application>pg_dump</application> will generate <command>CREATE "
+"SUBSCRIPTION</command> commands that use the <literal>connect = "
+"false</literal> option, so that restoring the subscription does not make "
+"remote connections for creating a replication slot or for initial table copy."
+" That way, the dump can be restored without requiring network access to the "
+"remote servers. It is then up to the user to reactivate the subscriptions in "
+"a suitable way. If the involved hosts have changed, the connection "
+"information might have to be changed. It might also be appropriate to "
+"truncate the target tables before initiating a new full table copy. If users "
+"intend to copy initial data during refresh they must create the slot with "
+"<literal>two_phase = false</literal>. After the initial sync, the <link "
+"linkend=\"sql-createsubscription-params-with-two-"
+"phase\"><literal>two_phase</literal></link> option will be automatically "
+"enabled by the subscriber if the subscription had been originally created "
+"with <literal>two_phase = true</literal> option."
+msgstr ""
+"Lors de l'export des souscriptions de réplication logique, "
+"<application>pg_dump</application> générera des commandes <command>CREATE "
+"SUBSCRIPTION</command> utilisant l'option <literal>connect = false</literal>,"
+" afin que la restauration de la souscription n'établisse pas de connexion "
+"distante pour créer un slot de réplication ou pour effectuer la copie "
+"initiale des tables. De cette façon, l'export peut être restauré sans "
+"nécessiter d'accès réseau aux serveurs distants. Il revient alors à "
+"l'utilisateur de réactiver les souscriptions de manière appropriée. Si les "
+"hôtes concernés ont changé, les informations de connexion devront être mises "
+"à jour. Il peut également être pertinent de tronquer les tables cibles avant "
+"de lancer une nouvelle copie complète. Si les utilisateurs souhaitent copier "
+"les données initiales lors du rafraîchissement, ils doivent créer le slot "
+"avec <literal>two_phase = false</literal>. Après la synchronisation initiale,"
+" l'option <link linkend=\"sql-createsubscription-params-with-two-"
+"phase\"><literal>two_phase</literal></link> sera automatiquement activée si "
+"la souscription a été initialement créée avec l'option <literal>two_phase = "
+"true</literal>."
+
+#. refentry/refsect1/para
+#: ref/pg_dump.sgml:1751
+msgid ""
+"It is generally recommended to use the <option>-X</option> (<option>--no-"
+"psqlrc</option>) option when restoring a database from a plain-text "
+"<application>pg_dump</application> script to ensure a clean restore process "
+"and prevent potential conflicts with non-default "
+"<application>psql</application> configurations."
+msgstr ""
+"Il est généralement recommandé d'utiliser l'option <option>-X</option> "
+"(<option>--no-psqlrc</option>) lors de la restauration d'une base de données "
+"à partir d'un script texte généré par <application>pg_dump</application> pour"
+" s'assurer d'un traitement propre et empêcher tout conflit potentiel avec des"
+" configurations personnalisées de <application>psql</application>."
+
+#. refentry/refsect1/title
+#: ref/pg_dump.sgml:1760
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/pg_dump.sgml:1763
+msgid ""
+"To dump a database called <literal>mydb</literal> into an SQL-script file:"
+msgstr ""
+"Exporter une base appelée <literal>ma_base</literal> dans un script "
+"SQL&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/pg_dump.sgml:1770
+msgid ""
+"To reload such a script into a (freshly created) database named "
+"<literal>newdb</literal>:"
+msgstr ""
+"Charger ce script dans une base nouvellement créée et nommée "
+"<literal>nouvelle_base</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/pg_dump.sgml:1779
+msgid "To dump a database into a custom-format archive file:"
+msgstr ""
+"Exporter une base dans un fichier archive au format personnalisé&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/pg_dump.sgml:1787
+msgid "To dump a database into a directory-format archive:"
+msgstr ""
+"Exporter une base de données dans une archive au format répertoire&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/pg_dump.sgml:1795
+msgid ""
+"To dump a database into a directory-format archive in parallel with 5 worker "
+"jobs:"
+msgstr ""
+"Exporter une base de données en utilisant le format répertoire et en activant"
+" la parallélisation sur cinq processus&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/pg_dump.sgml:1804
+msgid ""
+"To reload an archive file into a (freshly created) database named "
+"<literal>newdb</literal>:"
+msgstr ""
+"Charger un fichier d'archive dans une nouvelle base nommée "
+"<literal>nouvelle_base</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/pg_dump.sgml:1813
+msgid ""
+"To reload an archive file into the same database it was dumped from, "
+"discarding the current contents of that database:"
+msgstr ""
+"Recharger un fichier d'archive dans la même base de données que celle depuis "
+"laquelle il a été exporté, en supprimant son contenu actuel&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/pg_dump.sgml:1822
+msgid "To dump a single table named <literal>mytab</literal>:"
+msgstr "Exporter la table nommée <literal>mytab</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/pg_dump.sgml:1830
+msgid ""
+"To dump all tables whose names start with <literal>emp</literal> in the "
+"<literal>detroit</literal> schema, except for the table named "
+"<literal>employee_log</literal>:"
+msgstr ""
+"Exporter toutes les tables du schéma <literal>detroit</literal> et dont le "
+"nom commence par <literal>emp</literal> sauf la table nommée "
+"<literal>employee_log</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/pg_dump.sgml:1840
+msgid ""
+"To dump all schemas whose names start with <literal>east</literal> or "
+"<literal>west</literal> and end in <literal>gsm</literal>, excluding any "
+"schemas whose names contain the word <literal>test</literal>:"
+msgstr ""
+"Exporter tous les schémas dont le nom commence par <literal>est</literal> ou "
+"<literal>ouest</literal> et se termine par <literal>gsm</literal>, en "
+"excluant les schémas dont le nom contient le mot "
+"<literal>test</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/pg_dump.sgml:1850
+msgid ""
+"The same, using regular expression notation to consolidate the switches:"
+msgstr ""
+"Idem mais en utilisant des expressions régulières pour regrouper les "
+"options&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/pg_dump.sgml:1858
+msgid ""
+"To dump all database objects except for tables whose names begin with "
+"<literal>ts_</literal>:"
+msgstr ""
+"Exporter tous les objets de la base sauf les tables dont le nom commence par "
+"<literal>ts_</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/pg_dump.sgml:1867
+msgid ""
+"To specify an upper-case or mixed-case name in <option>-t</option> and "
+"related switches, you need to double-quote the name; else it will be folded "
+"to lower case (see <xref linkend=\"app-psql-patterns\"/>). But double quotes "
+"are special to the shell, so in turn they must be quoted. Thus, to dump a "
+"single table with a mixed-case name, you need something like"
+msgstr ""
+"Pour spécifier un nom comportant des majuscules dans les options "
+"<option>-t</option> et similaires, il faut entourer le nom de guillemets "
+"doubles&nbsp;; sinon, il sera converti en minuscules (voir <xref "
+"linkend=\"app-psql-patterns\"/>). Or, comme les guillemets doubles ont une "
+"signification particulière pour le shell, ils doivent à leur tour être "
+"échappés. Ainsi, pour extraire une seule table dont le nom comporte des "
+"majuscules, il faut utiliser une commande du style&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/pg_dump.sgml:1894
+msgid "See Also"
+msgstr "Voir aussi"

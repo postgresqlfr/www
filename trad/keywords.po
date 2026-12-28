@@ -1,0 +1,166 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 10 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. appendix/title
+#: keywords.sgml:4
+msgid "<acronym>SQL</acronym> Key Words"
+msgstr "Mots-clés <acronym>SQL</acronym>"
+
+#. appendix/indexterm/primary
+#: keywords.sgml:7
+msgid "key word"
+msgstr "mot-clé"
+
+#. appendix/indexterm/secondary
+#: keywords.sgml:8
+msgid "list of"
+msgstr "liste de"
+
+#. appendix/para
+#: keywords.sgml:12
+msgid ""
+"<xref linkend=\"keywords-table\"/> lists all tokens that are key words in the"
+" SQL standard and in <productname>PostgreSQL</productname> &version;. "
+"Background information can be found in <xref linkend=\"sql-syntax-"
+"identifiers\"/>. (For space reasons, only the latest two versions of the SQL "
+"standard, and SQL-92 for historical comparison, are included. The differences"
+" between those and the other intermediate standard versions are small.)"
+msgstr ""
+"La <xref linkend=\"keywords-table\"/> liste tous les éléments qui sont des "
+"mots-clés dans le standard SQL et dans <productname>PostgreSQL</productname> "
+"&version;. Des informations sous-jacentes peuvent être trouvées dans <xref "
+"linkend=\"sql-syntax-identifiers\"/>. (Par souci d'économie d'espace, seules "
+"les deux dernières versions du standard SQL, et de SQL-92 par comparaison, "
+"sont incluses. Les différences entre ces deux versions et les versions "
+"intermédiaires du standard SQL sont minimes.)"
+
+#. appendix/para
+#: keywords.sgml:22
+msgid ""
+"SQL distinguishes between <firstterm>reserved</firstterm> and <firstterm>non-"
+"reserved</firstterm> key words. According to the standard, reserved key words"
+" are the only real key words; they are never allowed as identifiers. Non-"
+"reserved key words only have a special meaning in particular contexts and can"
+" be used as identifiers in other contexts. Most non-reserved key words are "
+"actually the names of built-in tables and functions specified by SQL. The "
+"concept of non-reserved key words essentially only exists to declare that "
+"some predefined meaning is attached to a word in some contexts."
+msgstr ""
+"SQL distingue les mots-clés <firstterm>réservés</firstterm> et <firstterm>non"
+" réservés</firstterm>. Selon le standard, les mots-clés réservés sont "
+"réellement les seuls mots-clés&nbsp;; ils ne sont jamais autorisés comme "
+"identifiants. Les mots-clés non réservés ont seulement un sens spécial dans "
+"certains contextes et peuvent être utilisés comme identifiants dans d'autres "
+"contextes. La plupart des mots-clés non réservés sont en fait les noms des "
+"tables et des fonctions prédéfinies spécifiés par SQL. Le concept de mots-"
+"clés non réservés existe seulement pour indiquer que certains sens prédéfinis"
+" sont attachés à un mot dans certains contextes."
+
+#. appendix/para
+#: keywords.sgml:35
+msgid ""
+"In the <productname>PostgreSQL</productname> parser, life is a bit more "
+"complicated. There are several different classes of tokens ranging from those"
+" that can never be used as an identifier to those that have absolutely no "
+"special status in the parser, but are considered ordinary identifiers. (The "
+"latter is usually the case for functions specified by SQL.) Even reserved key"
+" words are not completely reserved in <productname>PostgreSQL</productname>, "
+"but can be used as column labels (for example, <literal>SELECT 55 AS "
+"CHECK</literal>, even though <token>CHECK</token> is a reserved key word)."
+msgstr ""
+"Dans l'analyseur de <productname>PostgreSQL</productname>, la vie est un peu "
+"plus compliquée. Il y a différentes classes d'éléments allant de ceux que "
+"l'on ne peut jamais utiliser comme identifiants à ceux qui n'ont absolument "
+"aucun statut spécial dans l'analyseur, mais sont considérés comme des "
+"identifiants ordinaires (c'est généralement le cas pour les fonctions "
+"spécifiées par SQL). Même les mots-clés réservés ne sont pas complètement "
+"réservés dans <productname>PostgreSQL</productname> et peuvent être utilisés "
+"comme noms des colonnes (par exemple, <literal>SELECT 55 AS CHECK</literal>, "
+"même si <token>CHECK</token> est un mot-clé)."
+
+#. appendix/para
+#: keywords.sgml:48
+msgid ""
+"In <xref linkend=\"keywords-table\"/> in the column for "
+"<productname>PostgreSQL</productname> we classify as <quote>non-"
+"reserved</quote> those key words that are explicitly known to the parser but "
+"are allowed as column or table names. Some key words that are otherwise non-"
+"reserved cannot be used as function or data type names and are marked "
+"accordingly. (Most of these words represent built-in functions or data types "
+"with special syntax. The function or type is still available but it cannot be"
+" redefined by the user.) Labeled <quote>reserved</quote> are those tokens "
+"that are not allowed as column or table names. Some reserved key words are "
+"allowable as names for functions or data types; this is also shown in the "
+"table. If not so marked, a reserved key word is only allowed as a column "
+"label. A blank entry in this column means that the word is treated as an "
+"ordinary identifier by <productname>PostgreSQL</productname>."
+msgstr ""
+"Dans <xref linkend=\"keywords-table\"/>, dans la colonne pour "
+"<productname>PostgreSQL</productname>, nous classons comme <quote>non "
+"réservé</quote> les mots-clés qui sont explicitement connus par l'analyseur "
+"mais qui sont autorisés en tant que noms de colonnes ou de tables. Certains "
+"mots-clés qui sont non réservés et qui ne peuvent pas être utilisés comme un "
+"nom de fonction ou un type de données sont marqués en conséquence. (La "
+"plupart des mots représentent des fonctions prédéfinies ou des types de "
+"données avec une syntaxe spéciale. La fonction ou le type est toujours "
+"disponible mais il ne peut pas être redéfini par un utilisateur.) Les "
+"<quote>réservés</quote> sont des éléments qui ne sont pas autorisés en tant "
+"que noms de colonne ou de table. Certains mots-clés réservés sont autorisés "
+"comme noms pour les fonctions et les types de données&nbsp;; cela est "
+"également montré dans le tableau. Dans le cas contraire, un mot clé réservé "
+"est seulement autorisé dans un label de colonne. Une entrée vide dans cette "
+"colonne signifie que le mot est traité comme un identifiant ordinaire par "
+"<productname>PostgreSQL</productname>."
+
+#. appendix/para
+#: keywords.sgml:67
+msgid ""
+"Furthermore, while most key words can be used as <quote>bare</quote> column "
+"labels without writing <literal>AS</literal> before them (as described in "
+"<xref linkend=\"queries-column-labels\"/>), there are a few that require a "
+"leading <literal>AS</literal> to avoid ambiguity. These are marked in the "
+"table as <quote>requires <literal>AS</literal></quote>."
+msgstr ""
+"De plus, alors que la plupart des mots clés peut être utilisée comme labels "
+"de colonne <quote>bruts</quote> sans écrire <literal>AS</literal> avant eux "
+"(comme décrit dans <xref linkend=\"queries-column-labels\"/>), il en existe "
+"quelques-uns qui nécessitent un <literal>AS</literal> avant pour éviter toute"
+" ambiguité. Ils sont marqués dans la table comme <quote>nécessite "
+"<literal>AS</literal></quote>."
+
+#. appendix/para
+#: keywords.sgml:75
+msgid ""
+"As a general rule, if you get spurious parser errors for commands that use "
+"any of the listed key words as an identifier, you should try quoting the "
+"identifier to see if the problem goes away."
+msgstr ""
+"En règle générale, si vous avez des erreurs de la part de l'analyseur pour "
+"des commandes qui utilisent un des mots-clés listés comme identifiants, vous "
+"devriez essayer de mettre entre guillemets l'identifiant pour voir si le "
+"problème disparait."
+
+#. appendix/para
+#: keywords.sgml:81
+msgid ""
+"It is important to understand before studying <xref linkend=\"keywords-"
+"table\"/> that the fact that a key word is not reserved in "
+"<productname>PostgreSQL</productname> does not mean that the feature related "
+"to the word is not implemented. Conversely, the presence of a key word does "
+"not indicate the existence of a feature."
+msgstr ""
+"Il est important de comprendre avant d'étudier la <xref linkend=\"keywords-"
+"table\"/> que le fait qu'un mot-clé ne soit pas réservé dans "
+"<productname>PostgreSQL</productname> ne signifie pas que la fonctionnalité "
+"en rapport avec ce mot n'est pas implémentée. Réciproquement, la présence "
+"d'un mot-clé n'indique pas l'existence d'une fonctionnalité."

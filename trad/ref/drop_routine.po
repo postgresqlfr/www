@@ -1,0 +1,182 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 21 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/drop_routine.sgml:8 ref/drop_routine.sgml:12
+msgid "DROP ROUTINE"
+msgstr "DROP ROUTINE"
+
+#. refentry/refmeta
+#: ref/drop_routine.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/drop_routine.sgml:18
+msgid "<refname>DROP ROUTINE</refname>"
+msgstr "<refname>DROP ROUTINE</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/drop_routine.sgml:19
+msgid "remove a routine"
+msgstr "Supprimer une routine"
+
+#. refentry/refsect1/title
+#: ref/drop_routine.sgml:30
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/drop_routine.sgml:33
+msgid ""
+"<command>DROP ROUTINE</command> removes the definition of one or more "
+"existing routines. The term <quote>routine</quote> includes aggregate "
+"functions, normal functions, and procedures. See under <xref linkend=\"sql-"
+"dropaggregate\"/>, <xref linkend=\"sql-dropfunction\"/>, and <xref "
+"linkend=\"sql-dropprocedure\"/> for the description of the parameters, more "
+"examples, and further details."
+msgstr ""
+"<command>DROP ROUTINE</command> supprime la définition d'une routine "
+"existante ou de plusieurs. Le terme <quote>routine</quote> inclut les "
+"fonctions d'agrégat, les fonctions normales et les procédures. Voir <xref "
+"linkend=\"sql-dropaggregate\"/>, <xref linkend=\"sql-dropfunction\"/>, et "
+"<xref linkend=\"sql-dropprocedure\"/> pour la description des paramètres, "
+"plus d'exemples, et de détails."
+
+#. refentry/refsect1/title
+#: ref/drop_routine.sgml:43
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/drop_routine.sgml:46
+msgid ""
+"The lookup rules used by <command>DROP ROUTINE</command> are fundamentally "
+"the same as for <command>DROP PROCEDURE</command>; in particular, "
+"<command>DROP ROUTINE</command> shares that command's behavior of considering"
+" an argument list that has no <replaceable "
+"class=\"parameter\">argmode</replaceable> markers to be possibly using the "
+"SQL standard's definition that <literal>OUT</literal> arguments are included "
+"in the list. (<command>DROP AGGREGATE</command> and <command>DROP "
+"FUNCTION</command> do not do that.)"
+msgstr ""
+"Les règles de recherche utilisées par <command>DROP ROUTINE</command> sont "
+"fondamentalement les mêmes que pour <command>DROP PROCEDURE</command>&nbsp;; "
+"en particulier, <command>DROP ROUTINE</command> considère lui-aussi une liste"
+" d'arguments qui n'a pas de marqueurs <replaceable "
+"class=\"parameter\">argmode</replaceable> comme utilisant probablement la "
+"définition du standard SQL pour laquelle des arguments <literal>OUT</literal>"
+" sont inclus dans la liste. (<command>DROP AGGREGATE</command> et "
+"<command>DROP FUNCTION</command> ne le fait pas.)"
+
+#. refentry/refsect1/para
+#: ref/drop_routine.sgml:57
+msgid ""
+"In some cases where the same name is shared by routines of different kinds, "
+"it is possible for <command>DROP ROUTINE</command> to fail with an ambiguity "
+"error when a more specific command (<command>DROP FUNCTION</command>, etc.) "
+"would work. Specifying the argument type list more carefully will also "
+"resolve such problems."
+msgstr ""
+"Dans certains cas où le même nom est partagé par des routines de type "
+"différent, il est possible que <command>DROP ROUTINE</command> échoue avec "
+"une erreur d'ambiguïté quand une commande plus spécifique (<command>DROP "
+"FUNCTION</command>, etc.) fonctionnerait. Indiquer précisément la liste des "
+"types d'arguments peut aussi résoudre de tels problèmes."
+
+#. refentry/refsect1/para
+#: ref/drop_routine.sgml:65
+msgid ""
+"These lookup rules are also used by other commands that act on existing "
+"routines, such as <command>ALTER ROUTINE</command> and <command>COMMENT ON "
+"ROUTINE</command>."
+msgstr ""
+"Ces règles de recherche sont aussi utilisées par d'autres commandes qui "
+"agissent sur les routines existantes, telles que <command>ALTER "
+"ROUTINE</command> et <command>COMMENT ON ROUTINE</command>."
+
+#. refentry/refsect1/title
+#: ref/drop_routine.sgml:72
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/drop_routine.sgml:75
+msgid ""
+"To drop the routine <literal>foo</literal> for type <type>integer</type>:"
+msgstr ""
+"Pour supprimer la routine <literal>foo</literal> pour le type "
+"<type>integer</type>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/drop_routine.sgml:80
+msgid ""
+"This command will work independent of whether <literal>foo</literal> is an "
+"aggregate, function, or procedure."
+msgstr ""
+"Cette commande fonctionnera indépendamment du fait que <literal>foo</literal>"
+" soit une fonction d'agrégat, une fonction ou une procédure."
+
+#. refentry/refsect1/title
+#: ref/drop_routine.sgml:86
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/drop_routine.sgml:89
+msgid ""
+"This command conforms to the SQL standard, with these "
+"<productname>PostgreSQL</productname> extensions:"
+msgstr ""
+"Cette commande est conforme avec le standard SQL, avec ces extensions "
+"<productname>PostgreSQL</productname> :"
+
+#. refentry/refsect1/para/itemizedlist/listitem/para
+#: ref/drop_routine.sgml:93
+msgid "The standard only allows one routine to be dropped per command."
+msgstr "Le standard autorise aussi la suppression d'une routine par commande."
+
+#. refentry/refsect1/para/itemizedlist/listitem/para
+#: ref/drop_routine.sgml:96
+msgid "The <literal>IF EXISTS</literal> option is an extension."
+msgstr "L'option <literal>IF EXISTS</literal> est une extension."
+
+#. refentry/refsect1/para/itemizedlist/listitem/para
+#: ref/drop_routine.sgml:99
+msgid ""
+"The ability to specify argument modes and names is an extension, and the "
+"lookup rules differ when modes are given."
+msgstr ""
+"La capacité de spécifier les modes et noms des arguments est une extension, "
+"et les règles de recherche diffèrent lorsque les modes sont fournis."
+
+#. refentry/refsect1/para/itemizedlist/listitem/para
+#: ref/drop_routine.sgml:103
+msgid "User-definable aggregate functions are an extension."
+msgstr ""
+"Les fonctions d'agrégat définies par les utilisateurs sont une extension."
+
+#. refentry/refsect1/title
+#: ref/drop_routine.sgml:109
+msgid "See Also"
+msgstr "Voir aussi"
+
+#. refentry/refsect1/para
+#: ref/drop_routine.sgml:119
+msgid "Note that there is no <literal>CREATE ROUTINE</literal> command."
+msgstr ""
+"Veuillez noter qu'il n'existe pas de commande <literal>CREATE "
+"ROUTINE</literal>."

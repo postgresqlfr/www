@@ -1,0 +1,1686 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 142 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. chapter/title
+#: typeconv.sgml:4
+msgid "Type Conversion"
+msgstr "Conversion de types"
+
+#. chapter/indexterm/primary
+#: typeconv.sgml:7 typeconv.sgml:152
+msgid "data type"
+msgstr "Types de données"
+
+#. chapter/indexterm/secondary
+#: typeconv.sgml:8
+msgid "conversion"
+msgstr "conversion"
+
+#. chapter/para
+#: typeconv.sgml:12
+msgid ""
+"<acronym>SQL</acronym> statements can, intentionally or not, require the "
+"mixing of different data types in the same expression. "
+"<productname>PostgreSQL</productname> has extensive facilities for evaluating"
+" mixed-type expressions."
+msgstr ""
+"Le mélange de différents types de données dans la même expression peut être "
+"requis, intentionnellement ou pas, par les instructions "
+"<acronym>SQL</acronym>. <productname>PostgreSQL</productname> possède des "
+"fonctionnalités étendues pour évaluer les expressions de type mixte."
+
+#. chapter/para
+#: typeconv.sgml:19
+msgid ""
+"In many cases a user does not need to understand the details of the type "
+"conversion mechanism. However, implicit conversions done by "
+"<productname>PostgreSQL</productname> can affect the results of a query. When"
+" necessary, these results can be tailored by using "
+"<emphasis>explicit</emphasis> type conversion."
+msgstr ""
+"Dans la plupart des cas, un utilisateur n'aura pas besoin de comprendre les "
+"détails du mécanisme de conversion des types. Cependant, les conversions "
+"implicites faites par <productname>PostgreSQL</productname> peuvent affecter "
+"le résultat d'une requête. Quand cela est nécessaire, ces résultats peuvent "
+"être atteints directement en utilisant la conversion "
+"<emphasis>explicite</emphasis> de types."
+
+#. chapter/para
+#: typeconv.sgml:27
+msgid ""
+"This chapter introduces the <productname>PostgreSQL</productname> type "
+"conversion mechanisms and conventions. Refer to the relevant sections in "
+"<xref linkend=\"datatype\"/> and <xref linkend=\"functions\"/> for more "
+"information on specific data types and allowed functions and operators."
+msgstr ""
+"Ce chapitre introduit les mécanismes et les conventions sur les conversions "
+"de types dans <productname>PostgreSQL</productname>. Référez-vous aux "
+"sections appropriées du <xref linkend=\"datatype\"/> et du <xref "
+"linkend=\"functions\"/> pour plus d'informations sur les types de données "
+"spécifiques, les fonctions et les opérateurs autorisés."
+
+#. chapter/sect1/title
+#: typeconv.sgml:35
+msgid "Overview"
+msgstr "Aperçu"
+
+#. chapter/sect1/para
+#: typeconv.sgml:38
+msgid ""
+"<acronym>SQL</acronym> is a strongly typed language. That is, every data item"
+" has an associated data type which determines its behavior and allowed usage."
+" <productname>PostgreSQL</productname> has an extensible type system that is "
+"more general and flexible than other <acronym>SQL</acronym> implementations. "
+"Hence, most type conversion behavior in <productname>PostgreSQL</productname>"
+" is governed by general rules rather than by ad hoc heuristics. This allows "
+"the use of mixed-type expressions even with user-defined types."
+msgstr ""
+"<acronym>SQL</acronym> est un langage fortement typé. C'est-à-dire que chaque"
+" élément de données est associé à un type de données qui détermine son "
+"comportement et son utilisation permise. "
+"<productname>PostgreSQL</productname> a un système de types extensible qui "
+"est beaucoup plus général et flexible que les autres implémentations de "
+"<acronym>SQL</acronym>. Par conséquent, la plupart des comportements de "
+"conversion de types dans <productname>PostgreSQL</productname> sont régis par"
+" des règles générales plutôt que par une heuristique <foreignphrase>ad "
+"hoc</foreignphrase>. Cela permet aux expressions de types mixtes d'être "
+"significatives, même avec des types définis par l'utilisateur."
+
+#. chapter/sect1/para
+#: typeconv.sgml:49
+msgid ""
+"The <productname>PostgreSQL</productname> scanner/parser divides lexical "
+"elements into five fundamental categories: integers, non-integer numbers, "
+"strings, identifiers, and key words. Constants of most non-numeric types are "
+"first classified as strings. The <acronym>SQL</acronym> language definition "
+"allows specifying type names with strings, and this mechanism can be used in "
+"<productname>PostgreSQL</productname> to start the parser down the correct "
+"path. For example, the query:"
+msgstr ""
+"L'analyseur de <productname>PostgreSQL</productname> divise les éléments "
+"lexicaux en cinq catégories fondamentales&nbsp;: les entiers, les nombres non"
+" entiers, les chaînes de caractères, les identifiants et les mots-clés. Les "
+"constantes de la plupart des types non numériques sont d'abord classifiées "
+"comme chaînes de caractères. La définition du langage <acronym>SQL</acronym> "
+"permet de spécifier le nom des types avec une chaîne et ce mécanisme peut "
+"être utilisé dans <productname>PostgreSQL</productname> pour lancer "
+"l'analyseur sur le bon chemin. Par exemple, la requête&nbsp;:"
+
+#. chapter/sect1/para
+#: typeconv.sgml:66
+msgid ""
+"has two literal constants, of type <type>text</type> and <type>point</type>. "
+"If a type is not specified for a string literal, then the placeholder type "
+"<type>unknown</type> is assigned initially, to be resolved in later stages as"
+" described below."
+msgstr ""
+"a deux constantes littérales, de types <type>text</type> et "
+"<type>point</type>. Si un type n'est pas spécifié pour une chaîne littérale, "
+"alors le type <type>unknown</type> est assigné initialement pour être résolu "
+"dans les étapes ultérieures comme décrit plus bas."
+
+#. chapter/sect1/para
+#: typeconv.sgml:73
+msgid ""
+"There are four fundamental <acronym>SQL</acronym> constructs requiring "
+"distinct type conversion rules in the <productname>PostgreSQL</productname> "
+"parser:"
+msgstr ""
+"Il y a quatre constructions <acronym>SQL</acronym> fondamentales qui exigent "
+"des règles distinctes de conversion de types dans l'analyseur de "
+"<productname>PostgreSQL</productname>&nbsp;:"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: typeconv.sgml:80
+msgid "Function calls"
+msgstr "Les appels de fonctions"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: typeconv.sgml:84
+msgid ""
+"Much of the <productname>PostgreSQL</productname> type system is built around"
+" a rich set of functions. Functions can have one or more arguments. Since "
+"<productname>PostgreSQL</productname> permits function overloading, the "
+"function name alone does not uniquely identify the function to be called; the"
+" parser must select the right function based on the data types of the "
+"supplied arguments."
+msgstr ""
+"Une grande partie du système de types de "
+"<productname>PostgreSQL</productname> est construite autour d'un riche "
+"ensemble de fonctions. Les fonctions peuvent avoir un ou plusieurs arguments."
+" Puisque <productname>PostgreSQL</productname> permet la surcharge des "
+"fonctions, le nom seul de la fonction n'identifie pas de manière unique la "
+"fonction à appeler&nbsp;; l'analyseur doit sélectionner la bonne fonction par"
+" rapport aux types des arguments fournis."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: typeconv.sgml:95 typeconv.sgml:205
+msgid "Operators"
+msgstr "Opérateurs"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: typeconv.sgml:99
+msgid ""
+"<productname>PostgreSQL</productname> allows expressions with prefix (one-"
+"argument) operators, as well as infix (two-argument) operators. Like "
+"functions, operators can be overloaded, so the same problem of selecting the "
+"right operator exists."
+msgstr ""
+"<productname>PostgreSQL</productname> autorise les expressions avec des "
+"opérateurs de préfixe (un argument) aussi bien qu'infixes (deux arguments). "
+"Comme les fonctions, les opérateurs peuvent être surchargés. Du coup, le même"
+" problème existe pour sélectionner le bon opérateur."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: typeconv.sgml:109 typeconv.sgml:924
+msgid "Value Storage"
+msgstr "Le stockage des valeurs"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: typeconv.sgml:113
+msgid ""
+"<acronym>SQL</acronym> <command>INSERT</command> and "
+"<command>UPDATE</command> statements place the results of expressions into a "
+"table. The expressions in the statement must be matched up with, and perhaps "
+"converted to, the types of the target columns."
+msgstr ""
+"Les instructions <acronym>SQL</acronym> <command>INSERT</command> et "
+"<command>UPDATE</command> placent le résultat des expressions dans une table."
+" Les expressions dans une instruction doivent être en accord avec le type des"
+" colonnes cibles et peuvent être converties vers celles-ci."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: typeconv.sgml:121
+msgid ""
+"<literal>UNION</literal>, <literal>CASE</literal>, and related constructs"
+msgstr ""
+"Les constructions <literal>UNION</literal>, <literal>CASE</literal> et des "
+"constructions relatives"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: typeconv.sgml:125
+msgid ""
+"Since all query results from a unionized <command>SELECT</command> statement "
+"must appear in a single set of columns, the types of the results of each "
+"<command>SELECT</command> clause must be matched up and converted to a "
+"uniform set. Similarly, the result expressions of a <literal>CASE</literal> "
+"construct must be converted to a common type so that the "
+"<literal>CASE</literal> expression as a whole has a known output type. Some "
+"other constructs, such as <literal>ARRAY[]</literal> and the "
+"<function>GREATEST</function> and <function>LEAST</function> functions, "
+"likewise require determination of a common type for several subexpressions."
+msgstr ""
+"Comme toutes les requêtes issues d'une instruction <command>SELECT</command> "
+"utilisant une union doivent apparaître dans un ensemble unique de colonnes, "
+"les types de résultats de chaque instruction <command>SELECT</command> "
+"doivent être assortis et convertis en un ensemble uniforme. De façon "
+"similaire, les expressions de résultats d'une construction "
+"<literal>CASE</literal> doivent être converties vers un type commun de façon "
+"à ce que l'ensemble de l'expression <literal>CASE</literal> ait un type de "
+"sortie connu. Quelques autres constructions, telles que "
+"<literal>ARRAY[]</literal> et les fonctions <function>GREATEST</function> et "
+"<function>LEAST</function>, nécessitent de la même façon la détermination "
+"d'un type commun aux différentes sous-expressions."
+
+#. chapter/sect1/para
+#: typeconv.sgml:141
+msgid ""
+"The system catalogs store information about which conversions, or "
+"<firstterm>casts</firstterm>, exist between which data types, and how to "
+"perform those conversions. Additional casts can be added by the user with the"
+" <xref linkend=\"sql-createcast\"/> command. (This is usually done in "
+"conjunction with defining new data types. The set of casts between built-in "
+"types has been carefully crafted and is best not altered.)"
+msgstr ""
+"Les catalogues systèmes stockent les informations concernant l'existence de "
+"conversions entre certains types de données et la façon d'exécuter ces "
+"conversions. Les conversions sont appelées <firstterm>casts</firstterm> en "
+"anglais. Des conversions de types supplémentaires peuvent être ajoutées par "
+"l'utilisateur avec la commande <xref linkend=\"sql-createcast\"/> (c'est "
+"habituellement réalisé en conjonction avec la définition de nouveaux types de"
+" données. L'ensemble des conversions entre les types prédéfinis a été "
+"soigneusement choisi et le mieux est de ne pas le modifier)."
+
+#. chapter/sect1/indexterm/secondary
+#: typeconv.sgml:153
+msgid "category"
+msgstr "catégorie"
+
+#. chapter/sect1/para
+#: typeconv.sgml:157
+msgid ""
+"An additional heuristic provided by the parser allows improved determination "
+"of the proper casting behavior among groups of types that have implicit "
+"casts. Data types are divided into several basic <firstterm>type "
+"categories</firstterm>, including <type>boolean</type>, <type>numeric</type>,"
+" <type>string</type>, <type>bitstring</type>, <type>datetime</type>, "
+"<type>timespan</type>, <type>geometric</type>, <type>network</type>, and "
+"user-defined. (For a list see <xref linkend=\"catalog-typcategory-table\"/>; "
+"but note it is also possible to create custom type categories.) Within each "
+"category there can be one or more <firstterm>preferred types</firstterm>, "
+"which are preferred when there is a choice of possible types. With careful "
+"selection of preferred types and available implicit casts, it is possible to "
+"ensure that ambiguous expressions (those with multiple candidate parsing "
+"solutions) can be resolved in a useful way."
+msgstr ""
+"Une heuristique supplémentaire est fournie dans l'analyseur pour permettre de"
+" meilleures estimations sur la bonne conversion de type parmi un groupe de "
+"types qui ont des conversions implicites. Les types de données sont divisés "
+"en plusieurs <firstterm>catégories de type</firstterm> basiques, incluant "
+"<type>boolean</type>, <type>numeric</type>, <type>string</type>, "
+"<type>bitstring</type>, <type>datetime</type>, <type>timespan</type>, "
+"<type>geometric</type>, <type>network</type> et définis par l'utilisateur. "
+"(Pour une liste, voir <xref linkend=\"catalog-typcategory-table\"/>&nbsp;; "
+"mais notez qu'il est aussi possible de créer des catégories de type "
+"personnalisées.) À l'intérieur de chaque catégorie, il peut y avoir un ou "
+"plusieurs <firstterm>types préférés</firstterm>, qui sont sélectionnés quand "
+"il y a un choix possible de types. Avec une sélection attentive des types "
+"préférés et des conversions implicites disponibles, il est possible de "
+"s'assurer que les expressions ambiguës (celles avec plusieurs solutions "
+"candidates) peuvent être résolues d'une façon utile."
+
+#. chapter/sect1/para
+#: typeconv.sgml:173
+msgid "All type conversion rules are designed with several principles in mind:"
+msgstr ""
+"Toutes les règles de conversion de types sont écrites en gardant à l'esprit "
+"plusieurs principes&nbsp;:"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: typeconv.sgml:178
+msgid ""
+"Implicit conversions should never have surprising or unpredictable outcomes."
+msgstr ""
+"Les conversions implicites ne doivent jamais avoir de résultats surprenants "
+"ou imprévisibles."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: typeconv.sgml:184
+msgid ""
+"There should be no extra overhead in the parser or executor if a query does "
+"not need implicit type conversion. That is, if a query is well-formed and the"
+" types already match, then the query should execute without spending extra "
+"time in the parser and without introducing unnecessary implicit conversion "
+"calls in the query."
+msgstr ""
+"Il n'y aura pas de surcharge depuis l'analyseur ou l'exécuteur si une requête"
+" n'a pas besoin d'une conversion implicite de types. C'est-à-dire que si une "
+"requête est bien formulée et si les types sont déjà bien distinguables, alors"
+" la requête devra s'exécuter sans perte de temps supplémentaire et sans "
+"introduire à l'intérieur de celle-ci des appels à des conversions implicites "
+"non nécessaires."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: typeconv.sgml:194
+msgid ""
+"Additionally, if a query usually requires an implicit conversion for a "
+"function, and if then the user defines a new function with the correct "
+"argument types, the parser should use this new function and no longer do "
+"implicit conversion to use the old function."
+msgstr ""
+"De plus, si une requête nécessite habituellement une conversion implicite "
+"pour une fonction et si l'utilisateur définit une nouvelle fonction avec les "
+"types des arguments corrects, l'analyseur devrait utiliser cette nouvelle "
+"fonction et ne fera plus de conversions implicites en utilisant l'ancienne "
+"fonction."
+
+#. chapter/sect1/indexterm/primary
+#: typeconv.sgml:208
+msgid "operator"
+msgstr "opérateur"
+
+#. chapter/sect1/indexterm/secondary
+#: typeconv.sgml:209 typeconv.sgml:563
+msgid "type resolution in an invocation"
+msgstr "résolution de types dans un appel"
+
+#. chapter/sect1/para
+#: typeconv.sgml:213
+msgid ""
+"The specific operator that is referenced by an operator expression is "
+"determined using the following procedure. Note that this procedure is "
+"indirectly affected by the precedence of the operators involved, since that "
+"will determine which sub-expressions are taken to be the inputs of which "
+"operators. See <xref linkend=\"sql-precedence\"/> for more information."
+msgstr ""
+"L'opérateur spécifique qui est référencé par une expression d'opérateur est "
+"déterminé par la procédure ci-dessous. Notez que cette procédure est "
+"indirectement affectée par l'ordre d'insertion des opérateurs, car cela va "
+"déterminer les sous-expressions prises en entrée des opérateurs. Voir la "
+"<xref linkend=\"sql-precedence\"/> pour plus d'informations."
+
+#. chapter/sect1/procedure/title
+#: typeconv.sgml:222
+msgid "Operator Type Resolution"
+msgstr "Résolution de types pour les opérateurs"
+
+#. chapter/sect1/procedure/step/para
+#: typeconv.sgml:226
+msgid ""
+"Select the operators to be considered from the "
+"<classname>pg_operator</classname> system catalog. If a non-schema-qualified "
+"operator name was used (the usual case), the operators considered are those "
+"with the matching name and argument count that are visible in the current "
+"search path (see <xref linkend=\"ddl-schemas-path\"/>). If a qualified "
+"operator name was given, only operators in the specified schema are "
+"considered."
+msgstr ""
+"Sélectionner les opérateurs à examiner depuis le catalogue système "
+"<classname>pg_operator</classname>. Si un nom non qualifié d'opérateur est "
+"utilisé (le cas habituel), les opérateurs examinés sont ceux avec un nom et "
+"un nombre d'arguments corrects et qui sont visibles dans le chemin de "
+"recherche courant (voir la <xref linkend=\"ddl-schemas-path\"/>). Si un nom "
+"qualifié d'opérateur a été donné, seuls les opérateurs dans le schéma "
+"spécifié sont examinés."
+
+#. chapter/sect1/procedure/step/substeps/step/para
+#: typeconv.sgml:238
+msgid ""
+"If the search path finds multiple operators with identical argument types, "
+"only the one appearing earliest in the path is considered. Operators with "
+"different argument types are considered on an equal footing regardless of "
+"search path position."
+msgstr ""
+"Si un chemin de recherche trouve de nombreux opérateurs avec des types "
+"d'arguments identiques, seul sera examiné celui apparaissant le plus tôt dans"
+" le chemin. Mais les opérateurs avec des types d'arguments différents sont "
+"examinés sur une base d'égalité indépendamment de leur position dans le "
+"chemin de recherche."
+
+#. chapter/sect1/procedure/step/para
+#: typeconv.sgml:249
+msgid ""
+"Check for an operator accepting exactly the input argument types. If one "
+"exists (there can be only one exact match in the set of operators "
+"considered), use it. Lack of an exact match creates a security hazard when "
+"calling, via qualified name"
+msgstr ""
+"Vérifier que l'opérateur accepte le type exact des arguments en entrée. Si un"
+" opérateur existe (il peut y en avoir uniquement un qui corresponde "
+"exactement dans l'ensemble des opérateurs considérés), utiliser cet "
+"opérateur. Le manque de correspondance exacte crée un risque de sécurité lors"
+" de l'appel, via un nom qualifié"
+
+#. chapter/sect1/procedure/step/para/footnote/para
+#: typeconv.sgml:256 typeconv.sgml:610
+msgid ""
+"The hazard does not arise with a non-schema-qualified name, because a search "
+"path containing schemas that permit untrusted users to create objects is not "
+"a <link linkend=\"ddl-schemas-patterns\">secure schema usage pattern</link>."
+msgstr ""
+"Le risque ne vient pas d'un nom sans qualification de schéma, parce qu'un "
+"chemin de recherche contenant des schémas permettant à des utilisateurs sans "
+"confiance de créer des objets n'est pas un <link linkend=\"ddl-schemas-"
+"patterns\">modèle d'utilisation sécurisée des schémas</link>."
+
+#. chapter/sect1/procedure/step/para
+#: typeconv.sgml:262
+msgid ""
+"(not typical), any operator found in a schema that permits untrusted users to"
+" create objects. In such situations, cast arguments to force an exact match."
+msgstr ""
+"(inhabituel), tout opérateur trouvé dans un schéma permettant à des "
+"utilisateurs sans confiance de créer des objets. Dans de telles situations, "
+"convertir les arguments pour forcer une correspondance exacte."
+
+#. chapter/sect1/procedure/step/substeps/step/para
+#: typeconv.sgml:269
+msgid ""
+"If one argument of a binary operator invocation is of the "
+"<type>unknown</type> type, then assume it is the same type as the other "
+"argument for this check. Invocations involving two <type>unknown</type> "
+"inputs, or a prefix operator with an <type>unknown</type> input, will never "
+"find a match at this step."
+msgstr ""
+"Si un argument lors d'une invocation d'opérateur binaire est de type "
+"<type>unknown</type> (NdT&nbsp;: inconnu), alors considérer pour ce contrôle "
+"que c'est le même type que l'autre argument. Les invocations impliquant deux "
+"entrées de type <type>unknown</type>, ou un opérateur préfixe avec en entrée "
+"une donnée de type <type>unknown</type> ne trouveront jamais une "
+"correspondance à ce niveau."
+
+#. chapter/sect1/procedure/step/substeps/step/para
+#: typeconv.sgml:277
+msgid ""
+"If one argument of a binary operator invocation is of the "
+"<type>unknown</type> type and the other is of a domain type, next check to "
+"see if there is an operator accepting exactly the domain's base type on both "
+"sides; if so, use it."
+msgstr ""
+"Si un argument d'un opérateur binaire est de type <type>unknown</type> et que"
+" l'autre est un domaine, vérifier ensuite s'il existe un opérateur qui "
+"accepte le type de base du domaine des deux côtés&nbsp;; si c'est le cas, "
+"l'utiliser."
+
+#. chapter/sect1/procedure/step/para
+#: typeconv.sgml:287 typeconv.sgml:689
+msgid "Look for the best match."
+msgstr "Rechercher la meilleure correspondance."
+
+#. chapter/sect1/procedure/step/substeps/step/para
+#: typeconv.sgml:292
+msgid ""
+"Discard candidate operators for which the input types do not match and cannot"
+" be converted (using an implicit conversion) to match. <type>unknown</type> "
+"literals are assumed to be convertible to anything for this purpose. If only "
+"one candidate remains, use it; else continue to the next step."
+msgstr ""
+"Se débarrasser des opérateurs candidats pour lesquels les types en entrée ne "
+"correspondent pas et qui ne peuvent pas être convertis (en utilisant une "
+"conversion implicite) dans le type correspondant. Le type "
+"<type>unknown</type> est supposé être convertible vers tout. Si un candidat "
+"reste, l'utiliser, sinon aller à la prochaine étape."
+
+#. chapter/sect1/procedure/step/substeps/step/para
+#: typeconv.sgml:301
+msgid ""
+"If any input argument is of a domain type, treat it as being of the domain's "
+"base type for all subsequent steps. This ensures that domains act like their "
+"base types for purposes of ambiguous-operator resolution."
+msgstr ""
+"Si l'argument en entrée est d'un type de domaine, le traiter comme étant le "
+"type de base du domaine pour les étapes suivantes. Ceci nous assure que les "
+"domaines se comportent comme leur type de base pour la résolution "
+"d'opérateurs ambigus."
+
+#. chapter/sect1/procedure/step/substeps/step/para
+#: typeconv.sgml:308 typeconv.sgml:710
+msgid ""
+"Run through all candidates and keep those with the most exact matches on "
+"input types. Keep all candidates if none have exact matches. If only one "
+"candidate remains, use it; else continue to the next step."
+msgstr ""
+"Parcourir tous les candidats et garder ceux avec la correspondance la plus "
+"exacte par rapport aux types en entrée. Garder tous les candidats si aucun "
+"n'a de correspondance exacte. Si un seul candidat reste, l'utiliser&nbsp;; "
+"sinon, aller à la prochaine étape."
+
+#. chapter/sect1/procedure/step/substeps/step/para
+#: typeconv.sgml:315 typeconv.sgml:717
+msgid ""
+"Run through all candidates and keep those that accept preferred types (of the"
+" input data type's type category) at the most positions where type conversion"
+" will be required. Keep all candidates if none accept preferred types. If "
+"only one candidate remains, use it; else continue to the next step."
+msgstr ""
+"Parcourir tous les candidats et garder ceux qui acceptent les types préférés "
+"(de la catégorie des types de données en entrée) aux positions où la "
+"conversion de types aurait été requise. Garder tous les candidats si aucun "
+"n'accepte les types préférés. Si seulement un candidat reste, "
+"l'utiliser&nbsp;; sinon aller à la prochaine étape."
+
+#. chapter/sect1/procedure/step/substeps/step/para
+#: typeconv.sgml:324 typeconv.sgml:726
+msgid ""
+"If any input arguments are <type>unknown</type>, check the type categories "
+"accepted at those argument positions by the remaining candidates. At each "
+"position, select the <type>string</type> category if any candidate accepts "
+"that category. (This bias towards string is appropriate since an unknown-type"
+" literal looks like a string.) Otherwise, if all the remaining candidates "
+"accept the same type category, select that category; otherwise fail because "
+"the correct choice cannot be deduced without more clues. Now discard "
+"candidates that do not accept the selected type category. Furthermore, if any"
+" candidate accepts a preferred type in that category, discard candidates that"
+" accept non-preferred types for that argument. Keep all candidates if none "
+"survive these tests. If only one candidate remains, use it; else continue to "
+"the next step."
+msgstr ""
+"Si des arguments en entrée sont <type>unknown</type>, vérifier la catégorie "
+"des types acceptés à la position de ces arguments par les candidats restants."
+" À chaque position, sélectionner la catégorie <type>chaîne de "
+"caractères</type> si un des candidats accepte cette catégorie (cette "
+"préférence vers les chaînes de caractères est appropriée, car le terme type-"
+"inconnu ressemble à une chaîne de caractères). Dans le cas contraire, si tous"
+" les candidats restants acceptent la même catégorie de types, sélectionner "
+"cette catégorie. Dans le cas contraire, échouer, car le choix correct ne peut"
+" pas être déduit sans plus d'indices. Se débarrasser maintenant des candidats"
+" qui n'acceptent pas la catégorie sélectionnée. De plus, si des candidats "
+"acceptent un type préféré de cette catégorie, se débarrasser des candidats "
+"qui acceptent, pour cet argument, les types qui ne sont pas préférés. "
+"Conserver tous les candidats si aucun ne survit à ces tests. Si un candidat "
+"survit, utilisez-le&nbsp;; sinon continuer avec l'étape suivante."
+
+#. chapter/sect1/procedure/step/substeps/step/para
+#: typeconv.sgml:342 typeconv.sgml:744
+msgid ""
+"If there are both <type>unknown</type> and known-type arguments, and all the "
+"known-type arguments have the same type, assume that the <type>unknown</type>"
+" arguments are also of that type, and check which candidates can accept that "
+"type at the <type>unknown</type>-argument positions. If exactly one candidate"
+" passes this test, use it. Otherwise, fail."
+msgstr ""
+"S'il y a des arguments à la fois <type>unknown</type> et connus, et que tous "
+"les arguments de type connu ont le même type, supposer que les arguments "
+"<type>unknown</type> sont de ce même type, et vérifier les candidats qui "
+"acceptent ce type aux positions des arguments de type <type>unknown</type>. "
+"Si un seul candidat réussit ce test, l'utiliser. Sinon, échec."
+
+#. chapter/sect1/para
+#: typeconv.sgml:355 typeconv.sgml:1126
+msgid "Some examples follow."
+msgstr "Quelques exemples suivent."
+
+#. chapter/sect1/example/title
+#: typeconv.sgml:359
+msgid "Square Root Operator Type Resolution"
+msgstr "Résolution du type d'opérateur racine carrée"
+
+#. chapter/sect1/example/para
+#: typeconv.sgml:362
+msgid ""
+"There is only one square root operator (prefix <literal>|/</literal>) defined"
+" in the standard catalog, and it takes an argument of type <type>double "
+"precision</type>. The scanner assigns an initial type of <type>integer</type>"
+" to the argument in this query expression:"
+msgstr ""
+"Il n'existe qu'un seul opérateur racine carrée (préfixe "
+"<literal>|/</literal>) défini dans le catalogue standard. Il prend un "
+"argument de type <type>double precision</type>. Le scanner affecte au début "
+"le type <type>integer</type> à l'argument dans cette expression&nbsp;:"
+
+#. chapter/sect1/example/para
+#: typeconv.sgml:375
+msgid ""
+"So the parser does a type conversion on the operand and the query is "
+"equivalent to:"
+msgstr ""
+"L'analyseur fait donc une conversion de types sur l'opérande et la requête "
+"est équivalente à"
+
+#. chapter/sect1/example/title
+#: typeconv.sgml:385
+msgid "String Concatenation Operator Type Resolution"
+msgstr "Résolution de types pour les opérateurs de concaténation de chaînes"
+
+#. chapter/sect1/example/para
+#: typeconv.sgml:388
+msgid ""
+"A string-like syntax is used for working with string types and for working "
+"with complex extension types. Strings with unspecified type are matched with "
+"likely operator candidates."
+msgstr ""
+"La syntaxe d'une chaîne de caractères est utilisée pour travailler avec les "
+"types chaînes, mais aussi avec les types d'extensions complexes. Les chaînes "
+"de caractères avec un type non spécifié sont comparées avec les opérateurs "
+"candidats probables."
+
+#. chapter/sect1/example/para
+#: typeconv.sgml:394
+msgid "An example with one unspecified argument:"
+msgstr "Un exemple avec un argument non spécifié&nbsp;:"
+
+#. chapter/sect1/example/para
+#: typeconv.sgml:406
+msgid ""
+"In this case the parser looks to see if there is an operator taking "
+"<type>text</type> for both arguments. Since there is, it assumes that the "
+"second argument should be interpreted as type <type>text</type>."
+msgstr ""
+"Dans ce cas, l'analyseur cherche à voir s'il existe un opérateur prenant "
+"<type>text</type> pour ses deux arguments. Comme il y en a, il suppose que le"
+" second argument devra être interprété comme un type <type>text</type>."
+
+#. chapter/sect1/example/para
+#: typeconv.sgml:412
+msgid "Here is a concatenation of two values of unspecified types:"
+msgstr "Voici une concaténation sur des valeurs de type non spécifié&nbsp;:"
+
+#. chapter/sect1/example/para
+#: typeconv.sgml:424
+msgid ""
+"In this case there is no initial hint for which type to use, since no types "
+"are specified in the query. So, the parser looks for all candidate operators "
+"and finds that there are candidates accepting both string-category and bit-"
+"string-category inputs. Since string category is preferred when available, "
+"that category is selected, and then the preferred type for strings, "
+"<type>text</type>, is used as the specific type to resolve the unknown-type "
+"literals as."
+msgstr ""
+"Dans ce cas, il n'y a aucune allusion initiale sur le type à utiliser "
+"puisqu'aucun type n'est spécifié dans la requête. Donc, l'analyseur regarde "
+"tous les opérateurs candidats et trouve qu'il existe des candidats acceptant "
+"en entrée la catégorie chaîne de caractères (string) et la catégorie morceaux"
+" de chaînes (bit-string). Puisque la catégorie chaînes de caractères est "
+"préférée quand elle est disponible, cette catégorie est sélectionnée. Le type"
+" préféré pour la catégorie chaînes étant <type>text</type>, ce type est "
+"utilisé comme le type spécifique pour résoudre les types inconnus."
+
+#. chapter/sect1/example/title
+#: typeconv.sgml:435
+msgid "Absolute-Value and Negation Operator Type Resolution"
+msgstr ""
+"Résolution de types pour les opérateurs de valeur absolue et de négation"
+
+#. chapter/sect1/example/para
+#: typeconv.sgml:438
+msgid ""
+"The <productname>PostgreSQL</productname> operator catalog has several "
+"entries for the prefix operator <literal>@</literal>, all of which implement "
+"absolute-value operations for various numeric data types. One of these "
+"entries is for type <type>float8</type>, which is the preferred type in the "
+"numeric category. Therefore, <productname>PostgreSQL</productname> will use "
+"that entry when faced with an <type>unknown</type> input:"
+msgstr ""
+"Le catalogue d'opérateurs de <productname>PostgreSQL</productname> a "
+"plusieurs entrées pour l'opérateur de préfixe <literal>@</literal>. Ces "
+"entrées implémentent toutes des opérations de valeur absolue pour des types "
+"variés de données numériques. Une de ces entrées est pour le type "
+"<type>float8</type> (réel) qui est le type préféré dans la catégorie des "
+"numériques. Par conséquent, <productname>PostgreSQL</productname> utilisera "
+"cette entrée quand il sera en face d'un argument de type "
+"<type>unknown</type>&nbsp;:"
+
+#. chapter/sect1/example/para
+#: typeconv.sgml:451
+msgid ""
+"Here the system has implicitly resolved the unknown-type literal as type "
+"<type>float8</type> before applying the chosen operator. We can verify that "
+"<type>float8</type> and not some other type was used:"
+msgstr ""
+"Le système a compris implicitement que le littéral de type "
+"<type>unknown</type> est de type <type>float8</type> (réel) avant d'appliquer"
+" l'opérateur choisi. Nous pouvons vérifier que <type>float8</type>, et pas un"
+" autre type, a été utilisé&nbsp;:"
+
+#. chapter/sect1/example/para
+#: typeconv.sgml:462
+msgid ""
+"On the other hand, the prefix operator <literal>~</literal> (bitwise "
+"negation) is defined only for integer data types, not for "
+"<type>float8</type>. So, if we try a similar case with <literal>~</literal>, "
+"we get:"
+msgstr ""
+"D'un autre côté, l'opérateur préfixe <literal>~</literal> (négation bit par "
+"bit) est défini seulement pour les types entiers et non pas pour "
+"<type>float8</type> (réel). Ainsi, si nous essayons un cas similaire avec "
+"<literal>~</literal>, nous obtenons&nbsp;:"
+
+#. chapter/sect1/example/para
+#: typeconv.sgml:472
+msgid ""
+"This happens because the system cannot decide which of the several possible "
+"<literal>~</literal> operators should be preferred. We can help it out with "
+"an explicit cast:"
+msgstr ""
+"Ceci se produit parce que le système ne peut pas décider quel opérateur doit "
+"être préféré parmi les différents opérateurs <literal>~</literal> possibles. "
+"Nous pouvons l'aider avec une conversion explicite&nbsp;:"
+
+#. chapter/sect1/example/title
+#: typeconv.sgml:487
+msgid "Array Inclusion Operator Type Resolution"
+msgstr "Résolution du type d'opérateur avec des inclusions de tableaux"
+
+#. chapter/sect1/example/para
+#: typeconv.sgml:490
+msgid ""
+"Here is another example of resolving an operator with one known and one "
+"unknown input:"
+msgstr ""
+"Voici un autre exemple de résolution d'un opérateur avec une entrée de type "
+"connu et une entrée de type inconnu&nbsp;:"
+
+#. chapter/sect1/example/para
+#: typeconv.sgml:500
+msgid ""
+"The <productname>PostgreSQL</productname> operator catalog has several "
+"entries for the infix operator <literal>&lt;@</literal>, but the only two "
+"that could possibly accept an integer array on the left-hand side are array "
+"inclusion (<type>anyarray</type> <literal>&lt;@</literal> "
+"<type>anyarray</type>) and range inclusion (<type>anyelement</type> "
+"<literal>&lt;@</literal> <type>anyrange</type>). Since none of these "
+"polymorphic pseudo-types (see <xref linkend=\"datatype-pseudo\"/>) are "
+"considered preferred, the parser cannot resolve the ambiguity on that basis. "
+"However, <xref linkend=\"op-resol-last-unknown\"/> tells it to assume that "
+"the unknown-type literal is of the same type as the other input, that is, "
+"integer array. Now only one of the two operators can match, so array "
+"inclusion is selected. (Had range inclusion been selected, we would have "
+"gotten an error, because the string does not have the right format to be a "
+"range literal.)"
+msgstr ""
+"Le catalogue d'opérateurs pour <productname>PostgreSQL</productname> dispose "
+"de plusieurs entrées pour un opérateur <literal>&lt;@</literal>, mais les "
+"deux seuls qui peuvent accepter un tableau d'entiers en argument gauche sont "
+"ceux d'inclusion de tableaux (<type>anyarray</type> <literal>&lt;@</literal> "
+"<type>anyarray</type>) et d'inclusion d'intervalles (<type>anyelement</type> "
+"<literal>&lt;@</literal> <type>anyrange</type>). Comme aucun de ces pseudo-"
+"types polymorphiques (voir <xref linkend=\"datatype-pseudo\"/>) n'est "
+"considéré comme préféré, l'analyseur ne peut pas résoudre l'ambiguïté sur "
+"cette base. Néanmoins, <xref linkend=\"op-resol-last-unknown\"/> dit de "
+"supposer que le littéral de type inconnu est du même type que l'autre entrée,"
+" c'est-à-dire dans cet exemple le tableau d'entiers. Maintenant, seul un des "
+"deux opérateurs peut correspondre, donc l'inclusion de tableaux est "
+"sélectionnée. (Si l'inclusion d'intervalles avait été sélectionnée, nous "
+"aurions obtenu une erreur, car la chaîne n'a pas le bon format pour un "
+"intervalle.)"
+
+#. chapter/sect1/example/title
+#: typeconv.sgml:518
+msgid "Custom Operator on a Domain Type"
+msgstr "Opérateur personnalisé sur un domaine"
+
+#. chapter/sect1/example/para
+#: typeconv.sgml:521
+msgid ""
+"Users sometimes try to declare operators applying just to a domain type. This"
+" is possible but is not nearly as useful as it might seem, because the "
+"operator resolution rules are designed to select operators applying to the "
+"domain's base type. As an example consider"
+msgstr ""
+"Les utilisateurs essaient parfois de déclarer des opérateurs s'appliquant "
+"juste à un domaine. Ceci est possible, mais pas aussi intéressant que cela "
+"paraît, car les règles de résolution des opérateurs sont conçues pour "
+"sélectionner des opérateurs s'appliquant au type de base du domaine. Voici un"
+" exemple&nbsp;:"
+
+#. chapter/sect1/example/para
+#: typeconv.sgml:533
+msgid ""
+"This query will not use the custom operator. The parser will first see if "
+"there is a <type>mytext</type> <literal>=</literal> <type>mytext</type> "
+"operator (<xref linkend=\"op-resol-exact-unknown\"/>), which there is not; "
+"then it will consider the domain's base type <type>text</type>, and see if "
+"there is a <type>text</type> <literal>=</literal> <type>text</type> operator "
+"(<xref linkend=\"op-resol-exact-domain\"/>), which there is; so it resolves "
+"the <type>unknown</type>-type literal as <type>text</type> and uses the "
+"<type>text</type> <literal>=</literal> <type>text</type> operator. The only "
+"way to get the custom operator to be used is to explicitly cast the literal:"
+msgstr ""
+"Cette dernière requête n'utilisera pas l'opérateur personnalisé. L'analyseur "
+"verra tout d'abord s'il existe un opérateur <type>mon_texte</type> "
+"<literal>=</literal> <type>mon_texte</type> (<xref linkend=\"op-resol-exact-"
+"unknown\"/>)&nbsp;; puis il considérera le type de base du domaine et verra "
+"s'il existe un opérateur <type>text</type> <literal>=</literal> "
+"<type>text</type> (<xref linkend=\"op-resol-exact-domain\"/>), ce qui est "
+"vrai&nbsp;; donc il résout le littéral de type <type>unknown</type> comme un "
+"type <type>text</type> et utilise l'opérateur <type>text</type> "
+"<literal>=</literal> <type>text</type>. La seule façon d'obtenir "
+"l'utilisation de l'opérateur personnalisé est de convertir explicitement la "
+"valeur littérale&nbsp;:"
+
+#. chapter/sect1/example/para
+#: typeconv.sgml:546
+msgid ""
+"so that the <type>mytext</type> <literal>=</literal> <type>text</type> "
+"operator is found immediately according to the exact-match rule. If the best-"
+"match rules are reached, they actively discriminate against operators on "
+"domain types. If they did not, such an operator would create too many "
+"ambiguous-operator failures, because the casting rules always consider a "
+"domain as castable to or from its base type, and so the domain operator would"
+" be considered usable in all the same cases as a similarly-named operator on "
+"the base type."
+msgstr ""
+"de façon à ce que l'opérateur <type>mon_texte</type> <literal>=</literal> "
+"<type>text</type> soit immédiatement trouvé suivant la règle de "
+"correspondance exacte. Si les règles de meilleure correspondance sont "
+"atteintes, elles discriminent complètement les opérateurs sur les domaines. "
+"Dans le cas contraire, un tel opérateur créerait trop d'échecs sur des "
+"opérateurs ambigus, car les règles de conversion considèrent en permanence un"
+" domaine comme réductible à son type de base, et de ce fait, l'opérateur du "
+"domaine serait considéré comme utilisable dans les mêmes cas qu'un opérateur "
+"de même nom sur le type de base."
+
+#. chapter/sect1/title
+#: typeconv.sgml:559
+msgid "Functions"
+msgstr "Fonctions"
+
+#. chapter/sect1/indexterm/primary
+#: typeconv.sgml:562
+msgid "function"
+msgstr "fonction"
+
+#. chapter/sect1/para
+#: typeconv.sgml:567
+msgid ""
+"The specific function that is referenced by a function call is determined "
+"using the following procedure."
+msgstr ""
+"La fonction spécifique référencée par un appel de fonction est déterminée "
+"selon les étapes suivantes."
+
+#. chapter/sect1/procedure/title
+#: typeconv.sgml:572
+msgid "Function Type Resolution"
+msgstr "Résolution de types pour les fonctions"
+
+#. chapter/sect1/procedure/step/para
+#: typeconv.sgml:576
+msgid ""
+"Select the functions to be considered from the <classname>pg_proc</classname>"
+" system catalog. If a non-schema-qualified function name was used, the "
+"functions considered are those with the matching name and argument count that"
+" are visible in the current search path (see <xref linkend=\"ddl-schemas-"
+"path\"/>). If a qualified function name was given, only functions in the "
+"specified schema are considered."
+msgstr ""
+"Sélectionner les fonctions à examiner depuis le catalogue système "
+"<classname>pg_proc</classname>. Si un nom non qualifié de fonction est "
+"utilisé, les fonctions examinées sont celles avec un nom et un nombre "
+"d'arguments corrects et qui sont visibles dans le chemin de recherche courant"
+" (voir la <xref linkend=\"ddl-schemas-path\"/>). Si un nom qualifié de "
+"fonction a été donné, seules les fonctions dans le schéma spécifique sont "
+"examinées."
+
+#. chapter/sect1/procedure/step/substeps/step/para
+#: typeconv.sgml:588
+msgid ""
+"If the search path finds multiple functions of identical argument types, only"
+" the one appearing earliest in the path is considered. Functions of different"
+" argument types are considered on an equal footing regardless of search path "
+"position."
+msgstr ""
+"Si un chemin de recherche trouve de nombreuses fonctions avec des types "
+"d'arguments identiques, seule celle apparaissant le plus tôt dans le chemin "
+"sera examinée. Mais les fonctions avec des types d'arguments différents sont "
+"examinées sur une base d'égalité indépendamment de leur position dans le "
+"chemin de recherche."
+
+#. chapter/sect1/procedure/step/substeps/step/para
+#: typeconv.sgml:596
+msgid ""
+"If a function is declared with a <literal>VARIADIC</literal> array parameter,"
+" and the call does not use the <literal>VARIADIC</literal> keyword, then the "
+"function is treated as if the array parameter were replaced by one or more "
+"occurrences of its element type, as needed to match the call. After such "
+"expansion the function might have effective argument types identical to some "
+"non-variadic function. In that case the function appearing earlier in the "
+"search path is used, or if the two functions are in the same schema, the non-"
+"variadic one is preferred."
+msgstr ""
+"Si une fonction est déclarée avec un paramètre <literal>VARIADIC</literal> et"
+" que l'appel n'utilise pas le mot-clé <literal>VARIADIC</literal>, alors la "
+"fonction est traitée comme si le paramètre tableau était remplacé par une ou "
+"plusieurs occurrences de son type élémentaire, autant que nécessaire pour "
+"correspondre à l'appel. Après cette expansion, la fonction pourrait avoir des"
+" types d'arguments identiques à certaines fonctions non variadic. Dans ce "
+"cas, la fonction apparaissant plus tôt dans le chemin de recherche est "
+"utilisée ou, si les deux fonctions sont dans le même schéma, celle qui n'est "
+"pas VARIADIC est préférée."
+
+#. chapter/sect1/procedure/step/substeps/step/para
+#: typeconv.sgml:606
+msgid "This creates a security hazard when calling, via qualified name"
+msgstr ""
+"Le manque de correspondance exacte crée un risque de sécurité lors de "
+"l'appel, via un nom qualifié"
+
+#. chapter/sect1/procedure/step/substeps/step/para
+#: typeconv.sgml:615
+msgid ""
+", a variadic function found in a schema that permits untrusted users to "
+"create objects. A malicious user can take control and execute arbitrary SQL "
+"functions as though you executed them. Substitute a call bearing the "
+"<literal>VARIADIC</literal> keyword, which bypasses this hazard. Calls "
+"populating <literal>VARIADIC \"any\"</literal> parameters often have no "
+"equivalent formulation containing the <literal>VARIADIC</literal> keyword. To"
+" issue those calls safely, the function's schema must permit only trusted "
+"users to create objects."
+msgstr ""
+", d'une fonction avec un nombre variable d'arguments trouvée dans un schéma "
+"qui permet à des utilisateurs sans confiance de créer des objets. Un "
+"utilisateur mal intentionné peut prendre contrôle et exécuter des fonctions "
+"SQL arbitraires comme si vous les aviez exécutées. Remplacez un appel "
+"utilisant le mot-clé <literal>VARIADIC</literal> qui contourne ce risque. Les"
+" appels utilisant des paramètres <literal>VARIADIC \"any\"</literal> n'ont "
+"généralement pas de formulation équivalente contenant le mot-clé "
+"<literal>VARIADIC</literal>. Pour réaliser ces appels en toute sécurité, le "
+"schéma de la fonction doit permettre de créer des objets uniquement à des "
+"utilisateurs de confiance."
+
+#. chapter/sect1/procedure/step/substeps/step/para
+#: typeconv.sgml:628
+msgid ""
+"Functions that have default values for parameters are considered to match any"
+" call that omits zero or more of the defaultable parameter positions. If more"
+" than one such function matches a call, the one appearing earliest in the "
+"search path is used. If there are two or more such functions in the same "
+"schema with identical parameter types in the non-defaulted positions (which "
+"is possible if they have different sets of defaultable parameters), the "
+"system will not be able to determine which to prefer, and so an "
+"<quote>ambiguous function call</quote> error will result if no better match "
+"to the call can be found."
+msgstr ""
+"Les fonctions qui ont des valeurs par défaut pour les paramètres sont "
+"considérées comme correspondant à un appel qui omet zéro ou plusieurs des "
+"paramètres ayant des valeurs par défaut. Si plus d'une fonction de ce type "
+"correspondent à un appel, celui apparaissant en premier dans le chemin des "
+"schémas est utilisé. S'il existe deux ou plus de ces fonctions dans le même "
+"schéma avec les mêmes types de paramètres pour les paramètres sans valeur par"
+" défaut (ce qui est possible s'ils ont des ensembles différents de paramètres"
+" par défaut), le système ne sera pas capable de déterminer laquelle "
+"sélectionner, ce dont il résultera une erreur <quote>ambiguous function "
+"call</quote>."
+
+#. chapter/sect1/procedure/step/substeps/step/para
+#: typeconv.sgml:639
+msgid ""
+"This creates an availability hazard when calling, via qualified "
+"name<footnoteref linkend=\"func-qualified-security\"/>, any function found in"
+" a schema that permits untrusted users to create objects. A malicious user "
+"can create a function with the name of an existing function, replicating that"
+" function's parameters and appending novel parameters having default values. "
+"This precludes new calls to the original function. To forestall this hazard, "
+"place functions in schemas that permit only trusted users to create objects."
+msgstr ""
+"Ceci crée un risque de disponibilité lors de l'appel, via un nom "
+"qualifié<footnoteref linkend=\"func-qualified-security\"/>, de toute fonction"
+" trouvée dans un schéma permettant à des utilisateurs sans confiance de créer"
+" des objets. Un utilisateur mal intentionné peut créer une fonction avec le "
+"nom d'une fonction existante, répliquant les paramètres de la fonction et "
+"ajouter des nouveaux paramètres avec des valeurs par défaut. Ceci empêche les"
+" nouveaux appels à la fonction originale. Pour supprimer ce risque, placez "
+"les fonctions dans des schémas permettant uniquement aux utilisateurs de "
+"confiance de créer des objets."
+
+#. chapter/sect1/procedure/step/para
+#: typeconv.sgml:653
+msgid ""
+"Check for a function accepting exactly the input argument types. If one "
+"exists (there can be only one exact match in the set of functions "
+"considered), use it. Lack of an exact match creates a security hazard when "
+"calling, via qualified name<footnoteref linkend=\"func-qualified-"
+"security\"/>, a function found in a schema that permits untrusted users to "
+"create objects. In such situations, cast arguments to force an exact match. "
+"(Cases involving <type>unknown</type> will never find a match at this step.)"
+msgstr ""
+"Vérifier que la fonction accepte le type exact des arguments en entrée. Si "
+"une fonction existe (il peut y en avoir uniquement une qui corresponde "
+"exactement dans tout l'ensemble des fonctions considérées), utiliser cette "
+"fonction. Le manque d'une correspondance exacte crée un risque de sécurité "
+"lors de l'appel, via un nom qualifié<footnoteref linkend=\"func-qualified-"
+"security\"/>, d'une fonction trouvée dans un schéma permettant à des "
+"utilisateurs sans confiance de créer des objets. Dans de telles situations, "
+"convertir les arguments pour forcer une correspondance exacte. (Les cas "
+"impliquant le type <type>unknown</type> ne trouveront jamais de "
+"correspondance à cette étape)."
+
+#. chapter/sect1/procedure/step/para
+#: typeconv.sgml:666
+msgid ""
+"If no exact match is found, see if the function call appears to be a special "
+"type conversion request. This happens if the function call has just one "
+"argument and the function name is the same as the (internal) name of some "
+"data type. Furthermore, the function argument must be either an unknown-type "
+"literal, or a type that is binary-coercible to the named data type, or a type"
+" that could be converted to the named data type by applying that type's I/O "
+"functions (that is, the conversion is either to or from one of the standard "
+"string types). When these conditions are met, the function call is treated as"
+" a form of <literal>CAST</literal> specification."
+msgstr ""
+"Si aucune correspondance n'est trouvée, vérifier si l'appel à la fonction "
+"apparaît être une requête spéciale de conversion de types. Cela arrive si "
+"l'appel à la fonction a juste un argument et si le nom de la fonction est le "
+"même que le nom (interne) de certains types de données. De plus, l'argument "
+"de la fonction doit être soit un type inconnu soit, un type qui a une "
+"compatibilité binaire avec le type de données nommé, soit un type qui peut "
+"être converti dans le type de données indiqué en appliquant les fonctions "
+"d'entrées/sorties du type (c'est-à-dire que la conversion est vers ou à "
+"partir d'un type standard de chaîne). Quand ces conditions sont rencontrées, "
+"l'appel de la fonction est traité sous la forme d'une spécification "
+"<literal>CAST</literal>."
+
+#. chapter/sect1/procedure/step/para/footnote/para
+#: typeconv.sgml:677
+msgid ""
+"The reason for this step is to support function-style cast specifications in "
+"cases where there is not an actual cast function. If there is a cast "
+"function, it is conventionally named after its output type, and so there is "
+"no need to have a special case. See <xref linkend=\"sql-createcast\"/> for "
+"additional commentary."
+msgstr ""
+"La raison de cette étape est le support des spécifications de conversion au "
+"format fonction pour les cas où la vraie fonction de conversion n'existe pas."
+" S'il existe une fonction de conversion, elle est habituellement nommée "
+"suivant le nom du type en sortie et donc il n'est pas nécessaire d'avoir un "
+"cas spécial. Pour plus d'informations, voir <xref linkend=\"sql-"
+"createcast\"/>."
+
+#. chapter/sect1/procedure/step/substeps/step/para
+#: typeconv.sgml:694
+msgid ""
+"Discard candidate functions for which the input types do not match and cannot"
+" be converted (using an implicit conversion) to match. <type>unknown</type> "
+"literals are assumed to be convertible to anything for this purpose. If only "
+"one candidate remains, use it; else continue to the next step."
+msgstr ""
+"Se débarrasser des fonctions candidates pour lesquelles les types en entrée "
+"ne correspondent pas et qui ne peuvent pas être convertis (en utilisant une "
+"conversion implicite) pour correspondre. Le type <type>unknown</type> est "
+"supposé être convertible vers n'importe quoi. Si un seul candidat reste, "
+"l'utiliser&nbsp;; sinon, aller à la prochaine étape."
+
+#. chapter/sect1/procedure/step/substeps/step/para
+#: typeconv.sgml:703
+msgid ""
+"If any input argument is of a domain type, treat it as being of the domain's "
+"base type for all subsequent steps. This ensures that domains act like their "
+"base types for purposes of ambiguous-function resolution."
+msgstr ""
+"Si tout argument en entrée est un type domaine, le traiter comme son type de "
+"base pour toutes les étapes suivantes. Ceci nous assure que les domaines "
+"agissent comme leurs types de base pour la résolution des fonctions ambiguës."
+
+#. chapter/sect1/para
+#: typeconv.sgml:757
+msgid ""
+"Note that the <quote>best match</quote> rules are identical for operator and "
+"function type resolution. Some examples follow."
+msgstr ""
+"Notez que les règles de <quote>correspondance optimale</quote> sont "
+"identiques pour la résolution de types concernant les opérateurs et les "
+"fonctions. Quelques exemples suivent."
+
+#. chapter/sect1/example/title
+#: typeconv.sgml:763
+msgid "Rounding Function Argument Type Resolution"
+msgstr "Résolution de types pour les arguments de la fonction arrondi"
+
+#. chapter/sect1/example/para
+#: typeconv.sgml:766
+msgid ""
+"There is only one <function>round</function> function that takes two "
+"arguments; it takes a first argument of type <type>numeric</type> and a "
+"second argument of type <type>integer</type>. So the following query "
+"automatically converts the first argument of type <type>integer</type> to "
+"<type>numeric</type>:"
+msgstr ""
+"Il n'existe qu'une seule fonction <function>round</function> avec deux "
+"arguments (le premier est de type <type>numeric</type>, le second est de type"
+" <type>integer</type>). Ainsi, la requête suivante convertit automatiquement "
+"le type du premier argument de <type>integer</type> vers "
+"<type>numeric</type>."
+
+#. chapter/sect1/example/para
+#: typeconv.sgml:782
+msgid "That query is actually transformed by the parser to:"
+msgstr "La requête est en fait transformée par l'analyseur en"
+
+#. chapter/sect1/example/para
+#: typeconv.sgml:789
+msgid ""
+"Since numeric constants with decimal points are initially assigned the type "
+"<type>numeric</type>, the following query will require no type conversion and"
+" therefore might be slightly more efficient:"
+msgstr ""
+"Puisque le type <type>numeric</type> est initialement assigné aux constantes "
+"numériques avec un point décimal, la requête suivante ne requièrera pas une "
+"conversion de types et pourra par conséquent être un peu plus efficace&nbsp;:"
+
+#. chapter/sect1/example/title
+#: typeconv.sgml:799
+msgid "Variadic Function Resolution"
+msgstr "Résolution de fonction à arguments variables"
+
+#. chapter/sect1/example/para
+#: typeconv.sgml:808
+msgid ""
+"This function accepts, but does not require, the VARIADIC keyword. It "
+"tolerates both integer and numeric arguments:"
+msgstr ""
+"Cette fonction accepte, mais ne requiert pas, le mot-clé VARIADIC. Elle "
+"tolère des arguments à la fois entier et numérique&nbsp;:"
+
+#. chapter/sect1/example/para
+#: typeconv.sgml:821
+msgid ""
+"However, the first and second calls will prefer more-specific functions, if "
+"available:"
+msgstr ""
+"Néanmoins, le premier et le deuxième appel préféreront des fonctions plus "
+"spécifiques si elles sont disponibles&nbsp;:"
+
+#. chapter/sect1/example/para
+#: typeconv.sgml:842
+msgid ""
+"Given the default configuration and only the first function existing, the "
+"first and second calls are insecure. Any user could intercept them by "
+"creating the second or third function. By matching the argument type exactly "
+"and using the <literal>VARIADIC</literal> keyword, the third call is secure."
+msgstr ""
+"Étant donné la configuration par défaut et si seule la première fonction "
+"existe, le premier et le deuxième appel ne sont pas sécurisés. Tout "
+"utilisateur peut les intercepter en créant la deuxième et la troisième "
+"fonction. En utilisant une correspondance exacte du type d'argument et en "
+"utilisant le mot-clé <literal>VARIADIC</literal>, le troisième appel est "
+"sécurisé."
+
+#. chapter/sect1/example/title
+#: typeconv.sgml:850
+msgid "Substring Function Type Resolution"
+msgstr "Résolution de types pour les fonctions retournant un segment de chaîne"
+
+#. chapter/sect1/example/para
+#: typeconv.sgml:853
+msgid ""
+"There are several <function>substr</function> functions, one of which takes "
+"types <type>text</type> and <type>integer</type>. If called with a string "
+"constant of unspecified type, the system chooses the candidate function that "
+"accepts an argument of the preferred category <literal>string</literal> "
+"(namely of type <type>text</type>)."
+msgstr ""
+"Il existe plusieurs fonctions <function>substr</function>, une d'entre elles "
+"prend les types <type>text</type> et <type>integer</type>. Si cette fonction "
+"est appelée avec une constante de chaînes d'un type inconnu, le système "
+"choisit la fonction candidate qui accepte un argument issu de la catégorie "
+"préférée <type>string</type> (c'est-à-dire de type <type>text</type>)."
+
+#. chapter/sect1/example/para
+#: typeconv.sgml:870
+msgid ""
+"If the string is declared to be of type <type>varchar</type>, as might be the"
+" case if it comes from a table, then the parser will try to convert it to "
+"become <type>text</type>:"
+msgstr ""
+"Si la chaîne de caractères est déclarée comme étant du type "
+"<type>varchar</type> (chaîne de caractères de longueur variable), ce qui peut"
+" être le cas si elle vient d'une table, alors l'analyseur essaiera de la "
+"convertir en <type>text</type>&nbsp;:"
+
+#. chapter/sect1/example/para
+#: typeconv.sgml:881
+msgid "This is transformed by the parser to effectively become:"
+msgstr "Ceci est transformé par l'analyseur en"
+
+#. chapter/sect1/example/para/note/para
+#: typeconv.sgml:889
+msgid ""
+"The parser learns from the <structname>pg_cast</structname> catalog that "
+"<type>text</type> and <type>varchar</type> are binary-compatible, meaning "
+"that one can be passed to a function that accepts the other without doing any"
+" physical conversion. Therefore, no type conversion call is really inserted "
+"in this case."
+msgstr ""
+"L'analyseur apprend depuis le catalogue <structname>pg_cast</structname> que "
+"les types <type>text</type> et <type>varchar</type> ont une compatibilité "
+"binaire, ce qui veut dire que l'un peut être passé à une fonction qui accepte"
+" l'autre sans avoir à faire de conversion physique. Par conséquent, aucun "
+"appel de conversion de types n'est réellement inséré dans ce cas."
+
+#. chapter/sect1/example/para
+#: typeconv.sgml:899
+msgid ""
+"And, if the function is called with an argument of type <type>integer</type>,"
+" the parser will try to convert that to <type>text</type>:"
+msgstr ""
+"Et si la fonction est appelée avec un argument de type <type>integer</type>, "
+"l'analyseur essaie de le convertir en <type>text</type>&nbsp;:"
+
+#. chapter/sect1/example/para
+#: typeconv.sgml:908
+msgid ""
+"This does not work because <type>integer</type> does not have an implicit "
+"cast to <type>text</type>. An explicit cast will work, however:"
+msgstr ""
+"Ceci ne fonctionne pas, car <type>integer</type> n'a pas de conversion "
+"implicite vers <type>text</type>. Néanmoins, une conversion explicite "
+"fonctionnera&nbsp;:"
+
+#. chapter/sect1/para
+#: typeconv.sgml:927
+msgid ""
+"Values to be inserted into a table are converted to the destination column's "
+"data type according to the following steps."
+msgstr ""
+"Les valeurs qui doivent être insérées dans une table sont converties vers le "
+"type de données de la colonne de destination selon les règles suivantes."
+
+#. chapter/sect1/procedure/title
+#: typeconv.sgml:933
+msgid "Value Storage Type Conversion"
+msgstr "Conversion de types pour le stockage de valeurs"
+
+#. chapter/sect1/procedure/step/para
+#: typeconv.sgml:937
+msgid "Check for an exact match with the target."
+msgstr "Vérifier qu'il y a une correspondance exacte avec la cible."
+
+#. chapter/sect1/procedure/step/para
+#: typeconv.sgml:943
+msgid ""
+"Otherwise, try to convert the expression to the target type. This is possible"
+" if an <firstterm>assignment cast</firstterm> between the two types is "
+"registered in the <structname>pg_cast</structname> catalog (see <xref "
+"linkend=\"sql-createcast\"/>). Alternatively, if the expression is an "
+"unknown-type literal, the contents of the literal string will be fed to the "
+"input conversion routine for the target type."
+msgstr ""
+"Dans le cas contraire, essayer de convertir l'expression vers le type cible. "
+"Cela réussira s'il y a une conversion d'affectation (cast) enregistrée entre "
+"ces deux types dans le catalogue <structname>pg_cast</structname> (voir <xref"
+" linkend=\"sql-createcast\"/>). Si une expression est de type inconnu, le "
+"contenu de la chaîne littérale sera fourni à l'entrée de la routine de "
+"conversion pour le type cible."
+
+#. chapter/sect1/procedure/step/para
+#: typeconv.sgml:954
+msgid ""
+"Check to see if there is a sizing cast for the target type. A sizing cast is "
+"a cast from that type to itself. If one is found in the "
+"<structname>pg_cast</structname> catalog, apply it to the expression before "
+"storing into the destination column. The implementation function for such a "
+"cast always takes an extra parameter of type <type>integer</type>, which "
+"receives the destination column's <structfield>atttypmod</structfield> value "
+"(typically its declared length, although the interpretation of "
+"<structfield>atttypmod</structfield> varies for different data types), and it"
+" may take a third <type>boolean</type> parameter that says whether the cast "
+"is explicit or implicit. The cast function is responsible for applying any "
+"length-dependent semantics such as size checking or truncation."
+msgstr ""
+"Vérifier s'il y a une conversion de taille pour le type cible. Une conversion"
+" de taille est une conversion d'un type vers lui-même. Si elle est trouvée "
+"dans le catalogue <structname>pg_cast</structname>, l'appliquer à "
+"l'expression avant de la stocker dans la colonne de destination. La fonction "
+"d'implémentation pour une telle conversion prend toujours un paramètre "
+"supplémentaire de type <type>integer</type>, qui reçoit la valeur "
+"<structfield>atttypmod</structfield> de la colonne de destination (en fait, "
+"sa valeur déclarée&nbsp;; l'interprétation de "
+"<structfield>atttypmod</structfield> varie pour les différents types de "
+"données). La fonction de conversion est responsable de l'application de toute"
+" sémantique dépendante de la longueur comme la vérification de la taille ou "
+"une troncature."
+
+#. chapter/sect1/example/title
+#: typeconv.sgml:972
+msgid "<type>character</type> Storage Type Conversion"
+msgstr "Conversion de types pour le stockage de <type>character</type>"
+
+#. chapter/sect1/example/para
+#: typeconv.sgml:975
+msgid ""
+"For a target column declared as <type>character(20)</type> the following "
+"statement shows that the stored value is sized correctly:"
+msgstr ""
+"Pour une colonne cible déclarée comme <type>character(20)</type>, la "
+"déclaration suivante montre que la valeur stockée a la taille correcte&nbsp;:"
+
+#. chapter/sect1/example/para
+#: typeconv.sgml:991
+msgid ""
+"What has really happened here is that the two unknown literals are resolved "
+"to <type>text</type> by default, allowing the <literal>||</literal> operator "
+"to be resolved as <type>text</type> concatenation. Then the <type>text</type>"
+" result of the operator is converted to <type>bpchar</type> (<quote>blank-"
+"padded char</quote>, the internal name of the <type>character</type> data "
+"type) to match the target column type. (Since the conversion from "
+"<type>text</type> to <type>bpchar</type> is binary-coercible, this conversion"
+" does not insert any real function call.) Finally, the sizing function "
+"<literal>bpchar(bpchar, integer, boolean)</literal> is found in the system "
+"catalog and applied to the operator's result and the stored column length. "
+"This type-specific function performs the required length check and addition "
+"of padding spaces."
+msgstr ""
+"Voici ce qui s'est réellement passé ici&nbsp;: les deux types inconnus sont "
+"résolus en <type>text</type> par défaut, permettant à l'opérateur "
+"<literal>||</literal> de les résoudre comme une concaténation de "
+"<type>text</type>. Ensuite, le résultat <type>text</type> de l'opérateur est "
+"converti en <type>bpchar</type> ( <quote>blank-padded char</quote>, le nom "
+"interne du type de données <type>character</type> (caractère)) pour "
+"correspondre au type de la colonne cible (comme la conversion de "
+"<type>text</type> à <type>bpchar</type> est compatible binairement, cette "
+"conversion n'insère aucun appel réel à une fonction). Enfin, la fonction de "
+"taille <literal>bpchar(bpchar, integer, boolean)</literal> est trouvée dans "
+"le catalogue système et appliquée au résultat de l'opérateur et à la longueur"
+" de la colonne stockée. Cette fonction de type spécifique effectue le "
+"contrôle de la longueur requise et ajoute des espaces pour combler la chaîne."
+
+#. chapter/sect1/title
+#: typeconv.sgml:1008
+msgid ""
+"<literal>UNION</literal>, <literal>CASE</literal>, and Related Constructs"
+msgstr ""
+"Constructions <literal>UNION</literal>, <literal>CASE</literal> et "
+"constructions relatives"
+
+#. chapter/sect1/indexterm/primary
+#: typeconv.sgml:1011
+msgid "UNION"
+msgstr "UNION"
+
+#. chapter/sect1/indexterm/secondary
+#: typeconv.sgml:1012 typeconv.sgml:1017 typeconv.sgml:1022 typeconv.sgml:1027
+#: typeconv.sgml:1032 typeconv.sgml:1037 typeconv.sgml:1220
+msgid "determination of result type"
+msgstr "détermination du type de résultat"
+
+#. chapter/sect1/indexterm/primary
+#: typeconv.sgml:1016
+msgid "CASE"
+msgstr "CASE"
+
+#. chapter/sect1/indexterm/primary
+#: typeconv.sgml:1021
+msgid "ARRAY"
+msgstr "ARRAY"
+
+#. chapter/sect1/indexterm/primary
+#: typeconv.sgml:1026
+msgid "VALUES"
+msgstr "VALUES"
+
+#. chapter/sect1/indexterm/primary
+#: typeconv.sgml:1031
+msgid "GREATEST"
+msgstr "GREATEST"
+
+#. chapter/sect1/indexterm/primary
+#: typeconv.sgml:1036
+msgid "LEAST"
+msgstr "LEAST"
+
+#. chapter/sect1/para
+#: typeconv.sgml:1041
+msgid ""
+"SQL <literal>UNION</literal> constructs must match up possibly dissimilar "
+"types to become a single result set. The resolution algorithm is applied "
+"separately to each output column of a union query. The "
+"<literal>INTERSECT</literal> and <literal>EXCEPT</literal> constructs resolve"
+" dissimilar types in the same way as <literal>UNION</literal>. Some other "
+"constructs, including <literal>CASE</literal>, <literal>ARRAY</literal>, "
+"<literal>VALUES</literal>, and the <function>GREATEST</function> and "
+"<function>LEAST</function> functions, use the identical algorithm to match up"
+" their component expressions and select a result data type."
+msgstr ""
+"Les constructions SQL avec des <literal>UNION</literal> doivent "
+"potentiellement faire correspondre des types différents pour avoir un "
+"ensemble unique dans le résultat. L'algorithme de résolution est appliqué "
+"séparément à chaque colonne de sortie d'une requête d'union. Les "
+"constructions <literal>INTERSECT</literal> et <literal>EXCEPT</literal> "
+"résolvent des types différents de la même manière "
+"qu'<literal>UNION</literal>. Quelques autres constructions "
+"<literal>CASE</literal>, <literal>ARRAY</literal>, "
+"<function>VALUES</function>, et les fonctions <function>GREATEST</function> "
+"et <function>LEAST</function> utilisent le même algorithme pour faire "
+"correspondre les expressions qui les composent et sélectionner un type de "
+"résultat."
+
+#. chapter/sect1/procedure/title
+#: typeconv.sgml:1055
+msgid ""
+"Type Resolution for <literal>UNION</literal>, <literal>CASE</literal>, and "
+"Related Constructs"
+msgstr ""
+"Résolution des types pour <literal>UNION</literal>, <literal>CASE</literal> "
+"et les constructions relatives"
+
+#. chapter/sect1/procedure/step/para
+#: typeconv.sgml:1060
+msgid ""
+"If all inputs are of the same type, and it is not <type>unknown</type>, "
+"resolve as that type."
+msgstr ""
+"Si toutes les entrées sont du même type et qu'il ne s'agit pas du type "
+"<type>unknown</type>, résoudre comme étant de ce type."
+
+#. chapter/sect1/procedure/step/para
+#: typeconv.sgml:1067
+msgid ""
+"If any input is of a domain type, treat it as being of the domain's base type"
+" for all subsequent steps."
+msgstr ""
+"Si un type en entrée est un domaine, le traiter comme le type de base du "
+"domaine pour toutes les étapes suivantes."
+
+#. chapter/sect1/procedure/step/para/footnote/para
+#: typeconv.sgml:1071
+msgid ""
+"Somewhat like the treatment of domain inputs for operators and functions, "
+"this behavior allows a domain type to be preserved through a "
+"<literal>UNION</literal> or similar construct, so long as the user is careful"
+" to ensure that all inputs are implicitly or explicitly of that exact type. "
+"Otherwise the domain's base type will be used."
+msgstr ""
+"Un peu comme le traitement des arguments de type domaine pour les opérateurs "
+"et les fonctions, ce comportement permet à un type domaine d'être préservé "
+"par un <literal> UNION </literal> ou toute construction similaire, tant que "
+"l'utilisateur veille à ce que toutes les entrées soient explicitement ou "
+"implicitement du type exact. Dans le cas contraire, le type de base du "
+"domaine sera utilisé."
+
+#. chapter/sect1/procedure/step/para
+#: typeconv.sgml:1083
+msgid ""
+"If all inputs are of type <type>unknown</type>, resolve as type "
+"<type>text</type> (the preferred type of the string category). Otherwise, "
+"<type>unknown</type> inputs are ignored for the purposes of the remaining "
+"rules."
+msgstr ""
+"Si toutes les entrées sont du type <type>unknown</type>, résoudre comme étant"
+" du type <type>text</type> (le type préféré de la catégorie chaîne). Dans le "
+"cas contraire, les entrées <type>unknown</type> seront ignorées pour les "
+"règles restantes."
+
+#. chapter/sect1/procedure/step/para
+#: typeconv.sgml:1092
+msgid "If the non-unknown inputs are not all of the same type category, fail."
+msgstr ""
+"Si toutes les entrées non inconnues ne sont pas toutes de la même catégorie, "
+"échouer."
+
+#. chapter/sect1/procedure/step/para
+#: typeconv.sgml:1098
+msgid ""
+"Select the first non-unknown input type as the candidate type, then consider "
+"each other non-unknown input type, left to right."
+msgstr ""
+"Sélectionne le premier type en entrée connu comme le type candidat, puis "
+"considère chaque autre type en entrée connu, de gauche à droite."
+
+#. chapter/sect1/procedure/step/para/footnote/para
+#: typeconv.sgml:1102
+msgid ""
+"For historical reasons, <literal>CASE</literal> treats its "
+"<literal>ELSE</literal> clause (if any) as the <quote>first</quote> input, "
+"with the <literal>THEN</literal> clauses(s) considered after that. In all "
+"other cases, <quote>left to right</quote> means the order in which the "
+"expressions appear in the query text."
+msgstr ""
+"Pour des raisons historiques, <literal>CASE</literal> traite sa clause "
+"<literal>ELSE</literal> (s'il y en a) comme la <quote>première</quote> "
+"entrée, et les clauses <literal>THEN</literal> sont considérés après ça. Dans"
+" tous les autres cas, <quote>de gauche à droite</quote> signifie l'ordre dans"
+" lequel les expressions apparaissent dans le texte de la requête."
+
+#. chapter/sect1/procedure/step/para
+#: typeconv.sgml:1109
+msgid ""
+"If the candidate type can be implicitly converted to the other type, but not "
+"vice-versa, select the other type as the new candidate type. Then continue "
+"considering the remaining inputs. If, at any stage of this process, a "
+"preferred type is selected, stop considering additional inputs."
+msgstr ""
+"Si le type candidat peut être converti implicitement dans l'autre type, mais "
+"pas vice versa, sélectionne l'autre type comme nouveau type candidat. Puis "
+"continue en considérant les entrées restantes. Si, à tout moment de ce "
+"traitement, un type préféré est sélectionné, s'arrête de considérer les "
+"entrées supplémentaires."
+
+#. chapter/sect1/procedure/step/para
+#: typeconv.sgml:1119
+msgid ""
+"Convert all inputs to the final candidate type. Fail if there is not an "
+"implicit conversion from a given input type to the candidate type."
+msgstr ""
+"Convertir toutes les entrées vers le type candidat final. Échoue s'il n'y a "
+"pas de conversion implicite à partir de l'entrée donnée vers le type "
+"candidat."
+
+#. chapter/sect1/example/title
+#: typeconv.sgml:1130
+msgid "Type Resolution with Underspecified Types in a Union"
+msgstr "Résolution de types avec des types sous-spécifiés dans une union"
+
+#. chapter/sect1/example/para
+#: typeconv.sgml:1142
+msgid ""
+"Here, the unknown-type literal <literal>'b'</literal> will be resolved to "
+"type <type>text</type>."
+msgstr ""
+"Ici, la chaîne de type inconnu <literal>'b'</literal> sera convertie vers le "
+"type <type>text</type>."
+
+#. chapter/sect1/example/title
+#: typeconv.sgml:1147
+msgid "Type Resolution in a Simple Union"
+msgstr "Résolution de types dans une union simple"
+
+#. chapter/sect1/example/para
+#: typeconv.sgml:1159
+msgid ""
+"The literal <literal>1.2</literal> is of type <type>numeric</type>, and the "
+"<type>integer</type> value <literal>1</literal> can be cast implicitly to "
+"<type>numeric</type>, so that type is used."
+msgstr ""
+"Le littéral <literal>1.2</literal> est du type <type>numeric</type> et la "
+"valeur <literal>1</literal>, de type <type>integer</type>, peut être "
+"convertie implicitement vers un type <type>numeric</type>, donc ce type est "
+"utilisé."
+
+#. chapter/sect1/example/title
+#: typeconv.sgml:1166
+msgid "Type Resolution in a Transposed Union"
+msgstr "Résolution de types dans une union transposée"
+
+#. chapter/sect1/example/para
+#: typeconv.sgml:1178
+msgid ""
+"Here, since type <type>real</type> cannot be implicitly cast to "
+"<type>integer</type>, but <type>integer</type> can be implicitly cast to "
+"<type>real</type>, the union result type is resolved as <type>real</type>."
+msgstr ""
+"Dans cet exemple, le type <type>real</type> (réel) ne peut pas être "
+"implicitement converti en <type>integer</type> (entier), mais un "
+"<type>integer</type> peut être implicitement converti en "
+"<type>real</type>&nbsp;; le résultat de l'union est résolu comme étant un "
+"<type>real</type>."
+
+#. chapter/sect1/example/title
+#: typeconv.sgml:1185
+msgid "Type Resolution in a Nested Union"
+msgstr "Résolution de type dans une union imbriquée"
+
+#. chapter/sect1/example/para
+#: typeconv.sgml:1193
+msgid ""
+"This failure occurs because <productname>PostgreSQL</productname> treats "
+"multiple <literal>UNION</literal>s as a nest of pairwise operations; that is,"
+" this input is the same as"
+msgstr ""
+"Cet échec survient parce que <productname>PostgreSQL</productname> traite "
+"plusieurs <literal>UNION</literal> comme une imbrication d'opérations sous "
+"forme de paires&nbsp;; c'est-à-dire que cette entrée est identique à"
+
+#. chapter/sect1/example/para
+#: typeconv.sgml:1199
+msgid ""
+"The inner <literal>UNION</literal> is resolved as emitting type "
+"<type>text</type>, according to the rules given above. Then the outer "
+"<literal>UNION</literal> has inputs of types <type>text</type> and "
+"<type>integer</type>, leading to the observed error. The problem can be fixed"
+" by ensuring that the leftmost <literal>UNION</literal> has at least one "
+"input of the desired result type."
+msgstr ""
+"Le <literal>UNION</literal> interne est résolu en émettant le type "
+"<type>text</type>, suivant les règles données ci-dessus. Puis le "
+"<literal>UNION</literal> externe a en entrée les types <type>text</type> et "
+"<type>integer</type>, amenant l'erreur observée. Le problème peut être "
+"corrigé en s'assurant que le <literal>UNION</literal> le plus à gauche "
+"dispose au moins d'une entrée du type résultant désiré."
+
+#. chapter/sect1/example/para
+#: typeconv.sgml:1208
+msgid ""
+"<literal>INTERSECT</literal> and <literal>EXCEPT</literal> operations are "
+"likewise resolved pairwise. However, the other constructs described in this "
+"section consider all of their inputs in one resolution step."
+msgstr ""
+"Les opérations <literal>INTERSECT</literal> et <literal>EXCEPT</literal> "
+"procèdent de la même façon. Néanmoins, les autres constructions décrites dans"
+" cette section considèrent toutes leurs entrées en une seule étape de "
+"résolution."
+
+#. chapter/sect1/title
+#: typeconv.sgml:1216
+msgid "<literal>SELECT</literal> Output Columns"
+msgstr "Colonnes de sortie du <literal>SELECT</literal>"
+
+#. chapter/sect1/indexterm/primary
+#: typeconv.sgml:1219
+msgid "SELECT"
+msgstr "SELECT"
+
+#. chapter/sect1/para
+#: typeconv.sgml:1224
+msgid ""
+"The rules given in the preceding sections will result in assignment of "
+"non-<type>unknown</type> data types to all expressions in an SQL query, "
+"except for unspecified-type literals that appear as simple output columns of "
+"a <command>SELECT</command> command. For example, in"
+msgstr ""
+"Les règles des sections précédentes auront pour résultat d'assigner les types"
+" de données autres que <type>unknown</type> à toutes les expressions dans la "
+"requête SQL, à l'exception des littéraux de type non spécifié apparaissant en"
+" tant que colonne de sortie dans une commande <command>SELECT</command>. Par "
+"exemple, dans :"
+
+#. chapter/sect1/para
+#: typeconv.sgml:1233
+msgid ""
+"there is nothing to identify what type the string literal should be taken as."
+" In this situation <productname>PostgreSQL</productname> will fall back to "
+"resolving the literal's type as <type>text</type>."
+msgstr ""
+"rien ne permet d'identifier quel devrait être le type du litteral chaîne de "
+"caractères. Dans ce cas, <productname>PostgreSQL</productname> résoudra le "
+"type du littéral en type <type>text</type>."
+
+#. chapter/sect1/para
+#: typeconv.sgml:1239
+msgid ""
+"When the <command>SELECT</command> is one arm of a <literal>UNION</literal> "
+"(or <literal>INTERSECT</literal> or <literal>EXCEPT</literal>) construct, or "
+"when it appears within <command>INSERT ... SELECT</command>, this rule is not"
+" applied since rules given in preceding sections take precedence. The type of"
+" an unspecified-type literal can be taken from the other "
+"<literal>UNION</literal> arm in the first case, or from the destination "
+"column in the second case."
+msgstr ""
+"Lorsque le <command>SELECT</command> fait partie d'une construction "
+"<literal>UNION</literal> (ou <literal>INTERSECT</literal> "
+"<literal>EXCEPT</literal>) ou lorsqu'il apparaît dans un <command>INSERT ... "
+"SELECT</command>, cette règle n'est pas appliquée, car les règles des "
+"sections précédentes ont priorité. Le type d'un littéral au type non spécifié"
+" peut être choisi d'après l'autre partie d'un <literal>UNION</literal> dans "
+"le premier cas, ou d'après la colonne de destination dans le second cas."
+
+#. chapter/sect1/para
+#: typeconv.sgml:1248
+msgid ""
+"<literal>RETURNING</literal> lists are treated the same as "
+"<command>SELECT</command> output lists for this purpose."
+msgstr ""
+"Dans ce but, les listes <literal>RETURNING</literal> sont traitées de la même"
+" manière que les retours de <command>SELECT</command>."
+
+#. chapter/sect1/note/para
+#: typeconv.sgml:1254
+msgid ""
+"Prior to <productname>PostgreSQL</productname> 10, this rule did not exist, "
+"and unspecified-type literals in a <command>SELECT</command> output list were"
+" left as type <type>unknown</type>. That had assorted bad consequences, so "
+"it's been changed."
+msgstr ""
+"Avant la version 10 de <productname>PostgreSQL</productname>, cette règle "
+"n'existait pas, et les littéraux aux types non spécifiés dans la sortie d'un "
+"<command>SELECT</command> étaient de type <type>unknown</type>. Suite à "
+"plusieurs conséquences néfastes, ce comportement a été modifié."

@@ -2,7 +2,7 @@
 title: "24.2. Support des collations"
 ---
 
-<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 15.19</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="charset.html">Localisation</a></span> » <span class="breadcrumb-node">Support des collations</span><div class="supported-versions">Supported Versions: <a href="../18/collation.html">18</a> / <a href="../17/collation.html">17</a> / <a href="../16/collation.html">16</a> / <strong>15</strong></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="locale.html" title="24.1. Support des locales">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="charset.html" title="Chapitre 24. Localisation">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="multibyte.html" title="24.3. Support des jeux de caractères">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">24.1. Support des locales </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 15.19">Sommaire</a></td><td width="40%" align="right" valign="top"> 24.3. Support des jeux de caractères</td></tr></table></div></div>
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 15.19</a></span> » <span class="breadcrumb-link"><a href="admin.html">Administration du serveur</a></span> » <span class="breadcrumb-link"><a href="charset.html">Localisation</a></span> » <span class="breadcrumb-node">Support des collations</span><div class="supported-versions">Supported Versions: <a href="../18/collation.html">18</a> / <a href="../17/collation.html">17</a> / <a href="../16/collation.html">16</a> / <strong>15</strong></div><nav class="pg-nav"><a class="pg-nav-prev" href="locale.html" title="24.1. Support des locales"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> 24.1. Support des locales</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 15.19"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="charset.html" title="Chapitre 24. Localisation"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/15/collation.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="multibyte.html" title="24.3. Support des jeux de caractères">24.3. Support des jeux de caractères <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav></div>
 
 ## 24\.2\. Support des collations { id="COLLATION" }
 
@@ -88,50 +88,85 @@ title: "24.2. Support des collations"
       </p></li></ol></div><p>
 
     Par exemple, considérez la table définie de la façon suivante:
-</p><pre class="programlisting">
+</p></div>
+
+```sql
 CREATE TABLE test1 (
     a text COLLATE "de_DE",
     b text COLLATE "es_ES",
     ...
 );
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
 
     Ensuite, dans la requête
-    </p><pre class="programlisting">
-SELECT a &lt; 'foo' FROM test1;
-    </pre><p>
+    </p></div>
+
+```sql
+SELECT a < 'foo' FROM test1;
+    
+```
+
+<div class="pgContent"><p>
     la comparaison <code class="literal">&lt;</code> est réalisée selon
     les règles de la locale <code class="literal">de_DE</code>, car l'expression
     combine une collation dérivée implicitement avec la collation par défaut.
     Mais, dans la requête
-    </p><pre class="programlisting">
-	SELECT a &lt; ('foo' COLLATE "fr_FR") FROM test1;
-	</pre><p>
+    </p></div>
+
+```sql
+	SELECT a < ('foo' COLLATE "fr_FR") FROM test1;
+	
+```
+
+<div class="pgContent"><p>
 	la comparaison est effectuée en utilisant les règles de la locale <code class="literal">fr_FR</code>,
 	parce que l'utilisation explicite de cette locale prévaut sur la locale
 	implicite.
 	De plus, avec la requête
-	</p><pre class="programlisting">
-	SELECT a &lt; b FROM test1;
-	</pre><p>
+	</p></div>
+
+```sql
+	SELECT a < b FROM test1;
+	
+```
+
+<div class="pgContent"><p>
 	l'analyseur ne dispose pas des éléments pour déterminer quelle collation
 	employer, car les collations des colonnes <code class="structfield">a</code> et <code class="structfield">b</code>
 	sont différentes. Comme l'opérateur <code class="literal">&lt;</code> a besoin de savoir
 	la locale à utiliser, on obtiendra une erreur. Elle peut être résolue
 	en attachant une déclaration de collation explicite à l'une ou l'autre des expressions
 	d'entrées, soit :
-</p><pre class="programlisting">
-	SELECT a &lt; b COLLATE "de_DE" FROM test1;
-    </pre><p>
+</p></div>
+
+```sql
+	SELECT a < b COLLATE "de_DE" FROM test1;
+    
+```
+
+<div class="pgContent"><p>
     ou de manière équivalente
-    </p><pre class="programlisting">
-	SELECT a COLLATE "de_DE" &lt; b FROM test1;
-    </pre><p>
+    </p></div>
+
+```sql
+	SELECT a COLLATE "de_DE" < b FROM test1;
+    
+```
+
+<div class="pgContent"><p>
 
     Toutefois, dans ce cas suivant, structurellement similaire,
-    </p><pre class="programlisting">
+    </p></div>
+
+```sql
 SELECT a || b FROM test1;
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
     il n'y aura pas d'erreur, car l'opérateur <code class="literal">||</code> ne tient
     pas compte des collations : son résultat sera le même quelle qu'elle soit.
    </p><p>
@@ -139,21 +174,36 @@ SELECT a || b FROM test1;
     opérateur avec ses expressions d'entrées s'applique également au résultat
     de la fonction ou de l'opérateur, si le résultat est d'un type supportant les collations.
     Ainsi, dans la requête
-    </p><pre class="programlisting">
+    </p></div>
+
+```sql
 	SELECT * FROM test1 ORDER BY a || 'foo';
-	</pre><p>
+	
+```
+
+<div class="pgContent"><p>
 	le tri sera réalisé en fonction des règles de la locale <code class="literal">de_DE</code>.
 	Mais cette requête :
-</p><pre class="programlisting">
+</p></div>
+
+```sql
 SELECT * FROM test1 ORDER BY a || b;
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
     retournera une erreur car, bien que l'opérateur <code class="literal">||</code> ne tienne pas
     compte des collations de ses expressions, la clause <code class="literal">ORDER BY</code>, elle, en tient
     compte. Comme précédemment, ce conflit peut être résolu par l'emploi d'une
     déclaration explicite de la collation :
-    </p><pre class="programlisting">
+    </p></div>
+
+```sql
 SELECT * FROM test1 ORDER BY a || b COLLATE "fr_FR";
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
    </p></div>
 
 ### 24\.2\.2\. Gestion des collations { id="COLLATION-MANAGING" }
@@ -270,9 +320,14 @@ SELECT * FROM test1 ORDER BY a || b COLLATE "fr_FR";
       <span class="productname">PostgreSQL</span> considère les collations comme des
       objets distincts et incompatibles entre eux, même si elles possèdent des
       propriétés identiques. Ainsi, par exemple,
-      </p><pre class="programlisting">
-SELECT a COLLATE "C" &lt; b COLLATE "POSIX" FROM test1;
-      </pre><p>
+      </p></div>
+
+```sql
+SELECT a COLLATE "C" < b COLLATE "POSIX" FROM test1;
+      
+```
+
+<div class="pgContent"><p>
       va afficher une erreur alors que les collations <code class="literal">C</code> et
       <code class="literal">POSIX</code> possèdent des propriétés strictement identiques. Il n'est
       donc pas recommandé de mélanger des collations dont le nom est complet
@@ -329,9 +384,14 @@ SELECT a COLLATE "C" &lt; b COLLATE "POSIX" FROM test1;
 
 <div class="pgContent"><p>
       Les nouvelles collations libc peuvent être créées ainsi :
-      </p><pre class="programlisting">
+      </p></div>
+
+```sql
 CREATE COLLATION german (provider = libc, locale = 'de_DE');
-      </pre><p>
+      
+```
+
+<div class="pgContent"><p>
       Les valeurs exactes de la clause <code class="literal">locale</code>
       acceptées par cette commande dépendent du système
       d'exploitation. Sur les systèmes Unix, la commande <code class="literal">locale
@@ -431,10 +491,15 @@ CREATE COLLATION german (provider = libc, locale = 'de_DE');
       pour utiliser une collation indépendante du système dans
       les applications, de créer des noms compatibles, ou d'utiliser une collation fournie par ICU
       avec un nom plus lisible. Par exemple :
-      </p><pre class="programlisting">
+      </p></div>
+
+```sql
 CREATE COLLATION german FROM "de_DE";
 CREATE COLLATION french FROM "fr-x-icu";
-      </pre><p>
+      
+```
+
+<div class="pgContent"><p>
      </p></div>
 
 #### 24\.2\.2\.4\. Collations non déterministes { id="COLLATION-NONDETERMINISTIC" }
@@ -458,9 +523,14 @@ CREATE COLLATION french FROM "fr-x-icu";
      Pour créer une collation non déterministe, spécifiez la propriété
      <code class="literal">deterministic = false</code> à <code class="command">CREATE
       COLLATION</code>, par exemple:
-     </p><pre class="programlisting">
+     </p></div>
+
+```sql
 CREATE COLLATION ndcoll (provider = icu, locale = 'und', deterministic = false);
-     </pre><p>
+     
+```
+
+<div class="pgContent"><p>
      Cet exemple utiliserait la collation Unicode standard d'une manière
      non déterministe. En particulier, elle permettrait à des chaînes
      exprimées dans différentes formes normales d'être comparées correctement.
@@ -468,10 +538,15 @@ CREATE COLLATION ndcoll (provider = icu, locale = 'und', deterministic = false);
      d'ICU expliquées ci-dessus.
 
      Par exemple :
-     </p><pre class="programlisting">
+     </p></div>
+
+```sql
 CREATE COLLATION case_insensitive (provider = icu, locale = 'und-u-ks-level2', deterministic = false);
 CREATE COLLATION ignore_accents (provider = icu, locale = 'und-u-ks-level1-kc-true', deterministic = false);
-     </pre><p>
+     
+```
+
+<div class="pgContent"><p>
     </p><p>
      Toutes les collations standards et prédéfinies sont déterministes, et
      toutes les collations définies par les utilisateurs sont déterministes
@@ -494,4 +569,4 @@ CREATE COLLATION ignore_accents (provider = icu, locale = 'und-u-ks-level1-kc-tr
       prétraiter ou contrôler les chaînes de caractères, au lieu d'utiliser des
       collations non déterministes. Il y a des avantages et inconvénients différents
       à chaque approche.
-     </p></div></div>
+     </p></div><nav class="pg-nav pg-nav-bottom"><a class="pg-nav-prev" href="locale.html" title="24.1. Support des locales"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> 24.1. Support des locales</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 15.19"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="charset.html" title="Chapitre 24. Localisation"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/15/collation.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="multibyte.html" title="24.3. Support des jeux de caractères">24.3. Support des jeux de caractères <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav><div class="pg-correction"><p class="pg-correction-title">Proposer une correction</p><ul><li><strong>Sur le fond</strong> : si vous voyez quelque chose dans la documentation qui n'est pas correct, qui ne correspond pas à votre expérience de la fonctionnalité concernée ou qui demande à être précisé, utilisez <a href="https://www.postgresql.org/account/comments/new/15/collation.html">ce formulaire</a> pour signaler un problème de documentation au projet PostgreSQL (en anglais).</li><li><strong>Sur la traduction</strong> : si la traduction française est fausse, maladroite ou incomplète, <a href="https://github.com/postgresqlfr/www/edit/main/trad/charset.po">modifiez le fichier de traduction</a> sur GitHub.</li></ul></div></div>

@@ -1,0 +1,221 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 19 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: pgprewarm.sgml:4
+msgid "pg_prewarm &mdash; preload relation data into buffer caches"
+msgstr ""
+"pg_prewarm &mdash; précharger les données des relations dans le cache disque "
+"de PostgreSQL"
+
+#. sect1/indexterm/primary
+#: pgprewarm.sgml:7
+msgid "pg_prewarm"
+msgstr "pg_prewarm"
+
+#. sect1/para
+#: pgprewarm.sgml:11
+msgid ""
+"The <filename>pg_prewarm</filename> module provides a convenient way to load "
+"relation data into either the operating system buffer cache or the "
+"<productname>PostgreSQL</productname> buffer cache. Prewarming can be "
+"performed manually using the <filename>pg_prewarm</filename> function, or can"
+" be performed automatically by including <literal>pg_prewarm</literal> in "
+"<xref linkend=\"guc-shared-preload-libraries\"/>. In the latter case, the "
+"system will run a background worker which periodically records the contents "
+"of shared buffers in a file called <filename>autoprewarm.blocks</filename> "
+"and will, using 2 background workers, reload those same blocks after a "
+"restart."
+msgstr ""
+"Le module <filename>pg_prewarm</filename> fournit un moyen pratique de "
+"charger des données des relations dans le cache de données du système "
+"d'exploitation ou dans le cache de données de "
+"<productname>PostgreSQL</productname>. Ce préchargement peut être lancé "
+"manuellement avec la fonction <filename>pg_prewarm</filename>, ou "
+"automatiquement en incluant <literal>pg_prewarm</literal> dans <xref "
+"linkend=\"guc-shared-preload-libraries\"/>. Dans ce dernier cas, le système "
+"exécutera un processus d'arrière-plan (<foreignphrase>background "
+"worker</foreignphrase>) qui enregistrera périodiquement le contenu des shared"
+" buffers dans un fichier nommé <filename>autoprewarm.blocks</filename> puis, "
+"après un redémarrage rechargera ces blocs en utilisant deux "
+"<foreignphrase>background workers</foreignphrase>."
+
+#. sect1/sect2/title
+#: pgprewarm.sgml:23
+msgid "Functions"
+msgstr "Fonctions"
+
+#. sect1/sect2/para
+#: pgprewarm.sgml:32
+msgid ""
+"The first argument is the relation to be prewarmed. The second argument is "
+"the prewarming method to be used, as further discussed below; the third is "
+"the relation fork to be prewarmed, usually <literal>main</literal>. The "
+"fourth argument is the first block number to prewarm (<literal>NULL</literal>"
+" is accepted as a synonym for zero). The fifth argument is the last block "
+"number to prewarm (<literal>NULL</literal> means prewarm through the last "
+"block in the relation). The return value is the number of blocks prewarmed."
+msgstr ""
+"Le premier argument est la relation qui doit être préchargée. Le second est "
+"la méthode de préchargement à utiliser, comme décrit plus bas. Le troisième "
+"argument correspond au type de fichier à précharger (généralement "
+"<literal>main</literal>). Le quatrième argument est le numéro du premier bloc"
+" à précharger (<literal>NULL</literal> est accepté comme synonyme de zéro). "
+"Le cinquième argument correspond au dernier numéro de bloc à précharger "
+"(<literal>NULL</literal> signifie que l'on précharge jusqu'au dernier bloc "
+"dans la relation). La valeur retournée correspond au nombre de blocs "
+"préchargés."
+
+#. sect1/sect2/para
+#: pgprewarm.sgml:43
+msgid ""
+"There are three available prewarming methods. <literal>prefetch</literal> "
+"issues asynchronous prefetch requests to the operating system, if this is "
+"supported, or throws an error otherwise. <literal>read</literal> reads the "
+"requested range of blocks; unlike <literal>prefetch</literal>, this is "
+"synchronous and supported on all platforms and builds, but may be slower. "
+"<literal>buffer</literal> reads the requested range of blocks into the "
+"database buffer cache."
+msgstr ""
+"Il y a trois méthodes de préchargement disponibles. "
+"<literal>prefetch</literal> envoie une requête de prélecture asynchrone au "
+"système d'exploitation si celui-ci le supporte ou sinon renvoie une erreur. "
+"<literal>read</literal> lit l'intervalle de blocs demandé. Contrairement à "
+"<literal>prefetch</literal>, toutes les plateformes et options de compilation"
+" le supportent, mais cette méthode peut être plus lente. "
+"<literal>buffer</literal> lit l'intervalle de blocs demandé pour le charger "
+"dans le cache de données de la base."
+
+#. sect1/sect2/para
+#: pgprewarm.sgml:53
+msgid ""
+"Note that with any of these methods, attempting to prewarm more blocks than "
+"can be cached &mdash; by the OS when using <literal>prefetch</literal> or "
+"<literal>read</literal>, or by <productname>PostgreSQL</productname> when "
+"using <literal>buffer</literal> &mdash; will likely result in lower-numbered "
+"blocks being evicted as higher numbered blocks are read in. Prewarmed data "
+"also enjoys no special protection from cache evictions, so it is possible "
+"that other system activity may evict the newly prewarmed blocks shortly after"
+" they are read; conversely, prewarming may also evict other data from cache. "
+"For these reasons, prewarming is typically most useful at startup, when "
+"caches are largely empty."
+msgstr ""
+"Il est à noter qu'avec n'importe laquelle de ces méthodes, tenter de "
+"précharger plus de blocs qu'il n'est possible de mettre en cache &mdash; par "
+"le système d'exploitation en utilisant <literal>prefetch</literal> ou "
+"<literal>read</literal>, ou par <productname>PostgreSQL</productname> en "
+"utilisant <literal>buffer</literal> &mdash; aura probablement pour effet "
+"d'expulser du cache les blocs des numéros inférieurs au fur et à mesure que "
+"les blocs des numéros supérieurs seront lus. De plus, les données préchargées"
+" ne bénéficient d'aucune protection spécifique contre l'éviction du cache. Il"
+" est donc possible que d'autres activités du système d'exploitation puissent "
+"évincer du cache les données fraîchement préchargées peu après leur lecture. "
+"Pour toutes ces raisons, le préchargement est typiquement plus utile au "
+"démarrage, quand les caches sont majoritairement vides."
+
+#. sect1/sect2/para
+#: pgprewarm.sgml:70
+msgid ""
+"Launch the main autoprewarm worker. This will normally happen automatically, "
+"but is useful if automatic prewarm was not configured at server startup time "
+"and you wish to start up the worker at a later time."
+msgstr ""
+"Lance autoprewarm, le worker principal. Normalement cela est automatique, "
+"mais ce peut être utile si le préchauffage automatique n'était pas configuré "
+"au démarrage du serveur et que vous voulez démarrer le worker plus tard."
+
+#. sect1/sect2/para
+#: pgprewarm.sgml:80
+msgid ""
+"Update <filename>autoprewarm.blocks</filename> immediately. This may be "
+"useful if the autoprewarm worker is not running but you anticipate running it"
+" after the next restart. The return value is the number of records written to"
+" <filename>autoprewarm.blocks</filename>."
+msgstr ""
+"Met à jour <filename>autoprewarm.blocks</filename> immédiatement. Ce peut "
+"être utile si le worker autoprewarm worker ne fonctionne pas mais que vous "
+"prévoyez de le lancer après le prochain redémarrage. La valeur retournée est "
+"le nombre d'enregistrements écrits dans "
+"<filename>autoprewarm.blocks</filename>."
+
+#. sect1/sect2/title
+#: pgprewarm.sgml:88
+msgid "Configuration Parameters"
+msgstr "Paramètres de configuration"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pgprewarm.sgml:93
+msgid "<varname>pg_prewarm.autoprewarm</varname> (<type>boolean</type>)"
+msgstr "<varname>pg_prewarm.autoprewarm</varname> (<type>boolean</type>)"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pgprewarm.sgml:95
+msgid "<varname>pg_prewarm.autoprewarm</varname> configuration parameter"
+msgstr "<varname>pg_prewarm.autoprewarm</varname> configuration parameter"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgprewarm.sgml:100
+msgid ""
+"Controls whether the server should run the autoprewarm worker. This is on by "
+"default. This parameter can only be set at server start."
+msgstr ""
+"Contrôle si le serveur doit lancer le worker autoprewarm. La valeur par "
+"défaut est « on ». Ce paramètre ne peut être positionné qu'au démarrage du "
+"serveur."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pgprewarm.sgml:110
+msgid ""
+"<varname>pg_prewarm.autoprewarm_interval</varname> (<type>integer</type>)"
+msgstr ""
+"<varname>pg_prewarm.autoprewarm_interval</varname> (<type>integer</type>)"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pgprewarm.sgml:112
+msgid ""
+"<varname>pg_prewarm.autoprewarm_interval</varname> configuration parameter"
+msgstr ""
+"<varname>pg_prewarm.autoprewarm_interval</varname> configuration parameter"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgprewarm.sgml:117
+msgid ""
+"This is the interval between updates to "
+"<literal>autoprewarm.blocks</literal>. The default is 300 seconds. If set to "
+"0, the file will not be dumped at regular intervals, but only when the server"
+" is shut down."
+msgstr ""
+"Il s'agit de l'intervalle entre les mises à jour de "
+"<literal>autoprewarm.blocks</literal>. La valeur par défaut est de 300 "
+"secondes. Si la valeur est 0, le fichier ne sera pas écrit à intervalles "
+"réguliers, mais seulement à l'extinction du serveur."
+
+#. sect1/sect2/para
+#: pgprewarm.sgml:125
+msgid ""
+"These parameters must be set in <filename>postgresql.conf</filename>. Typical"
+" usage might be:"
+msgstr ""
+"Ces paramètres doivent être configurés dans le fichier "
+"<filename>postgresql.conf</filename>. Voici un exemple typique "
+"d'utilisation&nbsp;:"
+
+#. sect1/sect2/title
+#: pgprewarm.sgml:141
+msgid "Author"
+msgstr "Auteur"
+
+#. sect1/sect2/para
+#: pgprewarm.sgml:144
+msgid "Robert Haas <email>rhaas@postgresql.org</email>"
+msgstr "Robert Haas <email>rhaas@postgresql.org</email>"

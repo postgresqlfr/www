@@ -1,0 +1,807 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 76 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/create_role.sgml:8 ref/create_role.sgml:12
+msgid "CREATE ROLE"
+msgstr "CREATE ROLE"
+
+#. refentry/refmeta
+#: ref/create_role.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/create_role.sgml:18
+msgid "<refname>CREATE ROLE</refname>"
+msgstr "<refname>CREATE ROLE</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/create_role.sgml:19
+msgid "define a new database role"
+msgstr "Définir un nouveau rôle de base de données"
+
+#. refentry/refsect1/title
+#: ref/create_role.sgml:51
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/create_role.sgml:54
+msgid ""
+"<command>CREATE ROLE</command> adds a new role to a "
+"<productname>PostgreSQL</productname> database cluster. A role is an entity "
+"that can own database objects and have database privileges; a role can be "
+"considered a <quote>user</quote>, a <quote>group</quote>, or both depending "
+"on how it is used. Refer to <xref linkend=\"user-manag\"/> and <xref "
+"linkend=\"client-authentication\"/> for information about managing users and "
+"authentication. You must have <literal>CREATEROLE</literal> privilege or be a"
+" database superuser to use this command."
+msgstr ""
+"<command>CREATE ROLE</command> ajoute un nouveau rôle dans une instance "
+"<productname>PostgreSQL</productname>. Un rôle est une entité qui peut "
+"posséder des objets de la base de données et avoir des droits sur la base et "
+"ses objets. Il peut être considéré comme un <quote>utilisateur</quote>, un "
+"<quote>groupe</quote> ou les deux suivant la façon dont il est utilisé. <xref"
+" linkend=\"user-manag\"/> et <xref linkend=\"client-authentication\"/> "
+"donnent de plus amples informations sur la gestion des utilisateurs et "
+"l'authentification. Il est nécessaire de posséder le droit "
+"<literal>CREATEROLE</literal> ou d'être superutilisateur pour utiliser cette "
+"commande."
+
+#. refentry/refsect1/para
+#: ref/create_role.sgml:66
+msgid ""
+"Note that roles are defined at the database cluster level, and so are valid "
+"in all databases in the cluster."
+msgstr ""
+"Les rôles sont définis au niveau de l'instance, et sont donc disponibles dans"
+" toutes les bases de l'instance."
+
+#. refentry/refsect1/para
+#: ref/create_role.sgml:71
+msgid ""
+"During role creation it is possible to immediately assign the newly created "
+"role to be a member of an existing role, and also assign existing roles to be"
+" members of the newly created role. The rules for which initial role "
+"membership options are enabled are described below in the <literal>IN "
+"ROLE</literal>, <literal>ROLE</literal>, and <literal>ADMIN</literal> "
+"clauses. The <xref linkend=\"sql-grant\"/> command has fine-grained option "
+"control during membership creation, and the ability to modify these options "
+"after the new role is created."
+msgstr ""
+"Lors de la création d'un rôle, il est possible d'affecter immédiatement le "
+"nouveau rôle à un rôle existant, et aussi d'affecter des rôles existants au "
+"nouveau rôle. Les règles pour lesquelles les options d'appartenance de rôle "
+"sont activées sont décrites ci-dessous dans les clauses <literal>IN "
+"ROLE</literal>, <literal>ROLE</literal> et <literal>ADMIN</literal>. La "
+"commande <xref linkend=\"sql-grant\"/> a un contrôle plus fin lors de l'ajout"
+" de membres et la possibilité de modifier ces options une fois le rôle créé."
+
+#. refentry/refsect1/title
+#: ref/create_role.sgml:83
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_role.sgml:87
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_role.sgml:90
+msgid "The name of the new role."
+msgstr "Le nom du nouveau rôle."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_role.sgml:96
+msgid "<literal>SUPERUSER</literal>"
+msgstr "<literal>SUPERUSER</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_role.sgml:97
+msgid "<literal>NOSUPERUSER</literal>"
+msgstr "<literal>SUPERUSER</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_role.sgml:100
+msgid ""
+"These clauses determine whether the new role is a <quote>superuser</quote>, "
+"who can override all access restrictions within the database. Superuser "
+"status is dangerous and should be used only when really needed. You must "
+"yourself be a superuser to create a new superuser. If not specified, "
+"<literal>NOSUPERUSER</literal> is the default."
+msgstr ""
+"Ces clauses définissent si le nouveau rôle est un "
+"<quote>superutilisateur</quote> et peut ainsi outrepasser les droits d'accès "
+"à la base de données. Le statut de superutilisateur est dangereux et ne doit "
+"être utilisé qu'en cas d'absolue nécessité. Seul un superutilisateur peut "
+"créer un superutilisateur. <literal>NOSUPERUSER</literal> est la valeur par "
+"défaut."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_role.sgml:111
+msgid "<literal>CREATEDB</literal>"
+msgstr "<literal>NOSUPERUSER</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_role.sgml:112
+msgid "<literal>NOCREATEDB</literal>"
+msgstr "<literal>CREATEDB</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_role.sgml:115
+msgid ""
+"These clauses define a role's ability to create databases. If "
+"<literal>CREATEDB</literal> is specified, the role being defined will be "
+"allowed to create new databases. Specifying <literal>NOCREATEDB</literal> "
+"will deny a role the ability to create databases. If not specified, "
+"<literal>NOCREATEDB</literal> is the default. Only superuser roles or roles "
+"with <literal>CREATEDB</literal> can specify <literal>CREATEDB</literal>."
+msgstr ""
+"Ces clauses définissent la capacité d'un rôle à créer des bases de données. "
+"Si <literal>CREATEDB</literal> est indiqué, le rôle en cours de définition "
+"sera autorisé à créer de nouvelles bases de données. Indiquer "
+"<literal>NOCREATEDB</literal> empêchera un rôle de créer des bases de "
+"données. Si non spécifié, <literal>NOCREATEDB</literal> est la valeur par "
+"défaut. Seuls les rôles superutilisateur et les rôles avec "
+"<literal>CREATEDB</literal> peuvent spécifier <literal>CREATEDB</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_role.sgml:128
+msgid "<literal>CREATEROLE</literal>"
+msgstr "<literal>NOCREATEDB</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_role.sgml:129
+msgid "<literal>NOCREATEROLE</literal>"
+msgstr "<literal>CREATEROLE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_role.sgml:132
+msgid ""
+"These clauses determine whether a role will be permitted to create, alter, "
+"drop, comment on, and change the security label for other roles. See <xref "
+"linkend=\"role-creation\"/> for more details about what capabilities are "
+"conferred by this privilege. If not specified, "
+"<literal>NOCREATEROLE</literal> is the default."
+msgstr ""
+"Ces clauses précisent le droit de création, modification, suppression, ajout "
+"de commentaire, et modification du label de sécurité. Voir <xref "
+"linkend=\"role-creation\" /> pour plus de détails sur les possibilités "
+"offertes par ce droit. <literal>NOCREATEROLE</literal> est la valeur par "
+"défaut."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_role.sgml:143
+msgid "<literal>INHERIT</literal>"
+msgstr "<literal>NOCREATEROLE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_role.sgml:144
+msgid "<literal>NOINHERIT</literal>"
+msgstr "<literal>INHERIT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_role.sgml:147
+msgid ""
+"This affects the membership inheritance status when this role is added as a "
+"member of another role, both in this and future commands. Specifically, it "
+"controls the inheritance status of memberships added with this command using "
+"the <literal>IN ROLE</literal> clause, and in later commands using the "
+"<literal>ROLE</literal> clause. It is also used as the default inheritance "
+"status when adding this role as a member using the <literal>GRANT</literal> "
+"command. If not specified, <literal>INHERIT</literal> is the default."
+msgstr ""
+"Ceci affecte le statut d'héritage des membres quand ce rôle est ajouté comme "
+"membre d'un autre rôle, à la fois dans cette commande et dans les commandes "
+"futures. En particulier, cela contrôle le statut d'héritage des membres "
+"ajoutés avec cette commande en utilisant la clause <literal>IN "
+"ROLE</literal>, et dans les commandes ultérieures en utilisant la clause "
+"<literal>ROLE</literal>. Cela peut aussi être utilisé en tant que statut "
+"d'héritage par défaut lors de l'ajout de ce rôle comme membre en utilisant la"
+" commande <literal>GRANT</literal>. Sans indication, "
+"<literal>INHERIT</literal> est le défaut."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_role.sgml:159
+msgid ""
+"In <productname>PostgreSQL</productname> versions before 16, inheritance was "
+"a role-level attribute that controlled all runtime membership checks for that"
+" role."
+msgstr ""
+"Avant <productname>PostgreSQL</productname> 16, l'héritage était un attribut "
+"au niveau rôle, qui contrôlait toutes les vérifications d'appartenance à "
+"l'exécution pour ce rôle."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_role.sgml:167
+msgid "<literal>LOGIN</literal>"
+msgstr "<literal>NOINHERIT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_role.sgml:168
+msgid "<literal>NOLOGIN</literal>"
+msgstr "<literal>LOGIN</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_role.sgml:171
+msgid ""
+"These clauses determine whether a role is allowed to log in; that is, whether"
+" the role can be given as the initial session authorization name during "
+"client connection. A role having the <literal>LOGIN</literal> attribute can "
+"be thought of as a user. Roles without this attribute are useful for managing"
+" database privileges, but are not users in the usual sense of the word. If "
+"not specified, <literal>NOLOGIN</literal> is the default, except when "
+"<command>CREATE ROLE</command> is invoked through its alternative spelling "
+"<link linkend=\"sql-createuser\"><command>CREATE USER</command></link>."
+msgstr ""
+"Ces clauses précisent si un rôle est autorisé à se connecter, c'est-à-dire si"
+" le rôle peut être donné comme nom pour l'autorisation initiale de session à "
+"la connexion du client. Un rôle ayant l'attribut <literal>LOGIN</literal> "
+"peut être vu comme un utilisateur. Les rôles qui ne disposent pas de cet "
+"attribut sont utiles pour gérer les droits de la base de données mais ne sont"
+" pas des utilisateurs au sens habituel du mot. <literal>NOLOGIN</literal> est"
+" la valeur par défaut, sauf lorsque <command>CREATE ROLE</command> est appelé"
+" à travers la commande <link linkend=\"sql-createuser\"><command>CREATE "
+"USER</command></link>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_role.sgml:186
+msgid "<literal>REPLICATION</literal>"
+msgstr "<literal>NOLOGIN</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_role.sgml:187
+msgid "<literal>NOREPLICATION</literal>"
+msgstr "<literal>REPLICATION</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_role.sgml:190
+msgid ""
+"These clauses determine whether a role is a replication role. A role must "
+"have this attribute (or be a superuser) in order to be able to connect to the"
+" server in replication mode (physical or logical replication) and in order to"
+" be able to create or drop replication slots. A role having the "
+"<literal>REPLICATION</literal> attribute is a very highly privileged role, "
+"and should only be used on roles actually used for replication. If not "
+"specified, <literal>NOREPLICATION</literal> is the default. Only superuser "
+"roles or roles with <literal>REPLICATION</literal> can specify "
+"<literal>REPLICATION</literal>."
+msgstr ""
+"Ces clauses déterminent si un rôle est un rôle de réplication. Un rôle doit "
+"avoir cet attribut (ou être un superutilisateur) pour être capable de se "
+"connecter à un serveur en mode réplication (physique ou logique) et pour être"
+" capable de créer ou supprimer des slots de réplication. Seuls les rôles "
+"superutilisateurs ou les rôles avec l'attribut <literal>REPLICATION</literal>"
+" peuvent spécifier <literal>REPLICATION</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_role.sgml:206
+msgid "<literal>BYPASSRLS</literal>"
+msgstr "<literal>NOREPLICATION</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_role.sgml:207
+msgid "<literal>NOBYPASSRLS</literal>"
+msgstr "<literal>BYPASSRLS</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_role.sgml:210
+msgid ""
+"These clauses determine whether a role bypasses every row-level security "
+"(RLS) policy. <literal>NOBYPASSRLS</literal> is the default. Only superuser "
+"roles or roles with <literal>BYPASSRLS</literal> can specify "
+"<literal>BYPASSRLS</literal>."
+msgstr ""
+"Ces clauses déterminent si un rôle contourne toute politique de sécurité au "
+"niveau ligne (RLS). <literal>NOBYPASSRLS</literal> est la valeur par défaut. "
+"Seuls les rôles superutilisateurs ou les rôles avec l'attribut "
+"<literal>BYPASSRLS</literal> peuvent spécifier <literal>BYPASSRLS</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_role.sgml:217
+msgid ""
+"Note that pg_dump will set <literal>row_security</literal> to "
+"<literal>OFF</literal> by default, to ensure all contents of a table are "
+"dumped out. If the user running pg_dump does not have appropriate "
+"permissions, an error will be returned. However, superusers and the owner of "
+"the table being dumped always bypass RLS."
+msgstr ""
+"Notez que l'outil <application>pg_dump</application> configure "
+"<literal>row_security</literal> à <literal>OFF</literal> par défaut pour "
+"s'assurer que tout le contenu d'une table est sauvegardé. Si l'utilisateur "
+"exécutant <application>pg_dump</application> n'a pas les droits appropriés, "
+"une erreur est renvoyée. Néanmoins, les superutilisateurs et le propriétaire "
+"de la table sauvegardée contournent toujours RLS."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_role.sgml:227
+msgid ""
+"<literal>CONNECTION LIMIT</literal> <replaceable "
+"class=\"parameter\">connlimit</replaceable>"
+msgstr "<literal>NOBYPASSRLS</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_role.sgml:230
+msgid ""
+"If role can log in, this specifies how many concurrent connections the role "
+"can make. -1 (the default) means no limit. Note that only normal connections "
+"are counted towards this limit. Neither prepared transactions nor background "
+"worker connections are counted towards this limit."
+msgstr ""
+"Le nombre maximum de connexions concurrentes possibles pour le rôle, s'il "
+"possède le droit de connexion. -1 (valeur par défaut) signifie qu'il n'y a "
+"pas de limite. Il est à noter que seules les connexions normales sont "
+"soumises à cette limite. Les transactions préparées et les connexions des "
+"processus worker n'y sont pas soumis."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_role.sgml:240
+msgid ""
+"[ <literal>ENCRYPTED</literal> ] <literal>PASSWORD</literal> '<replaceable "
+"class=\"parameter\">password</replaceable>'"
+msgstr ""
+"<literal>CONNECTION LIMIT</literal> <replaceable "
+"class=\"parameter\">limite_connexion</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_role.sgml:241
+msgid "<literal>PASSWORD NULL</literal>"
+msgstr ""
+"[ <literal>ENCRYPTED</literal> ] <literal>PASSWORD</literal> <replaceable "
+"class=\"parameter\">mot_de_passe</replaceable> | PASSWORD NULL"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_role.sgml:244
+msgid ""
+"Sets the role's password. (A password is only of use for roles having the "
+"<literal>LOGIN</literal> attribute, but you can nonetheless define one for "
+"roles without it.) If you do not plan to use password authentication you can "
+"omit this option. If no password is specified, the password will be set to "
+"null and password authentication will always fail for that user. A null "
+"password can optionally be written explicitly as <literal>PASSWORD "
+"NULL</literal>."
+msgstr ""
+"Le mot de passe du rôle. Il n'est utile que pour les rôles ayant l'attribut "
+"<literal>LOGIN</literal>, mais il est possible d'en définir un pour les rôles"
+" qui ne l'ont pas. Cette option peut être omise si l'authentification par mot"
+" de passe n'est pas envisagée. Si aucun mot de passe n'est spécifié, le mot "
+"de passe est NULL et l'authentification par mot de passe échouera toujours "
+"pour cet utilisateur. Un mot de passe NULL peut aussi être indiqué "
+"explicitement avec <literal>PASSWORD NULL</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/note/para
+#: ref/create_role.sgml:255
+msgid ""
+"Specifying an empty string will also set the password to null, but that was "
+"not the case before <productname>PostgreSQL</productname> version 10. In "
+"earlier versions, an empty string could be used, or not, depending on the "
+"authentication method and the exact version, and libpq would refuse to use it"
+" in any case. To avoid the ambiguity, specifying an empty string should be "
+"avoided."
+msgstr ""
+"Indiquer un mot de passe vide configurera aussi le mot de passe à NULL, ce "
+"qui n'était pas le cas avant la version 10 de "
+"<productname>PostgreSQL</productname>. Dans les versions précédentes, une "
+"chaîne vide pouvait être utilisée ou non, suivant la méthode "
+"d'authentification et la version exacte, alors que libpq refuserait de "
+"l'utiliser dans tous les cas. Pour lever l'ambiguité, une chaîne vide doit "
+"être évité."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_role.sgml:265
+msgid ""
+"The password is always stored encrypted in the system catalogs. The "
+"<literal>ENCRYPTED</literal> keyword has no effect, but is accepted for "
+"backwards compatibility. The method of encryption is determined by the "
+"configuration parameter <xref linkend=\"guc-password-encryption\"/>. If the "
+"presented password string is already in MD5-encrypted or SCRAM-encrypted "
+"format, then it is stored as-is regardless of "
+"<varname>password_encryption</varname> (since the system cannot decrypt the "
+"specified encrypted password string, to encrypt it in a different format). "
+"This allows reloading of encrypted passwords during dump/restore."
+msgstr ""
+"Le mot de passe est toujours stocké chiffré dans les catalogues système. Le "
+"mot clé <literal>ENCRYPTED</literal> n'a aucun effet, mais est accepté pour "
+"compatibilité descendante. La méthode de chiffrement est déterminée par le "
+"paramètre de configuration <xref linkend=\"guc-password-encryption\"/>. Si le"
+" texte du mot de passe présenté est chiffré avec un format MD5 ou SCRAM, "
+"alors il sera stocké tel quel sans prendre en compte "
+"<varname>password_encryption</varname> (puisque le système ne peut pas "
+"déchiffrer la chaîne du mot de passe spécifiée, pour le chiffrer dans un "
+"format différent). Cela permet de recharger des mots de passe chiffrés durant"
+" une opération de sauvegarde / restauration."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/warning/para
+#: ref/create_role.sgml:278
+msgid ""
+"Support for MD5-encrypted passwords is deprecated and will be removed in a "
+"future release of <productname>PostgreSQL</productname>. Refer to <xref "
+"linkend=\"auth-password\"/> for details about migrating to another password "
+"type."
+msgstr ""
+"Le support des mots de passe chiffrés en MD5 est abandonné et sera supprimée "
+"dans une version future de <productname>PostgreSQL</productname>. Référez-"
+"vous à <xref linkend=\"auth-password\"/> pour plus de détails sur la "
+"migration vers un autre type de chiffrement de mot de passe."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_role.sgml:288
+msgid ""
+"<literal>VALID UNTIL</literal> '<replaceable "
+"class=\"parameter\">timestamp</replaceable>'"
+msgstr ""
+"<literal>VALID UNTIL</literal> '<replaceable "
+"class=\"parameter\">dateheure</replaceable>'"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_role.sgml:291
+msgid ""
+"The <literal>VALID UNTIL</literal> clause sets a date and time after which "
+"the role's password is no longer valid. If this clause is omitted the "
+"password will be valid for all time."
+msgstr ""
+"Cette clause configure la date et l'heure de fin de validité du mot de passe."
+" Sans précision, le mot de passe est indéfiniment valide."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_role.sgml:299
+msgid ""
+"<literal>IN ROLE</literal> <replaceable "
+"class=\"parameter\">role_name</replaceable>"
+msgstr ""
+"<literal>IN ROLE</literal> <replaceable "
+"class=\"parameter\">nom_role</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_role.sgml:302
+msgid ""
+"The <literal>IN ROLE</literal> clause causes the new role to be automatically"
+" added as a member of the specified existing roles. The new membership will "
+"have the <literal>SET</literal> option enabled and the "
+"<literal>ADMIN</literal> option disabled. The <literal>INHERIT</literal> "
+"option will be enabled unless the <literal>NOINHERIT</literal> option is "
+"specified."
+msgstr ""
+"La clause <literal>IN ROLE</literal> fait que le nouveau rôle se voit ajouté "
+"automatiquement comme membre des rôles existants cités. La nouvelle "
+"appartenance aura l'option <literal>SET</literal> activée et l'option "
+"<literal>ADMIN</literal> désactivée. L'option <literal>INHERIT</literal> sera"
+" activée sauf si l'option <literal>NOINHERIT</literal> est indiquée."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_role.sgml:313
+msgid ""
+"<literal>ROLE</literal> <replaceable "
+"class=\"parameter\">role_name</replaceable>"
+msgstr ""
+"<literal>ROLE</literal> <replaceable "
+"class=\"parameter\">nom_role</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_role.sgml:316
+msgid ""
+"The <literal>ROLE</literal> clause causes one or more specified existing "
+"roles to be automatically added as members, with the <literal>SET</literal> "
+"option enabled. This in effect makes the new role a <quote>group</quote>. "
+"Roles named in this clause with the role-level <literal>INHERIT</literal> "
+"attribute will have the <literal>INHERIT</literal> option enabled in the new "
+"membership. New memberships will have the <literal>ADMIN</literal> option "
+"disabled."
+msgstr ""
+"La clause <literal>ROLE</literal> fait que les rôles existants cités sont "
+"ajoutés automatiquement comme membre du nouveau rôle, avec l'option "
+"<literal>SET</literal> activée. Dans les faits, ceci transforme le nouveau "
+"rôle en un <quote>groupe</quote>. Les rôles nommés dans cette clause avec "
+"l'attribut <literal>INHERIT</literal> aura l'option "
+"<literal>INHERIT</literal> activée dans la nouvelle appartenance. Les "
+"nouveaux membres auront l'option <literal>ADMIN</literal> désactivée."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_role.sgml:328
+msgid ""
+"<literal>ADMIN</literal> <replaceable "
+"class=\"parameter\">role_name</replaceable>"
+msgstr ""
+"<literal>ADMIN</literal> <replaceable "
+"class=\"parameter\">nom_role</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_role.sgml:331
+msgid ""
+"The <literal>ADMIN</literal> clause has the same effect as "
+"<literal>ROLE</literal>, but the named roles are added as members of the new "
+"role with <literal>ADMIN</literal> enabled, giving them the right to grant "
+"membership in the new role to others."
+msgstr ""
+"Cette clause a le même effet que la clause <literal>ROLE</literal>, à la "
+"différence que les rôles nommés sont ajoutés comme membres du nouveau rôle "
+"avec l'option <literal>ADMIN</literal> activée. Cela leur confère le droit de"
+" promouvoir à d'autres rôles l'appartenance à celui-ci."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_role.sgml:340
+msgid "<literal>SYSID</literal> <replaceable class=\"parameter\">uid</replaceable>"
+msgstr ""
+"<literal>SYSID</literal> <replaceable class=\"parameter\">uid</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_role.sgml:343
+msgid ""
+"The <literal>SYSID</literal> clause is ignored, but is accepted for backwards"
+" compatibility."
+msgstr ""
+"La clause <literal>SYSID</literal> est ignorée, mais toujours acceptée pour "
+"des raisons de compatibilité."
+
+#. refentry/refsect1/title
+#: ref/create_role.sgml:352
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/create_role.sgml:355
+msgid ""
+"Use <link linkend=\"sql-alterrole\"><command>ALTER ROLE</command></link> to "
+"change the attributes of a role, and <link linkend=\"sql-"
+"droprole\"><command>DROP ROLE</command></link> to remove a role. All the "
+"attributes specified by <command>CREATE ROLE</command> can be modified by "
+"later <command>ALTER ROLE</command> commands."
+msgstr ""
+"<link linkend=\"sql-alterrole\"><command>ALTER ROLE</command></link> est "
+"utilisé pour modifier les attributs d'un rôle, et <link linkend=\"sql-"
+"droprole\"><command>DROP ROLE</command></link> pour supprimer un rôle. Tous "
+"les attributs positionnés par <command>CREATE ROLE</command> peuvent être "
+"modifiés par la suite à l'aide de commandes <command>ALTER ROLE</command>."
+
+#. refentry/refsect1/para
+#: ref/create_role.sgml:363
+msgid ""
+"The preferred way to add and remove members of roles that are being used as "
+"groups is to use <link linkend=\"sql-grant\"><command>GRANT</command></link> "
+"and <link linkend=\"sql-revoke\"><command>REVOKE</command></link>."
+msgstr ""
+"Il est préférable d'utiliser <link linkend=\"sql-"
+"grant\"><command>GRANT</command></link> et <link linkend=\"sql-"
+"revoke\"><command>REVOKE</command></link>. pour ajouter et supprimer des "
+"membres de rôles utilisés comme groupe."
+
+#. refentry/refsect1/para
+#: ref/create_role.sgml:370
+msgid ""
+"The <literal>VALID UNTIL</literal> clause defines an expiration time for a "
+"password only, not for the role per se. In particular, the expiration time is"
+" not enforced when logging in using a non-password-based authentication "
+"method."
+msgstr ""
+"La clause <literal>VALID UNTIL</literal> définit les date et heure "
+"d'expiration du mot de passe uniquement, pas du rôle. En particulier, les "
+"date et heure d'expiration ne sont pas vérifiées lors de connexions à l'aide "
+"de méthodes d'authentification qui n'utilisent pas les mots de passe."
+
+#. refentry/refsect1/para
+#: ref/create_role.sgml:377
+msgid ""
+"The role attributes defined here are non-inheritable, i.e., being a member of"
+" a role with, e.g., <literal>CREATEDB</literal> will not allow the member to "
+"create new databases even if the membership grant has the "
+"<literal>INHERIT</literal> option. Of course, if the membership grant has the"
+" <literal>SET</literal> option the member role would be able to <link "
+"linkend=\"sql-set-role\"><command>SET ROLE</command></link> to the createdb "
+"role and then create a new database."
+msgstr ""
+"Les attributs de rôle définis ici ne sont pas héritables, autrement dit être "
+"membre d'un rôle. Par exemple, <literal>CREATEDB</literal> n'autorisera pas "
+"le membre à créer de nouvelles bases y compris si le membre a l'option "
+"<literal>INHERIT</literal>. Bien sûr, si l'appartenance a l'option "
+"<literal>SET</literal>, le rôle membre serait capable d'utiliser <link "
+"linkend=\"sql-set-role\"><command>SET ROLE</command></link> vers le rôle qui "
+"a CREATEDB et pourrait ainsi créer une nouvelle base."
+
+#. refentry/refsect1/para
+#: ref/create_role.sgml:387
+msgid ""
+"The membership grants created by the <literal>IN ROLE</literal>, "
+"<literal>ROLE</literal>, and <literal>ADMIN</literal> clauses have the role "
+"executing this command as the grantor."
+msgstr ""
+"Les droits d'appartenance créés par les clauses <literal>IN ROLE</literal>, "
+"<literal>ROLE</literal> et <literal>ADMIN</literal> ont le rôle exécutant "
+"cette commande comme donneur."
+
+#. refentry/refsect1/para
+#: ref/create_role.sgml:393
+msgid ""
+"The <literal>INHERIT</literal> attribute is the default for reasons of "
+"backwards compatibility: in prior releases of "
+"<productname>PostgreSQL</productname>, users always had access to all "
+"privileges of groups they were members of. However, "
+"<literal>NOINHERIT</literal> provides a closer match to the semantics "
+"specified in the SQL standard."
+msgstr ""
+"L'attribut <literal>INHERIT</literal> est la valeur par défaut pour des "
+"raisons de compatibilité descendante&nbsp;: dans les précédentes versions de "
+"<productname>PostgreSQL</productname>, les utilisateurs avaient toujours "
+"accès à tous les droits des groupes dont ils étaient membres. Toutefois, "
+"<literal>NOINHERIT</literal> est plus respectueux de la sémantique spécifiée "
+"dans le standard SQL."
+
+#. refentry/refsect1/para
+#: ref/create_role.sgml:401
+msgid ""
+"<productname>PostgreSQL</productname> includes a program <xref linkend=\"app-"
+"createuser\"/> that has the same functionality as <command>CREATE "
+"ROLE</command> (in fact, it calls this command) but can be run from the "
+"command shell."
+msgstr ""
+"<productname>PostgreSQL</productname> inclut un programme, <xref "
+"linkend=\"app-createuser\"/>, qui possède les mêmes fonctionnalités que "
+"<command>CREATE ROLE</command> (en fait, il appelle cette commande) et peut "
+"être lancé à partir du shell."
+
+#. refentry/refsect1/para
+#: ref/create_role.sgml:408
+msgid ""
+"The <literal>CONNECTION LIMIT</literal> option is only enforced "
+"approximately; if two new sessions start at about the same time when just one"
+" connection <quote>slot</quote> remains for the role, it is possible that "
+"both will fail. Also, the limit is never enforced for superusers."
+msgstr ""
+"L'option <literal>CONNECTION LIMIT</literal> n'est vérifiée "
+"qu'approximativement. Si deux nouvelles sessions sont lancées à peu près "
+"simultanément alors qu'il ne reste qu'un seule possibilité de connexion pour "
+"le rôle, il est possible que les deux échouent. De plus, la limite n'est "
+"jamais vérifiée pour les superutilisateurs."
+
+#. refentry/refsect1/para
+#: ref/create_role.sgml:415
+msgid ""
+"Caution must be exercised when specifying an unencrypted password with this "
+"command. The password will be transmitted to the server in cleartext, and it "
+"might also be logged in the client's command history or the server log. The "
+"command <xref linkend=\"app-createuser\"/>, however, transmits the password "
+"encrypted. Also, <xref linkend=\"app-psql\"/> contains a command "
+"<command>\\password</command> that can be used to safely change the password "
+"later."
+msgstr ""
+"Faites attention lorsque vous donnez un mot de passe non chiffré avec cette "
+"commande. Le mot de passe sera transmis en clair au serveur. Ce dernier "
+"pourrait être tracé dans l'historique des commandes du client ou dans les "
+"traces du serveur. Néanmoins, la commande <xref linkend=\"app-createuser\"/> "
+"transmet le mot de passe chiffré. De plus, <xref linkend=\"app-psql\"/> "
+"contient une commande <command>\\password</command> que vous pouvez utiliser "
+"pour modifier en toute sécurité votre mot de passe."
+
+#. refentry/refsect1/title
+#: ref/create_role.sgml:428
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/create_role.sgml:431
+msgid "Create a role that can log in, but don't give it a password:"
+msgstr ""
+"Créer un rôle qui peut se connecter mais sans lui donner de mot de "
+"passe&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_role.sgml:438
+msgid "Create a role with a password:"
+msgstr "Créer un rôle avec un mot de passe&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_role.sgml:442
+msgid ""
+"(<command>CREATE USER</command> is the same as <command>CREATE ROLE</command>"
+" except that it implies <literal>LOGIN</literal>.)"
+msgstr ""
+"(<command>CREATE USER</command> est identique à <command>CREATE "
+"ROLE</command> mais implique l'attribut <literal>LOGIN</literal>.)"
+
+#. refentry/refsect1/para
+#: ref/create_role.sgml:447
+msgid ""
+"Create a role with a password that is valid until the end of 2004. After one "
+"second has ticked in 2005, the password is no longer valid."
+msgstr ""
+"Créer un rôle avec un mot de passe valide jusqu'à fin 2006. Une seconde après"
+" le passage à 2007, le mot de passe n'est plus valide."
+
+#. refentry/refsect1/para
+#: ref/create_role.sgml:457
+msgid "Create a role that can create databases and manage roles:"
+msgstr ""
+"Créer un rôle qui peut créer des bases de données et gérer des rôles&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/create_role.sgml:464
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/create_role.sgml:467
+msgid ""
+"The <command>CREATE ROLE</command> statement is in the SQL standard, but the "
+"standard only requires the syntax"
+msgstr ""
+"L'instruction <command>CREATE ROLE</command> est définie dans le standard "
+"SQL. Ce dernier n'impose que la syntaxe"
+
+#. refentry/refsect1/para
+#: ref/create_role.sgml:472
+msgid ""
+"Multiple initial administrators, and all the other options of <command>CREATE"
+" ROLE</command>, are <productname>PostgreSQL</productname> extensions."
+msgstr ""
+"La possibilité d'avoir plusieurs superutilisateurs initiaux et toutes les "
+"autres options de <command>CREATE ROLE</command> sont des extensions "
+"<productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/para
+#: ref/create_role.sgml:478
+msgid ""
+"The SQL standard defines the concepts of users and roles, but it regards them"
+" as distinct concepts and leaves all commands defining users to be specified "
+"by each database implementation. In <productname>PostgreSQL</productname> we "
+"have chosen to unify users and roles into a single kind of entity. Roles "
+"therefore have many more optional attributes than they do in the standard."
+msgstr ""
+"Le standard SQL définit les concepts d'utilisateurs et de rôles mais les "
+"considère comme des concepts distincts et laisse la spécification des "
+"commandes de définition des utilisateurs à l'implémentation de chaque moteur "
+"de bases de données. <productname>PostgreSQL</productname> a pris le parti "
+"d'unifier les utilisateurs et les rôles au sein d'une même entité. Ainsi, les"
+" rôles ont plus d'attributs optionnels que dans le standard."
+
+#. refentry/refsect1/para
+#: ref/create_role.sgml:487
+msgid ""
+"The behavior specified by the SQL standard is most closely approximated "
+"creating SQL-standard users as <productname>PostgreSQL</productname> roles "
+"with the <literal>NOINHERIT</literal> option, and SQL-standard roles as "
+"<productname>PostgreSQL</productname> roles with the "
+"<literal>INHERIT</literal> option."
+msgstr ""
+"Le comportement spécifié par le standard SQL peut être approché en créant des"
+" utilisateurs du standard SQL comme des rôles "
+"<productname>PostgreSQL</productname> avec l'option "
+"<literal>NOINHERIT</literal>, et les rôles du standard SQL comme des rôles "
+"<productname>PostgreSQL</productname> avec l'option "
+"<literal>INHERIT</literal>."
+
+#. refentry/refsect1/para
+#: ref/create_role.sgml:495
+msgid ""
+"The <literal>USER</literal> clause has the same behavior as "
+"<literal>ROLE</literal> but has been deprecated:"
+msgstr ""
+"La clause <literal>USER</literal> a le même comportement que "
+"<literal>ROLE</literal> mais est obsolète&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_role.sgml:503
+msgid ""
+"The <literal>IN GROUP</literal> clause has the same behavior as <literal>IN "
+"ROLE</literal> but has been deprecated:"
+msgstr ""
+"La clause <literal>IN GROUP</literal> a le même comportement que <literal>IN "
+"ROLE</literal> mais est obsolète&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/create_role.sgml:512
+msgid "See Also"
+msgstr "Voir aussi"

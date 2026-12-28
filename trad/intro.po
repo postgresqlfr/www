@@ -1,0 +1,241 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 27 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. preface/title
+#: intro.sgml:4
+msgid "Preface"
+msgstr "Préface"
+
+#. preface/para
+#: intro.sgml:7
+msgid ""
+"This book is the official documentation of "
+"<productname>PostgreSQL</productname>. It has been written by the "
+"<productname>PostgreSQL</productname> developers and other volunteers in "
+"parallel to the development of the <productname>PostgreSQL</productname> "
+"software. It describes all the functionality that the current version of "
+"<productname>PostgreSQL</productname> officially supports."
+msgstr ""
+"Cet ouvrage représente l'adaptation française de la documentation officielle "
+"de <productname>PostgreSQL</productname>. La version originale a été rédigée "
+"par les développeurs de <productname>PostgreSQL</productname> et des "
+"volontaires, en parallèle du développement du logiciel. Elle décrit toutes "
+"les fonctionnalités officiellement supportées par la dernière version de "
+"<productname>PostgreSQL</productname>."
+
+#. preface/para
+#: intro.sgml:17
+msgid ""
+"To make the large amount of information about "
+"<productname>PostgreSQL</productname> manageable, this book has been "
+"organized in several parts. Each part is targeted at a different class of "
+"users, or at users in different stages of their "
+"<productname>PostgreSQL</productname> experience:"
+msgstr ""
+"Pour faciliter l'accès à la masse d'informations qu'il contient, cet ouvrage "
+"est organisé en plusieurs parties. Chacune est destinée à une classe précise "
+"d'utilisateurs, ou à des utilisateurs de niveaux d'expertise différents de "
+"<productname>PostgreSQL</productname>&nbsp;:"
+
+#. preface/para/itemizedlist/listitem/para
+#: intro.sgml:26
+msgid "<xref linkend=\"tutorial\"/> is an informal introduction for new users."
+msgstr ""
+"la <xref linkend=\"tutorial\" /> est une introduction informelle destinée aux"
+" nouveaux utilisateurs&nbsp;;"
+
+#. preface/para/itemizedlist/listitem/para
+#: intro.sgml:32
+msgid ""
+"<xref linkend=\"sql\"/> documents the <acronym>SQL</acronym> query language "
+"environment, including data types and functions, as well as user-level "
+"performance tuning. Every <productname>PostgreSQL</productname> user should "
+"read this."
+msgstr ""
+"la <xref linkend=\"sql\" /> présente l'environnement du langage de requêtes "
+"<acronym>SQL</acronym>, notamment les types de données, les fonctions et les "
+"optimisations utilisateurs. Tout utilisateur de "
+"<productname>PostgreSQL</productname> devrait la lire&nbsp;;"
+
+#. preface/para/itemizedlist/listitem/para
+#: intro.sgml:41
+msgid ""
+"<xref linkend=\"admin\"/> describes the installation and administration of "
+"the server. Everyone who runs a <productname>PostgreSQL</productname> server,"
+" be it for private use or for others, should read this part."
+msgstr ""
+"la <xref linkend=\"admin\" /> décrit l'installation et l'administration du "
+"serveur. Quiconque administre un serveur "
+"<productname>PostgreSQL</productname>, à titre privé ou autre, devrait la "
+"lire&nbsp;;"
+
+#. preface/para/itemizedlist/listitem/para
+#: intro.sgml:50
+msgid ""
+"<xref linkend=\"client-interfaces\"/> describes the programming interfaces "
+"for <productname>PostgreSQL</productname> client programs."
+msgstr ""
+"la <xref linkend=\"client-interfaces\" /> décrit les interfaces de "
+"programmation pour les outils clients de "
+"<productname>PostgreSQL</productname>&nbsp;;"
+
+#. preface/para/itemizedlist/listitem/para
+#: intro.sgml:59
+msgid ""
+"<xref linkend=\"server-programming\"/> contains information for advanced "
+"users about the extensibility capabilities of the server. Topics include "
+"user-defined data types and functions."
+msgstr ""
+"la <xref linkend=\"server-programming\" />, destinée aux utilisateurs "
+"expérimentés, présente les possibilités d'extension du serveur, notamment les"
+" types de données personnalisés et les fonctions utilisateurs&nbsp;;"
+
+#. preface/para/itemizedlist/listitem/para
+#: intro.sgml:68
+msgid ""
+"<xref linkend=\"reference\"/> contains reference information about SQL "
+"commands, client and server programs. This part supports the other parts with"
+" structured information sorted by command or program."
+msgstr ""
+"la <xref linkend=\"reference\" /> contient la documentation de référence des "
+"commandes SQL et des outils client et serveur. Elle sert de référence par les"
+" autres parties&nbsp;;"
+
+#. preface/para/itemizedlist/listitem/para
+#: intro.sgml:77
+msgid ""
+"<xref linkend=\"internals\"/> contains assorted information that might be of "
+"use to <productname>PostgreSQL</productname> developers."
+msgstr ""
+"la <xref linkend=\"internals\" /> contient diverses informations utiles aux "
+"développeurs de <productname>PostgreSQL</productname>."
+
+#. preface/sect1/title
+#: intro.sgml:85
+msgid "What Is <productname>PostgreSQL</productname>?"
+msgstr "Définition de <productname>PostgreSQL</productname>"
+
+#. preface/sect1/para
+#: intro.sgml:88
+msgid ""
+"<productname>PostgreSQL</productname> is an object-relational database "
+"management system (<acronym>ORDBMS</acronym>) based on <ulink "
+"url=\"https://dsf.berkeley.edu/postgres.html\"> <productname>POSTGRES, "
+"Version 4.2</productname></ulink>, developed at the University of California "
+"at Berkeley Computer Science Department. POSTGRES pioneered many concepts "
+"that only became available in some commercial database systems much later."
+msgstr ""
+"<productname>PostgreSQL</productname> est un système de gestion de bases de "
+"données relationnelles objet (<acronym>ORDBMS</acronym>) fondé sur <ulink "
+"url=\"https://dsf.berkeley.edu/postgres.html\"> <productname>POSTGRES, "
+"Version 4.2</productname></ulink>. Ce dernier a été développé à l'université "
+"de Californie au département des sciences informatiques de Berkeley. POSTGRES"
+" est à l'origine de nombreux concepts qui ne seront rendus disponibles au "
+"sein de systèmes de gestion de bases de données commerciaux que bien plus "
+"tard."
+
+#. preface/sect1/para
+#: intro.sgml:98
+msgid ""
+"<productname>PostgreSQL</productname> is an open-source descendant of this "
+"original Berkeley code. It supports a large part of the SQL standard and "
+"offers many modern features:"
+msgstr ""
+"<productname>PostgreSQL</productname> est un descendant libre du code "
+"original de Berkeley. Il supporte une grande partie du standard SQL tout en "
+"offrant de nombreuses fonctionnalités modernes&nbsp;:"
+
+#. preface/sect1/para/itemizedlist/listitem/simpara
+#: intro.sgml:104
+msgid "<link linkend=\"sql\">complex queries</link>"
+msgstr "<link linkend=\"sql\">requêtes complexes</link>&nbsp;;"
+
+#. preface/sect1/para/itemizedlist/listitem/simpara
+#: intro.sgml:107
+msgid "<link linkend=\"ddl-constraints-fk\">foreign keys</link>"
+msgstr "<link linkend=\"ddl-constraints-fk\">clés étrangères</link>&nbsp;;"
+
+#. preface/sect1/para/itemizedlist/listitem/simpara
+#: intro.sgml:110
+msgid "<link linkend=\"triggers\">triggers</link>"
+msgstr "<link linkend=\"triggers\">triggers</link>&nbsp;;"
+
+#. preface/sect1/para/itemizedlist/listitem/simpara
+#: intro.sgml:113
+msgid "<link linkend=\"sql-createview-updatable-views\">updatable views</link>"
+msgstr ""
+"<link linkend=\"sql-createview-updatable-views\">vues "
+"modifiables</link>&nbsp;;"
+
+#. preface/sect1/para/itemizedlist/listitem/simpara
+#: intro.sgml:116
+msgid "<link linkend=\"transaction-iso\">transactional integrity</link>"
+msgstr "<link linkend=\"transaction-iso\">intégrité transactionnelle</link>&nbsp;;"
+
+#. preface/sect1/para/itemizedlist/listitem/simpara
+#: intro.sgml:119
+msgid "<link linkend=\"mvcc\">multiversion concurrency control</link>"
+msgstr ""
+"<link linkend=\"mvcc\">contrôle des versions concurrentes (MVCC, acronyme de "
+"« MultiVersion Concurrency Control »)</link>."
+
+#. preface/sect1/para
+#: intro.sgml:123
+msgid ""
+"Also, <productname>PostgreSQL</productname> can be extended by the user in "
+"many ways, for example by adding new"
+msgstr ""
+"De plus, <productname>PostgreSQL</productname> peut être étendu par "
+"l'utilisateur de multiples façons, en ajoutant, par exemple&nbsp;:"
+
+#. preface/sect1/para/itemizedlist/listitem/simpara
+#: intro.sgml:128
+msgid "<link linkend=\"datatype\">data types</link>"
+msgstr "<link linkend=\"datatype\">des types de données</link>&nbsp;;"
+
+#. preface/sect1/para/itemizedlist/listitem/simpara
+#: intro.sgml:131
+msgid "<link linkend=\"functions\">functions</link>"
+msgstr "<link linkend=\"functions\">des fonctions</link>&nbsp;;"
+
+#. preface/sect1/para/itemizedlist/listitem/simpara
+#: intro.sgml:134
+msgid "<link linkend=\"functions\">operators</link>"
+msgstr "<link linkend=\"functions\">des opérateurs</link>&nbsp;;"
+
+#. preface/sect1/para/itemizedlist/listitem/simpara
+#: intro.sgml:137
+msgid "<link linkend=\"functions-aggregate\">aggregate functions</link>"
+msgstr ""
+"<link linkend=\"functions-aggregate\">des fonctions d'agrégat</link>&nbsp;;"
+
+#. preface/sect1/para/itemizedlist/listitem/simpara
+#: intro.sgml:140
+msgid "<link linkend=\"indexes\">index methods</link>"
+msgstr "<link linkend=\"indexes\">des méthodes d'indexage</link>&nbsp;;"
+
+#. preface/sect1/para/itemizedlist/listitem/simpara
+#: intro.sgml:143
+msgid "<link linkend=\"server-programming\">procedural languages</link>"
+msgstr "<link linkend=\"server-programming\">des langages de procédure</link>."
+
+#. preface/sect1/para
+#: intro.sgml:149
+msgid ""
+"And because of the liberal license, <productname>PostgreSQL</productname> can"
+" be used, modified, and distributed by anyone free of charge for any purpose,"
+" be it private, commercial, or academic."
+msgstr ""
+"Et grâce à sa licence libérale, <productname>PostgreSQL</productname> peut "
+"être utilisé, modifié et distribué librement, quel que soit le but visé, "
+"qu'il soit privé, commercial ou académique."

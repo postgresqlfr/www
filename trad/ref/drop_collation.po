@@ -1,0 +1,141 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 20 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/drop_collation.sgml:8 ref/drop_collation.sgml:12
+msgid "DROP COLLATION"
+msgstr "DROP COLLATION"
+
+#. refentry/refmeta
+#: ref/drop_collation.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/drop_collation.sgml:18
+msgid "<refname>DROP COLLATION</refname>"
+msgstr "<refname>DROP COLLATION</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/drop_collation.sgml:19
+msgid "remove a collation"
+msgstr "supprime une collation"
+
+#. refentry/refsect1/title
+#: ref/drop_collation.sgml:29
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/drop_collation.sgml:32
+msgid ""
+"<command>DROP COLLATION</command> removes a previously defined collation. To "
+"be able to drop a collation, you must own the collation."
+msgstr ""
+"<command>DROP COLLATION</command> supprime une collation que vous avez défini"
+" auparavant. Pour pouvoir supprimer une collation, vous devez en être "
+"propriétaire."
+
+#. refentry/refsect1/title
+#: ref/drop_collation.sgml:38
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_collation.sgml:42
+msgid "<literal>IF EXISTS</literal>"
+msgstr "<literal>IF EXISTS</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_collation.sgml:45
+msgid ""
+"Do not throw an error if the collation does not exist. A notice is issued in "
+"this case."
+msgstr ""
+"Ne génère pas d'erreur si la collation n'existe pas. Dans ce cas, un "
+"avertissement est généré."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_collation.sgml:52
+msgid "<replaceable>name</replaceable>"
+msgstr "<replaceable>nom</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_collation.sgml:56
+msgid "The name of the collation. The collation name can be schema-qualified."
+msgstr ""
+"Le nom de la collation. Le nom de la collation peut être préfixé par le "
+"schéma."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_collation.sgml:63
+msgid "<literal>CASCADE</literal>"
+msgstr "<literal>CASCADE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_collation.sgml:66
+msgid ""
+"Automatically drop objects that depend on the collation, and in turn all "
+"objects that depend on those objects (see <xref linkend=\"ddl-depend\"/>)."
+msgstr ""
+"Supprime automatiquement les objets qui sont dépendants de la collation, "
+"ainsi que tous les objets dépendants de ces objets (voir <xref linkend=\"ddl-"
+"depend\"/>)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_collation.sgml:74
+msgid "<literal>RESTRICT</literal>"
+msgstr "<literal>RESTRICT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_collation.sgml:77
+msgid ""
+"Refuse to drop the collation if any objects depend on it. This is the "
+"default."
+msgstr ""
+"Refuse de supprimer la collection si un quelconque objet en dépend. C'est "
+"l'option par défaut."
+
+#. refentry/refsect1/title
+#: ref/drop_collation.sgml:86
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/drop_collation.sgml:89
+msgid "To drop the collation named <literal>german</literal>:"
+msgstr "Pour supprimer la collation nommée <literal>allemand</literal>:"
+
+#. refentry/refsect1/title
+#: ref/drop_collation.sgml:96
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/drop_collation.sgml:99
+msgid ""
+"The <command>DROP COLLATION</command> command conforms to the "
+"<acronym>SQL</acronym> standard, apart from the <literal>IF EXISTS</literal> "
+"option, which is a <productname>PostgreSQL</productname> extension."
+msgstr ""
+"La commande <command>DROP COLLATION</command> est conforme au standard "
+"<acronym>SQL</acronym> , sauf pour l'option <literal>IF EXISTS</literal> , "
+"qui est une extension <productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/title
+#: ref/drop_collation.sgml:106
+msgid "See Also"
+msgstr "Voir aussi"

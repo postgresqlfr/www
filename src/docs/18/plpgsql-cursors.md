@@ -2,7 +2,7 @@
 title: "41.7. Curseurs"
 ---
 
-<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 18.6</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="plpgsql.html"><span class="application">PL/pgSQL</span>  --  Langage de procédures <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Curseurs</span><div class="supported-versions">Supported Versions: <strong>18</strong> / <a href="../17/plpgsql-cursors.html">17</a> / <a href="../16/plpgsql-cursors.html">16</a> / <a href="../15/plpgsql-cursors.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="plpgsql-control-structures.html" title="41.6. Structures de contrôle">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="plpgsql.html" title="Chapitre 41. PL/pgSQL  --  Langage de procédures SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="plpgsql-transactions.html" title="41.8. Gestion des transactions">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">41.6. Structures de contrôle </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 18.6">Sommaire</a></td><td width="40%" align="right" valign="top"> 41.8. Gestion des transactions</td></tr></table></div></div>
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 18.6</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="plpgsql.html"><span class="application">PL/pgSQL</span>  --  Langage de procédures <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Curseurs</span><div class="supported-versions">Supported Versions: <strong>18</strong> / <a href="../17/plpgsql-cursors.html">17</a> / <a href="../16/plpgsql-cursors.html">16</a> / <a href="../15/plpgsql-cursors.html">15</a></div><nav class="pg-nav"><a class="pg-nav-prev" href="plpgsql-control-structures.html" title="41.6. Structures de contrôle"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> 41.6. Structures de contrôle</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 18.6"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="plpgsql.html" title="Chapitre 41. PL/pgSQL  --  Langage de procédures SQL"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/18/plpgsql-cursors.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="plpgsql-transactions.html" title="41.8. Gestion des transactions">41.8. Gestion des transactions <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav></div>
 
 ## 41\.7\. Curseurs { id="PLPGSQL-CURSORS" }
 
@@ -43,11 +43,17 @@ title: "41.7. Curseurs"
     l'ouverture du curseur.
    </p><p>
     Quelques exemples :
-    </p><pre class="programlisting">DECLARE
+    </p></div>
+
+```sql
+DECLARE
     curs1 refcursor;
     curs2 CURSOR FOR SELECT * FROM tenk1;
     curs3 CURSOR (cle integer) FOR SELECT * FROM tenk1 WHERE unique1 = cle;
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
     Ces variables sont toutes trois du type de données <code class="type">refcursor</code>
     mais la première peut être utilisée avec n'importe quelle requête alors que
     la seconde a une requête complètement spécifiée qui lui est déjà
@@ -194,14 +200,19 @@ OPEN curs3(key =&gt; 42);
      commande <code class="command">OPEN</code>. Par exemple, une autre façon d'obtenir
      le même effet que l'exemple <code class="literal">curs3</code> ci-dessus est la
      suivante :
-     </p><pre class="programlisting">
+     </p></div>
+
+```sql
 DECLARE
     key integer;
     curs4 CURSOR FOR SELECT * FROM tenk1 WHERE unique1 = key;
 BEGIN
     key := 42;
     OPEN curs4;
-     </pre><p>
+     
+```
+
+<div class="pgContent"><p>
     </p></div>
 
 ### 41\.7\.3\. Utilisation des curseurs { id="PLPGSQL-CURSOR-USING" }
@@ -262,12 +273,17 @@ BEGIN
      <code class="type">refcursor</code> qui référence un portail de curseur ouvert.
     </p><p>
      Exemples :
-     </p><pre class="programlisting">
+     </p></div>
+
+```sql
 FETCH curs1 INTO rowvar;
 FETCH curs2 INTO foo, bar, baz;
 FETCH LAST FROM curs3 INTO x, y;
 FETCH RELATIVE -2 FROM curs4 INTO x;
-     </pre><p>
+     
+```
+
+<div class="pgContent"><p>
     </p></div>
 
 #### 41\.7\.3\.2\. <code class="literal">MOVE</code> { id="PLPGSQL-CURSOR-USING-MOVE" }
@@ -295,12 +311,17 @@ MOVE [<span class="optional"> <em class="replaceable"><code>direction</code></em
      avant la première ligne, suivant la direction du mouvement.
     </p><p>
      Exemples :
-     </p><pre class="programlisting">
+     </p></div>
+
+```sql
 MOVE curs1;
 MOVE LAST FROM curs3;
 MOVE RELATIVE -2 FROM curs4;
 MOVE FORWARD 2 FROM curs4;
-     </pre><p>
+     
+```
+
+<div class="pgContent"><p>
     </p></div>
 
 #### 41\.7\.3\.3\. <code class="literal">UPDATE/DELETE WHERE CURRENT OF</code> { id="PLPGSQL-CURSOR-USING-UPDATE-DELETE" }
@@ -317,9 +338,14 @@ DELETE FROM <em class="replaceable"><code>table</code></em> WHERE CURRENT OF <em
      informations supplémentaires, voir la page de référence <a class="xref" href="sql-declare.html" title="DECLARE"><span class="refentrytitle">DECLARE</span></a>.
     </p><p>
      Un exemple :
-     </p><pre class="programlisting">
+     </p></div>
+
+```sql
 UPDATE foo SET valdonnee = mavaleur WHERE CURRENT OF curs1;
-     </pre><p>
+     
+```
+
+<div class="pgContent"><p>
     </p></div>
 
 #### 41\.7\.3\.4\. <code class="literal">CLOSE</code> { id="PLPGSQL-CURSOR-USING-CLOSE" }
@@ -331,8 +357,14 @@ UPDATE foo SET valdonnee = mavaleur WHERE CURRENT OF curs1;
      libérer la variable curseur pour pouvoir la rouvrir.
     </p><p>
      Exemple :
-     </p><pre class="programlisting">CLOSE curs1;
-     </pre><p>
+     </p></div>
+
+```sql
+CLOSE curs1;
+     
+```
+
+<div class="pgContent"><p>
     </p></div>
 
 #### 41\.7\.3\.5\. Renvoi de curseurs { id="PLPGSQL-CURSOR-RETURNING" }
@@ -369,7 +401,10 @@ UPDATE foo SET valdonnee = mavaleur WHERE CURRENT OF curs1;
      L'exemple suivant montre une façon de fournir un nom de curseur par
      l'appelant :
 
-     </p><pre class="programlisting">CREATE TABLE test (col text);
+     </p></div>
+
+```sql
+CREATE TABLE test (col text);
 INSERT INTO test VALUES ('123');
 
 CREATE FUNCTION fonction_reference(refcursor) RETURNS refcursor AS $$
@@ -383,12 +418,18 @@ BEGIN;
 SELECT fonction_reference('curseur_fonction');
 FETCH ALL IN curseur_fonction;
 COMMIT;
-     </pre><p>
+     
+```
+
+<div class="pgContent"><p>
     </p><p>
      L'exemple suivant utilise la génération automatique du nom du
      curseur :
 
-     </p><pre class="programlisting">CREATE FUNCTION fonction_reference2() RETURNS refcursor AS $$
+     </p></div>
+
+```sql
+CREATE FUNCTION fonction_reference2() RETURNS refcursor AS $$
 DECLARE
     ref refcursor;
 BEGIN
@@ -403,17 +444,23 @@ SELECT fonction_reference2();
 
    fonction_reference2
 --------------------------
- &lt;unnamed cursor 1&gt;
+ <unnamed cursor 1>
 (1 row)
 
-FETCH ALL IN "&lt;unnamed cursor 1&gt;";
+FETCH ALL IN "<unnamed cursor 1>";
 COMMIT;
-     </pre><p>
+     
+```
+
+<div class="pgContent"><p>
     </p><p>
      L'exemple suivant montre une façon de renvoyer plusieurs curseurs à une
      seule fonction :
 
-     </p><pre class="programlisting">CREATE FUNCTION ma_fonction(refcursor, refcursor) RETURNS SETOF refcursor AS $$
+     </p></div>
+
+```sql
+CREATE FUNCTION ma_fonction(refcursor, refcursor) RETURNS SETOF refcursor AS $$
 BEGIN
     OPEN $1 FOR SELECT * FROM table_1;
     RETURN NEXT $1;
@@ -430,7 +477,10 @@ SELECT * FROM ma_fonction('a', 'b');
 FETCH ALL FROM a;
 FETCH ALL FROM b;
 COMMIT;
-     </pre><p>
+     
+```
+
+<div class="pgContent"><p>
     </p></div>
 
 ### 41\.7\.4\. Boucler dans les résultats d'un curseur { id="PLPGSQL-CURSOR-FOR-LOOP" }
@@ -459,4 +509,4 @@ END LOOP [<span class="optional"> <em class="replaceable"><code>label</code></em
     définition existante d'un nom de variable est ignorée dans la boucle).
     Chaque ligne renvoyée par le curseur est successivement affectée à la variable
     d'enregistrement et le corps de la boucle est exécuté.
-   </p></div>
+   </p><nav class="pg-nav pg-nav-bottom"><a class="pg-nav-prev" href="plpgsql-control-structures.html" title="41.6. Structures de contrôle"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> 41.6. Structures de contrôle</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 18.6"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="plpgsql.html" title="Chapitre 41. PL/pgSQL  --  Langage de procédures SQL"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/18/plpgsql-cursors.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="plpgsql-transactions.html" title="41.8. Gestion des transactions">41.8. Gestion des transactions <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav><div class="pg-correction"><p class="pg-correction-title">Proposer une correction</p><ul><li><strong>Sur le fond</strong> : si vous voyez quelque chose dans la documentation qui n'est pas correct, qui ne correspond pas à votre expérience de la fonctionnalité concernée ou qui demande à être précisé, utilisez <a href="https://www.postgresql.org/account/comments/new/18/plpgsql-cursors.html">ce formulaire</a> pour signaler un problème de documentation au projet PostgreSQL (en anglais).</li><li><strong>Sur la traduction</strong> : si la traduction française est fausse, maladroite ou incomplète, <a href="https://github.com/postgresqlfr/www/edit/main/trad/plpgsql.po">modifiez le fichier de traduction</a> sur GitHub.</li></ul></div></div>

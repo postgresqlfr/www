@@ -1,0 +1,1204 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 116 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. chapter/title
+#: lobj.sgml:4
+msgid "Large Objects"
+msgstr "Large Objects"
+
+#. chapter/indexterm/primary
+#: lobj.sgml:6 lobj.sgml:7
+msgid "large object"
+msgstr "Large Object"
+
+#. chapter/indexterm/primary
+#: lobj.sgml:7
+msgid "BLOB"
+msgstr "BLOB"
+
+#. chapter/para
+#: lobj.sgml:10
+msgid ""
+"<productname>PostgreSQL</productname> has a <firstterm>large "
+"object</firstterm> facility, which provides stream-style access to user data "
+"that is stored in a special large-object structure. Streaming access is "
+"useful when working with data values that are too large to manipulate "
+"conveniently as a whole."
+msgstr ""
+"<productname>PostgreSQL</productname> dispose de fonctionnalités concernant "
+"les <firstterm>Large Objects</firstterm>, fournissant un accès de style flux "
+"aux données utilisateurs stockées dans une structure spéciale. L'accès en "
+"flux est utile pour travailler avec des valeurs de données trop larges pour "
+"être manipulées convenablement en entier."
+
+#. chapter/para
+#: lobj.sgml:18
+msgid ""
+"This chapter describes the implementation and the programming and query "
+"language interfaces to <productname>PostgreSQL</productname> large object "
+"data. We use the <application>libpq</application> C library for the examples "
+"in this chapter, but most programming interfaces native to "
+"<productname>PostgreSQL</productname> support equivalent functionality. Other"
+" interfaces might use the large object interface internally to provide "
+"generic support for large values. This is not described here."
+msgstr ""
+"Ce chapitre décrit l'implantation, la programmation et les interfaces du "
+"langage de requêtes pour les données de type « Large Objects » dans "
+"<productname>PostgreSQL</productname>. Nous utilisons la bibliothèque C "
+"<application>libpq</application> pour les exemples de ce chapitre mais la "
+"plupart des interfaces natives de programmation de "
+"<productname>PostgreSQL</productname> supportent des fonctionnalités "
+"équivalentes. D'autres interfaces pourraient utiliser l'interface des « Large"
+" Objects » en interne pour fournir un support générique des valeurs larges. "
+"Ceci n'est pas décrit ici."
+
+#. chapter/sect1/title
+#: lobj.sgml:29
+msgid "Introduction"
+msgstr "Introduction"
+
+#. chapter/sect1/indexterm/primary
+#: lobj.sgml:32
+msgid "TOAST"
+msgstr "TOAST"
+
+#. chapter/sect1/indexterm/secondary
+#: lobj.sgml:33
+msgid "versus large objects"
+msgstr "versus large objects"
+
+#. chapter/sect1/para
+#: lobj.sgml:37
+msgid ""
+"All large objects are stored in a single system table named <link "
+"linkend=\"catalog-pg-"
+"largeobject\"><structname>pg_largeobject</structname></link>. Each large "
+"object also has an entry in the system table <link linkend=\"catalog-pg-"
+"largeobject-"
+"metadata\"><structname>pg_largeobject_metadata</structname></link>. Large "
+"objects can be created, modified, and deleted using a read/write API that is "
+"similar to standard operations on files."
+msgstr ""
+"Tous les « Large Objects » sont enregistrés dans un seul catalogue système "
+"nommé <link linkend=\"catalog-pg-"
+"largeobject\"><structname>pg_largeobject</structname></link>. Chaque "
+"«&nbsp;Large Object&nbsp;» a aussi une entrée dans la table système <link "
+"linkend=\"catalog-pg-largeobject-"
+"metadata\"><structname>pg_largeobject_metadata</structname></link>. Les « "
+"Large Objects » peuvent être créés, modifiés et supprimés en utilisant une "
+"API de lecture/écriture très similaire à celle des opérations standards sur "
+"les fichiers."
+
+#. chapter/sect1/para
+#: lobj.sgml:46
+msgid ""
+"<productname>PostgreSQL</productname> also supports a storage system called "
+"<link linkend=\"storage-"
+"toast\"><quote><acronym>TOAST</acronym></quote></link>, which automatically "
+"stores values larger than a single database page into a secondary storage "
+"area per table. This makes the large object facility partially obsolete. One "
+"remaining advantage of the large object facility is that it allows values up "
+"to 4 TB in size, whereas <acronym>TOAST</acronym>ed fields can be at most 1 "
+"GB. Also, reading and updating portions of a large object can be done "
+"efficiently, while most operations on a <acronym>TOAST</acronym>ed field will"
+" read or write the whole value as a unit."
+msgstr ""
+"<productname>PostgreSQL</productname> accepte aussi un système de stockage "
+"appelé <link linkend=\"storage-"
+"toast\"><quote><acronym>TOAST</acronym></quote></link> qui stocke "
+"automatiquement les valeurs ne tenant pas sur un bloc de la base de données "
+"dans une aire de stockage secondaire par table. Ceci rend partiellement "
+"obsolète la fonctionnalité des « Large Objects ». Un avantage restant des « "
+"Large Objects » est qu'il autorise les valeurs de plus de 4&nbsp;To en taille"
+" alors que les champs <acronym>TOAST</acronym> peuvent être d'au plus "
+"1&nbsp;Go. De plus, lire et mettre à jour des portions d'un «&nbsp;Large "
+"Object&nbsp;» se fait très simplement en conservant de bonnes performances "
+"alors que la plupart des opérations sur un champ mis dans la partie "
+"<acronym>TOAST</acronym> demandera une lecture ou une écriture de la valeur "
+"totale."
+
+#. chapter/sect1/title
+#: lobj.sgml:62
+msgid "Implementation Features"
+msgstr "Fonctionnalités de l'implantation"
+
+#. chapter/sect1/para
+#: lobj.sgml:65
+msgid ""
+"The large object implementation breaks large objects up into "
+"<quote>chunks</quote> and stores the chunks in rows in the database. A B-tree"
+" index guarantees fast searches for the correct chunk number when doing "
+"random access reads and writes."
+msgstr ""
+"L'implantation des « Large Objects » les divise en <quote>morceaux</quote> "
+"(<foreignphrase>chunks</foreignphrase> dans la version originale) stockés "
+"dans les lignes de la base de données. Un index B-tree garantit des "
+"recherches rapides sur le numéro du morceau lors d'accès aléatoires en "
+"lecture et écriture."
+
+#. chapter/sect1/para
+#: lobj.sgml:73
+msgid ""
+"The chunks stored for a large object do not have to be contiguous. For "
+"example, if an application opens a new large object, seeks to offset 1000000,"
+" and writes a few bytes there, this does not result in allocation of 1000000 "
+"bytes worth of storage; only of chunks covering the range of data bytes "
+"actually written. A read operation will, however, read out zeroes for any "
+"unallocated locations preceding the last existing chunk. This corresponds to "
+"the common behavior of <quote>sparsely allocated</quote> files in "
+"<acronym>Unix</acronym> file systems."
+msgstr ""
+"Les morceaux enregistrés pour un «&nbsp;Large Object&nbsp;» n'ont pas besoin "
+"d'être contigües. Par exemple, si une application ouvre un nouveau « Large "
+"Object », recherche la position 1000000, et y écrit quelques octets, cela ne "
+"résulte pas en l'allocation de 1000000 octets de stockage, mais seulement les"
+" morceaux couvrant les octets de données écrites. Néanmoins, une opération de"
+" lecture lira des zéros pour tous les emplacements non alloués précédant le "
+"dernier morceau existant. Cela correspond au comportement habituel des "
+"fichiers <quote>peu alloués</quote> dans les systèmes de fichiers "
+"<acronym>Unix</acronym>."
+
+#. chapter/sect1/para
+#: lobj.sgml:84
+msgid ""
+"As of <productname>PostgreSQL</productname> 9.0, large objects have an owner "
+"and a set of access permissions, which can be managed using <xref "
+"linkend=\"sql-grant\"/> and <xref linkend=\"sql-revoke\"/>. "
+"<literal>SELECT</literal> privileges are required to read a large object, and"
+" <literal>UPDATE</literal> privileges are required to write or truncate it. "
+"Only the large object's owner (or a database superuser) can delete, comment "
+"on, or change the owner of a large object. To adjust this behavior for "
+"compatibility with prior releases, see the <xref linkend=\"guc-lo-compat-"
+"privileges\"/> run-time parameter."
+msgstr ""
+"À partir de <productname>PostgreSQL</productname> 9.0, les « Large Objects » "
+"ont un propriétaire et un ensemble de droits d'accès pouvant être gérés en "
+"utilisant les commandes <xref linkend=\"sql-grant\"/> et <xref linkend=\"sql-"
+"revoke\"/>. Les droits <literal>SELECT</literal> sont requis pour lire un "
+"«&nbsp;Large Object&nbsp;», et les droits <literal>UPDATE</literal> sont "
+"requis pour écrire ou tronquer. Seul le propriétaire du « Large Object » ou "
+"un superutilisateur peut supprimer, ajouter un commentaire ou modifier le "
+"propriétaire d'un «&nbsp;Large Object&nbsp;». Pour ajuster le comportement en"
+" vue de la compatibilité avec les anciennes versions, voir le paramètre <xref"
+" linkend=\"guc-lo-compat-privileges\"/>."
+
+#. chapter/sect1/title
+#: lobj.sgml:100
+msgid "Client Interfaces"
+msgstr "Interfaces client"
+
+#. chapter/sect1/para
+#: lobj.sgml:103
+msgid ""
+"This section describes the facilities that "
+"<productname>PostgreSQL</productname>'s <application>libpq</application> "
+"client interface library provides for accessing large objects. The "
+"<productname>PostgreSQL</productname> large object interface is modeled after"
+" the <acronym>Unix</acronym> file-system interface, with analogues of "
+"<function>open</function>, <function>read</function>, "
+"<function>write</function>, <function>lseek</function>, etc."
+msgstr ""
+"Cette section décrit les possibilités de la bibliothèque d'interface client "
+"<application>libpq</application> de <productname>PostgreSQL</productname> "
+"permettant d'accéder aux « Large Objects ». L'interface des « Large Objects »"
+" de <productname>PostgreSQL</productname> est modelée d'après l'interface des"
+" systèmes de fichiers <acronym>Unix</acronym> avec des analogies pour les "
+"fonctions <function>open</function>, <function>read</function>, "
+"<function>write</function>, <function>lseek</function>, etc."
+
+#. chapter/sect1/para
+#: lobj.sgml:114
+msgid ""
+"All large object manipulation using these functions <emphasis>must</emphasis>"
+" take place within an SQL transaction block, since large object file "
+"descriptors are only valid for the duration of a transaction. Write "
+"operations, including <function>lo_open</function> with the "
+"<symbol>INV_WRITE</symbol> mode, are not allowed in a read-only transaction."
+msgstr ""
+"Toutes les manipulations de « Large Objects » utilisant ces fonctions "
+"<emphasis>doivent</emphasis> prendre place dans un bloc de transaction SQL "
+"car les descripteurs de fichiers des « Large Objects » sont seulement valides"
+" pour la durée d'une transaction. Les opérations d'écriture, incluant "
+"<function>lo_open</function> avec le mode <symbol>INV_WRITE</symbol>, ne sont"
+" pas autorisées dans une transaction en lecture seule."
+
+#. chapter/sect1/para
+#: lobj.sgml:123
+msgid ""
+"If an error occurs while executing any one of these functions, the function "
+"will return an otherwise-impossible value, typically 0 or -1. A message "
+"describing the error is stored in the connection object and can be retrieved "
+"with <xref linkend=\"libpq-PQerrorMessage\"/>."
+msgstr ""
+"Si une erreur survient lors de l'exécution de ces fonctions, la fonction "
+"renverra une valeur autrement impossible, typiquement 0 ou -1. Un message "
+"décrivant l'erreur est stocké dans l'objet de connexion et peut être récupéré"
+" avec la fonction <xref linkend=\"libpq-PQerrorMessage\"/>."
+
+#. chapter/sect1/para
+#: lobj.sgml:130
+msgid ""
+"Client applications that use these functions should include the header file "
+"<filename>libpq/libpq-fs.h</filename> and link with the "
+"<application>libpq</application> library."
+msgstr ""
+"Les applications clientes qui utilisent ces fonctions doivent inclure le "
+"fichier d'en-tête <filename>libpq/libpq-fs.h</filename> et se lier à la "
+"bibliothèque <application>libpq</application>."
+
+#. chapter/sect1/para
+#: lobj.sgml:136
+msgid ""
+"Client applications cannot use these functions while a libpq connection is in"
+" pipeline mode."
+msgstr ""
+"Les applications clientes ne peuvent pas utiliser ces fonctions quand une "
+"connexion libpq est en mode pipeline."
+
+#. chapter/sect1/sect2/title
+#: lobj.sgml:140
+msgid "Creating a Large Object"
+msgstr "Créer un «&nbsp;Large Object&nbsp;»"
+
+#. chapter/sect1/sect2/para/indexterm/primary
+#: lobj.sgml:143
+msgid "lo_create"
+msgstr "lo_create"
+
+#. chapter/sect1/sect2/para
+#: lobj.sgml:144 lobj.sgml:221 lobj.sgml:328 lobj.sgml:354
+msgid "The function"
+msgstr "La fonction"
+
+#. chapter/sect1/sect2/para
+#: lobj.sgml:148
+msgid ""
+"creates a new large object. The OID to be assigned can be specified by "
+"<replaceable class=\"parameter\">lobjId</replaceable>; if so, failure occurs "
+"if that OID is already in use for some large object. If <replaceable "
+"class=\"parameter\">lobjId</replaceable> is <symbol>InvalidOid</symbol> "
+"(zero) then <function>lo_create</function> assigns an unused OID. The return "
+"value is the OID that was assigned to the new large object, or "
+"<symbol>InvalidOid</symbol> (zero) on failure."
+msgstr ""
+"crée un nouveau «&nbsp;Large Object&nbsp;». L'OID affecté peut être indiqué "
+"par le paramètre <replaceable class=\"parameter\">lobjId</replaceable>&nbsp;;"
+" dans ce cas, un échec survient si l'OID est déjà utilisé par un autre Large "
+"Object. Si <replaceable class=\"parameter\">lobjId</replaceable> vaut "
+"<symbol>InvalidOid</symbol> (zéro), alors <function>lo_create</function> "
+"affecte un OID inutilisé. La valeur de retour est l'OID assigné au nouveau "
+"«&nbsp;Large Object&nbsp;» ou <symbol>InvalidOid</symbol> (zéro) en cas "
+"d'erreur."
+
+#. chapter/sect1/sect2/para
+#: lobj.sgml:159 lobj.sgml:193 lobj.sgml:316
+msgid "An example:"
+msgstr "An example:"
+
+#. chapter/sect1/sect2/para/indexterm/primary
+#: lobj.sgml:166 lobj.sgml:635
+msgid "lo_creat"
+msgstr "lo_creat"
+
+#. chapter/sect1/sect2/para
+#: lobj.sgml:167
+msgid "The older function"
+msgstr "L'ancienne fonction"
+
+#. chapter/sect1/sect2/para
+#: lobj.sgml:171
+msgid ""
+"also creates a new large object, always assigning an unused OID. The return "
+"value is the OID that was assigned to the new large object, or "
+"<symbol>InvalidOid</symbol> (zero) on failure."
+msgstr ""
+"crée aussi un nouveau «&nbsp;Large Object&nbsp;», toujours affecté à un OID "
+"inutilisé. La valeur de retour est l'OID qui a été affecté au nouveau "
+"«&nbsp;Large Object&nbsp;» ou <symbol>InvalidOid</symbol>(zéro) en cas "
+"d'échec."
+
+#. chapter/sect1/sect2/para
+#: lobj.sgml:177
+msgid ""
+"In <productname>PostgreSQL</productname> releases 8.1 and later, the "
+"<replaceable class=\"parameter\">mode</replaceable> is ignored, so that "
+"<function>lo_creat</function> is exactly equivalent to "
+"<function>lo_create</function> with a zero second argument. However, there is"
+" little reason to use <function>lo_creat</function> unless you need to work "
+"with servers older than 8.1. To work with such an old server, you must use "
+"<function>lo_creat</function> not <function>lo_create</function>, and you "
+"must set <replaceable class=\"parameter\">mode</replaceable> to one of "
+"<symbol>INV_READ</symbol>, <symbol>INV_WRITE</symbol>, or "
+"<symbol>INV_READ</symbol> <literal>|</literal> <symbol>INV_WRITE</symbol>. "
+"(These symbolic constants are defined in the header file "
+"<filename>libpq/libpq-fs.h</filename>.)"
+msgstr ""
+"Dans les versions 8.1 et ultérieures de "
+"<productname>PostgreSQL</productname>, le <replaceable "
+"class=\"parameter\">mode</replaceable> est ignoré, pour que "
+"<function>lo_creat</function> soit exactement équivalent à "
+"<function>lo_create</function> avec un deuxième argument à zéro. Néanmoins, "
+"il y a peu de raisons d'utiliser <function>lo_creat</function> sauf si vous "
+"avez besoin d'utiliser des serveurs antérieurs à la version 8.1. Pour "
+"travailler avec des serveurs si vieux, vous devez utiliser "
+"<function>lo_creat</function>, et non pas <function>lo_create</function>, et "
+"vous devez configurer <replaceable class=\"parameter\">mode</replaceable> à "
+"une valeur parmi <symbol>INV_READ</symbol>, <symbol>INV_WRITE</symbol> et "
+"<symbol>INV_READ</symbol> <literal>|</literal> <symbol>INV_WRITE</symbol>. "
+"(Ces constantes symboliques sont définies dans le fichier d'en-tête "
+"<filename>libpq/libpq-fs.h</filename>.)"
+
+#. chapter/sect1/sect2/title
+#: lobj.sgml:201
+msgid "Importing a Large Object"
+msgstr "Importer un «&nbsp;Large Object&nbsp;»"
+
+#. chapter/sect1/sect2/para/indexterm/primary
+#: lobj.sgml:204 lobj.sgml:638
+msgid "lo_import"
+msgstr "lo_import"
+
+#. chapter/sect1/sect2/para
+#: lobj.sgml:205
+msgid "To import an operating system file as a large object, call"
+msgstr ""
+"Pour importer un fichier du système d'exploitation en tant que «&nbsp;Large "
+"Object&nbsp;», appelez"
+
+#. chapter/sect1/sect2/para
+#: lobj.sgml:209
+msgid ""
+"<replaceable class=\"parameter\">filename</replaceable> specifies the "
+"operating system name of the file to be imported as a large object. The "
+"return value is the OID that was assigned to the new large object, or "
+"<symbol>InvalidOid</symbol> (zero) on failure. Note that the file is read by "
+"the client interface library, not by the server; so it must exist in the "
+"client file system and be readable by the client application."
+msgstr ""
+"<replaceable class=\"parameter\">filename</replaceable> spécifie le nom du "
+"fichier à importer comme «&nbsp;Large Object&nbsp;». Le code de retour est "
+"l'OID assigné au nouveau «&nbsp;Large Object&nbsp;» ou "
+"<symbol>InvalidOid</symbol> (zéro) en cas d'échec. Notez que le fichier est "
+"lu par la bibliothèque d'interface du client, pas par le serveur. Donc il "
+"doit exister dans le système de fichier du client et être lisible par "
+"l'application du client."
+
+#. chapter/sect1/sect2/para/indexterm/primary
+#: lobj.sgml:220
+msgid "lo_import_with_oid"
+msgstr "lo_import_with_oid"
+
+#. chapter/sect1/sect2/para
+#: lobj.sgml:225
+msgid ""
+"also imports a new large object. The OID to be assigned can be specified by "
+"<replaceable class=\"parameter\">lobjId</replaceable>; if so, failure occurs "
+"if that OID is already in use for some large object. If <replaceable "
+"class=\"parameter\">lobjId</replaceable> is <symbol>InvalidOid</symbol> "
+"(zero) then <function>lo_import_with_oid</function> assigns an unused OID "
+"(this is the same behavior as <function>lo_import</function>). The return "
+"value is the OID that was assigned to the new large object, or "
+"<symbol>InvalidOid</symbol> (zero) on failure."
+msgstr ""
+"importe aussi un nouveau «&nbsp;Large Object&nbsp;». L'OID à affecter peut "
+"être indiqué par <replaceable class=\"parameter\">lobjId</replaceable>&nbsp;;"
+" dans ce cas, un échec survient si l'OID est déjà utilisé pour un autre "
+"«&nbsp;Large Object&nbsp;». Si <replaceable "
+"class=\"parameter\">lobjId</replaceable> vaut <symbol>InvalidOid</symbol> "
+"(zéro) alors <function>lo_import_with_oid</function> affecte un OID inutilisé"
+" (et donc obtient ainsi le même comportement que "
+"<function>lo_import</function>). La valeur de retour est l'OID qui a été "
+"affecté au nouveau «&nbsp;Large Object&nbsp;» ou <symbol>InvalidOid</symbol> "
+"(zéro) en cas d'échec."
+
+#. chapter/sect1/sect2/para
+#: lobj.sgml:236
+msgid ""
+"<function>lo_import_with_oid</function> is new as of "
+"<productname>PostgreSQL</productname> 8.4 and uses "
+"<function>lo_create</function> internally which is new in 8.1; if this "
+"function is run against 8.0 or before, it will fail and return "
+"<symbol>InvalidOid</symbol>."
+msgstr ""
+"<function>lo_import_with_oid</function> est apparu avec "
+"<productname>PostgreSQL</productname> 8.4, et utilise en interne "
+"<function>lo_create</function> qui était une nouveauté de la version "
+"8.1&nbsp;; si cette fonction est exécutée sur un serveur en 8.0, voire une "
+"version précédente, elle échouera et renverra <symbol>InvalidOid</symbol>."
+
+#. chapter/sect1/sect2/title
+#: lobj.sgml:243
+msgid "Exporting a Large Object"
+msgstr "Exporter un «&nbsp;Large Object&nbsp;»"
+
+#. chapter/sect1/sect2/para/indexterm/primary
+#: lobj.sgml:246 lobj.sgml:639
+msgid "lo_export"
+msgstr "lo_export"
+
+#. chapter/sect1/sect2/para
+#: lobj.sgml:247
+msgid "To export a large object into an operating system file, call"
+msgstr ""
+"Pour exporter un «&nbsp;Large Object&nbsp;» en tant que fichier du système "
+"d'exploitation, appelez"
+
+#. chapter/sect1/sect2/para
+#: lobj.sgml:252
+msgid ""
+"The <parameter>lobjId</parameter> argument specifies the OID of the large "
+"object to export and the <parameter>filename</parameter> argument specifies "
+"the operating system name of the file. Note that the file is written by the "
+"client interface library, not by the server. Returns 1 on success, -1 on "
+"failure."
+msgstr ""
+"L'argument <parameter>lobjId</parameter> spécifie l'OID du «&nbsp;Large "
+"Object&nbsp;» à exporter et l'argument <parameter>filename</parameter> "
+"spécifie le nom du fichier. Notez que le fichier est écrit par la "
+"bibliothèque d'interface du client, pas par le serveur. Renvoie 1 en cas de "
+"succès, -1 en cas d'échec."
+
+#. chapter/sect1/sect2/title
+#: lobj.sgml:261
+msgid "Opening an Existing Large Object"
+msgstr "Ouvrir un «&nbsp;Large Object&nbsp;» existant"
+
+#. chapter/sect1/sect2/para/indexterm/primary
+#: lobj.sgml:264
+msgid "lo_open"
+msgstr "lo_open"
+
+#. chapter/sect1/sect2/para
+#: lobj.sgml:265
+msgid "To open an existing large object for reading or writing, call"
+msgstr ""
+"Pour ouvrir un «&nbsp;Large Object&nbsp;» existant pour lire ou écrire, "
+"appelez"
+
+#. chapter/sect1/sect2/para
+#: lobj.sgml:269
+msgid ""
+"The <parameter>lobjId</parameter> argument specifies the OID of the large "
+"object to open. The <parameter>mode</parameter> bits control whether the "
+"object is opened for reading (<symbol>INV_READ</symbol>), writing "
+"(<symbol>INV_WRITE</symbol>), or both. (These symbolic constants are defined "
+"in the header file <filename>libpq/libpq-fs.h</filename>.) "
+"<function>lo_open</function> returns a (non-negative) large object descriptor"
+" for later use in <function>lo_read</function>, "
+"<function>lo_write</function>, <function>lo_lseek</function>, "
+"<function>lo_lseek64</function>, <function>lo_tell</function>, "
+"<function>lo_tell64</function>, <function>lo_truncate</function>, "
+"<function>lo_truncate64</function>, and <function>lo_close</function>. The "
+"descriptor is only valid for the duration of the current transaction. On "
+"failure, -1 is returned."
+msgstr ""
+"L'argument <parameter>lobjId</parameter> spécifie l'OID du «&nbsp;Large "
+"Object&nbsp;» à ouvrir. Les bits <parameter>mode</parameter> contrôlent si le"
+" «&nbsp;Large Object&nbsp;» est ouvert en lecture "
+"(<symbol>INV_READ</symbol>), en écriture(<symbol>INV_WRITE</symbol>) ou les "
+"deux (ces constantes symboliques sont définies dans le fichier d'en-tête "
+"<filename>libpq/libpq-fs.h</filename>). <function>lo_open</function> renvoie "
+"un descripteur (positif) de «&nbsp;Large Object&nbsp;» pour une utilisation "
+"future avec <function>lo_read</function>, <function>lo_write</function>, "
+"<function>lo_lseek</function>, <function>lo_lseek64</function>, "
+"<function>lo_tell</function>, <function>lo_tell64</function>, "
+"<function>lo_truncate</function>, <function>lo_truncate64</function> et "
+"<function>lo_close</function>. Le descripteur est uniquement valide pour la "
+"durée de la transaction en cours. En cas d'échec, -1 est renvoyé."
+
+#. chapter/sect1/sect2/para
+#: lobj.sgml:287
+msgid ""
+"The server currently does not distinguish between modes "
+"<symbol>INV_WRITE</symbol> and <symbol>INV_READ</symbol> <literal>|</literal>"
+" <symbol>INV_WRITE</symbol>: you are allowed to read from the descriptor in "
+"either case. However there is a significant difference between these modes "
+"and <symbol>INV_READ</symbol> alone: with <symbol>INV_READ</symbol> you "
+"cannot write on the descriptor, and the data read from it will reflect the "
+"contents of the large object at the time of the transaction snapshot that was"
+" active when <function>lo_open</function> was executed, regardless of later "
+"writes by this or other transactions. Reading from a descriptor opened with "
+"<symbol>INV_WRITE</symbol> returns data that reflects all writes of other "
+"committed transactions as well as writes of the current transaction. This is "
+"similar to the behavior of <literal>REPEATABLE READ</literal> versus "
+"<literal>READ COMMITTED</literal> transaction modes for ordinary SQL "
+"<command>SELECT</command> commands."
+msgstr ""
+"Actuellement, le serveur ne fait pas de distinction entre les modes "
+"<symbol>INV_WRITE</symbol> et <symbol>INV_READ</symbol> <literal>|</literal> "
+"<symbol>INV_WRITE</symbol>&nbsp;: vous êtes autorisé à lire à partir du "
+"descripteur dans les deux cas. Néanmoins, il existe une différence "
+"significative entre ces modes et <symbol>INV_READ</symbol> seul&nbsp;: avec "
+"<symbol>INV_READ</symbol>, vous ne pouvez pas écrire sur le descripteur et la"
+" donnée lue à partir de ce dernier, reflètera le contenu du «&nbsp;Large "
+"Object&nbsp;» au moment où <function>lo_open</function> a été exécuté dans la"
+" transaction active, quelles que soient les possibles écritures par cette "
+"transaction ou par d'autres. Lire à partir d'un descripteur ouvert avec "
+"<symbol>INV_WRITE</symbol> renvoie des données reflétant toutes les écritures"
+" des autres transactions validées ainsi que les écritures de la transaction "
+"en cours. Ceci est similaire à la différence de comportement entre les modes "
+"de transaction <literal>REPEATABLE READ</literal> et <literal>READ "
+"COMMITTED</literal> pour les requêtes SQL <command>SELECT</command>."
+
+#. chapter/sect1/sect2/para
+#: lobj.sgml:304
+msgid ""
+"<function>lo_open</function> will fail if <literal>SELECT</literal> privilege"
+" is not available for the large object, or if <symbol>INV_WRITE</symbol> is "
+"specified and <literal>UPDATE</literal> privilege is not available. (Prior to"
+" <productname>PostgreSQL</productname> 11, these privilege checks were "
+"instead performed at the first actual read or write call using the "
+"descriptor.) These privilege checks can be disabled with the <xref "
+"linkend=\"guc-lo-compat-privileges\"/> run-time parameter."
+msgstr ""
+"<function>lo_open</function> échouera si le droit <literal>SELECT</literal> "
+"n'est pas disponible pour le «&nbsp;Large Object&nbsp;» ou si "
+"<symbol>INV_WRITE</symbol> est indiqué et que le droit "
+"<literal>UPDATE</literal> n'est pas disponible. (Avant "
+"<productname>PostgreSQL</productname> 11, ces vérifications de droit étaient "
+"réalisée pour la première vraie lecture ou écriture utilisant ce "
+"descripteur.) Ces vérifications de droit peuvent être désactivées avec le "
+"paramètre <xref linkend=\"guc-lo-compat-privileges\"/>."
+
+#. chapter/sect1/sect2/title
+#: lobj.sgml:324
+msgid "Writing Data to a Large Object"
+msgstr "Écrire des données dans un «&nbsp;Large Object&nbsp;»"
+
+#. chapter/sect1/sect2/para/indexterm/primary
+#: lobj.sgml:327
+msgid "lo_write"
+msgstr "lo_write"
+
+#. chapter/sect1/sect2/para
+#: lobj.sgml:332
+msgid ""
+"writes <parameter>len</parameter> bytes from <parameter>buf</parameter> "
+"(which must be of size <parameter>len</parameter>) to large object descriptor"
+" <parameter>fd</parameter>. The <parameter>fd</parameter> argument must have "
+"been returned by a previous <function>lo_open</function>. The number of bytes"
+" actually written is returned (in the current implementation, this will "
+"always equal <parameter>len</parameter> unless there is an error). In the "
+"event of an error, the return value is -1."
+msgstr ""
+"écrit <parameter>len</parameter> octets à partir de "
+"<parameter>buf</parameter> (qui doit avoir <parameter>len</parameter> comme "
+"taille) dans le descripteur <parameter>fd</parameter> du «&nbsp;Large "
+"Object&nbsp;». L'argument <parameter>fd</parameter> doit provenir d'un appel "
+"précédent à la fonction <function>lo_open</function>. Le nombre d'octets "
+"réellement écrits est renvoyé (dans l'implémentation actuelle, c'est toujours"
+" égal à <parameter>len</parameter> sauf en cas d'erreur). Dans le cas d'une "
+"erreur, la valeur de retour est -1."
+
+#. chapter/sect1/sect2/para
+#: lobj.sgml:342 lobj.sgml:369
+msgid ""
+"Although the <parameter>len</parameter> parameter is declared as "
+"<type>size_t</type>, this function will reject length values larger than "
+"<literal>INT_MAX</literal>. In practice, it's best to transfer data in chunks"
+" of at most a few megabytes anyway."
+msgstr ""
+"Bien que le paramètre <parameter>len</parameter> est déclaré "
+"<type>size_t</type>, cette fonction rejettera les valeurs plus grandes que "
+"<literal>INT_MAX</literal>. En pratique, il est préférable de transférer les "
+"données en plusieurs parties d'au plus quelques méga-octets."
+
+#. chapter/sect1/sect2/title
+#: lobj.sgml:350
+msgid "Reading Data from a Large Object"
+msgstr "Lire des données à partir d'un «&nbsp;Large Object&nbsp;»"
+
+#. chapter/sect1/sect2/para/indexterm/primary
+#: lobj.sgml:353
+msgid "lo_read"
+msgstr "lo_read"
+
+#. chapter/sect1/sect2/para
+#: lobj.sgml:358
+msgid ""
+"reads up to <parameter>len</parameter> bytes from large object descriptor "
+"<parameter>fd</parameter> into <parameter>buf</parameter> (which must be of "
+"size <parameter>len</parameter>). The <parameter>fd</parameter> argument must"
+" have been returned by a previous <function>lo_open</function>. The number of"
+" bytes actually read is returned; this will be less than "
+"<parameter>len</parameter> if the end of the large object is reached first. "
+"In the event of an error, the return value is -1."
+msgstr ""
+"lit jusqu'à <parameter>len</parameter> octets à partir du descripteur de "
+"fichier <parameter>fd</parameter> dans <parameter>buf</parameter> (qui doit "
+"avoir pour taille <parameter>len</parameter>). L'argument "
+"<parameter>fd</parameter> doit avoir été fourni par un appel précédent à la "
+"fonction <function>lo_open</function>. Le nombre d'octets réellement lus est "
+"renvoyé. Cela sera plus petit que <parameter>len</parameter> si la fin du "
+"«&nbsp;Large Object&nbsp;» est atteint avant. Dans le cas d'une erreur, la "
+"valeur de retour est -1."
+
+#. chapter/sect1/sect2/title
+#: lobj.sgml:377
+msgid "Seeking in a Large Object"
+msgstr "Recherche dans un «&nbsp;Large Object&nbsp;»"
+
+#. chapter/sect1/sect2/para/indexterm/primary
+#: lobj.sgml:380
+msgid "lo_lseek"
+msgstr "lo_lseek"
+
+#. chapter/sect1/sect2/para
+#: lobj.sgml:381
+msgid ""
+"To change the current read or write location associated with a large object "
+"descriptor, call"
+msgstr ""
+"Pour modifier l'emplacement courant de lecture ou écriture associé au "
+"descripteur d'un «&nbsp;Large Object&nbsp;», on utilise"
+
+#. chapter/sect1/sect2/para
+#: lobj.sgml:386
+msgid ""
+"This function moves the current location pointer for the large object "
+"descriptor identified by <parameter>fd</parameter> to the new location "
+"specified by <parameter>offset</parameter>. The valid values for "
+"<parameter>whence</parameter> are <symbol>SEEK_SET</symbol> (seek from object"
+" start), <symbol>SEEK_CUR</symbol> (seek from current position), and "
+"<symbol>SEEK_END</symbol> (seek from object end). The return value is the new"
+" location pointer, or -1 on error."
+msgstr ""
+"Cette fonction déplace le pointeur d'emplacement courant pour le descripteur "
+"du «&nbsp;Large Object&nbsp;» identifié par <parameter>fd</parameter> au "
+"nouvel emplacement spécifié avec le décalage (<parameter>offset</parameter>)."
+" Les valeurs valides pour <parameter>whence</parameter> sont "
+"<symbol>SEEK_SET</symbol> (rechercher depuis le début de l'objet), "
+"<symbol>SEEK_CUR</symbol> (rechercher depuis la position courante) et "
+"<symbol>SEEK_END</symbol> (rechercher depuis la fin de l'objet). Le code de "
+"retour est le nouvel emplacement du pointeur ou -1 en cas d'erreur."
+
+#. chapter/sect1/sect2/para/indexterm/primary
+#: lobj.sgml:397
+msgid "lo_lseek64"
+msgstr "lo_lseek64"
+
+#. chapter/sect1/sect2/para
+#: lobj.sgml:398 lobj.sgml:434 lobj.sgml:485
+msgid ""
+"When dealing with large objects that might exceed 2GB in size, instead use"
+msgstr ""
+"Lors de la gestion de «&nbsp;Large Objects&nbsp;» qui pourraient dépasser 2 "
+"Go, utilisez à la place"
+
+#. chapter/sect1/sect2/para
+#: lobj.sgml:403
+msgid ""
+"This function has the same behavior as <function>lo_lseek</function>, but it "
+"can accept an <parameter>offset</parameter> larger than 2GB and/or deliver a "
+"result larger than 2GB. Note that <function>lo_lseek</function> will fail if "
+"the new location pointer would be greater than 2GB."
+msgstr ""
+"Cette fonction a le même comportement que <function>lo_lseek</function> mais "
+"elle peut accepter un <parameter>offset</parameter> supérieure à 2 Go et/ou "
+"rendre un résultat supérieur à 2 Go. Notez que <function>lo_lseek</function> "
+"échouera si le nouveau pointeur d'emplacement est supérieur à 2 Go."
+
+#. chapter/sect1/sect2/para
+#: lobj.sgml:412
+msgid ""
+"<function>lo_lseek64</function> is new as of "
+"<productname>PostgreSQL</productname> 9.3. If this function is run against an"
+" older server version, it will fail and return -1."
+msgstr ""
+"<function>lo_lseek64</function> apparaît avec "
+"<productname>PostgreSQL</productname> 9.3. Si cette fonction est exécutée sur"
+" un serveur de version antérieure, elle échouera et renverra -1."
+
+#. chapter/sect1/sect2/title
+#: lobj.sgml:420
+msgid "Obtaining the Seek Position of a Large Object"
+msgstr "Obtenir la position de recherche d'un «&nbsp;Large Object&nbsp;»"
+
+#. chapter/sect1/sect2/para/indexterm/primary
+#: lobj.sgml:423
+msgid "lo_tell"
+msgstr "lo_tell"
+
+#. chapter/sect1/sect2/para
+#: lobj.sgml:424
+msgid ""
+"To obtain the current read or write location of a large object descriptor, "
+"call"
+msgstr ""
+"Pour obtenir la position actuelle de lecture ou écriture d'un descripteur de "
+"«&nbsp;Large Object&nbsp;», appelez"
+
+#. chapter/sect1/sect2/para
+#: lobj.sgml:429
+msgid "If there is an error, the return value is -1."
+msgstr "S'il n'y a pas d'erreur, la valeur renvoyée est -1."
+
+#. chapter/sect1/sect2/para/indexterm/primary
+#: lobj.sgml:433
+msgid "lo_tell64"
+msgstr "lo_tell64"
+
+#. chapter/sect1/sect2/para
+#: lobj.sgml:439
+msgid ""
+"This function has the same behavior as <function>lo_tell</function>, but it "
+"can deliver a result larger than 2GB. Note that <function>lo_tell</function> "
+"will fail if the current read/write location is greater than 2GB."
+msgstr ""
+"Cette fonction a le même comportement que <function>lo_tell</function> mais "
+"elle peut gérer des objets de plus de 2 Go. Notez que "
+"<function>lo_tell</function> échouera si l'emplacement de lecture/écrire va "
+"au-delà des 2 Go."
+
+#. chapter/sect1/sect2/para
+#: lobj.sgml:447
+msgid ""
+"<function>lo_tell64</function> is new as of "
+"<productname>PostgreSQL</productname> 9.3. If this function is run against an"
+" older server version, it will fail and return -1."
+msgstr ""
+"<function>lo_tell64</function> est disponible depuis la version 9.3 de "
+"<productname>PostgreSQL</productname>. Si cette fonction est utilisée sur une"
+" ancienne version, elle échouera et renverra -1."
+
+#. chapter/sect1/sect2/title
+#: lobj.sgml:454
+msgid "Truncating a Large Object"
+msgstr "Tronquer un «&nbsp;Large Object&nbsp;»"
+
+#. chapter/sect1/sect2/para/indexterm/primary
+#: lobj.sgml:457
+msgid "lo_truncate"
+msgstr "lo_truncate"
+
+#. chapter/sect1/sect2/para
+#: lobj.sgml:458
+msgid "To truncate a large object to a given length, call"
+msgstr ""
+"Pour tronquer un «&nbsp;Large Object&nbsp;» avec une longueur donnée, on "
+"utilise"
+
+#. chapter/sect1/sect2/para
+#: lobj.sgml:462
+msgid ""
+"This function truncates the large object descriptor <parameter>fd</parameter>"
+" to length <parameter>len</parameter>. The <parameter>fd</parameter> argument"
+" must have been returned by a previous <function>lo_open</function>. If "
+"<parameter>len</parameter> is greater than the large object's current length,"
+" the large object is extended to the specified length with null bytes "
+"('\\0'). On success, <function>lo_truncate</function> returns zero. On error,"
+" the return value is -1."
+msgstr ""
+"Cette fonction tronque le «&nbsp;Large Object&nbsp;» décrit par "
+"<parameter>fd</parameter> avec la longueur <parameter>len</parameter>. "
+"L'argument <parameter>fd</parameter> doit avoir été renvoyé par un appel "
+"précédent à <function>lo_open</function>. Si la valeur du paramètre "
+"<parameter>len</parameter> est plus grande que la longueur actuelle du "
+"«&nbsp;Large Object&nbsp;», ce dernier est étendu à la longueur spécifiée "
+"avec des octets nuls ('\\0'). En cas de succès, "
+"<function>lo_truncate</function> renvoie 0. En cas d'erreur, il renvoie -1."
+
+#. chapter/sect1/sect2/para
+#: lobj.sgml:473
+msgid ""
+"The read/write location associated with the descriptor "
+"<parameter>fd</parameter> is not changed."
+msgstr ""
+"L'emplacement de lecture/écriture associé avec le descripteur "
+"<parameter>fd</parameter> n'est pas modifié."
+
+#. chapter/sect1/sect2/para
+#: lobj.sgml:478
+msgid ""
+"Although the <parameter>len</parameter> parameter is declared as "
+"<type>size_t</type>, <function>lo_truncate</function> will reject length "
+"values larger than <literal>INT_MAX</literal>."
+msgstr ""
+"Bien que le paramètre <parameter>len</parameter> est déclaré "
+"<type>size_t</type>, <function>lo_truncate</function> rejettera toute "
+"longueur supérieure à <literal>INT_MAX</literal>."
+
+#. chapter/sect1/sect2/para/indexterm/primary
+#: lobj.sgml:484
+msgid "lo_truncate64"
+msgstr "lo_truncate64"
+
+#. chapter/sect1/sect2/para
+#: lobj.sgml:490
+msgid ""
+"This function has the same behavior as <function>lo_truncate</function>, but "
+"it can accept a <parameter>len</parameter> value exceeding 2GB."
+msgstr ""
+"Cette fonction a le même comportement que <function>lo_truncate</function> "
+"mais elle peut accepter une valeur supérieure à 2 Go pour le paramètre "
+"<parameter>len</parameter>."
+
+#. chapter/sect1/sect2/para
+#: lobj.sgml:496
+msgid ""
+"<function>lo_truncate</function> is new as of "
+"<productname>PostgreSQL</productname> 8.3; if this function is run against an"
+" older server version, it will fail and return -1."
+msgstr ""
+"<function>lo_truncate</function> est une nouveauté de "
+"<productname>PostgreSQL</productname> 8.3&nbsp;; si cette fonction est "
+"également exécuté sur un version plus ancienne du serveur, elle échouera et "
+"retournera -1."
+
+#. chapter/sect1/sect2/para
+#: lobj.sgml:502
+msgid ""
+"<function>lo_truncate64</function> is new as of "
+"<productname>PostgreSQL</productname> 9.3; if this function is run against an"
+" older server version, it will fail and return -1."
+msgstr ""
+"<function>lo_truncate64</function> est disponible depuis la version 9.3 de "
+"<productname>PostgreSQL</productname>. Si cette fonction est utilisée sur une"
+" ancienne version, elle échouera et renverra -1."
+
+#. chapter/sect1/sect2/title
+#: lobj.sgml:509
+msgid "Closing a Large Object Descriptor"
+msgstr "Fermer un descripteur de «&nbsp;Large Object&nbsp;»"
+
+#. chapter/sect1/sect2/para/indexterm/primary
+#: lobj.sgml:512
+msgid "lo_close"
+msgstr "lo_close"
+
+#. chapter/sect1/sect2/para
+#: lobj.sgml:513
+msgid "A large object descriptor can be closed by calling"
+msgstr ""
+"Un descripteur de «&nbsp;Large Object&nbsp;» peut être fermé en appelant"
+
+#. chapter/sect1/sect2/para
+#: lobj.sgml:517
+msgid ""
+"where <parameter>fd</parameter> is a large object descriptor returned by "
+"<function>lo_open</function>. On success, <function>lo_close</function> "
+"returns zero. On error, the return value is -1."
+msgstr ""
+"où <parameter>fd</parameter> est un descripteur de «&nbsp;Large Object&nbsp;»"
+" renvoyé par <function>lo_open</function>. En cas de succès, "
+"<function>lo_close</function> renvoie zéro. -1 en cas d'échec."
+
+#. chapter/sect1/sect2/para
+#: lobj.sgml:524
+msgid ""
+"Any large object descriptors that remain open at the end of a transaction "
+"will be closed automatically."
+msgstr ""
+"Tous les descripteurs de «&nbsp;Large Objects&nbsp;» restant ouverts à la fin"
+" d'une transaction seront automatiquement fermés."
+
+#. chapter/sect1/sect2/title
+#: lobj.sgml:530
+msgid "Removing a Large Object"
+msgstr "Supprimer un objet large"
+
+#. chapter/sect1/sect2/para/indexterm/primary
+#: lobj.sgml:533 lobj.sgml:637
+msgid "lo_unlink"
+msgstr "lo_unlink"
+
+#. chapter/sect1/sect2/para
+#: lobj.sgml:534
+msgid "To remove a large object from the database, call"
+msgstr ""
+"Pour supprimer un «&nbsp;Large Object&nbsp;» de la base de données, on "
+"utilise"
+
+#. chapter/sect1/sect2/para
+#: lobj.sgml:538
+msgid ""
+"The <parameter>lobjId</parameter> argument specifies the OID of the large "
+"object to remove. Returns 1 if successful, -1 on failure."
+msgstr ""
+"L'argument <parameter>lobjId</parameter> spécifie l'OID du «&nbsp;Large "
+"Object&nbsp;» à supprimer. En cas d'erreur, le code de retour est -1."
+
+#. chapter/sect1/title
+#: lobj.sgml:546
+msgid "Server-Side Functions"
+msgstr "Fonctions du côté serveur"
+
+#. chapter/sect1/para
+#: lobj.sgml:549
+msgid ""
+"Server-side functions tailored for manipulating large objects from SQL are "
+"listed in <xref linkend=\"lo-funcs-table\"/>."
+msgstr ""
+"Les fonctions côté serveur conçues pour la manipulation des «&nbsp;Large "
+"Objects&nbsp;» en SQL sont listées dans <xref linkend=\"lo-funcs-table\"/>."
+
+#. chapter/sect1/table/title
+#: lobj.sgml:554
+msgid "SQL-Oriented Large Object Functions"
+msgstr "Fonctions SQL orientées «&nbsp;Large Object&nbsp;»"
+
+#. chapter/sect1/table/tgroup/thead/row/entry/para
+#: lobj.sgml:559
+msgid "Function"
+msgstr "Fonction"
+
+#. chapter/sect1/table/tgroup/thead/row/entry/para
+#: lobj.sgml:562
+msgid "Description"
+msgstr "Description"
+
+#. chapter/sect1/table/tgroup/thead/row/entry/para
+#: lobj.sgml:565
+msgid "Example(s)"
+msgstr "Exemple(s)"
+
+#. chapter/sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: lobj.sgml:574
+msgid "lo_from_bytea"
+msgstr "lo_from_bytea"
+
+#. chapter/sect1/table/tgroup/tbody/row/entry/para
+#: lobj.sgml:576
+msgid ""
+"<function>lo_from_bytea</function> ( <parameter>loid</parameter> "
+"<type>oid</type>, <parameter>data</parameter> <type>bytea</type> ) "
+"<returnvalue>oid</returnvalue>"
+msgstr ""
+"<function>lo_from_bytea</function> ( <parameter>loid</parameter> "
+"<type>oid</type>, <parameter>data</parameter> <type>bytea</type> ) "
+"<returnvalue>oid</returnvalue>"
+
+#. chapter/sect1/table/tgroup/tbody/row/entry/para
+#: lobj.sgml:580
+msgid ""
+"Creates a large object and stores <parameter>data</parameter> in it. If "
+"<parameter>loid</parameter> is zero then the system will choose a free OID, "
+"otherwise that OID is used (with an error if some large object already has "
+"that OID). On success, the large object's OID is returned."
+msgstr ""
+"Crée un «&nbsp;Large Object&nbsp;» et stocke des <parameter>data</parameter> "
+"dedans. Si le paramètre <parameter>loid</parameter> est zéro, alors le "
+"système va choisir un OID libre, sinon cet OID est utilisé (avec une erreur "
+"s'il existe déjà un «&nbsp;Large Object&nbsp;» sur cet OID). En cas de "
+"succès, l'OID du «&nbsp;Large Object&nbsp;» est renvoyé."
+
+#. chapter/sect1/table/tgroup/tbody/row/entry/para
+#: lobj.sgml:587
+msgid ""
+"<literal>lo_from_bytea(0, '\\xffffff00')</literal> "
+"<returnvalue>24528</returnvalue>"
+msgstr ""
+"<literal>lo_from_bytea(0, '\\xffffff00')</literal> "
+"<returnvalue>24528</returnvalue>"
+
+#. chapter/sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: lobj.sgml:595
+msgid "lo_put"
+msgstr "lo_put"
+
+#. chapter/sect1/table/tgroup/tbody/row/entry/para
+#: lobj.sgml:597
+msgid ""
+"<function>lo_put</function> ( <parameter>loid</parameter> <type>oid</type>, "
+"<parameter>offset</parameter> <type>bigint</type>, "
+"<parameter>data</parameter> <type>bytea</type> ) "
+"<returnvalue>void</returnvalue>"
+msgstr ""
+"<function>lo_put</function> ( <parameter>loid</parameter> <type>oid</type>, "
+"<parameter>offset</parameter> <type>bigint</type>, "
+"<parameter>data</parameter> <type>bytea</type> ) "
+"<returnvalue>void</returnvalue>"
+
+#. chapter/sect1/table/tgroup/tbody/row/entry/para
+#: lobj.sgml:601
+msgid ""
+"Writes <parameter>data</parameter> starting at the given offset within the "
+"large object; the large object is enlarged if necessary."
+msgstr ""
+"Écrit <parameter>data</parameter> en commençant au décalage donné à "
+"l'intérieur du «&nbsp;Large Object&nbsp;», ce dernier étant agrandi si "
+"nécessaire."
+
+#. chapter/sect1/table/tgroup/tbody/row/entry/para
+#: lobj.sgml:605
+msgid "<literal>lo_put(24528, 1, '\\xaa')</literal> <returnvalue></returnvalue>"
+msgstr "<literal>lo_put(24528, 1, '\\xaa')</literal> <returnvalue></returnvalue>"
+
+#. chapter/sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: lobj.sgml:613
+msgid "lo_get"
+msgstr "lo_get"
+
+#. chapter/sect1/table/tgroup/tbody/row/entry/para
+#: lobj.sgml:615
+msgid ""
+"<function>lo_get</function> ( <parameter>loid</parameter> <type>oid</type> "
+"<optional>, <parameter>offset</parameter> <type>bigint</type>, "
+"<parameter>length</parameter> <type>integer</type> </optional> ) "
+"<returnvalue>bytea</returnvalue>"
+msgstr ""
+"<function>lo_get</function> ( <parameter>loid</parameter> <type>oid</type> "
+"<optional>, <parameter>offset</parameter> <type>bigint</type>, "
+"<parameter>length</parameter> <type>integer</type> </optional> ) "
+"<returnvalue>bytea</returnvalue>"
+
+#. chapter/sect1/table/tgroup/tbody/row/entry/para
+#: lobj.sgml:619
+msgid "Extracts the large object's contents, or a substring thereof."
+msgstr ""
+"Extrait le contenu du «&nbsp;Large Object&nbsp;», ou une sous-chaîne de "
+"celui-ci."
+
+#. chapter/sect1/table/tgroup/tbody/row/entry/para
+#: lobj.sgml:622
+msgid ""
+"<literal>lo_get(24528, 0, 3)</literal> <returnvalue>\\xffaaff</returnvalue>"
+msgstr ""
+"<literal>lo_get(24528, 0, 3)</literal> <returnvalue>\\xffaaff</returnvalue>"
+
+#. chapter/sect1/para
+#: lobj.sgml:631
+msgid ""
+"There are additional server-side functions corresponding to each of the "
+"client-side functions described earlier; indeed, for the most part the "
+"client-side functions are simply interfaces to the equivalent server-side "
+"functions. The ones just as convenient to call via SQL commands are "
+"<function>lo_creat</function>"
+msgstr ""
+"Il existe d'autres fonctions côté serveur correspondant à chacune des "
+"fonctions côté client décrites précédemment. En fait, la plupart des "
+"fonctions côté client sont simplement des interfaces vers l'équivalent côté "
+"serveur. Celles qu'il est possible d'appeler via des commandes SQL sont "
+"<function>lo_creat</function>"
+
+#. chapter/sect1/para
+#: lobj.sgml:635
+msgid ", <function>lo_create</function>, <function>lo_unlink</function>"
+msgstr ", <function>lo_create</function>, <function>lo_create</function>"
+
+#. chapter/sect1/para
+#: lobj.sgml:637
+msgid ", <function>lo_import</function>"
+msgstr ", <function>lo_unlink</function>"
+
+#. chapter/sect1/para
+#: lobj.sgml:638
+msgid ", and <function>lo_export</function>"
+msgstr ", <function>lo_import</function>"
+
+#. chapter/sect1/para
+#: lobj.sgml:639
+msgid ". Here are examples of their use:"
+msgstr "et <function>lo_export</function>"
+
+#. chapter/sect1/para
+#: lobj.sgml:666
+msgid ""
+"The server-side <function>lo_import</function> and "
+"<function>lo_export</function> functions behave considerably differently from"
+" their client-side analogs. These two functions read and write files in the "
+"server's file system, using the permissions of the database's owning user. "
+"Therefore, by default their use is restricted to superusers. In contrast, the"
+" client-side import and export functions read and write files in the client's"
+" file system, using the permissions of the client program. The client-side "
+"functions do not require any database privileges, except the privilege to "
+"read or write the large object in question."
+msgstr ""
+"Les fonctions <function>lo_import</function> et "
+"<function>lo_export</function> côté serveur se comportent considérablement "
+"différemment de leurs analogues côté client. Ces deux fonctions lisent et "
+"écrivent des fichiers dans le système de fichiers du serveur en utilisant les"
+" droits du propriétaire du serveur de base de données. Du coup, par défaut, "
+"leur utilisation est restreinte aux superutilisateurs PostgreSQL. Au "
+"contraire des fonctions côté serveur, les fonctions d'import et d'export côté"
+" client lisent et écrivent des fichiers dans le système de fichiers du client"
+" en utilisant les droits du programme client. Les fonctions côté client ne "
+"nécessitent pas de droits particuliers sur la base, sauf celui de lire et "
+"écrire le «&nbsp;Large Object&nbsp;» en question."
+
+#. chapter/sect1/caution/para
+#: lobj.sgml:680
+msgid ""
+"It is possible to <xref linkend=\"sql-grant\"/> use of the server-side "
+"<function>lo_import</function> and <function>lo_export</function> functions "
+"to non-superusers, but careful consideration of the security implications is "
+"required. A malicious user of such privileges could easily parlay them into "
+"becoming superuser (for example by rewriting server configuration files), or "
+"could attack the rest of the server's file system without bothering to obtain"
+" database superuser privileges as such. <emphasis>Access to roles having such"
+" privilege must therefore be guarded just as carefully as access to superuser"
+" roles.</emphasis> Nonetheless, if use of server-side "
+"<function>lo_import</function> or <function>lo_export</function> is needed "
+"for some routine task, it's safer to use a role with such privileges than one"
+" with full superuser privileges, as that helps to reduce the risk of damage "
+"from accidental errors."
+msgstr ""
+"Il est possible de donner le droit d'utiliser les fonctions serveurs "
+"<function>lo_import</function> et <function>lo_export</function> à des "
+"utilisateurs standards avec l'instruction <xref linkend=\"sql-grant\"/> mais "
+"les implications sur la sécurité doivent être appréhendées avec attention. Un"
+" utilisateur mal intentionné avec de tels droits pourrait facilement les "
+"utiliser pour devenir superutilisateur (par exemple en réécrivant les "
+"fichiers de configuration du serveur) ou pourrait attaquer le reste du "
+"système de fichiers du serveur, sans avoir à se soucier d'obtenir les droits "
+"de superutilisateur de la base de données. <emphasis>L'accès aux rôles ayant "
+"de tels droits doit de ce fait être gardé très précautionneusement, tout "
+"comme l'accès aux rôles superutilisateur.</emphasis> Néanmoins, si "
+"l'utilisation des fonctions serveurs <function>lo_import</function> et "
+"<function>lo_export</function> sont nécessaires pour certaines tâches de "
+"routine, il est plus sûr d'utiliser un rôle avec ces droits qu'un rôle avec "
+"les droits complets du superutilisateur car cela aide à réduire le risque de "
+"dommages au niveau des erreurs accidentelles."
+
+#. chapter/sect1/para
+#: lobj.sgml:699
+msgid ""
+"The functionality of <function>lo_read</function> and "
+"<function>lo_write</function> is also available via server-side calls, but "
+"the names of the server-side functions differ from the client side interfaces"
+" in that they do not contain underscores. You must call these functions as "
+"<function>loread</function> and <function>lowrite</function>."
+msgstr ""
+"Les fonctionnalités de <function>lo_read</function> et "
+"<function>lo_write</function> sont aussi disponibles via des appels côté "
+"serveur mais les noms des fonctions diffèrent des interfaces côté client du "
+"fait qu'elles ne possèdent pas de tiret bas. Vous devez appeler ces fonctions"
+" avec <function>loread</function> et <function>lowrite</function>."
+
+#. chapter/sect1/title
+#: lobj.sgml:709
+msgid "Example Program"
+msgstr "Programme d'exemple"
+
+#. chapter/sect1/para
+#: lobj.sgml:712
+msgid ""
+"<xref linkend=\"lo-example\"/> is a sample program which shows how the large "
+"object interface in <application>libpq</application> can be used. Parts of "
+"the program are commented out but are left in the source for the reader's "
+"benefit. This program can also be found in "
+"<filename>src/test/examples/testlo.c</filename> in the source distribution."
+msgstr ""
+"L'<xref linkend=\"lo-example\"/> est un programme d'exemple qui montre une "
+"utilisation de l'interface des «&nbsp;Large Objects&nbsp;» avec la "
+"bibliothèque <application>libpq</application>. Des parties de ce programme "
+"disposent de commentaires au bénéfice des utilisateurs. Ce programme est "
+"aussi disponible dans la distribution des sources "
+"(<filename>src/test/examples/testlo.c</filename>)."
+
+#. chapter/sect1/example/title
+#: lobj.sgml:721
+msgid "Large Objects with <application>libpq</application> Example Program"
+msgstr ""
+"Exemple de programme sur les «&nbsp;Large Objects&nbsp;» avec "
+"<application>libpq</application>"

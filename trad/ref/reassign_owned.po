@@ -1,0 +1,173 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 1 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/reassign_owned.sgml:48
+msgid ""
+"The name of a role. The ownership of all the objects within the current "
+"database, and of all shared objects (databases, tablespaces), owned by this "
+"role will be reassigned to <replaceable "
+"class=\"parameter\">new_role</replaceable>. Subscriptions, although stored in"
+" a shared catalog, belong to a specific database and are reassigned only when"
+" <command>REASSIGN OWNED</command> is executed in that database."
+msgstr ""
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 19 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/reassign_owned.sgml:8 ref/reassign_owned.sgml:12
+msgid "REASSIGN OWNED"
+msgstr "REASSIGN OWNED"
+
+#. refentry/refmeta
+#: ref/reassign_owned.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/reassign_owned.sgml:18
+msgid "<refname>REASSIGN OWNED</refname>"
+msgstr "<refname>REASSIGN OWNED</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/reassign_owned.sgml:19
+msgid "change the ownership of database objects owned by a database role"
+msgstr ""
+"Modifier le propriétaire de tous les objets de la base appartenant à un rôle "
+"spécifique"
+
+#. refentry/refsect1/title
+#: ref/reassign_owned.sgml:30
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/reassign_owned.sgml:33
+msgid ""
+"<command>REASSIGN OWNED</command> instructs the system to change the "
+"ownership of database objects owned by any of the <replaceable "
+"class=\"parameter\">old_roles</replaceable> to <replaceable "
+"class=\"parameter\">new_role</replaceable>."
+msgstr ""
+"<command>REASSIGN OWNED</command> demande au système de changer le "
+"propriétaire certains objets de la base. Les objets appartenant à l'un des "
+"<replaceable class=\"parameter\">old_role</replaceable> auront ensuite comme "
+"propriétaire <replaceable class=\"parameter\">new_role</replaceable>."
+
+#. refentry/refsect1/title
+#: ref/reassign_owned.sgml:41
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/reassign_owned.sgml:45
+msgid "<replaceable class=\"parameter\">old_role</replaceable>"
+msgstr "<replaceable class=\"parameter\">ancien_rôle</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/reassign_owned.sgml:60
+msgid "<replaceable class=\"parameter\">new_role</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_rôle</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/reassign_owned.sgml:63
+msgid ""
+"The name of the role that will be made the new owner of the affected objects."
+msgstr "Le nom du rôle qui sera le nouveau propriétaire des objets affectés."
+
+#. refentry/refsect1/title
+#: ref/reassign_owned.sgml:72
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/reassign_owned.sgml:75
+msgid ""
+"<command>REASSIGN OWNED</command> is often used to prepare for the removal of"
+" one or more roles. Because <command>REASSIGN OWNED</command> does not affect"
+" objects within other databases, it is usually necessary to execute this "
+"command in each database that contains objects owned by a role that is to be "
+"removed."
+msgstr ""
+"<command>REASSIGN OWNED</command> est souvent utilisé pour préparer à la "
+"suppression de un ou plusieurs rôles. Comme <command>REASSIGN OWNED</command>"
+" n'affecte pas les objets des autres bases, il est généralement nécessaire "
+"d'exécuter cette commande pour chaque base contenant des objets dont le rôle "
+"à supprimer est propriétaire."
+
+#. refentry/refsect1/para
+#: ref/reassign_owned.sgml:83
+msgid ""
+"You must have every privilege that an individual <literal>ALTER ... OWNER "
+"TO</literal> would require you to have. Unlike <literal>ALTER TABLE ... OWNER"
+" TO</literal>, <literal>ALTER TYPE ... OWNER TO</literal>, and other relation"
+" and type ownership changes, this does not require the target role to have "
+"<literal>CREATE</literal> privilege on the containing schema."
+msgstr ""
+"<command>REASSIGN OWNED</command> nécessite des droits sur le rôle source et "
+"sur le rôle cible."
+
+#. refentry/refsect1/para
+#: ref/reassign_owned.sgml:91
+msgid ""
+"The <link linkend=\"sql-drop-owned\"><command>DROP OWNED</command></link> "
+"command is an alternative that simply drops all the database objects owned by"
+" one or more roles."
+msgstr ""
+"La commande <link linkend=\"sql-drop-owned\"><command>DROP "
+"OWNED</command></link> est une alternative qui supprime tous les objets de la"
+" base possédés par un ou plusieurs rôles."
+
+#. refentry/refsect1/para
+#: ref/reassign_owned.sgml:96
+msgid ""
+"The <command>REASSIGN OWNED</command> command does not affect any privileges "
+"granted to the <replaceable class=\"parameter\">old_roles</replaceable> on "
+"objects that are not owned by them. Likewise, it does not affect default "
+"privileges created with <command>ALTER DEFAULT PRIVILEGES</command>. Use "
+"<command>DROP OWNED</command> to revoke such privileges."
+msgstr ""
+"La commande <command>REASSIGN OWNED</command> ne modifie pas les droits "
+"donnés aux <replaceable class=\"parameter\">ancien_rôle</replaceable> pour "
+"les objets dont il n'est pas propriétaire. De même, elle ne modifie pas les "
+"droits par défaut ajoutés avec <command>ALTER DEFAULT PRIVILEGES</command>. "
+"Utilisez <command>DROP OWNED</command> pour supprimer ces droits."
+
+#. refentry/refsect1/para
+#: ref/reassign_owned.sgml:105
+msgid "See <xref linkend=\"role-removal\"/> for more discussion."
+msgstr "Voir <xref linkend=\"role-removal\"/> pour plus d'informations."
+
+#. refentry/refsect1/title
+#: ref/reassign_owned.sgml:111
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/reassign_owned.sgml:114
+msgid ""
+"The <command>REASSIGN OWNED</command> command is a "
+"<productname>PostgreSQL</productname> extension."
+msgstr ""
+"L'instruction <command>REASSIGN OWNED</command> est une extension "
+"<productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/title
+#: ref/reassign_owned.sgml:120
+msgid "See Also"
+msgstr "Voir aussi"

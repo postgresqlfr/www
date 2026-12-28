@@ -1,0 +1,2399 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 11 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:371
+msgid ""
+"This option, which can be specified for a foreign table or a foreign server, "
+"determines if <command>ANALYZE</command> on a foreign table will instead "
+"attempt to fetch the existing statistics for the remote table, and import "
+"those statistics directly to the local server (without applying the foreign "
+"table columns' <literal>n_distinct</literal> option). If the attempt failed, "
+"statistics are collected by row sampling on the foreign table. This option is"
+" only useful if the remote table is one that can have regular statistics "
+"(tables, not inherited, and materialized views). When using this option, "
+"<emphasis>it is the user's responsibility </emphasis> to ensure that the "
+"existing statistics for the remote table are up-to-date. The default is "
+"<literal>false</literal>."
+msgstr ""
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:387
+msgid ""
+"If the foreign table is a partition of a partitioned table, analyzing the "
+"partitioned table will still result in row sampling on the foreign table "
+"regardless of this setting, though direct analysis of the foreign table would"
+" have attempted to fetch and import the remote statistics first if this "
+"option was enabled."
+msgstr ""
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:395
+msgid ""
+"Note that this option doesn't currently support the case where the remote "
+"table is (or was once) inherited. Also note that if the foreign server's "
+"encoding doesn't match the local one, it doesn't currently support remote "
+"column names containing non-ASCII characters either. These are implementation"
+" restrictions that might be fixed in future releases."
+msgstr ""
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para
+#: postgres-fdw.sgml:878
+msgid ""
+"The foreign server must not be used for subscription connections (see <xref "
+"linkend=\"postgres-fdw-server-subscription\"/>)."
+msgstr ""
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:933
+msgid ""
+"The output columns are described in <xref linkend=\"postgres-fdw-get-"
+"connections-columns\"/>."
+msgstr ""
+
+#. sect1/sect2/title
+#: postgres-fdw.sgml:1100
+msgid "Subscription Management"
+msgstr ""
+
+#. sect1/sect2/para
+#: postgres-fdw.sgml:1103
+msgid ""
+"<filename>postgres_fdw</filename> supports subscription connections using the"
+" same options described in <xref linkend=\"postgres-fdw-options-"
+"connection\"/>."
+msgstr ""
+
+#. sect1/sect2/para
+#: postgres-fdw.sgml:1109
+msgid ""
+"For example, assuming the remote server <literal>foreign-host</literal> has a"
+" publication <literal>testpub</literal>:"
+msgstr ""
+
+#. sect1/sect2/para
+#: postgres-fdw.sgml:1119
+msgid ""
+"To create a subscription, the user must be a member of the <xref "
+"linkend=\"predefined-role-pg-create-subscription\"/> role and have "
+"<literal>USAGE</literal> privileges on the server."
+msgstr ""
+
+#. sect1/sect2/para
+#: postgres-fdw.sgml:1154
+msgid ""
+"Local <literal>READ ONLY</literal> transactions propagate their read-only "
+"mode to remote sessions. (This rule is also applied to local "
+"subtransactions.) Note that this does not prevent login triggers executed on "
+"the remote server from writing."
+msgstr ""
+
+#. sect1/sect2/para
+#: postgres-fdw.sgml:1162
+msgid ""
+"Also, local <literal>DEFERRABLE</literal> transactions propagate their "
+"deferrable mode to remote sessions. (This rule is only applied to remote "
+"servers 9.1 and newer.)"
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 4 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. sect1/para
+#: postgres-fdw.sgml:83
+#, fuzzy
+#| msgid ""
+#| "Note that <filename>postgres_fdw</filename> currently lacks support for "
+#| "<command>INSERT</command> statements with an <literal>ON CONFLICT DO "
+#| "UPDATE</literal> clause. However, the <literal>ON CONFLICT DO "
+#| "NOTHING</literal> clause is supported, provided a unique index inference "
+#| "specification is omitted. Note also that <filename>postgres_fdw</filename> "
+#| "supports row movement invoked by <command>UPDATE</command> statements "
+#| "executed on partitioned tables, but it currently does not handle the case "
+#| "where a remote partition chosen to insert a moved row into is also an "
+#| "<command>UPDATE</command> target partition that will be updated elsewhere in "
+#| "the same command."
+msgid ""
+"Note that <filename>postgres_fdw</filename> currently lacks support for "
+"<command>INSERT</command> statements with an <literal>ON CONFLICT DO "
+"SELECT/UPDATE</literal> clause. However, the <literal>ON CONFLICT DO "
+"NOTHING</literal> clause is supported, provided a unique index inference "
+"specification is omitted. Note also that <filename>postgres_fdw</filename> "
+"supports row movement invoked by <command>UPDATE</command> statements "
+"executed on partitioned tables, but it currently does not handle the case "
+"where a remote partition chosen to insert a moved row into is also an "
+"<command>UPDATE</command> target partition that will be updated elsewhere in "
+"the same command."
+msgstr ""
+"Notez que <filename>postgres_fdw</filename> n'a pour l'instant pas de support"
+" pour les instructions <command>INSERT</command> avec une clause <literal>ON "
+"CONFLICT DO UPDATE</literal>. Néanmoins, la clause <literal>ON CONFLICT DO "
+"NOTHING</literal> est supportée, si la spécification de l'index unique est "
+"omise. Notez aussi que <filename>postgres_fdw</filename> supporte le "
+"déplacement de ligne demandé par des instructions <command>UPDATE</command> "
+"exécutées sur des tables partitionnées, mais il ne gère pas le cas où une "
+"partition distante choisir pour insérer une ligne est aussi une partition "
+"cible d'<command>UPDATE</command> qui sera mise à jour ailleurs dans la même "
+"commande."
+
+#. sect1/sect2/sect3/para
+#: postgres-fdw.sgml:335
+#, fuzzy
+#| msgid ""
+#| "The following option controls how such an <command>ANALYZE</command> "
+#| "operation behaves:"
+msgid ""
+"The following options control how such an <command>ANALYZE</command> "
+"operation behaves:"
+msgstr ""
+"L'option suivante contrôle comme une telle opération "
+"<command>ANALYZE</command> se comporte&nbsp;:"
+
+#. sect1/sect2/sect3/variablelist/varlistentry/term
+#: postgres-fdw.sgml:368
+#, fuzzy
+#| msgid "<literal>import_default</literal> (<type>boolean</type>)"
+msgid "<literal>import_stats</literal> (<type>boolean</type>)"
+msgstr "<literal>import_default</literal> (<type>boolean</type>)"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:1316
+#, fuzzy
+#| msgid "Waiting for transaction abort on remote server."
+msgid "Waiting for transaction abort on a remote server."
+msgstr "En attente de l'annulation de la transaction sur le serveur distant."
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 197 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: postgres-fdw.sgml:4
+msgid ""
+"postgres_fdw &mdash; access data stored in external "
+"<productname>PostgreSQL</productname> servers"
+msgstr ""
+"postgres_fdw &mdash; accéder à des données enregistrées dans des serveurs "
+"<productname>PostgreSQL</productname> externes"
+
+#. sect1/indexterm/primary
+#: postgres-fdw.sgml:9
+msgid "postgres_fdw"
+msgstr "postgres_fdw"
+
+#. sect1/para
+#: postgres-fdw.sgml:13
+msgid ""
+"The <filename>postgres_fdw</filename> module provides the foreign-data "
+"wrapper <literal>postgres_fdw</literal>, which can be used to access data "
+"stored in external <productname>PostgreSQL</productname> servers."
+msgstr ""
+"Le module <filename>postgres_fdw</filename> fournit le wrapper de données "
+"distantes <literal>postgres_fdw</literal>, dont le but est de donner accès à "
+"des données enregistrées dans des serveurs "
+"<productname>PostgreSQL</productname> externes."
+
+#. sect1/para
+#: postgres-fdw.sgml:19
+msgid ""
+"The functionality provided by this module overlaps substantially with the "
+"functionality of the older <xref linkend=\"dblink\"/> module. But "
+"<filename>postgres_fdw</filename> provides more transparent and standards-"
+"compliant syntax for accessing remote tables, and can give better performance"
+" in many cases."
+msgstr ""
+"Les fonctionnalités proposées par ce module sont à peu près les mêmes que "
+"celles proposées par le module <xref linkend=\"dblink\"/>. Mais "
+"<filename>postgres_fdw</filename> fournit une syntaxe plus transparente et "
+"respectant les standards pour l'accès à des tables distantes. Elle peut aussi"
+" donner de meilleures performances dans beaucoup de cas."
+
+#. sect1/para
+#: postgres-fdw.sgml:27
+msgid "To prepare for remote access using <filename>postgres_fdw</filename>:"
+msgstr ""
+"Pour préparer un accès distant en utilisant "
+"<filename>postgres_fdw</filename>&nbsp;:"
+
+#. sect1/para/orderedlist/listitem/para
+#: postgres-fdw.sgml:31
+msgid ""
+"Install the <filename>postgres_fdw</filename> extension using <xref "
+"linkend=\"sql-createextension\"/>."
+msgstr ""
+"Installez l'extension <filename>postgres_fdw</filename> en utilisant <xref "
+"linkend=\"sql-createextension\"/>."
+
+#. sect1/para/orderedlist/listitem/para
+#: postgres-fdw.sgml:37
+msgid ""
+"Create a foreign server object, using <xref linkend=\"sql-createserver\"/>, "
+"to represent each remote database you want to connect to. Specify connection "
+"information, except <literal>user</literal> and <literal>password</literal>, "
+"as options of the server object."
+msgstr ""
+"Créez un objet serveur distant en utilisant <xref linkend=\"sql-"
+"createserver\"/>, pour représenter chaque base distante à laquelle vous "
+"souhaitez vous connecter. Indiquez les informations de connexions, sauf "
+"<literal>user</literal> et <literal>password</literal>, comme options de "
+"l'objet serveur."
+
+#. sect1/para/orderedlist/listitem/para
+#: postgres-fdw.sgml:45
+msgid ""
+"Create a user mapping, using <xref linkend=\"sql-createusermapping\"/>, for "
+"each database user you want to allow to access each foreign server. Specify "
+"the remote user name and password to use as <literal>user</literal> and "
+"<literal>password</literal> options of the user mapping."
+msgstr ""
+"Créez une correspondance d'utilisateur avec <xref linkend=\"sql-"
+"createusermapping\"/> pour chaque utilisateur de la base que vous voulez "
+"autoriser à accéder à un serveur distant. Indiquez le nom et le mot de passe "
+"de l'utilisateur distant avec les options <literal>user</literal> et "
+"<literal>password</literal> de la correspondance d'utilisateur."
+
+#. sect1/para/orderedlist/listitem/para
+#: postgres-fdw.sgml:54
+msgid ""
+"Create a foreign table, using <xref linkend=\"sql-createforeigntable\"/> or "
+"<xref linkend=\"sql-importforeignschema\"/>, for each remote table you want "
+"to access. The columns of the foreign table must match the referenced remote "
+"table. You can, however, use table and/or column names different from the "
+"remote table's, if you specify the correct remote names as options of the "
+"foreign table object."
+msgstr ""
+"Créez une table distante avec <xref linkend=\"sql-createforeigntable\"/> ou "
+"<xref linkend=\"sql-importforeignschema\"/> pour chaque table distante que "
+"vous voulez utiliser. Les colonnes de la table distante doit correspondre aux"
+" colonnes de la table sur le serveur distant. Néanmoins, vous pouvez utiliser"
+" un nom de table et des noms de colonne différents de ceux de la table sur le"
+" serveur distant si vous indiquez les bons noms de colonne en options de la "
+"table distante."
+
+#. sect1/para
+#: postgres-fdw.sgml:66
+msgid ""
+"Now you need only <command>SELECT</command> from a foreign table to access "
+"the data stored in its underlying remote table. You can also modify the "
+"remote table using <command>INSERT</command>, <command>UPDATE</command>, "
+"<command>DELETE</command>, <command>COPY</command>, or "
+"<command>TRUNCATE</command>. (Of course, the remote user you have specified "
+"in your user mapping must have privileges to do these things.)"
+msgstr ""
+"Maintenant, vous avez seulement besoin de <command>SELECT</command> sur la "
+"table distante pour accéder aux données de la table du serveur distant. Vous "
+"pouvez aussi modifier la table sur le serveur distant en utilisant les "
+"commandes <command>INSERT</command>, <command>UPDATE</command>, "
+"<command>DELETE</command>, <command>COPY</command> et "
+"<command>TRUNCATE</command>. (Bien sûr, l'utilisateur distant que vous avez "
+"spécifié dans vos correspondances d'utilisateur doit avoir les droits pour "
+"réaliser ces actions.)"
+
+#. sect1/para
+#: postgres-fdw.sgml:76
+msgid ""
+"Note that the <literal>ONLY</literal> option specified in "
+"<command>SELECT</command>, <command>UPDATE</command>, "
+"<command>DELETE</command> or <command>TRUNCATE</command> has no effect when "
+"accessing or modifying the remote table."
+msgstr ""
+"Notez que l'option <literal>ONLY</literal> spécifiée dans "
+"<command>SELECT</command>, <command>UPDATE</command>, "
+"<command>DELETE</command> ou <command>TRUNCATE</command> n'a pas d'effet lors"
+" des accès ou modifications d'une table distante."
+
+#. sect1/para
+#: postgres-fdw.sgml:96
+msgid ""
+"It is generally recommended that the columns of a foreign table be declared "
+"with exactly the same data types, and collations if applicable, as the "
+"referenced columns of the remote table. Although "
+"<filename>postgres_fdw</filename> is currently rather forgiving about "
+"performing data type conversions at need, surprising semantic anomalies may "
+"arise when types or collations do not match, due to the remote server "
+"interpreting query conditions differently from the local server."
+msgstr ""
+"Il est généralement recommandé que les colonnes d'une table distante soient "
+"déclarées avec exactement les mêmes types de données et le même "
+"collationnement que celles utilisées pour les colonnes référencées dans la "
+"table du serveur distant. Bien que <filename>postgres_fdw</filename> soit "
+"actuellement assez lâche sur les conversions de type de données, des "
+"anomalies sémantiques surprenantes peuvent survenir quand les types ou les "
+"collationnements ne correspondent pas dans le cas où le serveur distant "
+"interprète légèrement différemment les conditions de la requête."
+
+#. sect1/para
+#: postgres-fdw.sgml:106
+msgid ""
+"Note that a foreign table can be declared with fewer columns, or with a "
+"different column order, than its underlying remote table has. Matching of "
+"columns to the remote table is by name, not position."
+msgstr ""
+"Notez qu'une table distante peut être déclarée avec moins de colonnes ou avec"
+" les colonnes dans un ordre différent. La correspondance des colonnes sur la "
+"table du serveur distant se fait par nom, et non pas par position."
+
+#. sect1/sect2/title
+#: postgres-fdw.sgml:112
+msgid "FDW Options of postgres_fdw"
+msgstr "Options FDW de postgres_fdw"
+
+#. sect1/sect2/sect3/title
+#: postgres-fdw.sgml:115
+msgid "Connection Options"
+msgstr "Options de connexions"
+
+#. sect1/sect2/sect3/para
+#: postgres-fdw.sgml:118
+msgid ""
+"A foreign server using the <filename>postgres_fdw</filename> foreign data "
+"wrapper can have the same options that <application>libpq</application> "
+"accepts in connection strings, as described in <xref linkend=\"libpq-"
+"paramkeywords\"/>, except that these options are not allowed or have special "
+"handling:"
+msgstr ""
+"Un serveur distant utilisant le wrapper de données distantes "
+"<filename>postgres_fdw</filename> peut avoir les mêmes options que celles "
+"acceptées par <application>libpq</application> dans les chaînes de connexion "
+"comme décrit dans <xref linkend=\"libpq-paramkeywords\"/>. Cependant, ces "
+"options ne sont pas autorisées ou sont gérées d'une façon spéciale&nbsp;:"
+
+#. sect1/sect2/sect3/para/itemizedlist/listitem/para
+#: postgres-fdw.sgml:126
+msgid ""
+"<literal>user</literal>, <literal>password</literal> and "
+"<literal>sslpassword</literal> (specify these in a user mapping instead, or "
+"use a service file)"
+msgstr ""
+"<literal>user</literal>, <literal>password</literal> et "
+"<literal>sslpassword</literal> (spécifiez-les au niveau de la correspondance "
+"d'utilisateur, ou utilisez un fichier service)"
+
+#. sect1/sect2/sect3/para/itemizedlist/listitem/para
+#: postgres-fdw.sgml:132
+msgid ""
+"<literal>client_encoding</literal> (this is automatically set from the local "
+"server encoding)"
+msgstr ""
+"<literal>client_encoding</literal> (ceci est configuré automatiquement à "
+"partir de l'encodage du serveur local)"
+
+#. sect1/sect2/sect3/para/itemizedlist/listitem/para
+#: postgres-fdw.sgml:138
+msgid ""
+"<literal>application_name</literal> - this may appear in <emphasis>either or "
+"both</emphasis> a connection and <xref linkend=\"guc-pgfdw-application-"
+"name\"/>. If both are present, "
+"<varname>postgres_fdw.application_name</varname> overrides the connection "
+"setting. Unlike <application>libpq</application>, "
+"<filename>postgres_fdw</filename> allows <varname>application_name</varname> "
+"to include <quote>escape sequences</quote>. See <xref linkend=\"guc-pgfdw-"
+"application-name\"/> for details."
+msgstr ""
+"<literal>application_name</literal> - ceci pourrait apparaître dans "
+"<emphasis>une ou les deux</emphasis> connexion et <xref linkend=\"guc-pgfdw-"
+"application-name\"/>. Si les deux sont présents, "
+"<varname>postgres_fdw.application_name</varname> surcharge le paramètre de "
+"connexion. Contrairement à <application>libpq</application>, "
+"<filename>postgres_fdw</filename> permet à "
+"<varname>application_name</varname> d'inclure des <quote>séquences "
+"d'échappement</quote>. Voir <xref linkend=\"guc-pgfdw-application-name\"/> "
+"pour les détails."
+
+#. sect1/sect2/sect3/para/itemizedlist/listitem/para
+#: postgres-fdw.sgml:152
+msgid ""
+"<literal>fallback_application_name</literal> (always set to "
+"<literal>postgres_fdw</literal>)"
+msgstr ""
+"<literal>fallback_application_name</literal> (toujours configuré à "
+"<literal>postgres_fdw</literal>)"
+
+#. sect1/sect2/sect3/para/itemizedlist/listitem/para
+#: postgres-fdw.sgml:158
+msgid ""
+"<literal>sslkey</literal> and <literal>sslcert</literal> - these may appear "
+"in <emphasis>either or both</emphasis> a connection and a user mapping. If "
+"both are present, the user mapping setting overrides the connection setting."
+msgstr ""
+"<literal>sslkey</literal> et <literal>sslcert</literal> - ils peuvent "
+"apparaître soit dans une connexion, soit dans la correspondance d'utilisateur"
+" soit dans les deux. Si ce dernier cas est vrai, la configuration de la "
+"correspondance d'utilisateur surcharge la configuration de la connexion."
+
+#. sect1/sect2/sect3/para
+#: postgres-fdw.sgml:168
+msgid ""
+"Only superusers may create or modify user mappings with the "
+"<literal>sslcert</literal> or <literal>sslkey</literal> settings."
+msgstr ""
+"Des utilisateurs non-superutilisateur peuvent se connecter à des serveurs "
+"distants en utilisant l'authentification par mot de passe ou les pouvoirs "
+"délégués GSSAPI, donc indiquez l'option <literal>password</literal> pour la "
+"correspondance d'utilisateur appartenant à de non-superutilisateurs où "
+"l'authentification par mot de passe est requise."
+
+#. sect1/sect2/sect3/para
+#: postgres-fdw.sgml:172
+msgid ""
+"Non-superusers may connect to foreign servers using password authentication "
+"or with GSSAPI delegated credentials, so specify the "
+"<literal>password</literal> option for user mappings belonging to non-"
+"superusers where password authentication is required."
+msgstr ""
+"Seuls les superutilisateurs peuvent se connecter à un serveur distant sans "
+"authentification par mot de passe. Donc spécifiez toujours l'option "
+"<literal>password</literal> pour les correspondances d'utilisateur "
+"appartenant aux utilisateurs simples."
+
+#. sect1/sect2/sect3/para
+#: postgres-fdw.sgml:178
+msgid ""
+"A superuser may override this check on a per-user-mapping basis by setting "
+"the user mapping option <literal>password_required 'false'</literal>, e.g.,"
+msgstr ""
+"Un superutilisateur peut dépasser cette vérification sur une base par-"
+"correspondance-utilisateur en configurant l'option <literal>password_required"
+" 'false'</literal>, par exemple&nbsp;:"
+
+#. sect1/sect2/sect3/para
+#: postgres-fdw.sgml:184
+msgid ""
+"To prevent unprivileged users from exploiting the authentication rights of "
+"the unix user the postgres server is running as to escalate to superuser "
+"rights, only the superuser may set this option on a user mapping."
+msgstr ""
+"Pour empêcher des utilisateurs sans droit d'exploiter les droits "
+"d'authentification de l'utilisateur unix utilisé par le serveur PostgreSQL "
+"pour escalader vers des droits superutilisateur, seul le superutilisateur "
+"peut configurer cette option sur une correspondance d'utilisateur."
+
+#. sect1/sect2/sect3/para
+#: postgres-fdw.sgml:189
+msgid ""
+"Care is required to ensure that this does not allow the mapped user the "
+"ability to connect as superuser to the mapped database per CVE-2007-3278 and "
+"CVE-2007-6601. Don't set <literal>password_required=false</literal> on the "
+"<literal>public</literal> role. Keep in mind that the mapped user can "
+"potentially use any client certificates, <filename>.pgpass</filename>, "
+"<filename>.pg_service.conf</filename> etc. in the unix home directory of the "
+"system user the postgres server runs as. (For details on how home directories"
+" are found, see <xref linkend=\"libpq-pgpass\"/>.) They can also use any "
+"trust relationship granted by authentication modes like "
+"<literal>peer</literal> or <literal>ident</literal> authentication."
+msgstr ""
+"Une grande attention est nécessaire pour s'assurer que cela n'autorise pas "
+"l'utilisateur à se connecter comme un superutilisateur sur la base de données"
+" distante d'après les CVE-2007-3278 et CVE-2007-6601. Ne configurez pas "
+"<literal>password_required=false</literal> sur le rôle "
+"<literal>public</literal>. Gardez en tête que l'utilisateur peut "
+"potentiellement utiliser tout certificat client, le fichier "
+"<filename>.pgpass</filename>, le fichier "
+"<filename>.pg_service.conf</filename>, et les autres fichiers se trouvant "
+"dans le répertoire personnel unix de l'utilisateur système qui exécute le "
+"serveur PostgreSQL. (Pour des détails sur comment les répertoires personnels "
+"sont trouvés, voir <xref linkend=\"libpq-pgpass\"/>.) Ils peuvent aussi "
+"utiliser toute relation de confiance autorisée par les modes "
+"d'authentification comme <literal>peer</literal> et <literal>ident</literal>."
+
+#. sect1/sect2/sect3/title
+#: postgres-fdw.sgml:206
+msgid "Object Name Options"
+msgstr "Options pour le nom de l'objet"
+
+#. sect1/sect2/sect3/para
+#: postgres-fdw.sgml:209
+msgid ""
+"These options can be used to control the names used in SQL statements sent to"
+" the remote <productname>PostgreSQL</productname> server. These options are "
+"needed when a foreign table is created with names different from the "
+"underlying remote table's names."
+msgstr ""
+"Ces options peuvent être utilisées pour contrôler les noms utilisés dans les "
+"requêtes SQL envoyées au serveur <productname>PostgreSQL</productname> "
+"distant. Ces options sont nécessaires lorsqu'une table distante est créée "
+"avec des noms différents de ceux de la table du serveur distant."
+
+#. sect1/sect2/sect3/variablelist/varlistentry/term
+#: postgres-fdw.sgml:218
+msgid "<literal>schema_name</literal> (<type>string</type>)"
+msgstr "<literal>schema_name</literal> (<type>string</type>)"
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:221
+msgid ""
+"This option, which can be specified for a foreign table, gives the schema "
+"name to use for the foreign table on the remote server. If this option is "
+"omitted, the name of the foreign table's schema is used."
+msgstr ""
+"Cette option, qui peut être indiquée pour une table distante, donne le nom du"
+" schéma à utiliser pour la table du serveur distant. Si cette option est "
+"omise, le nom du schéma de la table distante est utilisé."
+
+#. sect1/sect2/sect3/variablelist/varlistentry/term
+#: postgres-fdw.sgml:229
+msgid "<literal>table_name</literal> (<type>string</type>)"
+msgstr "<literal>table_name</literal> (<type>string</type>)"
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:232
+msgid ""
+"This option, which can be specified for a foreign table, gives the table name"
+" to use for the foreign table on the remote server. If this option is "
+"omitted, the foreign table's name is used."
+msgstr ""
+"Cette option, qui peut être indiquée pour une table distante, donne le nom de"
+" la table à utiliser pour la table du serveur distant. Si cette option est "
+"omise, le nom de la table distante est utilisé."
+
+#. sect1/sect2/sect3/variablelist/varlistentry/term
+#: postgres-fdw.sgml:240
+msgid "<literal>column_name</literal> (<type>string</type>)"
+msgstr "<literal>column_name</literal> (<type>string</type>)"
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:243
+msgid ""
+"This option, which can be specified for a column of a foreign table, gives "
+"the column name to use for the column on the remote server. If this option is"
+" omitted, the column's name is used."
+msgstr ""
+"Cette option, qui peut être indiquée pour une colonne d'une table distante, "
+"donne le nom de la colonne à utiliser pour la colonne de la table du serveur "
+"distant. Si cette option est omise, le nom de la colonne de la table distante"
+" est utilisé."
+
+#. sect1/sect2/sect3/title
+#: postgres-fdw.sgml:255
+msgid "Cost Estimation Options"
+msgstr "Options d'estimation du coût"
+
+#. sect1/sect2/sect3/para
+#: postgres-fdw.sgml:258
+msgid ""
+"<filename>postgres_fdw</filename> retrieves remote data by executing queries "
+"against remote servers, so ideally the estimated cost of scanning a foreign "
+"table should be whatever it costs to be done on the remote server, plus some "
+"overhead for communication. The most reliable way to get such an estimate is "
+"to ask the remote server and then add something for overhead &mdash; but for "
+"simple queries, it may not be worth the cost of an additional remote query to"
+" get a cost estimate. So <filename>postgres_fdw</filename> provides the "
+"following options to control how cost estimation is done:"
+msgstr ""
+"<filename>postgres_fdw</filename> récupère des données distantes en exécutant"
+" des requêtes sur des serveurs distants. Idéalement, le coût estimé du "
+"parcours d'une table distante devrait être celui occasionné par le parcours "
+"de la table sur le serveur distant, et un supplément causé par la "
+"communication entre le serveur local et le serveur distant. Le moyen le plus "
+"fiable d'obtenir une telle estimation est de demander au serveur distant, "
+"puis d'ajouter quelque chose pour le supplément. Pour des requêtes simples, "
+"cela ne vaut pas le coût d'une requête supplémentaire vers le serveur "
+"distant. Donc <filename>postgres_fdw</filename> propose les options suivantes"
+" pour contrôler la façon dont l'estimation de coût est faite&nbsp;:"
+
+#. sect1/sect2/sect3/variablelist/varlistentry/term
+#: postgres-fdw.sgml:272
+msgid "<literal>use_remote_estimate</literal> (<type>boolean</type>)"
+msgstr "<literal>use_remote_estimate</literal> (<type>boolean</type>)"
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:275
+msgid ""
+"This option, which can be specified for a foreign table or a foreign server, "
+"controls whether <filename>postgres_fdw</filename> issues remote "
+"<command>EXPLAIN</command> commands to obtain cost estimates. A setting for a"
+" foreign table overrides any setting for its server, but only for that table."
+" The default is <literal>false</literal>."
+msgstr ""
+"Cette option, qui peut être indiquée pour une table distante ou pour un "
+"serveur distant, contrôle si <filename>postgres_fdw</filename> exécute des "
+"commandes <command>EXPLAIN</command> distantes pour obtenir les estimations "
+"de coût. Une configuration sur la table distante surcharge celle sur le "
+"serveur, mais seulement pour cette table. La valeur par défaut est "
+"<literal>false</literal>."
+
+#. sect1/sect2/sect3/variablelist/varlistentry/term
+#: postgres-fdw.sgml:286
+msgid "<literal>fdw_startup_cost</literal> (<type>floating point</type>)"
+msgstr "<literal>fdw_startup_cost</literal> (<type>floating point</type>)"
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:289
+msgid ""
+"This option, which can be specified for a foreign server, is a floating point"
+" value that is added to the estimated startup cost of any foreign-table scan "
+"on that server. This represents the additional overhead of establishing a "
+"connection, parsing and planning the query on the remote side, etc. The "
+"default value is <literal>100</literal>."
+msgstr ""
+"Cette option, qui peut être indiquée pour un serveur distant, est une valeur "
+"numérique qui est ajoutée au coût de démarrage estimé de tout parcours de "
+"table distante sur ce serveur. Cela représente le coût supplémentaire causé "
+"par l'établissement d'une connexion, l'analyse et la planification de la "
+"requête du côté du serveur distant, etc. La valeur par défaut est "
+"<literal>100</literal>."
+
+#. sect1/sect2/sect3/variablelist/varlistentry/term
+#: postgres-fdw.sgml:300
+msgid "<literal>fdw_tuple_cost</literal> (<type>floating point</type>)"
+msgstr "<literal>fdw_tuple_cost</literal> (<type>floating point</type>)"
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:303
+msgid ""
+"This option, which can be specified for a foreign server, is a floating point"
+" value that is used as extra cost per-tuple for foreign-table scans on that "
+"server. This represents the additional overhead of data transfer between "
+"servers. You might increase or decrease this number to reflect higher or "
+"lower network delay to the remote server. The default value is "
+"<literal>0.2</literal>."
+msgstr ""
+"Cette option, qui peut être indiquée pour un serveur distant, est une valeur "
+"en virgule flottante qui est utilisée comme coût supplémentaire par ligne "
+"pour les parcours de la table distante sur ce serveur. Cela représente le "
+"coût supplémentaire associé au transfert de données entre les serveurs. Vous "
+"pouvez augmenter ou réduire ce nombre pour refléter les latences réseau vers "
+"le serveur distant. La valeur par défaut est <literal>0.2</literal>."
+
+#. sect1/sect2/sect3/para
+#: postgres-fdw.sgml:316
+msgid ""
+"When <literal>use_remote_estimate</literal> is true, "
+"<filename>postgres_fdw</filename> obtains row count and cost estimates from "
+"the remote server and then adds <literal>fdw_startup_cost</literal> and "
+"<literal>fdw_tuple_cost</literal> to the cost estimates. When "
+"<literal>use_remote_estimate</literal> is false, "
+"<filename>postgres_fdw</filename> performs local row count and cost "
+"estimation and then adds <literal>fdw_startup_cost</literal> and "
+"<literal>fdw_tuple_cost</literal> to the cost estimates. This local "
+"estimation is unlikely to be very accurate unless local copies of the remote "
+"table's statistics are available. Running <xref linkend=\"sql-analyze\"/> on "
+"the foreign table is the way to update the local statistics; this will "
+"perform a scan of the remote table and then calculate and store statistics "
+"just as though the table were local. Keeping local statistics can be a useful"
+" way to reduce per-query planning overhead for a remote table &mdash; but if "
+"the remote table is frequently updated, the local statistics will soon be "
+"obsolete."
+msgstr ""
+"Quand <literal>use_remote_estimate</literal> est vrai, "
+"<filename>postgres_fdw</filename> obtient le nombre de lignes et les "
+"estimations de coût à partir du serveur distant. Il ajoute "
+"<literal>fdw_startup_cost</literal> et <literal>fdw_tuple_cost</literal> aux "
+"estimations de coût. Quand <literal>use_remote_estimate</literal> est faux, "
+"<filename>postgres_fdw</filename> réalise le décompte local des lignes ainsi "
+"que l'estimation de coût, puis ajoute <literal>fdw_startup_cost</literal> et "
+"<literal>fdw_tuple_cost</literal> aux estimations de coût. Cette estimation "
+"locale a peu de chances d'être précise sauf si des copies locales des "
+"statistiques de la table distante sont disponibles. Exécuter <xref "
+"linkend=\"sql-analyze\"/> sur la table distante permet de mettre à jour les "
+"statistiques locales&nbsp;; cela exécute un parcours sur la table distante, "
+"puis calcule et enregistre les statistiques comme si la table était locale. "
+"Garder des statistiques locales peut être utile pour réduire la surcharge de "
+"planification par requête pour une table distante mais, si la table distante "
+"est fréquemment mise à jour, les statistiques locales seront rapidement "
+"obsolètes."
+
+#. sect1/sect2/sect3/variablelist/varlistentry/term
+#: postgres-fdw.sgml:342
+msgid "<literal>analyze_sampling</literal> (<type>string</type>)"
+msgstr "<literal>analyze_sampling</literal> (<type>string</type>)"
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:345
+msgid ""
+"This option, which can be specified for a foreign table or a foreign server, "
+"determines if <command>ANALYZE</command> on a foreign table samples the data "
+"on the remote side, or reads and transfers all data and performs the sampling"
+" locally. The supported values are <literal>off</literal>, "
+"<literal>random</literal>, <literal>system</literal>, "
+"<literal>bernoulli</literal> and <literal>auto</literal>. "
+"<literal>off</literal> disables remote sampling, so all data are transferred "
+"and sampled locally. <literal>random</literal> performs remote sampling using"
+" the <literal>random()</literal> function to choose returned rows, while "
+"<literal>system</literal> and <literal>bernoulli</literal> rely on the built-"
+"in <literal>TABLESAMPLE</literal> methods of those names. "
+"<literal>random</literal> works on all remote server versions, while "
+"<literal>TABLESAMPLE</literal> is supported only since 9.5. "
+"<literal>auto</literal> (the default) picks the recommended sampling method "
+"automatically; currently it means either <literal>bernoulli</literal> or "
+"<literal>random</literal> depending on the remote server version."
+msgstr ""
+"Cette option, qui peut être indiquée pour une table distante ou pour un "
+"serveur distant, détermine si <command>ANALYZE</command> sur une table "
+"distante échantillonne les données du côté distant, ou lit et transfert "
+"toutes les données, et réalise l'échantillonnage localement. Les valeurs "
+"acceptées sont <literal>off</literal>, <literal>random</literal>, "
+"<literal>system</literal>, <literal>bernoulli</literal> et "
+"<literal>auto</literal>. <literal>off</literal> désactive l'échantillonnage à"
+" distance, donc toutes les données sont transférées et échantillonnées "
+"localement. <literal>random</literal> réalise un échantillonnage à distance "
+"en utilisant la fonction <literal>random()</literal> pour choisir les lignes "
+"renvoyées, alors que <literal>system</literal> et "
+"<literal>bernoulli</literal> se basent sur les méthodes "
+"<literal>TABLESAMPLE</literal> natives du même nom. <literal>random</literal>"
+" fonctionne sur toutes les versions de serveur distant, alors que "
+"<literal>TABLESAMPLE</literal> n'est accepté qu'à partir de la version 9.5. "
+"<literal>auto</literal> (la valeur par défaut) sélectionne l'échantillonnage "
+"recommandée automatiquement&nbsp;; actuellement, cela signifie soit "
+"<literal>bernoulli</literal> soit <literal>random</literal> suivant la "
+"version du serveur distant."
+
+#. sect1/sect2/sect3/title
+#: postgres-fdw.sgml:410
+msgid "Remote Execution Options"
+msgstr "Options d'exécution à distance"
+
+#. sect1/sect2/sect3/para
+#: postgres-fdw.sgml:413
+msgid ""
+"By default, only <literal>WHERE</literal> clauses using built-in operators "
+"and functions will be considered for execution on the remote server. Clauses "
+"involving non-built-in functions are checked locally after rows are fetched. "
+"If such functions are available on the remote server and can be relied on to "
+"produce the same results as they do locally, performance can be improved by "
+"sending such <literal>WHERE</literal> clauses for remote execution. This "
+"behavior can be controlled using the following option:"
+msgstr ""
+"Par défaut, seules les clauses <literal>WHERE</literal> utilisant des "
+"opérateurs et des fonctions intégrés sont considérés pour une exécution sur "
+"le serveur distant. Les clauses impliquant des fonctions non intégrées sont "
+"vérifiées localement une fois les lignes récupérées. Si ces fonctions sont "
+"disponibles sur le serveur distant et peuvent produire les mêmes résultats "
+"que localement, les performances peuvent être améliorées en envoyant ces "
+"clauses <literal>WHERE</literal> pour une exécution distante. Ce comportement"
+" peut être contrôlé en utilisant l'option suivante&nbsp;:"
+
+#. sect1/sect2/sect3/variablelist/varlistentry/term
+#: postgres-fdw.sgml:425
+msgid "<literal>extensions</literal> (<type>string</type>)"
+msgstr "<literal>extensions</literal> (<type>string</type>)"
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:428
+msgid ""
+"This option is a comma-separated list of names of "
+"<productname>PostgreSQL</productname> extensions that are installed, in "
+"compatible versions, on both the local and remote servers. Functions and "
+"operators that are immutable and belong to a listed extension will be "
+"considered shippable to the remote server. This option can only be specified "
+"for foreign servers, not per-table."
+msgstr ""
+"Cette option est une liste de noms d'extensions "
+"<productname>PostgreSQL</productname>, séparés par des virgules, installées "
+"dans des versions compatibles sur les serveurs local et distant. Les "
+"fonctions et opérateurs immutables et appartenant à une extension listée "
+"seront considérées pour une exécution sur le serveur distant. Cette option "
+"peut seulement être spécifiée sur les serveurs distants, et non pas par "
+"table."
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:437
+msgid ""
+"When using the <literal>extensions</literal> option, <emphasis>it is the "
+"user's responsibility</emphasis> that the listed extensions exist and behave "
+"identically on both the local and remote servers. Otherwise, remote queries "
+"may fail or behave unexpectedly."
+msgstr ""
+"Lors de l'utilisation de l'option <literal>extensions</literal>, <emphasis>il"
+" est de la responsabilité de l'utilisateur</emphasis> que les extensions "
+"listées existent bien et se comportent de façon identique sur les serveurs "
+"local et distant. Dans le cas contraire, les requêtes pourraient échouer ou "
+"se comporter de façon inattendue."
+
+#. sect1/sect2/sect3/variablelist/varlistentry/term
+#: postgres-fdw.sgml:446
+msgid "<literal>fetch_size</literal> (<type>integer</type>)"
+msgstr "<literal>fetch_size</literal> (<type>integer</type>)"
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:449
+msgid ""
+"This option specifies the number of rows <filename>postgres_fdw</filename> "
+"should get in each fetch operation. It can be specified for a foreign table "
+"or a foreign server. The option specified on a table overrides an option "
+"specified for the server. The default is <literal>100</literal>."
+msgstr ""
+"Cette option indique le nombre de lignes que "
+"<filename>postgres_fdw</filename> doit récupérer à chaque opération de "
+"lecture. Cette option est disponible au niveau serveur et table. Une "
+"configuration spécifiée sur une table surcharge celle du serveur. La valeur "
+"par défaut est <literal>100</literal>."
+
+#. sect1/sect2/sect3/variablelist/varlistentry/term
+#: postgres-fdw.sgml:459
+msgid "<literal>batch_size</literal> (<type>integer</type>)"
+msgstr "<literal>batch_size</literal> (<type>integer</type>)"
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:462
+msgid ""
+"This option specifies the number of rows <filename>postgres_fdw</filename> "
+"should insert in each insert operation. It can be specified for a foreign "
+"table or a foreign server. The option specified on a table overrides an "
+"option specified for the server. The default is <literal>1</literal>."
+msgstr ""
+"Cette option spécifie le nombre de lignes que "
+"<filename>postgres_fdw</filename> doit insérer à chaque opération "
+"d'insertion. Elle est disponible au niveau serveur et/ou table distante. "
+"L'option spécifiée sur une table surcharge celle spécifiée sur le serveur. La"
+" valeur par défaut est <literal>1</literal>."
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:470
+msgid ""
+"Note the actual number of rows <filename>postgres_fdw</filename> inserts at "
+"once depends on the number of columns and the provided "
+"<literal>batch_size</literal> value. The batch is executed as a single query,"
+" and the libpq protocol (which <filename>postgres_fdw</filename> uses to "
+"connect to a remote server) limits the number of parameters in a single query"
+" to 65535. When the number of columns * <literal>batch_size</literal> exceeds"
+" the limit, the <literal>batch_size</literal> will be adjusted to avoid an "
+"error."
+msgstr ""
+"Notez que le nombre réel de lignes qu'insère "
+"<filename>postgres_fdw</filename> en une fois dépend du nombre de colonnes et"
+" de la valeur fournie pour <literal>batch_size</literal>. Le batch est "
+"exécuté comme une seule requête, et le protocole libpq (qu'utilise "
+"<filename>postgres_fdw</filename> pour se connecter au serveur distant) "
+"limitent le nombre de paramètres dans une seule requête à 65535. Quand le "
+"nombre de colonne * <literal>batch_size</literal> dépasse la limite, le "
+"paramètre <literal>batch_size</literal> sera ajusté pour éviter une erreur."
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:481
+msgid ""
+"This option also applies when copying into foreign tables. In that case the "
+"actual number of rows <filename>postgres_fdw</filename> copies at once is "
+"determined in a similar way to the insert case, but it is limited to at most "
+"1000 due to implementation restrictions of the <command>COPY</command> "
+"command."
+msgstr ""
+"Cette option s'applique aussi lors de la copie dans des tables distantes. "
+"Dans ce cas, le nombre réel de lignes que <filename>postgres_fdw</filename> "
+"copie à la fois est déterminé d'une façon similaire au cas de l'insertion, "
+"mais c'est limité à au plus 1000 du fait des restrictions d'implémentation de"
+" la commande <command>COPY</command>."
+
+#. sect1/sect2/sect3/title
+#: postgres-fdw.sgml:495
+msgid "Asynchronous Execution Options"
+msgstr "Options d'exécution asynchrone"
+
+#. sect1/sect2/sect3/para
+#: postgres-fdw.sgml:498
+msgid ""
+"<filename>postgres_fdw</filename> supports asynchronous execution, which runs"
+" multiple parts of an <structname>Append</structname> node concurrently "
+"rather than serially to improve performance. This execution can be controlled"
+" using the following option:"
+msgstr ""
+"<filename>postgres_fdw</filename> supporte les exécutions asynchrones, qui "
+"exécutent plusieurs parties d'un nœud <structname>Append</structname> de "
+"manière concurrente plutôt qu'en série pour améliorer les performances. "
+"L'exécution peut être contrôlée en utilisant l'option suivante&nbsp;:"
+
+#. sect1/sect2/sect3/variablelist/varlistentry/term
+#: postgres-fdw.sgml:507
+msgid "<literal>async_capable</literal> (<type>boolean</type>)"
+msgstr "<literal>async_capable</literal> (<type>boolean</type>)"
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:510
+msgid ""
+"This option controls whether <filename>postgres_fdw</filename> allows foreign"
+" tables to be scanned concurrently for asynchronous execution. It can be "
+"specified for a foreign table or a foreign server. A table-level option "
+"overrides a server-level option. The default is <literal>false</literal>."
+msgstr ""
+"Cette option contrôle si <filename>postgres_fdw</filename> permet de "
+"parcourir de manière concurrente les tables distantes pour les exécutions "
+"asynchrones. Elle est configurable au niveau du serveur distant et/ou de la "
+"table distante. L'option spécifiée au niveau table surcharge l'option au "
+"niveau serveur. La valeur par défaut est <literal>false</literal>."
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:518
+msgid ""
+"In order to ensure that the data being returned from a foreign server is "
+"consistent, <filename>postgres_fdw</filename> will only open one connection "
+"for a given foreign server and will run all queries against that server "
+"sequentially even if there are multiple foreign tables involved, unless those"
+" tables are subject to different user mappings. In such a case, it may be "
+"more performant to disable this option to eliminate the overhead associated "
+"with running queries asynchronously."
+msgstr ""
+"Pour s'assurer que les données retournées depuis un serveur distant sont "
+"cohérentes, <filename>postgres_fdw</filename> n'ouvrira qu'une seule "
+"connexion pour un serveur distant et exécutera les requêtes sur ce serveur "
+"séquentiellement même si de nombreuses tables distantes sont impliquées, sauf"
+" si ces tables sont sujettes à différentes correspondances d'utilisateur. "
+"Dans ce cas, il peut être plus performant de désactiver cette option pour "
+"éliminer la surcharge associée à l'exécution asynchrone des requêtes."
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:528
+msgid ""
+"Asynchronous execution is applied even when an "
+"<structname>Append</structname> node contains subplan(s) executed "
+"synchronously as well as subplan(s) executed asynchronously. In such a case, "
+"if the asynchronous subplans are ones processed using "
+"<filename>postgres_fdw</filename>, tuples from the asynchronous subplans are "
+"not returned until after at least one synchronous subplan returns all tuples,"
+" as that subplan is executed while the asynchronous subplans are waiting for "
+"the results of asynchronous queries sent to foreign servers. This behavior "
+"might change in a future release."
+msgstr ""
+"Une exécution asynchrone est réalisée quand un nœud "
+"<structname>Append</structname> contient aussi bien un ou des sous-plans "
+"exécutés de manière synchrone que un ou des sous-plans exécutés de manière "
+"asynchrone. Dans un tel cas, si les sous-plans asynchones sont ceux traités "
+"par <filename>postgres_fdw</filename>, les lignes des sous-plans asynchrones "
+"ne sont pas retournés avant qu'au moins un sous-plan synchrone retourne "
+"toutes ses lignes, car ce sous-plan est exécuté pendant que les sous-plans "
+"aynchrones attendent les résultats des requêtes asynchrones envoyées au "
+"serveur distant. Ce comportement pourrait changer dans une version future."
+
+#. sect1/sect2/sect3/title
+#: postgres-fdw.sgml:546
+msgid "Transaction Management Options"
+msgstr "Options de gestion de la transaction"
+
+#. sect1/sect2/sect3/para
+#: postgres-fdw.sgml:549
+msgid ""
+"As described in the Transaction Management section, in "
+"<filename>postgres_fdw</filename> transactions are managed by creating "
+"corresponding remote transactions, and subtransactions are managed by "
+"creating corresponding remote subtransactions. When multiple remote "
+"transactions are involved in the current local transaction, by default "
+"<filename>postgres_fdw</filename> commits or aborts those remote transactions"
+" serially when the local transaction is committed or aborted. When multiple "
+"remote subtransactions are involved in the current local subtransaction, by "
+"default <filename>postgres_fdw</filename> commits or aborts those remote "
+"subtransactions serially when the local subtransaction is committed or "
+"aborted. Performance can be improved with the following options:"
+msgstr ""
+"Comme décrit dans la section sur la gestion des transactions, avec "
+"<filename>postgres_fdw</filename>, les transactions sont gérées en créant des"
+" transactions distantes correspondantes et les sous-transactions sont gérées "
+"par la création de sous-transactions distantes correspondantes. Lorsque "
+"plusieurs transactions distantes sont impliquées dans la transaction locale "
+"courante, par défaut, <filename>postgres_fdw</filename> valide ou annule les "
+"transactions distantes en série quand la transaction locale est validée ou "
+"annulée. Lorsque plusieurs sous-transactions distantes sont impliquées dans "
+"la sous-transaction locale courante, par défaut, "
+"<filename>postgres_fdw</filename> valide ou annule ces sous-transactions "
+"distantes en série quand la sous-transaction locale est validée ou annulée. "
+"Les performances peuvent être améliorées avec les options suivantes&nbsp;:"
+
+#. sect1/sect2/sect3/variablelist/varlistentry/term
+#: postgres-fdw.sgml:566
+msgid "<literal>parallel_commit</literal> (<type>boolean</type>)"
+msgstr "<literal>parallel_commit</literal> (<type>boolean</type>)"
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:569
+msgid ""
+"This option controls whether <filename>postgres_fdw</filename> commits, in "
+"parallel, remote transactions opened on a foreign server in a local "
+"transaction when the local transaction is committed. This setting also "
+"applies to remote and local subtransactions. This option can only be "
+"specified for foreign servers, not per-table. The default is "
+"<literal>false</literal>."
+msgstr ""
+"Cette option contrôle si <filename>postgres_fdw</filename> valide en "
+"parallèle des transactions distantes ouvertes à partir d'un serveur distant "
+"dans une transaction locale quand la transaction locale est validée. Ce "
+"paramètre s'applique aussi aux sous-transactions locales et distantes. Cette "
+"option peut seulement être données aux serveurs distants, et non pas par "
+"table. La valeur par défaut est <literal>false</literal>."
+
+#. sect1/sect2/sect3/variablelist/varlistentry/term
+#: postgres-fdw.sgml:580
+msgid "<literal>parallel_abort</literal> (<type>boolean</type>)"
+msgstr "<literal>parallel_abort</literal> (<type>boolean</type>)"
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:583
+msgid ""
+"This option controls whether <filename>postgres_fdw</filename> aborts, in "
+"parallel, remote transactions opened on a foreign server in a local "
+"transaction when the local transaction is aborted. This setting also applies "
+"to remote and local subtransactions. This option can only be specified for "
+"foreign servers, not per-table. The default is <literal>false</literal>."
+msgstr ""
+"Cette option contrôle si <filename>postgres_fdw</filename> annule, en "
+"parallèle, des transactions distantes ouvertes sur un serveur distant dans "
+"une transaction locale quand la transaction locale est annulée. Cette "
+"configuration s'applique aussi aux sous-transactions distantes et locales. "
+"Cette option peut seulement être indiquée pour les serveurs distants, et non "
+"par table. La valeur par défaut est <literal>false</literal>."
+
+#. sect1/sect2/sect3/para
+#: postgres-fdw.sgml:596
+msgid ""
+"If multiple foreign servers with these options enabled are involved in a "
+"local transaction, multiple remote transactions on those foreign servers are "
+"committed or aborted in parallel across those foreign servers when the local "
+"transaction is committed or aborted."
+msgstr ""
+"Si plusieurs serveurs distants avec ces options activées sont impliqués dans "
+"une transaction locale, plusieurs transactions distantes sur ces serveurs "
+"distants sont validées ou annulées en parallèle à travers ces serveurs "
+"distants quand la transaction locale est validée ou annulée."
+
+#. sect1/sect2/sect3/para
+#: postgres-fdw.sgml:603
+msgid ""
+"When these options are enabled, a foreign server with many remote "
+"transactions may see a negative performance impact when the local transaction"
+" is committed or aborted."
+msgstr ""
+"Quand ces options sont activées, un serveur distant avec plusieurs "
+"transactions distantes pourrait voir un impact négatif sur les performances "
+"quand la transaction locale est validée ou annulée."
+
+#. sect1/sect2/sect3/title
+#: postgres-fdw.sgml:611
+msgid "Updatability Options"
+msgstr "Options de mise à jour"
+
+#. sect1/sect2/sect3/para
+#: postgres-fdw.sgml:614
+msgid ""
+"By default all foreign tables using <filename>postgres_fdw</filename> are "
+"assumed to be updatable. This may be overridden using the following option:"
+msgstr ""
+"Par défaut, toutes les tables distantes utilisant "
+"<filename>postgres_fdw</filename> sont supposées comme étant modifiables. "
+"Cela peut se surcharger en utilisant l'option suivante&nbsp;:"
+
+#. sect1/sect2/sect3/variablelist/varlistentry/term
+#: postgres-fdw.sgml:621
+msgid "<literal>updatable</literal> (<type>boolean</type>)"
+msgstr "<literal>updatable</literal> (<type>boolean</type>)"
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:624
+msgid ""
+"This option controls whether <filename>postgres_fdw</filename> allows foreign"
+" tables to be modified using <command>INSERT</command>, "
+"<command>UPDATE</command> and <command>DELETE</command> commands. It can be "
+"specified for a foreign table or a foreign server. A table-level option "
+"overrides a server-level option. The default is <literal>true</literal>."
+msgstr ""
+"Cette option contrôle si <filename>postgres_fdw</filename> autorise les "
+"tables distantes à être modifiées en utilisant les commandes "
+"<command>INSERT</command>, <command>UPDATE</command> et "
+"<command>DELETE</command>. Cette option est utilisable sur une table distante"
+" ou sur un serveur distant. La configuration de cette option au niveau table "
+"surcharge celle au niveau serveur. La valeur par défaut est "
+"<literal>true</literal>."
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:633
+msgid ""
+"Of course, if the remote table is not in fact updatable, an error would occur"
+" anyway. Use of this option primarily allows the error to be thrown locally "
+"without querying the remote server. Note however that the "
+"<literal>information_schema</literal> views will report a "
+"<filename>postgres_fdw</filename> foreign table to be updatable (or not) "
+"according to the setting of this option, without any check of the remote "
+"server."
+msgstr ""
+"Bien sûr, si la table distante n'est pas modifiable, une erreur surviendra "
+"malgré tout. L'utilisation de cette option permet principalement que l'erreur"
+" soit renvoyée localement, sans avoir à tenter l'exécution sur le serveur "
+"distant. Notez néanmoins que les vues <literal>information_schema</literal> "
+"indiqueront que la table distante est modifiable ou pas, suivant la "
+"configuration de cette option, et donc sans vérification du serveur distant."
+
+#. sect1/sect2/sect3/title
+#: postgres-fdw.sgml:648
+msgid "Truncatability Options"
+msgstr "Options de troncabilité"
+
+#. sect1/sect2/sect3/para
+#: postgres-fdw.sgml:651
+msgid ""
+"By default all foreign tables using <filename>postgres_fdw</filename> are "
+"assumed to be truncatable. This may be overridden using the following option:"
+msgstr ""
+"Par défaut, toutes les tables distantes utilisant "
+"<filename>postgres_fdw</filename> sont considérées comme troncable. Ceci peut"
+" être surchargé en utilisant l'option suivante&nbsp;:"
+
+#. sect1/sect2/sect3/variablelist/varlistentry/term
+#: postgres-fdw.sgml:658
+msgid "<literal>truncatable</literal> (<type>boolean</type>)"
+msgstr "<literal>truncatable</literal> (<type>boolean</type>)"
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:661
+msgid ""
+"This option controls whether <filename>postgres_fdw</filename> allows foreign"
+" tables to be truncated using the <command>TRUNCATE</command> command. It can"
+" be specified for a foreign table or a foreign server. A table-level option "
+"overrides a server-level option. The default is <literal>true</literal>."
+msgstr ""
+"Cette option contrôle si <filename>postgres_fdw</filename> permet aux tables "
+"distantes d'être tronquées en utilisant la commande "
+"<command>TRUNCATE</command>. Elle est disponible au niveau du server distant "
+"ainsi qu'à celui de la table distante. L'option au niveau table surcharge "
+"l'option au niveau serveur. La valeur par défaut est <literal>true</literal>."
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:669
+msgid ""
+"Of course, if the remote table is not in fact truncatable, an error would "
+"occur anyway. Use of this option primarily allows the error to be thrown "
+"locally without querying the remote server."
+msgstr ""
+"Bien sûr, si la table distante n'est en fait pas troncable, une erreur se "
+"produira de toute façon. L'utilisation principale de cette option permet que "
+"l'erreur soit déclenchée localement sans requêter le serveur distant."
+
+#. sect1/sect2/sect3/title
+#: postgres-fdw.sgml:679
+msgid "Importing Options"
+msgstr "Options d'import"
+
+#. sect1/sect2/sect3/para
+#: postgres-fdw.sgml:682
+msgid ""
+"<filename>postgres_fdw</filename> is able to import foreign table definitions"
+" using <xref linkend=\"sql-importforeignschema\"/>. This command creates "
+"foreign table definitions on the local server that match tables or views "
+"present on the remote server. If the remote tables to be imported have "
+"columns of user-defined data types, the local server must have compatible "
+"types of the same names."
+msgstr ""
+"<filename>postgres_fdw</filename> est capable d'importer les définitions des "
+"tables distantes en utilisant <xref linkend=\"sql-importforeignschema\"/>. "
+"Cette commande crée les définitions des tables distantes sur le serveur "
+"local, correspondant aux tables et vues présentes sur le serveur distant. Si "
+"les tables distantes à importer ont des colonnes de type défini par des "
+"utilisateurs, le serveur local doit avoir des types compatibles de même nom."
+
+#. sect1/sect2/sect3/para
+#: postgres-fdw.sgml:691
+msgid ""
+"Importing behavior can be customized with the following options (given in the"
+" <command>IMPORT FOREIGN SCHEMA</command> command):"
+msgstr ""
+"Le comportement de l'import est personnalisable avec les options suivantes (à"
+" fournir à la commande <command>IMPORT FOREIGN SCHEMA</command>)&nbsp;:"
+
+#. sect1/sect2/sect3/variablelist/varlistentry/term
+#: postgres-fdw.sgml:697
+msgid "<literal>import_collate</literal> (<type>boolean</type>)"
+msgstr "<literal>import_collate</literal> (<type>boolean</type>)"
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:700
+msgid ""
+"This option controls whether column <literal>COLLATE</literal> options are "
+"included in the definitions of foreign tables imported from a foreign server."
+" The default is <literal>true</literal>. You might need to turn this off if "
+"the remote server has a different set of collation names than the local "
+"server does, which is likely to be the case if it's running on a different "
+"operating system. If you do so, however, there is a very severe risk that the"
+" imported table columns' collations will not match the underlying data, "
+"resulting in anomalous query behavior."
+msgstr ""
+"Cette option contrôle si les options <literal>COLLATE</literal> d'une colonne"
+" sont inclus dans les définitions des tables distantes importées à partir "
+"d'un serveur distant. La valeur par défaut est <literal>true</literal>. Vous "
+"pourriez avoir besoin de la désactiver si le serveur distant possède un "
+"ensemble de noms de collation différent de celui du serveur local, ce qui "
+"risque d'être le cas s'il utilise un autre système d'exploitation. Néanmoins,"
+" si vous le faites, il existe un risque réel que les collations importées "
+"dans colonnes de la table ne correspondent pas aux données sous-jacentes, "
+"résultant en un comportement anormal des requêtes."
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:712
+msgid ""
+"Even when this parameter is set to <literal>true</literal>, importing columns"
+" whose collation is the remote server's default can be risky. They will be "
+"imported with <literal>COLLATE \"default\"</literal>, which will select the "
+"local server's default collation, which could be different."
+msgstr ""
+"Même quand ce paramètre est configuré à <literal>true</literal>, l'import des"
+" colonnes dont la collation est la valeur par défaut du serveur distant peut "
+"êre risqué. Elles seront importées avec <literal>COLLATE "
+"\"default\"</literal>, ce qui sélectionnera la collation par défaut du "
+"serveur local, qui pourrait être différent."
+
+#. sect1/sect2/sect3/variablelist/varlistentry/term
+#: postgres-fdw.sgml:721
+msgid "<literal>import_default</literal> (<type>boolean</type>)"
+msgstr "<literal>import_default</literal> (<type>boolean</type>)"
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:724
+msgid ""
+"This option controls whether column <literal>DEFAULT</literal> expressions "
+"are included in the definitions of foreign tables imported from a foreign "
+"server. The default is <literal>false</literal>. If you enable this option, "
+"be wary of defaults that might get computed differently on the local server "
+"than they would be on the remote server; <function>nextval()</function> is a "
+"common source of problems. The <command>IMPORT</command> will fail altogether"
+" if an imported default expression uses a function or operator that does not "
+"exist locally."
+msgstr ""
+"Cette option contrôle si les expressions <literal>DEFAULT</literal> d'une "
+"colonne sont incluses dans les définitions des tables distantes importées "
+"d'un serveur distant. La valeur par défaut est <literal>false</literal>. Si "
+"vous activez cette option, faites attention au fait que les valeurs par "
+"défaut pourraient être calculées différemment sur le serveur local et sur le "
+"serveur distant&nbsp;; par exemple, <function>nextval()</function> est une "
+"source habituelle de problèmes. La commande <command>IMPORT</command> "
+"échouera si une expression par défaut importée utilise une fonction ou un "
+"opérateur qui n'existe pas localement."
+
+#. sect1/sect2/sect3/variablelist/varlistentry/term
+#: postgres-fdw.sgml:736
+msgid "<literal>import_generated</literal> (<type>boolean</type>)"
+msgstr "<literal>import_generated</literal> (<type>boolean</type>)"
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:739
+msgid ""
+"This option controls whether column <literal>GENERATED</literal> expressions "
+"are included in the definitions of foreign tables imported from a foreign "
+"server. The default is <literal>true</literal>. The <command>IMPORT</command>"
+" will fail altogether if an imported generated expression uses a function or "
+"operator that does not exist locally."
+msgstr ""
+"Cette option contrôle si les expressions <literal>GENERATED</literal> de "
+"colonnes sont incluses dans les définitions des tables distantes importées à "
+"partir d'un serveur distant. La valeur par défaut est "
+"<literal>true</literal>. La commande <command>IMPORT</command> échouera si "
+"une expression importée utilise une fonction ou un opérateur qui n'existe pas"
+" localement."
+
+#. sect1/sect2/sect3/variablelist/varlistentry/term
+#: postgres-fdw.sgml:748
+msgid "<literal>import_not_null</literal> (<type>boolean</type>)"
+msgstr "<literal>import_not_null</literal> (<type>boolean</type>)"
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:751
+msgid ""
+"This option controls whether column <literal>NOT NULL</literal> constraints "
+"are included in the definitions of foreign tables imported from a foreign "
+"server. The default is <literal>true</literal>."
+msgstr ""
+"Cette option contrôle si les contraintes <literal>NOT NULL</literal> des "
+"colonnes sont incluses dans les définitions des tables distantes importées à "
+"partir d'un serveur distant. La valeur par défaut est "
+"<literal>true</literal>."
+
+#. sect1/sect2/sect3/para
+#: postgres-fdw.sgml:760
+msgid ""
+"Note that constraints other than <literal>NOT NULL</literal> will never be "
+"imported from the remote tables. Although "
+"<productname>PostgreSQL</productname> does support check constraints on "
+"foreign tables, there is no provision for importing them automatically, "
+"because of the risk that a constraint expression could evaluate differently "
+"on the local and remote servers. Any such inconsistency in the behavior of a "
+"check constraint could lead to hard-to-detect errors in query optimization. "
+"So if you wish to import check constraints, you must do so manually, and you "
+"should verify the semantics of each one carefully. For more detail about the "
+"treatment of check constraints on foreign tables, see <xref linkend=\"sql-"
+"createforeigntable\"/>."
+msgstr ""
+"Notez que les contraintes autres que <literal>NOT NULL</literal> ne seront "
+"jamais importées des tables distantes. Bien que "
+"<productname>PostgreSQL</productname> supporte les contraintes "
+"<literal>CHECK</literal> sur les tables distantes, rien n'existe pour les "
+"importer automatiquement à cause du risque qu'une expression de contrainte "
+"puisse être évaluée différemment entre les serveurs local et distant. Toute "
+"incohérence du comportement d'une contrainte <literal>CHECK</literal> "
+"pourrait amener des erreurs difficile à détecter dans l'optimisation des "
+"requêtes. Donc, si vous souhaitez importer les contraintes "
+"<literal>CHECK</literal>, vous devez le faire manuellement et vous devez "
+"vérifier la sémantique de chaque contrainte avec attention. Pour plus de "
+"détails sur le traitement des contraintes <literal>CHECK</literal> sur les "
+"tables distantes, voir <xref linkend=\"sql-createforeigntable\"/>."
+
+#. sect1/sect2/sect3/para
+#: postgres-fdw.sgml:774
+msgid ""
+"Tables or foreign tables which are partitions of some other table are "
+"imported only when they are explicitly specified in <literal>LIMIT "
+"TO</literal> clause. Otherwise they are automatically excluded from <xref "
+"linkend=\"sql-importforeignschema\"/>. Since all data can be accessed through"
+" the partitioned table which is the root of the partitioning hierarchy, "
+"importing only partitioned tables should allow access to all the data without"
+" creating extra objects."
+msgstr ""
+"Les tables ou tables distantes qui sont des partitions d'autres tables ne "
+"sont importées que lorsqu'elles sont explicitement spécifiées dans la clause "
+"<literal>LIMIT TO</literal>. Sinon, elles sont automatiquement exclues de "
+"<xref linkend=\"sql-importforeignschema\"/>. Étant donné que toutes les "
+"données sont accessibles via la table partitionnée qui constitue la racine de"
+" la hiérarchie de partitionnement, l'importation des seules tables "
+"partitionnées devrait permettre d'accéder à l'ensemble des données sans créer"
+" d'objets supplémentaires."
+
+#. sect1/sect2/sect3/title
+#: postgres-fdw.sgml:787
+msgid "Connection Management Options"
+msgstr "Options de gestion de connexions"
+
+#. sect1/sect2/sect3/para
+#: postgres-fdw.sgml:790
+msgid ""
+"By default, all connections that <filename>postgres_fdw</filename> "
+"establishes to foreign servers are kept open in the local session for re-use."
+msgstr ""
+"Par défaut, toutes les connexions que <filename>postgres_fdw</filename> "
+"établit au serveur distant sont conservées ouvertes en session locale pour "
+"une réutilisation."
+
+#. sect1/sect2/sect3/variablelist/varlistentry/term
+#: postgres-fdw.sgml:798
+msgid "<literal>keep_connections</literal> (<type>boolean</type>)"
+msgstr "<literal>keep_connections</literal> (<type>boolean</type>)"
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:801
+msgid ""
+"This option controls whether <filename>postgres_fdw</filename> keeps the "
+"connections to the foreign server open so that subsequent queries can re-use "
+"them. It can only be specified for a foreign server. The default is "
+"<literal>on</literal>. If set to <literal>off</literal>, all connections to "
+"this foreign server will be discarded at the end of each transaction."
+msgstr ""
+"Cette option contrôle si <filename>postgres_fdw</filename> conserve les "
+"connexions au serveur distant ouvertes, permettant aux requêtes ultérieures "
+"de les réutiliser. Elle n'est disponible qu'au niveau serveur distant. La "
+"valeur par défaut est <literal>on</literal>. Si elle est configurée à "
+"<literal>off</literal>, toutes les connexions à ce serveur distant seront "
+"supprimées à la fin de chaque transaction."
+
+#. sect1/sect2/sect3/variablelist/varlistentry/term
+#: postgres-fdw.sgml:812
+msgid "<literal>use_scram_passthrough</literal> (<type>boolean</type>)"
+msgstr "<literal>use_scram_passthrough</literal> (<type>boolean</type>)"
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:815
+msgid ""
+"This option controls whether <filename>postgres_fdw</filename> will use the "
+"SCRAM pass-through authentication to connect to the foreign server. It can be"
+" specified for a foreign server or a user mapping. A user mapping setting "
+"overrides the foreign server setting. With SCRAM pass-through authentication,"
+" <filename>postgres_fdw</filename> uses SCRAM-hashed secrets instead of "
+"plain-text user passwords to connect to the remote server. This avoids "
+"storing plain-text user passwords in PostgreSQL system catalogs."
+msgstr ""
+"Cette option contrôle si <filename>postgres_fdw</filename> utilisera "
+"l'authentification SCRAM pour se connecter au serveur distant. Elle peut être"
+" spécifiée au niveau du serveur distant ou d'une correspondance "
+"d'utilisateur. La configuration d'une correspondance d'utilisateur surcharge "
+"la configuration du serveur distant. Avec l'authentification SCRAM, "
+"<filename>postgres_fdw</filename> utilise des secrets hachés avec SCRAM au "
+"lieu de mots de passe en clair pour se connecter au serveur distant. Ceci "
+"évite d'enregistrer les mots de passe en clair dans les catalogues systèmes "
+"de PostgreSQL."
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:827
+msgid "To use SCRAM pass-through authentication:"
+msgstr "Pour utiliser une authentification SCRAM&nbsp;:"
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para
+#: postgres-fdw.sgml:831
+msgid ""
+"The remote server must request the <literal>scram-sha-256</literal> "
+"authentication method; otherwise, the connection will fail."
+msgstr ""
+"Le serveur distant doit demander la méthode d'authentification "
+"<literal>scram-sha-256</literal>&nbsp;; sinon la connexion échouera."
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para
+#: postgres-fdw.sgml:838
+msgid ""
+"The remote server can be of any PostgreSQL version that supports SCRAM. "
+"Support for <literal>use_scram_passthrough</literal> is only required on the "
+"client side (FDW side)."
+msgstr ""
+"Le serveur distant peut être de n'importe quel version de PostgreSQL qui "
+"accepte SCRAM. Le support de <literal>use_scram_passthrough</literal> est "
+"seulement requis sur le client (côté FDW)."
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para
+#: postgres-fdw.sgml:846
+msgid "The user mapping password is not used."
+msgstr "Le mot de passe de la correspondance d'utiliser n'est pas utilisé."
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para
+#: postgres-fdw.sgml:852
+msgid ""
+"The server running <filename>postgres_fdw</filename> and the remote server "
+"must have identical SCRAM secrets (encrypted passwords) for the user being "
+"used on <filename>postgres_fdw</filename> to authenticate on the foreign "
+"server (same salt and iterations, not merely the same password)."
+msgstr ""
+"Le serveur exécutant <filename>postgres_fdw</filename> et le serveur distant "
+"doivent avoir des secrets SCRAM identiques (mots de passe chiffrés) pour que "
+"l'utilisateur de <filename>postgres_fdw</filename> puisse s'authentifier sur "
+"le serveur distant (même sel et itérations, pas uniquement le même mot de "
+"passe)."
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para
+#: postgres-fdw.sgml:860
+msgid ""
+"As a corollary, if FDW connections to multiple hosts are to be made, for "
+"example for partitioned foreign tables/sharding, then all hosts must have "
+"identical SCRAM secrets for the users involved."
+msgstr ""
+"En corollaire, si les connexions FDW aux hôtes multiples sont faites, par "
+"exemple pour les tables distantes partitionnées, alors tous les hôtes doivent"
+" avoir des secrets SCRAM identiques pour les utilisateurs impliqués."
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para
+#: postgres-fdw.sgml:868
+msgid ""
+"The current session on the PostgreSQL instance that makes the outgoing FDW "
+"connections also must also use SCRAM authentication for its incoming client "
+"connection. (Hence <quote>pass-through</quote>: SCRAM must be used going in "
+"and out.) This is a technical requirement of the SCRAM protocol."
+msgstr ""
+"La session actuelle sur l'instance PostgreSQL qui fait les connexions FDW "
+"sortantes doit aussi utiliser l'authentification SCRAM pour les connexions "
+"clientes arrivant. (D'où le terme de <quote>pass-through</quote>&nbsp;: SCRAM"
+" doit être utilisé pour entrer et sortir.) C'est un requis technique du "
+"protocole SCRAM."
+
+#. sect1/sect2/title
+#: postgres-fdw.sgml:892
+msgid "Functions"
+msgstr "Fonctions"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: postgres-fdw.sgml:896
+msgid ""
+"<function>postgres_fdw_get_connections( IN check_conn boolean DEFAULT false, "
+"OUT server_name text, OUT user_name text, OUT valid boolean, OUT used_in_xact"
+" boolean, OUT closed boolean, OUT remote_backend_pid int4) returns setof "
+"record</function>"
+msgstr ""
+"<function>postgres_fdw_get_connections( IN check_conn boolean DEFAULT false, "
+"OUT server_name text, OUT user_name text, OUT valid boolean, OUT used_in_xact"
+" boolean, OUT closed boolean, OUT remote_backend_pid int4) returns setof "
+"record</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:903
+msgid ""
+"This function returns information about all open connections postgres_fdw has"
+" established from the local session to foreign servers. If there are no open "
+"connections, no records are returned."
+msgstr ""
+"Cette fonction renvoie des informations sur toutes les connexions ouvertes "
+"que postgres_fdw a établi à partir de la session locale aux serveurs "
+"distants. Si aucune connexion n'a été ouverte, aucun enregistrement n'est "
+"renvoyé."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:908
+msgid ""
+"If <literal>check_conn</literal> is set to <literal>true</literal>, the "
+"function checks the status of each connection and shows the result in the "
+"<literal>closed</literal> column. This feature is currently available only on"
+" systems that support the non-standard <symbol>POLLRDHUP</symbol> extension "
+"to the <symbol>poll</symbol> system call, including Linux. This is useful to "
+"check if all connections used within a transaction are still open. If any "
+"connections are closed, the transaction cannot be committed successfully, so "
+"it is better to roll back as soon as a closed connection is detected, rather "
+"than continuing to the end. Users can roll back the transaction immediately "
+"if the function reports connections where both "
+"<literal>used_in_xact</literal> and <literal>closed</literal> are "
+"<literal>true</literal>."
+msgstr ""
+"Si <literal>check_conn</literal> est configuré à <literal>true</literal>, la "
+"fonction vérifie le statut de chaque connexion et affiche le résultat dans la"
+" colonne <literal>closed</literal>. Cette fonctionnalité est actuellement "
+"seulement disponible sur les systèmes qui supportent l'extension non standard"
+" <symbol>POLLRDHUP</symbol> pour l'appel système <symbol>poll</symbol>, ceci "
+"incluant Linux. C'est utile pour vérifier si toutes les connexions utilisées "
+"dans une transaction sont toujours ouvertes. Si une connexion est fermée, la "
+"transaction ne pourra pas être validée avec succès, donc il est préférable "
+"d'annuler dès qu'une connexion fermée est détectée, plutôt que de continuer "
+"jusqu'à la fin. Les utilisateurs peuvent annuler la transaction immédiatement"
+" si la fonction renvoie les connexions où <literal>used_in_xact</literal> et "
+"<literal>closed</literal> valent <literal>true</literal>."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:924
+msgid "Example usage of the function:"
+msgstr ""
+"Les colonnes en sortie sont décrites dans <xref linkend=\"postgres-fdw-get-"
+"connections-columns\"/>."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/title
+#: postgres-fdw.sgml:938
+msgid "<function>postgres_fdw_get_connections</function> Output Columns"
+msgstr ""
+"Colonnes en sortie de <function>postgres_fdw_get_connections</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/thead/row/entry
+#: postgres-fdw.sgml:942
+msgid "Column"
+msgstr "Colonne"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/thead/row/entry
+#: postgres-fdw.sgml:943
+msgid "Type"
+msgstr "Type"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/thead/row/entry
+#: postgres-fdw.sgml:944
+msgid "Description"
+msgstr "Description"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: postgres-fdw.sgml:950
+msgid "<structfield>server_name</structfield>"
+msgstr "<structfield>server_name</structfield>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: postgres-fdw.sgml:951 postgres-fdw.sgml:960
+msgid "<type>text</type>"
+msgstr "<type>text</type>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: postgres-fdw.sgml:953
+msgid ""
+"The foreign server name of this connection. If the server is dropped but the "
+"connection remains open (i.e., marked as invalid), this will be "
+"<literal>NULL</literal>."
+msgstr ""
+"Le nom du serveur distant de cette connexion. Si le serveur est supprimé mais"
+" que la connexion reste ouverte (c'est-à-dire marquée comme invalide), ce "
+"sera toujours <literal>NULL</literal>."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: postgres-fdw.sgml:959
+msgid "<structfield>user_name</structfield>"
+msgstr "<structfield>user_name</structfield>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: postgres-fdw.sgml:962
+msgid ""
+"Name of the local user mapped to the foreign server of this connection, or "
+"<literal>public</literal> if a public mapping is used. If the user mapping is"
+" dropped but the connection remains open (i.e., marked as invalid), this will"
+" be <literal>NULL</literal>."
+msgstr ""
+"Nom de l'utilisation local utilisé pour le serveur distant de cette "
+"connexion, ou <literal>public</literal> si public est utilisé. Si la "
+"correspondance d'utilisateur est supprimée mais que la connexion reste "
+"ouverte (c'est-à-dire marquée comme invalide), ce sera toujours "
+"<literal>NULL</literal>."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: postgres-fdw.sgml:969
+msgid "<structfield>valid</structfield>"
+msgstr "<structfield>valid</structfield>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: postgres-fdw.sgml:970 postgres-fdw.sgml:981 postgres-fdw.sgml:988
+msgid "<type>boolean</type>"
+msgstr "<type>boolean</type>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: postgres-fdw.sgml:972
+msgid ""
+"False if this connection is invalid, meaning it is used in the current "
+"transaction, but its foreign server or user mapping has been changed or "
+"dropped. The invalid connection will be closed at the end of the transaction."
+" True is returned otherwise."
+msgstr ""
+"False si cette connexion est invalide, signifiant qu'elle est utilisée dans "
+"la transaction actuelle mais que son serveur distant ou sa correspondance "
+"d'utilisateur a été modifiée ou supprimée. La connexion invalide sera fermée "
+"à la fin de la transaction. Sinon true est renvoyée."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: postgres-fdw.sgml:980
+msgid "<structfield>used_in_xact</structfield>"
+msgstr "<structfield>used_in_xact</structfield>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: postgres-fdw.sgml:983
+msgid "True if this connection is used in the current transaction."
+msgstr "True si cette connexion est utilisée dans la transaction actuelle."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: postgres-fdw.sgml:987
+msgid "<structfield>closed</structfield>"
+msgstr "<structfield>closed</structfield>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: postgres-fdw.sgml:990
+msgid ""
+"True if this connection is closed, false otherwise. <literal>NULL</literal> "
+"is returned if <literal>check_conn</literal> is set to "
+"<literal>false</literal> or if the connection status check is not available "
+"on this platform."
+msgstr ""
+"True si cette connexion est fermée, false sinon. <literal>NULL</literal> est "
+"renvoyé si <literal>check_conn</literal> est configuré à "
+"<literal>false</literal> ou si la vérification du statut de la connexion "
+"n'est pas disponible sur cette plateforme."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: postgres-fdw.sgml:997
+msgid "<structfield>remote_backend_pid</structfield>"
+msgstr "<structfield>remote_backend_pid</structfield>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: postgres-fdw.sgml:998
+msgid "<type>int4</type>"
+msgstr "<type>int4</type>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/table/tgroup/tbody/row/entry
+#: postgres-fdw.sgml:1000
+msgid ""
+"Process ID of the remote backend, on the foreign server, handling the "
+"connection. If the remote backend is terminated and the connection is closed "
+"(with <literal>closed</literal> set to <literal>true</literal>), this still "
+"shows the process ID of the terminated backend."
+msgstr ""
+"Identifiant du processus serveur distant, sur le serveur distant, gérant la "
+"connexion. Si le processus distant est arrêté et que la connexion est fermée "
+"(avec <literal>closed</literal> configuré à <literal>true</literal>), ceci "
+"montre toujours l'identifiant de processus du processus serveur arrêté."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: postgres-fdw.sgml:1015
+msgid ""
+"<function>postgres_fdw_disconnect(server_name text) returns "
+"boolean</function>"
+msgstr ""
+"<function>postgres_fdw_disconnect(server_name text) retourne un "
+"boolean</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:1018
+msgid ""
+"This function discards the open connections that are established by "
+"<filename>postgres_fdw</filename> from the local session to the foreign "
+"server with the given name. Note that there can be multiple connections to "
+"the given server using different user mappings. If the connections are used "
+"in the current local transaction, they are not disconnected and warning "
+"messages are reported. This function returns <literal>true</literal> if it "
+"disconnects at least one connection, otherwise <literal>false</literal>. If "
+"no foreign server with the given name is found, an error is reported. Example"
+" usage of the function:"
+msgstr ""
+"Cette fonction supprime les connexions ouvertes qui sont établies par "
+"<filename>postgres_fdw</filename> depuis une session locale à un serveur "
+"distant avec un nom donné. Notez qu'il peut y avoir de multiples connexions "
+"au serveur distant donné en utilisant différentes correspondances "
+"d'utilisateur. Si les connexions sont utilisées dans la transaction courante "
+"locale, elles ne sont pas déconnectées et des messages d'alerte sont "
+"affichés. La fonction retourne <literal>true</literal> si elle déconnecte au "
+"moins une connexion, sinon <literal>false</literal>. Si aucun serveur distant"
+" avec un nom donné n'est trouvé, une erreur est affichée. Exemple "
+"d'utilisation de la fonction&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: postgres-fdw.sgml:1039
+msgid "<function>postgres_fdw_disconnect_all() returns boolean</function>"
+msgstr "<function>postgres_fdw_disconnect_all() retourne un boolean</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:1042
+msgid ""
+"This function discards all the open connections that are established by "
+"<filename>postgres_fdw</filename> from the local session to foreign servers. "
+"If the connections are used in the current local transaction, they are not "
+"disconnected and warning messages are reported. This function returns "
+"<literal>true</literal> if it disconnects at least one connection, otherwise "
+"<literal>false</literal>. Example usage of the function:"
+msgstr ""
+"La fonction supprime toutes les connexions ouvertes établies par "
+"<filename>postgres_fdw</filename> depuis la session locale au serveur "
+"distant. Si les connexions sont utilisées dans la transaction locale "
+"courante, elles ne sont pas déconnectées et des messages d'alerte sont "
+"affichés. La fonction retourne <literal>true</literal> si elle déconnecte au "
+"moins une connexion, sinon <literal>false</literal>. Exemple d'utilisation de"
+" la fonction&nbsp;:"
+
+#. sect1/sect2/title
+#: postgres-fdw.sgml:1063
+msgid "Connection Management"
+msgstr "Gestion des connexions"
+
+#. sect1/sect2/para
+#: postgres-fdw.sgml:1066
+msgid ""
+"<filename>postgres_fdw</filename> establishes a connection to a foreign "
+"server during the first query that uses a foreign table associated with the "
+"foreign server. By default this connection is kept and re-used for subsequent"
+" queries in the same session. This behavior can be controlled using "
+"<literal>keep_connections</literal> option for a foreign server. If multiple "
+"user identities (user mappings) are used to access the foreign server, a "
+"connection is established for each user mapping."
+msgstr ""
+"<filename>postgres_fdw</filename> établit une connexion au serveur distant "
+"lors de la première requête qui utilise une table distante associée avec le "
+"serveur distant. Par défaut cette connexion est conservée et ré-utilisée pour"
+" les requêtes suivantes dans la même session. Ce comportement peut être "
+"contrôlé en utilisant l'option <literal>keep_connections</literal> pour un "
+"serveur distant. Si plusieurs correspondances d'utilisateur sont utilisées "
+"pour accéder au serveur distant, une connexion est établie pour chaque "
+"correspondance d'utilisateur."
+
+#. sect1/sect2/para
+#: postgres-fdw.sgml:1077
+msgid ""
+"When changing the definition of or removing a foreign server or a user "
+"mapping, the associated connections are closed. But note that if any "
+"connections are in use in the current local transaction, they are kept until "
+"the end of the transaction. Closed connections will be re-established when "
+"they are necessary by future queries using a foreign table."
+msgstr ""
+"Lors de changement de la définition ou suppression d'un serveur distant ou de"
+" correspondances d'utilisateur, les connexions associées sont fermées. Mais "
+"notez que si des connexions sont utilisées dans la transaction locale "
+"courante, elles sont conservées jusqu'à la fin de transaction. Les connexions"
+" fermées seront ré-établies quand cela sera nécessaire par les futures "
+"requêtes utilisant une table distante."
+
+#. sect1/sect2/para
+#: postgres-fdw.sgml:1086
+msgid ""
+"Once a connection to a foreign server has been established, it's by default "
+"kept until the local or corresponding remote session exits. To disconnect a "
+"connection explicitly, <literal>keep_connections</literal> option for a "
+"foreign server may be disabled, or "
+"<function>postgres_fdw_disconnect</function> and "
+"<function>postgres_fdw_disconnect_all</function> functions may be used. For "
+"example, these are useful to close connections that are no longer necessary, "
+"thereby releasing connections on the foreign server."
+msgstr ""
+"Une fois qu'une connexion à un serveur distant a été établie, elle est par "
+"défaut conservée jusqu'à ce que la session locale ou distante correspondante "
+"termine. Pour déconnecter une connexion explicitement, l'option "
+"<literal>keep_connections</literal> pour un serveur distant peut être "
+"désactivée. Il est possible aussi d'utiliser les fonctions "
+"<function>postgres_fdw_disconnect</function> et "
+"<function>postgres_fdw_disconnect_all</function>. Par exemple, ces dernières "
+"sont utiles pour fermer les connexions qui ne sont plus nécessaires, libérant"
+" ainsi les connexions sur le serveur distant."
+
+#. sect1/sect2/title
+#: postgres-fdw.sgml:1126
+msgid "Transaction Management"
+msgstr "Gestion des transactions"
+
+#. sect1/sect2/para
+#: postgres-fdw.sgml:1129
+msgid ""
+"During a query that references any remote tables on a foreign server, "
+"<filename>postgres_fdw</filename> opens a transaction on the remote server if"
+" one is not already open corresponding to the current local transaction. The "
+"remote transaction is committed or aborted when the local transaction commits"
+" or aborts. Savepoints are similarly managed by creating corresponding remote"
+" savepoints."
+msgstr ""
+"Lorsqu'une requête référence des tables sur un serveur distant, "
+"<filename>postgres_fdw</filename> ouvre une transaction sur le serveur "
+"distant si une transaction n'est pas déjà ouverte pour la transaction locale "
+"en cours. La transaction distante est validée ou annulée suivant que la "
+"transaction locale est validée ou annulée. Les points de sauvegardes sont "
+"gérés de la même façon en créant les points de sauvegarde correspondants."
+
+#. sect1/sect2/para
+#: postgres-fdw.sgml:1138
+msgid ""
+"The remote transaction uses <literal>SERIALIZABLE</literal> isolation level "
+"when the local transaction has <literal>SERIALIZABLE</literal> isolation "
+"level; otherwise it uses <literal>REPEATABLE READ</literal> isolation level. "
+"This choice ensures that if a query performs multiple table scans on the "
+"remote server, it will get snapshot-consistent results for all the scans. A "
+"consequence is that successive queries within a single transaction will see "
+"the same data from the remote server, even if concurrent updates are "
+"occurring on the remote server due to other activities. That behavior would "
+"be expected anyway if the local transaction uses "
+"<literal>SERIALIZABLE</literal> or <literal>REPEATABLE READ</literal> "
+"isolation level, but it might be surprising for a <literal>READ "
+"COMMITTED</literal> local transaction. A future "
+"<productname>PostgreSQL</productname> release might modify these rules."
+msgstr ""
+"La transaction distante utilise le niveau d'isolation "
+"<literal>SERIALIZABLE</literal> quand la transaction locale a le niveau "
+"<literal>SERIALIZABLE</literal>. Dans les cas contraires, elle utilise le "
+"niveau <literal>REPEATABLE READ</literal>. Ce choix assure que, si une "
+"requête réalise plusieurs parcours de table sur le serveur distant, elle "
+"obtiendra des résultats cohérents pour tous les parcours. Une conséquence est"
+" que les requêtes successives à l'intérieur d'une seule transaction verront "
+"les mêmes données provenant du serveur distant, même si des mises à jour sont"
+" réalisées en même temps avec l'activité standard du serveur. Ce comportement"
+" serait attendue de toute façon si la transaction locale utilise le niveau "
+"d'isolation <literal>SERIALIZABLE</literal> ou <literal>REPEATABLE "
+"READ</literal> mais elle pourrait surprendre pour une transaction locale en "
+"niveau <literal>READ COMMITTED</literal>. Une prochaine version de "
+"<productname>PostgreSQL</productname> pourrait modifier ce comportement."
+
+#. sect1/sect2/para
+#: postgres-fdw.sgml:1168
+msgid ""
+"Note that it is currently not supported by <filename>postgres_fdw</filename> "
+"to prepare the remote transaction for two-phase commit."
+msgstr ""
+"Notez que <filename>postgres_fdw</filename> ne supporte pas actuellement de "
+"préparer la transaction distante pour une validation en deux phases (2PC)."
+
+#. sect1/sect2/title
+#: postgres-fdw.sgml:1175
+msgid "Remote Query Optimization"
+msgstr "Optimisation des requêtes distantes"
+
+#. sect1/sect2/para
+#: postgres-fdw.sgml:1178
+msgid ""
+"<filename>postgres_fdw</filename> attempts to optimize remote queries to "
+"reduce the amount of data transferred from foreign servers. This is done by "
+"sending query <literal>WHERE</literal> clauses to the remote server for "
+"execution, and by not retrieving table columns that are not needed for the "
+"current query. To reduce the risk of misexecution of queries, "
+"<literal>WHERE</literal> clauses are not sent to the remote server unless "
+"they use only data types, operators, and functions that are built-in or "
+"belong to an extension that's listed in the foreign server's "
+"<literal>extensions</literal> option. Operators and functions in such clauses"
+" must be <literal>IMMUTABLE</literal> as well. For an "
+"<command>UPDATE</command> or <command>DELETE</command> query, "
+"<filename>postgres_fdw</filename> attempts to optimize the query execution by"
+" sending the whole query to the remote server if there are no query "
+"<literal>WHERE</literal> clauses that cannot be sent to the remote server, no"
+" local joins for the query, no row-level local <literal>BEFORE</literal> or "
+"<literal>AFTER</literal> triggers or stored generated columns on the target "
+"table, and no <literal>CHECK OPTION</literal> constraints from parent views. "
+"In <command>UPDATE</command>, expressions to assign to target columns must "
+"use only built-in data types, <literal>IMMUTABLE</literal> operators, or "
+"<literal>IMMUTABLE</literal> functions, to reduce the risk of misexecution of"
+" the query."
+msgstr ""
+"<filename>postgres_fdw</filename> tente d'optimiser les requêtes distantes "
+"pour réduire la quantité de données transférées depuis les serveurs distants."
+" Cela se fait en envoyant les clauses <literal>WHERE</literal> au serveur "
+"distant pour exécution, et en ne récupérant que les colonnes nécessaires pour"
+" la requête courante. Pour réduire le risque de mauvaise exécution des "
+"requêtes, les clauses <literal>WHERE</literal> ne sont pas envoyées au "
+"serveur distant sauf si elles utilisent seulement des types de données, "
+"opérateurs et fonctions intégrées ou appartenant à une extension listée dans "
+"l'option <literal>extensions</literal> du serveur distant. Les opérateurs et "
+"fonctions dans ce type de clause doivent aussi être "
+"<literal>IMMUTABLE</literal>. Pour une requête <command>UPDATE</command> ou "
+"<command>DELETE</command>, <filename>postgres_fdw</filename> tente "
+"d'optimiser l'exécution de la requête en envoyant la requête complète au "
+"serveur distant s'il n'existe pas de clauses <literal>WHERE</literal> pouvant"
+" être envoyées au serveur distant, pas de jointures locales pour la requête, "
+"pas de triggers <literal>BEFORE</literal> ou <literal>AFTER</literal> au "
+"niveau ligne ou de colonnes calculées automatiquement sur la table cible, et "
+"pas de contraintes <literal>CHECK OPTION</literal> pour les vues parentes. "
+"Dans un <command>UPDATE</command>, les expressions à affecter aux colonnes "
+"cibles doivent seulement utiliser les types de données intégrées, les "
+"opérateurs ou les fonctions <literal>IMMUTABLE</literal> pour réduire le "
+"risque de mauvaise exécution de la requête."
+
+#. sect1/sect2/para
+#: postgres-fdw.sgml:1202
+msgid ""
+"When <filename>postgres_fdw</filename> encounters a join between foreign "
+"tables on the same foreign server, it sends the entire join to the foreign "
+"server, unless for some reason it believes that it will be more efficient to "
+"fetch rows from each table individually, or unless the table references "
+"involved are subject to different user mappings. While sending the "
+"<literal>JOIN</literal> clauses, it takes the same precautions as mentioned "
+"above for the <literal>WHERE</literal> clauses."
+msgstr ""
+"Quand <filename>postgres_fdw</filename> rencontre une jointure entre des "
+"tables externes sur le même serveur distant, il envoie la jointure entière au"
+" serveur distant, sauf s'il pense qu'il sera plus efficace de récupérer les "
+"lignes de chaque table individuellement ou si les références de table sont "
+"sujet à des correspondances d'utilisateur différentes. Lors de l'envoi des "
+"clauses <literal>JOIN</literal>, il prend les mêmes précautions que "
+"mentionnées ci-dessus pour les clauses <literal>WHERE</literal>."
+
+#. sect1/sect2/para
+#: postgres-fdw.sgml:1212
+msgid ""
+"The query that is actually sent to the remote server for execution can be "
+"examined using <command>EXPLAIN VERBOSE</command>."
+msgstr ""
+"La requête envoyée au serveur distant pour exécution peut être examinée en "
+"utilisant <command>EXPLAIN VERBOSE</command>."
+
+#. sect1/sect2/title
+#: postgres-fdw.sgml:1218
+msgid "Remote Query Execution Environment"
+msgstr "Environnement d'exécution de requêtes distantes"
+
+#. sect1/sect2/para
+#: postgres-fdw.sgml:1221
+msgid ""
+"In the remote sessions opened by <filename>postgres_fdw</filename>, the <xref"
+" linkend=\"guc-search-path\"/> parameter is set to just "
+"<literal>pg_catalog</literal>, so that only built-in objects are visible "
+"without schema qualification. This is not an issue for queries generated by "
+"<filename>postgres_fdw</filename> itself, because it always supplies such "
+"qualification. However, this can pose a hazard for functions that are "
+"executed on the remote server via triggers or rules on remote tables. For "
+"example, if a remote table is actually a view, any functions used in that "
+"view will be executed with the restricted search path. It is recommended to "
+"schema-qualify all names in such functions, or else attach <literal>SET "
+"search_path</literal> options (see <xref linkend=\"sql-createfunction\"/>) to"
+" such functions to establish their expected search path environment."
+msgstr ""
+"Dans les sessions distantes ouvertes par <filename>postgres_fdw</filename>, "
+"le paramètre <xref linkend=\"guc-search-path\"/> est configuré à "
+"<literal>pg_catalog</literal>, pour que seuls les objets internes soient "
+"visibles, sauf utilisant d'un nom de schéma. Ceci n'est pas un problème pour "
+"les requêtes générées par <filename>postgres_fdw</filename> lui-même car il "
+"fournit toujours ce type de qualification. Néanmoins, cela peut se révéler "
+"problématique pour les fonctions exécutées sur le serveur distant via des "
+"triggers ou des règles sur les tables distantes. Par exemple, si une table "
+"distante est en fait une vue, toute fonction utilisée dans cette vue sera "
+"exécutée avec le chemin de recherche restreint. Il est recommandé de "
+"qualifier tous les noms dans ce type de fonctions ou de leur attacher une "
+"option <literal>SET search_path</literal> (voir <xref linkend=\"sql-"
+"createfunction\"/>) pour établir le chemin de recherche attendu."
+
+#. sect1/sect2/para
+#: postgres-fdw.sgml:1237
+msgid ""
+"<filename>postgres_fdw</filename> likewise establishes remote session "
+"settings for various parameters:"
+msgstr ""
+"De même, <filename>postgres_fdw</filename> établie une configuration des "
+"sessions distantes pour différents paramètres :"
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: postgres-fdw.sgml:1242
+msgid "<xref linkend=\"guc-timezone\"/> is set to <literal>UTC</literal>"
+msgstr "<xref linkend=\"guc-timezone\"/> est positionné à <literal>UTC</literal>"
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: postgres-fdw.sgml:1247
+msgid "<xref linkend=\"guc-datestyle\"/> is set to <literal>ISO</literal>"
+msgstr "<xref linkend=\"guc-datestyle\"/> est positionné à <literal>ISO</literal>"
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: postgres-fdw.sgml:1252
+msgid "<xref linkend=\"guc-intervalstyle\"/> is set to <literal>postgres</literal>"
+msgstr ""
+"<xref linkend=\"guc-intervalstyle\"/> est positionné à "
+"<literal>postgres</literal>"
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: postgres-fdw.sgml:1257
+msgid ""
+"<xref linkend=\"guc-extra-float-digits\"/> is set to <literal>3</literal> for"
+" remote servers 9.0 and newer and is set to <literal>2</literal> for older "
+"versions"
+msgstr ""
+"<xref linkend=\"guc-extra-float-digits\"/> est positionné à "
+"<literal>3</literal> pour les serveurs distants de version 9.0 et après et "
+"est positionné à <literal>2</literal> pour les versions plus anciennes"
+
+#. sect1/sect2/para
+#: postgres-fdw.sgml:1262
+msgid ""
+"These are less likely to be problematic than <varname>search_path</varname>, "
+"but can be handled with function <literal>SET</literal> options if the need "
+"arises."
+msgstr ""
+"Ces paramètres sont moins à même d'être problématique que "
+"<varname>search_path</varname>, mais ils peuvent être gérés avec les options "
+"de fonction <literal>SET</literal> si le besoin devait se faire sentir."
+
+#. sect1/sect2/para
+#: postgres-fdw.sgml:1267
+msgid ""
+"It is <emphasis>not</emphasis> recommended that you override this behavior by"
+" changing the session-level settings of these parameters; that is likely to "
+"cause <filename>postgres_fdw</filename> to malfunction."
+msgstr ""
+"Il n'est <emphasis>pas</emphasis> recommandé de surcharger ce comportement en"
+" modifiant la configuration de la session pour ces paramètres. Cela peut être"
+" la cause d'un mauvais fonctionnement de <filename>postgres_fdw</filename>."
+
+#. sect1/sect2/title
+#: postgres-fdw.sgml:1274
+msgid "Cross-Version Compatibility"
+msgstr "Compatibilité entre versions"
+
+#. sect1/sect2/para
+#: postgres-fdw.sgml:1277
+msgid ""
+"<filename>postgres_fdw</filename> can be used with remote servers dating back"
+" to <productname>PostgreSQL</productname> 8.3. Read-only capability is "
+"available back to 8.1."
+msgstr ""
+"<filename>postgres_fdw</filename> peut être utilisé avec les serveurs "
+"distants de version 8.3 et ultérieures. En lecture seule, il est possible "
+"d'aller aussi loin que la 8.1."
+
+#. sect1/sect2/para
+#: postgres-fdw.sgml:1282
+msgid ""
+"A limitation however is that <filename>postgres_fdw</filename> generally "
+"assumes that immutable built-in functions and operators are safe to send to "
+"the remote server for execution, if they appear in a <literal>WHERE</literal>"
+" clause for a foreign table. Thus, a built-in function that was added since "
+"the remote server's release might be sent to it for execution, resulting in "
+"<quote>function does not exist</quote> or a similar error. This type of "
+"failure can be worked around by rewriting the query, for example by embedding"
+" the foreign table reference in a sub-<literal>SELECT</literal> with "
+"<literal>OFFSET 0</literal> as an optimization fence, and placing the "
+"problematic function or operator outside the sub-<literal>SELECT</literal>."
+msgstr ""
+"Néanmoins, une limitation est que <filename>postgres_fdw</filename> assume "
+"généralement que les fonctions et opérateurs internes immutables sont sûrs "
+"pour être envoyés au serveur distant pour exécution s'ils apparaissent dans "
+"une clause <literal>WHERE</literal> de la table distante. Du coup, une "
+"fonction interne ajoutée depuis la sortie du serveur distant pourrait être "
+"envoyée pour exécution, résultant en un message d'erreur indiquant que la "
+"fonction n'existe pas (<quote>function does not exist</quote>) ou une erreur "
+"similaire. Ce type d'échec peut être contourné en réécrivant la requête, par "
+"exemple en embarquant la table distance dans un "
+"sous-<literal>SELECT</literal> avec <literal>OFFSET 0</literal> comme "
+"optimisation, et plaçant la fonction ou l'opérateur problématique en dehors "
+"du sous-<literal>SELECT</literal>."
+
+#. sect1/sect2/para
+#: postgres-fdw.sgml:1295
+msgid ""
+"Another limitation is that when executing <command>INSERT</command> "
+"statements with an <literal>ON CONFLICT DO NOTHING</literal> clause on a "
+"foreign table, the remote server must be running "
+"<productname>PostgreSQL</productname> 9.5 or later, as earlier versions do "
+"not support this feature."
+msgstr ""
+"Une autre limitation est que, lors de l'exécution d'instructions "
+"<command>INSERT</command> avec une clause <literal>ON CONFLICT DO "
+"NOTHING</literal> sur une table distante, le serveur distant doit utiliser la"
+" version 9.5 ou ultérieure de <productname>PostgreSQL</productname>, car les "
+"versions plus récentes n'ont pas cette fonctionnalité."
+
+#. sect1/sect2/title
+#: postgres-fdw.sgml:1304
+msgid "Wait Events"
+msgstr "Événements d'attente"
+
+#. sect1/sect2/para
+#: postgres-fdw.sgml:1307
+msgid ""
+"<filename>postgres_fdw</filename> can report the following wait events under "
+"the wait event type <literal>Extension</literal>:"
+msgstr ""
+"<filename>postgres_fdw</filename> peut indiquer les attentes d'événement "
+"suivants sous le type <literal>Extension</literal>.:"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: postgres-fdw.sgml:1313
+msgid "<literal>PostgresFdwCleanupResult</literal>"
+msgstr "<literal>PostgresFdwCleanupResult</literal>"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: postgres-fdw.sgml:1322
+msgid "<literal>PostgresFdwConnect</literal>"
+msgstr "<literal>PostgresFdwConnect</literal>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:1325
+msgid "Waiting to establish a connection to a remote server."
+msgstr "En attente de l'établissement d'une connexion au serveur distant."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: postgres-fdw.sgml:1331
+msgid "<literal>PostgresFdwGetResult</literal>"
+msgstr "<literal>PostgresFdwGetResult</literal>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:1334
+msgid "Waiting to receive the results of a query from a remote server."
+msgstr ""
+"En attente de la réception des résultats d'une requête à partir du serveur "
+"distant."
+
+#. sect1/sect2/title
+#: postgres-fdw.sgml:1342
+msgid "Configuration Parameters"
+msgstr "Paramètres de configuration"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: postgres-fdw.sgml:1347
+msgid "<varname>postgres_fdw.application_name</varname> (<type>string</type>)"
+msgstr "<varname>postgres_fdw.application_name</varname> (<type>string</type>)"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: postgres-fdw.sgml:1349
+msgid ""
+"<varname>postgres_fdw.application_name</varname> configuration parameter"
+msgstr ""
+"paramètre de configuration <varname>postgres_fdw.application_name</varname>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:1354
+msgid ""
+"Specifies a value for <xref linkend=\"guc-application-name\"/> configuration "
+"parameter used when <filename>postgres_fdw</filename> establishes a "
+"connection to a foreign server. This overrides "
+"<varname>application_name</varname> option of the server object. Note that "
+"change of this parameter doesn't affect any existing connections until they "
+"are re-established."
+msgstr ""
+"Donne une valeur pour le paramètre de configuration <xref linkend=\"guc-"
+"application-name\"/> utilisé quand <filename>postgres_fdw</filename> établie "
+"une connexion vers un serveur distant. Elle surcharge l'option "
+"<varname>application_name</varname> de l'objet serveur. Notez que la "
+"modification de ce paramètre n'affecte pas les connexions existantes jusqu'à "
+"ce qu'elles soient ré-établies."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:1362
+msgid ""
+"<varname>postgres_fdw.application_name</varname> can be any string of any "
+"length and contain even non-ASCII characters. However when it's passed to and"
+" used as <varname>application_name</varname> in a foreign server, note that "
+"it will be truncated to less than <symbol>NAMEDATALEN</symbol> characters. "
+"Anything other than printable ASCII characters are replaced with <link "
+"linkend=\"sql-syntax-strings-escape\">C-style hexadecimal escapes</link>. See"
+" <xref linkend=\"guc-application-name\"/> for details."
+msgstr ""
+"<varname>postgres_fdw.application_name</varname> peut être toute chaîne, "
+"quelque soit sa longueur, et peut même contenir des caractères non ASCII. "
+"Néanmoins, quand il est passé et utilisé comme dans un serveur distant, notez"
+" qu'il sera tronqué à moins que <symbol>NAMEDATALEN</symbol> caractères. Tout"
+" caractère autre que les caractères ASCII affichables sera remplacé par des "
+"<link linkend=\"sql-syntax-strings-escape\">échappements hexadécimaux du "
+"style langage C</link>. Voir <xref linkend=\"guc-application-name\"/> pour "
+"les détails."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:1373
+msgid ""
+"<literal>%</literal> characters begin <quote>escape sequences</quote> that "
+"are replaced with status information as outlined below. Unrecognized escapes "
+"are ignored. Other characters are copied straight to the application name. "
+"Note that it's not allowed to specify a plus/minus sign or a numeric literal "
+"after the <literal>%</literal> and before the option, for alignment and "
+"padding."
+msgstr ""
+"Le caractère <literal>%</literal> commence une <quote>séquence "
+"d'échappement</quote> qui est remplacé par une information de statut comme "
+"indiqué ci-dessous. Les échappements non reconnus sont ignorés. Les autres "
+"caractères sont recopiés directement dans le nom de l'application. Notez "
+"qu'il n'est pas autorisé d'indiquer un signe plus/moins ou un littéral "
+"numérique après le <literal>%</literal> et avant l'option, pour de "
+"l'alignement ou du remplissage."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/informaltable/tgroup/thead/row/entry
+#: postgres-fdw.sgml:1385
+msgid "Escape"
+msgstr "Échappement"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/informaltable/tgroup/thead/row/entry
+#: postgres-fdw.sgml:1386
+msgid "Effect"
+msgstr "Produit"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/informaltable/tgroup/tbody/row/entry
+#: postgres-fdw.sgml:1391
+msgid "<literal>%a</literal>"
+msgstr "<literal>%a</literal>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/informaltable/tgroup/tbody/row/entry
+#: postgres-fdw.sgml:1392
+msgid "Application name on local server"
+msgstr "Nom de l'application sur le serveur local"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/informaltable/tgroup/tbody/row/entry
+#: postgres-fdw.sgml:1395
+msgid "<literal>%c</literal>"
+msgstr "no"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/informaltable/tgroup/tbody/row/entry
+#: postgres-fdw.sgml:1397
+msgid ""
+"Session ID on local server (see <xref linkend=\"guc-log-line-prefix\"/> for "
+"details)"
+msgstr ""
+"Identifiant de session sur le serveur local (voir <xref linkend=\"guc-log-"
+"line-prefix\"/> pour plus de détails)"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/informaltable/tgroup/tbody/row/entry
+#: postgres-fdw.sgml:1402
+msgid "<literal>%C</literal>"
+msgstr "<literal>%C</literal>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/informaltable/tgroup/tbody/row/entry
+#: postgres-fdw.sgml:1404
+msgid ""
+"Cluster name on local server (see <xref linkend=\"guc-cluster-name\"/> for "
+"details)"
+msgstr ""
+"Nom de l'instance sur le serveur local (voir <xref linkend=\"guc-cluster-"
+"name\"/> pour plus de détails)"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/informaltable/tgroup/tbody/row/entry
+#: postgres-fdw.sgml:1409
+msgid "<literal>%u</literal>"
+msgstr "yes"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/informaltable/tgroup/tbody/row/entry
+#: postgres-fdw.sgml:1410
+msgid "User name on local server"
+msgstr "Nom de l'utilisateur sur le serveur local"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/informaltable/tgroup/tbody/row/entry
+#: postgres-fdw.sgml:1413
+msgid "<literal>%d</literal>"
+msgstr "oui"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/informaltable/tgroup/tbody/row/entry
+#: postgres-fdw.sgml:1414
+msgid "Database name on local server"
+msgstr "Nom de la base sur le serveur local"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/informaltable/tgroup/tbody/row/entry
+#: postgres-fdw.sgml:1417
+msgid "<literal>%p</literal>"
+msgstr "non"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/informaltable/tgroup/tbody/row/entry
+#: postgres-fdw.sgml:1418
+msgid "Process ID of backend on local server"
+msgstr "Identifiant du processus sur le serveur local"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/informaltable/tgroup/tbody/row/entry
+#: postgres-fdw.sgml:1422
+msgid "Literal %"
+msgstr "Caractère %"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: postgres-fdw.sgml:1429
+msgid ""
+"For example, suppose user <literal>local_user</literal> establishes a "
+"connection from database <literal>local_db</literal> to "
+"<literal>foreign_db</literal> as user <literal>foreign_user</literal>, the "
+"setting <literal>'db=%d, user=%u'</literal> is replaced with "
+"<literal>'db=local_db, user=local_user'</literal>."
+msgstr ""
+"Par exemple, supposons que l'utilisateur <literal>local_user</literal> "
+"établisse une connexion à partir de la base <literal>local_db</literal> vers "
+"<literal>foreign_db</literal> en tant qu'utilisateur "
+"<literal>foreign_user</literal>, la configuration <literal>'db=%d, "
+"user=%u'</literal> est remplacée par <literal>'db=local_db, "
+"user=local_user'</literal>."
+
+#. sect1/sect2/title
+#: postgres-fdw.sgml:1442
+msgid "Examples"
+msgstr "Exemples"
+
+#. sect1/sect2/para
+#: postgres-fdw.sgml:1445
+msgid ""
+"Here is an example of creating a foreign table with "
+"<literal>postgres_fdw</literal>. First install the extension:"
+msgstr ""
+"Voici un exemple de création d'une table distante avec "
+"<literal>postgres_fdw</literal>. Tout d'abord, il faut installer "
+"l'extension&nbsp;:"
+
+#. sect1/sect2/para
+#: postgres-fdw.sgml:1454
+msgid ""
+"Then create a foreign server using <xref linkend=\"sql-createserver\"/>. In "
+"this example we wish to connect to a <productname>PostgreSQL</productname> "
+"server on host <literal>192.83.123.89</literal> listening on port "
+"<literal>5432</literal>. The database to which the connection is made is "
+"named <literal>foreign_db</literal> on the remote server:"
+msgstr ""
+"Ensuite, il faut créer un serveur distant avec <xref linkend=\"sql-"
+"createserver\"/>. Dans cet exemple, nous souhaitons nous connecter à un "
+"serveur <productname>PostgreSQL</productname> sur l'hôte "
+"<literal>192.83.123.89</literal> écoutant sur le port "
+"<literal>5432</literal>. La base de données sur le serveur distant sur "
+"laquelle la connexion est faite s'appelle "
+"<literal>foreign_db</literal>&nbsp;:"
+
+#. sect1/sect2/para
+#: postgres-fdw.sgml:1468
+msgid ""
+"A user mapping, defined with <xref linkend=\"sql-createusermapping\"/>, is "
+"needed as well to identify the role that will be used on the remote server:"
+msgstr ""
+"Une correspondance d'utilisateur, définie avec <xref linkend=\"sql-"
+"createusermapping\"/>, est également nécessaire pour identifier le rôle qui "
+"sera utilisé sur le serveur distant&nbsp;:"
+
+#. sect1/sect2/para
+#: postgres-fdw.sgml:1480
+msgid ""
+"Now it is possible to create a foreign table with <xref linkend=\"sql-"
+"createforeigntable\"/>. In this example we wish to access the table named "
+"<structname>some_schema.some_table</structname> on the remote server. The "
+"local name for it will be <structname>foreign_table</structname>:"
+msgstr ""
+"Il est maintenant possible de créer une table distante avec <xref "
+"linkend=\"sql-createforeigntable\"/>. Dans cet exemple, nous souhaitons "
+"accéder à la table nommée <structname>some_schema.some_table</structname> sur"
+" le serveur distant. Le nom local pour celle-ci sera "
+"<structname>foreign_table</structname>&nbsp;:"
+
+#. sect1/sect2/para
+#: postgres-fdw.sgml:1495
+msgid ""
+"It's essential that the data types and other properties of the columns "
+"declared in <command>CREATE FOREIGN TABLE</command> match the actual remote "
+"table. Column names must match as well, unless you attach "
+"<literal>column_name</literal> options to the individual columns to show how "
+"they are named in the remote table. In many cases, use of <link "
+"linkend=\"sql-importforeignschema\"><command>IMPORT FOREIGN "
+"SCHEMA</command></link> is preferable to constructing foreign table "
+"definitions manually."
+msgstr ""
+"Il est essentiel que les types de données et autres propriétés des colonnes "
+"déclarées dans <command>CREATE FOREIGN TABLE</command> correspondent à la "
+"vraie table distante. Les noms des colonnes doivent également correspondre, à"
+" moins que des options <literal>column_name</literal> soient attachées aux "
+"colonnes individuelles pour montrer comment elles sont nommées sur la table "
+"distante. Dans de nombreux cas, l'utilisation de <link linkend=\"sql-"
+"importforeignschema\"><command>IMPORT FOREIGN SCHEMA</command></link> est "
+"préférable à la construction manuelle des tables distantes."
+
+#. sect1/sect2/title
+#: postgres-fdw.sgml:1506
+msgid "Author"
+msgstr "Auteur"
+
+#. sect1/sect2/para
+#: postgres-fdw.sgml:1508
+msgid "Shigeru Hanada <email>shigeru.hanada@gmail.com</email>"
+msgstr "Shigeru Hanada <email>shigeru.hanada@gmail.com</email>"

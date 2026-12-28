@@ -1,0 +1,1006 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 115 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: cube.sgml:4
+msgid "cube &mdash; a multi-dimensional cube data type"
+msgstr "cube &mdash; un type de données cube multidimensionnel"
+
+#. sect1/indexterm/primary
+#: cube.sgml:7
+msgid "cube (extension)"
+msgstr "cube (extension)"
+
+#. sect1/para
+#: cube.sgml:11
+msgid ""
+"This module implements a data type <type>cube</type> for representing "
+"multidimensional cubes."
+msgstr ""
+"Ce module code le type de données <type>cube</type> pour représenter des "
+"cubes à plusieurs dimensions."
+
+#. sect1/para
+#: cube.sgml:16
+msgid ""
+"This module is considered <quote>trusted</quote>, that is, it can be "
+"installed by non-superusers who have <literal>CREATE</literal> privilege on "
+"the current database."
+msgstr ""
+"Ce module est considéré comme <quote>trusted</quote>, ce qui signifie qu'il "
+"peut être installé par des utilisateurs simples (sans attribut "
+"<literal>SUPERUSER</literal>) et qui ont l'attribut <literal>CREATE</literal>"
+" sur la base de données courante."
+
+#. sect1/sect2/title
+#: cube.sgml:22
+msgid "Syntax"
+msgstr "Syntaxe"
+
+#. sect1/sect2/para
+#: cube.sgml:25
+msgid ""
+"<xref linkend=\"cube-repr-table\"/> shows the valid external representations "
+"for the <type>cube</type> type. <replaceable>x</replaceable>, "
+"<replaceable>y</replaceable>, etc. denote floating-point numbers."
+msgstr ""
+"<xref linkend=\"cube-repr-table\"/> affiche les représentations externes "
+"valides pour le type <type>cube</type>. <replaceable>x</replaceable>, "
+"<replaceable>y</replaceable>, etc. dénotent des nombres flottants."
+
+#. sect1/sect2/table/title
+#: cube.sgml:32
+msgid "Cube External Representations"
+msgstr "Représentations externes d'un cube"
+
+#. sect1/sect2/table/tgroup/thead/row/entry
+#: cube.sgml:36
+msgid "External Syntax"
+msgstr "Syntaxe externe"
+
+#. sect1/sect2/table/tgroup/thead/row/entry
+#: cube.sgml:37
+msgid "Meaning"
+msgstr "Signification"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: cube.sgml:43
+msgid "<literal><replaceable>x</replaceable></literal>"
+msgstr "<literal><replaceable>x</replaceable></literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: cube.sgml:44
+msgid "A one-dimensional point (or, zero-length one-dimensional interval)"
+msgstr ""
+"point uni-dimensionnel (ou intervalle unidimensionnel de longueur nulle)"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: cube.sgml:49
+msgid "<literal>(<replaceable>x</replaceable>)</literal>"
+msgstr "<literal>(<replaceable>x</replaceable>)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: cube.sgml:50 cube.sgml:60 cube.sgml:70 cube.sgml:80
+msgid "Same as above"
+msgstr "Identique à ci-dessus"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: cube.sgml:53
+msgid ""
+"<literal><replaceable>x1</replaceable>,<replaceable>x2</replaceable>,...,<replaceable>xn</replaceable></literal>"
+msgstr ""
+"<literal><replaceable>x1</replaceable>,<replaceable>x2</replaceable>,...,<replaceable>xn</replaceable></literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: cube.sgml:54
+msgid ""
+"A point in n-dimensional space, represented internally as a zero-volume cube"
+msgstr ""
+"Un point dans un espace à n dimensions, représenté en interne comme un cube "
+"de volume nul"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: cube.sgml:59
+msgid ""
+"<literal>(<replaceable>x1</replaceable>,<replaceable>x2</replaceable>,...,<replaceable>xn</replaceable>)</literal>"
+msgstr ""
+"<literal>(<replaceable>x1</replaceable>,<replaceable>x2</replaceable>,...,<replaceable>xn</replaceable>)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: cube.sgml:63
+msgid ""
+"<literal>(<replaceable>x</replaceable>),(<replaceable>y</replaceable>)</literal>"
+msgstr ""
+"<literal>(<replaceable>x</replaceable>),(<replaceable>y</replaceable>)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: cube.sgml:64
+msgid ""
+"A one-dimensional interval starting at <replaceable>x</replaceable> and "
+"ending at <replaceable>y</replaceable> or vice versa; the order does not "
+"matter"
+msgstr ""
+"Intervalle uni-dimensionnel débutant à <replaceable>x</replaceable> et "
+"finissant à <replaceable>y</replaceable> ou vice-versa&nbsp;; l'ordre "
+"n'importe pas"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: cube.sgml:69
+msgid ""
+"<literal>[(<replaceable>x</replaceable>),(<replaceable>y</replaceable>)]</literal>"
+msgstr ""
+"<literal>[(<replaceable>x</replaceable>),(<replaceable>y</replaceable>)]</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: cube.sgml:73
+msgid ""
+"<literal>(<replaceable>x1</replaceable>,...,<replaceable>xn</replaceable>),(<replaceable>y1</replaceable>,...,<replaceable>yn</replaceable>)</literal>"
+msgstr ""
+"<literal>(<replaceable>x1</replaceable>,...,<replaceable>xn</replaceable>),(<replaceable>y1</replaceable>,...,<replaceable>yn</replaceable>)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: cube.sgml:74
+msgid ""
+"An n-dimensional cube represented by a pair of its diagonally opposite "
+"corners"
+msgstr ""
+"Cube à n dimensions représenté par paires de coins diagonalement opposés"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: cube.sgml:79
+msgid ""
+"<literal>[(<replaceable>x1</replaceable>,...,<replaceable>xn</replaceable>),(<replaceable>y1</replaceable>,...,<replaceable>yn</replaceable>)]</literal>"
+msgstr ""
+"<literal>[(<replaceable>x1</replaceable>,...,<replaceable>xn</replaceable>),(<replaceable>y1</replaceable>,...,<replaceable>yn</replaceable>)]</literal>"
+
+#. sect1/sect2/para
+#: cube.sgml:87
+msgid ""
+"It does not matter which order the opposite corners of a cube are entered in."
+" The <type>cube</type> functions automatically swap values if needed to "
+"create a uniform <quote>lower left &mdash; upper right</quote> internal "
+"representation. When the corners coincide, <type>cube</type> stores only one "
+"corner along with an <quote>is point</quote> flag to avoid wasting space."
+msgstr ""
+"L'ordre de saisie des coins opposés d'un cube n'a aucune importance. Les "
+"fonctions <type>cube</type> s'occupent de la bascule nécessaire à l'obtention"
+" d'une représentation uniforme <quote>bas gauche, haut droit</quote>. Quand "
+"les coins coincident, le type <type>cube</type> enregistre un coin ainsi que "
+"le drapeau <quote>is point</quote> pour éviter de perdre de l'espace."
+
+#. sect1/sect2/para
+#: cube.sgml:96
+msgid ""
+"White space is ignored on input, so "
+"<literal>[(<replaceable>x</replaceable>),(<replaceable>y</replaceable>)]</literal>"
+" is the same as <literal>[ ( <replaceable>x</replaceable> ), ( "
+"<replaceable>y</replaceable> ) ]</literal>."
+msgstr ""
+"Les espaces sont ignorées, "
+"<literal>[(<replaceable>x</replaceable>),(<replaceable>y</replaceable>)]</literal>"
+" est donc identique à <literal>[ ( <replaceable>x</replaceable> ), ( "
+"<replaceable>y</replaceable> ) ]</literal>."
+
+#. sect1/sect2/title
+#: cube.sgml:103
+msgid "Precision"
+msgstr "Précision"
+
+#. sect1/sect2/para
+#: cube.sgml:106
+msgid ""
+"Values are stored internally as 64-bit floating point numbers. This means "
+"that numbers with more than about 16 significant digits will be truncated."
+msgstr ""
+"Les valeurs sont enregistrées en interne sous la forme de nombres en virgule "
+"flottante. Cela signifie que les nombres avec plus de 16 chiffres "
+"significatifs sont tronqués."
+
+#. sect1/sect2/title
+#: cube.sgml:112
+msgid "Usage"
+msgstr "Usage"
+
+#. sect1/sect2/para
+#: cube.sgml:115
+msgid ""
+"<xref linkend=\"cube-operators-table\"/> shows the specialized operators "
+"provided for type <type>cube</type>."
+msgstr ""
+"<xref linkend=\"cube-operators-table\"/> affiche les opérateurs spécialisés "
+"fournis par le type <type>cube</type>."
+
+#. sect1/sect2/table/title
+#: cube.sgml:120
+msgid "Cube Operators"
+msgstr "Opérateurs pour cube"
+
+#. sect1/sect2/table/tgroup/thead/row/entry/para
+#: cube.sgml:125
+msgid "Operator"
+msgstr "Opérateur"
+
+#. sect1/sect2/table/tgroup/thead/row/entry/para
+#: cube.sgml:128 cube.sgml:284
+msgid "Description"
+msgstr "Description"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:136
+msgid ""
+"<type>cube</type> <literal>&amp;&amp;</literal> <type>cube</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>cube</type> <literal>&amp;&amp;</literal> <type>cube</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:140
+msgid "Do the cubes overlap?"
+msgstr "Est-ce que les cubes se superposent&nbsp;?"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:146
+msgid ""
+"<type>cube</type> <literal>@&gt;</literal> <type>cube</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>cube</type> <literal>@&gt;</literal> <type>cube</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:150
+msgid "Does the first cube contain the second?"
+msgstr "Est-ce que le premier cube contient le second&nbsp;?"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:156
+msgid ""
+"<type>cube</type> <literal>&lt;@</literal> <type>cube</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>cube</type> <literal>&lt;@</literal> <type>cube</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:160
+msgid "Is the first cube contained in the second?"
+msgstr "Est-ce que le premier cube est contenu dans le second&nbsp;?"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:166
+msgid ""
+"<type>cube</type> <literal>-&gt;</literal> <type>integer</type> "
+"<returnvalue>float8</returnvalue>"
+msgstr ""
+"<type>cube</type> <literal>-&gt;</literal> <type>integer</type> "
+"<returnvalue>float8</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:170
+msgid ""
+"Extracts the <parameter>n</parameter>-th coordinate of the cube (counting "
+"from 1)."
+msgstr ""
+"Extrait les <parameter>n</parameter>-ième coordonnées du cube (à partir de 1)"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:177
+msgid ""
+"<type>cube</type> <literal>~&gt;</literal> <type>integer</type> "
+"<returnvalue>float8</returnvalue>"
+msgstr ""
+"<type>cube</type> <literal>~&gt;</literal> <type>integer</type> "
+"<returnvalue>float8</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:181
+msgid ""
+"Extracts the <parameter>n</parameter>-th coordinate of the cube, counting in "
+"the following way: <parameter>n</parameter> = 2 * <parameter>k</parameter> - "
+"1 means lower bound of <parameter>k</parameter>-th dimension, "
+"<parameter>n</parameter> = 2 * <parameter>k</parameter> means upper bound of "
+"<parameter>k</parameter>-th dimension. Negative <parameter>n</parameter> "
+"denotes the inverse value of the corresponding positive coordinate. This "
+"operator is designed for KNN-GiST support."
+msgstr ""
+"Extrait les <parameter>n</parameter>-ième coordonnées du cube, en comptant "
+"ainsi&nbsp;: <parameter>n</parameter> = 2 * <parameter>k</parameter> - 1 "
+"indique la limite inférieure de la <parameter>k</parameter>-ième dimension, "
+"<parameter>n</parameter> = 2 * <parameter>k</parameter> indique la limite "
+"supérieure de la <parameter>k</parameter>-ième dimension. Un paramètre "
+"négatif <parameter>n</parameter> désigne la valeur inverse de la coordonnée "
+"positive correspondante. Cet opérateur est conçu pour le support KNN-GiST."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:194
+msgid ""
+"<type>cube</type> <literal>&lt;-&gt;</literal> <type>cube</type> "
+"<returnvalue>float8</returnvalue>"
+msgstr ""
+"<type>cube</type> <literal>&lt;-&gt;</literal> <type>cube</type> "
+"<returnvalue>float8</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:198
+msgid "Computes the Euclidean distance between the two cubes."
+msgstr "Calcule la distance Euclidienne entre deux cubes."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:204
+msgid ""
+"<type>cube</type> <literal>&lt;#&gt;</literal> <type>cube</type> "
+"<returnvalue>float8</returnvalue>"
+msgstr ""
+"<type>cube</type> <literal>&lt;#&gt;</literal> <type>cube</type> "
+"<returnvalue>float8</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:208
+msgid "Computes the taxicab (L-1 metric) distance between the two cubes."
+msgstr "Calcule la distance taxicab (métrique L-1) entre deux cubes."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:214
+msgid ""
+"<type>cube</type> <literal>&lt;=&gt;</literal> <type>cube</type> "
+"<returnvalue>float8</returnvalue>"
+msgstr ""
+"<type>cube</type> <literal>&lt;=&gt;</literal> <type>cube</type> "
+"<returnvalue>float8</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:218
+msgid "Computes the Chebyshev (L-inf metric) distance between the two cubes."
+msgstr "Calcule la distance Chebyshev (métrique L-inf) entre deux cubes."
+
+#. sect1/sect2/para
+#: cube.sgml:226
+msgid ""
+"In addition to the above operators, the usual comparison operators shown in "
+"<xref linkend=\"functions-comparison-op-table\"/> are available for type "
+"<type>cube</type>. These operators first compare the first coordinates, and "
+"if those are equal, compare the second coordinates, etc. They exist mainly to"
+" support the b-tree index operator class for <type>cube</type>, which can be "
+"useful for example if you would like a UNIQUE constraint on a "
+"<type>cube</type> column. Otherwise, this ordering is not of much practical "
+"use."
+msgstr ""
+"En plus des opérateurs ci-dessus, les opérateurs de comparaison usuels "
+"indiqués dans <xref linkend=\"functions-comparison-op-table\"/> sont "
+"disponibles pour le type <type>cube</type>. Ces opérateurs comparent tout "
+"d'abord les premiers coordonnées et, si ces derniers sont égaux, comparent "
+"les deuxièmes coordonnées. Ils existent principalement pour supporter la "
+"classe d'opérateur d'index b-tree pour <type>cube</type>, qui peut seulement "
+"être utile par exemple si vous souhaitez une contrainte UNIQUE sur une "
+"colonne <type>cube</type>. Autrement, l'ordonnancement n'a pas d'usage "
+"concret."
+
+#. sect1/sect2/para
+#: cube.sgml:237
+msgid ""
+"The <filename>cube</filename> module also provides a GiST index operator "
+"class for <type>cube</type> values. A <type>cube</type> GiST index can be "
+"used to search for values using the <literal>=</literal>, "
+"<literal>&amp;&amp;</literal>, <literal>@&gt;</literal>, and "
+"<literal>&lt;@</literal> operators in <literal>WHERE</literal> clauses."
+msgstr ""
+"Le module <filename>cube</filename> fournit aussi une classe d'opérateurs "
+"pour index GiST pour les valeurs <type>cube</type>. Un index GiST peut être "
+"utilisé sur le type <type>cube</type> pour chercher des valeurs en utilisant "
+"les opérateurs <literal>=</literal>, <literal>&amp;&amp;</literal>, "
+"<literal>@&gt;</literal> et <literal>&lt;@</literal> dans les clauses "
+"<literal>WHERE</literal>."
+
+#. sect1/sect2/para
+#: cube.sgml:245
+msgid ""
+"In addition, a <type>cube</type> GiST index can be used to find nearest "
+"neighbors using the metric operators <literal>&lt;-&gt;</literal>, "
+"<literal>&lt;#&gt;</literal>, and <literal>&lt;=&gt;</literal> in "
+"<literal>ORDER BY</literal> clauses. For example, the nearest neighbor of the"
+" 3-D point (0.5, 0.5, 0.5) could be found efficiently with:"
+msgstr ""
+"De plus, un index GiST <type>cube</type> peut être utilisé pour trouver les "
+"plus proches voisins en utilisant les opérateurs de métriques "
+"<literal>&lt;-&gt;</literal>, <literal>&lt;#&gt;</literal> et "
+"<literal>&lt;=&gt;</literal> dans les clauses <literal>ORDER BY</literal>. "
+"Par exemple, le plus proche voisin du point 3-D (0.5, 0.5, 0.5) peut être "
+"trouvé de façon efficace avec&nbsp;:"
+
+#. sect1/sect2/para
+#: cube.sgml:257
+msgid ""
+"The <literal>~&gt;</literal> operator can also be used in this way to "
+"efficiently retrieve the first few values sorted by a selected coordinate. "
+"For example, to get the first few cubes ordered by the first coordinate "
+"(lower left corner) ascending one could use the following query:"
+msgstr ""
+"L'opérateur <literal>~&gt;</literal> peut aussi être utilisé de cette façon "
+"pour récupérer efficacement les premières valeurs triées par une coordonnée "
+"sélectionnée. Par exemple, pour obtenir les quelques premiers cubes triés par"
+" la première coordonnée (coin bas gauche) ascendante, il est possible "
+"d'utiliser la requête suivante&nbsp;:"
+
+#. sect1/sect2/para
+#: cube.sgml:264
+msgid ""
+"And to get 2-D cubes ordered by the first coordinate of the upper right "
+"corner descending:"
+msgstr ""
+"Et pour obtenir des cubes 2-D triés par la première coordonnée du coin haut "
+"droit descendant&nbsp;:"
+
+#. sect1/sect2/para
+#: cube.sgml:272
+msgid "<xref linkend=\"cube-functions-table\"/> shows the available functions."
+msgstr ""
+"<xref linkend=\"cube-functions-table\"/> indique les fonctions disponibles."
+
+#. sect1/sect2/table/title
+#: cube.sgml:276
+msgid "Cube Functions"
+msgstr "Fonctions cube"
+
+#. sect1/sect2/table/tgroup/thead/row/entry/para
+#: cube.sgml:281
+msgid "Function"
+msgstr "Fonction"
+
+#. sect1/sect2/table/tgroup/thead/row/entry/para
+#: cube.sgml:287
+msgid "Example(s)"
+msgstr "Exemple(s)"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:295
+msgid ""
+"<function>cube</function> ( <type>float8</type> ) "
+"<returnvalue>cube</returnvalue>"
+msgstr ""
+"<function>cube</function> ( <type>float8</type> ) "
+"<returnvalue>cube</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:299
+msgid "Makes a one dimensional cube with both coordinates the same."
+msgstr "Crée un cube uni-dimensionnel de coordonnées identiques."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:302
+msgid "<literal>cube(1)</literal> <returnvalue>(1)</returnvalue>"
+msgstr "<literal>cube(1)</literal> <returnvalue>(1)</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:309
+msgid ""
+"<function>cube</function> ( <type>float8</type>, <type>float8</type> ) "
+"<returnvalue>cube</returnvalue>"
+msgstr ""
+"<function>cube</function> ( <type>float8</type>, <type>float8</type> ) "
+"<returnvalue>cube</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:313
+msgid "Makes a one dimensional cube."
+msgstr "Crée un cube uni-dimensionnel."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:316
+msgid "<literal>cube(1, 2)</literal> <returnvalue>(1),(2)</returnvalue>"
+msgstr "<literal>cube(1, 2)</literal> <returnvalue>(1),(2)</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:323
+msgid ""
+"<function>cube</function> ( <type>float8[]</type> ) "
+"<returnvalue>cube</returnvalue>"
+msgstr ""
+"<function>cube</function> ( <type>float8[]</type> ) "
+"<returnvalue>cube</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:327
+msgid "Makes a zero-volume cube using the coordinates defined by the array."
+msgstr ""
+"Crée un cube de volume nul en utilisant les coordonnées définies par le "
+"tableau."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:330
+msgid ""
+"<literal>cube(ARRAY[1,2,3])</literal> <returnvalue>(1, 2, 3)</returnvalue>"
+msgstr ""
+"<literal>cube(ARRAY[1,2,3])</literal> <returnvalue>(1, 2, 3)</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:337
+msgid ""
+"<function>cube</function> ( <type>float8[]</type>, <type>float8[]</type> ) "
+"<returnvalue>cube</returnvalue>"
+msgstr ""
+"<function>cube</function> ( <type>float8[]</type>, <type>float8[]</type> ) "
+"<returnvalue>cube</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:341
+msgid ""
+"Makes a cube with upper right and lower left coordinates as defined by the "
+"two arrays, which must be of the same length."
+msgstr ""
+"Crée un cube avec les coordonnées haut droit et bas gauche définies par deux "
+"tableaux de flottants, obligatoirement de même taille."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:345
+msgid ""
+"<literal>cube(ARRAY[1,2], ARRAY[3,4])</literal> <returnvalue>(1, 2),(3, "
+"4)</returnvalue>"
+msgstr ""
+"<literal>cube(ARRAY[1,2], ARRAY[3,4])</literal> <returnvalue>(1, 2),(3, "
+"4)</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:352
+msgid ""
+"<function>cube</function> ( <type>cube</type>, <type>float8</type> ) "
+"<returnvalue>cube</returnvalue>"
+msgstr ""
+"<function>cube</function> ( <type>cube</type>, <type>float8</type> ) "
+"<returnvalue>cube</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:356
+msgid ""
+"Makes a new cube by adding a dimension on to an existing cube, with the same "
+"values for both endpoints of the new coordinate. This is useful for building "
+"cubes piece by piece from calculated values."
+msgstr ""
+"Crée un nouveau cube en ajoutant une dimension à un cube existant, avec les "
+"mêmes valeurs pour les deux points finaux de la nouvelle coordonnée. Ceci est"
+" utile pour construire des cubes pièce par pièce à partir de valeurs "
+"calculées."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:361
+msgid ""
+"<literal>cube('(1,2),(3,4)'::cube, 5)</literal> <returnvalue>(1, 2, 5),(3, 4,"
+" 5)</returnvalue>"
+msgstr ""
+"<literal>cube('(1,2),(3,4)'::cube, 5)</literal> <returnvalue>(1, 2, 5),(3, 4,"
+" 5)</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:368
+msgid ""
+"<function>cube</function> ( <type>cube</type>, <type>float8</type>, "
+"<type>float8</type> ) <returnvalue>cube</returnvalue>"
+msgstr ""
+"<function>cube</function> ( <type>cube</type>, <type>float8</type>, "
+"<type>float8</type> ) <returnvalue>cube</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:372
+msgid ""
+"Makes a new cube by adding a dimension on to an existing cube. This is useful"
+" for building cubes piece by piece from calculated values."
+msgstr ""
+"Crée un nouveau cube en ajoutant une dimension à un cube existant. Ceci est "
+"utile pour construire des cubes pièce par pièce à partir de valeurs "
+"calculées."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:376
+msgid ""
+"<literal>cube('(1,2),(3,4)'::cube, 5, 6)</literal> <returnvalue>(1, 2, 5),(3,"
+" 4, 6)</returnvalue>"
+msgstr ""
+"<literal>cube('(1,2),(3,4)'::cube, 5, 6)</literal> <returnvalue>(1, 2, 5),(3,"
+" 4, 6)</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:383
+msgid ""
+"<function>cube_dim</function> ( <type>cube</type> ) "
+"<returnvalue>integer</returnvalue>"
+msgstr ""
+"<function>cube_dim</function> ( <type>cube</type> ) "
+"<returnvalue>integer</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:387
+msgid "Returns the number of dimensions of the cube."
+msgstr "Renvoie le nombre de dimensions du cube."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:390
+msgid "<literal>cube_dim('(1,2),(3,4)')</literal> <returnvalue>2</returnvalue>"
+msgstr ""
+"<literal>cube_dim('(1,2),(3,4)')</literal> <returnvalue>2</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:397
+msgid ""
+"<function>cube_ll_coord</function> ( <type>cube</type>, <type>integer</type> "
+") <returnvalue>float8</returnvalue>"
+msgstr ""
+"<function>cube_ll_coord</function> ( <type>cube</type>, <type>integer</type> "
+") <returnvalue>float8</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:401
+msgid ""
+"Returns the <parameter>n</parameter>-th coordinate value for the lower left "
+"corner of the cube."
+msgstr ""
+"Renvoie la <replaceable>n</replaceable>-ième valeur de coordonnée pour le "
+"coin bas gauche du cube."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:405
+msgid ""
+"<literal>cube_ll_coord('(1,2),(3,4)', 2)</literal> "
+"<returnvalue>2</returnvalue>"
+msgstr ""
+"<literal>cube_ll_coord('(1,2),(3,4)', 2)</literal> "
+"<returnvalue>2</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:412
+msgid ""
+"<function>cube_ur_coord</function> ( <type>cube</type>, <type>integer</type> "
+") <returnvalue>float8</returnvalue>"
+msgstr ""
+"<function>cube_ur_coord</function> ( <type>cube</type>, <type>integer</type> "
+") <returnvalue>float8</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:416
+msgid ""
+"Returns the <parameter>n</parameter>-th coordinate value for the upper right "
+"corner of the cube."
+msgstr ""
+"Renvoie la <replaceable>n</replaceable>-ième valeur de coordonnée pour le "
+"coin haut droite du cube."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:420
+msgid ""
+"<literal>cube_ur_coord('(1,2),(3,4)', 2)</literal> "
+"<returnvalue>4</returnvalue>"
+msgstr ""
+"<literal>cube_ur_coord('(1,2),(3,4)', 2)</literal> "
+"<returnvalue>4</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:427
+msgid ""
+"<function>cube_is_point</function> ( <type>cube</type> ) "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<function>cube_is_point</function> ( <type>cube</type> ) "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:431
+msgid ""
+"Returns true if the cube is a point, that is, the two defining corners are "
+"the same."
+msgstr ""
+"Renvoie true si le cube est un point, autrement dit si les deux coins de "
+"définition sont identiques."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:435
+msgid ""
+"<literal>cube_is_point(cube(1,1))</literal> <returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>cube_is_point(cube(1,1))</literal> <returnvalue>t</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:442
+msgid ""
+"<function>cube_distance</function> ( <type>cube</type>, <type>cube</type> ) "
+"<returnvalue>float8</returnvalue>"
+msgstr ""
+"<function>cube_distance</function> ( <type>cube</type>, <type>cube</type> ) "
+"<returnvalue>float8</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:446
+msgid ""
+"Returns the distance between two cubes. If both cubes are points, this is the"
+" normal distance function."
+msgstr ""
+"Renvoie la distance entre deux cubes. Si les deux cubes sont des points, il "
+"s'agit de la fonction de distance habituelle."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:450
+msgid ""
+"<literal>cube_distance('(1,2)', '(3,4)')</literal> "
+"<returnvalue>2.8284271247461903</returnvalue>"
+msgstr ""
+"<literal>cube_distance('(1,2)', '(3,4)')</literal> "
+"<returnvalue>2.8284271247461903</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:457
+msgid ""
+"<function>cube_subset</function> ( <type>cube</type>, <type>integer[]</type> "
+") <returnvalue>cube</returnvalue>"
+msgstr ""
+"<function>cube_subset</function> ( <type>cube</type>, <type>integer[]</type> "
+") <returnvalue>cube</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:461
+msgid ""
+"Makes a new cube from an existing cube, using a list of dimension indexes "
+"from an array. Can be used to extract the endpoints of a single dimension, or"
+" to drop dimensions, or to reorder them as desired."
+msgstr ""
+"Crée un nouveau cube à partir d'un cube existant, en utilisant une liste "
+"d'index de dimension à partir d'un tableau. Peut être utilisé pour extraire "
+"les points finaux d'une seule dimension ou pour supprimer les dimensions, ou "
+"pour les réordonner comme souhaité."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:467
+msgid ""
+"<literal>cube_subset(cube('(1,3,5),(6,7,8)'), ARRAY[2])</literal> "
+"<returnvalue>(3),(7)</returnvalue>"
+msgstr ""
+"<literal>cube_subset(cube('(1,3,5),(6,7,8)'), ARRAY[2])</literal> "
+"<returnvalue>(3),(7)</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:471
+msgid ""
+"<literal>cube_subset(cube('(1,3,5),(6,7,8)'), ARRAY[3,2,1,1])</literal> "
+"<returnvalue>(5, 3, 1, 1),(8, 7, 6, 6)</returnvalue>"
+msgstr ""
+"<literal>cube_subset(cube('(1,3,5),(6,7,8)'), ARRAY[3,2,1,1])</literal> "
+"<returnvalue>(5, 3, 1, 1),(8, 7, 6, 6)</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:478
+msgid ""
+"<function>cube_union</function> ( <type>cube</type>, <type>cube</type> ) "
+"<returnvalue>cube</returnvalue>"
+msgstr ""
+"<function>cube_union</function> ( <type>cube</type>, <type>cube</type> ) "
+"<returnvalue>cube</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:482
+msgid "Produces the union of two cubes."
+msgstr "Produit l'union de deux cubes."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:485
+msgid ""
+"<literal>cube_union('(1,2)', '(3,4)')</literal> <returnvalue>(1, 2),(3, "
+"4)</returnvalue>"
+msgstr ""
+"<literal>cube_union('(1,2)', '(3,4)')</literal> <returnvalue>(1, 2),(3, "
+"4)</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:492
+msgid ""
+"<function>cube_inter</function> ( <type>cube</type>, <type>cube</type> ) "
+"<returnvalue>cube</returnvalue>"
+msgstr ""
+"<function>cube_inter</function> ( <type>cube</type>, <type>cube</type> ) "
+"<returnvalue>cube</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:496
+msgid "Produces the intersection of two cubes."
+msgstr "Produit l'intersection de deux cubes."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:499
+msgid ""
+"<literal>cube_inter('(1,2)', '(3,4)')</literal> <returnvalue>(3, 4),(1, "
+"2)</returnvalue>"
+msgstr ""
+"<literal>cube_inter('(1,2)', '(3,4)')</literal> <returnvalue>(3, 4),(1, "
+"2)</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:506
+msgid ""
+"<function>cube_enlarge</function> ( <parameter>c</parameter> "
+"<type>cube</type>, <parameter>r</parameter> <type>double</type>, "
+"<parameter>n</parameter> <type>integer</type> ) "
+"<returnvalue>cube</returnvalue>"
+msgstr ""
+"<function>cube_enlarge</function> ( <parameter>c</parameter> "
+"<type>cube</type>, <parameter>r</parameter> <type>double</type>, "
+"<parameter>n</parameter> <type>integer</type> ) "
+"<returnvalue>cube</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:510
+msgid ""
+"Increases the size of the cube by the specified radius "
+"<parameter>r</parameter> in at least <parameter>n</parameter> dimensions. If "
+"the radius is negative the cube is shrunk instead. All defined dimensions are"
+" changed by the radius <parameter>r</parameter>. Lower-left coordinates are "
+"decreased by <parameter>r</parameter> and upper-right coordinates are "
+"increased by <parameter>r</parameter>. If a lower-left coordinate is "
+"increased to more than the corresponding upper-right coordinate (this can "
+"only happen when <parameter>r</parameter> &lt; 0) than both coordinates are "
+"set to their average. If <parameter>n</parameter> is greater than the number "
+"of defined dimensions and the cube is being enlarged "
+"(<parameter>r</parameter> &gt; 0), then extra dimensions are added to make "
+"<parameter>n</parameter> altogether; 0 is used as the initial value for the "
+"extra coordinates. This function is useful for creating bounding boxes around"
+" a point for searching for nearby points."
+msgstr ""
+"Augmente la taille du cube suivant le radius <replaceable>r</replaceable> "
+"spécifié sur au moins <replaceable>n</replaceable> dimensions. Si le radius "
+"est négatif, le cube est réduit. Toutes les dimensions définies sont "
+"modifiées par le radius <replaceable>r</replaceable>. Les coordonnées bas-"
+"gauche sont réduites de <replaceable>r</replaceable> et les coordonnées haut-"
+"droite sont augmentées de <replaceable>r</replaceable>. Si une coordonnée "
+"bas- gauche est augmentée suffisamment pour être plus importante que la "
+"coordonnée haute-droite (ceci peut seulement survenir quand "
+"<replaceable>r</replaceable> &lt; 0), alors les deux coordonnées sont "
+"configurées avec leur moyenne. Si <replaceable>n</replaceable> est supérieur "
+"au nombre de dimensions définies et que le cube est grossi "
+"(<replaceable>r</replaceable> &gt; 0), alors les dimensions supplémentaires "
+"sont ajoutées pour tout <replaceable>n</replaceable>&nbsp;; 0 est utilisé "
+"comme valeur initiale pour les coordonnées supplémentaires. Cette fonction "
+"est utile pour créer les <quote>bounding boxes</quote> autour d'un point "
+"permettant de chercher les points les plus proches."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: cube.sgml:527
+msgid ""
+"<literal>cube_enlarge('(1,2),(3,4)', 0.5, 3)</literal> <returnvalue>(0.5, "
+"1.5, -0.5),(3.5, 4.5, 0.5)</returnvalue>"
+msgstr ""
+"<literal>cube_enlarge('(1,2),(3,4)', 0.5, 3)</literal> <returnvalue>(0.5, "
+"1.5, -0.5),(3.5, 4.5, 0.5)</returnvalue>"
+
+#. sect1/sect2/title
+#: cube.sgml:537
+msgid "Defaults"
+msgstr "Par défaut"
+
+#. sect1/sect2/para
+#: cube.sgml:540
+msgid "This union:"
+msgstr "Cette union&nbsp;:"
+
+#. sect1/sect2/para
+#: cube.sgml:551
+msgid "does not contradict common sense, neither does the intersection:"
+msgstr ""
+"n'est pas en contradiction avec le bon sens. Pas plus que l'intersection :"
+
+#. sect1/sect2/para
+#: cube.sgml:563
+msgid ""
+"In all binary operations on differently-dimensioned cubes, the lower-"
+"dimensional one is assumed to be a Cartesian projection, i. e., having zeroes"
+" in place of coordinates omitted in the string representation. The above "
+"examples are equivalent to:"
+msgstr ""
+"Dans toutes les opérations binaires sur des boîtes de tailles différentes, la"
+" plus petite est une projection cartésienne, c'est-à-dire qu'il y a des zéros"
+" à la place des coordonnées omises dans la représentation sous forme de "
+"chaîne. Les exemples ci-dessus sont équivalents à&nbsp;:"
+
+#. sect1/sect2/para
+#: cube.sgml:575
+msgid ""
+"The following containment predicate uses the point syntax, while in fact the "
+"second argument is internally represented by a box. This syntax makes it "
+"unnecessary to define a separate point type and functions for (box,point) "
+"predicates."
+msgstr ""
+"Le prédicat de contenance suivant utilise la syntaxe en points alors qu'en "
+"fait, le second argument est représenté en interne par une boîte. Cette "
+"syntaxe rend inutile la définition du type point et des fonctions pour les "
+"prédicats (boîte,point)."
+
+#. sect1/sect2/title
+#: cube.sgml:591
+msgid "Notes"
+msgstr "Notes"
+
+#. sect1/sect2/para
+#: cube.sgml:594
+msgid ""
+"For examples of usage, see the regression test "
+"<filename>sql/cube.sql</filename>."
+msgstr ""
+"Pour des exemples d'utilisation, voir les tests de régression "
+"<filename>sql/cube.sql</filename>."
+
+#. sect1/sect2/para
+#: cube.sgml:598
+msgid ""
+"To make it harder for people to break things, there is a limit of 100 on the "
+"number of dimensions of cubes. This is set in <filename>cubedata.h</filename>"
+" if you need something bigger."
+msgstr ""
+"Pour éviter toute mauvaise utilisation, le nombre de dimensions des cubes est"
+" limité à 100. Cela se configure dans <filename>cubedata.h</filename>."
+
+#. sect1/sect2/title
+#: cube.sgml:605
+msgid "Credits"
+msgstr "Crédits"
+
+#. sect1/sect2/para
+#: cube.sgml:608
+msgid ""
+"Original author: Gene Selkov, Jr. <email>selkovjr@mcs.anl.gov</email>, "
+"Mathematics and Computer Science Division, Argonne National Laboratory."
+msgstr ""
+"Auteur d'origine&nbsp;: Gene Selkov, Jr. <email>selkovjr@mcs.anl.gov</email>,"
+" Mathematics and Computer Science Division, Argonne National Laboratory."
+
+#. sect1/sect2/para
+#: cube.sgml:613
+msgid ""
+"My thanks are primarily to Prof. Joe Hellerstein (<ulink "
+"url=\"https://dsf.berkeley.edu/jmh/\"></ulink>) for elucidating the gist of "
+"the GiST (<ulink url=\"http://gist.cs.berkeley.edu/\"></ulink>), and to his "
+"former student Andy Dong for his example written for Illustra. I am also "
+"grateful to all Postgres developers, present and past, for enabling myself to"
+" create my own world and live undisturbed in it. And I would like to "
+"acknowledge my gratitude to Argonne Lab and to the U.S. Department of Energy "
+"for the years of faithful support of my database research."
+msgstr ""
+"Mes remerciements vont tout particulièrement au professeur Joe Hellerstein "
+"(<ulink url=\"https://dsf.berkeley.edu/jmh/\"></ulink>) qui a su extraire "
+"l'idée centrale de GiST (<ulink "
+"url=\"http://gist.cs.berkeley.edu/\"></ulink>), et à son étudiant précédant, "
+"Andy Dong pour son exemple rédigé dans Illustra. Mes remerciements vont "
+"également aux développeurs de PostgreSQL qui m'ont permis de créer mon propre"
+" monde et de pouvoir y vivre sans être dérangé. Toute ma gratitude aussi à "
+"Argonne Lab et au département américain de l'énergie pour les années de "
+"support dans mes recherches sur les bases de données."
+
+#. sect1/sect2/para
+#: cube.sgml:625
+msgid ""
+"Minor updates to this package were made by Bruno Wolff III "
+"<email>bruno@wolff.to</email> in August/September of 2002. These include "
+"changing the precision from single precision to double precision and adding "
+"some new functions."
+msgstr ""
+"Des modifications mineures ont été effectuées sur ce module par Bruno Wolff "
+"III <email>bruno@wolff.to</email> en août/septembre 2002. Elles incluent la "
+"modification de la précision (de simple à double) et l'ajout de quelques "
+"nouvelles fonctions."
+
+#. sect1/sect2/para
+#: cube.sgml:632
+msgid ""
+"Additional updates were made by Joshua Reich <email>josh@root.net</email> in "
+"July 2006. These include <literal>cube(float8[], float8[])</literal> and "
+"cleaning up the code to use the V1 call protocol instead of the deprecated V0"
+" protocol."
+msgstr ""
+"Des mises à jour supplémentaires ont été réalisées par Joshua Reich "
+"<email>josh@root.net</email> en juillet 2006. Elles concernent l'ajout de "
+"<literal>cube(float8[], float8[])</literal> et le nettoyage du code pour "
+"utiliser le protocole d'appel V1 à la place de la forme V0 maintenant "
+"obsolète."

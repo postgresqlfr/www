@@ -1,0 +1,761 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 91 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/alter_foreign_table.sgml:8 ref/alter_foreign_table.sgml:12
+msgid "ALTER FOREIGN TABLE"
+msgstr "ALTER FOREIGN TABLE"
+
+#. refentry/refmeta
+#: ref/alter_foreign_table.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/alter_foreign_table.sgml:18
+msgid "<refname>ALTER FOREIGN TABLE</refname>"
+msgstr "<refname>ALTER FOREIGN TABLE</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/alter_foreign_table.sgml:19
+msgid "change the definition of a foreign table"
+msgstr "modifie la définition de la table distante"
+
+#. refentry/refsect1/title
+#: ref/alter_foreign_table.sgml:62
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/alter_foreign_table.sgml:65
+msgid ""
+"<command>ALTER FOREIGN TABLE</command> changes the definition of an existing "
+"foreign table. There are several subforms:"
+msgstr ""
+"<command>ALTER FOREIGN TABLE</command> modifie la définition d'une table "
+"distante existante. Il existe plusieurs variantes&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_foreign_table.sgml:70
+msgid "<literal>ADD [ COLUMN ] [ IF NOT EXISTS ]</literal>"
+msgstr "<literal>ADD [ COLUMN ] [ IF EXISTS ]</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_foreign_table.sgml:73
+msgid ""
+"This form adds a new column to the foreign table, using the same syntax as "
+"<link linkend=\"sql-createforeigntable\"><command>CREATE FOREIGN "
+"TABLE</command></link>. If <literal>IF NOT EXISTS</literal> is specified and "
+"a column already exists with this name, no error is thrown. Unlike the case "
+"when adding a column to a regular table, nothing happens to the underlying "
+"storage: this action simply declares that some new column is now accessible "
+"through the foreign table."
+msgstr ""
+"Ajoute une nouvelle colonne à la table distante en utilisant une syntaxe "
+"identique à celle de <link linkend=\"sql-createforeigntable\"><command>CREATE"
+" FOREIGN TABLE</command></link>. Si <literal>IF NOT EXISTS</literal> est "
+"précisé et qu'une colonne existe déjà avec ce nom, aucune erreur n'est "
+"renvoyée. Contrairement au comportement de l'ajout d'une colonne à une table,"
+" rien ne se passe au niveau stockage&nbsp;: cette action déclare simplement "
+"qu'une nouvelle colonne est accessible via la table distante."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_foreign_table.sgml:85
+msgid "<literal>DROP [ COLUMN ] [ IF EXISTS ]</literal>"
+msgstr "<literal>DROP [ COLUMN ] [ IF EXISTS ]</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_foreign_table.sgml:88
+msgid ""
+"This form drops a column from a foreign table. You will need to say "
+"<literal>CASCADE</literal> if anything outside the table depends on the "
+"column; for example, views. If <literal>IF EXISTS</literal> is specified and "
+"the column does not exist, no error is thrown. In this case a notice is "
+"issued instead."
+msgstr ""
+"Supprime une colonne de la table. L'option <literal>CASCADE</literal> doit "
+"être utilisée lorsque des objets en dehors de la table dépendent de cette "
+"colonne, comme par exemple des références de clés étrangères ou des vues. Si "
+"<literal>IF EXISTS</literal> est indiqué et que la colonne n'existe pas, "
+"aucune erreur n'est renvoyée. Dans ce cas, un message d'avertissement est "
+"envoyé à la place."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_foreign_table.sgml:100
+msgid "<literal>SET DATA TYPE</literal>"
+msgstr "<literal>SET DATA TYPE</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_foreign_table.sgml:103
+msgid ""
+"This form changes the type of a column of a foreign table. Again, this has no"
+" effect on any underlying storage: this action simply changes the type that "
+"<productname>PostgreSQL</productname> believes the column to have."
+msgstr ""
+"Change le type d'une colonne de la table. Là-aussi, cela n'a aucun effet sur "
+"le stockage sous-jacent&nbsp;: cette action change simplement le type de la "
+"colonne, d'après <productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_foreign_table.sgml:112
+msgid "<literal>SET</literal>/<literal>DROP DEFAULT</literal>"
+msgstr "<literal>SET</literal>/<literal>DROP DEFAULT</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_foreign_table.sgml:115
+msgid ""
+"These forms set or remove the default value for a column. Default values only"
+" apply in subsequent <command>INSERT</command> or <command>UPDATE</command> "
+"commands; they do not cause rows already in the table to change."
+msgstr ""
+"Ces clauses ajoutent ou suppriment une valeur par défaut pour une colonne. "
+"Les valeurs par défaut s'appliquent seulement pour les prochaines commandes "
+"<command>INSERT</command> et <command>UPDATE</command>&nbsp;; elles ne "
+"changent rien aux lignes déjà présentes dans la table."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_foreign_table.sgml:124
+msgid "<literal>SET</literal>/<literal>DROP NOT NULL</literal>"
+msgstr "<literal>SET</literal>/<literal>DROP NOT NULL</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_foreign_table.sgml:127
+msgid "Mark a column as allowing, or not allowing, null values."
+msgstr ""
+"Autorise / refuse l'ajout de valeurs NULL dans la colonne. <literal>SET NOT "
+"NULL</literal> ne peut être utilisé que si la colonne ne contient pas de "
+"valeurs NULL."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_foreign_table.sgml:133
+msgid "<literal>SET STATISTICS</literal>"
+msgstr "<literal>SET STATISTICS</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_foreign_table.sgml:136
+msgid ""
+"This form sets the per-column statistics-gathering target for subsequent "
+"<link linkend=\"sql-analyze\"><command>ANALYZE</command></link> operations. "
+"See the similar form of <link linkend=\"sql-altertable\"><command>ALTER "
+"TABLE</command></link> for more details."
+msgstr ""
+"Cette clause définit pour chaque colonne l'objectif de collecte de "
+"statistiques pour les opérations d'<link linkend=\"sql-"
+"analyze\"><command>ANALYZE</command></link> ultérieures. Voir les clauses "
+"correspondantes de l'instruction <link linkend=\"sql-"
+"altertable\"><command>ALTER TABLE</command></link> pour plus de détails."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_foreign_table.sgml:146
+msgid ""
+"<literal>SET ( <replaceable "
+"class=\"parameter\">attribute_option</replaceable> = <replaceable "
+"class=\"parameter\">value</replaceable> [, ... ] )</literal>"
+msgstr ""
+"<literal>SET ( <replaceable class=\"parameter\">option_attribut</replaceable>"
+" = <replaceable class=\"parameter\">valeur</replaceable> [, ... ] )</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_foreign_table.sgml:147
+msgid ""
+"<literal>RESET ( <replaceable "
+"class=\"parameter\">attribute_option</replaceable> [, ... ] )</literal>"
+msgstr ""
+"<literal>RESET ( <replaceable "
+"class=\"parameter\">option_attribut</replaceable> [, ... ] )</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_foreign_table.sgml:150
+msgid ""
+"This form sets or resets per-attribute options. See the similar form of <link"
+" linkend=\"sql-altertable\"><command>ALTER TABLE</command></link> for more "
+"details."
+msgstr ""
+"Cette clause définit ou met à zéro des options propres à une colonne. Voir "
+"les clauses correspondantes de l'instruction <link linkend=\"sql-"
+"altertable\"><command>ALTER TABLE</command></link> pour plus de détails."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_foreign_table.sgml:159
+msgid "<literal>SET STORAGE</literal>"
+msgstr "<literal>SET STORAGE</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_foreign_table.sgml:163
+msgid ""
+"This form sets the storage mode for a column. See the similar form of <link "
+"linkend=\"sql-altertable\"><command>ALTER TABLE</command></link> for more "
+"details. Note that the storage mode has no effect unless the table's foreign-"
+"data wrapper chooses to pay attention to it."
+msgstr ""
+"Cette clause configure le mode de stockage pour une colonne. Voir la clause "
+"similaire de <link linkend=\"sql-altertable\"><command>ALTER "
+"TABLE</command></link> pour plus de détails. Notez que le mode de stockage "
+"n'a d'effet que si le wrapper de données distantes choisit de le prendre en "
+"compte."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_foreign_table.sgml:173
+msgid ""
+"<literal>ADD <replaceable class=\"parameter\">table_constraint</replaceable> "
+"[ NOT VALID ]</literal>"
+msgstr ""
+"<literal>ADD <replaceable class=\"parameter\">contrainte_table</replaceable> "
+"[ NOT VALID ]</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_foreign_table.sgml:176
+msgid ""
+"This form adds a new constraint to a foreign table, using the same syntax as "
+"<link linkend=\"sql-createforeigntable\"><command>CREATE FOREIGN "
+"TABLE</command></link>. Currently only <literal>CHECK</literal> and "
+"<literal>NOT NULL</literal> constraints are supported."
+msgstr ""
+"Cette clause ajoute une nouvelle contrainte à une table distante, en "
+"utilisant la même syntaxe que <link linkend=\"sql-"
+"createforeigntable\"><command>CREATE FOREIGN TABLE</command></link>. Seules "
+"les contraintes <literal>CHECK</literal> et <literal>NOT NULL</literal> sont "
+"actuellement supportées."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_foreign_table.sgml:183
+msgid ""
+"Unlike the case when adding a constraint to a regular table, nothing is done "
+"to verify the constraint is correct; rather, this action simply declares that"
+" some new condition should be assumed to hold for all rows in the foreign "
+"table. (See the discussion in <link linkend=\"sql-"
+"createforeigntable\"><command>CREATE FOREIGN TABLE</command></link>.) If the "
+"constraint is marked <literal>NOT VALID</literal> (allowed only for the "
+"<literal>CHECK</literal> case), then it isn't assumed to hold, but is only "
+"recorded for possible future use."
+msgstr ""
+"Contrairement à l'ajout d'une contrainte sur une table standard, rien n'est "
+"tenté pour vérifier que la contrainte est vraie&nbsp;; en fait, cette action "
+"déclare uniquement certaines conditions qui seront supposées vraies pour "
+"toutes les lignes de la table distante. (Voir la discussion dans <link "
+"linkend=\"sql-createforeigntable\"><command>CREATE FOREIGN "
+"TABLE</command></link>.) Si la contrainte est marquée <literal>NOT "
+"VALID</literal> (autorisé seulement pour les contraintes "
+"<literal>CHECK</literal>), alors elle n'est pas considérée vraie mais est "
+"enregistrée pour une utilisation future."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_foreign_table.sgml:196
+msgid "<literal>VALIDATE CONSTRAINT</literal>"
+msgstr "<literal>VALIDATE CONSTRAINT</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_foreign_table.sgml:199
+msgid ""
+"This form marks as valid a constraint that was previously marked as "
+"<literal>NOT VALID</literal>. No action is taken to verify the constraint, "
+"but future queries will assume that it holds."
+msgstr ""
+"Cette clause marque la validité d'une contrainte précédemment invalide "
+"(<literal>NOT VALID</literal>). Aucune vérification n'est effectuée pour "
+"s'assurer de la véracité de cette indication. Les prochaines requêtes "
+"supposeront que les données respectent cette contrainte."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_foreign_table.sgml:207
+msgid "<literal>DROP CONSTRAINT [ IF EXISTS ]</literal>"
+msgstr "<literal>DROP CONSTRAINT [ IF EXISTS ]</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_foreign_table.sgml:210
+msgid ""
+"This form drops the specified constraint on a foreign table. If <literal>IF "
+"EXISTS</literal> is specified and the constraint does not exist, no error is "
+"thrown. In this case a notice is issued instead."
+msgstr ""
+"Cette clause supprime la contrainte indiquée sur la table distante. Si la "
+"clause <literal>IF EXISTS</literal> est précisée et que la contrainte "
+"n'existe pas, aucune erreur n'est renvoyée mais un message d'information "
+"apparait."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_foreign_table.sgml:219
+msgid ""
+"<literal>DISABLE</literal>/<literal>ENABLE [ REPLICA | ALWAYS ] "
+"TRIGGER</literal>"
+msgstr ""
+"<literal>DISABLE</literal>/<literal>ENABLE [ REPLICA | ALWAYS ] "
+"TRIGGER</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_foreign_table.sgml:222
+msgid ""
+"These forms configure the firing of trigger(s) belonging to the foreign "
+"table. See the similar form of <link linkend=\"sql-"
+"altertable\"><command>ALTER TABLE</command></link> for more details."
+msgstr ""
+"Ces syntaxes configurent le déclenchement des triggers positionnés sur la "
+"table distante. Voir la syntaxe similaire de <link linkend=\"sql-"
+"altertable\"><command>ALTER TABLE</command></link> pour plus de détails."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_foreign_table.sgml:230
+msgid "<literal>SET WITHOUT OIDS</literal>"
+msgstr "<literal>SET WITHOUT OIDS</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_foreign_table.sgml:233
+msgid ""
+"Backward compatibility syntax for removing the <literal>oid</literal> system "
+"column. As <literal>oid</literal> system columns cannot be added anymore, "
+"this never has an effect."
+msgstr ""
+"Procure une compatibilité de syntaxe dans le cadre de la suppression de la "
+"colonne système <literal>oid</literal>. Comme les colonnes système "
+"<literal>oid</literal> ne peuvent plus être ajoutées, cela n'a aucun effet."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_foreign_table.sgml:241
+msgid ""
+"<literal>INHERIT <replaceable "
+"class=\"parameter\">parent_table</replaceable></literal>"
+msgstr ""
+"<literal>INHERIT <replaceable "
+"class=\"parameter\">parent_table</replaceable></literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_foreign_table.sgml:244
+msgid ""
+"This form adds the target foreign table as a new child of the specified "
+"parent table. See the similar form of <link linkend=\"sql-"
+"altertable\"><command>ALTER TABLE</command></link> for more details."
+msgstr ""
+"Cette forme ajoute la table distante cible comme nouvel enfant de la table "
+"parente spécifiée. Pour plus de détails, voir la forme similaire dans <link "
+"linkend=\"sql-altertable\"><command>ALTER TABLE</command></link>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_foreign_table.sgml:253
+msgid ""
+"<literal>NO INHERIT <replaceable "
+"class=\"parameter\">parent_table</replaceable></literal>"
+msgstr ""
+"<literal>NO INHERIT <replaceable "
+"class=\"parameter\">parent_table</replaceable></literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_foreign_table.sgml:256
+msgid ""
+"This form removes the target foreign table from the list of children of the "
+"specified parent table."
+msgstr ""
+"Cette forme supprime la table cible distante de la liste des enfants de la "
+"table parente spécifiée."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_foreign_table.sgml:263
+msgid "<literal>OWNER</literal>"
+msgstr "<literal>OWNER</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_foreign_table.sgml:266
+msgid "This form changes the owner of the foreign table to the specified user."
+msgstr ""
+"Change le propriétaire d'une table distante. Le nouveau propriétaire est "
+"celui passé en paramètre."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_foreign_table.sgml:273
+msgid ""
+"<literal>OPTIONS ( [ ADD | SET | DROP ] <replaceable "
+"class=\"parameter\">option</replaceable> ['<replaceable "
+"class=\"parameter\">value</replaceable>'] [, ... ] )</literal>"
+msgstr ""
+"<literal>OPTIONS ( [ ADD | SET | DROP ] <replaceable "
+"class=\"parameter\">option</replaceable> ['<replaceable "
+"class=\"parameter\">valeur</replaceable>'] [, ... ] )</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_foreign_table.sgml:276
+msgid ""
+"Change options for the foreign table or one of its columns. "
+"<literal>ADD</literal>, <literal>SET</literal>, and <literal>DROP</literal> "
+"specify the action to be performed. <literal>ADD</literal> is assumed if no "
+"operation is explicitly specified. Duplicate option names are not allowed "
+"(although it's OK for a table option and a column option to have the same "
+"name). Option names and values are also validated using the foreign data "
+"wrapper library."
+msgstr ""
+"Les noms des options autorisées et leurs valeurs sont spécifiques à chaque "
+"wrapper de données distantes. L'utilisation répétée de la même option n'est "
+"pas autorisée (bien qu'il soit possible qu'une option de table et de colonne "
+"aie le même nom). Les noms d'option et leur valeur sont en outre validées par"
+" la bibliothèque du wrapper de données distantes."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_foreign_table.sgml:288
+msgid "<literal>RENAME</literal>"
+msgstr "<literal>RENAME</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_foreign_table.sgml:291
+msgid ""
+"The <literal>RENAME</literal> forms change the name of a foreign table or the"
+" name of an individual column in a foreign table."
+msgstr ""
+"Change le nom d'une table distante ou le nom d'une colonne individuelle de la"
+" table distante. Cela n'a aucun effet sur la donnée stockée."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_foreign_table.sgml:298
+msgid "<literal>SET SCHEMA</literal>"
+msgstr "<literal>SET SCHEMA</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_foreign_table.sgml:301
+msgid "This form moves the foreign table into another schema."
+msgstr "Déplace la table distante dans un autre schéma."
+
+#. refentry/refsect1/para
+#: ref/alter_foreign_table.sgml:310
+msgid ""
+"All the actions except <literal>RENAME</literal> and <literal>SET "
+"SCHEMA</literal> can be combined into a list of multiple alterations to apply"
+" in parallel. For example, it is possible to add several columns and/or alter"
+" the type of several columns in a single command."
+msgstr ""
+"À l'exception de <literal>RENAME</literal> et <literal>SET SCHEMA</literal>, "
+"toutes les actions peuvent être combinées en une liste de modifications "
+"appliquées parallèlement. Par exemple, il est possible d'ajouter plusieurs "
+"colonnes et/ou de modifier plusieurs colonnes en une seule commande."
+
+#. refentry/refsect1/para
+#: ref/alter_foreign_table.sgml:318
+msgid ""
+"If the command is written as <literal>ALTER FOREIGN TABLE IF EXISTS "
+"...</literal> and the foreign table does not exist, no error is thrown. A "
+"notice is issued in this case."
+msgstr ""
+"Si la commande est écrite avec <literal>ALTER FOREIGN TABLE IF EXISTS "
+"...</literal> et que la table distante n'existe pas, aucune erreur n'est "
+"émise. Un message d'avertissement est émis dans ce cas."
+
+#. refentry/refsect1/para
+#: ref/alter_foreign_table.sgml:324
+msgid ""
+"You must own the table to use <command>ALTER FOREIGN TABLE</command>. To "
+"change the schema of a foreign table, you must also have "
+"<literal>CREATE</literal> privilege on the new schema. To alter the owner, "
+"you must be able to <literal>SET ROLE</literal> to the new owning role, and "
+"that role must have <literal>CREATE</literal> privilege on the table's "
+"schema. (These restrictions enforce that altering the owner doesn't do "
+"anything you couldn't do by dropping and recreating the table. However, a "
+"superuser can alter ownership of any table anyway.) To add a column or alter "
+"a column type, you must also have <literal>USAGE</literal> privilege on the "
+"data type."
+msgstr ""
+"Il faut être propriétaire de la table pour utiliser <command>ALTER FOREIGN "
+"TABLE</command>. Pour modifier le schéma d'une table, le droit "
+"<literal>CREATE</literal> sur le nouveau schéma est requis. Pour modifier le "
+"propriétaire, vous devez être capable d'utiliser <literal>SET ROLE</literal> "
+"vers le nouveau rôle propriétaire, et ce rôle doit avoir le droit "
+"<literal>CREATE</literal> sur le schéma de la table. (Ces restrictions "
+"assurent que la modification du propriétaire ne diffère en rien de ce qu'il "
+"est possible de faire par la suppression et la re-création de la table. "
+"Néanmoins, dans tous les cas, un superutilisateur peut modifier le "
+"propriétaire de n'importe quelle table). Pour ajouter une colonne ou modifier"
+" un type de colonne, vous devez aussi détenir le droit "
+"<literal>USAGE</literal> sur le type de donnée."
+
+#. refentry/refsect1/title
+#: ref/alter_foreign_table.sgml:338
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_foreign_table.sgml:343
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_foreign_table.sgml:346
+msgid ""
+"The name (possibly schema-qualified) of an existing foreign table to alter. "
+"If <literal>ONLY</literal> is specified before the table name, only that "
+"table is altered. If <literal>ONLY</literal> is not specified, the table and "
+"all its descendant tables (if any) are altered. Optionally, "
+"<literal>*</literal> can be specified after the table name to explicitly "
+"indicate that descendant tables are included."
+msgstr ""
+"Le nom (éventuellement qualifié du nom du schéma) de la table à modifier. Si "
+"<literal>ONLY</literal> est spécifié avant le nom de la table, la table seule"
+" est modifiée. Si <literal>ONLY</literal> n'est pas spécifié, la table et "
+"toutes ses tables filles (s'il y en a) sont modifiées. En option, "
+"<literal>*</literal> peut être spécifié après le nom de la table pour "
+"indiquer explicitement que les tables filles sont incluses."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_foreign_table.sgml:357
+msgid "<replaceable class=\"parameter\">column_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_colonne</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_foreign_table.sgml:360
+msgid "Name of a new or existing column."
+msgstr "Le nom d'une colonne, existante ou nouvelle."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_foreign_table.sgml:366
+msgid "<replaceable class=\"parameter\">new_column_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_nom_colonne</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_foreign_table.sgml:369
+msgid "New name for an existing column."
+msgstr "Le nouveau nom d'une colonne existante."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_foreign_table.sgml:375
+msgid "<replaceable class=\"parameter\">new_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_nom</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_foreign_table.sgml:378
+msgid "New name for the table."
+msgstr "Le nouveau nom de la table."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_foreign_table.sgml:384
+msgid "<replaceable class=\"parameter\">data_type</replaceable>"
+msgstr "<replaceable class=\"parameter\">type_données</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_foreign_table.sgml:387
+msgid "Data type of the new column, or new data type for an existing column."
+msgstr ""
+"Le type de données de la nouvelle colonne, ou le nouveau type de données "
+"d'une colonne existante."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_foreign_table.sgml:394
+msgid "<replaceable class=\"parameter\">table_constraint</replaceable>"
+msgstr "<replaceable class=\"parameter\">table_constraint</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_foreign_table.sgml:397
+msgid "New table constraint for the foreign table."
+msgstr "Nouvelle contrainte au niveau table pour la table distante."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_foreign_table.sgml:403
+msgid "<replaceable class=\"parameter\">constraint_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_de_contrainte</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_foreign_table.sgml:406
+msgid "Name of an existing constraint to drop."
+msgstr "Nom d'une contrainte existante à supprimer."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_foreign_table.sgml:412
+msgid "<literal>CASCADE</literal>"
+msgstr "<literal>CASCADE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_foreign_table.sgml:415
+msgid ""
+"Automatically drop objects that depend on the dropped column or constraint "
+"(for example, views referencing the column), and in turn all objects that "
+"depend on those objects (see <xref linkend=\"ddl-depend\"/>)."
+msgstr ""
+"Les objets qui dépendent de la colonne ou de la contrainte supprimée sont "
+"automatiquement supprimés (par exemple, les vues référençant la colonne), "
+"ainsi que tous les objets dépendants de ces objets (voir <xref linkend=\"ddl-"
+"depend\"/>)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_foreign_table.sgml:424
+msgid "<literal>RESTRICT</literal>"
+msgstr "<literal>RESTRICT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_foreign_table.sgml:427
+msgid ""
+"Refuse to drop the column or constraint if there are any dependent objects. "
+"This is the default behavior."
+msgstr ""
+"La colonne ou la contrainte n'est pas supprimée si des objets en dépendent. "
+"C'est le comportement par défaut."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_foreign_table.sgml:434
+msgid "<replaceable class=\"parameter\">trigger_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_trigger</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_foreign_table.sgml:437
+msgid "Name of a single trigger to disable or enable."
+msgstr "Nom du trigger à activer ou désactiver."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_foreign_table.sgml:443
+msgid "<literal>ALL</literal>"
+msgstr "<literal>ALL</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_foreign_table.sgml:446
+msgid ""
+"Disable or enable all triggers belonging to the foreign table. (This requires"
+" superuser privilege if any of the triggers are internally generated "
+"triggers. The core system does not add such triggers to foreign tables, but "
+"add-on code could do so.)"
+msgstr ""
+"Désactive ou active tous les triggers appartenant à la table distante. (Ceci "
+"requiert l'attribut superutilisateur si un des triggers est un trigger "
+"interne. Le moteur n'ajoute pas de tels triggers sur les tables distantes "
+"mais du code externe pourrait le faire.)"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_foreign_table.sgml:455
+msgid "<literal>USER</literal>"
+msgstr "<literal>USER</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_foreign_table.sgml:458
+msgid ""
+"Disable or enable all triggers belonging to the foreign table except for "
+"internally generated triggers."
+msgstr ""
+"Désactive ou active tous les triggers appartenant à la table distante, sauf "
+"pour les triggers internes."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_foreign_table.sgml:465
+msgid "<replaceable class=\"parameter\">parent_table</replaceable>"
+msgstr "<replaceable class=\"parameter\">parent_table</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_foreign_table.sgml:468
+msgid "A parent table to associate or de-associate with this foreign table."
+msgstr "Une table parente à associer ou dissocier de cette table distante."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_foreign_table.sgml:474
+msgid "<replaceable class=\"parameter\">new_owner</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_propriétaire</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_foreign_table.sgml:477
+msgid "The user name of the new owner of the table."
+msgstr "Le nom d'utilisateur du nouveau propriétaire de la table distante."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_foreign_table.sgml:483
+msgid "<replaceable class=\"parameter\">new_schema</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_schema</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_foreign_table.sgml:486
+msgid "The name of the schema to which the table will be moved."
+msgstr "Le nom du schéma vers lequel la table distante sera déplacée."
+
+#. refentry/refsect1/title
+#: ref/alter_foreign_table.sgml:494
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/alter_foreign_table.sgml:497
+msgid "The key word <literal>COLUMN</literal> is noise and can be omitted."
+msgstr ""
+"Le mot clé <literal>COLUMN</literal> n'est pas nécessaire. Il peut être omis."
+
+#. refentry/refsect1/para
+#: ref/alter_foreign_table.sgml:501
+msgid ""
+"Consistency with the foreign server is not checked when a column is added or "
+"removed with <literal>ADD COLUMN</literal> or <literal>DROP COLUMN</literal>,"
+" a <literal>NOT NULL</literal> or <literal>CHECK</literal> constraint is "
+"added, or a column type is changed with <literal>SET DATA TYPE</literal>. It "
+"is the user's responsibility to ensure that the table definition matches the "
+"remote side."
+msgstr ""
+"La cohérence avec le serveur distant n'est pas vérifiée lorsqu'une colonne "
+"est ajoutée ou supprimée avec la commande <literal>ADD COLUMN</literal> ou "
+"<literal>DROP COLUMN</literal>, lorsqu'une contrainte "
+"<literal>CHECK</literal> ou <literal>NOT NULL</literal> est ajoutée, ou "
+"encore lorsqu'un type de colonne est modifié avec l'action <literal>SET DATA "
+"TYPE</literal>. Il est ainsi de la responsabilité de l'utilisateur de "
+"s'assurer que la définition de la table distante est compatible avec celle du"
+" serveur distant."
+
+#. refentry/refsect1/para
+#: ref/alter_foreign_table.sgml:510
+msgid ""
+"Refer to <link linkend=\"sql-createforeigntable\"><command>CREATE FOREIGN "
+"TABLE</command></link> for a further description of valid parameters."
+msgstr ""
+"Voir la commande <link linkend=\"sql-createforeigntable\"><command>CREATE "
+"FOREIGN TABLE</command></link> pour une description plus complète des "
+"paramètres valides."
+
+#. refentry/refsect1/title
+#: ref/alter_foreign_table.sgml:516
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/alter_foreign_table.sgml:519
+msgid "To mark a column as not-null:"
+msgstr "Pour interdire les valeurs NULL sur une colonne&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_foreign_table.sgml:526
+msgid "To change options of a foreign table:"
+msgstr "Pour modifier les options d'une table distante&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/alter_foreign_table.sgml:534
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/alter_foreign_table.sgml:537
+msgid ""
+"The forms <literal>ADD</literal>, <literal>DROP</literal>, and <literal>SET "
+"DATA TYPE</literal> conform with the SQL standard. The other forms are "
+"<productname>PostgreSQL</productname> extensions of the SQL standard. Also, "
+"the ability to specify more than one manipulation in a single <command>ALTER "
+"FOREIGN TABLE</command> command is an extension."
+msgstr ""
+"Les actions <literal>ADD</literal>, <literal>DROP</literal>, et <literal>SET "
+"DATA TYPE</literal> sont conformes au standard SQL. Les autres actions sont "
+"des extensions <productname>PostgreSQL</productname> du standard SQL. De "
+"plus, la possibilité de combiner de multiples modifications en une seule "
+"commande <command>ALTER FOREIGN TABLE</command> est une extension "
+"<productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/para
+#: ref/alter_foreign_table.sgml:546
+msgid ""
+"<command>ALTER FOREIGN TABLE DROP COLUMN</command> can be used to drop the "
+"only column of a foreign table, leaving a zero-column table. This is an "
+"extension of SQL, which disallows zero-column foreign tables."
+msgstr ""
+"La commande <command>ALTER FOREIGN TABLE DROP COLUMN</command> peut être "
+"utilisée pour supprimer jusqu'à la dernière colonne d'une table distante, "
+"permettant ainsi d'obtenir une table sans colonne. Il s'agit d'une extension "
+"du standard SQL, qui ne permet pas de gérer des tables sans colonnes."
+
+#. refentry/refsect1/title
+#: ref/alter_foreign_table.sgml:553
+msgid "See Also"
+msgstr "Voir aussi"

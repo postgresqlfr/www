@@ -2,7 +2,7 @@
 title: "INSERT"
 ---
 
-<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 15.19</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">INSERT</span><div class="supported-versions">Supported Versions: <a href="../18/sql-insert.html">18</a> / <a href="../17/sql-insert.html">17</a> / <a href="../16/sql-insert.html">16</a> / <strong>15</strong></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-importforeignschema.html" title="IMPORT FOREIGN SCHEMA">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-listen.html" title="LISTEN">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">IMPORT FOREIGN SCHEMA </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 15.19">Sommaire</a></td><td width="40%" align="right" valign="top"> LISTEN</td></tr></table></div><a id="SQL-INSERT"></a><div class="titlepage"></div><a id="id-1.9.3.152.1" class="indexterm"></a></div>
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 15.19</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">INSERT</span><div class="supported-versions">Supported Versions: <a href="../18/sql-insert.html">18</a> / <a href="../17/sql-insert.html">17</a> / <a href="../16/sql-insert.html">16</a> / <strong>15</strong></div><nav class="pg-nav"><a class="pg-nav-prev" href="sql-importforeignschema.html" title="IMPORT FOREIGN SCHEMA"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> IMPORT FOREIGN SCHEMA</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 15.19"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="sql-commands.html" title="Commandes SQL"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/15/sql-insert.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="sql-listen.html" title="LISTEN">LISTEN <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav><a id="SQL-INSERT"></a><div class="titlepage"></div><a id="id-1.9.3.152.1" class="indexterm"></a></div>
 
 ## <span class="refentrytitle">INSERT</span>
 
@@ -398,84 +398,142 @@ INSERT INTO <em class="replaceable"><code>nom_table</code></em> [ AS <em class="
 <div class="pgContent"><p>
    Insérer une ligne dans la table <code class="literal">films</code> :
 
-   </p><pre class="programlisting">INSERT INTO films
+   </p></div>
+
+```sql
+INSERT INTO films
 	VALUES ('UA502', 'Bananas', 105, '1971-07-13', 'Comédie', '82 minutes');
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p><p>
    Dans l'exemple suivant, la colonne <code class="literal">longueur</code> est omise et
    prend donc sa valeur par défaut :
 
-   </p><pre class="programlisting">INSERT INTO films (code, titre, did, date_prod, genre)
+   </p></div>
+
+```sql
+INSERT INTO films (code, titre, did, date_prod, genre)
     VALUES ('T_601', 'Yojimbo', 106, '1961-06-16', 'Drame');
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p><p>
    L'exemple suivant utilise la clause <code class="literal">DEFAULT</code> pour les
    colonnes date plutôt qu'une valeur précise :
 
-   </p><pre class="programlisting">INSERT INTO films VALUES
+   </p></div>
+
+```sql
+INSERT INTO films VALUES
     ('UA502', 'Bananas', 105, DEFAULT, 'Comédie', '82 minutes');
 INSERT INTO films (code, titre, did, date_prod, genre)
     VALUES ('T_601', 'Yojimbo', 106, DEFAULT, 'Drame');
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p><p>
    Insérer une ligne constituée uniquement de valeurs par défaut :
 
-   </p><pre class="programlisting">INSERT INTO films DEFAULT VALUES;
-   </pre><p>
+   </p></div>
+
+```sql
+INSERT INTO films DEFAULT VALUES;
+   
+```
+
+<div class="pgContent"><p>
   </p><p>
    Pour insérer plusieurs lignes en utilisant la syntaxe multi-lignes
    <code class="command">VALUES</code> :
 
-   </p><pre class="programlisting">INSERT INTO films (code, titre, did, date_prod, genre) VALUES
+   </p></div>
+
+```sql
+INSERT INTO films (code, titre, did, date_prod, genre) VALUES
     ('B6717', 'Tampopo', 110, '1985-02-10', 'Comedy'),
     ('HG120', 'The Dinner Game', 140, DEFAULT, 'Comedy');
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p><p>
    Insérer dans la table <code class="literal">films</code> des lignes extraites de la table
    <code class="literal">tmp_films</code> (la disposition des colonnes est identique dans les deux tables) :
 
-   </p><pre class="programlisting">INSERT INTO films SELECT * FROM tmp_films WHERE date_prod &lt; '2004-05-07';
-   </pre><p>
+   </p></div>
+
+```sql
+INSERT INTO films SELECT * FROM tmp_films WHERE date_prod < '2004-05-07';
+   
+```
+
+<div class="pgContent"><p>
   </p><p>
    Insérer dans des colonnes de type tableau :
-   </p><pre class="programlisting">-- Créer un jeu de 3 cases sur 3
+   </p></div>
+
+```sql
+-- Créer un jeu de 3 cases sur 3
 INSERT INTO tictactoe (game, board[1:3][1:3])
     VALUES (1, '{{" "," "," "},{" "," "," "},{" "," "," "}}');
 -- Les indices de l'exemple ci-dessus ne sont pas vraiment nécessaires
 INSERT INTO tictactoe (game, board)
     VALUES (2, '{{X," "," "},{" ",O," "},{" ",X," "}}');
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p><p>
    Insérer une ligne simple dans la table <code class="literal">distributeurs</code>, en
    renvoyant le numéro de séquence généré par la clause
    <code class="literal">DEFAULT</code> :
 
-   </p><pre class="programlisting">INSERT INTO distributeurs (did, dnom) VALUES (DEFAULT, 'XYZ Widgets')
+   </p></div>
+
+```sql
+INSERT INTO distributeurs (did, dnom) VALUES (DEFAULT, 'XYZ Widgets')
    RETURNING did;
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p><p>
    Augmenter le nombre de ventes du vendeur qui gère le compte Acme
    Corporation, et enregistrer la ligne complètement mise à jour avec l'heure
    courante dans une table de traçage :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 WITH upd AS (
   UPDATE employees SET sales_count = sales_count + 1 WHERE id =
     (SELECT sales_person FROM accounts WHERE name = 'Acme Corporation')
     RETURNING *
 )
 INSERT INTO employees_log SELECT *, current_timestamp FROM upd;
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p><p>
    Insérer ou mettre à jour de nouveaux distributeurs comme
    approprié. Suppose qu'un index unique a été défini qui contraint les
    valeurs apparaissant dans la colonne <code class="literal">did</code>. Notez
    que la table spéciale <code class="varname">excluded</code> est utilisée pour
    référencer les valeurs proposées à l'origine pour l'insertion :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 INSERT INTO distributeurs (did, dnom)
     VALUES (5, 'Gizmo Transglobal'), (6, 'Associated Computing, Inc')
     ON CONFLICT (did) DO UPDATE SET dnom = EXCLUDED.dnom;
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p><p>
    Insérer un distributeur, ou ne fait rien pour les lignes proposées
    à l'insertion lorsqu'une ligne existante, exclue (une ligne avec une
@@ -483,10 +541,15 @@ INSERT INTO distributeurs (did, dnom)
    triggers après ou avant se soient déclenchés) existe. L'exemple
    suppose qu'un index unique a été défini qui contraint les valeurs
    apparaissant dans la colonne <code class="literal">did</code> :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 INSERT INTO distributeurs (did, dnom) VALUES (7, 'Redline GmbH')
     ON CONFLICT (did) DO NOTHING;
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p><p>
    Insérer ou mettre à jour de nouveaux distributeurs comme
    approprié. L'exemple suppose qu'un index unique a été
@@ -494,18 +557,23 @@ INSERT INTO distributeurs (did, dnom) VALUES (7, 'Redline GmbH')
    <code class="literal">did</code>. La clause <code class="literal">WHERE</code> est
    utilisée pour limiter les lignes mises à jour (toutes les lignes
    existantes non mises à jour seront tout de même verrouillées) :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 -- Ne pas mettre à jour les distributeurs existants avec un certain code postal
 INSERT INTO distributeurs AS d (did, dnom) VALUES (8, 'Anvil Distribution')
     ON CONFLICT (did) DO UPDATE
     SET dnom = EXCLUDED.dnom || ' (précédemment ' || d.dnom || ')'
-    WHERE d.code_postal &lt;&gt; '21201';
+    WHERE d.code_postal <> '21201';
 
 -- Nomme une contrainte directement dans l'instruction (utilise
 -- l'index associé pour décider de prendre l'action DO NOTHING)
 INSERT INTO distributeurs (did, dnom) VALUES (9, 'Antwerp Design')
     ON CONFLICT ON CONSTRAINT distributeurs_pkey DO NOTHING;
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p><p>
    Insérer un nouveau distributeur si possible ; sinon <code class="literal">DO
     NOTHING</code>. L'exemple suppose qu'un index unique a été
@@ -513,13 +581,18 @@ INSERT INTO distributeurs (did, dnom) VALUES (9, 'Antwerp Design')
    <code class="literal">did</code> à un sous-ensemble des lignes où la
    colonne booléenne <code class="literal">est_actif</code> est évaluée à
    <code class="literal">true</code> :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 -- Cette instruction pourrait inférer un index unique partiel sur "did"
 -- avec un prédicat de type "WHERE est_actif", mais il pourrait aussi
 -- juste utiliser une contrainte unique régulière sur "did"
 INSERT INTO distributeurs (did, dnom) VALUES (10, 'Conrad International')
     ON CONFLICT (did) WHERE est_actif DO NOTHING;
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p></div>
 
 ## Compatibilité { id="id-1.9.3.152.10" }
@@ -543,4 +616,4 @@ INSERT INTO distributeurs (did, dnom) VALUES (10, 'Conrad International')
   </p><p>
    Les limitations possibles de la clause <em class="replaceable"><code>requête</code></em>
    sont documentées sous <a class="xref" href="sql-select.html" title="SELECT"><span class="refentrytitle">SELECT</span></a>.
-  </p></div>
+  </p><nav class="pg-nav pg-nav-bottom"><a class="pg-nav-prev" href="sql-importforeignschema.html" title="IMPORT FOREIGN SCHEMA"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> IMPORT FOREIGN SCHEMA</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 15.19"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="sql-commands.html" title="Commandes SQL"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/15/sql-insert.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="sql-listen.html" title="LISTEN">LISTEN <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav><div class="pg-correction"><p class="pg-correction-title">Proposer une correction</p><ul><li><strong>Sur le fond</strong> : si vous voyez quelque chose dans la documentation qui n'est pas correct, qui ne correspond pas à votre expérience de la fonctionnalité concernée ou qui demande à être précisé, utilisez <a href="https://www.postgresql.org/account/comments/new/15/sql-insert.html">ce formulaire</a> pour signaler un problème de documentation au projet PostgreSQL (en anglais).</li><li><strong>Sur la traduction</strong> : si la traduction française est fausse, maladroite ou incomplète, <a href="https://github.com/postgresqlfr/www/edit/main/trad/ref/insert.po">modifiez le fichier de traduction</a> sur GitHub.</li></ul></div></div>

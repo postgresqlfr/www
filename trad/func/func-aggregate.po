@@ -1,0 +1,2300 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 2 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:515
+#, fuzzy
+#| msgid ""
+#| "Computes the maximum of the non-null input values. Available for any numeric,"
+#| " string, date/time, or enum type, as well as <type>bytea</type>, "
+#| "<type>inet</type>, <type>interval</type>, <type>money</type>, "
+#| "<type>oid</type>, <type>pg_lsn</type>, <type>tid</type>, <type>xid8</type>, "
+#| "and also arrays and composite types containing sortable data types."
+msgid ""
+"Computes the maximum of the non-null input values. Available for any numeric,"
+" string, date/time, or enum type, as well as <type>bytea</type>, "
+"<type>inet</type>, <type>interval</type>, <type>money</type>, "
+"<type>oid</type>, <type>oid8</type>, <type>pg_lsn</type>, <type>tid</type>, "
+"<type>xid8</type>, and also arrays and composite types containing sortable "
+"data types."
+msgstr ""
+"Calcule la valeur maximale de toutes les valeurs en entrée non NULL. "
+"Disponible pour les types numeric, string, date/time ou enum type, ainsi que "
+"<type>bytea</type>, <type>inet</type>, <type>interval</type> "
+"<type>money</type>, <type>oid</type>, <type>pg_lsn</type>, <type>tid</type>, "
+"<type>xid8</type> et les tableaux et types composites contenant des types de "
+"données triables."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:534
+#, fuzzy
+#| msgid ""
+#| "Computes the minimum of the non-null input values. Available for any numeric,"
+#| " string, date/time, or enum type, as well as <type>bytea</type>, "
+#| "<type>inet</type>, <type>interval</type>, <type>money</type>, "
+#| "<type>oid</type>, <type>pg_lsn</type>, <type>tid</type>, <type>xid8</type>, "
+#| "and also arrays and composite types containing sortable data types."
+msgid ""
+"Computes the minimum of the non-null input values. Available for any numeric,"
+" string, date/time, or enum type, as well as <type>bytea</type>, "
+"<type>inet</type>, <type>interval</type>, <type>money</type>, "
+"<type>oid</type>, <type>oid8</type>, <type>pg_lsn</type>, <type>tid</type>, "
+"<type>xid8</type>, and also arrays and composite types containing sortable "
+"data types."
+msgstr ""
+"Calcule la valeur minimale de toutes les valeurs en entrée non NULL. "
+"Disponible pour les types numeric, string, date/time ou enum type, ainsi que "
+"<type>bytea</type>, <type>inet</type>, <type>interval</type> "
+"<type>money</type>, <type>oid</type>, <type>pg_lsn</type>, <type>tid</type>, "
+"<type>xid8</type> et les tableaux et types composites contenant des types de "
+"données triables."
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 247 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: func/func-aggregate.sgml:2
+msgid "Aggregate Functions"
+msgstr "Fonctions d'agrégat"
+
+#. sect1/indexterm/primary
+#: func/func-aggregate.sgml:5
+msgid "aggregate function"
+msgstr "fonction d'agrégat"
+
+#. sect1/indexterm/secondary
+#: func/func-aggregate.sgml:6 func/func-aggregate.sgml:1121
+#: func/func-aggregate.sgml:1242
+msgid "built-in"
+msgstr "native"
+
+#. sect1/para
+#: func/func-aggregate.sgml:10
+msgid ""
+"<firstterm>Aggregate functions</firstterm> compute a single result from a set"
+" of input values. The built-in general-purpose aggregate functions are listed"
+" in <xref linkend=\"functions-aggregate-table\"/> while statistical "
+"aggregates are in <xref linkend=\"functions-aggregate-statistics-table\"/>. "
+"The built-in within-group ordered-set aggregate functions are listed in <xref"
+" linkend=\"functions-orderedset-table\"/> while the built-in within-group "
+"hypothetical-set ones are in <xref linkend=\"functions-hypothetical-"
+"table\"/>. Grouping operations, which are closely related to aggregate "
+"functions, are listed in <xref linkend=\"functions-grouping-table\"/>. The "
+"special syntax considerations for aggregate functions are explained in <xref "
+"linkend=\"syntax-aggregates\"/>. Consult <xref linkend=\"tutorial-agg\"/> for"
+" additional introductory information."
+msgstr ""
+"Les <firstterm>fonctions d'agrégat</firstterm> calculent un seul résultat à "
+"partir d'un ensemble de valeurs en entrée. Les fonctions d'agrégat natives à "
+"but général sont listées dans <xref linkend=\"functions-aggregate-table\"/> "
+"alors que les agrégats statistiques sont dans <xref linkend=\"functions-"
+"aggregate-statistics-table\"/>. Les fonctions d'agrégat natives à ensemble "
+"trié dans des groupes sont listées dans <xref linkend=\"functions-orderedset-"
+"table\"/> alors que les fonctions à ensemble hypothétique dans des groupes "
+"sont dans <xref linkend=\"functions-hypothetical-table\"/>. Les opérations de"
+" regroupement, qui sont fortement liées aux fonctions d'agrégat, sont listées"
+" dans <xref linkend=\"functions-grouping-table\"/>. Les considérations "
+"spéciales de syntaxe pour les fonctions d'agrégat sont expliquées dans <xref "
+"linkend=\"syntax-aggregates\"/>. Consultez <xref linkend=\"tutorial-agg\"/> "
+"pour une introduction supplémentaire."
+
+#. sect1/para
+#: func/func-aggregate.sgml:28
+msgid ""
+"Aggregate functions that support <firstterm>Partial Mode</firstterm> are "
+"eligible to participate in various optimizations, such as parallel "
+"aggregation."
+msgstr ""
+"Les fonctions d'agrégat qui supportent le <firstterm>Mode Partiel</firstterm>"
+" sont éligibles à participer à différentes optimisations, telles que "
+"l'agrégation parallélisée."
+
+#. sect1/para
+#: func/func-aggregate.sgml:34
+msgid ""
+"While all aggregates below accept an optional <literal>ORDER BY</literal> "
+"clause (as outlined in <xref linkend=\"syntax-aggregates\"/>), the clause has"
+" only been added to aggregates whose output is affected by ordering."
+msgstr ""
+"Bien que tous les agrégats ci-dessous acceptent une clause optionnelle "
+"<literal>ORDER BY</literal> (comme décrit dans <xref linkend=\"syntax-"
+"aggregates\"/>), la clause n'a été ajoutée qu'aux agrégats dont la sortie est"
+" affectée par l'ordre."
+
+#. sect1/table/title
+#: func/func-aggregate.sgml:41
+msgid "General-Purpose Aggregate Functions"
+msgstr "Fonctions d'agrégat à but général"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-aggregate.sgml:48 func/func-aggregate.sgml:778
+#: func/func-aggregate.sgml:1135 func/func-aggregate.sgml:1270
+#: func/func-aggregate.sgml:1355
+msgid "Function"
+msgstr "Fonction"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-aggregate.sgml:51 func/func-aggregate.sgml:781
+#: func/func-aggregate.sgml:1138 func/func-aggregate.sgml:1273
+#: func/func-aggregate.sgml:1358
+msgid "Description"
+msgstr "Description"
+
+#. sect1/table/tgroup/thead/row/entry
+#: func/func-aggregate.sgml:53 func/func-aggregate.sgml:783
+#: func/func-aggregate.sgml:1140 func/func-aggregate.sgml:1275
+msgid "Partial Mode"
+msgstr "Mode Partiel"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:61
+msgid "any_value"
+msgstr "any_value"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:63
+msgid ""
+"<function>any_value</function> ( <type>anyelement</type> ) "
+"<returnvalue><replaceable>same as input type</replaceable></returnvalue>"
+msgstr ""
+"<function>any_value</function> ( <type>anyelement</type> ) "
+"<returnvalue><replaceable>same as input type</replaceable></returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:67
+msgid "Returns an arbitrary value from the non-null input values."
+msgstr "Renvoie une valeur arbitraire à partir des valeurs non NULL en entrée."
+
+#. sect1/table/tgroup/tbody/row/entry
+#: func/func-aggregate.sgml:69 func/func-aggregate.sgml:83
+#: func/func-aggregate.sgml:96 func/func-aggregate.sgml:138
+#: func/func-aggregate.sgml:164 func/func-aggregate.sgml:190
+#: func/func-aggregate.sgml:217 func/func-aggregate.sgml:231
+#: func/func-aggregate.sgml:245 func/func-aggregate.sgml:259
+#: func/func-aggregate.sgml:271 func/func-aggregate.sgml:285
+#: func/func-aggregate.sgml:522 func/func-aggregate.sgml:541
+#: func/func-aggregate.sgml:604 func/func-aggregate.sgml:646
+#: func/func-aggregate.sgml:802 func/func-aggregate.sgml:820
+#: func/func-aggregate.sgml:838 func/func-aggregate.sgml:853
+#: func/func-aggregate.sgml:868 func/func-aggregate.sgml:882
+#: func/func-aggregate.sgml:901 func/func-aggregate.sgml:915
+#: func/func-aggregate.sgml:934 func/func-aggregate.sgml:950
+#: func/func-aggregate.sgml:966 func/func-aggregate.sgml:982
+#: func/func-aggregate.sgml:1001 func/func-aggregate.sgml:1021
+#: func/func-aggregate.sgml:1041 func/func-aggregate.sgml:1057
+#: func/func-aggregate.sgml:1078 func/func-aggregate.sgml:1099
+msgid "Yes"
+msgstr "Oui"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:75
+msgid "array_agg"
+msgstr "array_agg"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:77
+msgid ""
+"<function>array_agg</function> ( <type>anynonarray</type> <literal>ORDER "
+"BY</literal> <literal>input_sort_columns</literal> ) "
+"<returnvalue>anyarray</returnvalue>"
+msgstr ""
+"<function>array_agg</function> ( <type>anynonarray</type> <literal>ORDER "
+"BY</literal> <literal>colonnes_tri</literal> ) "
+"<returnvalue>anyarray</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:81
+msgid "Collects all the input values, including nulls, into an array."
+msgstr ""
+"Récupère toutes les valeurs en entrée, y compris les NULL, et les place dans "
+"un tableau."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:88
+msgid ""
+"<function>array_agg</function> ( <type>anyarray</type> <literal>ORDER "
+"BY</literal> <literal>input_sort_columns</literal> ) "
+"<returnvalue>anyarray</returnvalue>"
+msgstr ""
+"<function>array_agg</function> ( <type>anyarray</type> <literal>ORDER "
+"BY</literal> <literal>colonnes_tri</literal> ) "
+"<returnvalue>anyarray</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:92
+msgid ""
+"Concatenates all the input arrays into an array of one higher dimension. (The"
+" inputs must all have the same dimensionality, and cannot be empty or null.)"
+msgstr ""
+"Concatène tous les tableaux en entrée dans un tableau d'une dimension "
+"supérieure. (Les entrées doivent toutes avoir la même dimension, et ne "
+"peuvent être ni vides ni NULL.)"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:102
+msgid "average"
+msgstr "average"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:105
+msgid "avg"
+msgstr "avg"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:107
+msgid ""
+"<function>avg</function> ( <type>smallint</type> ) "
+"<returnvalue>numeric</returnvalue>"
+msgstr ""
+"<function>avg</function> ( <type>smallint</type> ) "
+"<returnvalue>numeric</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:111
+msgid ""
+"<function>avg</function> ( <type>integer</type> ) "
+"<returnvalue>numeric</returnvalue>"
+msgstr ""
+"<function>avg</function> ( <type>integer</type> ) "
+"<returnvalue>numeric</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:115
+msgid ""
+"<function>avg</function> ( <type>bigint</type> ) "
+"<returnvalue>numeric</returnvalue>"
+msgstr ""
+"<function>avg</function> ( <type>bigint</type> ) "
+"<returnvalue>numeric</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:119
+msgid ""
+"<function>avg</function> ( <type>numeric</type> ) "
+"<returnvalue>numeric</returnvalue>"
+msgstr ""
+"<function>avg</function> ( <type>numeric</type> ) "
+"<returnvalue>numeric</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:123
+msgid ""
+"<function>avg</function> ( <type>real</type> ) <returnvalue>double "
+"precision</returnvalue>"
+msgstr ""
+"<function>avg</function> ( <type>real</type> ) <returnvalue>double "
+"precision</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:127
+msgid ""
+"<function>avg</function> ( <type>double precision</type> ) "
+"<returnvalue>double precision</returnvalue>"
+msgstr ""
+"<function>avg</function> ( <type>double precision</type> ) "
+"<returnvalue>double precision</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:131
+msgid ""
+"<function>avg</function> ( <type>interval</type> ) "
+"<returnvalue>interval</returnvalue>"
+msgstr ""
+"<function>avg</function> ( <type>interval</type> ) "
+"<returnvalue>interval</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:135
+msgid ""
+"Computes the average (arithmetic mean) of all the non-null input values."
+msgstr ""
+"Calcule la moyenne (arithmétique) de toutes les valeurs en entrée, non NULL."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:144
+msgid "bit_and"
+msgstr "bit_and"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:146
+msgid ""
+"<function>bit_and</function> ( <type>smallint</type> ) "
+"<returnvalue>smallint</returnvalue>"
+msgstr ""
+"<function>bit_and</function> ( <type>smallint</type> ) "
+"<returnvalue>smallint</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:150
+msgid ""
+"<function>bit_and</function> ( <type>integer</type> ) "
+"<returnvalue>integer</returnvalue>"
+msgstr ""
+"<function>bit_and</function> ( <type>integer</type> ) "
+"<returnvalue>integer</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:154
+msgid ""
+"<function>bit_and</function> ( <type>bigint</type> ) "
+"<returnvalue>bigint</returnvalue>"
+msgstr ""
+"<function>bit_and</function> ( <type>bigint</type> ) "
+"<returnvalue>bigint</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:158
+msgid ""
+"<function>bit_and</function> ( <type>bit</type> ) "
+"<returnvalue>bit</returnvalue>"
+msgstr ""
+"<function>bit_and</function> ( <type>bit</type> ) "
+"<returnvalue>bit</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:162
+msgid "Computes the bitwise AND of all non-null input values."
+msgstr "Calcule un AND bit à bit de toutes les valeurs en entrée non NULL."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:170
+msgid "bit_or"
+msgstr "bit_or"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:172
+msgid ""
+"<function>bit_or</function> ( <type>smallint</type> ) "
+"<returnvalue>smallint</returnvalue>"
+msgstr ""
+"<function>bit_or</function> ( <type>smallint</type> ) "
+"<returnvalue>smallint</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:176
+msgid ""
+"<function>bit_or</function> ( <type>integer</type> ) "
+"<returnvalue>integer</returnvalue>"
+msgstr ""
+"<function>bit_or</function> ( <type>integer</type> ) "
+"<returnvalue>integer</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:180
+msgid ""
+"<function>bit_or</function> ( <type>bigint</type> ) "
+"<returnvalue>bigint</returnvalue>"
+msgstr ""
+"<function>bit_or</function> ( <type>bigint</type> ) "
+"<returnvalue>bigint</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:184
+msgid ""
+"<function>bit_or</function> ( <type>bit</type> ) "
+"<returnvalue>bit</returnvalue>"
+msgstr ""
+"<function>bit_or</function> ( <type>bit</type> ) "
+"<returnvalue>bit</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:188
+msgid "Computes the bitwise OR of all non-null input values."
+msgstr "Calcule un OR bit à bit de toutes les valeurs en entrée non NULL."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:196
+msgid "bit_xor"
+msgstr "bit_xor"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:198
+msgid ""
+"<function>bit_xor</function> ( <type>smallint</type> ) "
+"<returnvalue>smallint</returnvalue>"
+msgstr ""
+"<function>bit_xor</function> ( <type>smallint</type> ) "
+"<returnvalue>smallint</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:202
+msgid ""
+"<function>bit_xor</function> ( <type>integer</type> ) "
+"<returnvalue>integer</returnvalue>"
+msgstr ""
+"<function>bit_xor</function> ( <type>integer</type> ) "
+"<returnvalue>integer</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:206
+msgid ""
+"<function>bit_xor</function> ( <type>bigint</type> ) "
+"<returnvalue>bigint</returnvalue>"
+msgstr ""
+"<function>bit_xor</function> ( <type>bigint</type> ) "
+"<returnvalue>bigint</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:210
+msgid ""
+"<function>bit_xor</function> ( <type>bit</type> ) "
+"<returnvalue>bit</returnvalue>"
+msgstr ""
+"<function>bit_xor</function> ( <type>bit</type> ) "
+"<returnvalue>bit</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:214
+msgid ""
+"Computes the bitwise exclusive OR of all non-null input values. Can be useful"
+" as a checksum for an unordered set of values."
+msgstr ""
+"Calcule un OR exclusif bit à bit de toutes les valeurs en entrée non NULL. "
+"Peut être utile comme somme de contrôle pour un ensemble de valeurs non "
+"ordonnées."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:223
+msgid "bool_and"
+msgstr "bool_and"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:225
+msgid ""
+"<function>bool_and</function> ( <type>boolean</type> ) "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<function>bool_and</function> ( <type>boolean</type> ) "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:229
+msgid "Returns true if all non-null input values are true, otherwise false."
+msgstr ""
+"Renvoie true si toutes les valeurs en entrée non NULL valent true, sinon "
+"false."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:237
+msgid "bool_or"
+msgstr "bool_or"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:239
+msgid ""
+"<function>bool_or</function> ( <type>boolean</type> ) "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<function>bool_or</function> ( <type>boolean</type> ) "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:243
+msgid "Returns true if any non-null input value is true, otherwise false."
+msgstr ""
+"Renvoie true si au moins une des valeurs en entrée non NULL vaut true, sinon "
+"false."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:251
+msgid "count"
+msgstr "count"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:253
+msgid ""
+"<function>count</function> ( <literal>*</literal> ) "
+"<returnvalue>bigint</returnvalue>"
+msgstr ""
+"<function>count</function> ( <literal>*</literal> ) "
+"<returnvalue>bigint</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:257
+msgid "Computes the number of input rows."
+msgstr "Calcule le nombre de lignes en entrée."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:264
+msgid ""
+"<function>count</function> ( <type>\"any\"</type> ) "
+"<returnvalue>bigint</returnvalue>"
+msgstr ""
+"<function>count</function> ( <type>\"any\"</type> ) "
+"<returnvalue>bigint</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:268
+msgid "Computes the number of input rows in which the input value is not null."
+msgstr ""
+"Calcule le nombre de lignes en entrée pour lesquelles la valeur n'est pas "
+"NULL."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:277
+msgid "every"
+msgstr "every"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:279
+msgid ""
+"<function>every</function> ( <type>boolean</type> ) "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<function>every</function> ( <type>boolean</type> ) "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:283
+msgid "This is the SQL standard's equivalent to <function>bool_and</function>."
+msgstr ""
+"Ceci est l'équivalent de <function>bool_and</function> pour le standard SQL."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:291
+msgid "json_agg"
+msgstr "json_agg"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:293
+msgid ""
+"<function>json_agg</function> ( <type>anyelement</type> <literal>ORDER "
+"BY</literal> <literal>input_sort_columns</literal> ) "
+"<returnvalue>json</returnvalue>"
+msgstr ""
+"<function>json_agg</function> ( <type>anyelement</type> <literal>ORDER "
+"BY</literal> <literal>colonnes_tri</literal> ) "
+"<returnvalue>json</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:298
+msgid "jsonb_agg"
+msgstr "jsonb_agg"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:300
+msgid ""
+"<function>jsonb_agg</function> ( <type>anyelement</type> <literal>ORDER "
+"BY</literal> <literal>input_sort_columns</literal> ) "
+"<returnvalue>jsonb</returnvalue>"
+msgstr ""
+"<function>jsonb_agg</function> ( <type>anyelement</type> <literal>ORDER "
+"BY</literal> <literal>colonnes_tri</literal> ) "
+"<returnvalue>jsonb</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:304
+msgid ""
+"Collects all the input values, including nulls, into a JSON array. Values are"
+" converted to JSON as per <function>to_json</function> or "
+"<function>to_jsonb</function>."
+msgstr ""
+"Récupère toutes les valeurs en entrée, y compris les NULL, et les place dans "
+"un tableau JSON. Les valeurs sont converties en JSON avec "
+"<function>to_json</function> ou <function>to_jsonb</function>."
+
+#. sect1/table/tgroup/tbody/row/entry
+#: func/func-aggregate.sgml:308 func/func-aggregate.sgml:331
+#: func/func-aggregate.sgml:356 func/func-aggregate.sgml:378
+#: func/func-aggregate.sgml:411 func/func-aggregate.sgml:443
+#: func/func-aggregate.sgml:472 func/func-aggregate.sgml:503
+#: func/func-aggregate.sgml:561 func/func-aggregate.sgml:581
+#: func/func-aggregate.sgml:661 func/func-aggregate.sgml:1160
+#: func/func-aggregate.sgml:1182 func/func-aggregate.sgml:1200
+#: func/func-aggregate.sgml:1219 func/func-aggregate.sgml:1234
+#: func/func-aggregate.sgml:1293 func/func-aggregate.sgml:1309
+#: func/func-aggregate.sgml:1326 func/func-aggregate.sgml:1343
+msgid "No"
+msgstr "Non"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:314
+msgid "json_agg_strict"
+msgstr "json_agg_strict"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:316
+msgid ""
+"<function>json_agg_strict</function> ( <type>anyelement</type> ) "
+"<returnvalue>json</returnvalue>"
+msgstr ""
+"<function>json_agg_strict</function> ( <type>anyelement</type> ) "
+"<returnvalue>json</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:321
+msgid "jsonb_agg_strict"
+msgstr "jsonb_agg_strict"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:323
+msgid ""
+"<function>jsonb_agg_strict</function> ( <type>anyelement</type> ) "
+"<returnvalue>jsonb</returnvalue>"
+msgstr ""
+"<function>jsonb_agg_strict</function> ( <type>anyelement</type> ) "
+"<returnvalue>jsonb</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:327
+msgid ""
+"Collects all the input values, skipping nulls, into a JSON array. Values are "
+"converted to JSON as per <function>to_json</function> or "
+"<function>to_jsonb</function>."
+msgstr ""
+"Récupère toutes les valeurs en entrée, en ignorant les valeurs NULL, pour les"
+" intégrer dans un tableau JSON. Les valeurs sont converties en JSON avec "
+"<function>to_json</function> ou <function>to_jsonb</function>."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:336
+msgid "json_arrayagg"
+msgstr "json_arrayagg"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:337
+msgid ""
+"<function>json_arrayagg</function> ( <optional> "
+"<replaceable>value_expression</replaceable> </optional> <optional> "
+"<literal>ORDER BY</literal> <replaceable>sort_expression</replaceable> "
+"</optional> <optional> { <literal>NULL</literal> | <literal>ABSENT</literal> "
+"} <literal>ON NULL</literal> </optional> <optional> "
+"<literal>RETURNING</literal> <replaceable>data_type</replaceable> <optional> "
+"<literal>FORMAT JSON</literal> <optional> <literal>ENCODING UTF8</literal> "
+"</optional> </optional> </optional>)"
+msgstr ""
+"<function>json_arrayagg</function> ( <optional> "
+"<replaceable>value_expression</replaceable> </optional> <optional> "
+"<literal>ORDER BY</literal> <replaceable>sort_expression</replaceable> "
+"</optional> <optional> { <literal>NULL</literal> | <literal>ABSENT</literal> "
+"} <literal>ON NULL</literal> </optional> <optional> "
+"<literal>RETURNING</literal> <replaceable>data_type</replaceable> <optional> "
+"<literal>FORMAT JSON</literal> <optional> <literal>ENCODING UTF8</literal> "
+"</optional> </optional> </optional>)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:344
+msgid ""
+"Behaves in the same way as <function>json_array</function> but as an "
+"aggregate function so it only takes one "
+"<replaceable>value_expression</replaceable> parameter. If <literal>ABSENT ON "
+"NULL</literal> is specified, any NULL values are omitted. If <literal>ORDER "
+"BY</literal> is specified, the elements will appear in the array in that "
+"order rather than in the input order."
+msgstr ""
+"Se comporte de la même façon que <function>json_array</function> mais sous la"
+" forme d'une fonction d'agrégat, donc elle ne prend qu'un seul paramètre "
+"<replaceable>value_expression</replaceable>. Si <literal>ABSENT ON "
+"NULL</literal> est indiqué, toute valeur NULL est omise. Si <literal>ORDER "
+"BY</literal> est indiqué, les éléments apparaîtront dans le tableau dans cet "
+"ordre plutôt que dans l'ordre de saisie."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:353
+msgid ""
+"<literal>SELECT json_arrayagg(v) FROM (VALUES(2),(1)) t(v)</literal> "
+"<returnvalue>[2, 1]</returnvalue>"
+msgstr ""
+"<literal>SELECT json_arrayagg(v) FROM (VALUES(2),(1)) t(v)</literal> "
+"<returnvalue>[2, 1]</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:361
+msgid "json_objectagg"
+msgstr "json_objectagg"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:362
+msgid ""
+"<function>json_objectagg</function> ( <optional> { "
+"<replaceable>key_expression</replaceable> { <literal>VALUE</literal> | ':' } "
+"<replaceable>value_expression</replaceable> } </optional> <optional> { "
+"<literal>NULL</literal> | <literal>ABSENT</literal> } <literal>ON "
+"NULL</literal> </optional> <optional> { <literal>WITH</literal> | "
+"<literal>WITHOUT</literal> } <literal>UNIQUE</literal> <optional> "
+"<literal>KEYS</literal> </optional> </optional> <optional> "
+"<literal>RETURNING</literal> <replaceable>data_type</replaceable> <optional> "
+"<literal>FORMAT JSON</literal> <optional> <literal>ENCODING UTF8</literal> "
+"</optional> </optional> </optional>)"
+msgstr ""
+"<function>json_objectagg</function> ( <optional> { "
+"<replaceable>key_expression</replaceable> { <literal>VALUE</literal> | ':' } "
+"<replaceable>value_expression</replaceable> } </optional> <optional> { "
+"<literal>NULL</literal> | <literal>ABSENT</literal> } <literal>ON "
+"NULL</literal> </optional> <optional> { <literal>WITH</literal> | "
+"<literal>WITHOUT</literal> } <literal>UNIQUE</literal> <optional> "
+"<literal>KEYS</literal> </optional> </optional> <optional> "
+"<literal>RETURNING</literal> <replaceable>data_type</replaceable> <optional> "
+"<literal>FORMAT JSON</literal> <optional> <literal>ENCODING UTF8</literal> "
+"</optional> </optional> </optional>)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:369
+msgid "Behaves like <function>json_object</function>"
+msgstr "Se comporte comme <function>json_object</function>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:369
+msgid ""
+", but as an aggregate function, so it only takes one "
+"<replaceable>key_expression</replaceable> and one "
+"<replaceable>value_expression</replaceable> parameter."
+msgstr ""
+", mais sous la forme d'une fonction d'agrégat, donc elle prend uniquement un "
+"paramètre <replaceable>key_expression</replaceable> et un paramètre "
+"<replaceable>value_expression</replaceable>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:375
+msgid ""
+"<literal>SELECT json_objectagg(k:v) FROM (VALUES "
+"('a'::text,current_date),('b',current_date + 1)) AS t(k,v)</literal> "
+"<returnvalue>{ \"a\" : \"2022-05-10\", \"b\" : \"2022-05-11\" }</returnvalue>"
+msgstr ""
+"<literal>SELECT json_objectagg(k:v) FROM (VALUES "
+"('a'::text,current_date),('b',current_date + 1)) AS t(k,v)</literal> "
+"<returnvalue>{ \"a\" : \"2022-05-10\", \"b\" : \"2022-05-11\" }</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:384
+msgid "json_object_agg"
+msgstr "json_object_agg"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:386
+msgid ""
+"<function>json_object_agg</function> ( <parameter>key</parameter> "
+"<type>\"any\"</type>, <parameter>value</parameter> <type>\"any\"</type> "
+"<literal>ORDER BY</literal> <literal>input_sort_columns</literal> ) "
+"<returnvalue>json</returnvalue>"
+msgstr ""
+"<function>json_object_agg</function> ( <parameter>key</parameter> "
+"<type>\"any\"</type>, <parameter>value</parameter> <type>\"any\"</type> "
+"<literal>ORDER BY</literal> <literal>colonnes_tri</literal> ) "
+"<returnvalue>json</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:394
+msgid "jsonb_object_agg"
+msgstr "jsonb_object_agg"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:396
+msgid ""
+"<function>jsonb_object_agg</function> ( <parameter>key</parameter> "
+"<type>\"any\"</type>, <parameter>value</parameter> <type>\"any\"</type> "
+"<literal>ORDER BY</literal> <literal>input_sort_columns</literal> ) "
+"<returnvalue>jsonb</returnvalue>"
+msgstr ""
+"<function>jsonb_object_agg</function> ( <parameter>key</parameter> "
+"<type>\"any\"</type>, <parameter>value</parameter> <type>\"any\"</type> "
+"<literal>ORDER BY</literal> <literal>colonnes_tri</literal> ) "
+"<returnvalue>jsonb</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:403
+msgid ""
+"Collects all the key/value pairs into a JSON object. Key arguments are "
+"coerced to text; value arguments are converted as per "
+"<function>to_json</function> or <function>to_jsonb</function>. Values can be "
+"null, but keys cannot. If a key appears more than once, the <type>json</type>"
+" result keeps every pair, while the <type>jsonb</type> result keeps only the "
+"last value for that key."
+msgstr ""
+"Récupère toutes les paires clé/valeur et les place dans un objet JSON. Les "
+"arguments clé sont convertis en texte&nbsp;; les arguments valeur sont "
+"convertis avec <function>to_json</function> ou <function>to_jsonb</function>."
+" Les valeurs peuvent être NULL, mais pas les clés."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:417
+msgid "json_object_agg_strict"
+msgstr "json_object_agg_strict"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:419
+msgid ""
+"<function>json_object_agg_strict</function> ( <parameter>key</parameter> "
+"<type>\"any\"</type>, <parameter>value</parameter> <type>\"any\"</type> ) "
+"<returnvalue>json</returnvalue>"
+msgstr ""
+"<function>json_object_agg_strict</function> ( <parameter>key</parameter> "
+"<type>\"any\"</type>, <parameter>value</parameter> <type>\"any\"</type> ) "
+"<returnvalue>json</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:426
+msgid "jsonb_object_agg_strict"
+msgstr "jsonb_object_agg_strict"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:428
+msgid ""
+"<function>jsonb_object_agg_strict</function> ( <parameter>key</parameter> "
+"<type>\"any\"</type>, <parameter>value</parameter> <type>\"any\"</type> ) "
+"<returnvalue>jsonb</returnvalue>"
+msgstr ""
+"<function>jsonb_object_agg_strict</function> ( <parameter>key</parameter> "
+"<type>\"any\"</type>, <parameter>value</parameter> <type>\"any\"</type> ) "
+"<returnvalue>jsonb</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:434
+msgid ""
+"Collects all the key/value pairs into a JSON object. Key arguments are "
+"coerced to text; value arguments are converted as per "
+"<function>to_json</function> or <function>to_jsonb</function>. The "
+"<parameter>key</parameter> cannot be null. If the "
+"<parameter>value</parameter> is null then the pair is skipped. Duplicate keys"
+" are handled as for <function>json_object_agg</function> and "
+"<function>jsonb_object_agg</function>, after removing any pairs with null "
+"values."
+msgstr ""
+"Collectionne toutes les paires clé/valeur dans un objet JSON. Les arguments "
+"clés sont convertis en texte&nbsp;; les arguments valeurs sont converties "
+"avec <function>to_json</function> ou <function>to_jsonb</function>. La "
+"<parameter>key</parameter> ne peut pas être NULL. Si la "
+"<parameter>value</parameter> est NULL, alors la paire complète est ignorée."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:449
+msgid "json_object_agg_unique"
+msgstr "json_object_agg_unique"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:451
+msgid ""
+"<function>json_object_agg_unique</function> ( <parameter>key</parameter> "
+"<type>\"any\"</type>, <parameter>value</parameter> <type>\"any\"</type> ) "
+"<returnvalue>json</returnvalue>"
+msgstr ""
+"<function>json_object_agg_unique</function> ( <parameter>key</parameter> "
+"<type>\"any\"</type>, <parameter>value</parameter> <type>\"any\"</type> ) "
+"<returnvalue>json</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:458
+msgid "jsonb_object_agg_unique"
+msgstr "jsonb_object_agg_unique"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:460
+msgid ""
+"<function>jsonb_object_agg_unique</function> ( <parameter>key</parameter> "
+"<type>\"any\"</type>, <parameter>value</parameter> <type>\"any\"</type> ) "
+"<returnvalue>jsonb</returnvalue>"
+msgstr ""
+"<function>jsonb_object_agg_unique</function> ( <parameter>key</parameter> "
+"<type>\"any\"</type>, <parameter>value</parameter> <type>\"any\"</type> ) "
+"<returnvalue>jsonb</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:466
+msgid ""
+"Collects all the key/value pairs into a JSON object. Key arguments are "
+"coerced to text; value arguments are converted as per "
+"<function>to_json</function> or <function>to_jsonb</function>. Values can be "
+"null, but keys cannot. If there is a duplicate key an error is thrown."
+msgstr ""
+"Récupère toutes les paires clé/valeur dans un objet JSON. Les arguments des "
+"clés sont converties en texte&nbsp;; les arguments des valeurs sont "
+"converties via <function>to_json</function> ou <function>to_jsonb</function>."
+" Les valeurs peuvent être NULL mais les clés ne le peuvent pas. S'il existe "
+"une clé dupliquée, une erreur est renvoyée."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:478
+msgid "json_object_agg_unique_strict"
+msgstr "json_object_agg_unique_strict"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:480
+msgid ""
+"<function>json_object_agg_unique_strict</function> ( "
+"<parameter>key</parameter> <type>\"any\"</type>, <parameter>value</parameter>"
+" <type>\"any\"</type> ) <returnvalue>json</returnvalue>"
+msgstr ""
+"<function>json_object_agg_unique_strict</function> ( "
+"<parameter>key</parameter> <type>\"any\"</type>, <parameter>value</parameter>"
+" <type>\"any\"</type> ) <returnvalue>json</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:487
+msgid "jsonb_object_agg_unique_strict"
+msgstr "jsonb_object_agg_unique_strict"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:489
+msgid ""
+"<function>jsonb_object_agg_unique_strict</function> ( "
+"<parameter>key</parameter> <type>\"any\"</type>, <parameter>value</parameter>"
+" <type>\"any\"</type> ) <returnvalue>jsonb</returnvalue>"
+msgstr ""
+"<function>jsonb_object_agg_unique_strict</function> ( "
+"<parameter>key</parameter> <type>\"any\"</type>, <parameter>value</parameter>"
+" <type>\"any\"</type> ) <returnvalue>jsonb</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:495
+msgid ""
+"Collects all the key/value pairs into a JSON object. Key arguments are "
+"coerced to text; value arguments are converted as per "
+"<function>to_json</function> or <function>to_jsonb</function>. The "
+"<parameter>key</parameter> cannot be null. If the "
+"<parameter>value</parameter> is null then the pair is skipped. If there is a "
+"duplicate key (including pairs with null values) an error is thrown."
+msgstr ""
+"Récupère toutes les paires clé/valeur dans un objet JSON. Les arguments des "
+"clés sont converties en texte&nbsp;; les arguments des valeurs sont "
+"converties via <function>to_json</function> ou <function>to_jsonb</function>."
+" Une <parameter>key</parameter> ne peut pas être NULL. Si "
+"<parameter>value</parameter> vaut NULL, alors la paire complète est ignorée. "
+"S'il ya une clé dupliquée, une erreur est renvoyée."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:509
+msgid "max"
+msgstr "max"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:511
+msgid ""
+"<function>max</function> ( <replaceable>see text</replaceable> ) "
+"<returnvalue><replaceable>same as input type</replaceable></returnvalue>"
+msgstr ""
+"<function>max</function> ( <replaceable>see text</replaceable> ) "
+"<returnvalue><replaceable>same as input type</replaceable></returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:528
+msgid "min"
+msgstr "min"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:530
+msgid ""
+"<function>min</function> ( <replaceable>see text</replaceable> ) "
+"<returnvalue><replaceable>same as input type</replaceable></returnvalue>"
+msgstr ""
+"<function>min</function> ( <replaceable>see text</replaceable> ) "
+"<returnvalue><replaceable>same as input type</replaceable></returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:547
+msgid "range_agg"
+msgstr "range_agg"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:549
+msgid ""
+"<function>range_agg</function> ( <parameter>value</parameter> "
+"<type>anyrange</type> ) <returnvalue>anymultirange</returnvalue>"
+msgstr ""
+"<function>range_agg</function> ( <parameter>value</parameter> "
+"<type>anyrange</type> ) <returnvalue>anymultirange</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:554
+msgid ""
+"<function>range_agg</function> ( <parameter>value</parameter> "
+"<type>anymultirange</type> ) <returnvalue>anymultirange</returnvalue>"
+msgstr ""
+"<function>range_agg</function> ( <parameter>value</parameter> "
+"<type>anymultirange</type> ) <returnvalue>anymultirange</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:559
+msgid "Computes the union of the non-null input values."
+msgstr "Calcule l'union des valeurs non NULL en entrée."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:567
+msgid "range_intersect_agg"
+msgstr "range_intersect_agg"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:569
+msgid ""
+"<function>range_intersect_agg</function> ( <parameter>value</parameter> "
+"<type>anyrange</type> ) <returnvalue>anyrange</returnvalue>"
+msgstr ""
+"<function>range_intersect_agg</function> ( <parameter>value</parameter> "
+"<type>anyrange</type> ) <returnvalue>anyrange</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:574
+msgid ""
+"<function>range_intersect_agg</function> ( <parameter>value</parameter> "
+"<type>anymultirange</type> ) <returnvalue>anymultirange</returnvalue>"
+msgstr ""
+"<function>range_intersect_agg</function> ( <parameter>value</parameter> "
+"<type>anymultirange</type> ) <returnvalue>anymultirange</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:579
+msgid "Computes the intersection of the non-null input values."
+msgstr "Calcule l'intersection des valeurs non NULL en entrée."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:587
+msgid "string_agg"
+msgstr "string_agg"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:589
+msgid ""
+"<function>string_agg</function> ( <parameter>value</parameter> "
+"<type>text</type>, <parameter>delimiter</parameter> <type>text</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>string_agg</function> ( <parameter>value</parameter> "
+"<type>text</type>, <parameter>delimiter</parameter> <type>text</type> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:594
+msgid ""
+"<function>string_agg</function> ( <parameter>value</parameter> "
+"<type>bytea</type>, <parameter>delimiter</parameter> <type>bytea</type> "
+"<literal>ORDER BY</literal> <literal>input_sort_columns</literal> ) "
+"<returnvalue>bytea</returnvalue>"
+msgstr ""
+"<function>string_agg</function> ( <parameter>value</parameter> "
+"<type>bytea</type>, <parameter>delimiter</parameter> <type>bytea</type> "
+"<literal>ORDER BY</literal> <literal>colonnes_tri</literal> ) "
+"<returnvalue>bytea</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:600
+msgid ""
+"Concatenates the non-null input values into a string. Each value after the "
+"first is preceded by the corresponding <parameter>delimiter</parameter> (if "
+"it's not null)."
+msgstr ""
+"Concatène les valeurs en entrée non NULL dans une chaîne. Chaque valeur après"
+" la première est précédée par le <parameter>delimiter</parameter> "
+"correspondant (s'il n'est pas NULL)."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:610
+msgid "sum"
+msgstr "sum"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:612
+msgid ""
+"<function>sum</function> ( <type>smallint</type> ) "
+"<returnvalue>bigint</returnvalue>"
+msgstr ""
+"<function>sum</function> ( <type>smallint</type> ) "
+"<returnvalue>bigint</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:616
+msgid ""
+"<function>sum</function> ( <type>integer</type> ) "
+"<returnvalue>bigint</returnvalue>"
+msgstr ""
+"<function>sum</function> ( <type>integer</type> ) "
+"<returnvalue>bigint</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:620
+msgid ""
+"<function>sum</function> ( <type>bigint</type> ) "
+"<returnvalue>numeric</returnvalue>"
+msgstr ""
+"<function>sum</function> ( <type>bigint</type> ) "
+"<returnvalue>numeric</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:624
+msgid ""
+"<function>sum</function> ( <type>numeric</type> ) "
+"<returnvalue>numeric</returnvalue>"
+msgstr ""
+"<function>sum</function> ( <type>numeric</type> ) "
+"<returnvalue>numeric</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:628
+msgid ""
+"<function>sum</function> ( <type>real</type> ) "
+"<returnvalue>real</returnvalue>"
+msgstr ""
+"<function>sum</function> ( <type>real</type> ) "
+"<returnvalue>real</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:632
+msgid ""
+"<function>sum</function> ( <type>double precision</type> ) "
+"<returnvalue>double precision</returnvalue>"
+msgstr ""
+"<function>sum</function> ( <type>double precision</type> ) "
+"<returnvalue>double precision</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:636
+msgid ""
+"<function>sum</function> ( <type>interval</type> ) "
+"<returnvalue>interval</returnvalue>"
+msgstr ""
+"<function>sum</function> ( <type>interval</type> ) "
+"<returnvalue>interval</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:640
+msgid ""
+"<function>sum</function> ( <type>money</type> ) "
+"<returnvalue>money</returnvalue>"
+msgstr ""
+"<function>sum</function> ( <type>money</type> ) "
+"<returnvalue>money</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:644
+msgid "Computes the sum of the non-null input values."
+msgstr "Calcule la somme de toutes les valeurs en entrée non NULL."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:652
+msgid "xmlagg"
+msgstr "xmlagg"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:654
+msgid ""
+"<function>xmlagg</function> ( <type>xml</type> <literal>ORDER BY</literal> "
+"<literal>input_sort_columns</literal> ) <returnvalue>xml</returnvalue>"
+msgstr ""
+"<function>xmlagg</function> ( <type>xml</type> <literal>ORDER BY</literal> "
+"<literal>colonnes_tri</literal> ) <returnvalue>xml</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:658
+msgid ""
+"Concatenates the non-null XML input values (see <xref linkend=\"functions-"
+"xml-xmlagg\"/>)."
+msgstr ""
+"Concatène toutes les valeurs XML en entrée non NULL (voir <xref "
+"linkend=\"functions-xml-xmlagg\"/>)."
+
+#. sect1/para
+#: func/func-aggregate.sgml:668
+msgid ""
+"It should be noted that except for <function>count</function>, these "
+"functions return a null value when no rows are selected. In particular, "
+"<function>sum</function> of no rows returns null, not zero as one might "
+"expect, and <function>array_agg</function> returns null rather than an empty "
+"array when there are no input rows. The <function>coalesce</function> "
+"function can be used to substitute zero or an empty array for null when "
+"necessary."
+msgstr ""
+"Il doit être noté que, sauf pour <function>count</function>, ces fonctions "
+"renvoient NULL quand aucune ligne n'est sélectionnée. En particulier, le "
+"<function>sum</function> d'aucune ligne renvoie NULL, et non pas zéro comme "
+"certains s'y attendraient, et <function>array_agg</function> renvoie NULL "
+"plutôt qu'un tableau vide s'il n'y a pas de lignes en entrée. La fonction "
+"<function>coalesce</function> peut être utilisée pour substituer une valeur "
+"NULL à zéro ou un tableau vide quand cela s'avère nécessaire."
+
+#. sect1/para
+#: func/func-aggregate.sgml:678
+msgid ""
+"The aggregate functions <function>array_agg</function>, "
+"<function>json_agg</function>, <function>jsonb_agg</function>, "
+"<function>json_agg_strict</function>, <function>jsonb_agg_strict</function>, "
+"<function>json_object_agg</function>, <function>jsonb_object_agg</function>, "
+"<function>json_object_agg_strict</function>, "
+"<function>jsonb_object_agg_strict</function>, "
+"<function>json_object_agg_unique</function>, "
+"<function>jsonb_object_agg_unique</function>, "
+"<function>json_object_agg_unique_strict</function>, "
+"<function>jsonb_object_agg_unique_strict</function>, "
+"<function>string_agg</function>, and <function>xmlagg</function>, as well as "
+"similar user-defined aggregate functions, produce meaningfully different "
+"result values depending on the order of the input values. This ordering is "
+"unspecified by default, but can be controlled by writing an <literal>ORDER "
+"BY</literal> clause within the aggregate call, as shown in <xref "
+"linkend=\"syntax-aggregates\"/>. Alternatively, supplying the input values "
+"from a sorted subquery will usually work. For example:"
+msgstr ""
+"Les fonctions d'agrégat <function>array_agg</function>, "
+"<function>json_agg</function>, <function>jsonb_agg</function>, "
+"<function>json_agg_strict</function>, <function>jsonb_agg_strict</function>, "
+"<function>json_object_agg</function>, <function>jsonb_object_agg</function>, "
+"<function>json_object_agg_strict</function>, "
+"<function>jsonb_object_agg_strict</function>, "
+"<function>json_object_agg_unique</function>, "
+"<function>jsonb_object_agg_unique</function>, "
+"<function>json_object_agg_unique_strict</function>, "
+"<function>jsonb_object_agg_unique_strict</function>, "
+"<function>string_agg</function> et <function>xmlagg</function>, ainsi que les"
+" fonctions d'agrégat utilisateurs similaires, produisent des valeurs de "
+"résultat différentes suivant l'ordre des valeurs en entrée. Cet ordre n'est "
+"pas spécifié par défaut, mais peut être contrôlé en écrivant une clause "
+"<literal>ORDER BY</literal> dans l'appel à l'agrégat, comme indiqué dans "
+"<xref linkend=\"syntax-aggregates\"/>. Autrement, fournir les valeurs en "
+"entrée triées à partir d'une sous-requête fonctionne généralement. Par "
+"exemple&nbsp;:"
+
+#. sect1/para
+#: func/func-aggregate.sgml:700
+msgid ""
+"Beware that this approach can fail if the outer query level contains "
+"additional processing, such as a join, because that might cause the "
+"subquery's output to be reordered before the aggregate is computed."
+msgstr ""
+"Attention que cette approche peut échouer si le niveau de la requête externe "
+"contient un traitement supplémentaire, tel qu'une jointure, parce que cela "
+"pourrait remettre en cause la sortie de la sous-requête et notamment un "
+"nouveau tri avant le calcul de l'agrégat."
+
+#. sect1/note/indexterm/primary
+#: func/func-aggregate.sgml:707
+msgid "ANY"
+msgstr "ANY"
+
+#. sect1/note/indexterm/primary
+#: func/func-aggregate.sgml:710
+msgid "SOME"
+msgstr "SOME"
+
+#. sect1/note/para
+#: func/func-aggregate.sgml:713
+msgid ""
+"The boolean aggregates <function>bool_and</function> and "
+"<function>bool_or</function> correspond to the standard SQL aggregates "
+"<function>every</function> and <function>any</function> or "
+"<function>some</function>. <productname>PostgreSQL</productname> supports "
+"<function>every</function>, but not <function>any</function> or "
+"<function>some</function>, because there is an ambiguity built into the "
+"standard syntax:"
+msgstr ""
+"Les agrégats booléens <function>bool_and</function> et "
+"<function>bool_or</function> correspondent aux agrégats du standard SQL "
+"<function>every</function> et <function>any</function> ou "
+"<function>some</function>. <productname>PostgreSQL</productname> accepte "
+"<function>every</function>, mais pas <function>any</function> et "
+"<function>some</function>, car il y a une ambiguité dans la syntaxe "
+"standard&nbsp;:"
+
+#. sect1/note/para
+#: func/func-aggregate.sgml:724
+msgid ""
+"Here <function>ANY</function> can be considered either as introducing a "
+"subquery, or as being an aggregate function, if the subquery returns one row "
+"with a Boolean value. Thus the standard name cannot be given to these "
+"aggregates."
+msgstr ""
+"Ici, <function>ANY</function> peut être considéré soit comme introduisant une"
+" sous-requête, soit comme étant une fonction d'agrégat, si la sous-requête "
+"renvoie une ligne avec une valeur booléenne. De ce fait, le nom standard ne "
+"peut pas être donné à ces agrégats."
+
+#. sect1/note/para
+#: func/func-aggregate.sgml:733
+msgid ""
+"Users accustomed to working with other SQL database management systems might "
+"be disappointed by the performance of the <function>count</function> "
+"aggregate when it is applied to the entire table. A query like:"
+msgstr ""
+"Les utilisateurs habitués à travailler avec d'autres systèmes de gestion de "
+"bases de données pourraient être déçus par les performances de l'agrégat "
+"<function>count</function> quand il est appliqué à la table entière. Une "
+"requête comme&nbsp;:"
+
+#. sect1/note/para
+#: func/func-aggregate.sgml:740
+msgid ""
+"will require effort proportional to the size of the table: "
+"<productname>PostgreSQL</productname> will need to scan either the entire "
+"table or the entirety of an index that includes all rows in the table."
+msgstr ""
+"nécessite un effort proportionnel à la taille de la table&nbsp;: "
+"<productname>PostgreSQL</productname> aura besoin de parcourir soit toute la "
+"table soit tout un index qui inclut toutes les lignes de la table."
+
+#. sect1/para
+#: func/func-aggregate.sgml:748
+msgid ""
+"<xref linkend=\"functions-aggregate-statistics-table\"/> shows aggregate "
+"functions typically used in statistical analysis. (These are separated out "
+"merely to avoid cluttering the listing of more-commonly-used aggregates.) "
+"Functions shown as accepting <replaceable>numeric_type</replaceable> are "
+"available for all the types <type>smallint</type>, <type>integer</type>, "
+"<type>bigint</type>, <type>numeric</type>, <type>real</type>, and "
+"<type>double precision</type>. Where the description mentions "
+"<parameter>N</parameter>, it means the number of input rows for which all the"
+" input expressions are non-null. In all cases, null is returned if the "
+"computation is meaningless, for example when <parameter>N</parameter> is "
+"zero."
+msgstr ""
+"<xref linkend=\"functions-aggregate-statistics-table\"/> montre les fonctions"
+" d'agrégat typiquement utilisées dans les analyses statistiques. (Elles sont "
+"séparées principalement pour éviter d'encombrer la liste des agrégats plus "
+"fréquemment utilisés.) Les fonctions acceptant "
+"<replaceable>numeric_type</replaceable> sont disponibles pour les types "
+"<type>smallint</type>, <type>integer</type>, <type>bigint</type>, "
+"<type>numeric</type>, <type>real</type> et <type>double precision</type>. "
+"Quand la description mentionne <parameter>N</parameter>, cela signifie le "
+"nombre de lignes en entrée pour lesquelles les expressions en entrée ne sont "
+"pas NULL. Dans tous les cas, NULL est renvoyé si le calcul n'a pas de sens, "
+"par exemple quand <parameter>N</parameter> vaut zéro."
+
+#. sect1/indexterm/primary
+#: func/func-aggregate.sgml:764
+msgid "statistics"
+msgstr "statistics"
+
+#. sect1/indexterm/primary
+#: func/func-aggregate.sgml:767
+msgid "linear regression"
+msgstr "régression linéaire"
+
+#. sect1/table/title
+#: func/func-aggregate.sgml:771
+msgid "Aggregate Functions for Statistics"
+msgstr "Fonctions d'agrégat pour les statistiques"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:791
+msgid "correlation"
+msgstr "correlation"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:794
+msgid "corr"
+msgstr "corr"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:796
+msgid ""
+"<function>corr</function> ( <parameter>Y</parameter> <type>double "
+"precision</type>, <parameter>X</parameter> <type>double precision</type> ) "
+"<returnvalue>double precision</returnvalue>"
+msgstr ""
+"<function>corr</function> ( <parameter>Y</parameter> <type>double "
+"precision</type>, <parameter>X</parameter> <type>double precision</type> ) "
+"<returnvalue>double precision</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:800
+msgid "Computes the correlation coefficient."
+msgstr "Calcule le coefficient de corrélation."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:808 func/func-aggregate.sgml:826
+msgid "covariance"
+msgstr "covariance"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/secondary
+#: func/func-aggregate.sgml:809 func/func-aggregate.sgml:1008
+#: func/func-aggregate.sgml:1064
+msgid "population"
+msgstr "population"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:812
+msgid "covar_pop"
+msgstr "covar_pop"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:814
+msgid ""
+"<function>covar_pop</function> ( <parameter>Y</parameter> <type>double "
+"precision</type>, <parameter>X</parameter> <type>double precision</type> ) "
+"<returnvalue>double precision</returnvalue>"
+msgstr ""
+"<function>covar_pop</function> ( <parameter>Y</parameter> <type>double "
+"precision</type>, <parameter>X</parameter> <type>double precision</type> ) "
+"<returnvalue>double precision</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:818
+msgid "Computes the population covariance."
+msgstr "Calcule la covariance de population."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/secondary
+#: func/func-aggregate.sgml:827 func/func-aggregate.sgml:1028
+#: func/func-aggregate.sgml:1085
+msgid "sample"
+msgstr "sample"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:830
+msgid "covar_samp"
+msgstr "covar_samp"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:832
+msgid ""
+"<function>covar_samp</function> ( <parameter>Y</parameter> <type>double "
+"precision</type>, <parameter>X</parameter> <type>double precision</type> ) "
+"<returnvalue>double precision</returnvalue>"
+msgstr ""
+"<function>covar_samp</function> ( <parameter>Y</parameter> <type>double "
+"precision</type>, <parameter>X</parameter> <type>double precision</type> ) "
+"<returnvalue>double precision</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:836
+msgid "Computes the sample covariance."
+msgstr "Calcule la covariance d'échantillon."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:844
+msgid "regr_avgx"
+msgstr "regr_avgx"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:846
+msgid ""
+"<function>regr_avgx</function> ( <parameter>Y</parameter> <type>double "
+"precision</type>, <parameter>X</parameter> <type>double precision</type> ) "
+"<returnvalue>double precision</returnvalue>"
+msgstr ""
+"<function>regr_avgx</function> ( <parameter>Y</parameter> <type>double "
+"precision</type>, <parameter>X</parameter> <type>double precision</type> ) "
+"<returnvalue>double precision</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:850
+msgid ""
+"Computes the average of the independent variable, "
+"<literal>sum(<parameter>X</parameter>)/<parameter>N</parameter></literal>."
+msgstr ""
+"Calcule la moyenne de la variable indépendante, "
+"<literal>sum(<parameter>X</parameter>)/<parameter>N</parameter></literal>."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:859
+msgid "regr_avgy"
+msgstr "regr_avgy"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:861
+msgid ""
+"<function>regr_avgy</function> ( <parameter>Y</parameter> <type>double "
+"precision</type>, <parameter>X</parameter> <type>double precision</type> ) "
+"<returnvalue>double precision</returnvalue>"
+msgstr ""
+"<function>regr_avgy</function> ( <parameter>Y</parameter> <type>double "
+"precision</type>, <parameter>X</parameter> <type>double precision</type> ) "
+"<returnvalue>double precision</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:865
+msgid ""
+"Computes the average of the dependent variable, "
+"<literal>sum(<parameter>Y</parameter>)/<parameter>N</parameter></literal>."
+msgstr ""
+"Calcule la moyenne de la variable dépendante, "
+"<literal>sum(<parameter>Y</parameter>)/<parameter>N</parameter></literal>."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:874
+msgid "regr_count"
+msgstr "regr_count"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:876
+msgid ""
+"<function>regr_count</function> ( <parameter>Y</parameter> <type>double "
+"precision</type>, <parameter>X</parameter> <type>double precision</type> ) "
+"<returnvalue>bigint</returnvalue>"
+msgstr ""
+"<function>regr_count</function> ( <parameter>Y</parameter> <type>double "
+"precision</type>, <parameter>X</parameter> <type>double precision</type> ) "
+"<returnvalue>bigint</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:880
+msgid "Computes the number of rows in which both inputs are non-null."
+msgstr ""
+"Calcule le nombre de lignes pour lesquelles les deux entrées sont non NULL."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:888
+msgid "regression intercept"
+msgstr "regression intercept"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:891
+msgid "regr_intercept"
+msgstr "regr_intercept"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:893
+msgid ""
+"<function>regr_intercept</function> ( <parameter>Y</parameter> <type>double "
+"precision</type>, <parameter>X</parameter> <type>double precision</type> ) "
+"<returnvalue>double precision</returnvalue>"
+msgstr ""
+"<function>regr_intercept</function> ( <parameter>Y</parameter> <type>double "
+"precision</type>, <parameter>X</parameter> <type>double precision</type> ) "
+"<returnvalue>double precision</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:897
+msgid ""
+"Computes the y-intercept of the least-squares-fit linear equation determined "
+"by the (<parameter>X</parameter>, <parameter>Y</parameter>) pairs."
+msgstr ""
+"Calcule l'ordonnée à l'origine de l'équation d'ajustement linéaire par les "
+"moindres carrés déterminée par les paires de valeurs "
+"(<parameter>X</parameter>, <parameter>Y</parameter>)."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:907
+msgid "regr_r2"
+msgstr "regr_r2"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:909
+msgid ""
+"<function>regr_r2</function> ( <parameter>Y</parameter> <type>double "
+"precision</type>, <parameter>X</parameter> <type>double precision</type> ) "
+"<returnvalue>double precision</returnvalue>"
+msgstr ""
+"<function>regr_r2</function> ( <parameter>Y</parameter> <type>double "
+"precision</type>, <parameter>X</parameter> <type>double precision</type> ) "
+"<returnvalue>double precision</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:913
+msgid "Computes the square of the correlation coefficient."
+msgstr "Calcule le carré du coefficient de corrélation."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:921
+msgid "regression slope"
+msgstr "regression slope"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:924
+msgid "regr_slope"
+msgstr "regr_slope"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:926
+msgid ""
+"<function>regr_slope</function> ( <parameter>Y</parameter> <type>double "
+"precision</type>, <parameter>X</parameter> <type>double precision</type> ) "
+"<returnvalue>double precision</returnvalue>"
+msgstr ""
+"<function>regr_slope</function> ( <parameter>Y</parameter> <type>double "
+"precision</type>, <parameter>X</parameter> <type>double precision</type> ) "
+"<returnvalue>double precision</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:930
+msgid ""
+"Computes the slope of the least-squares-fit linear equation determined by the"
+" (<parameter>X</parameter>, <parameter>Y</parameter>) pairs."
+msgstr ""
+"Calcule la pente de la droite de l'équation d'ajustement linéaire par les "
+"moindres carrés déterminée par les paires de valeurs "
+"(<parameter>X</parameter>, <parameter>Y</parameter>)."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:940
+msgid "regr_sxx"
+msgstr "regr_sxx"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:942
+msgid ""
+"<function>regr_sxx</function> ( <parameter>Y</parameter> <type>double "
+"precision</type>, <parameter>X</parameter> <type>double precision</type> ) "
+"<returnvalue>double precision</returnvalue>"
+msgstr ""
+"<function>regr_sxx</function> ( <parameter>Y</parameter> <type>double "
+"precision</type>, <parameter>X</parameter> <type>double precision</type> ) "
+"<returnvalue>double precision</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:946
+msgid ""
+"Computes the <quote>sum of squares</quote> of the independent variable, "
+"<literal>sum(<parameter>X</parameter>^2) - "
+"sum(<parameter>X</parameter>)^2/<parameter>N</parameter></literal>."
+msgstr ""
+"Calcule la <quote>somme des carrés</quote> de la variable indépendante, "
+"<literal>sum(<parameter>X</parameter>^2) - "
+"sum(<parameter>X</parameter>)^2/<parameter>N</parameter></literal>."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:956
+msgid "regr_sxy"
+msgstr "regr_sxy"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:958
+msgid ""
+"<function>regr_sxy</function> ( <parameter>Y</parameter> <type>double "
+"precision</type>, <parameter>X</parameter> <type>double precision</type> ) "
+"<returnvalue>double precision</returnvalue>"
+msgstr ""
+"<function>regr_sxy</function> ( <parameter>Y</parameter> <type>double "
+"precision</type>, <parameter>X</parameter> <type>double precision</type> ) "
+"<returnvalue>double precision</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:962
+msgid ""
+"Computes the <quote>sum of products</quote> of independent times dependent "
+"variables, <literal>sum(<parameter>X</parameter>*<parameter>Y</parameter>) - "
+"sum(<parameter>X</parameter>) * "
+"sum(<parameter>Y</parameter>)/<parameter>N</parameter></literal>."
+msgstr ""
+"Calcule la <quote>somme des produits</quote> des variables dépendantes heures"
+" indépendantes, "
+"<literal>sum(<parameter>X</parameter>*<parameter>Y</parameter>) - "
+"sum(<parameter>X</parameter>) * "
+"sum(<parameter>Y</parameter>)/<parameter>N</parameter></literal>."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:972
+msgid "regr_syy"
+msgstr "regr_syy"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:974
+msgid ""
+"<function>regr_syy</function> ( <parameter>Y</parameter> <type>double "
+"precision</type>, <parameter>X</parameter> <type>double precision</type> ) "
+"<returnvalue>double precision</returnvalue>"
+msgstr ""
+"<function>regr_syy</function> ( <parameter>Y</parameter> <type>double "
+"precision</type>, <parameter>X</parameter> <type>double precision</type> ) "
+"<returnvalue>double precision</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:978
+msgid ""
+"Computes the <quote>sum of squares</quote> of the dependent variable, "
+"<literal>sum(<parameter>Y</parameter>^2) - "
+"sum(<parameter>Y</parameter>)^2/<parameter>N</parameter></literal>."
+msgstr ""
+"Calcule la <quote>somme des carrés</quote> de la variable dépendante, "
+"<literal>sum(<parameter>Y</parameter>^2) - "
+"sum(<parameter>Y</parameter>)^2/<parameter>N</parameter></literal>."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:988 func/func-aggregate.sgml:1007
+#: func/func-aggregate.sgml:1027
+msgid "standard deviation"
+msgstr "standard deviation"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:991
+msgid "stddev"
+msgstr "stddev"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:993
+msgid ""
+"<function>stddev</function> ( <replaceable>numeric_type</replaceable> ) "
+"<returnvalue></returnvalue> <type>double precision</type> for "
+"<type>real</type> or <type>double precision</type>, otherwise "
+"<type>numeric</type>"
+msgstr ""
+"<function>stddev</function> ( <replaceable>numeric_type</replaceable> ) "
+"<returnvalue></returnvalue> <type>double precision</type> pour "
+"<type>real</type> ou <type>double precision</type>, sinon "
+"<type>numeric</type>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:999
+msgid "This is a historical alias for <function>stddev_samp</function>."
+msgstr "Alias historique pour <function>stddev_samp</function>."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:1011
+msgid "stddev_pop"
+msgstr "stddev_pop"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:1013
+msgid ""
+"<function>stddev_pop</function> ( <replaceable>numeric_type</replaceable> ) "
+"<returnvalue></returnvalue> <type>double precision</type> for "
+"<type>real</type> or <type>double precision</type>, otherwise "
+"<type>numeric</type>"
+msgstr ""
+"<function>stddev_pop</function> ( <replaceable>numeric_type</replaceable> ) "
+"<returnvalue></returnvalue> <type>double precision</type> pour "
+"<type>real</type> ou <type>double precision</type>, sinon "
+"<type>numeric</type>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:1019
+msgid "Computes the population standard deviation of the input values."
+msgstr ""
+"Calcule la déviation standard de la population pour les valeurs en entrée."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:1031
+msgid "stddev_samp"
+msgstr "stddev_samp"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:1033
+msgid ""
+"<function>stddev_samp</function> ( <replaceable>numeric_type</replaceable> ) "
+"<returnvalue></returnvalue> <type>double precision</type> for "
+"<type>real</type> or <type>double precision</type>, otherwise "
+"<type>numeric</type>"
+msgstr ""
+"<function>stddev_samp</function> ( <replaceable>numeric_type</replaceable> ) "
+"<returnvalue></returnvalue> <type>double precision</type> pour "
+"<type>real</type> ou <type>double precision</type>, sinon "
+"<type>numeric</type>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:1039
+msgid "Computes the sample standard deviation of the input values."
+msgstr "Calcule la déviation standard d'échantillon des valeurs en entrée."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:1047 func/func-aggregate.sgml:1063
+#: func/func-aggregate.sgml:1084
+msgid "variance"
+msgstr "variance"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:1049
+msgid ""
+"<function>variance</function> ( <replaceable>numeric_type</replaceable> ) "
+"<returnvalue></returnvalue> <type>double precision</type> for "
+"<type>real</type> or <type>double precision</type>, otherwise "
+"<type>numeric</type>"
+msgstr ""
+"<function>variance</function> ( <replaceable>numeric_type</replaceable> ) "
+"<returnvalue></returnvalue> <type>double precision</type> pour "
+"<type>real</type> ou <type>double precision</type>, sinon "
+"<type>numeric</type>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:1055
+msgid "This is a historical alias for <function>var_samp</function>."
+msgstr "Alias historique pour <function>var_samp</function>."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:1067
+msgid "var_pop"
+msgstr "var_pop"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:1069
+msgid ""
+"<function>var_pop</function> ( <replaceable>numeric_type</replaceable> ) "
+"<returnvalue></returnvalue> <type>double precision</type> for "
+"<type>real</type> or <type>double precision</type>, otherwise "
+"<type>numeric</type>"
+msgstr ""
+"<function>var_pop</function> ( <replaceable>numeric_type</replaceable> ) "
+"<returnvalue></returnvalue> <type>double precision</type> pour "
+"<type>real</type> ou <type>double precision</type>, sinon "
+"<type>numeric</type>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:1075
+msgid ""
+"Computes the population variance of the input values (square of the "
+"population standard deviation)."
+msgstr ""
+"Calcule la variance de la population pour les valeurs en entrée (carré de la "
+"déviation standard de la population)."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:1088
+msgid "var_samp"
+msgstr "var_samp"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:1090
+msgid ""
+"<function>var_samp</function> ( <replaceable>numeric_type</replaceable> ) "
+"<returnvalue></returnvalue> <type>double precision</type> for "
+"<type>real</type> or <type>double precision</type>, otherwise "
+"<type>numeric</type>"
+msgstr ""
+"<function>var_samp</function> ( <replaceable>numeric_type</replaceable> ) "
+"<returnvalue></returnvalue> <type>double precision</type> for "
+"<type>real</type> or <type>double precision</type>, otherwise "
+"<type>numeric</type>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:1096
+msgid ""
+"Computes the sample variance of the input values (square of the sample "
+"standard deviation)."
+msgstr ""
+"Calcule la variance d'échantillon des valeurs en entrée (carré de la "
+"déviation standard d'échantillon)."
+
+#. sect1/para
+#: func/func-aggregate.sgml:1106
+msgid ""
+"<xref linkend=\"functions-orderedset-table\"/> shows some aggregate functions"
+" that use the <firstterm>ordered-set aggregate</firstterm> syntax. These "
+"functions are sometimes referred to as <quote>inverse distribution</quote> "
+"functions. Their aggregated input is introduced by <literal>ORDER "
+"BY</literal>, and they may also take a <firstterm>direct argument</firstterm>"
+" that is not aggregated, but is computed only once. All these functions "
+"ignore null values in their aggregated input. For those that take a "
+"<parameter>fraction</parameter> parameter, the fraction value must be between"
+" 0 and 1; an error is thrown if not. However, a null "
+"<parameter>fraction</parameter> value simply produces a null result."
+msgstr ""
+"<xref linkend=\"functions-orderedset-table\"/> montre certaines fonctions "
+"d'agrégat utilisant la syntaxe d'<firstterm>agrégat à ensemble "
+"ordonné</firstterm>. Ces fonctions sont parfois nommées fonctions à "
+"<quote>distribution inverse</quote>. Leur entrée est introduite par "
+"<literal>ORDER BY</literal>, et elles peuvent aussi prendre un "
+"<firstterm>argument direct</firstterm> qui n'est pas agrégé mais calculé une "
+"seule fois. Toutes ces fonctions ignorent les valeurs NULL dans leur entrée "
+"agrégée. Pour celles qui prennent un paramètre "
+"<parameter>fraction</parameter>, la valeur de la fraction est comprise entre "
+"0 et 1&nbsp;; une erreur est renvoyée dans le cas contraire. Néanmoins une "
+"valeur de <parameter>fraction</parameter> NULL donne simplement un résultat "
+"NULL."
+
+#. sect1/indexterm/primary
+#: func/func-aggregate.sgml:1120
+msgid "ordered-set aggregate"
+msgstr "agrégat à ensemble trié"
+
+#. sect1/indexterm/primary
+#: func/func-aggregate.sgml:1124
+msgid "inverse distribution"
+msgstr "distribution inverse"
+
+#. sect1/table/title
+#: func/func-aggregate.sgml:1128
+msgid "Ordered-Set Aggregate Functions"
+msgstr "Fonctions d'agrégat à ensemble trié"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:1148
+msgid "mode"
+msgstr "mode"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/secondary
+#: func/func-aggregate.sgml:1149
+msgid "statistical"
+msgstr "statistical"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:1151
+msgid ""
+"<function>mode</function> () <literal>WITHIN GROUP</literal> ( <literal>ORDER"
+" BY</literal> <type>anyelement</type> ) <returnvalue>anyelement</returnvalue>"
+msgstr ""
+"<function>mode</function> () <literal>WITHIN GROUP</literal> ( <literal>ORDER"
+" BY</literal> <type>anyelement</type> ) <returnvalue>anyelement</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:1155
+msgid ""
+"Computes the <firstterm>mode</firstterm>, the most frequent value of the "
+"aggregated argument (arbitrarily choosing the first one if there are multiple"
+" equally-frequent values). The aggregated argument must be of a sortable "
+"type."
+msgstr ""
+"Calcule le <firstterm>mode</firstterm>, la valeur la plus fréquente d'un "
+"argument agrégé (en choisissant arbitrairement le premier s'il y a plusieurs "
+"valeurs de fréquence égale). L'argument agrégé doit être d'un type triable."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:1166 func/func-aggregate.sgml:1206
+msgid "percentile"
+msgstr "percentile"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/secondary
+#: func/func-aggregate.sgml:1167
+msgid "continuous"
+msgstr "continuous"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:1169
+msgid ""
+"<function>percentile_cont</function> ( <parameter>fraction</parameter> "
+"<type>double precision</type> ) <literal>WITHIN GROUP</literal> ( "
+"<literal>ORDER BY</literal> <type>double precision</type> ) "
+"<returnvalue>double precision</returnvalue>"
+msgstr ""
+"<function>percentile_cont</function> ( <parameter>fraction</parameter> "
+"<type>double precision</type> ) <literal>WITHIN GROUP</literal> ( "
+"<literal>ORDER BY</literal> <type>double precision</type> ) "
+"<returnvalue>double precision</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:1173
+msgid ""
+"<function>percentile_cont</function> ( <parameter>fraction</parameter> "
+"<type>double precision</type> ) <literal>WITHIN GROUP</literal> ( "
+"<literal>ORDER BY</literal> <type>interval</type> ) "
+"<returnvalue>interval</returnvalue>"
+msgstr ""
+"<function>percentile_cont</function> ( <parameter>fraction</parameter> "
+"<type>double precision</type> ) <literal>WITHIN GROUP</literal> ( "
+"<literal>ORDER BY</literal> <type>interval</type> ) "
+"<returnvalue>interval</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:1177
+msgid ""
+"Computes the <firstterm>continuous percentile</firstterm>, a value "
+"corresponding to the specified <parameter>fraction</parameter> within the "
+"ordered set of aggregated argument values. This will interpolate between "
+"adjacent input items if needed."
+msgstr ""
+"Calcule le <firstterm>pourcentage continu</firstterm>, une valeur "
+"correspondant à la <parameter>fraction</parameter> à l'intérieur d'un "
+"ensemble ordonné de valeurs d'argument agrégées. Ceci va interpoler entre les"
+" éléments en entrée adjacents si nécessaire."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:1187
+msgid ""
+"<function>percentile_cont</function> ( <parameter>fractions</parameter> "
+"<type>double precision[]</type> ) <literal>WITHIN GROUP</literal> ( "
+"<literal>ORDER BY</literal> <type>double precision</type> ) "
+"<returnvalue>double precision[]</returnvalue>"
+msgstr ""
+"<function>percentile_cont</function> ( <parameter>fractions</parameter> "
+"<type>double precision[]</type> ) <literal>WITHIN GROUP</literal> ( "
+"<literal>ORDER BY</literal> <type>double precision</type> ) "
+"<returnvalue>double precision[]</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:1191
+msgid ""
+"<function>percentile_cont</function> ( <parameter>fractions</parameter> "
+"<type>double precision[]</type> ) <literal>WITHIN GROUP</literal> ( "
+"<literal>ORDER BY</literal> <type>interval</type> ) "
+"<returnvalue>interval[]</returnvalue>"
+msgstr ""
+"<function>percentile_cont</function> ( <parameter>fractions</parameter> "
+"<type>double precision[]</type> ) <literal>WITHIN GROUP</literal> ( "
+"<literal>ORDER BY</literal> <type>interval</type> ) "
+"<returnvalue>interval[]</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:1195
+msgid ""
+"Computes multiple continuous percentiles. The result is an array of the same "
+"dimensions as the <parameter>fractions</parameter> parameter, with each non-"
+"null element replaced by the (possibly interpolated) value corresponding to "
+"that percentile."
+msgstr ""
+"Calcule plusieurs pourcentages continues. Le résultat est un tableau de mêmes"
+" dimensions que le paramètre <parameter>fractions</parameter>, avec chaque "
+"élément non NULL remplacé par la valeur (potentiellement interpolée) "
+"correspondance à ce pourcentage."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/secondary
+#: func/func-aggregate.sgml:1207
+msgid "discrete"
+msgstr "discrete"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:1209
+msgid ""
+"<function>percentile_disc</function> ( <parameter>fraction</parameter> "
+"<type>double precision</type> ) <literal>WITHIN GROUP</literal> ( "
+"<literal>ORDER BY</literal> <type>anyelement</type> ) "
+"<returnvalue>anyelement</returnvalue>"
+msgstr ""
+"<function>percentile_disc</function> ( <parameter>fraction</parameter> "
+"<type>double precision</type> ) <literal>WITHIN GROUP</literal> ( "
+"<literal>ORDER BY</literal> <type>anyelement</type> ) "
+"<returnvalue>anyelement</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:1213
+msgid ""
+"Computes the <firstterm>discrete percentile</firstterm>, the first value "
+"within the ordered set of aggregated argument values whose position in the "
+"ordering equals or exceeds the specified <parameter>fraction</parameter>. The"
+" aggregated argument must be of a sortable type."
+msgstr ""
+"Calcule le <firstterm>pourcentage discret</firstterm>, la première valeur "
+"avec l'ensemble de tri des valeurs d'argument agrégé dont la position dans le"
+" tri est égale ou dépasse la <parameter>fraction</parameter> indiquée. "
+"L'argument agrégé doit être d'un type triable."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:1224
+msgid ""
+"<function>percentile_disc</function> ( <parameter>fractions</parameter> "
+"<type>double precision[]</type> ) <literal>WITHIN GROUP</literal> ( "
+"<literal>ORDER BY</literal> <type>anyelement</type> ) "
+"<returnvalue>anyarray</returnvalue>"
+msgstr ""
+"<function>percentile_disc</function> ( <parameter>fractions</parameter> "
+"<type>double precision[]</type> ) <literal>WITHIN GROUP</literal> ( "
+"<literal>ORDER BY</literal> <type>anyelement</type> ) "
+"<returnvalue>anyarray</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:1228
+msgid ""
+"Computes multiple discrete percentiles. The result is an array of the same "
+"dimensions as the <parameter>fractions</parameter> parameter, with each non-"
+"null element replaced by the input value corresponding to that percentile. "
+"The aggregated argument must be of a sortable type."
+msgstr ""
+"Calcule plusieurs pourcentages discrets. Le résultat est un tableau de mêmes "
+"dimensions que le paramètre <parameter>fractions</parameter>, avec chaque "
+"élément non NULL remplacé par la valeur en entrée correspondant à ce "
+"pourcentage. L'argument agrégé doit être d'un type triable."
+
+#. sect1/indexterm/primary
+#: func/func-aggregate.sgml:1241
+msgid "hypothetical-set aggregate"
+msgstr "hypothetical-set aggregate"
+
+#. sect1/para
+#: func/func-aggregate.sgml:1246
+msgid ""
+"Each of the <quote>hypothetical-set</quote> aggregates listed in <xref "
+"linkend=\"functions-hypothetical-table\"/> is associated with a window "
+"function of the same name defined in <xref linkend=\"functions-window\"/>. In"
+" each case, the aggregate's result is the value that the associated window "
+"function would have returned for the <quote>hypothetical</quote> row "
+"constructed from <replaceable>args</replaceable>, if such a row had been "
+"added to the sorted group of rows represented by the "
+"<replaceable>sorted_args</replaceable>. For each of these functions, the list"
+" of direct arguments given in <replaceable>args</replaceable> must match the "
+"number and types of the aggregated arguments given in "
+"<replaceable>sorted_args</replaceable>. Unlike most built-in aggregates, "
+"these aggregates are not strict, that is they do not drop input rows "
+"containing nulls. Null values sort according to the rule specified in the "
+"<literal>ORDER BY</literal> clause."
+msgstr ""
+"Chacun des agrégats d'<quote>ensemble hypothétique</quote> listés dans <xref "
+"linkend=\"functions-hypothetical-table\"/> est associé avec une fonction de "
+"fenêtrage du même nom définie dans <xref linkend=\"functions-window\"/>. Dans"
+" chaque cas, le résultat de l'agrégat est la valeur que la fonction de "
+"fenêtrage associée aurait renvoyée pour la ligne <quote>hypothétique</quote> "
+"construite à partir de <replaceable>args</replaceable>, si une telle ligne a "
+"été ajoutée au groupe trié de lignes représenté par "
+"<replaceable>sorted_args</replaceable>. Pour chacune de ces fonctions, la "
+"liste des arguments directs donnée dans <replaceable>args</replaceable> doit "
+"correspondre au nombre et types des arguments agrégés donnés dans "
+"<replaceable>sorted_args</replaceable>. Contrairement à la plupart des "
+"agrégats natifs, ces agrégats ne sont pas stricts, c'est-à-dire qu'ils ne "
+"suppriment pas les lignes en entrée contenant des NULL. Les valeurs NULL se "
+"trient suivant la règle indiquée dans la clause <literal>ORDER BY</literal>."
+
+#. sect1/table/title
+#: func/func-aggregate.sgml:1263
+msgid "Hypothetical-Set Aggregate Functions"
+msgstr "Fonctions d'agrégat à ensemble hypothétique"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:1283
+msgid "rank"
+msgstr "rank"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/secondary
+#: func/func-aggregate.sgml:1284 func/func-aggregate.sgml:1300
+#: func/func-aggregate.sgml:1316 func/func-aggregate.sgml:1333
+msgid "hypothetical"
+msgstr "hypothetical"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:1286
+msgid ""
+"<function>rank</function> ( <replaceable>args</replaceable> ) <literal>WITHIN"
+" GROUP</literal> ( <literal>ORDER BY</literal> "
+"<replaceable>sorted_args</replaceable> ) <returnvalue>bigint</returnvalue>"
+msgstr ""
+"<function>rank</function> ( <replaceable>args</replaceable> ) <literal>WITHIN"
+" GROUP</literal> ( <literal>ORDER BY</literal> "
+"<replaceable>sorted_args</replaceable> ) <returnvalue>bigint</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:1290
+msgid ""
+"Computes the rank of the hypothetical row, with gaps; that is, the row number"
+" of the first row in its peer group."
+msgstr ""
+"Calcule le rang de la ligne hypothétique avec des trous&nbsp;; c'est-à-dire "
+"le numéro de la première ligne dans son groupe."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:1299
+msgid "dense_rank"
+msgstr "dense_rank"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:1302
+msgid ""
+"<function>dense_rank</function> ( <replaceable>args</replaceable> ) "
+"<literal>WITHIN GROUP</literal> ( <literal>ORDER BY</literal> "
+"<replaceable>sorted_args</replaceable> ) <returnvalue>bigint</returnvalue>"
+msgstr ""
+"<function>dense_rank</function> ( <replaceable>args</replaceable> ) "
+"<literal>WITHIN GROUP</literal> ( <literal>ORDER BY</literal> "
+"<replaceable>sorted_args</replaceable> ) <returnvalue>bigint</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:1306
+msgid ""
+"Computes the rank of the hypothetical row, without gaps; this function "
+"effectively counts peer groups."
+msgstr ""
+"Calcule le rang de la ligne hypothétique sans trous&nbsp;; cette fonction "
+"compte réellement le nombre de groupes."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:1315
+msgid "percent_rank"
+msgstr "percent_rank"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:1318
+msgid ""
+"<function>percent_rank</function> ( <replaceable>args</replaceable> ) "
+"<literal>WITHIN GROUP</literal> ( <literal>ORDER BY</literal> "
+"<replaceable>sorted_args</replaceable> ) <returnvalue>double "
+"precision</returnvalue>"
+msgstr ""
+"<function>percent_rank</function> ( <replaceable>args</replaceable> ) "
+"<literal>WITHIN GROUP</literal> ( <literal>ORDER BY</literal> "
+"<replaceable>sorted_args</replaceable> ) <returnvalue>double "
+"precision</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:1322
+msgid ""
+"Computes the relative rank of the hypothetical row, that is "
+"(<function>rank</function> - 1) / (total rows - 1). The value thus ranges "
+"from 0 to 1 inclusive."
+msgstr ""
+"Calcule le rang relatif de la ligne hypothétique, c'est-à-dire "
+"(<function>rank</function> - 1) / (lignes totales - 1). La valeur est donc "
+"comprise entre 0 et 1, les deux étant inclus."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:1332
+msgid "cume_dist"
+msgstr "cume_dist"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:1335
+msgid ""
+"<function>cume_dist</function> ( <replaceable>args</replaceable> ) "
+"<literal>WITHIN GROUP</literal> ( <literal>ORDER BY</literal> "
+"<replaceable>sorted_args</replaceable> ) <returnvalue>double "
+"precision</returnvalue>"
+msgstr ""
+"<function>cume_dist</function> ( <replaceable>args</replaceable> ) "
+"<literal>WITHIN GROUP</literal> ( <literal>ORDER BY</literal> "
+"<replaceable>sorted_args</replaceable> ) <returnvalue>double "
+"precision</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:1339
+msgid ""
+"Computes the cumulative distribution, that is (number of rows preceding or "
+"peers with hypothetical row) / (total rows). The value thus ranges from "
+"1/<parameter>N</parameter> to 1."
+msgstr ""
+"Calcule la distribution cumulative, c'est-à-dire (nombre de lignes "
+"précédentes ou proches de la ligne hypothétique) / (total de lignes). La "
+"valeur est donc comprise entre 1/<parameter>N</parameter> et 1."
+
+#. sect1/table/title
+#: func/func-aggregate.sgml:1350
+msgid "Grouping Operations"
+msgstr "Opérations de regroupement"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-aggregate.sgml:1367
+msgid "GROUPING"
+msgstr "GROUPING"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:1369
+msgid ""
+"<function>GROUPING</function> ( "
+"<replaceable>group_by_expression(s)</replaceable> ) "
+"<returnvalue>integer</returnvalue>"
+msgstr ""
+"<function>GROUPING</function> ( "
+"<replaceable>group_by_expression(s)</replaceable> ) "
+"<returnvalue>integer</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-aggregate.sgml:1373
+msgid ""
+"Returns a bit mask indicating which <literal>GROUP BY</literal> expressions "
+"are not included in the current grouping set. Bits are assigned with the "
+"rightmost argument corresponding to the least-significant bit; each bit is 0 "
+"if the corresponding expression is included in the grouping criteria of the "
+"grouping set generating the current result row, and 1 if it is not included."
+msgstr ""
+"Renvoie un masque de bits indiquant les expressions <literal>GROUP "
+"BY</literal> non incluses dans l'ensemble de regroupement actuel. Les bits "
+"sont affectés avec l'argument le plus à droit correspondant au bit de plus "
+"faible poids&nbsp;; chaque bit vaut 0 si l'expression correspondante est "
+"inclus dans le critère de regroupement de l'ensemble de regroupement générant"
+" la ligne résultat actuelle, et 1 dans le cas contraire."
+
+#. sect1/para
+#: func/func-aggregate.sgml:1386
+msgid ""
+"The grouping operations shown in <xref linkend=\"functions-grouping-table\"/>"
+" are used in conjunction with grouping sets (see <xref linkend=\"queries-"
+"grouping-sets\"/>) to distinguish result rows. The arguments to the "
+"<literal>GROUPING</literal> function are not actually evaluated, but they "
+"must exactly match expressions given in the <literal>GROUP BY</literal> "
+"clause of the associated query level. For example:"
+msgstr ""
+"Les opérations de regroupement affichées dans <xref linkend=\"functions-"
+"grouping-table\"/> sont utilisées en conjonction avec les ensembles de "
+"regroupement (voir <xref linkend=\"queries-grouping-sets\"/>) pour distinguer"
+" les lignes résultats. Les arguments à la fonction "
+"<literal>GROUPING</literal> ne sont pas réellement évalués car ils doivent "
+"correspondre exactement aux expressions données dans la clause <literal>GROUP"
+" BY</literal> du niveau de requête associé. Par exemple&nbsp;:"
+
+#. sect1/para
+#: func/func-aggregate.sgml:1415
+msgid ""
+"Here, the <literal>grouping</literal> value <literal>0</literal> in the first"
+" four rows shows that those have been grouped normally, over both the "
+"grouping columns. The value <literal>1</literal> indicates that "
+"<literal>model</literal> was not grouped by in the next-to-last two rows, and"
+" the value <literal>3</literal> indicates that neither "
+"<literal>make</literal> nor <literal>model</literal> was grouped by in the "
+"last row (which therefore is an aggregate over all the input rows)."
+msgstr ""
+"Ici, la valeur <literal>0</literal> dans la colonne "
+"<literal>grouping</literal> des quatre premières lignes montre qu'elles ont "
+"été regroupées normalement par rapport aux colonnes de regroupement. La "
+"valeur <literal>1</literal> indique que la colonne <literal>model</literal> "
+"n'a pas été groupé dans les deux lignes suivantes, et la valeur "
+"<literal>3</literal> indique que ni la colonne <literal>make</literal> ni la "
+"colonne <literal>model</literal> n'ont été regroupées dans la dernière ligne "
+"(qui, de ce fait, est un agrégat sur tous les lignes en entrée)."

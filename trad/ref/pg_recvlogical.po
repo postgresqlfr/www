@@ -1,0 +1,860 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 5 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. refentry/refsect1/para
+#: ref/pg_recvlogical.sgml:32
+msgid ""
+"<command>pg_recvlogical</command> controls logical decoding replication slots"
+" and streams data from such replication slots."
+msgstr ""
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_recvlogical.sgml:157
+msgid ""
+"In <option>--start</option> mode, automatically stop replication and exit "
+"with normal exit status 0 when receiving reaches the specified LSN. If "
+"specified when not in <option>--start</option> mode, an error is raised."
+msgstr ""
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_recvlogical.sgml:164
+msgid ""
+"If there's a record with LSN exactly equal to <replaceable>lsn</replaceable>,"
+" the record will be output."
+msgstr ""
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_recvlogical.sgml:169
+msgid ""
+"The <option>--endpos</option> option is not aware of transaction boundaries "
+"and may truncate output partway through a transaction. Any partially output "
+"transaction will not be consumed and will be replayed again when the slot is "
+"next read from. Individual messages are never truncated."
+msgstr ""
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_recvlogical.sgml:277
+msgid ""
+"When creating a slot, use the specified logical decoding output plugin. See "
+"<xref linkend=\"logicaldecoding-output-plugin\"/> for information about the "
+"plugins <productname>PostgreSQL</productname> provides. The default is <xref "
+"linkend=\"test-decoding\"/>. This option has no effect if the slot already "
+"exists."
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 5 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_recvlogical.sgml:87
+#, fuzzy
+#| msgid ""
+#| "The <option>--slot</option> and <option>--dbname</option> are required for "
+#| "this action."
+msgid ""
+"The <option>--slot</option> and <option>--dbname</option> options are "
+"required for this action."
+msgstr ""
+"Les options <option>--slot</option> et <option>--dbname</option> sont "
+"requises pour cette action."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_recvlogical.sgml:107
+#, fuzzy
+#| msgid "The <option>--slot</option> is required for this action."
+msgid "The <option>--slot</option> option is required for this action."
+msgstr "L'option <option>--slot</option> est nécessaire pour cette action."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_recvlogical.sgml:124
+#, fuzzy
+#| msgid ""
+#| "The <option>--slot</option> and <option>--dbname</option>, "
+#| "<option>--file</option> are required for this action."
+msgid ""
+"The <option>--slot</option>, <option>--dbname</option>, and "
+"<option>--file</option> options are required for this action."
+msgstr ""
+"Les options <option>--slot</option> et <option>--dbname</option>, "
+"<option>--file</option> sont nécessaires pour cette action."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:179
+#, fuzzy
+#| msgid "<option>--enable-two-phase</option>"
+msgid "<option>--enable-failover</option>"
+msgstr "<option>--enable-two-phase</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_recvlogical.sgml:207
+#, fuzzy
+#| msgid ""
+#| "Specifies how often <application>pg_recvlogical</application> should issue "
+#| "<function>fsync()</function> calls to ensure the output file is safely "
+#| "flushed to disk."
+msgid ""
+"Specifies how often <application>pg_recvlogical</application> should issue "
+"<function>fsync()</function> calls to ensure the output file is safely "
+"flushed to disk. The default value is 10 seconds."
+msgstr ""
+"Précise la fréquence des appels à <function>fsync()</function> par "
+"<application>pg_recvlogical</application> pour s'assurer que le fichier en "
+"sortie est à coup sûr sur disque."
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 98 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/pg_recvlogical.sgml:8
+msgid "pg_recvlogical"
+msgstr "pg_recvlogical"
+
+#. refentry/refmeta/refentrytitle
+#: ref/pg_recvlogical.sgml:12
+msgid "<application>pg_recvlogical</application>"
+msgstr "<application>pg_recvlogical</application>"
+
+#. refentry/refmeta
+#: ref/pg_recvlogical.sgml:13
+msgid "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+msgstr "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/pg_recvlogical.sgml:18
+msgid "<refname>pg_recvlogical</refname>"
+msgstr "<refname>pg_recvlogical</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/pg_recvlogical.sgml:19
+msgid "control <productname>PostgreSQL</productname> logical decoding streams"
+msgstr ""
+"contrôle les flux de décodage logique de "
+"<productname>PostgreSQL</productname>"
+
+#. refentry/refsect1/title
+#: ref/pg_recvlogical.sgml:30
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/pg_recvlogical.sgml:37
+msgid ""
+"It creates a replication-mode connection, so it is subject to the same "
+"constraints as <xref linkend=\"app-pgreceivewal\"/>, plus those for logical "
+"replication (see <xref linkend=\"logicaldecoding\"/>)."
+msgstr ""
+"<command>pg_recvlogical</command> contrôle des slots de réplication pour le "
+"décodage logique et envoie les données par flux depuis ces slots de "
+"réplication."
+
+#. refentry/refsect1/para
+#: ref/pg_recvlogical.sgml:43
+msgid ""
+"<command>pg_recvlogical</command> has no equivalent to the logical decoding "
+"SQL interface's peek and get modes. It sends replay confirmations for data "
+"lazily as it receives it and on clean exit. To examine pending data on a slot"
+" without consuming it, use <link linkend=\"functions-"
+"replication\"><function>pg_logical_slot_peek_changes</function></link>."
+msgstr ""
+"Il crée une connexion en mode réplication, et est donc sujet aux même "
+"contraintes que <xref linkend=\"app-pgreceivewal\"/>, en plus de celles de la"
+" réplication logique (voir <xref linkend=\"logicaldecoding\"/>)."
+
+#. refentry/refsect1/para
+#: ref/pg_recvlogical.sgml:51
+msgid ""
+"In the absence of fatal errors, <application>pg_recvlogical</application> "
+"will run until terminated by the <systemitem>SIGINT</systemitem> (<keycombo "
+"action=\"simul\"><keycap>Control</keycap><keycap>C</keycap></keycombo>) or "
+"<systemitem>SIGTERM</systemitem> signal."
+msgstr ""
+"<command>pg_recvlogical</command> n'a pas d'équivalent aux modes d'interface "
+"SQL de décodage logique peek et get. Il envoie des confirmation de rejeu pour"
+" les données de manière paresseuse quand il les reçoit et lors d'un arrêt "
+"propre. Pour examiner les données en attente d'un slot sans les consommer, "
+"utilisez <link linkend=\"functions-"
+"replication\"><function>pg_logical_slot_peek_changes</function></link>."
+
+#. refentry/refsect1/para
+#: ref/pg_recvlogical.sgml:58
+msgid ""
+"When <application>pg_recvlogical</application> receives a "
+"<systemitem>SIGHUP</systemitem> signal, it closes the current output file and"
+" opens a new one using the filename specified by the <option>--file</option> "
+"option. This allows us to rotate the output file by first renaming the "
+"current file and then sending a <systemitem>SIGHUP</systemitem> signal to "
+"<application>pg_recvlogical</application>."
+msgstr ""
+"En absence d'erreurs fatales, <application>pg_recvlogical</application> "
+"s'exécutera jusqu'à ce qu'il soit arrêté par le signal "
+"<systemitem>SIGINT</systemitem> (<keycombo "
+"action=\"simul\"><keycap>Control</keycap><keycap>C</keycap></keycombo>) ou "
+"par le signal <systemitem>SIGTERM</systemitem>."
+
+#. refentry/refsect1/title
+#: ref/pg_recvlogical.sgml:69
+msgid "Options"
+msgstr "Options"
+
+#. refentry/refsect1/para
+#: ref/pg_recvlogical.sgml:72
+msgid ""
+"At least one of the following options must be specified to select an action:"
+msgstr ""
+"Au moins une des options suivantes doit être indiquée pour sélectionner une "
+"action&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:77
+msgid "<option>--create-slot</option>"
+msgstr "<option>--create-slot</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_recvlogical.sgml:80
+msgid ""
+"Create a new logical replication slot with the name specified by "
+"<option>--slot</option>, using the output plugin specified by "
+"<option>--plugin</option>, for the database specified by "
+"<option>--dbname</option>."
+msgstr ""
+"Crée un nouveau slot de réplication avec le nom spécifié avec "
+"<option>--slot</option>, utilisant le plugin de sortie spécifié avec "
+"<option>--plugin</option>, pour la base de données spécifiée par "
+"<option>--dbname</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_recvlogical.sgml:92
+msgid ""
+"The <option>--enable-two-phase</option> and <option>--enable-"
+"failover</option> options can be specified with <option>--create-"
+"slot</option>."
+msgstr ""
+"Les options <option>--enable-two-phase</option> et <option>--enable-"
+"failover</option> peuvent être utilisées avec <option>--create-slot</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:99
+msgid "<option>--drop-slot</option>"
+msgstr "<option>--drop-slot</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_recvlogical.sgml:102
+msgid ""
+"Drop the replication slot with the name specified by <option>--slot</option>,"
+" then exit."
+msgstr ""
+"Supprime le slot de réplication dont le nom est spécifié avec l'option "
+"<option>--slot</option>, puis quitte."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:113
+msgid "<option>--start</option>"
+msgstr "<option>--start</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_recvlogical.sgml:116
+msgid ""
+"Begin streaming changes from the logical replication slot specified by "
+"<option>--slot</option>, continuing until terminated by a signal. If the "
+"server side change stream ends with a server shutdown or disconnect, retry in"
+" a loop unless <option>--no-loop</option> is specified."
+msgstr ""
+"Commence le transfert des modifications à partir du slot de réplication "
+"spécifié par l'option <option>--slot</option>, et continue jusqu'à être "
+"arrêté par un signal. Si le flux de modifications côté serveur se termine "
+"avec un arrêt du serveur ou une déconnexion, tente de nouveau dans une "
+"boucle, sauf si l'option <option>--no-loop</option> est ajoutée."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_recvlogical.sgml:129
+msgid ""
+"The stream format is determined by the output plugin specified when the slot "
+"was created."
+msgstr ""
+"Le format du flux est déterminé par le plugin en sortie indiqué lors de la "
+"création du slot."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_recvlogical.sgml:134
+msgid "The connection must be to the same database used to create the slot."
+msgstr ""
+"La connexion doit se faire sur la même base de données que celle utilisée "
+"pour créer le slot."
+
+#. refentry/refsect1/para
+#: ref/pg_recvlogical.sgml:142
+msgid ""
+"<option>--create-slot</option> and <option>--start</option> can be specified "
+"together. <option>--drop-slot</option> cannot be combined with another "
+"action."
+msgstr ""
+"Les actions <option>--create-slot</option> et <option>--start</option> "
+"peuvent être utilisées ensemble. <option>--drop-slot</option> ne peut pas "
+"être combinée avec une autre action."
+
+#. refentry/refsect1/para
+#: ref/pg_recvlogical.sgml:148
+msgid ""
+"The following command-line options control the location and format of the "
+"output and other replication behavior:"
+msgstr ""
+"L'option de ligne de commande suivante contrôle l'emplacement et le format de"
+" sortie ainsi que les autres comportements de la réplication&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:153
+msgid "<option>-E <replaceable>lsn</replaceable></option>"
+msgstr "<option>-E <replaceable>lsn</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:154
+msgid "<option>--endpos=<replaceable>lsn</replaceable></option>"
+msgstr "<option>--endpos=<replaceable>lsn</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_recvlogical.sgml:182
+msgid ""
+"Enables the slot to be synchronized to the standbys. This option may only be "
+"specified with <option>--create-slot</option>."
+msgstr ""
+"Active la synchronisation du slot avec les standbys. Cette option peut "
+"seulement être utilisée avec <option>--create-slot</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:189
+msgid "<option>-f <replaceable>filename</replaceable></option>"
+msgstr "<option>-f <replaceable>nom_fichier</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:190
+msgid "<option>--file=<replaceable>filename</replaceable></option>"
+msgstr "<option>--file=<replaceable>nom_fichier</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_recvlogical.sgml:193
+msgid ""
+"Write received and decoded transaction data into this file. Use "
+"<literal>-</literal> for <systemitem>stdout</systemitem>."
+msgstr ""
+"Écrit les données de transactions reçues et décodées dans ce fichier. "
+"Utiliser <literal>-</literal> pour la sortie standard "
+"(<systemitem>stdout</systemitem>)."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_recvlogical.sgml:197
+msgid "This parameter is required for <option>--start</option>."
+msgstr "Ce paramètre est nécessaire pour <option>--start</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:203
+msgid "<option>-F <replaceable>interval_seconds</replaceable></option>"
+msgstr "<option>-F <replaceable>interval_secondes</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:204
+msgid ""
+"<option>--fsync-interval=<replaceable>interval_seconds</replaceable></option>"
+msgstr ""
+"<option>--fsync-"
+"interval=<replaceable>interval_secondes</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_recvlogical.sgml:213
+msgid ""
+"The server will occasionally request the client to perform a flush and report"
+" the flush position to the server. This setting is in addition to that, to "
+"perform flushes more frequently."
+msgstr ""
+"De temps en temps, le serveur demande au client de réaliser les écritures et "
+"de rapporter sa position au serveur. Ce paramètre permet d'aller au-delà, "
+"pour réaliser des écritures plus fréquentes."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_recvlogical.sgml:219
+msgid ""
+"Specifying an interval of <literal>0</literal> disables issuing "
+"<function>fsync()</function> calls altogether, while still reporting progress"
+" to the server. In this case, data could be lost in the event of a crash."
+msgstr ""
+"Indiquer un intervalle de <literal>0</literal> désactive tous les appels à "
+"<function>fsync()</function>. Le serveur est toujours informé de la "
+"progression. Dans ce cas, des données peuvent être perdues en cas de crash."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:228
+msgid "<option>-I <replaceable>lsn</replaceable></option>"
+msgstr "<option>-I <replaceable>lsn</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:229
+msgid "<option>--startpos=<replaceable>lsn</replaceable></option>"
+msgstr "<option>--startpos=<replaceable>lsn</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_recvlogical.sgml:232
+msgid ""
+"In <option>--start</option> mode, start replication from the given LSN. For "
+"details on the effect of this, see the documentation in <xref "
+"linkend=\"logicaldecoding\"/> and <xref linkend=\"protocol-replication\"/>. "
+"Ignored in other modes."
+msgstr ""
+"L'option <option>--endpos</option> n'est pas au courant des limites de "
+"transaction et pourrait tronquer en partie la sortie d'une transaction. Toute"
+" transaction partiellement produite ne sera pas consommée et sera rejouée de "
+"nouveau quand le slot sera de nouveau lu. Les messages individuels ne sont "
+"jamais tronqués."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:241
+msgid "<option>--if-not-exists</option>"
+msgstr "<option>--if-not-exists</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_recvlogical.sgml:244
+msgid ""
+"Do not error out when <option>--create-slot</option> is specified and a slot "
+"with the specified name already exists."
+msgstr ""
+"Ne renvoie pas une erreur quand <option>--create-slot</option> est indiqué et"
+" qu'un slot de même nom existe déjà."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:251
+msgid "<option>-n</option>"
+msgstr "<option>-n</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:252
+msgid "<option>--no-loop</option>"
+msgstr "<option>--no-loop</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_recvlogical.sgml:255
+msgid ""
+"When the connection to the server is lost, do not retry in a loop, just exit."
+msgstr ""
+"Quand la connexion au serveur est perdue, ne pas tenter de nouveau dans une "
+"boucle, mais quitte simplement."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:261
+msgid ""
+"<option>-o "
+"<replaceable>name</replaceable>[=<replaceable>value</replaceable>]</option>"
+msgstr ""
+"<option>-o "
+"<replaceable>nom</replaceable>[=<replaceable>valeur</replaceable>]</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:262
+msgid ""
+"<option>--option=<replaceable>name</replaceable>[=<replaceable>value</replaceable>]</option>"
+msgstr ""
+"<option>--option=<replaceable>nom</replaceable>[=<replaceable>valeur</replaceable>]</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_recvlogical.sgml:265
+msgid ""
+"Pass the option <replaceable>name</replaceable> to the output plugin with, if"
+" specified, the option value <replaceable>value</replaceable>. Which options "
+"exist and their effects depends on the used output plugin."
+msgstr ""
+"Passe l'option <replaceable>nom</replaceable> au plugin en sortie avec la "
+"<replaceable>valeur</replaceable> si elle est spécifiée. Des options existent"
+" mais leurs effets dépendent du plugin utilisé en sortie."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:273
+msgid "<option>-P <replaceable>plugin</replaceable></option>"
+msgstr "<option>-P <replaceable>plugin</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:274
+msgid "<option>--plugin=<replaceable>plugin</replaceable></option>"
+msgstr "<option>--plugin=<replaceable>plugin</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:287
+msgid "<option>-s <replaceable>interval_seconds</replaceable></option>"
+msgstr "<option>-s <replaceable>intervalle_en_seconde</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:288
+msgid ""
+"<option>--status-"
+"interval=<replaceable>interval_seconds</replaceable></option>"
+msgstr ""
+"<option>--status-"
+"interval=<replaceable>intervalle_en_seconde</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_recvlogical.sgml:291
+msgid ""
+"This option has the same effect as the option of the same name in <xref "
+"linkend=\"app-pgreceivewal\"/>. See the description there."
+msgstr ""
+"Cette option a le même effet que l'option du même nom dans <xref "
+"linkend=\"app-pgreceivewal\"/>. Voir la description à cet endroit."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:298
+msgid "<option>-S <replaceable>slot_name</replaceable></option>"
+msgstr "<option>-S <replaceable>nom_slot</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:299
+msgid "<option>--slot=<replaceable>slot_name</replaceable></option>"
+msgstr "<option>--slot=<replaceable>nom_slot</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_recvlogical.sgml:302
+msgid ""
+"In <option>--start</option> mode, use the existing logical replication slot "
+"named <replaceable>slot_name</replaceable>. In <option>--create-slot</option>"
+" mode, create the slot with this name. In <option>--drop-slot</option> mode, "
+"delete the slot with this name."
+msgstr ""
+"Dans le mode <option>--start</option>, utilise le slot de réplication logique"
+" existant nommé <replaceable>nom_slot</replaceable>. Dans le mode "
+"<option>--create-slot</option>, créer le slot de réplication avec ce nom. "
+"Dans le mode <option>--drop-slot</option>, supprime le slot de ce nom."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_recvlogical.sgml:308
+msgid "This parameter is required for any of actions."
+msgstr "Ce paramètre est nécessaire quelque soit l'action."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:314
+msgid "<option>-t</option>"
+msgstr "<option>-t</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:315
+msgid "<option>--enable-two-phase</option>"
+msgstr "<option>--enable-two-phase</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:316
+msgid "<option>--two-phase</option> (deprecated)"
+msgstr "<option>--two-phase</option> (obsolète)"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_recvlogical.sgml:319
+msgid ""
+"Enables decoding of prepared transactions. This option may only be specified "
+"with <option>--create-slot</option>."
+msgstr ""
+"Active le décodage des transactions préparées. Cette option devrait "
+"uniquement être indiquée avec <option>--create-slot</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:326
+msgid "<option>-v</option>"
+msgstr "<option>-v</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:327
+msgid "<option>--verbose</option>"
+msgstr "<option>--verbose</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_recvlogical.sgml:330
+msgid "Enables verbose mode."
+msgstr "Active le mode verbeux."
+
+#. refentry/refsect1/para
+#: ref/pg_recvlogical.sgml:338
+msgid ""
+"The following command-line options control the database connection "
+"parameters."
+msgstr ""
+"Les options de ligne de commande suivantes contrôlent les paramètres de "
+"connexion&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:342
+msgid "<option>-d <replaceable>dbname</replaceable></option>"
+msgstr "<option>-d <replaceable>nom_base</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:343
+msgid "<option>--dbname=<replaceable>dbname</replaceable></option>"
+msgstr "<option>--dbname=<replaceable>nom_base</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_recvlogical.sgml:346
+msgid ""
+"The database to connect to. See the description of the actions for what this "
+"means in detail. The <replaceable>dbname</replaceable> can be a <link "
+"linkend=\"libpq-connstring\">connection string</link>. If so, connection "
+"string parameters will override any conflicting command line options."
+msgstr ""
+"La base de données où se connecter. Voir la description des actions de sa "
+"signification. Ce nom de base peut être remplacé par une <link "
+"linkend=\"libpq-connstring\">chaîne de connexion</link>. Dans ce cas, les "
+"paramètres de la chaîne de connexion surchargeront toutes les options en "
+"ligne de commande conflictuelles."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_recvlogical.sgml:354
+msgid ""
+"This parameter is required for <option>--create-slot</option> and "
+"<option>--start</option>."
+msgstr ""
+"Ce paramètre est nécessaire pour <option>--create-slot</option> et "
+"<option>--start</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:361
+msgid "<option>-h <replaceable>hostname-or-ip</replaceable></option>"
+msgstr "<option>-h <replaceable>alias-ou-ip</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:362
+msgid "<option>--host=<replaceable>hostname-or-ip</replaceable></option>"
+msgstr "<option>--host=<replaceable>alias-ou-ip</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_recvlogical.sgml:365
+msgid ""
+"Specifies the host name of the machine on which the server is running. If the"
+" value begins with a slash, it is used as the directory for the Unix domain "
+"socket. The default is taken from the <envar>PGHOST</envar> environment "
+"variable, if set, else a Unix domain socket connection is attempted."
+msgstr ""
+"Indique le nom d'hôte de la machine sur laquelle le serveur de bases de "
+"données est en cours d'exécution. Si la valeur commence par une barre oblique"
+" (/), elle est interprétée comme le répertoire du socket de domaine Unix. Par"
+" défaut, la valeur est tirée de la variable d'environnement "
+"<envar>PGHOST</envar>, si elle est définie&nbsp;; sinon, une connexion via "
+"socket de domaine Unix est tentée."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:375
+msgid "<option>-p <replaceable>port</replaceable></option>"
+msgstr "<option>-p <replaceable>port</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:376
+msgid "<option>--port=<replaceable>port</replaceable></option>"
+msgstr "<option>--port=<replaceable>port</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_recvlogical.sgml:379
+msgid ""
+"Specifies the TCP port or local Unix domain socket file extension on which "
+"the server is listening for connections. Defaults to the "
+"<envar>PGPORT</envar> environment variable, if set, or a compiled-in default."
+msgstr ""
+"Indique le port TCP ou l'extension du fichier local de socket de domaine Unix"
+" sur lequel le serveur écoute les connexions. La valeur par défaut est "
+"fournie par la variable d'environnement <envar>PGPORT</envar>, si elle est en"
+" place&nbsp;; sinon il s'agit de la valeur fournie à la compilation."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:388
+msgid "<option>-U <replaceable>user</replaceable></option>"
+msgstr "<option>-U <replaceable>nom_utilisateur</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:389
+msgid "<option>--username=<replaceable>user</replaceable></option>"
+msgstr "<option>--username=<replaceable>nom_utilisateur</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_recvlogical.sgml:392
+msgid ""
+"User name to connect as. Defaults to current operating system user name."
+msgstr ""
+"Le nom d'utilisateur utilisé pour la connexion. Sa valeur par défaut est le "
+"nom de l'utilisateur du système d'exploitation."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:399
+msgid "<option>-w</option>"
+msgstr "<option>-w</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:400
+msgid "<option>--no-password</option>"
+msgstr "<option>--no-password</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_recvlogical.sgml:403
+msgid ""
+"Never issue a password prompt. If the server requires password authentication"
+" and a password is not available by other means such as a "
+"<filename>.pgpass</filename> file, the connection attempt will fail. This "
+"option can be useful in batch jobs and scripts where no user is present to "
+"enter a password."
+msgstr ""
+"Ne demande jamais un mot de passe. Si le serveur en réclame un pour "
+"l'authentification et qu'un mot de passe n'est pas disponible d'une autre "
+"façon (par exemple avec le fichier <filename>.pgpass</filename>), la "
+"tentative de connexion échouera. Cette option peut être utile pour les "
+"scripts où aucun utilisateur n'est présent pour saisir un mot de passe."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:414
+msgid "<option>-W</option>"
+msgstr "<option>-W</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:415
+msgid "<option>--password</option>"
+msgstr "<option>--password</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_recvlogical.sgml:418
+msgid ""
+"Force <application>pg_recvlogical</application> to prompt for a password "
+"before connecting to a database."
+msgstr ""
+"Force <application>pg_recvlogical</application> à demander un mot de passe "
+"avant de se connecter à une base de données."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_recvlogical.sgml:423
+msgid ""
+"This option is never essential, since "
+"<application>pg_recvlogical</application> will automatically prompt for a "
+"password if the server demands password authentication. However, "
+"<application>pg_recvlogical</application> will waste a connection attempt "
+"finding out that the server wants a password. In some cases it is worth "
+"typing <option>-W</option> to avoid the extra connection attempt."
+msgstr ""
+"Cette option n'est jamais obligatoire, car "
+"<application>pg_recvlogical</application> demandera automatiquement un mot de"
+" passe si le serveur requiert une authentification par mot de passe. "
+"Néanmoins, <application>pg_recvlogical</application> gaspillera une tentative"
+" de connexion pour trouver que le serveur a besoin d'un mot de passe. Dans "
+"certains cas, il est préférable d'utiliser l'option <option>-W</option> pour "
+"éviter la tentative de connexion supplémentaire."
+
+#. refentry/refsect1/para
+#: ref/pg_recvlogical.sgml:437
+msgid "The following additional options are available:"
+msgstr "Les options supplémentaires suivantes sont disponibles&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:441
+msgid "<option>-V</option>"
+msgstr "<option>-V</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:442
+msgid "<option>--version</option>"
+msgstr "<option>--version</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_recvlogical.sgml:445
+msgid "Print the <application>pg_recvlogical</application> version and exit."
+msgstr ""
+"Affiche la version de <application>pg_recvlogical</application>, puis quitte."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_recvlogical.sgml:452
+msgid "<option>--help</option>"
+msgstr "<option>--help</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_recvlogical.sgml:455
+msgid ""
+"Show help about <application>pg_recvlogical</application> command line "
+"arguments, and exit."
+msgstr ""
+"Affiche l'aide sur les arguments en ligne de commande de <application> "
+"pg_recvlogical</application>, puis quitte."
+
+#. refentry/refsect1/title
+#: ref/pg_recvlogical.sgml:465
+msgid "Exit Status"
+msgstr "Code de sortie"
+
+#. refentry/refsect1/para
+#: ref/pg_recvlogical.sgml:467
+msgid ""
+"<application>pg_recvlogical</application> will exit with status 0 when "
+"terminated by the <systemitem>SIGINT</systemitem> or "
+"<systemitem>SIGTERM</systemitem> signal. (That is the normal way to end it. "
+"Hence it is not an error.) For fatal errors or other signals, the exit status"
+" will be nonzero."
+msgstr ""
+"<application>pg_recvlogical</application> quittera avec le code 0 s'il est "
+"arrêté par les signaux <systemitem>SIGINT</systemitem> ou "
+"<systemitem>SIGTERM</systemitem>. (C'est la façon normale de l'arrêter, donc "
+"ce n'est pas une erreur.) Pour les erreurs fatales ou les autres signaux, le "
+"code de sortie sera différent de zéro."
+
+#. refentry/refsect1/title
+#: ref/pg_recvlogical.sgml:476
+msgid "Environment"
+msgstr "Environnement"
+
+#. refentry/refsect1/para
+#: ref/pg_recvlogical.sgml:479
+msgid ""
+"This utility, like most other <productname>PostgreSQL</productname> "
+"utilities, uses the environment variables supported by "
+"<application>libpq</application> (see <xref linkend=\"libpq-envars\"/>)."
+msgstr ""
+"Cet outil, comme la plupart des outils <productname>PostgreSQL</productname>,"
+" utilise les variables d'environnement supportées par "
+"<application>libpq</application> (voir <xref linkend=\"libpq-envars\"/>)."
+
+#. refentry/refsect1/para
+#: ref/pg_recvlogical.sgml:485
+msgid ""
+"The environment variable <envar>PG_COLOR</envar> specifies whether to use "
+"color in diagnostic messages. Possible values are <literal>always</literal>, "
+"<literal>auto</literal> and <literal>never</literal>."
+msgstr ""
+"La variable d'environnement <envar>PG_COLOR</envar> indique s'il faut "
+"utiliser la couleur dans les messages de diagnostic. Les valeurs possibles "
+"sont <literal>always</literal>, <literal>auto</literal> et "
+"<literal>never</literal>."
+
+#. refentry/refsect1/title
+#: ref/pg_recvlogical.sgml:493
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/pg_recvlogical.sgml:496
+msgid ""
+"<application>pg_recvlogical</application> will preserve group permissions on "
+"the output files if group permissions are enabled on the source cluster."
+msgstr ""
+"<application>pg_recvlogical</application> conservera les droits du groupe sur"
+" les fichiers en sortie si les droits du groupe sont activés sur l'instance "
+"source."
+
+#. refentry/refsect1/title
+#: ref/pg_recvlogical.sgml:504
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/pg_recvlogical.sgml:507
+msgid "See <xref linkend=\"logicaldecoding-example\"/> for an example."
+msgstr "Voir <xref linkend=\"logicaldecoding-example\"/> pour un exemple."
+
+#. refentry/refsect1/title
+#: ref/pg_recvlogical.sgml:512
+msgid "See Also"
+msgstr "Voir aussi"

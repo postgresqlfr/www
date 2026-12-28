@@ -1,0 +1,174 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 18 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: intagg.sgml:4
+msgid "intagg &mdash; integer aggregator and enumerator"
+msgstr "intagg &mdash; agrégateur et énumérateur d'entiers"
+
+#. sect1/indexterm/primary
+#: intagg.sgml:7
+msgid "intagg"
+msgstr "intagg"
+
+#. sect1/para
+#: intagg.sgml:11
+msgid ""
+"The <filename>intagg</filename> module provides an integer aggregator and an "
+"enumerator. <filename>intagg</filename> is now obsolete, because there are "
+"built-in functions that provide a superset of its capabilities. However, the "
+"module is still provided as a compatibility wrapper around the built-in "
+"functions."
+msgstr ""
+"Le module <filename>intagg</filename> fournit un agrégateur d'entiers et un "
+"énumérateur. <filename>intagg</filename> est maintenant obsolète car il "
+"existe des fonctions natives qui fournissent les mêmes fonctionnalités et au-"
+"delà. Néanmoins, le module est toujours disponible pour la compatibilité et "
+"utilise ces fonctions natives."
+
+#. sect1/sect2/title
+#: intagg.sgml:19
+msgid "Functions"
+msgstr "Fonctions"
+
+#. sect1/sect2/indexterm/primary
+#: intagg.sgml:22
+msgid "int_array_aggregate"
+msgstr "int_array_aggregate"
+
+#. sect1/sect2/indexterm/primary
+#: intagg.sgml:26
+msgid "array_agg"
+msgstr "array_agg"
+
+#. sect1/sect2/para
+#: intagg.sgml:30
+msgid ""
+"The aggregator is an aggregate function "
+"<function>int_array_aggregate(integer)</function> that produces an integer "
+"array containing exactly the integers it is fed. This is a wrapper around "
+"<function>array_agg</function>, which does the same thing for any array type."
+msgstr ""
+"L'agrégateur est une fonction d'agrégat "
+"<function>int_array_aggregate(integer)</function> qui produit un tableau "
+"d'entiers contenant exactement les entiers fournis en argument. Cette "
+"fonction appelle <function>array_agg</function>, qui fait la même chose pour "
+"n'importe quel type de tableau."
+
+#. sect1/sect2/indexterm/primary
+#: intagg.sgml:39
+msgid "int_array_enum"
+msgstr "int_array_enum"
+
+#. sect1/sect2/para
+#: intagg.sgml:43
+msgid ""
+"The enumerator is a function <function>int_array_enum(integer[])</function> "
+"that returns <type>setof integer</type>. It is essentially the reverse "
+"operation of the aggregator: given an array of integers, expand it into a set"
+" of rows. This is a wrapper around <function>unnest</function>, which does "
+"the same thing for any array type."
+msgstr ""
+"L'énumérateur est une fonction <function>int_array_enum(integer[])</function>"
+" qui renvoie <type>setof integer</type>. C'est essentiellement une opération "
+"inverse de l'agrégateur&nbsp;: elle développe un tableau d'entiers en un "
+"ensemble de lignes. Cette fonction utilise <function>unnest</function>, qui "
+"fait la même chose pour n'importe quel type de tableau."
+
+#. sect1/sect2/title
+#: intagg.sgml:54
+msgid "Sample Uses"
+msgstr "Exemples d'utilisation"
+
+#. sect1/sect2/para
+#: intagg.sgml:57
+msgid ""
+"Many database systems have the notion of a many to many table. Such a table "
+"usually sits between two indexed tables, for example:"
+msgstr ""
+"Un grand nombre de bases de données utilisent la notion de table "
+"<quote>plusieurs-à-plusieurs</quote> (<foreignphrase>many to "
+"many</foreignphrase>). Ce type de table se trouve habituellement entre deux "
+"tables indexées, par exemple&nbsp;:"
+
+#. sect1/sect2/para
+#: intagg.sgml:67
+msgid "It is typically used like this:"
+msgstr "C'est habituellement utilisé de cette façon&nbsp;:"
+
+#. sect1/sect2/para
+#: intagg.sgml:75
+msgid ""
+"This will return all the items in the right hand table for an entry in the "
+"left hand table. This is a very common construct in SQL."
+msgstr ""
+"Cela renverra tous les éléments de la table de droite pour un enregistrement "
+"donné de la table de gauche. C'est une construction très courante en SQL."
+
+#. sect1/sect2/para
+#: intagg.sgml:80
+msgid ""
+"Now, this methodology can be cumbersome with a very large number of entries "
+"in the <structname>many_to_many</structname> table. Often, a join like this "
+"would result in an index scan and a fetch for each right hand entry in the "
+"table for a particular left hand entry. If you have a very dynamic system, "
+"there is not much you can do. However, if you have some data which is fairly "
+"static, you can create a summary table with the aggregator."
+msgstr ""
+"Cette méthode devient complexe lorsqu'il existe de nombreuses entrées dans la"
+" table <structname>many_to_many</structname>. Souvent, une jointure de ce "
+"type résulte en un parcours d'index et une récupération de chaque "
+"enregistrement de la table de droite pour une entrée de la table de gauche. "
+"Sur un système très dynamique, il n'y a pas grand-chose à faire. Au "
+"contraire, lorsqu'une partie des données est statique, une table de résumé "
+"peut être créée par agrégation."
+
+#. sect1/sect2/para
+#: intagg.sgml:95
+msgid ""
+"This will create a table with one row per left item, and an array of right "
+"items. Now this is pretty useless without some way of using the array; that's"
+" why there is an array enumerator. You can do"
+msgstr ""
+"Ceci crée une table avec une ligne par élément gauche et un tableau "
+"d'éléments droits. Sans un moyen d'utiliser ce tableau, c'est à peu près "
+"inutilisable, d'où l'énumérateur."
+
+#. sect1/sect2/para
+#: intagg.sgml:103
+msgid ""
+"The above query using <function>int_array_enum</function> produces the same "
+"results as"
+msgstr "Exemple&nbsp;:"
+
+#. sect1/sect2/para
+#: intagg.sgml:110
+msgid ""
+"The difference is that the query against the summary table has to get only "
+"one row from the table, whereas the direct query against "
+"<structname>many_to_many</structname> must index scan and fetch a row for "
+"each entry."
+msgstr ""
+"La requête ci-dessus, qui utilise <function>int_array_enum</function>, "
+"produit les mêmes résultats que celle-ci&nbsp;:"
+
+#. sect1/sect2/para
+#: intagg.sgml:116
+msgid ""
+"On one system, an <command>EXPLAIN</command> showed a query with a cost of "
+"8488 was reduced to a cost of 329. The original query was a join involving "
+"the <structname>many_to_many</structname> table, which was replaced by:"
+msgstr ""
+"Ici la requête sur la table de résumé ne récupère qu'une ligne de la table "
+"alors que la requête directe à <structname>many_to_many</structname> doit "
+"faire un parcours d'index et récupérer une ligne par enregistrement."

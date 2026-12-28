@@ -1,0 +1,476 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 30 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. chapter/title
+#: tablesample-method.sgml:4
+msgid "Writing a Table Sampling Method"
+msgstr "Écrire une méthode d'échantillonnage de table"
+
+#. chapter/indexterm/primary
+#: tablesample-method.sgml:7
+msgid "table sampling method"
+msgstr "méthode d'échantillonnage de table"
+
+#. chapter/indexterm/primary
+#: tablesample-method.sgml:11
+msgid "<literal>TABLESAMPLE</literal> method"
+msgstr "Méthode <literal>TABLESAMPLE</literal>"
+
+#. chapter/para
+#: tablesample-method.sgml:15
+msgid ""
+"<productname>PostgreSQL</productname>'s implementation of the "
+"<literal>TABLESAMPLE</literal> clause supports custom table sampling methods,"
+" in addition to the <literal>BERNOULLI</literal> and "
+"<literal>SYSTEM</literal> methods that are required by the SQL standard. The "
+"sampling method determines which rows of the table will be selected when the "
+"<literal>TABLESAMPLE</literal> clause is used."
+msgstr ""
+"L'implémentation de la clause <literal>TABLESAMPLE</literal> de "
+"<productname>PostgreSQL</productname> supporte l'utilisation de méthodes "
+"personnalisées d'échantillonnage de table, en plus des méthodes "
+"<literal>BERNOULLI</literal> et <literal>SYSTEM</literal> qui sont requises "
+"par le standard SQL. La méthode d'échantillonnage détermine les lignes de la "
+"table sélectionnées lorsque la clause <literal>TABLESAMPLE</literal> est "
+"utilisée."
+
+#. chapter/para
+#: tablesample-method.sgml:23
+msgid ""
+"At the SQL level, a table sampling method is represented by a single SQL "
+"function, typically implemented in C, having the signature"
+msgstr ""
+"Au niveau SQL, une méthode d'échantillonnage de table est représentée par une"
+" simple fonction, classiquement implémentée en C, et qui a la signature "
+"suivante&nbsp;:"
+
+#. chapter/para
+#: tablesample-method.sgml:28
+msgid ""
+"The name of the function is the same method name appearing in the "
+"<literal>TABLESAMPLE</literal> clause. The <type>internal</type> argument is "
+"a dummy (always having value zero) that simply serves to prevent this "
+"function from being called directly from an SQL command. The result of the "
+"function must be a palloc'd struct of type <type>TsmRoutine</type>, which "
+"contains pointers to support functions for the sampling method. These support"
+" functions are plain C functions and are not visible or callable at the SQL "
+"level. The support functions are described in <xref linkend=\"tablesample-"
+"support-functions\"/>."
+msgstr ""
+"Le nom de la fonction est le même que le nom de la méthode apparaissant dans "
+"la clause <literal>TABLESAMPLE</literal>. L'argument <type>internal</type> "
+"est factice (il a toujours une valeur de zéro) qui sert uniquement à "
+"interdire que cette fonction soit appelée directement à partir d'une commande"
+" SQL. Le résultat de cette fonction doit être une structure allouée avec "
+"palloc de type <type>TsmRoutine</type>, qui contient des pointeurs de "
+"fonction supportant la méthode d'échantillonnage. Ces fonctions sont des "
+"fonctions C pleines et entières qui ne sont ni visibles ni appellables au "
+"niveau SQL. Les fonctions de support sont décrites dans le <xref "
+"linkend=\"tablesample-support-functions\"/>."
+
+#. chapter/para
+#: tablesample-method.sgml:40
+msgid ""
+"In addition to function pointers, the <type>TsmRoutine</type> struct must "
+"provide these additional fields:"
+msgstr ""
+"En plus des pointeurs de fonction, la structure <type>TsmRoutine</type> doit "
+"fournir ces champs additionnels&nbsp;:"
+
+#. chapter/variablelist/varlistentry/term
+#: tablesample-method.sgml:46
+msgid "<literal>List *parameterTypes</literal>"
+msgstr "<literal>List *parameterTypes</literal>"
+
+#. chapter/variablelist/varlistentry/listitem/para
+#: tablesample-method.sgml:49
+msgid ""
+"This is an OID list containing the data type OIDs of the parameter(s) that "
+"will be accepted by the <literal>TABLESAMPLE</literal> clause when this "
+"sampling method is used. For example, for the built-in methods, this list "
+"contains a single item with value <literal>FLOAT4OID</literal>, which "
+"represents the sampling percentage. Custom sampling methods can have more or "
+"different parameters."
+msgstr ""
+"Il s'agit d'une liste d'OID contenant les OID des types de données du ou des "
+"paramètre(s) qui seront acceptés par la clause <literal>TABLESAMPLE</literal>"
+" lorsque cette méthode d'échantillonnage sera utilisée. Par exemple, pour les"
+" méthodes incluses, cette liste contient un simple élément avec la valeur "
+"<literal>FLOAT4OID</literal>, qui représente le pourcentage "
+"d'échantillonnage. Les méthodes d'échantillonnage personnalisées peuvent "
+"avoir des paramètres en plus ou différents."
+
+#. chapter/variablelist/varlistentry/term
+#: tablesample-method.sgml:60
+msgid "<literal>bool repeatable_across_queries</literal>"
+msgstr "<literal>bool repeatable_across_queries</literal>"
+
+#. chapter/variablelist/varlistentry/listitem/para
+#: tablesample-method.sgml:63
+msgid ""
+"If <literal>true</literal>, the sampling method can deliver identical samples"
+" across successive queries, if the same parameters and "
+"<literal>REPEATABLE</literal> seed value are supplied each time and the table"
+" contents have not changed. When this is <literal>false</literal>, the "
+"<literal>REPEATABLE</literal> clause is not accepted for use with the "
+"sampling method."
+msgstr ""
+"Si <literal>true</literal>, la méthode d'échantillonnage peut renvoyer des "
+"échantillons identiques pour des requêtes successives, si les mêmes "
+"paramètres et la valeur de graine de la clause <literal>REPEATABLE</literal> "
+"sont fournis à chaque fois et que le contenu de la table n'a pas changé. "
+"Lorsque positionné à <literal>false</literal>, la clause "
+"<literal>REPEATABLE</literal> n'est pas acceptée comme valable pour la "
+"méthode d'échantillonnage."
+
+#. chapter/variablelist/varlistentry/term
+#: tablesample-method.sgml:74
+msgid "<literal>bool repeatable_across_scans</literal>"
+msgstr "<literal>bool repeatable_across_scans</literal>"
+
+#. chapter/variablelist/varlistentry/listitem/para
+#: tablesample-method.sgml:77
+msgid ""
+"If <literal>true</literal>, the sampling method can deliver identical samples"
+" across successive scans in the same query (assuming unchanging parameters, "
+"seed value, and snapshot). When this is <literal>false</literal>, the planner"
+" will not select plans that would require scanning the sampled table more "
+"than once, since that might result in inconsistent query output."
+msgstr ""
+"Si <literal>true</literal>, la méthode d'échantillonnage peut renvoyer des "
+"échantillons identiques pour des parcours successifs dans la même requête (en"
+" supposant des paramètres, une graine et une image de la base inchangés). "
+"Lorsque positionné à <literal>false</literal>, le planificateur ne "
+"sélectionnera pas des plans qui requièrent de parcourir la table "
+"échantillonnée plus d'une fois, dans la mesure où ceci pourrait entraîner des"
+" résultats de sortie incohérents."
+
+#. chapter/para
+#: tablesample-method.sgml:89
+msgid ""
+"The <type>TsmRoutine</type> struct type is declared in "
+"<filename>src/include/access/tsmapi.h</filename>, which see for additional "
+"details."
+msgstr ""
+"La structure <type>TsmRoutine</type> est déclarée dans le fichier "
+"<filename>src/include/access/tsmapi.h</filename>, auquel il convient de se "
+"référer pour des détails supplémentaires."
+
+#. chapter/para
+#: tablesample-method.sgml:95
+msgid ""
+"The table sampling methods included in the standard distribution are good "
+"references when trying to write your own. Look into the "
+"<filename>src/backend/access/tablesample</filename> subdirectory of the "
+"source tree for the built-in sampling methods, and into the "
+"<filename>contrib</filename> subdirectory for add-on methods."
+msgstr ""
+"Les méthodes d'échantillonnage de table incluses dans la distribution "
+"standard sont de bonnes références pour écrire la vôtre. Jeter un œil dans le"
+" répertoire <filename>src/backend/access/tablesample</filename> de l'arbre "
+"des sources pour les méthodes incluses, et dans le répertoire "
+"<filename>contrib</filename> pour des méthodes additionnelles."
+
+#. chapter/sect1/title
+#: tablesample-method.sgml:103
+msgid "Sampling Method Support Functions"
+msgstr "Fonctions de support d'une méthode d'échantillonnage"
+
+#. chapter/sect1/para
+#: tablesample-method.sgml:106
+msgid ""
+"The TSM handler function returns a palloc'd <type>TsmRoutine</type> struct "
+"containing pointers to the support functions described below. Most of the "
+"functions are required, but some are optional, and those pointers can be "
+"NULL."
+msgstr ""
+"La fonction du gestionnaire TSM renvoie une structure <type>TsmRoutine</type>"
+" allouée avec palloc contenant des pointeurs vers les fonctions de support "
+"décrites ci-dessous. La plupart des fonctions sont obligatoires, mais "
+"certaines sont optionnelles, et leurs pointeurs peuvent être NULL."
+
+#. chapter/sect1/para
+#: tablesample-method.sgml:122
+msgid ""
+"This function is called during planning. It must estimate the number of "
+"relation pages that will be read during a sample scan, and the number of "
+"tuples that will be selected by the scan. (For example, these might be "
+"determined by estimating the sampling fraction, and then multiplying the "
+"<literal>baserel-&gt;pages</literal> and "
+"<literal>baserel-&gt;tuples</literal> numbers by that, being sure to round "
+"the results to integral values.) The <literal>paramexprs</literal> list holds"
+" the expression(s) that are parameters to the <literal>TABLESAMPLE</literal> "
+"clause. It is recommended to use "
+"<function>estimate_expression_value()</function> to try to reduce these "
+"expressions to constants, if their values are needed for estimation purposes;"
+" but the function must provide size estimates even if they cannot be reduced,"
+" and it should not fail even if the values appear invalid (remember that "
+"they're only estimates of what the run-time values will be). The "
+"<literal>pages</literal> and <literal>tuples</literal> parameters are "
+"outputs."
+msgstr ""
+"Cette fonction est appelée durant la planification. Elle doit estimer le "
+"nombre de pages de la relation qui seront lues lors d'un simple parcours, et "
+"le nombre de lignes qui seront sélectionnées lors du parcours. (Par exemple, "
+"cela pourrait être déterminé en estimant la fraction échantillonnée, puis en "
+"multipliant <literal>baserel-&gt;pages</literal> et "
+"<literal>baserel-&gt;tuples</literal> par ce chiffre, après s'être assuré "
+"d'avoir arrondi ces chiffres à des valeurs entières.) La liste "
+"<literal>paramexprs</literal> contient les expressions qui sont les "
+"paramètres de la clause <literal>TABLESAMPLE</literal>. Il est recommandé "
+"d'utiliser la fonction <function>estimate_expression_value</function> pour "
+"essayer de réduire ces expressions à des constantes, si leurs valeurs sont "
+"nécessaires pour les besoins de l'estimation&nbsp;; mais la fonction doit "
+"renvoyer les estimations des tailles même si elles ne peuvent être réduites, "
+"et elle ne devrait pas échouer même si les valeurs apparaissent invalides "
+"(rappelez-vous qu'il s'agit uniquement d'une estimation de valeurs futures à "
+"l'exécution). Les paramètres <literal>pages</literal> et "
+"<literal>tuples</literal> sont les valeurs de sortie."
+
+#. chapter/sect1/para
+#: tablesample-method.sgml:145
+msgid ""
+"Initialize for execution of a SampleScan plan node. This is called during "
+"executor startup. It should perform any initialization needed before "
+"processing can start. The <structname>SampleScanState</structname> node has "
+"already been created, but its <structfield>tsm_state</structfield> field is "
+"NULL. The <function>InitSampleScan</function> function can palloc whatever "
+"internal state data is needed by the sampling method, and store a pointer to "
+"it in <literal>node-&gt;tsm_state</literal>. Information about the table to "
+"scan is accessible through other fields of the "
+"<structname>SampleScanState</structname> node (but note that the "
+"<literal>node-&gt;ss.ss_currentScanDesc</literal> scan descriptor is not set "
+"up yet). <literal>eflags</literal> contains flag bits describing the "
+"executor's operating mode for this plan node."
+msgstr ""
+"Initialise pour l'exécution d'un nœud du plan SampleScan. La fonction est "
+"appelée au démarrage de l'exécuteur. Elle devrait effectuer toutes les "
+"initialisations nécessaires avant que le traitement ne puisse commencer. Le "
+"nœud <structname>SampleScanState</structname> a déjà été créé, mais son champ"
+" <structfield>tsm_state</structfield> est NULL. La fonction peut allouer via "
+"palloc les données internes d'état nécessaires à la fonction "
+"d'échantillonnage, et enregistrer un pointeur dans "
+"<literal>node-&gt;tsm_state</literal>. Des informations à propos de la table "
+"à parcourir sont accessibles via d'autres champs du nœud "
+"<structname>SampleScanState</structname> (mais veuillez noter que le "
+"descripteur du parcours <literal>node-&gt;ss.ss_currentScanDesc</literal> "
+"n'est pas encore positionné à ce stade). <literal>eflags</literal> contient "
+"un ensemble de bits décrivant le mode opératoire de l'exécuteur pour ce nœud "
+"du plan."
+
+#. chapter/sect1/para
+#: tablesample-method.sgml:162
+msgid ""
+"When <literal>(eflags &amp; EXEC_FLAG_EXPLAIN_ONLY)</literal> is true, the "
+"scan will not actually be performed, so this function should only do the "
+"minimum required to make the node state valid for <command>EXPLAIN</command> "
+"and <function>EndSampleScan</function>."
+msgstr ""
+"Lorsque <literal>(eflags &amp; EXEC_FLAG_EXPLAIN_ONLY)</literal> est true, le"
+" parcours ne sera pas encore effectué. Dans ce cas, cette fonction devrait "
+"effectuer uniquement le minimum requis pour mettre dans un état valide le "
+"nœud pour la commande <command>EXPLAIN</command> et la fonction "
+"<function>EndSampleScan</function>."
+
+#. chapter/sect1/para
+#: tablesample-method.sgml:169
+msgid ""
+"This function can be omitted (set the pointer to NULL), in which case "
+"<function>BeginSampleScan</function> must perform all initialization needed "
+"by the sampling method."
+msgstr ""
+"Cette fonction est optionnelle (positionnez alors le pointeur sur NULL), "
+"auquel cas la fonction <function>BeginSampleScan</function> doit effectuer "
+"toutes les initialisations nécessaires à la méthode d'échantillonnage."
+
+#. chapter/sect1/para
+#: tablesample-method.sgml:183
+msgid ""
+"Begin execution of a sampling scan. This is called just before the first "
+"attempt to fetch a tuple, and may be called again if the scan needs to be "
+"restarted. Information about the table to scan is accessible through fields "
+"of the <structname>SampleScanState</structname> node (but note that the "
+"<literal>node-&gt;ss.ss_currentScanDesc</literal> scan descriptor is not set "
+"up yet). The <literal>params</literal> array, of length "
+"<literal>nparams</literal>, contains the values of the parameters supplied in"
+" the <literal>TABLESAMPLE</literal> clause. These will have the number and "
+"types specified in the sampling method's <literal>parameterTypes</literal> "
+"list, and have been checked to not be null. <literal>seed</literal> contains "
+"a seed to use for any random numbers generated within the sampling method; it"
+" is either a hash derived from the <literal>REPEATABLE</literal> value if one"
+" was given, or the result of <literal>random()</literal> if not."
+msgstr ""
+"Débute l'exécution d'un parcours d'échantillonnage. Cette fonction est "
+"appelée juste avant la première tentative de récupération d'une ligne, et "
+"peut être appelée à nouveau si le parcours a besoin d'être relancé. Des "
+"informations sur la table à parcourir sont accessibles via les champs de la "
+"structure du nœud <structname>SampleScanState</structname> (mais notez que le"
+" descripteur du parcours <literal>node-&gt;ss.ss_currentScanDesc</literal> "
+"n'est pas encore positionné à ce stade). Le tableau "
+"<literal>params</literal>, de longueur <literal>nparams</literal>, contient "
+"les valeurs des paramètres indiqués dans la clause "
+"<literal>TABLESAMPLE</literal>. Ces paramètres seront en nombre et de types "
+"spécifiés par la méthode d'échantillonnage dans la liste "
+"<literal>parameterTypes</literal>, et ont été vérifiés comme n'étant pas "
+"null. <literal>seed</literal>> contient une graine à usage de la méthode "
+"d'échantillonnage pour générer des nombres aléatoires&nbsp;; il s'agit d'un "
+"hash dérivé de la valeur de la clause <literal>REPEATABLE</literal> si "
+"fournie, ou du résultat de la fonction <literal>random()</literal> dans le "
+"cas contraire."
+
+#. chapter/sect1/para
+#: tablesample-method.sgml:202
+msgid ""
+"This function may adjust the fields <literal>node-&gt;use_bulkread</literal> "
+"and <literal>node-&gt;use_pagemode</literal>. If "
+"<literal>node-&gt;use_bulkread</literal> is <literal>true</literal>, which it"
+" is by default, the scan will use a buffer access strategy that encourages "
+"recycling buffers after use. It might be reasonable to set this to "
+"<literal>false</literal> if the scan will visit only a small fraction of the "
+"table's pages. If <literal>node-&gt;use_pagemode</literal> is "
+"<literal>true</literal>, which it is by default, the scan will perform "
+"visibility checking in a single pass for all tuples on each visited page. It "
+"might be reasonable to set this to <literal>false</literal> if the scan will "
+"select only a small fraction of the tuples on each visited page. That will "
+"result in fewer tuple visibility checks being performed, though each one will"
+" be more expensive because it will require more locking."
+msgstr ""
+"Cette fonction peut ajuster les champs "
+"<literal>node-&gt;use_bulkread</literal> et "
+"<literal>node-&gt;use_pagemode</literal>. Si "
+"<literal>node-&gt;use_bulkread</literal> est true, ce qui est le cas par "
+"défaut, le parcours utilisera une stratégie d'accès aux tampons mémoires qui "
+"encourage le recyclage des tampons après usage. Il peut être raisonnable de "
+"mettre cette valeur à <literal>false</literal> si le parcours doit visiter "
+"seulement une petite fraction des pages de la table. Si "
+"<literal>node-&gt;use_pagemode</literal> est <literal>true</literal>, ce qui "
+"est la valeur par défaut, le parcours effectuera une vérification de la "
+"visibilité avec un unique passage pour l'ensemble des lignes composant chaque"
+" page visitée. Il peut être raisonnable de mettre cette valeur à "
+"<literal>false</literal> si le parcours doit sélectionner seulement une "
+"petite fraction des lignes de chaque page visitée. Ceci aura pour conséquence"
+" un nombre moindre de vérifications de visibilité effectuées, mais chacune "
+"sera plus coûteuse car elle demandera plus de verrouillages."
+
+#. chapter/sect1/para
+#: tablesample-method.sgml:219
+msgid ""
+"If the sampling method is marked <literal>repeatable_across_scans</literal>, "
+"it must be able to select the same set of tuples during a rescan as it did "
+"originally, that is a fresh call of <function>BeginSampleScan</function> must"
+" lead to selecting the same tuples as before (if the "
+"<literal>TABLESAMPLE</literal> parameters and seed don't change)."
+msgstr ""
+"Si la méthode d'échantillonnage est marquée comme "
+"<literal>repeatable_across_scans</literal>, elle doit être capable de "
+"sélectionner le même ensemble de lignes lors d'un parcours relancé à nouveau "
+"comme elle l'a fait à l'origine, c'est-à-dire qu'un nouvel appel à la "
+"fonction <function>BeginSampleScan</function> doit engendrer la sélection des"
+" mêmes lignes que précédemment (dans la mesure où les paramètres de la clause"
+" <literal>TABLESAMPLE</literal> et la graine ne changent pas)."
+
+#. chapter/sect1/para
+#: tablesample-method.sgml:233
+msgid ""
+"Returns the block number of the next page to be scanned, or "
+"<literal>InvalidBlockNumber</literal> if no pages remain to be scanned."
+msgstr ""
+"Renvoie le numéro du bloc de la page suivante à parcourir, ou "
+"<literal>InvalidBlockNumber</literal> si il n'y a plus de pages à parcourir."
+
+#. chapter/sect1/para
+#: tablesample-method.sgml:238
+msgid ""
+"This function can be omitted (set the pointer to NULL), in which case the "
+"core code will perform a sequential scan of the entire relation. Such a scan "
+"can use synchronized scanning, so that the sampling method cannot assume that"
+" the relation pages are visited in the same order on each scan."
+msgstr ""
+"Cette fonction peut être omise (mettez le pointeur à la valeur NULL), auquel "
+"cas le code du serveur effectuera un parcours séquentiel de l'ensemble de la "
+"relation. Un tel parcours peut utiliser un parcours synchronisé, aussi la "
+"méthode d'échantillonnage ne peut pas supposer que les pages de la relation "
+"sont visitées dans le même ordre à chaque parcours."
+
+#. chapter/sect1/para
+#: tablesample-method.sgml:253
+msgid ""
+"Returns the offset number of the next tuple to be sampled on the specified "
+"page, or <literal>InvalidOffsetNumber</literal> if no tuples remain to be "
+"sampled. <literal>maxoffset</literal> is the largest offset number in use on "
+"the page."
+msgstr ""
+"Renvoie le décalage de la ligne suivante à echantillonner sur la page "
+"spécifiée, ou <literal>InvalidOffsetNumber</literal> si il n'y a plus de "
+"lignes à échantillonner. <literal>maxoffset</literal> est le décalage le plus"
+" grand utilisé sur la page."
+
+#. chapter/sect1/note/para
+#: tablesample-method.sgml:261
+msgid ""
+"<function>NextSampleTuple</function> is not explicitly told which of the "
+"offset numbers in the range <literal>1 .. maxoffset</literal> actually "
+"contain valid tuples. This is not normally a problem since the core code "
+"ignores requests to sample missing or invisible tuples; that should not "
+"result in any bias in the sample. However, if necessary, the function can use"
+" <literal>node-&gt;donetuples</literal> to examine how many of the tuples it "
+"returned were valid and visible."
+msgstr ""
+"Il n'est pas explicitement indiqué à la fonction "
+"<function>NextSampleTuple</function> les décalages dans l'intervalle "
+"<literal>1 .. maxoffset</literal> qui contiennent des lignes valides. Ce "
+"n'est normalement pas un problème dans la mesure où le code du serveur ignore"
+" les requêtes pour échantillonner des lignes manquantes ou non "
+"visibles&nbsp;; ceci ne devrait pas entraîner de biais dans l'échantillon. "
+"Cependant, si nécessaire, la fonction peut utiliser "
+"<literal>node-&gt;donetuples</literal> pour examiner le nombre de lignes "
+"renvoyées valides et visibles."
+
+#. chapter/sect1/note/para
+#: tablesample-method.sgml:273
+msgid ""
+"<function>NextSampleTuple</function> must <emphasis>not</emphasis> assume "
+"that <literal>blockno</literal> is the same page number returned by the most "
+"recent <function>NextSampleBlock</function> call. It was returned by some "
+"previous <function>NextSampleBlock</function> call, but the core code is "
+"allowed to call <function>NextSampleBlock</function> in advance of actually "
+"scanning pages, so as to support prefetching. It is OK to assume that once "
+"sampling of a given page begins, successive "
+"<function>NextSampleTuple</function> calls all refer to the same page until "
+"<literal>InvalidOffsetNumber</literal> is returned."
+msgstr ""
+"La fonction <function>NextSampleTuple</function> ne doit "
+"<emphasis>pas</emphasis> assumer que <literal>blockno</literal> est le même "
+"numéro de page que celui renvoyé par le plus récent appel à la fonction "
+"<function>NextSampleBlock</function>. Le numéro a été renvoyé par un "
+"précédent appel à la fonction <function>NextSampleBlock</function>, mais le "
+"code du serveur est autorisé à appeler <function>NextSampleBlock</function> "
+"en amont du parcours des pages, pour rendre possible la récupération en "
+"avance. Il est acceptable d'assumer qu'une fois le parcours d'une page "
+"débuté, les appels successifs à la fonction "
+"<function>NextSampleTuple</function> se réfèrent tous à la même page jusqu'à "
+"ce que <literal>InvalidOffsetNumber</literal> soit retourné."
+
+#. chapter/sect1/para
+#: tablesample-method.sgml:291
+msgid ""
+"End the scan and release resources. It is normally not important to release "
+"palloc'd memory, but any externally-visible resources should be cleaned up. "
+"This function can be omitted (set the pointer to NULL) in the common case "
+"where no such resources exist."
+msgstr ""
+"Termine le parcours et libère les ressources. Il n'est normalement pas "
+"important de libérer la mémoire allouée via palloc, mais toutes les "
+"ressources visibles à l'extérieur doivent être nettoyées. Cette fonction peut"
+" être omise (positionnez le pointeur sur la valeur NULL) dans la plupart des "
+"cas où de telles ressources n'existent pas."

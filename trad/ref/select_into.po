@@ -1,0 +1,207 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 22 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/select_into.sgml:8 ref/select_into.sgml:12
+msgid "SELECT INTO"
+msgstr "SELECT INTO"
+
+#. refentry/refmeta
+#: ref/select_into.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/select_into.sgml:18
+msgid "<refname>SELECT INTO</refname>"
+msgstr "<refname>SELECT INTO</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/select_into.sgml:19
+msgid "define a new table from the results of a query"
+msgstr "Définir une nouvelle table à partir des résultats d'une requête"
+
+#. refentry/refsect1/title
+#: ref/select_into.sgml:43
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/select_into.sgml:46
+msgid ""
+"<command>SELECT INTO</command> creates a new table and fills it with data "
+"computed by a query. The data is not returned to the client, as it is with a "
+"normal <command>SELECT</command>. The new table's columns have the names and "
+"data types associated with the output columns of the "
+"<command>SELECT</command>."
+msgstr ""
+"<command>SELECT INTO</command> crée une nouvelle table en la remplissant avec"
+" des données récupérées par une requête. Les données ne sont pas renvoyées au"
+" client comme le fait habituellement l'instruction <command>SELECT</command>."
+" Les nouvelles colonnes de la table ont les noms et les types de données "
+"associés avec les colonnes en sortie du <command>SELECT</command>."
+
+#. refentry/refsect1/title
+#: ref/select_into.sgml:55
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/select_into.sgml:59
+msgid "<literal>TEMPORARY</literal> or <literal>TEMP</literal>"
+msgstr "<literal>TEMPORARY</literal> ou <literal>TEMP</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/select_into.sgml:62
+msgid ""
+"If specified, the table is created as a temporary table. Refer to <xref "
+"linkend=\"sql-createtable\"/> for details."
+msgstr ""
+"Si spécifié, la table est temporaire (cf. <xref linkend=\"sql-"
+"createtable\"/>)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/select_into.sgml:69
+msgid "<literal>UNLOGGED</literal>"
+msgstr "<literal>UNLOGGED</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/select_into.sgml:72
+msgid ""
+"If specified, the table is created as an unlogged table. Refer to <xref "
+"linkend=\"sql-createtable\"/> for details."
+msgstr ""
+"Si spécifié, la table est créée comme une table non tracée dans les journaux "
+"de transactions. Voir <xref linkend=\"sql-createtable\"/> pour plus de "
+"détails."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/select_into.sgml:79
+msgid "<replaceable class=\"parameter\">new_table</replaceable>"
+msgstr "<replaceable class=\"parameter\">new_table</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/select_into.sgml:82
+msgid "The name (optionally schema-qualified) of the table to be created."
+msgstr ""
+"Le nom de la table distante à créer. Il est aussi possible de spécifier le "
+"schéma qui contient cette table."
+
+#. refentry/refsect1/para
+#: ref/select_into.sgml:89
+msgid ""
+"All other parameters are described in detail under <xref linkend=\"sql-"
+"select\"/>."
+msgstr ""
+"Tous les autres paramètres sont décrits en détail dans <xref linkend=\"sql-"
+"select\"/>."
+
+#. refentry/refsect1/title
+#: ref/select_into.sgml:95
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/select_into.sgml:98
+msgid ""
+"<link linkend=\"sql-createtableas\"><command>CREATE TABLE AS</command></link>"
+" is functionally similar to <command>SELECT INTO</command>. <command>CREATE "
+"TABLE AS</command> is the recommended syntax, since this form of "
+"<command>SELECT INTO</command> is not available in "
+"<application>ECPG</application> or <application>PL/pgSQL</application>, "
+"because they interpret the <literal>INTO</literal> clause differently. "
+"Furthermore, <command>CREATE TABLE AS</command> offers a superset of the "
+"functionality provided by <command>SELECT INTO</command>."
+msgstr ""
+"<link linkend=\"sql-createtableas\"><command>CREATE TABLE AS</command></link>"
+" est fonctionnellement équivalent à <command>SELECT INTO</command>. "
+"<command>CREATE TABLE AS</command> est la syntaxe recommandée car cette forme"
+" de <command>SELECT INTO</command> n'est pas disponible dans "
+"<application>ECPG</application> ou <application>PL/pgSQL</application>. En "
+"effet, ils interprètent la clause <literal>INTO</literal> différemment. De "
+"plus, <command>CREATE TABLE AS</command> offre un ensemble de fonctionnalités"
+" plus important que celui de <command>SELECT INTO</command>."
+
+#. refentry/refsect1/para
+#: ref/select_into.sgml:109
+msgid ""
+"In contrast to <command>CREATE TABLE AS</command>, <command>SELECT "
+"INTO</command> does not allow specifying properties like a table's access "
+"method with <xref linkend=\"sql-createtable-method\" /> or the table's "
+"tablespace with <xref linkend=\"sql-createtable-tablespace\" />. Use "
+"<command>CREATE TABLE AS</command> if necessary. Therefore, the default table"
+" access method is chosen for the new table. See <xref linkend=\"guc-default-"
+"table-access-method\"/> for more information."
+msgstr ""
+"En contraste à <command>CREATE TABLE AS</command>, <command>SELECT "
+"INTO</command> ne permet pas de spécifier les propriétés telles que la "
+"méthode d'accès à la table avec <xref linkend=\"sql-createtable-method\" /> "
+"ou le tablespace de la table avec <xref linkend=\"sql-createtable-"
+"tablespace\" />. Utilisez <command>CREATE TABLE AS</command> si nécessaire. "
+"De ce fait, la méthode d'accès par défaut de la table est choisie pour la "
+"nouvelle table. Voir <xref linkend=\"guc-default-table-access-method\"/> pour"
+" plus d'informations."
+
+#. refentry/refsect1/title
+#: ref/select_into.sgml:120
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/select_into.sgml:123
+msgid ""
+"Create a new table <structname>films_recent</structname> consisting of only "
+"recent entries from the table <structname>films</structname>:"
+msgstr ""
+"Crée une nouvelle table <structname>films_recent</structname> ne contenant "
+"que les entrées récentes de la table <structname>films</structname>&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/select_into.sgml:132
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/select_into.sgml:135
+msgid ""
+"The SQL standard uses <command>SELECT INTO</command> to represent selecting "
+"values into scalar variables of a host program, rather than creating a new "
+"table. This indeed is the usage found in <application>ECPG</application> (see"
+" <xref linkend=\"ecpg\"/>) and <application>PL/pgSQL</application> (see <xref"
+" linkend=\"plpgsql\"/>). The <productname>PostgreSQL</productname> usage of "
+"<command>SELECT INTO</command> to represent table creation is historical. "
+"Some other SQL implementations also use <command>SELECT INTO</command> in "
+"this way (but most SQL implementations support <command>CREATE TABLE "
+"AS</command> instead). Apart from such compatibility considerations, it is "
+"best to use <command>CREATE TABLE AS</command> for this purpose in new code."
+msgstr ""
+"Le standard SQL utilise <command>SELECT INTO</command> pour représenter la "
+"sélection de valeurs dans des variables scalaires d'un programme hôte plutôt "
+"que la création d'une nouvelle table. Ceci est en fait l'utilisation trouvée "
+"dans <application>ECPG</application> (voir <xref linkend=\"ecpg\"/>) et dans "
+"<application>PL/pgSQL</application> (voir <xref linkend=\"plpgsql\"/>). "
+"L'usage de <productname>PostgreSQL</productname> de <command>SELECT "
+"INTO</command> pour représenter une création de table est historique. "
+"Certaines autres implémentations SQL utilisent aussi <command>SELECT "
+"INTO</command> de cette façon (mais la plupart des implémentations SQL "
+"acceptent <command>CREATE TABLE AS</command> à la place). En dehors de ces "
+"considérations de compatibilité, il est préférable d'utiliser <command>CREATE"
+" TABLE AS</command> dans un nouveau programme."
+
+#. refentry/refsect1/title
+#: ref/select_into.sgml:150
+msgid "See Also"
+msgstr "Voir aussi"

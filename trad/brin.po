@@ -1,0 +1,2388 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 377 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: brin.sgml:4
+msgid "BRIN Indexes"
+msgstr "Index BRIN"
+
+#. sect1/indexterm/primary
+#: brin.sgml:7
+msgid "index"
+msgstr "index"
+
+#. sect1/indexterm/secondary
+#: brin.sgml:8
+msgid "BRIN"
+msgstr "BRIN"
+
+#. sect1/sect2/title
+#: brin.sgml:12
+msgid "Introduction"
+msgstr "Introduction"
+
+#. sect1/sect2/para
+#: brin.sgml:15
+msgid ""
+"<acronym>BRIN</acronym> stands for Block Range Index. <acronym>BRIN</acronym>"
+" is designed for handling very large tables in which certain columns have "
+"some natural correlation with their physical location within the table."
+msgstr ""
+"<acronym>BRIN</acronym> signifie Block Range Index, soit index par "
+"intervalles de bloc. <acronym>BRIN</acronym> est conçu pour gérer de grosses "
+"tables dont certaines ont des colonnes ayant une corrélation naturelle avec "
+"leur stockage physique."
+
+#. sect1/sect2/para
+#: brin.sgml:22
+msgid ""
+"<acronym>BRIN</acronym> works in terms of <firstterm>block ranges</firstterm>"
+" (or <quote>page ranges</quote>). A block range is a group of pages that are "
+"physically adjacent in the table; for each block range, some summary info is "
+"stored by the index. For example, a table storing a store's sale orders might"
+" have a date column on which each order was placed, and most of the time the "
+"entries for earlier orders will appear earlier in the table as well; a table "
+"storing a ZIP code column might have all codes for a city grouped together "
+"naturally."
+msgstr ""
+"<acronym>BRIN</acronym> fonctionne en terme d'<firstterm>intervalle de "
+"blocs</firstterm> (ou <quote>intervalle de pages</quote>). Un "
+"<firstterm>intervalle de bloc</firstterm> est un groupe de blocs physiquement"
+" adjacents dans la table&nbsp;; Pour chaque gamme de bloc, un résumé des "
+"informations est stocké par l'index. Un exemple courant est une table avec "
+"une colonne date, contenant les références des ventes d'un magasin. Chaque "
+"commande y serait enregistrée chronologiquement. Dans la plupart des cas, les"
+" données seront donc insérées dans le même ordre où elles apparaîtront par la"
+" suite. De la même manière, une table, avec une colonne code postal, pourrait"
+" avoir tous les codes d'une même ville rassemblés naturellement au même "
+"endroit."
+
+#. sect1/sect2/para
+#: brin.sgml:35
+msgid ""
+"<acronym>BRIN</acronym> indexes can satisfy queries via regular bitmap index "
+"scans, and will return all tuples in all pages within each range if the "
+"summary info stored by the index is <firstterm>consistent</firstterm> with "
+"the query conditions. The query executor is in charge of rechecking these "
+"tuples and discarding those that do not match the query conditions &mdash; in"
+" other words, these indexes are lossy. Because a <acronym>BRIN</acronym> "
+"index is very small, scanning the index adds little overhead compared to a "
+"sequential scan, but may avoid scanning large parts of the table that are "
+"known not to contain matching tuples."
+msgstr ""
+"Les index <acronym>BRIN</acronym> peuvent répondre à des requêtes via un "
+"parcours d'index bitmap classique, et retourneront toutes les lignes de "
+"toutes les pages dans chaque intervalle si le résumé des informations "
+"contenues dans l'index est cohérent avec les conditions de la requête. "
+"L'exécuteur de la requête doit revérifier ces lignes et annuler celles qui ne"
+" répondent pas aux conditions initiales de la requête. En d'autres termes, on"
+" parle d'index à perte (<foreignphrase>lossy</foreignphrase>). Comme l'index "
+"<acronym>BRIN</acronym> est un petit index, parcourir cet index ajoute une "
+"légère surcharge par rapport à un parcours séquentiel mais permet d'éviter de"
+" parcourir des grandes parties de la table où on sait qu'on ne trouvera pas "
+"de lignes à remonter."
+
+#. sect1/sect2/para
+#: brin.sgml:48
+msgid ""
+"The specific data that a <acronym>BRIN</acronym> index will store, as well as"
+" the specific queries that the index will be able to satisfy, depend on the "
+"operator class selected for each column of the index. Data types having a "
+"linear sort order can have operator classes that store the minimum and "
+"maximum value within each block range, for instance; geometrical types might "
+"store the bounding box for all the objects in the block range."
+msgstr ""
+"Les données spécifiques qu'un index <acronym>BRIN</acronym> va stocker, de "
+"même que les requêtes spécifiques auquel l'index va pouvoir répondre "
+"dépendent de la classe d'opérateurs choisie pour chaque colonne de l'index. "
+"Les types de données possédant un ordre de tri linéaire peuvent utiliser une "
+"classe d'opérateurs qui ne conserve que la valeur minimale et la valeur "
+"maximale dans chaque intervalle de bloc. Par exemple, un type géométrique "
+"peut stocker une <foreignphrase>bounding box</foreignphrase> pour tous les "
+"objets de l'intervalle de bloc."
+
+#. sect1/sect2/para
+#: brin.sgml:58
+msgid ""
+"The size of the block range is determined at index creation time by the "
+"<literal>pages_per_range</literal> storage parameter. The number of index "
+"entries will be equal to the size of the relation in pages divided by the "
+"selected value for <literal>pages_per_range</literal>. Therefore, the smaller"
+" the number, the larger the index becomes (because of the need to store more "
+"index entries), but at the same time the summary data stored can be more "
+"precise and more data blocks can be skipped during an index scan."
+msgstr ""
+"La taille de l'intervalle de bloc est déterminée à la création de l'index par"
+" le paramètre <literal>pages_per_range</literal> Le nombre des entrées de "
+"l'index sera égal à la taille de la relation en page, divisée par la valeur "
+"sélectionnée dans <literal>pages_per_range</literal>. De ce fait, plus ce "
+"nombre est bas, plus l'index sera volumineux (il y a plus d'entrées d'index à"
+" stocker) mais, en même temps, le résumé des informations stockées pourra "
+"être plus précis, et un nombre plus important de blocs de données pourront "
+"être ignorés pendant le parcours d'index."
+
+#. sect1/sect2/sect3/title
+#: brin.sgml:68
+msgid "Index Maintenance"
+msgstr "Maintenance de l'index"
+
+#. sect1/sect2/sect3/para
+#: brin.sgml:71
+msgid ""
+"At the time of creation, all existing heap pages are scanned and a summary "
+"index tuple is created for each range, including the possibly-incomplete "
+"range at the end. As new pages are filled with data, page ranges that are "
+"already summarized will cause the summary information to be updated with data"
+" from the new tuples. When a new page is created that does not fall within "
+"the last summarized range, the range that the new page belongs to does not "
+"automatically acquire a summary tuple; those tuples remain unsummarized until"
+" a summarization run is invoked later, creating the initial summary for that "
+"range."
+msgstr ""
+"Lors de la création de l'index, toutes les pages de la table sont parcourues "
+"et un résumé des lignes de l'index est créé pour chaque intervalle, incluant "
+"certainement aussi un intervalle incomplet à la fin. Lors de l'ajout de "
+"nouvelles données dans des pages déjà incluses dans des résumés, cela va "
+"entraîner la mise à jour du résumé, avec les informations sur les nouvelles "
+"lignes insérées. Lorsqu'une nouvelle page est créée et qu'elle ne correspond "
+"à aucun des derniers intervalles résumés, l'intervalle auquel appartient la "
+"nouvelle page n'acquiert pas automatiquement un résumé&nbsp;; ces lignes "
+"restent sans résumé jusqu'à ce qu'une exécution de résumé soit demandée plus "
+"tard, créant ainsi le résumé initial pour cet intervalle."
+
+#. sect1/sect2/sect3/para
+#: brin.sgml:85
+msgid ""
+"There are several ways to trigger the initial summarization of a page range. "
+"If the table is vacuumed, either manually or by <link "
+"linkend=\"autovacuum\">autovacuum</link>, all existing unsummarized page "
+"ranges are summarized. Also, if the index's <xref linkend=\"index-reloption-"
+"autosummarize\"/> parameter is enabled, which it isn't by default, whenever "
+"autovacuum runs in that database, summarization will occur for all "
+"unsummarized page ranges that have been filled, regardless of whether the "
+"table itself is processed by autovacuum; see below."
+msgstr ""
+"Il existe plusieurs façons de déclencher le résumé initial d'un intervalle de"
+" blocs. Si la table est traitée par VACUUM, soit manuellement soit par "
+"l'<link linkend=\"autovacuum\">autovacuum</link>, tous les intervalles de "
+"blocs existants non résumés sont résumés. De plus, si le paramètre <xref "
+"linkend=\"index-reloption-autosummarize\"/> de l'index est activé, ce qui "
+"n'est pas le cas par défaut, à chaque fois que l'autovacuum est exécuté dans "
+"cette base, le résumé surviendra pour tous les intervalles de blocs non "
+"résumés qui ont été remplis, que la table elle-même soit traitée par "
+"l'autovacuum ou pas&nbsp;; voir ci-dessous."
+
+#. sect1/sect2/sect3/para
+#: brin.sgml:98
+msgid ""
+"Lastly, the following functions can be used (while these functions run, <xref"
+" linkend=\"guc-search-path\"/> is temporarily changed to <literal>pg_catalog,"
+" pg_temp</literal>):"
+msgstr ""
+"Dernièrement, les fonctions suivantes peuvent être utilisées (lors de "
+"l'exécution de ces fonctions, le paramètre <xref linkend=\"guc-search-"
+"path\"/> est temporairement modifié à <literal>pg_catalog, "
+"pg_temp</literal>)&nbsp;:"
+
+#. sect1/sect2/sect3/para/simplelist/member
+#: brin.sgml:103
+msgid ""
+"<function>brin_summarize_new_values(regclass)</function> which summarizes all"
+" unsummarized ranges;"
+msgstr ""
+"<function>brin_summarize_new_values(regclass)</function> qui résume tous les "
+"blocs sans résumé&nbsp;;"
+
+#. sect1/sect2/sect3/para/simplelist/member
+#: brin.sgml:107
+msgid ""
+"<function>brin_summarize_range(regclass, bigint)</function> which summarizes "
+"only the range containing the given page, if it is unsummarized."
+msgstr ""
+"<function>brin_summarize_range(regclass, bigint)</function> qui résume "
+"seulement l'intervalle contenant le bloc donné s'il n'est pas résumé."
+
+#. sect1/sect2/sect3/para
+#: brin.sgml:115
+msgid ""
+"When autosummarization is enabled, a request is sent to "
+"<literal>autovacuum</literal> to execute a targeted summarization for a block"
+" range when an insertion is detected for the first item of the first page of "
+"the next block range, to be fulfilled the next time an autovacuum worker "
+"finishes running in the same database. If the request queue is full, the "
+"request is not recorded and a message is sent to the server log:"
+msgstr ""
+"Quand le résumé automatique est activé, une requête est envoyée à "
+"l'<literal>autovacuum</literal> pour exécuter un résumé cible pour un "
+"intervalle de bloc quand une insertion est détecté pour le premier élément du"
+" premier bloc du prochain intervalle de bloc, opération à réaliser la "
+"prochaine fois qu'un autovacuum worker finit son exécution dans la même base."
+" Si la queue des demandes est remplie, la demande n'est pas enregistrée et un"
+" message est enregistré dans les traces du serveur&nbsp;:"
+
+#. sect1/sect2/sect3/para
+#: brin.sgml:126
+msgid ""
+"When this happens, the range will remain unsummarized until the next regular "
+"vacuum run on the table, or one of the functions mentioned above are invoked."
+msgstr ""
+"Quand cela arrive, l'intervalle restera non résumé jusqu'à la prochaine "
+"exécution d'un vacuum standard sur la table ou jusqu'à ce qu'une des "
+"fonctions mentionnées ci-dessus soit appelée."
+
+#. sect1/sect2/sect3/para
+#: brin.sgml:132
+msgid ""
+"Conversely, a range can be de-summarized using the "
+"<function>brin_desummarize_range(regclass, bigint)</function> function, which"
+" is useful when the index tuple is no longer a very good representation "
+"because the existing values have changed. See <xref linkend=\"functions-"
+"admin-index\"/> for details."
+msgstr ""
+"Inversement, un intervalle peut se voir supprimer son résumé avec la fonction"
+" <function>brin_desummarize_range(regclass, bigint)</function>, qui est utile"
+" quand l'enregistrement de l'index n'est plus une très bonne représentation "
+"car les valeurs existantes ont changé. Voir <xref linkend=\"functions-admin-"
+"index\"/> pour les détails."
+
+#. sect1/sect2/title
+#: brin.sgml:143
+msgid "Built-in Operator Classes"
+msgstr "Classes d'opérateurs intégrées"
+
+#. sect1/sect2/para
+#: brin.sgml:146
+msgid ""
+"The core <productname>PostgreSQL</productname> distribution includes the "
+"<acronym>BRIN</acronym> operator classes shown in <xref linkend=\"brin-"
+"builtin-opclasses-table\"/>."
+msgstr ""
+"La distribution du noyau <productname>PostgreSQL</productname> inclut la "
+"classe d'opérateurs <acronym>BRIN</acronym> montrée dans <xref "
+"linkend=\"brin-builtin-opclasses-table\"/>."
+
+#. sect1/sect2/para
+#: brin.sgml:152
+msgid ""
+"The <firstterm>minmax</firstterm> operator classes store the minimum and the "
+"maximum values appearing in the indexed column within the range. The "
+"<firstterm>inclusion</firstterm> operator classes store a value which "
+"includes the values in the indexed column within the range. The "
+"<firstterm>bloom</firstterm> operator classes build a Bloom filter for all "
+"values in the range. The <firstterm>minmax-multi</firstterm> operator classes"
+" store multiple minimum and maximum values, representing values appearing in "
+"the indexed column within the range."
+msgstr ""
+"La classe d'opérateurs <firstterm>minmax</firstterm> stocke les valeurs "
+"minimale et maximale apparaissant dans l'intervalle de la colonne indexée. "
+"L'opérateur de classe <firstterm>inclusion</firstterm> stocke une valeur qui "
+"est incluse dans les valeurs contenues dans l'intervalle de la colonne "
+"indexée. Les classes d'opérateurs <firstterm>bloom</firstterm> génèrent un "
+"filtre Bloom pour toutes les valeurs dans l'intervalle. Les classes "
+"d'opérateur <firstterm>minmax-multi</firstterm> conservent les multiples "
+"valeurs minimale et maximale, représentant les valeurs apparaissant dans la "
+"colonne indexée dans l'intervalle."
+
+#. sect1/sect2/table/title
+#: brin.sgml:164
+msgid "Built-in <acronym>BRIN</acronym> Operator Classes"
+msgstr "classe d'opérateurs <acronym>BRIN</acronym> intégrée"
+
+#. sect1/sect2/table/tgroup/thead/row/entry
+#: brin.sgml:168
+msgid "Name"
+msgstr "Nom"
+
+#. sect1/sect2/table/tgroup/thead/row/entry
+#: brin.sgml:169
+msgid "Indexable Operators"
+msgstr "Opérateurs indexables"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:174
+msgid "<literal>bit_minmax_ops</literal>"
+msgstr "<literal>bit_minmax_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:175
+msgid "<literal>= (bit,bit)</literal>"
+msgstr "<literal>= (bit,bit)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:177
+msgid "<literal>&lt; (bit,bit)</literal>"
+msgstr "<literal>&lt; (bit,bit)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:178
+msgid "<literal>&gt; (bit,bit)</literal>"
+msgstr "<literal>&gt; (bit,bit)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:179
+msgid "<literal>&lt;= (bit,bit)</literal>"
+msgstr "<literal>&lt;= (bit,bit)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:180
+msgid "<literal>&gt;= (bit,bit)</literal>"
+msgstr "<literal>&gt;= (bit,bit)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:183
+msgid "<literal>box_inclusion_ops</literal>"
+msgstr "<literal>box_inclusion_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:184
+msgid "<literal>@&gt; (box,point)</literal>"
+msgstr "<literal>@&gt; (box,point)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:186
+msgid "<literal>&lt;&lt; (box,box)</literal>"
+msgstr "<literal>&lt;&lt; (box,box)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:187
+msgid "<literal>&amp;&lt; (box,box)</literal>"
+msgstr "<literal>&amp;&lt; (box,box)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:188
+msgid "<literal>&amp;&gt; (box,box)</literal>"
+msgstr "<literal>&amp;&gt; (box,box)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:189
+msgid "<literal>&gt;&gt; (box,box)</literal>"
+msgstr "<literal>&gt;&gt; (box,box)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:190
+msgid "<literal>&lt;@ (box,box)</literal>"
+msgstr "<literal>&lt;@ (box,box)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:191
+msgid "<literal>@&gt; (box,box)</literal>"
+msgstr "<literal>@&gt; (box,box)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:192
+msgid "<literal>~= (box,box)</literal>"
+msgstr "<literal>~= (box,box)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:193
+msgid "<literal>&amp;&amp; (box,box)</literal>"
+msgstr "<literal>&amp;&amp; (box,box)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:194
+msgid "<literal>&lt;&lt;| (box,box)</literal>"
+msgstr "<literal>&lt;&lt;| (box,box)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:195
+msgid "<literal>&amp;&lt;| (box,box)</literal>"
+msgstr "<literal>&amp;&lt;| (box,box)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:196
+msgid "<literal>|&amp;&gt; (box,box)</literal>"
+msgstr "<literal>|&amp;&gt; (box,box)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:197
+msgid "<literal>|&gt;&gt; (box,box)</literal>"
+msgstr "<literal>|&gt;&gt; (box,box)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:200
+msgid "<literal>bpchar_bloom_ops</literal>"
+msgstr "<literal>bpchar_bloom_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:201 brin.sgml:206
+msgid "<literal>= (character,character)</literal>"
+msgstr "<literal>= (character,character)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:205
+msgid "<literal>bpchar_minmax_ops</literal>"
+msgstr "<literal>bpchar_minmax_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:208
+msgid "<literal>&lt; (character,character)</literal>"
+msgstr "<literal>&lt; (character,character)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:209
+msgid "<literal>&lt;= (character,character)</literal>"
+msgstr "<literal>&lt;= (character,character)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:210
+msgid "<literal>&gt; (character,character)</literal>"
+msgstr "<literal>&gt; (character,character)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:211
+msgid "<literal>&gt;= (character,character)</literal>"
+msgstr "<literal>&gt;= (character,character)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:214
+msgid "<literal>bytea_bloom_ops</literal>"
+msgstr "<literal>bytea_bloom_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:215 brin.sgml:220
+msgid "<literal>= (bytea,bytea)</literal>"
+msgstr "<literal>= (bytea,bytea)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:219
+msgid "<literal>bytea_minmax_ops</literal>"
+msgstr "<literal>bytea_minmax_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:222
+msgid "<literal>&lt; (bytea,bytea)</literal>"
+msgstr "<literal>&lt; (bytea,bytea)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:223
+msgid "<literal>&lt;= (bytea,bytea)</literal>"
+msgstr "<literal>&lt;= (bytea,bytea)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:224
+msgid "<literal>&gt; (bytea,bytea)</literal>"
+msgstr "<literal>&gt; (bytea,bytea)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:225
+msgid "<literal>&gt;= (bytea,bytea)</literal>"
+msgstr "<literal>&gt;= (bytea,bytea)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:228
+msgid "<literal>char_bloom_ops</literal>"
+msgstr "<literal>char_bloom_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:229 brin.sgml:234
+msgid "<literal>= (\"char\",\"char\")</literal>"
+msgstr "<literal>= (\"char\",\"char\")</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:233
+msgid "<literal>char_minmax_ops</literal>"
+msgstr "<literal>char_minmax_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:236
+msgid "<literal>&lt; (\"char\",\"char\")</literal>"
+msgstr "<literal>&lt; (\"char\",\"char\")</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:237
+msgid "<literal>&lt;= (\"char\",\"char\")</literal>"
+msgstr "<literal>&lt;= (\"char\",\"char\")</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:238
+msgid "<literal>&gt; (\"char\",\"char\")</literal>"
+msgstr "<literal>&gt; (\"char\",\"char\")</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:239
+msgid "<literal>&gt;= (\"char\",\"char\")</literal>"
+msgstr "<literal>&gt;= (\"char\",\"char\")</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:242
+msgid "<literal>date_bloom_ops</literal>"
+msgstr "<literal>date_bloom_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:243 brin.sgml:248 brin.sgml:257
+msgid "<literal>= (date,date)</literal>"
+msgstr "<literal>= (date,date)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:247
+msgid "<literal>date_minmax_ops</literal>"
+msgstr "<literal>date_minmax_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:250 brin.sgml:259
+msgid "<literal>&lt; (date,date)</literal>"
+msgstr "<literal>&lt; (date,date)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:251 brin.sgml:260
+msgid "<literal>&lt;= (date,date)</literal>"
+msgstr "<literal>&lt;= (date,date)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:252 brin.sgml:261
+msgid "<literal>&gt; (date,date)</literal>"
+msgstr "<literal>&gt; (date,date)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:253 brin.sgml:262
+msgid "<literal>&gt;= (date,date)</literal>"
+msgstr "<literal>&gt;= (date,date)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:256
+msgid "<literal>date_minmax_multi_ops</literal>"
+msgstr "<literal>date_minmax_multi_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:265
+msgid "<literal>float4_bloom_ops</literal>"
+msgstr "<literal>float4_bloom_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:266 brin.sgml:271 brin.sgml:280
+msgid "<literal>= (float4,float4)</literal>"
+msgstr "<literal>= (float4,float4)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:270
+msgid "<literal>float4_minmax_ops</literal>"
+msgstr "<literal>float4_minmax_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:273 brin.sgml:282
+msgid "<literal>&lt; (float4,float4)</literal>"
+msgstr "<literal>&lt; (float4,float4)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:274 brin.sgml:283
+msgid "<literal>&gt; (float4,float4)</literal>"
+msgstr "<literal>&gt; (float4,float4)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:275 brin.sgml:284
+msgid "<literal>&lt;= (float4,float4)</literal>"
+msgstr "<literal>&lt;= (float4,float4)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:276 brin.sgml:285
+msgid "<literal>&gt;= (float4,float4)</literal>"
+msgstr "<literal>&gt;= (float4,float4)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:279
+msgid "<literal>float4_minmax_multi_ops</literal>"
+msgstr "<literal>float4_minmax_multi_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:288
+msgid "<literal>float8_bloom_ops</literal>"
+msgstr "<literal>float8_bloom_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:289 brin.sgml:294 brin.sgml:303
+msgid "<literal>= (float8,float8)</literal>"
+msgstr "<literal>= (float8,float8)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:293
+msgid "<literal>float8_minmax_ops</literal>"
+msgstr "<literal>float8_minmax_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:296 brin.sgml:305
+msgid "<literal>&lt; (float8,float8)</literal>"
+msgstr "<literal>&lt; (float8,float8)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:297 brin.sgml:306
+msgid "<literal>&lt;= (float8,float8)</literal>"
+msgstr "<literal>&lt;= (float8,float8)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:298 brin.sgml:307
+msgid "<literal>&gt; (float8,float8)</literal>"
+msgstr "<literal>&gt; (float8,float8)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:299 brin.sgml:308
+msgid "<literal>&gt;= (float8,float8)</literal>"
+msgstr "<literal>&gt;= (float8,float8)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:302
+msgid "<literal>float8_minmax_multi_ops</literal>"
+msgstr "<literal>float8_minmax_multi_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:311
+msgid "<literal>inet_inclusion_ops</literal>"
+msgstr "<literal>inet_inclusion_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:312
+msgid "<literal>&lt;&lt; (inet,inet)</literal>"
+msgstr "<literal>&lt;&lt; (inet,inet)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:314
+msgid "<literal>&lt;&lt;= (inet,inet)</literal>"
+msgstr "<literal>&lt;&lt;= (inet,inet)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:315
+msgid "<literal>&gt;&gt; (inet,inet)</literal>"
+msgstr "<literal>&gt;&gt; (inet,inet)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:316
+msgid "<literal>&gt;&gt;= (inet,inet)</literal>"
+msgstr "<literal>&gt;&gt;= (inet,inet)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:317 brin.sgml:322 brin.sgml:327 brin.sgml:336
+msgid "<literal>= (inet,inet)</literal>"
+msgstr "<literal>= (inet,inet)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:318
+msgid "<literal>&amp;&amp; (inet,inet)</literal>"
+msgstr "<literal>&amp;&amp; (inet,inet)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:321
+msgid "<literal>inet_bloom_ops</literal>"
+msgstr "<literal>inet_bloom_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:326
+msgid "<literal>inet_minmax_ops</literal>"
+msgstr "<literal>inet_minmax_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:329 brin.sgml:338
+msgid "<literal>&lt; (inet,inet)</literal>"
+msgstr "<literal>&lt; (inet,inet)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:330 brin.sgml:339
+msgid "<literal>&lt;= (inet,inet)</literal>"
+msgstr "<literal>&lt;= (inet,inet)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:331 brin.sgml:340
+msgid "<literal>&gt; (inet,inet)</literal>"
+msgstr "<literal>&gt; (inet,inet)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:332 brin.sgml:341
+msgid "<literal>&gt;= (inet,inet)</literal>"
+msgstr "<literal>&gt;= (inet,inet)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:335
+msgid "<literal>inet_minmax_multi_ops</literal>"
+msgstr "<literal>inet_minmax_multi_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:344
+msgid "<literal>int2_bloom_ops</literal>"
+msgstr "<literal>int2_bloom_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:345 brin.sgml:350 brin.sgml:359
+msgid "<literal>= (int2,int2)</literal>"
+msgstr "<literal>= (int2,int2)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:349
+msgid "<literal>int2_minmax_ops</literal>"
+msgstr "<literal>int2_minmax_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:352 brin.sgml:361
+msgid "<literal>&lt; (int2,int2)</literal>"
+msgstr "<literal>&lt; (int2,int2)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:353 brin.sgml:362
+msgid "<literal>&gt; (int2,int2)</literal>"
+msgstr "<literal>&gt; (int2,int2)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:354 brin.sgml:363
+msgid "<literal>&lt;= (int2,int2)</literal>"
+msgstr "<literal>&lt;= (int2,int2)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:355 brin.sgml:364
+msgid "<literal>&gt;= (int2,int2)</literal>"
+msgstr "<literal>&gt;= (int2,int2)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:358
+msgid "<literal>int2_minmax_multi_ops</literal>"
+msgstr "<literal>int2_minmax_multi_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:367
+msgid "<literal>int4_bloom_ops</literal>"
+msgstr "<literal>int4_bloom_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:368 brin.sgml:373 brin.sgml:382
+msgid "<literal>= (int4,int4)</literal>"
+msgstr "<literal>= (int4,int4)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:372
+msgid "<literal>int4_minmax_ops</literal>"
+msgstr "<literal>int4_minmax_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:375 brin.sgml:384
+msgid "<literal>&lt; (int4,int4)</literal>"
+msgstr "<literal>&lt; (int4,int4)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:376 brin.sgml:385
+msgid "<literal>&gt; (int4,int4)</literal>"
+msgstr "<literal>&gt; (int4,int4)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:377 brin.sgml:386
+msgid "<literal>&lt;= (int4,int4)</literal>"
+msgstr "<literal>&lt;= (int4,int4)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:378 brin.sgml:387
+msgid "<literal>&gt;= (int4,int4)</literal>"
+msgstr "<literal>&gt;= (int4,int4)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:381
+msgid "<literal>int4_minmax_multi_ops</literal>"
+msgstr "<literal>int4_minmax_multi_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:390
+msgid "<literal>int8_bloom_ops</literal>"
+msgstr "<literal>int8_bloom_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:391 brin.sgml:396 brin.sgml:405
+msgid "<literal>= (bigint,bigint)</literal>"
+msgstr "<literal>= (bigint,bigint)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:395
+msgid "<literal>int8_minmax_ops</literal>"
+msgstr "<literal>int8_minmax_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:398 brin.sgml:407
+msgid "<literal>&lt; (bigint,bigint)</literal>"
+msgstr "<literal>&lt; (bigint,bigint)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:399 brin.sgml:408
+msgid "<literal>&gt; (bigint,bigint)</literal>"
+msgstr "<literal>&gt; (bigint,bigint)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:400 brin.sgml:409
+msgid "<literal>&lt;= (bigint,bigint)</literal>"
+msgstr "<literal>&lt;= (bigint,bigint)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:401 brin.sgml:410
+msgid "<literal>&gt;= (bigint,bigint)</literal>"
+msgstr "<literal>&gt;= (bigint,bigint)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:404
+msgid "<literal>int8_minmax_multi_ops</literal>"
+msgstr "<literal>int8_minmax_multi_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:413
+msgid "<literal>interval_bloom_ops</literal>"
+msgstr "<literal>interval_bloom_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:414 brin.sgml:419 brin.sgml:428
+msgid "<literal>= (interval,interval)</literal>"
+msgstr "<literal>= (interval,interval)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:418
+msgid "<literal>interval_minmax_ops</literal>"
+msgstr "<literal>interval_minmax_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:421 brin.sgml:430
+msgid "<literal>&lt; (interval,interval)</literal>"
+msgstr "<literal>&lt; (interval,interval)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:422 brin.sgml:431
+msgid "<literal>&lt;= (interval,interval)</literal>"
+msgstr "<literal>&lt;= (interval,interval)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:423 brin.sgml:432
+msgid "<literal>&gt; (interval,interval)</literal>"
+msgstr "<literal>&gt; (interval,interval)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:424 brin.sgml:433
+msgid "<literal>&gt;= (interval,interval)</literal>"
+msgstr "<literal>&gt;= (interval,interval)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:427
+msgid "<literal>interval_minmax_multi_ops</literal>"
+msgstr "<literal>interval_minmax_multi_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:436
+msgid "<literal>macaddr_bloom_ops</literal>"
+msgstr "<literal>macaddr_bloom_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:437 brin.sgml:442 brin.sgml:451
+msgid "<literal>= (macaddr,macaddr)</literal>"
+msgstr "<literal>= (macaddr,macaddr)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:441
+msgid "<literal>macaddr_minmax_ops</literal>"
+msgstr "<literal>macaddr_minmax_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:444 brin.sgml:453
+msgid "<literal>&lt; (macaddr,macaddr)</literal>"
+msgstr "<literal>&lt; (macaddr,macaddr)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:445 brin.sgml:454
+msgid "<literal>&lt;= (macaddr,macaddr)</literal>"
+msgstr "<literal>&lt;= (macaddr,macaddr)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:446 brin.sgml:455
+msgid "<literal>&gt; (macaddr,macaddr)</literal>"
+msgstr "<literal>&gt; (macaddr,macaddr)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:447 brin.sgml:456
+msgid "<literal>&gt;= (macaddr,macaddr)</literal>"
+msgstr "<literal>&gt;= (macaddr,macaddr)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:450
+msgid "<literal>macaddr_minmax_multi_ops</literal>"
+msgstr "<literal>macaddr_minmax_multi_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:459
+msgid "<literal>macaddr8_bloom_ops</literal>"
+msgstr "<literal>macaddr8_bloom_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:460 brin.sgml:465 brin.sgml:474
+msgid "<literal>= (macaddr8,macaddr8)</literal>"
+msgstr "<literal>= (macaddr8,macaddr8)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:464
+msgid "<literal>macaddr8_minmax_ops</literal>"
+msgstr "<literal>macaddr8_minmax_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:467 brin.sgml:476
+msgid "<literal>&lt; (macaddr8,macaddr8)</literal>"
+msgstr "<literal>&lt; (macaddr8,macaddr8)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:468 brin.sgml:477
+msgid "<literal>&lt;= (macaddr8,macaddr8)</literal>"
+msgstr "<literal>&lt;= (macaddr8,macaddr8)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:469 brin.sgml:478
+msgid "<literal>&gt; (macaddr8,macaddr8)</literal>"
+msgstr "<literal>&gt; (macaddr8,macaddr8)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:470 brin.sgml:479
+msgid "<literal>&gt;= (macaddr8,macaddr8)</literal>"
+msgstr "<literal>&gt;= (macaddr8,macaddr8)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:473
+msgid "<literal>macaddr8_minmax_multi_ops</literal>"
+msgstr "<literal>macaddr8_minmax_multi_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:482
+msgid "<literal>name_bloom_ops</literal>"
+msgstr "<literal>name_bloom_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:483 brin.sgml:488
+msgid "<literal>= (name,name)</literal>"
+msgstr "<literal>= (name,name)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:487
+msgid "<literal>name_minmax_ops</literal>"
+msgstr "<literal>name_minmax_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:490
+msgid "<literal>&lt; (name,name)</literal>"
+msgstr "<literal>&lt; (name,name)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:491
+msgid "<literal>&lt;= (name,name)</literal>"
+msgstr "<literal>&lt;= (name,name)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:492
+msgid "<literal>&gt; (name,name)</literal>"
+msgstr "<literal>&gt; (name,name)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:493
+msgid "<literal>&gt;= (name,name)</literal>"
+msgstr "<literal>&gt;= (name,name)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:496
+msgid "<literal>numeric_bloom_ops</literal>"
+msgstr "<literal>numeric_bloom_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:497 brin.sgml:502 brin.sgml:511
+msgid "<literal>= (numeric,numeric)</literal>"
+msgstr "<literal>= (numeric,numeric)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:501
+msgid "<literal>numeric_minmax_ops</literal>"
+msgstr "<literal>numeric_minmax_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:504 brin.sgml:513
+msgid "<literal>&lt; (numeric,numeric)</literal>"
+msgstr "<literal>&lt; (numeric,numeric)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:505 brin.sgml:514
+msgid "<literal>&lt;= (numeric,numeric)</literal>"
+msgstr "<literal>&lt;= (numeric,numeric)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:506 brin.sgml:515
+msgid "<literal>&gt; (numeric,numeric)</literal>"
+msgstr "<literal>&gt; (numeric,numeric)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:507 brin.sgml:516
+msgid "<literal>&gt;= (numeric,numeric)</literal>"
+msgstr "<literal>&gt;= (numeric,numeric)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:510
+msgid "<literal>numeric_minmax_multi_ops</literal>"
+msgstr "<literal>numeric_minmax_multi_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:519
+msgid "<literal>oid_bloom_ops</literal>"
+msgstr "<literal>oid_bloom_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:520 brin.sgml:525 brin.sgml:534
+msgid "<literal>= (oid,oid)</literal>"
+msgstr "<literal>= (oid,oid)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:524
+msgid "<literal>oid_minmax_ops</literal>"
+msgstr "<literal>oid_minmax_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:527 brin.sgml:536
+msgid "<literal>&lt; (oid,oid)</literal>"
+msgstr "<literal>&lt; (oid,oid)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:528 brin.sgml:537
+msgid "<literal>&gt; (oid,oid)</literal>"
+msgstr "<literal>&gt; (oid,oid)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:529 brin.sgml:538
+msgid "<literal>&lt;= (oid,oid)</literal>"
+msgstr "<literal>&lt;= (oid,oid)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:530 brin.sgml:539
+msgid "<literal>&gt;= (oid,oid)</literal>"
+msgstr "<literal>&gt;= (oid,oid)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:533
+msgid "<literal>oid_minmax_multi_ops</literal>"
+msgstr "<literal>oid_minmax_multi_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:542
+msgid "<literal>pg_lsn_bloom_ops</literal>"
+msgstr "<literal>pg_lsn_bloom_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:543 brin.sgml:548 brin.sgml:557
+msgid "<literal>= (pg_lsn,pg_lsn)</literal>"
+msgstr "<literal>= (pg_lsn,pg_lsn)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:547
+msgid "<literal>pg_lsn_minmax_ops</literal>"
+msgstr "<literal>pg_lsn_minmax_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:550 brin.sgml:559
+msgid "<literal>&lt; (pg_lsn,pg_lsn)</literal>"
+msgstr "<literal>&lt; (pg_lsn,pg_lsn)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:551 brin.sgml:560
+msgid "<literal>&gt; (pg_lsn,pg_lsn)</literal>"
+msgstr "<literal>&gt; (pg_lsn,pg_lsn)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:552 brin.sgml:561
+msgid "<literal>&lt;= (pg_lsn,pg_lsn)</literal>"
+msgstr "<literal>&lt;= (pg_lsn,pg_lsn)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:553 brin.sgml:562
+msgid "<literal>&gt;= (pg_lsn,pg_lsn)</literal>"
+msgstr "<literal>&gt;= (pg_lsn,pg_lsn)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:556
+msgid "<literal>pg_lsn_minmax_multi_ops</literal>"
+msgstr "<literal>pg_lsn_minmax_multi_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:565
+msgid "<literal>range_inclusion_ops</literal>"
+msgstr "<literal>range_inclusion_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:566
+msgid "<literal>= (anyrange,anyrange)</literal>"
+msgstr "<literal>= (anyrange,anyrange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:568
+msgid "<literal>&lt; (anyrange,anyrange)</literal>"
+msgstr "<literal>&lt; (anyrange,anyrange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:569
+msgid "<literal>&lt;= (anyrange,anyrange)</literal>"
+msgstr "<literal>&lt;= (anyrange,anyrange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:570
+msgid "<literal>&gt;= (anyrange,anyrange)</literal>"
+msgstr "<literal>&gt;= (anyrange,anyrange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:571
+msgid "<literal>&gt; (anyrange,anyrange)</literal>"
+msgstr "<literal>&gt; (anyrange,anyrange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:572
+msgid "<literal>&amp;&amp; (anyrange,anyrange)</literal>"
+msgstr "<literal>&amp;&amp; (anyrange,anyrange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:573
+msgid "<literal>@&gt; (anyrange,anyelement)</literal>"
+msgstr "<literal>@&gt; (anyrange,anyelement)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:574
+msgid "<literal>@&gt; (anyrange,anyrange)</literal>"
+msgstr "<literal>@&gt; (anyrange,anyrange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:575
+msgid "<literal>&lt;@ (anyrange,anyrange)</literal>"
+msgstr "<literal>&lt;@ (anyrange,anyrange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:576
+msgid "<literal>&lt;&lt; (anyrange,anyrange)</literal>"
+msgstr "<literal>&lt;&lt; (anyrange,anyrange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:577
+msgid "<literal>&gt;&gt; (anyrange,anyrange)</literal>"
+msgstr "<literal>&gt;&gt; (anyrange,anyrange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:578
+msgid "<literal>&amp;&lt; (anyrange,anyrange)</literal>"
+msgstr "<literal>&amp;&lt; (anyrange,anyrange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:579
+msgid "<literal>&amp;&gt; (anyrange,anyrange)</literal>"
+msgstr "<literal>&amp;&gt; (anyrange,anyrange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:580
+msgid "<literal>-|- (anyrange,anyrange)</literal>"
+msgstr "<literal>-|- (anyrange,anyrange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:583
+msgid "<literal>text_bloom_ops</literal>"
+msgstr "<literal>text_bloom_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:584 brin.sgml:589
+msgid "<literal>= (text,text)</literal>"
+msgstr "<literal>= (text,text)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:588
+msgid "<literal>text_minmax_ops</literal>"
+msgstr "<literal>text_minmax_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:591
+msgid "<literal>&lt; (text,text)</literal>"
+msgstr "<literal>&lt; (text,text)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:592
+msgid "<literal>&lt;= (text,text)</literal>"
+msgstr "<literal>&lt;= (text,text)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:593
+msgid "<literal>&gt; (text,text)</literal>"
+msgstr "<literal>&gt; (text,text)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:594
+msgid "<literal>&gt;= (text,text)</literal>"
+msgstr "<literal>&gt;= (text,text)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:597
+msgid "<literal>tid_bloom_ops</literal>"
+msgstr "<literal>tid_bloom_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:598 brin.sgml:603 brin.sgml:612
+msgid "<literal>= (tid,tid)</literal>"
+msgstr "<literal>= (tid,tid)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:602
+msgid "<literal>tid_minmax_ops</literal>"
+msgstr "<literal>tid_minmax_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:605 brin.sgml:614
+msgid "<literal>&lt; (tid,tid)</literal>"
+msgstr "<literal>&lt; (tid,tid)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:606 brin.sgml:615
+msgid "<literal>&gt; (tid,tid)</literal>"
+msgstr "<literal>&gt; (tid,tid)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:607 brin.sgml:616
+msgid "<literal>&lt;= (tid,tid)</literal>"
+msgstr "<literal>&lt;= (tid,tid)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:608 brin.sgml:617
+msgid "<literal>&gt;= (tid,tid)</literal>"
+msgstr "<literal>&gt;= (tid,tid)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:611
+msgid "<literal>tid_minmax_multi_ops</literal>"
+msgstr "<literal>tid_minmax_multi_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:620
+msgid "<literal>timestamp_bloom_ops</literal>"
+msgstr "<literal>timestamp_bloom_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:621 brin.sgml:626 brin.sgml:635
+msgid "<literal>= (timestamp,timestamp)</literal>"
+msgstr "<literal>= (timestamp,timestamp)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:625
+msgid "<literal>timestamp_minmax_ops</literal>"
+msgstr "<literal>timestamp_minmax_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:628 brin.sgml:637
+msgid "<literal>&lt; (timestamp,timestamp)</literal>"
+msgstr "<literal>&lt; (timestamp,timestamp)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:629 brin.sgml:638
+msgid "<literal>&lt;= (timestamp,timestamp)</literal>"
+msgstr "<literal>&lt;= (timestamp,timestamp)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:630 brin.sgml:639
+msgid "<literal>&gt; (timestamp,timestamp)</literal>"
+msgstr "<literal>&gt; (timestamp,timestamp)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:631 brin.sgml:640
+msgid "<literal>&gt;= (timestamp,timestamp)</literal>"
+msgstr "<literal>&gt;= (timestamp,timestamp)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:634
+msgid "<literal>timestamp_minmax_multi_ops</literal>"
+msgstr "<literal>timestamp_minmax_multi_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:643
+msgid "<literal>timestamptz_bloom_ops</literal>"
+msgstr "<literal>timestamptz_bloom_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:644 brin.sgml:649 brin.sgml:658
+msgid "<literal>= (timestamptz,timestamptz)</literal>"
+msgstr "<literal>= (timestamptz,timestamptz)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:648
+msgid "<literal>timestamptz_minmax_ops</literal>"
+msgstr "<literal>timestamptz_minmax_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:651 brin.sgml:660
+msgid "<literal>&lt; (timestamptz,timestamptz)</literal>"
+msgstr "<literal>&lt; (timestamptz,timestamptz)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:652 brin.sgml:661
+msgid "<literal>&lt;= (timestamptz,timestamptz)</literal>"
+msgstr "<literal>&lt;= (timestamptz,timestamptz)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:653 brin.sgml:662
+msgid "<literal>&gt; (timestamptz,timestamptz)</literal>"
+msgstr "<literal>&gt; (timestamptz,timestamptz)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:654 brin.sgml:663
+msgid "<literal>&gt;= (timestamptz,timestamptz)</literal>"
+msgstr "<literal>&gt;= (timestamptz,timestamptz)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:657
+msgid "<literal>timestamptz_minmax_multi_ops</literal>"
+msgstr "<literal>timestamptz_minmax_multi_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:666
+msgid "<literal>time_bloom_ops</literal>"
+msgstr "<literal>time_bloom_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:667 brin.sgml:672 brin.sgml:681
+msgid "<literal>= (time,time)</literal>"
+msgstr "<literal>= (time,time)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:671
+msgid "<literal>time_minmax_ops</literal>"
+msgstr "<literal>time_minmax_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:674 brin.sgml:683
+msgid "<literal>&lt; (time,time)</literal>"
+msgstr "<literal>&lt; (time,time)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:675 brin.sgml:684
+msgid "<literal>&lt;= (time,time)</literal>"
+msgstr "<literal>&lt;= (time,time)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:676 brin.sgml:685
+msgid "<literal>&gt; (time,time)</literal>"
+msgstr "<literal>&gt; (time,time)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:677 brin.sgml:686
+msgid "<literal>&gt;= (time,time)</literal>"
+msgstr "<literal>&gt;= (time,time)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:680
+msgid "<literal>time_minmax_multi_ops</literal>"
+msgstr "<literal>time_minmax_multi_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:689
+msgid "<literal>timetz_bloom_ops</literal>"
+msgstr "<literal>timetz_bloom_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:690 brin.sgml:695 brin.sgml:704
+msgid "<literal>= (timetz,timetz)</literal>"
+msgstr "<literal>= (timetz,timetz)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:694
+msgid "<literal>timetz_minmax_ops</literal>"
+msgstr "<literal>timetz_minmax_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:697 brin.sgml:706
+msgid "<literal>&lt; (timetz,timetz)</literal>"
+msgstr "<literal>&lt; (timetz,timetz)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:698 brin.sgml:707
+msgid "<literal>&lt;= (timetz,timetz)</literal>"
+msgstr "<literal>&lt;= (timetz,timetz)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:699 brin.sgml:708
+msgid "<literal>&gt; (timetz,timetz)</literal>"
+msgstr "<literal>&gt; (timetz,timetz)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:700 brin.sgml:709
+msgid "<literal>&gt;= (timetz,timetz)</literal>"
+msgstr "<literal>&gt;= (timetz,timetz)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:703
+msgid "<literal>timetz_minmax_multi_ops</literal>"
+msgstr "<literal>timetz_minmax_multi_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:712
+msgid "<literal>uuid_bloom_ops</literal>"
+msgstr "<literal>uuid_bloom_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:713 brin.sgml:718 brin.sgml:727
+msgid "<literal>= (uuid,uuid)</literal>"
+msgstr "<literal>= (uuid,uuid)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:717
+msgid "<literal>uuid_minmax_ops</literal>"
+msgstr "<literal>uuid_minmax_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:720 brin.sgml:729
+msgid "<literal>&lt; (uuid,uuid)</literal>"
+msgstr "<literal>&lt; (uuid,uuid)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:721 brin.sgml:730
+msgid "<literal>&gt; (uuid,uuid)</literal>"
+msgstr "<literal>&gt; (uuid,uuid)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:722 brin.sgml:731
+msgid "<literal>&lt;= (uuid,uuid)</literal>"
+msgstr "<literal>&lt;= (uuid,uuid)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:723 brin.sgml:732
+msgid "<literal>&gt;= (uuid,uuid)</literal>"
+msgstr "<literal>&gt;= (uuid,uuid)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:726
+msgid "<literal>uuid_minmax_multi_ops</literal>"
+msgstr "<literal>uuid_minmax_multi_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:735
+msgid "<literal>varbit_minmax_ops</literal>"
+msgstr "<literal>varbit_minmax_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:736
+msgid "<literal>= (varbit,varbit)</literal>"
+msgstr "<literal>= (varbit,varbit)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:738
+msgid "<literal>&lt; (varbit,varbit)</literal>"
+msgstr "<literal>&lt; (varbit,varbit)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:739
+msgid "<literal>&gt; (varbit,varbit)</literal>"
+msgstr "<literal>&gt; (varbit,varbit)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:740
+msgid "<literal>&lt;= (varbit,varbit)</literal>"
+msgstr "<literal>&lt;= (varbit,varbit)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:741
+msgid "<literal>&gt;= (varbit,varbit)</literal>"
+msgstr "<literal>&gt;= (varbit,varbit)</literal>"
+
+#. sect1/sect2/sect3/title
+#: brin.sgml:747
+msgid "Operator Class Parameters"
+msgstr "Paramètres de classe d'opérateurs"
+
+#. sect1/sect2/sect3/para
+#: brin.sgml:750
+msgid ""
+"Some of the built-in operator classes allow specifying parameters affecting "
+"behavior of the operator class. Each operator class has its own set of "
+"allowed parameters. Only the <literal>bloom</literal> and <literal>minmax-"
+"multi</literal> operator classes allow specifying parameters:"
+msgstr ""
+"Certaines des classes d'opérateurs intégrées permettent aux paramètres "
+"spécifiés d'affecter leurs comportements. Chaque opérateur de classe a son "
+"propre ensemble de paramètres autorisés. Seules les classes d'opérateur "
+"<literal>bloom</literal> et <literal>minmax-multi</literal> permettent de "
+"spécifier ces paramètres&nbsp;:"
+
+#. sect1/sect2/sect3/para
+#: brin.sgml:757
+msgid "bloom operator classes accept these parameters:"
+msgstr "Les classes d'opérateurs bloom acceptent ces paramètres&nbsp;:"
+
+#. sect1/sect2/sect3/variablelist/varlistentry/term
+#: brin.sgml:762
+msgid "<literal>n_distinct_per_range</literal>"
+msgstr "<literal>n_distinct_per_range</literal>"
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: brin.sgml:765
+msgid ""
+"Defines the estimated number of distinct non-null values in the block range, "
+"used by <acronym>BRIN</acronym> bloom indexes for sizing of the Bloom filter."
+" It behaves similarly to <literal>n_distinct</literal> option for <xref "
+"linkend=\"sql-altertable\"/>. When set to a positive value, each block range "
+"is assumed to contain this number of distinct non-null values. When set to a "
+"negative value, which must be greater than or equal to -1, the number of "
+"distinct non-null values is assumed to grow linearly with the maximum "
+"possible number of tuples in the block range (about 290 rows per block). The "
+"default value is <literal>-0.1</literal>, and the minimum number of distinct "
+"non-null values is <literal>16</literal>."
+msgstr ""
+"Définit le nombre estimé de valeurs non NULL distinctes dans un intervalle de"
+" blocs, utilisé par les index bloom <acronym>BRIN</acronym> pour dimensionner"
+" le filtre Bloom. Il se comporte similairement à l'option "
+"<literal>n_distinct</literal> pour <xref linkend=\"sql-altertable\"/>. Quand "
+"la valeur affectée est positive, il est supposé que chaque intervalle de "
+"blocs contient ce nombre de valeurs non NULL distinctes. Quand la valeur "
+"affectée est négative mais supérieure ou égale à -1, il est supposé que le "
+"nombre de valeurs non NULL distinctes croît linéairement avec le nombre "
+"maximum possible de lignes dans l'intervalle de blocs(environ 290 lignes par "
+"bloc). La valeur par défaut est <literal>-0,1</literal>, et le nombre minimum"
+" de valeurs distinctes non NULL est <literal>16</literal>."
+
+#. sect1/sect2/sect3/variablelist/varlistentry/term
+#: brin.sgml:780
+msgid "<literal>false_positive_rate</literal>"
+msgstr "<literal>false_positive_rate</literal>"
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: brin.sgml:783
+msgid ""
+"Defines the desired false positive rate used by <acronym>BRIN</acronym> bloom"
+" indexes for sizing of the Bloom filter. The values must be between 0.0001 "
+"and 0.25. The default value is 0.01, which is 1% false positive rate."
+msgstr ""
+"Définit le taux désiré de faux positifs utilisé par les index bloom "
+"<acronym>BRIN</acronym> pour dimensionner le filtre Bloom. La valeur doit "
+"être comprise entre 0,0001 et 0,25. La valeur par défaut est 0,01, ce qui "
+"correspond à 1% pour le taux de faux positifs."
+
+#. sect1/sect2/sect3/para
+#: brin.sgml:794
+msgid "minmax-multi operator classes accept these parameters:"
+msgstr "Les classes d'opérateurs minmax-multi accepte ces paramètres&nbsp;:"
+
+#. sect1/sect2/sect3/variablelist/varlistentry/term
+#: brin.sgml:799
+msgid "<literal>values_per_range</literal>"
+msgstr "<literal>values_per_range</literal>"
+
+#. sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: brin.sgml:802
+msgid ""
+"Defines the maximum number of values stored by <acronym>BRIN</acronym> minmax"
+" indexes to summarize a block range. Each value may represent either a point,"
+" or a boundary of an interval. Values must be between 8 and 256, and the "
+"default value is 32."
+msgstr ""
+"Définit le nombre maximum de valeurs conservées par les index minmax "
+"<acronym>BRIN</acronym> pour résumer un intervalle de blocs. Chaque valeur "
+"peut représenter un point, ou une limite d'un intervalle. La valeur doit être"
+" comprise entre 8 et 256, et la valeur par défaut est 32."
+
+#. sect1/sect2/title
+#: brin.sgml:816
+msgid "Extensibility"
+msgstr "Extensibilité"
+
+#. sect1/sect2/para
+#: brin.sgml:819
+msgid ""
+"The <acronym>BRIN</acronym> interface has a high level of abstraction, "
+"requiring the access method implementer only to implement the semantics of "
+"the data type being accessed. The <acronym>BRIN</acronym> layer itself takes "
+"care of concurrency, logging and searching the index structure."
+msgstr ""
+"L'interface <acronym>BRIN</acronym> possède un niveau élevé d'abstraction, "
+"qui nécessite l'implémentation de la méthode d'accès rien que pour "
+"l'implémentation de la sémantique des types de données accédées. La couche "
+"<acronym>BRIN</acronym> s'occupera par contre elle-même de la concurrence, "
+"l'accès et la recherche dans la structure de l'index."
+
+#. sect1/sect2/para
+#: brin.sgml:826
+msgid ""
+"All it takes to get a <acronym>BRIN</acronym> access method working is to "
+"implement a few user-defined methods, which define the behavior of summary "
+"values stored in the index and the way they interact with scan keys. In "
+"short, <acronym>BRIN</acronym> combines extensibility with generality, code "
+"reuse, and a clean interface."
+msgstr ""
+"Tout ce qu'il faut pour faire fonctionner la méthode d'accès "
+"<acronym>BRIN</acronym> est d'implémenter quelques méthodes utilisateurs, "
+"déterminant pour l'index les genre de valeurs stockées dans le résumé et la "
+"manière dont elles interagissent avec les nœuds du parcours. En bref, "
+"<acronym>BRIN</acronym> combine l'extensibilité avec la généralité, la "
+"réutilisation du code et une interface claire."
+
+#. sect1/sect2/para
+#: brin.sgml:835
+msgid ""
+"There are four methods that an operator class for <acronym>BRIN</acronym> "
+"must provide:"
+msgstr ""
+"Il y a quatre méthodes qu'un opérateur de classe pour <acronym>BRIN</acronym>"
+" doit fournir&nbsp;:"
+
+#. sect1/sect2/para/variablelist/varlistentry/term
+#: brin.sgml:840
+msgid "<function>BrinOpcInfo *opcInfo(Oid type_oid)</function>"
+msgstr "<function>BrinOpcInfo *opcInfo(Oid type_oid)</function>"
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: brin.sgml:843
+msgid ""
+"Returns internal information about the indexed columns' summary data. The "
+"return value must point to a palloc'd <structname>BrinOpcInfo</structname>, "
+"which has this definition:"
+msgstr ""
+"Retourne les informations internes au sujet du résumé de données de la "
+"colonne indexée. Cette valeur doit pointer vers une structure "
+"<structname>BrinOpcInfo</structname> (allouée avec la fonction palloc), qui a"
+" cette définition&nbsp;:"
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: brin.sgml:862
+msgid ""
+"<structname>BrinOpcInfo</structname>.<structfield>oi_opaque</structfield> can"
+" be used by the operator class routines to pass information between support "
+"functions during an index scan."
+msgstr ""
+"<structname>BrinOpcInfo</structname>.<structfield>oi_opaque</structfield> "
+"peut être utilisé par les routines d'opérateur de classe pour transmettre des"
+" informations entre les procédures de support pendant le parcours de l'index."
+
+#. sect1/sect2/para/variablelist/varlistentry/term
+#: brin.sgml:870
+msgid ""
+"<function>bool consistent(BrinDesc *bdesc, BrinValues *column, ScanKey *keys,"
+" int nkeys)</function>"
+msgstr ""
+"<function>bool consistent(BrinDesc *bdesc, BrinValues *column, ScanKey *keys,"
+" int nkeys)</function>"
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: brin.sgml:874
+msgid ""
+"Returns whether all the ScanKey entries are consistent with the given indexed"
+" values for a range. The attribute number to use is passed as part of the "
+"scan key. Multiple scan keys for the same attribute may be passed at once; "
+"the number of entries is determined by the <literal>nkeys</literal> "
+"parameter."
+msgstr ""
+"Retourne si toutes les entrées ScanKey sont cohérentes avec les valeurs "
+"indexées données pour cet intervalle. Le nombre d'attributs à utiliser est "
+"passé en tant que partie de la clé de parcours. De multiples clés de parcours"
+" pour un même attribut peuvent être passées en une fois&nbsp;; le nombre "
+"d'entrées est déterminé par le paramètre <literal>nkeys</literal>."
+
+#. sect1/sect2/para/variablelist/varlistentry/term
+#: brin.sgml:884
+msgid ""
+"<function>bool consistent(BrinDesc *bdesc, BrinValues *column, ScanKey "
+"key)</function>"
+msgstr ""
+"<function>bool consistent(BrinDesc *bdesc, BrinValues *column, ScanKey "
+"key)</function>"
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: brin.sgml:888
+msgid ""
+"Returns whether the ScanKey is consistent with the given indexed values for a"
+" range. The attribute number to use is passed as part of the scan key. This "
+"is an older backward-compatible variant of the consistent function."
+msgstr ""
+"Retourne la clé de parcours si elle est cohérente avec les valeurs indexées "
+"données pour cet intervalle. Le nombre attribué à utiliser est passé en tant "
+"que partie de la clé de parcours. Cette version est une variante pour "
+"compatibilité descendante plus ancienne de la fonction de cohérence."
+
+#. sect1/sect2/para/variablelist/varlistentry/term
+#: brin.sgml:897
+msgid ""
+"<function>bool addValue(BrinDesc *bdesc, BrinValues *column, Datum newval, "
+"bool isnull)</function>"
+msgstr ""
+"<function>bool addValue(BrinDesc *bdesc, BrinValues *column, Datum newval, "
+"bool isnull)</function>"
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: brin.sgml:901
+msgid ""
+"Given an index tuple and an indexed value, modifies the indicated attribute "
+"of the tuple so that it additionally represents the new value. If any "
+"modification was done to the tuple, <literal>true</literal> is returned."
+msgstr ""
+"Renvoie à une ligne indexée et une valeur indexée, modifie les attributs "
+"indiqués de cette ligne, de manière à ce que le cumul représente la nouvelle "
+"valeur. Si une modification a été apportée à la ligne, la valeur "
+"<literal>true</literal> est retournée."
+
+#. sect1/sect2/para/variablelist/varlistentry/term
+#: brin.sgml:910
+msgid ""
+"<function>bool union(BrinDesc *bdesc, BrinValues *a, BrinValues "
+"*b)</function>"
+msgstr ""
+"<function>bool unionTuples(BrinDesc *bdesc, BrinValues *a, BrinValues "
+"*b)</function>"
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: brin.sgml:914
+msgid ""
+"Consolidates two index tuples. Given two index tuples, modifies the indicated"
+" attribute of the first of them so that it represents both tuples. The second"
+" tuple is not modified."
+msgstr ""
+"Consolidation de deux lignes d'index. Ceci en prenant deux lignes d'index et "
+"en modifiant l'attribut indiqué de la première des deux, de manière à ce "
+"qu'elle représente les deux lignes. La seconde ligne n'est pas modifiée."
+
+#. sect1/sect2/para
+#: brin.sgml:922
+msgid ""
+"An operator class for <acronym>BRIN</acronym> can optionally specify the "
+"following method:"
+msgstr ""
+"Une classe d'opérateurs pour <acronym>BRIN</acronym> peut indiquer en option "
+"la méthode suivante&nbsp;:"
+
+#. sect1/sect2/para/variablelist/varlistentry/term
+#: brin.sgml:927
+msgid "<function>void options(local_relopts *relopts)</function>"
+msgstr "<function>void options(local_relopts *relopts)</function>"
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: brin.sgml:930
+msgid ""
+"Defines a set of user-visible parameters that control operator class "
+"behavior."
+msgstr ""
+"Définit un ensemble de paramètres visibles aux utilisateurs qui contrôlent le"
+" comportement d'une classe d'opérateurs."
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: brin.sgml:935
+msgid ""
+"The <function>options</function> function is passed a pointer to a "
+"<structname>local_relopts</structname> struct, which needs to be filled with "
+"a set of operator class specific options. The options can be accessed from "
+"other support functions using the <literal>PG_HAS_OPCLASS_OPTIONS()</literal>"
+" and <literal>PG_GET_OPCLASS_OPTIONS()</literal> macros."
+msgstr ""
+"La fonction <function>options</function> se voit donnée un pointeur vers une "
+"structure <structname>local_relopts</structname> qui doit être remplie avec "
+"un ensemble d'options spécifiques à la classe d'opérateur. Les options "
+"peuvent être accédées à partir des autres fonctions de support en utilisant "
+"les macros <literal>PG_HAS_OPCLASS_OPTIONS()</literal> et "
+"<literal>PG_GET_OPCLASS_OPTIONS()</literal>."
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: brin.sgml:944
+msgid ""
+"Since both key extraction of indexed values and representation of the key in "
+"<acronym>BRIN</acronym> are flexible, they may depend on user-specified "
+"parameters."
+msgstr ""
+"Étant donné que l'extraction des clés des valeurs indexées et la "
+"représentation de la clé dans <acronym>BRIN</acronym> sont flexibles, elles "
+"peuvent dépendre de paramètres spécifiés par l'utilisateur."
+
+#. sect1/sect2/para
+#: brin.sgml:952
+msgid ""
+"The core distribution includes support for four types of operator classes: "
+"minmax, minmax-multi, inclusion and bloom. Operator class definitions using "
+"them are shipped for in-core data types as appropriate. Additional operator "
+"classes can be defined by the user for other data types using equivalent "
+"definitions, without having to write any source code; appropriate catalog "
+"entries being declared is enough. Note that assumptions about the semantics "
+"of operator strategies are embedded in the support functions' source code."
+msgstr ""
+"La distribution du noyau inclut du support pour les quatre types de classe "
+"d'opérateur&nbsp;: minmax, minmax-multi, inclusion et bloom. Les définitions "
+"de classes d'opérateur qui les utilisent sont envoyées en types de données "
+"basiques appropriées. Des classes d'opérateurs appropriées peuvent être "
+"définies par l'utilisateur pour d'autres types de données utilisant des "
+"définitions équivalentes, et ceci sans avoir besoin d'écrire du code source. "
+"La déclaration des entrées appropriées dans le catalogue est suffisante. "
+"Notez que les hypothèses sur les sémantiques de stratégie d'opérateurs sont "
+"embarquées dans les fonctions de support du code source."
+
+#. sect1/sect2/para
+#: brin.sgml:963
+msgid ""
+"Operator classes that implement completely different semantics are also "
+"possible, provided implementations of the four main support functions "
+"described above are written. Note that backwards compatibility across major "
+"releases is not guaranteed: for example, additional support functions might "
+"be required in later releases."
+msgstr ""
+"Les classes d'opérateurs qui implémentent des sémantiques complètement "
+"différentes sont utilisables. Les implémentations fournies par les quatre "
+"principales fonctions de support présentées ci-dessous sont écrites. Notez "
+"que la compatibilité ascendante entre les versions majeures n'est pas "
+"garantie : par exemple, les fonctions de support additionnelles peuvent être "
+"requises dans des versions ultérieures."
+
+#. sect1/sect2/para
+#: brin.sgml:971
+msgid ""
+"To write an operator class for a data type that implements a totally ordered "
+"set, it is possible to use the minmax support functions alongside the "
+"corresponding operators, as shown in <xref linkend=\"brin-extensibility-"
+"minmax-table\"/>. All operator class members (functions and operators) are "
+"mandatory."
+msgstr ""
+"Pour écrire une classe d'opérateurs pour un type de données qui implémente un"
+" résultat complètement ordonné, il est possible d'utiliser les fonctions de "
+"support \"minmax\" avec les opérateurs correspondant tel que décrit dans "
+"<xref linkend=\"brin-extensibility-minmax-table\"/>. Tous les membres de "
+"classe d'opérateurs (fonctions et opérateurs) sont obligatoires."
+
+#. sect1/sect2/table/title
+#: brin.sgml:979
+msgid "Function and Support Numbers for Minmax Operator Classes"
+msgstr "Fonctions et numéros de support pour les classes d'opérateurs Minmax"
+
+#. sect1/sect2/table/tgroup/thead/row/entry
+#: brin.sgml:985 brin.sgml:1049 brin.sgml:1215 brin.sgml:1277
+msgid "Operator class member"
+msgstr "Membre de classe d'opérateurs"
+
+#. sect1/sect2/table/tgroup/thead/row/entry
+#: brin.sgml:986 brin.sgml:1050 brin.sgml:1216 brin.sgml:1278
+msgid "Object"
+msgstr "Objet"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:991 brin.sgml:1056
+msgid "Support Function 1"
+msgstr "Fonction de support 1"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:992
+msgid "internal function <function>brin_minmax_opcinfo()</function>"
+msgstr "Fonction interne <function>brin_minmax_opcinfo()</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:995 brin.sgml:1061
+msgid "Support Function 2"
+msgstr "Fonction de support 2"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:996
+msgid "internal function <function>brin_minmax_add_value()</function>"
+msgstr "Fonction interne <function>brin_minmax_add_value()</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:999 brin.sgml:1066
+msgid "Support Function 3"
+msgstr "Fonction de support 3"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1000
+msgid "internal function <function>brin_minmax_consistent()</function>"
+msgstr "Fonction interne <function>brin_minmax_consistent()</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1003 brin.sgml:1071
+msgid "Support Function 4"
+msgstr "Fonction de support 4"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1004
+msgid "internal function <function>brin_minmax_union()</function>"
+msgstr "Fonction interne <function>brin_minmax_union()</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1007 brin.sgml:1096 brin.sgml:1113 brin.sgml:1168 brin.sgml:1173
+#: brin.sgml:1245 brin.sgml:1307
+msgid "Operator Strategy 1"
+msgstr "Stratégie d'opérateur 1"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1008 brin.sgml:1157 brin.sgml:1308
+msgid "operator less-than"
+msgstr "Opérateur strictement inférieur"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1011 brin.sgml:1101 brin.sgml:1118 brin.sgml:1311
+msgid "Operator Strategy 2"
+msgstr "Stratégie d'opérateur 2"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1012 brin.sgml:1162 brin.sgml:1312
+msgid "operator less-than-or-equal-to"
+msgstr "Opérateur inférieur"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1015 brin.sgml:1106 brin.sgml:1133 brin.sgml:1315
+msgid "Operator Strategy 3"
+msgstr "Stratégie d'opérateur 3"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1016 brin.sgml:1246 brin.sgml:1316
+msgid "operator equal-to"
+msgstr "Opérateur d'égalité"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1019 brin.sgml:1098 brin.sgml:1111 brin.sgml:1319
+msgid "Operator Strategy 4"
+msgstr "Stratégie d'opérateur 4"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1020 brin.sgml:1172 brin.sgml:1320
+msgid "operator greater-than-or-equal-to"
+msgstr "Opérateur supérieur"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1023 brin.sgml:1103 brin.sgml:1116 brin.sgml:1158 brin.sgml:1163
+#: brin.sgml:1323
+msgid "Operator Strategy 5"
+msgstr "Stratégie d'opérateur 5"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1024 brin.sgml:1167 brin.sgml:1324
+msgid "operator greater-than"
+msgstr "Opérateur strictement supérieur"
+
+#. sect1/sect2/para
+#: brin.sgml:1031
+msgid ""
+"To write an operator class for a complex data type which has values included "
+"within another type, it's possible to use the inclusion support functions "
+"alongside the corresponding operators, as shown in <xref linkend=\"brin-"
+"extensibility-inclusion-table\"/>. It requires only a single additional "
+"function, which can be written in any language. More functions can be defined"
+" for additional functionality. All operators are optional. Some operators "
+"require other operators, as shown as dependencies on the table."
+msgstr ""
+"Pour écrire un opérateur de classe pour un type de données complexe, qui "
+"aurait des valeurs incluses dans un autre type, il est possible d'utiliser la"
+" fonction de support d'inclusion avec l'opérateur correspondant, tel que "
+"décrit dans <xref linkend=\"brin-extensibility-inclusion-table\"/>. Cela "
+"nécessite uniquement une simple fonction d'addition, qui peut être écrite "
+"dans n'importe quel langage. Des fonctions supplémentaires peuvent être "
+"définies pour obtenir des fonctionnalités additionnelles. Tous les opérateurs"
+" sont optionnels. Certains opérateurs requièrent d'autres opérateurs, "
+"affichés en tant que dépendances de la table."
+
+#. sect1/sect2/table/title
+#: brin.sgml:1042
+msgid "Function and Support Numbers for Inclusion Operator Classes"
+msgstr ""
+"Fonctions et numéros de support pour les classes d'opérateurs d'inclusion"
+
+#. sect1/sect2/table/tgroup/thead/row/entry
+#: brin.sgml:1051
+msgid "Dependency"
+msgstr "Dépendance"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1057
+msgid "internal function <function>brin_inclusion_opcinfo()</function>"
+msgstr "Fonction interne <function>brin_inclusion_opcinfo()</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1062
+msgid "internal function <function>brin_inclusion_add_value()</function>"
+msgstr "Fonction interne <function>brin_inclusion_add_value()</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1067
+msgid "internal function <function>brin_inclusion_consistent()</function>"
+msgstr "Fonction interne <function>brin_inclusion_consistent()</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1072
+msgid "internal function <function>brin_inclusion_union()</function>"
+msgstr "Fonction interne <function>brin_inclusion_union()</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1076
+msgid "Support Function 11"
+msgstr "Fonction de support 11"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1077
+msgid "function to merge two elements"
+msgstr "Fonction de fusion de deux élements"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1081
+msgid "Support Function 12"
+msgstr "Fonction de support 12"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1082
+msgid "optional function to check whether two elements are mergeable"
+msgstr ""
+"Fonction optionnelle de vérification si les deux éléments peuvent être "
+"fusionnés"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1086
+msgid "Support Function 13"
+msgstr "Fonction de support 13"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1087
+msgid "optional function to check if an element is contained within another"
+msgstr ""
+"Fonction optionnelle de vérification si un élément est contenu dans un autre"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1091
+msgid "Support Function 14"
+msgstr "Fonction de support 14"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1092
+msgid "optional function to check whether an element is empty"
+msgstr "Fonction optionnelle de vérification si un élement est vide"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1097
+msgid "operator left-of"
+msgstr "Opérateur A-gauche-de"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1102
+msgid "operator does-not-extend-to-the-right-of"
+msgstr "Opérateur Ne-s-etend-pas-à-la-droite-de"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1107
+msgid "operator overlaps"
+msgstr "Opérateur chevauchement"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1112
+msgid "operator does-not-extend-to-the-left-of"
+msgstr "Opérateur Ne-s-etend-pas-à-la-gauche-de"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1117
+msgid "operator right-of"
+msgstr "Opérateur A-droite-de"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1121
+msgid "Operator Strategy 6, 18"
+msgstr "Stratégie d'opérateur 6, 18"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1122
+msgid "operator same-as-or-equal-to"
+msgstr "Opérateur Equivalent-ou-identique-à"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1123
+msgid "Operator Strategy 7"
+msgstr "Stratégie d'opérateur 7"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1126
+msgid "Operator Strategy 7, 16, 24, 25"
+msgstr "Stratégie d'opérateur 7, 16, 24, 25"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1127
+msgid "operator contains-or-equal-to"
+msgstr "Opérateur Contient-ou-identique-à"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1131
+msgid "Operator Strategy 8, 26, 27"
+msgstr "Stratégie d'opérateur 8, 26, 27"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1132
+msgid "operator is-contained-by-or-equal-to"
+msgstr "Opérateur Contient-ou-identique-à"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1136 brin.sgml:1148
+msgid "Operator Strategy 9"
+msgstr "Stratégie d'opérateur 9"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1137
+msgid "operator does-not-extend-above"
+msgstr "Opérateur Ne-s-étend-pas-plus-loin"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1138 brin.sgml:1146
+msgid "Operator Strategy 11"
+msgstr "Stratégie d'opérateur 11"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1141 brin.sgml:1153
+msgid "Operator Strategy 10"
+msgstr "Stratégie d'opérateur 10"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1142
+msgid "operator is-below"
+msgstr "Opérateur Est-le-suivant"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1143 brin.sgml:1151
+msgid "Operator Strategy 12"
+msgstr "Stratégie d'opérateur 12"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1147
+msgid "operator is-above"
+msgstr "Opérateur Est-le-précédent"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1152
+msgid "operator does-not-extend-below"
+msgstr "Opérateur Ne-s-étend-pas-plus-loin"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1156
+msgid "Operator Strategy 20"
+msgstr "Stratégie d'opérateur 20"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1161
+msgid "Operator Strategy 21"
+msgstr "Stratégie d'opérateur 21"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1166
+msgid "Operator Strategy 22"
+msgstr "Stratégie d'opérateur 22"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1171
+msgid "Operator Strategy 23"
+msgstr "Stratégie d'opérateur 23"
+
+#. sect1/sect2/para
+#: brin.sgml:1180
+msgid ""
+"Support function numbers 1 through 10 are reserved for the BRIN internal "
+"functions, so the SQL level functions start with number 11. Support function "
+"number 11 is the main function required to build the index. It should accept "
+"two arguments with the same data type as the operator class, and return the "
+"union of them. The inclusion operator class can store union values with "
+"different data types if it is defined with the <literal>STORAGE</literal> "
+"parameter. The return value of the union function should match the "
+"<literal>STORAGE</literal> data type."
+msgstr ""
+"Les numéros 1 à 10 des fonctions support sont reservés pour les fonctions "
+"internes BRIN, de ce fait le niveau des fonctions SQL commence à 11. La "
+"fonction de support 11 est la principale fonction utilisée pour construire "
+"l'index. Elle doit accepter deux arguments, avec le même type de données que "
+"la la classe d'opérateurs, et renvoyer l'union des deux. La classe "
+"d'opérateur inclusion peut stocker des valeurs unies de types différents si "
+"elles sont définies avec le paramètre <literal>STORAGE</literal> La valeur "
+"renvoyée par la fonction union doit correspondre au type de données "
+"<literal>STORAGE</literal>"
+
+#. sect1/sect2/para
+#: brin.sgml:1191
+msgid ""
+"Support function numbers 12 and 14 are provided to support irregularities of "
+"built-in data types. Function number 12 is used to support network addresses "
+"from different families which are not mergeable. Function number 14 is used "
+"to support empty ranges. Function number 13 is an optional but recommended "
+"one, which allows the new value to be checked before it is passed to the "
+"union function. As the BRIN framework can shortcut some operations when the "
+"union is not changed, using this function can improve index performance."
+msgstr ""
+"Les numéros 12 et 14 des fonctions de support sont fournies pour supporter "
+"les irrégularités des types de données internes. La fonction 12 est utilisée "
+"pour supporter les adresses réseaux de différentes familles qui ne sont pas "
+"fusionnables. La fonction 14 est utilisée pour supporter les intervalles "
+"vides. La fonction 13 est une fonction optionnelle mais recommandée. Elle "
+"permet à une nouvelle valeur d'être vérifiée avant d'être passée à la "
+"fonction d'union. Puisque BRIN peut raccourcir certaines opérations lorsque "
+"l'union n'est pas modifiée, utiliser cette fonction peut améliorer les "
+"performances de l'index."
+
+#. sect1/sect2/para
+#: brin.sgml:1203
+msgid ""
+"To write an operator class for a data type that implements only an equality "
+"operator and supports hashing, it is possible to use the bloom support "
+"procedures alongside the corresponding operators, as shown in <xref "
+"linkend=\"brin-extensibility-bloom-table\"/>. All operator class members "
+"(procedures and operators) are mandatory."
+msgstr ""
+"Pour écrire une classe d'opérateurs pour un type de données qui implémente "
+"seulement l'opérateur égalité et supporte le hachage, il est possible "
+"d'utiliser les procédures d'appui bloom aux côtés des opérateurs "
+"correspondants, comme montré dans <xref linkend=\"brin-extensibility-bloom-"
+"table\"/>. Tout membre de classe d'opérateur (procédures et opérateurs) sont "
+"obligatoires."
+
+#. sect1/sect2/table/title
+#: brin.sgml:1211
+msgid "Procedure and Support Numbers for Bloom Operator Classes"
+msgstr "Procédures et numéros de support pour les classes d'opérateurs Bloom"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1221 brin.sgml:1283
+msgid "Support Procedure 1"
+msgstr "Procédure support 1"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1222
+msgid "internal function <function>brin_bloom_opcinfo()</function>"
+msgstr "Fonction interne <function>brin_bloom_opcinfo()</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1225 brin.sgml:1287
+msgid "Support Procedure 2"
+msgstr "Procédure support 2"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1226
+msgid "internal function <function>brin_bloom_add_value()</function>"
+msgstr "Fonction interne <function>brin_bloom_add_value()</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1229 brin.sgml:1291
+msgid "Support Procedure 3"
+msgstr "Procédure support 3"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1230
+msgid "internal function <function>brin_bloom_consistent()</function>"
+msgstr "Fonction interne <function>brin_bloom_consistent()</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1233 brin.sgml:1295
+msgid "Support Procedure 4"
+msgstr "Procédure support 4"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1234
+msgid "internal function <function>brin_bloom_union()</function>"
+msgstr "Fonction interne <function>brin_bloom_union()</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1237 brin.sgml:1299
+msgid "Support Procedure 5"
+msgstr "Fonction de support 5"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1238
+msgid "internal function <function>brin_bloom_options()</function>"
+msgstr "fonction interne <function>brin_bloom_options()</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1241 brin.sgml:1303
+msgid "Support Procedure 11"
+msgstr "Procédure support 11"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1242
+msgid "function to compute hash of an element"
+msgstr "Fonction pour calculer le hachage d'un élément"
+
+#. sect1/sect2/para
+#: brin.sgml:1253
+msgid ""
+"Support procedure numbers 1-10 are reserved for the BRIN internal functions, "
+"so the SQL level functions start with number 11. Support function number 11 "
+"is the main function required to build the index. It should accept one "
+"argument with the same data type as the operator class, and return a hash of "
+"the value."
+msgstr ""
+"Les procédures support numéros 1-10 sont réservées pour les fonctions "
+"internes BRIN, ainsi les fonctions au niveau SQL débutent avec le numéro 11. "
+"La fonction support numéro 11 est la principale fonction requise pour "
+"construire un index. Elle doit accepter un argument avec le même type de "
+"données que la classe d'opérateurs et retourner un hachage de la valeur."
+
+#. sect1/sect2/para
+#: brin.sgml:1261
+msgid ""
+"The minmax-multi operator class is also intended for data types implementing "
+"a totally ordered set, and may be seen as a simple extension of the minmax "
+"operator class. While minmax operator class summarizes values from each block"
+" range into a single contiguous interval, minmax-multi allows summarization "
+"into multiple smaller intervals to improve handling of outlier values. It is "
+"possible to use the minmax-multi support procedures alongside the "
+"corresponding operators, as shown in <xref linkend=\"brin-extensibility-"
+"minmax-multi-table\"/>. All operator class members (procedures and operators)"
+" are mandatory."
+msgstr ""
+"La classe d'opérateurs minmax-multi est aussi prévue pour les types de "
+"données implémentant un ensemble totalement ordonné, et peut être vue comme "
+"une simple extension de la classe d'opérateurs minmax. Tandis que la classe "
+"d'opérateurs minmax résume les valeurs pour chaque intervalle de bloc dans un"
+" intervalle unique et contigu, minmax-multi permet de résumer dans de "
+"multiples intervalles plus petits pour améliorer la gestion des valeurs "
+"aberrantes. Il est possible d'utiliser les procédures support minmax-multi "
+"aux côtés des opérateurs correspondant, comme indiqué dans <xref "
+"linkend=\"brin-extensibility-minmax-multi-table\"/>. Tous les membres de "
+"classe d'opérateurs (procédures et opérateurs) sont obligatoires."
+
+#. sect1/sect2/table/title
+#: brin.sgml:1273
+msgid "Procedure and Support Numbers for minmax-multi Operator Classes"
+msgstr ""
+"Procédure et numéros de support pour les classes d'opérateurs minmax-multi"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1284
+msgid "internal function <function>brin_minmax_multi_opcinfo()</function>"
+msgstr "Fonction interne <function>brin_minmax_multi_opcinfo()</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1288
+msgid "internal function <function>brin_minmax_multi_add_value()</function>"
+msgstr "Fonction interne <function>brin_minmax_multi_add_value()</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1292
+msgid "internal function <function>brin_minmax_multi_consistent()</function>"
+msgstr "Fonction interne <function>brin_minmax_multi_consistent()</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1296
+msgid "internal function <function>brin_minmax_multi_union()</function>"
+msgstr "Fonction interne <function>brin_minmax_multi_union()</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1300
+msgid "internal function <function>brin_minmax_multi_options()</function>"
+msgstr "Fonction interne <function>brin_minmax_multi_options()</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: brin.sgml:1304
+msgid "function to compute distance between two values (length of a range)"
+msgstr ""
+"Fonction de calcul de distance entre deux valeurs (longueur d'un intervalle)"
+
+#. sect1/sect2/para
+#: brin.sgml:1331
+msgid ""
+"Both minmax and inclusion operator classes support cross-data-type operators,"
+" though with these the dependencies become more complicated. The minmax "
+"operator class requires a full set of operators to be defined with both "
+"arguments having the same data type. It allows additional data types to be "
+"supported by defining extra sets of operators. Inclusion operator class "
+"operator strategies are dependent on another operator strategy as shown in "
+"<xref linkend=\"brin-extensibility-inclusion-table\"/>, or the same operator "
+"strategy as themselves. They require the dependency operator to be defined "
+"with the <literal>STORAGE</literal> data type as the left-hand-side argument "
+"and the other supported data type to be the right-hand-side argument of the "
+"supported operator. See <literal>float4_minmax_ops</literal> as an example of"
+" minmax, and <literal>box_inclusion_ops</literal> as an example of inclusion."
+msgstr ""
+"Les classes d'opérateurs minmax et inclusion supportent les opérateurs "
+"utilisables sur des types de données croisés, même si cela complexifie la "
+"gestion des dépendances. La classe d'opérateurs minmax a besoin d'un ensemble"
+" complet d'opérateurs pour être définie avec deux arguments qui auraient le "
+"même type de données. Cela permet aux types de données additionnels d'être "
+"supportés en définissant un ensemble d'opérateurs supplémentaires. Les "
+"opérateurs de la classe d'opérateurs inclusion sont dépendants d'autres "
+"stratégies d'opérateur tel que décrit dans le <xref linkend=\" brin-"
+"extensibility-inclusion-table\"/>, ou des même stratégie d'opérateur qu'eux-"
+"mêmes. Cela nécessite que l'opérateur dépendant soit défini avec le type de "
+"données <literal>STORAGE</literal> pour l'argument du côté gauche, et que "
+"l'autre type de données supporté se trouve du côté droit de l'opérateur de "
+"support. Vous pouvez consulter <literal>float4_minmax_ops</literal> comme "
+"exemple pour minmax et <literal>box_inclusion_ops</literal> comme exemple "
+"pour inclusion."

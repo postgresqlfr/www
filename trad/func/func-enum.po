@@ -1,0 +1,196 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 23 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: func/func-enum.sgml:2 func/func-enum.sgml:18
+msgid "Enum Support Functions"
+msgstr "Fonctions de support d'enum"
+
+#. sect1/para
+#: func/func-enum.sgml:5
+msgid ""
+"For enum types (described in <xref linkend=\"datatype-enum\"/>), there are "
+"several functions that allow cleaner programming without hard-coding "
+"particular values of an enum type. These are listed in <xref "
+"linkend=\"functions-enum-table\"/>. The examples assume an enum type created "
+"as:"
+msgstr ""
+"Pour les types enum (décrites dans <xref linkend=\"datatype-enum\"/>), il "
+"existe différentes fonctions permettant une programmation propre sans codage "
+"en dur de valeurs particulières d'un type enum. Elles sont listées dans <xref"
+" linkend=\"functions-enum-table\"/>. Les exemples supposent un type enum créé"
+" ainsi&nbsp;:"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-enum.sgml:23
+msgid "Function"
+msgstr "Fonction"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-enum.sgml:26
+msgid "Description"
+msgstr "Description"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-enum.sgml:29
+msgid "Example(s)"
+msgstr "Exemple(s)"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-enum.sgml:38
+msgid "enum_first"
+msgstr "enum_first"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-enum.sgml:40
+msgid ""
+"<function>enum_first</function> ( <type>anyenum</type> ) "
+"<returnvalue>anyenum</returnvalue>"
+msgstr ""
+"<function>enum_first</function> ( <type>anyenum</type> ) "
+"<returnvalue>anyenum</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-enum.sgml:44
+msgid "Returns the first value of the input enum type."
+msgstr "Renvoie la première valeur d'un type enum en entrée."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-enum.sgml:47
+msgid ""
+"<literal>enum_first(null::rainbow)</literal> <returnvalue>red</returnvalue>"
+msgstr ""
+"<literal>enum_first(null::rainbow)</literal> <returnvalue>red</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-enum.sgml:54
+msgid "enum_last"
+msgstr "enum_last"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-enum.sgml:56
+msgid ""
+"<function>enum_last</function> ( <type>anyenum</type> ) "
+"<returnvalue>anyenum</returnvalue>"
+msgstr ""
+"<function>enum_last</function> ( <type>anyenum</type> ) "
+"<returnvalue>anyenum</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-enum.sgml:60
+msgid "Returns the last value of the input enum type."
+msgstr "Renvoie la dernière valeur d'un type enum en entrée."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-enum.sgml:63
+msgid ""
+"<literal>enum_last(null::rainbow)</literal> <returnvalue>purple</returnvalue>"
+msgstr ""
+"<literal>enum_last(null::rainbow)</literal> <returnvalue>purple</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-enum.sgml:70
+msgid "enum_range"
+msgstr "enum_range"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-enum.sgml:72
+msgid ""
+"<function>enum_range</function> ( <type>anyenum</type> ) "
+"<returnvalue>anyarray</returnvalue>"
+msgstr ""
+"<function>enum_range</function> ( <type>anyenum</type> ) "
+"<returnvalue>anyarray</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-enum.sgml:76
+msgid "Returns all values of the input enum type in an ordered array."
+msgstr ""
+"Renvoie toutes les valeurs du type enum en entrée dans un tableau trié."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-enum.sgml:79
+msgid ""
+"<literal>enum_range(null::rainbow)</literal> "
+"<returnvalue>{red,orange,yellow,&zwsp;green,blue,purple}</returnvalue>"
+msgstr ""
+"<literal>enum_range(null::rainbow)</literal> "
+"<returnvalue>{red,orange,yellow,&zwsp;green,blue,purple}</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-enum.sgml:85
+msgid ""
+"<function>enum_range</function> ( <type>anyenum</type>, <type>anyenum</type> "
+") <returnvalue>anyarray</returnvalue>"
+msgstr ""
+"<function>enum_range</function> ( <type>anyenum</type>, <type>anyenum</type> "
+") <returnvalue>anyarray</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-enum.sgml:89
+msgid ""
+"Returns the range between the two given enum values, as an ordered array. The"
+" values must be from the same enum type. If the first parameter is null, the "
+"result will start with the first value of the enum type. If the second "
+"parameter is null, the result will end with the last value of the enum type."
+msgstr ""
+"Renvoie l'intervalle entre deux valeurs enum données, comme un tableau trié. "
+"Les valeurs doivent être dans le même type enum. Si le premier paramètre est "
+"NULL, le résultat commencera avec la première valeur du type enum. Si le "
+"second paramètre est NULL, le résultat se terminera avec la dernière valeur "
+"du type enum."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-enum.sgml:97
+msgid ""
+"<literal>enum_range('orange'::rainbow, 'green'::rainbow)</literal> "
+"<returnvalue>{orange,yellow,green}</returnvalue>"
+msgstr ""
+"<literal>enum_range('orange'::rainbow, 'green'::rainbow)</literal> "
+"<returnvalue>{orange,yellow,green}</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-enum.sgml:101
+msgid ""
+"<literal>enum_range(NULL, 'green'::rainbow)</literal> "
+"<returnvalue>{red,orange,&zwsp;yellow,green}</returnvalue>"
+msgstr ""
+"<literal>enum_range(NULL, 'green'::rainbow)</literal> "
+"<returnvalue>{red,orange,&zwsp;yellow,green}</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-enum.sgml:105
+msgid ""
+"<literal>enum_range('orange'::rainbow, NULL)</literal> "
+"<returnvalue>{orange,yellow,green,&zwsp;blue,purple}</returnvalue>"
+msgstr ""
+"<literal>enum_range('orange'::rainbow, NULL)</literal> "
+"<returnvalue>{orange,yellow,green,&zwsp;blue,purple}</returnvalue>"
+
+#. sect1/para
+#: func/func-enum.sgml:114
+msgid ""
+"Notice that except for the two-argument form of "
+"<function>enum_range</function>, these functions disregard the specific value"
+" passed to them; they care only about its declared data type. Either null or "
+"a specific value of the type can be passed, with the same result. It is more "
+"common to apply these functions to a table column or function argument than "
+"to a hardwired type name as used in the examples."
+msgstr ""
+"Notez que, sauf pour la forme de <function>enum_range</function> à deux "
+"arguments, ces fonctions ignorent la valeur spécifique fournie. Seul importe "
+"le type de donnée déclaré. Peut être fourni soit NULL soit une valeur "
+"spécifique du type de données déclaré, avec le même résultat. Il est plus "
+"fréquent d'appliquer ces fonctions à une colonne d'une table ou à un argument"
+" d'une fonction qu'un nom de type codé en dur, comme utilisé dans les "
+"exemples."

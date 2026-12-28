@@ -1,0 +1,2044 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 3 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plperl.sgml:470
+msgid ""
+"This returns up to 5 rows from the table <structname>my_table</structname>. "
+"If <structname>my_table</structname> has a column "
+"<structfield>my_column</structfield>, you can get that value from row "
+"<literal>$i</literal> of the result like this:"
+msgstr ""
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: plperl.sgml:1202
+msgid "<literal>NEW</literal> value of column <structfield>foo</structfield>"
+msgstr ""
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: plperl.sgml:1211
+msgid "<literal>OLD</literal> value of column <structfield>foo</structfield>"
+msgstr ""
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 209 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. chapter/title
+#: plperl.sgml:4
+msgid "PL/Perl &mdash; Perl Procedural Language"
+msgstr "PL/Perl &mdash; Langage de procédures Perl"
+
+#. chapter/indexterm/primary
+#: plperl.sgml:7 plperl.sgml:1079
+msgid "PL/Perl"
+msgstr "PL/Perl"
+
+#. chapter/indexterm/primary
+#: plperl.sgml:11
+msgid "Perl"
+msgstr "Perl"
+
+#. chapter/para
+#: plperl.sgml:15
+msgid ""
+"PL/Perl is a loadable procedural language that enables you to write "
+"<productname>PostgreSQL</productname> functions and procedures in the <ulink "
+"url=\"https://www.perl.org\">Perl programming language</ulink>."
+msgstr ""
+"PL/Perl est un langage de procédures chargeable qui vous permet d'écrire des "
+"fonctions et procédures <productname>PostgreSQL</productname> dans le <ulink "
+"url=\"https://www.perl.org\">langage de programmation Perl</ulink>."
+
+#. chapter/para
+#: plperl.sgml:21
+msgid ""
+"The main advantage to using PL/Perl is that this allows use, within stored "
+"functions and procedures, of the manyfold <quote>string munging</quote> "
+"operators and functions available for Perl. Parsing complex strings might be "
+"easier using Perl than it is with the string functions and control structures"
+" provided in PL/pgSQL."
+msgstr ""
+"Le principal avantage habituellement cité quant à l'utilisation de Perl est "
+"que cela permet l'utilisation des nombreux opérateurs et fonctions de "
+"<quote>gestion de chaînes</quote> disponibles grâce à Perl dans des fonctions"
+" et procédures stockées. L'analyse de chaînes complexes se trouve facilitée "
+"par l'utilisation de Perl et des fonctions et structures de contrôle fournies"
+" dans PL/pgSQL."
+
+#. chapter/para
+#: plperl.sgml:29
+msgid ""
+"To install PL/Perl in a particular database, use <literal>CREATE EXTENSION "
+"plperl</literal>."
+msgstr ""
+"Pour installer PL/Perl dans une base de données spécifique, utilisez "
+"<literal>CREATE EXTENSION plperl</literal>."
+
+#. chapter/tip/para
+#: plperl.sgml:35
+msgid ""
+"If a language is installed into <literal>template1</literal>, all "
+"subsequently created databases will have the language installed "
+"automatically."
+msgstr ""
+"Si un langage est installé dans <literal>template1</literal>, toutes les "
+"bases de données créées ultérieurement disposeront automatiquement de ce "
+"langage."
+
+#. chapter/note/para
+#: plperl.sgml:42
+msgid ""
+"Users of source packages must specially enable the build of PL/Perl during "
+"the installation process. (Refer to <xref linkend=\"installation\"/> for more"
+" information.) Users of binary packages might find PL/Perl in a separate "
+"subpackage."
+msgstr ""
+"Les utilisateurs des paquetages sources doivent explicitement autoriser la "
+"construction de PL/Perl pendant le processus d'installation (se référer à la "
+"<xref linkend=\"installation\"/> pour plus d'informations). Les utilisateurs "
+"des paquetages binaires peuvent trouver PL/Perl dans un sous-paquetage "
+"séparé."
+
+#. chapter/sect1/title
+#: plperl.sgml:50
+msgid "PL/Perl Functions and Arguments"
+msgstr "Fonctions et arguments PL/Perl"
+
+#. chapter/sect1/para
+#: plperl.sgml:53
+msgid ""
+"To create a function in the PL/Perl language, use the standard <xref "
+"linkend=\"sql-createfunction\"/> syntax:"
+msgstr ""
+"Pour créer une fonction dans le langage PL/Perl, utilisez la syntaxe standard"
+" <xref linkend=\"sql-createfunction\"/>&nbsp;:"
+
+#. chapter/sect1/para
+#: plperl.sgml:66
+msgid ""
+"The body of the function is ordinary Perl code. In fact, the PL/Perl glue "
+"code wraps it inside a Perl subroutine. A PL/Perl function is called in a "
+"scalar context, so it can't return a list. You can return non-scalar values "
+"(arrays, records, and sets) by returning a reference, as discussed below."
+msgstr ""
+"Le corps de la fonction est du code Perl normal. En fait, le code "
+"supplémentaire PL/Perl l'emballe dans une sous-routine Perl. Une fonction "
+"PL/Perl est appelée dans un contexte scalaire, il ne peut donc pas retourner "
+"une liste. Vous pouvez retourner des valeurs non scalaire par référence comme"
+" indiqué ci-dessous."
+
+#. chapter/sect1/para
+#: plperl.sgml:74
+msgid "In a PL/Perl procedure, any return value from the Perl code is ignored."
+msgstr ""
+"Dans une procédure PL/Perl, toute valeur de retour du code Perl est ignorée."
+
+#. chapter/sect1/para
+#: plperl.sgml:78
+msgid ""
+"PL/Perl also supports anonymous code blocks called with the <xref "
+"linkend=\"sql-do\"/> statement:"
+msgstr ""
+"PL/Perl peut aussi être utilisé au sein de blocs de procédures anonymes avec "
+"l'ordre <xref linkend=\"sql-do\"/> :"
+
+#. chapter/sect1/para
+#: plperl.sgml:87
+msgid ""
+"An anonymous code block receives no arguments, and whatever value it might "
+"return is discarded. Otherwise it behaves just like a function."
+msgstr ""
+"Un bloc de procédure anonyme ne prend pas d'arguments et toute valeur "
+"retournée est ignorée. Ceci, mis à part, il se comporte comme une fonction "
+"classique."
+
+#. chapter/sect1/note/para
+#: plperl.sgml:93
+msgid ""
+"The use of named nested subroutines is dangerous in Perl, especially if they "
+"refer to lexical variables in the enclosing scope. Because a PL/Perl function"
+" is wrapped in a subroutine, any named subroutine you place inside one will "
+"be nested. In general, it is far safer to create anonymous subroutines which "
+"you call via a coderef. For more information, see the entries for "
+"<literal>Variable \"%s\" will not stay shared</literal> and <literal>Variable"
+" \"%s\" is not available</literal> in the <citerefentry>"
+msgstr ""
+"L'utilisation de sous-routines nommées est dangereux en Perl, spécialement si"
+" elles font références à des variables lexicales dans la partie englobante. "
+"Comme une fonction PL/Perl est englobée dans une sous-routine, toute sous-"
+"routine nommée que vous y créez sera englobée. En général, il est bien plus "
+"sûr de créer des sous-routines anonymes que vous appellerez via un coderef. "
+"Pour de plus amples détails, voir les entrées <literal>Variable \"%s\" will "
+"not stay shared</literal> et <literal>Variable \"%s\" is not "
+"available</literal> dans le manuel <citerefentry>"
+
+#. chapter/sect1/note/para/refentrytitle
+#: plperl.sgml:100
+msgid "perldiag"
+msgstr "perldiag"
+
+#. chapter/sect1/note/para
+#: plperl.sgml:100
+msgid ""
+"</citerefentry> man page, or search the Internet for <quote>perl nested named"
+" subroutine</quote>."
+msgstr ""
+"</citerefentry>, ou recherchez <quote>perl nested named subroutine</quote> "
+"sur internet."
+
+#. chapter/sect1/para
+#: plperl.sgml:106
+msgid ""
+"The syntax of the <command>CREATE FUNCTION</command> command requires the "
+"function body to be written as a string constant. It is usually most "
+"convenient to use dollar quoting (see <xref linkend=\"sql-syntax-dollar-"
+"quoting\"/>) for the string constant. If you choose to use escape string "
+"syntax <literal>E''</literal>, you must double any single quote marks "
+"(<literal>'</literal>) and backslashes (<literal>\\</literal>) used in the "
+"body of the function (see <xref linkend=\"sql-syntax-strings\"/>)."
+msgstr ""
+"La syntaxe de la commande <command>CREATE FUNCTION</command> requiert que le "
+"corps de la fonction soit écrit comme une constante de type chaîne. Il est "
+"habituellement plus agréable d'utiliser les guillemets dollar (voir la <xref "
+"linkend=\"sql-syntax-dollar-quoting\"/>) pour cette constante. Si vous "
+"choisissez d'utiliser la syntaxe d'échappement des chaînes "
+"<literal>E''</literal>, vous devez doubler les marques de guillemets simples "
+"(<literal>'</literal>) et les antislashs (<literal>\\</literal>) utilisés "
+"dans le corps de la fonction (voir la <xref linkend=\"sql-syntax-"
+"strings\"/>)."
+
+#. chapter/sect1/para
+#: plperl.sgml:117
+msgid ""
+"Arguments and results are handled as in any other Perl subroutine: arguments "
+"are passed in <varname>@_</varname>, and a result value is returned with "
+"<literal>return</literal> or as the last expression evaluated in the "
+"function."
+msgstr ""
+"Les arguments et les résultats sont manipulés comme dans n'importe quelle "
+"routine Perl&nbsp;: les arguments sont passés au tableau "
+"<varname>@_</varname> et une valeur de retour est indiquée par "
+"<literal>return</literal> ou par la dernière expression évaluée dans la "
+"fonction."
+
+#. chapter/sect1/para
+#: plperl.sgml:124
+msgid ""
+"For example, a function returning the greater of two integer values could be "
+"defined as:"
+msgstr ""
+"Par exemple, une fonction retournant le plus grand de deux entiers peut être "
+"définie comme suit&nbsp;:"
+
+#. chapter/sect1/note/para
+#: plperl.sgml:137
+msgid ""
+"Arguments will be converted from the database's encoding to UTF-8 for use "
+"inside PL/Perl, and then converted from UTF-8 back to the database encoding "
+"upon return."
+msgstr ""
+"Les arguments seront convertis de l'encodage de la base de données en UTF-8 "
+"pour être utilisé par PL/perl, puis converti de l'UTF-8 vers l'encodage de la"
+" base."
+
+#. chapter/sect1/para
+#: plperl.sgml:144
+msgid "If an SQL null value"
+msgstr "Si une valeur NULL en SQL"
+
+#. chapter/sect1/para/indexterm/primary
+#: plperl.sgml:144
+msgid "null value"
+msgstr "valeur NULL"
+
+#. chapter/sect1/para/indexterm/secondary
+#: plperl.sgml:145 plperl.sgml:447 plperl.sgml:538 plperl.sgml:545
+#: plperl.sgml:552 plperl.sgml:614 plperl.sgml:621 plperl.sgml:628
+#: plperl.sgml:635 plperl.sgml:738 plperl.sgml:745 plperl.sgml:793
+#: plperl.sgml:823 plperl.sgml:841 plperl.sgml:858 plperl.sgml:876
+#: plperl.sgml:892 plperl.sgml:907 plperl.sgml:929 plperl.sgml:946
+#: plperl.sgml:965 plperl.sgml:983
+msgid "in PL/Perl"
+msgstr "en PL/Perl"
+
+#. chapter/sect1/para
+#: plperl.sgml:145
+msgid ""
+"is passed to a function, the argument value will appear as "
+"<quote>undefined</quote> in Perl. The above function definition will not "
+"behave very nicely with null inputs (in fact, it will act as though they are "
+"zeroes). We could add <literal>STRICT</literal> to the function definition to"
+" make <productname>PostgreSQL</productname> do something more reasonable: if "
+"a null value is passed, the function will not be called at all, but will just"
+" return a null result automatically. Alternatively, we could check for "
+"undefined inputs in the function body. For example, suppose that we wanted "
+"<function>perl_max</function> with one null and one nonnull argument to "
+"return the nonnull argument, rather than a null value:"
+msgstr ""
+"est passée à une fonction, cet argument apparaîtra comme "
+"<quote>undefined</quote> en Perl. La fonction définie ci-dessus ne se "
+"comportera pas correctement avec des arguments NULL (en fait, tout se passera"
+" comme s'ils avaient été des zéros). Nous aurions pu ajouter "
+"<literal>STRICT</literal> à la définition de la fonction pour forcer "
+"<productname>PostgreSQL</productname> à faire quelque chose de plus "
+"raisonnable&nbsp;: si une valeur NULL est passée en argument, la fonction ne "
+"sera pas du tout appelée mais retournera automatiquement un résultat NULL. "
+"D'une autre façon, nous aurions pu vérifier dans le corps de la fonction la "
+"présence d'arguments NULL. Par exemple, supposons que nous voulions que "
+"<function>perl_max</function> avec un argument NULL et un autre non NULL "
+"retourne une valeur non NULL plutôt qu'une valeur NULL, on aurait "
+"écrit&nbsp;:"
+
+#. chapter/sect1/para
+#: plperl.sgml:170
+msgid ""
+"As shown above, to return an SQL null value from a PL/Perl function, return "
+"an undefined value. This can be done whether the function is strict or not."
+msgstr ""
+"Comme le montre l'exemple ci-dessus, passer une valeur NULL en SQL à une "
+"fonction en PL/Perl retourne une valeur non définie. Et ceci, que la fonction"
+" soit déclarée stricte ou non."
+
+#. chapter/sect1/para
+#: plperl.sgml:176
+msgid ""
+"Anything in a function argument that is not a reference is a string, which is"
+" in the standard <productname>PostgreSQL</productname> external text "
+"representation for the relevant data type. In the case of ordinary numeric or"
+" text types, Perl will just do the right thing and the programmer will "
+"normally not have to worry about it. However, in other cases the argument "
+"will need to be converted into a form that is more usable in Perl. For "
+"example, the <function>decode_bytea</function> function can be used to "
+"convert an argument of type <type>bytea</type> into unescaped binary."
+msgstr ""
+"Dans un argument de fonction, tout ce qui n'est pas une référence est une "
+"chaîne qui est dans la représentation texte externe standard de "
+"<productname>PostgreSQL</productname> pour ce type de données. Dans le cas de"
+" types numériques ou texte, Perl fera ce qu'il faut et le programmeur n'aura "
+"pas à s'en soucier. Néanmoins, dans d'autres cas, l'argument aura besoin "
+"d'être converti dans une forme qui est plus utilisable que Perl. Par exemple,"
+" la fonction <function>decode_bytea</function> peut-être utilisée pour "
+"convertir un argument de type <type>bytea</type> en données binaires non "
+"échappées."
+
+#. chapter/sect1/para
+#: plperl.sgml:188
+msgid ""
+"Similarly, values passed back to <productname>PostgreSQL</productname> must "
+"be in the external text representation format. For example, the "
+"<function>encode_bytea</function> function can be used to escape binary data "
+"for a return value of type <type>bytea</type>."
+msgstr ""
+"De façon similaire, les valeurs renvoyées à "
+"<productname>PostgreSQL</productname> doivent être dans le format textuel. "
+"Par exemple, la fonction <function>encode_bytea</function> peut être utilisée"
+" pour échapper des données binaires en retournant une valeur de type "
+"<type>bytea</type>."
+
+#. chapter/sect1/para
+#: plperl.sgml:195
+msgid ""
+"One case that is particularly important is boolean values. As just stated, "
+"the default behavior for <type>bool</type> values is that they are passed to "
+"Perl as text, thus either <literal>'t'</literal> or <literal>'f'</literal>. "
+"This is problematic, since Perl will not treat <literal>'f'</literal> as "
+"false! It is possible to improve matters by using a <quote>transform</quote> "
+"(see <xref linkend=\"sql-createtransform\"/>). Suitable transforms are "
+"provided by the <filename>bool_plperl</filename> extension. To use it, "
+"install the extension:"
+msgstr ""
+"Un cas particulièrement important concerne les valeurs booléennes. Comme "
+"indiqué à l'instant, le comportement par défaut des valeurs de type "
+"<type>bool</type> est qu'elles sont passées en tant que text à l'interpréteur"
+" Perl, donc soit <literal>'t'</literal> soit <literal>'f'</literal>. Ceci est"
+" problématique parce que Perl ne traite pas <literal>'f'</literal> comme un "
+"false&nbsp;! Il est possible d'améliorer les choses en utilisant une "
+"<quote>transformation</quote> (voir <xref linkend=\"sql-createtransform\"/>)."
+" Des transformations intéressantes sont fournies par l'extension "
+"<filename>bool_plperl</filename>. Pour l'utiliser, installez "
+"l'extension&nbsp;:"
+
+#. chapter/sect1/para
+#: plperl.sgml:207
+msgid ""
+"Then use the <literal>TRANSFORM</literal> function attribute for a PL/Perl "
+"function that takes or returns <type>bool</type>, for example:"
+msgstr ""
+"Puis utilisez l'attribut de fonction <literal>TRANSFORM</literal> pour une "
+"fonction PL/Perl qui prend ou renvoie une donnée de type <type>bool</type>, "
+"par exemple&nbsp;:"
+
+#. chapter/sect1/para
+#: plperl.sgml:217
+msgid ""
+"When this transform is applied, <type>bool</type> arguments will be seen by "
+"Perl as being <literal>1</literal> or empty, thus properly true or false. If "
+"the function result is type <type>bool</type>, it will be true or false "
+"according to whether Perl would evaluate the returned value as true. Similar "
+"transformations are also performed for boolean query arguments and results of"
+" SPI queries performed inside the function (<xref linkend=\"plperl-"
+"database\"/>)."
+msgstr ""
+"Quand cette transformation est appliquée, les arguments <type>bool</type> "
+"seront vues par Perl comme valant <literal>1</literal> ou vide, soit des "
+"valeurs true ou false propres. Si le résultat de la fonction renvoie le type "
+"<type>bool</type>, il sera true ou false suivant comment Perl évaluera la "
+"valeur retournée. Des transformations similaires sont aussi réalisées pour "
+"les arguments de requêtes de type booléen et les résultats des requêtes SPI "
+"réalisées à l'intérieur de la fonction (<xref linkend=\"plperl-database\"/>)."
+
+#. chapter/sect1/para
+#: plperl.sgml:228
+msgid ""
+"Perl can return <productname>PostgreSQL</productname> arrays as references to"
+" Perl arrays. Here is an example:"
+msgstr ""
+"Perl peut renvoyer des tableaux <productname>PostgreSQL</productname> comme "
+"référence à des tableaux Perl. Voici un exemple&nbsp;:"
+
+#. chapter/sect1/para
+#: plperl.sgml:242
+msgid ""
+"Perl passes <productname>PostgreSQL</productname> arrays as a blessed "
+"<type>PostgreSQL::InServer::ARRAY</type> object. This object may be treated "
+"as an array reference or a string, allowing for backward compatibility with "
+"Perl code written for <productname>PostgreSQL</productname> versions below "
+"9.1 to run. For example:"
+msgstr ""
+"Perl utilise les tableaux <productname>PostgreSQL</productname> comme des "
+"objets <type>PostgreSQL::InServer::ARRAY</type>. Cet objet sera traité comme "
+"une référence de tableau ou comme une chaîne, permettant une compatibilité "
+"ascendante avec le code Perl écrit pour les versions de "
+"<productname>PostgreSQL</productname> antérieures à la 9.1. Par "
+"exemple&nbsp;:"
+
+#. chapter/sect1/para/note/para
+#: plperl.sgml:270
+msgid ""
+"Multidimensional arrays are represented as references to lower-dimensional "
+"arrays of references in a way common to every Perl programmer."
+msgstr ""
+"Les tableaux multi-dimensionnels sont représentés comme des références à des "
+"tableaux de reférence et de moindre dimension, d'une façon connue de chaque "
+"développeur Perl."
+
+#. chapter/sect1/para
+#: plperl.sgml:278
+msgid ""
+"Composite-type arguments are passed to the function as references to hashes. "
+"The keys of the hash are the attribute names of the composite type. Here is "
+"an example:"
+msgstr ""
+"Les arguments de type composite sont passés à la fonction en tant que "
+"références d'un tableau de découpage, les clés du tableau de découpage étant "
+"les noms des attributs du type composé. Voici un exemple&nbsp;:"
+
+#. chapter/sect1/para
+#: plperl.sgml:299
+msgid ""
+"A PL/Perl function can return a composite-type result using the same "
+"approach: return a reference to a hash that has the required attributes. For "
+"example:"
+msgstr ""
+"Une fonction PL/Perl peut renvoyer un résultat de type composite en utilisant"
+" la même approche&nbsp;: renvoyer une référence à un hachage qui a les "
+"attributs requis. Par exemple&nbsp;"
+
+#. chapter/sect1/para
+#: plperl.sgml:313
+msgid ""
+"Any columns in the declared result data type that are not present in the hash"
+" will be returned as null values."
+msgstr ""
+"Toute colonne dans le type de données déclaré du résultat qui n'est pas "
+"présente dans le hachage sera renvoyée NULL."
+
+#. chapter/sect1/para
+#: plperl.sgml:318
+msgid ""
+"Similarly, output arguments of procedures can be returned as a hash "
+"reference:"
+msgstr ""
+"De façon similaire, les arguments en sortie des procédures peuvent être "
+"renvoyés sous la format d'une référence hash&nbsp;:"
+
+#. chapter/sect1/para
+#: plperl.sgml:332
+msgid ""
+"PL/Perl functions can also return sets of either scalar or composite types. "
+"Usually you'll want to return rows one at a time, both to speed up startup "
+"time and to keep from queuing up the entire result set in memory. You can do "
+"this with <function>return_next</function> as illustrated below. Note that "
+"after the last <function>return_next</function>, you must put either "
+"<literal>return</literal> or (better) <literal>return undef</literal>."
+msgstr ""
+"Les fonctions PL/Perl peuvent aussi renvoyer des ensembles de types scalaires"
+" ou composites. Habituellement, vous voulez renvoyer une ligne à la fois, à "
+"la fois pour améliorer le temps de démarrage et pour éviter d'allonger la "
+"queue de l'ensemble des résultats en mémoire. Vous pouvez faire ceci avec "
+"<function>return_next</function> comme indiqué ci-dessous. Notez qu'après le "
+"dernier <function>return_next</function>, vous devez placer soit "
+"<literal>return</literal> soit (encore mieux) <literal>return "
+"undef</literal>."
+
+#. chapter/sect1/para
+#: plperl.sgml:361
+msgid ""
+"For small result sets, you can return a reference to an array that contains "
+"either scalars, references to arrays, or references to hashes for simple "
+"types, array types, and composite types, respectively. Here are some simple "
+"examples of returning the entire result set as an array reference:"
+msgstr ""
+"Pour les petits ensembles de résultats, vous pouvez renvoyer une référence à "
+"un tableau contenant soit des scalaires, soit des références à des tableaux "
+"soit des références à des hachages de types simples, de types tableaux ou de "
+"types composites. Voici quelques exemples simples pour renvoyer l'ensemble "
+"complet du résultant en tant que référence de tableau&nbsp;:"
+
+#. chapter/sect1/para
+#: plperl.sgml:387
+msgid ""
+"If you wish to use the <literal>strict</literal> pragma with your code you "
+"have a few options. For temporary global use you can <command>SET</command> "
+"<literal>plperl.use_strict</literal> to true. This will affect subsequent "
+"compilations of <application>PL/Perl</application> functions, but not "
+"functions already compiled in the current session. For permanent global use "
+"you can set <literal>plperl.use_strict</literal> to true in the "
+"<filename>postgresql.conf</filename> file."
+msgstr ""
+"Si vous souhaitez utiliser le pragma <literal>strict</literal> dans votre "
+"code, vous avez plusieurs options. Pour une utilisation temporaire globale "
+"vous pouvez positionner (<command>SET</command>) "
+"<literal>plperl.use_strict</literal> à « true ». Ce paramètre affectera les "
+"compilations suivantes de fonctions <application>PL/Perl</application>, mais "
+"pas les fonctions déjà compilées dans la session en cours. Pour une "
+"utilisation globale permanente, vous pouvez positionner "
+"<literal>plperl.use_strict</literal> à « true » dans le fichier "
+"<filename>postgresql.conf</filename>."
+
+#. chapter/sect1/para
+#: plperl.sgml:397
+msgid "For permanent use in specific functions you can simply put:"
+msgstr ""
+"Pour une utilisation permanente dans des fonctions spécifiques, vous pouvez "
+"simplement placer:"
+
+#. chapter/sect1/para
+#: plperl.sgml:401
+msgid "at the top of the function body."
+msgstr "en haut du corps de la fonction."
+
+#. chapter/sect1/para
+#: plperl.sgml:405
+msgid ""
+"The <literal>feature</literal> pragma is also available to "
+"<function>use</function> if your Perl is version 5.10.0 or higher."
+msgstr ""
+"Le pragma <literal>feature</literal> est aussi disponible avec "
+"<function>use</function> si votre version de Perl est 5.10.0 ou supérieur."
+
+#. chapter/sect1/title
+#: plperl.sgml:411
+msgid "Data Values in PL/Perl"
+msgstr "Valeurs en PL/Perl"
+
+#. chapter/sect1/para
+#: plperl.sgml:414
+msgid ""
+"The argument values supplied to a PL/Perl function's code are simply the "
+"input arguments converted to text form (just as if they had been displayed by"
+" a <command>SELECT</command> statement). Conversely, the "
+"<function>return</function> and <function>return_next</function> commands "
+"will accept any string that is acceptable input format for the function's "
+"declared return type."
+msgstr ""
+"Les valeurs des arguments fournis au code d'une fonction PL/Perl sont "
+"simplement les arguments d'entrée convertis en tant que texte (comme s'ils "
+"avaient été affichés par une commande <command>SELECT</command>). "
+"Inversement, les commandes <function>return</function> et "
+"<function>return_next</function> accepteront toute chaîne qui a un format "
+"d'entrée acceptable pour le type de retour déclaré de la fonction."
+
+#. chapter/sect1/para
+#: plperl.sgml:423
+msgid ""
+"If this behavior is inconvenient for a particular case, it can be improved by"
+" using a transform, as already illustrated for <type>bool</type> values. "
+"Several examples of transform modules are included in the "
+"<productname>PostgreSQL</productname> distribution."
+msgstr ""
+"Si ce comportement n'est pas convenable pour une utilisation particulière, il"
+" peut être amélioré en ajoutant une transformation comme cela a déjà été "
+"illustré pour les valeurs de type <type>bool</type>. Plusieurs exemples de "
+"modules de transformation sont inclus dans la distribution "
+"<productname>PostgreSQL</productname>."
+
+#. chapter/sect1/title
+#: plperl.sgml:431
+msgid "Built-in Functions"
+msgstr "Fonctions incluses"
+
+#. chapter/sect1/sect2/title
+#: plperl.sgml:434
+msgid "Database Access from PL/Perl"
+msgstr "Accès à la base de données depuis PL/Perl"
+
+#. chapter/sect1/sect2/para
+#: plperl.sgml:437
+msgid ""
+"Access to the database itself from your Perl function can be done via the "
+"following functions:"
+msgstr ""
+"L'accès à la base de données à l'intérieur de vos fonctions écrites en Perl "
+"peut se faire à partir des fonctions suivantes&nbsp;:"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: plperl.sgml:444
+msgid ""
+"<literal><function>spi_exec_query</function>(<replaceable>query</replaceable>"
+" [, <replaceable>limit</replaceable>])</literal>"
+msgstr ""
+"<literal><function>spi_exec_query</function>(<replaceable>query</replaceable>"
+" [, <replaceable>limit</replaceable>])</literal>"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: plperl.sgml:446
+msgid "spi_exec_query"
+msgstr "spi_exec_query"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plperl.sgml:452
+msgid ""
+"<function>spi_exec_query</function> executes an SQL command and returns the "
+"entire row set as a reference to an array of hash references. If "
+"<replaceable>limit</replaceable> is specified and is greater than zero, then "
+"<function>spi_exec_query</function> retrieves at most "
+"<replaceable>limit</replaceable> rows, much as if the query included a "
+"<literal>LIMIT</literal> clause. Omitting <replaceable>limit</replaceable> or"
+" specifying it as zero results in no row limit."
+msgstr ""
+"<literal>spi_exec_query</literal> exécute une commande SQL et renvoie "
+"l'ensemble complet de la ligne comme une référence à un table de références "
+"hachées. Si <replaceable>limit</replaceable> est indiqué et est supérieur à "
+"zéro, alors <function>spi_exec_query</function> récupère au plus "
+"<replaceable>limit</replaceable> lignes, tout comme si la requête avait une "
+"clause <literal>LIMIT</literal>. Omettre <replaceable>limit</replaceable> ou "
+"indiquer 0 fait disparaître la limite de lignes."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plperl.sgml:462
+msgid ""
+"<emphasis>You should only use this command when you know that the result set "
+"will be relatively small.</emphasis> Here is an example of a query "
+"(<command>SELECT</command> command) with the optional maximum number of rows:"
+msgstr ""
+"<emphasis>Vous ne devez utiliser cette commande que lorsque vous savez que "
+"l'ensemble de résultat sera relativement petit.</emphasis> Voici un exemple "
+"d'une requête (commande <command>SELECT</command>) avec le nombre optionnel "
+"maximum de lignes&nbsp;:"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plperl.sgml:477
+msgid ""
+"The total number of rows returned from a <command>SELECT</command> query can "
+"be accessed like this:"
+msgstr ""
+"Le nombre total des lignes renvoyées d'une requête <command>SELECT</command> "
+"peut être accédé de cette façon&nbsp;:"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plperl.sgml:485
+msgid "Here is an example using a different command type:"
+msgstr "Voici un exemple en utilisant un type de commande différent&nbsp;:"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plperl.sgml:490
+msgid ""
+"You can then access the command status (e.g., "
+"<literal>SPI_OK_INSERT</literal>) like this:"
+msgstr ""
+"Ensuite, vous pouvez accéder au statut de la commande (c'est-à-dire, "
+"<literal>SPI_OK_INSERT</literal>) de cette façon&nbsp;:"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plperl.sgml:495
+msgid "To get the number of rows affected, do:"
+msgstr "Pour obtenir le nombre de lignes affectées, exécutez&nbsp;:"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plperl.sgml:502
+msgid "Here is a complete example:"
+msgstr "Voici un exemple complet&nbsp;:"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: plperl.sgml:535
+msgid ""
+"<literal><function>spi_query(<replaceable>command</replaceable>)</function></literal>"
+msgstr ""
+"<literal><function>spi_query(<replaceable>command</replaceable>)</function></literal>"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: plperl.sgml:537
+msgid "spi_query"
+msgstr "spi_query"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: plperl.sgml:542
+msgid ""
+"<literal><function>spi_fetchrow(<replaceable>cursor</replaceable>)</function></literal>"
+msgstr ""
+"<literal><function>spi_fetchrow(<replaceable>cursor</replaceable>)</function></literal>"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: plperl.sgml:544
+msgid "spi_fetchrow"
+msgstr "spi_fetchrow"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: plperl.sgml:549
+msgid ""
+"<literal><function>spi_cursor_close(<replaceable>cursor</replaceable>)</function></literal>"
+msgstr ""
+"<literal><function>spi_cursor_close(<replaceable>cursor</replaceable>)</function></literal>"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: plperl.sgml:551
+msgid "spi_cursor_close"
+msgstr "spi_cursor_close"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plperl.sgml:558
+msgid ""
+"<literal>spi_query</literal> and <literal>spi_fetchrow</literal> work "
+"together as a pair for row sets which might be large, or for cases where you "
+"wish to return rows as they arrive. <literal>spi_fetchrow</literal> works "
+"<emphasis>only</emphasis> with <literal>spi_query</literal>. The following "
+"example illustrates how you use them together:"
+msgstr ""
+"<literal>spi_query</literal> et <literal>spi_fetchrow</literal> fonctionnent "
+"ensemble comme une paire d'ensembles de lignes pouvant être assez importants "
+"ou pour les cas où vous souhaitez renvoyer les lignes dès qu'elles arrivent. "
+"<literal>spi_fetchrow</literal> fonctionne <emphasis>seulement</emphasis> "
+"avec <literal>spi_query</literal>. L'exemple suivant illustre comment vous "
+"les utilisez ensemble&nbsp;:"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plperl.sgml:596
+msgid ""
+"Normally, <function>spi_fetchrow</function> should be repeated until it "
+"returns <literal>undef</literal>, indicating that there are no more rows to "
+"read. The cursor returned by <literal>spi_query</literal> is automatically "
+"freed when <function>spi_fetchrow</function> returns "
+"<literal>undef</literal>. If you do not wish to read all the rows, instead "
+"call <function>spi_cursor_close</function> to free the cursor. Failure to do "
+"so will result in memory leaks."
+msgstr ""
+"Habituellement, <function>spi_fetchrow</function> devra être répété jusqu'à "
+"ce qu'il renvoie <literal>undef</literal>, indiquant qu'il n'y a plus de "
+"lignes à lire. Le curseur renvoyé par <literal>spi_query</literal> est "
+"automatiquement libéré quand <function>spi_fetchrow</function> renvoie "
+"<literal>undef</literal>. Si vous ne souhaitez pas lire toutes les lignes, "
+"appelez à la place <function>spi_cursor_close</function> pour libérer le "
+"curseur. Un échec ici résultera en des pertes mémoire."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: plperl.sgml:611
+msgid ""
+"<literal><function>spi_prepare(<replaceable>command</replaceable>, "
+"<replaceable>argument types</replaceable>)</function></literal>"
+msgstr ""
+"<literal><function>spi_prepare(<replaceable>command</replaceable>, "
+"<replaceable>argument types</replaceable>)</function></literal>"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: plperl.sgml:613
+msgid "spi_prepare"
+msgstr "spi_prepare"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: plperl.sgml:618
+msgid ""
+"<literal><function>spi_query_prepared(<replaceable>plan</replaceable>, "
+"<replaceable>arguments</replaceable>)</function></literal>"
+msgstr ""
+"<literal><function>spi_query_prepared(<replaceable>plan</replaceable>, "
+"<replaceable>arguments</replaceable>)</function></literal>"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: plperl.sgml:620
+msgid "spi_query_prepared"
+msgstr "spi_query_prepared"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: plperl.sgml:625
+msgid ""
+"<literal><function>spi_exec_prepared(<replaceable>plan</replaceable> [, "
+"<replaceable>attributes</replaceable>], "
+"<replaceable>arguments</replaceable>)</function></literal>"
+msgstr ""
+"<literal><function>spi_exec_prepared(<replaceable>plan</replaceable> [, "
+"<replaceable>attributes</replaceable>], "
+"<replaceable>arguments</replaceable>)</function></literal>"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: plperl.sgml:627
+msgid "spi_exec_prepared"
+msgstr "spi_exec_prepared"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: plperl.sgml:632
+msgid ""
+"<literal><function>spi_freeplan(<replaceable>plan</replaceable>)</function></literal>"
+msgstr ""
+"<literal><function>spi_freeplan(<replaceable>plan</replaceable>)</function></literal>"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: plperl.sgml:634
+msgid "spi_freeplan"
+msgstr "spi_freeplan"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plperl.sgml:641
+msgid ""
+"<literal>spi_prepare</literal>, <literal>spi_query_prepared</literal>, "
+"<literal>spi_exec_prepared</literal>, and <literal>spi_freeplan</literal> "
+"implement the same functionality but for prepared queries. "
+"<literal>spi_prepare</literal> accepts a query string with numbered argument "
+"placeholders ($1, $2, etc.) and a string list of argument types:"
+msgstr ""
+"<literal>spi_prepare</literal>, <literal>spi_query_prepared</literal>, "
+"<literal>spi_exec_prepared</literal> et <literal>spi_freeplan</literal> "
+"implémentent la même fonctionnalité, mais pour des requêtes préparées. "
+"<literal>spi_prepare</literal> accepte une chaîne pour la requête avec des "
+"arguments numérotés ($1, $2, etc) et une liste de chaînes indiquant le type "
+"des arguments&nbsp;:"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plperl.sgml:649
+msgid ""
+"Once a query plan is prepared by a call to <literal>spi_prepare</literal>, "
+"the plan can be used instead of the string query, either in "
+"<literal>spi_exec_prepared</literal>, where the result is the same as "
+"returned by <literal>spi_exec_query</literal>, or in "
+"<literal>spi_query_prepared</literal> which returns a cursor exactly as "
+"<literal>spi_query</literal> does, which can be later passed to "
+"<literal>spi_fetchrow</literal>. The optional second parameter to "
+"<literal>spi_exec_prepared</literal> is a hash reference of attributes; the "
+"only attribute currently supported is <literal>limit</literal>, which sets "
+"the maximum number of rows returned from the query. Omitting "
+"<literal>limit</literal> or specifying it as zero results in no row limit."
+msgstr ""
+"Une fois qu'un plan est préparé suite à un appel à "
+"<literal>spi_prepare</literal>, le plan peut être utilisé à la place de la "
+"requête, soit dans <literal>spi_exec_prepared</literal>, où le résultat est "
+"identique à celui renvoyé par <literal>spi_exec_query</literal>, soit dans "
+"<literal>spi_query_prepared</literal> qui renvoie un curseur exactement comme"
+" le fait <literal>spi_query</literal>, qui peut ensuite être passé à "
+"<literal>spi_fetchrow</literal>. Le deuxième paramètre, optionnel, de "
+"<literal>spi_exec_prepared</literal> est une référence hachée des "
+"attributs&nbsp;; le seul attribut actuellement supporté est "
+"<literal>limit</literal>, qui configure le nombre maximum de lignes renvoyées"
+" par une requête. Omettre <literal>limit</literal> ou le configurer à zéro "
+"fait qu'il n'y a pas de limite de lignes."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plperl.sgml:661
+msgid ""
+"The advantage of prepared queries is that is it possible to use one prepared "
+"plan for more than one query execution. After the plan is not needed anymore,"
+" it can be freed with <literal>spi_freeplan</literal>:"
+msgstr ""
+"L'avantage des requêtes préparées est que cela rend possible l'utilisation "
+"d'un plan préparé par plusieurs exécutions de la requête. Une fois que le "
+"plan n'est plus utile, il peut être libéré avec "
+"<literal>spi_freeplan</literal>&nbsp;:"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plperl.sgml:690
+msgid ""
+"Note that the parameter subscript in <literal>spi_prepare</literal> is "
+"defined via $1, $2, $3, etc., so avoid declaring query strings in double "
+"quotes that might easily lead to hard-to-catch bugs."
+msgstr ""
+"Notez que l'indice du paramètre dans <literal>spi_prepare</literal> est "
+"défini via $1, $2, $3, etc, donc évitez de déclarer des chaînes de requêtes "
+"qui pourraient aisément amener des bogues difficiles à trouver et corriger."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plperl.sgml:696
+msgid ""
+"Another example illustrates usage of an optional parameter in "
+"<literal>spi_exec_prepared</literal>:"
+msgstr ""
+"Cet autre exemple illustre l'utilisation d'un paramètre optionnel avec "
+"<literal>spi_exec_prepared</literal>&nbsp;:"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: plperl.sgml:735
+msgid "<literal><function>spi_commit()</function></literal>"
+msgstr "<literal><function>spi_commit()</function></literal>"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: plperl.sgml:737
+msgid "spi_commit"
+msgstr "spi_commit"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: plperl.sgml:742
+msgid "<literal><function>spi_rollback()</function></literal>"
+msgstr "<literal><function>spi_rollback()</function></literal>"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: plperl.sgml:744
+msgid "spi_rollback"
+msgstr "spi_rollback"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plperl.sgml:750
+msgid ""
+"Commit or roll back the current transaction. This can only be called in a "
+"procedure or anonymous code block (<command>DO</command> command) called from"
+" the top level. (Note that it is not possible to run the SQL commands "
+"<command>COMMIT</command> or <command>ROLLBACK</command> via "
+"<function>spi_exec_query</function> or similar. It has to be done using these"
+" functions.) After a transaction is ended, a new transaction is automatically"
+" started, so there is no separate function for that."
+msgstr ""
+"Valide ou annule la transaction en cours. Ceci peut seulement être appelé "
+"dans une procédure ou un code de bloc anonyme (commande "
+"<command>DO</command>) appelé au plus haut niveau. (Notez qu'il n'est pas "
+"possible d'exécuter les commandes SQL <command>COMMIT</command> ou "
+"<command>ROLLBACK</command> via <function>spi_exec_query</function> ou "
+"similaire. Cela doit se faire en utilisant ces fonctions.) À la fin d'une "
+"transaction, une nouvelle transaction est automatiquement démarrée, donc il "
+"n'y a pas de fonction séparée pour cela."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plperl.sgml:761
+msgid "Here is an example:"
+msgstr "Voici un exemple&nbsp;:"
+
+#. chapter/sect1/sect2/title
+#: plperl.sgml:785
+msgid "Utility Functions in PL/Perl"
+msgstr "Fonctions utiles en PL/Perl"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: plperl.sgml:790
+msgid ""
+"<literal><function>elog(<replaceable>level</replaceable>, "
+"<replaceable>msg</replaceable>)</function></literal>"
+msgstr ""
+"<literal><function>elog(<replaceable>level</replaceable>, "
+"<replaceable>msg</replaceable>)</function></literal>"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: plperl.sgml:792
+msgid "elog"
+msgstr "elog"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plperl.sgml:798
+msgid ""
+"Emit a log or error message. Possible levels are <literal>DEBUG</literal>, "
+"<literal>LOG</literal>, <literal>INFO</literal>, <literal>NOTICE</literal>, "
+"<literal>WARNING</literal>, and <literal>ERROR</literal>. "
+"<literal>ERROR</literal> raises an error condition; if this is not trapped by"
+" the surrounding Perl code, the error propagates out to the calling query, "
+"causing the current transaction or subtransaction to be aborted. This is "
+"effectively the same as the Perl <literal>die</literal> command. The other "
+"levels only generate messages of different priority levels. Whether messages "
+"of a particular priority are reported to the client, written to the server "
+"log, or both is controlled by the <xref linkend=\"guc-log-min-messages\"/> "
+"and <xref linkend=\"guc-client-min-messages\"/> configuration variables. See "
+"<xref linkend=\"runtime-config\"/> for more information."
+msgstr ""
+"Produit un message de trace ou d'erreur. Les niveaux possibles sont "
+"<literal>DEBUG</literal>, <literal>LOG</literal>, <literal>INFO</literal>, "
+"<literal>NOTICE</literal>, <literal>WARNING</literal> et "
+"<literal>ERROR</literal>. <literal>ERROR</literal> lève une condition "
+"d'erreur&nbsp;; si elle n'est pas récupérée par le code Perl l'entourant, "
+"l'erreur se propage à l'extérieur de la requête appelante, causant "
+"l'annulation de la transaction ou sous-transaction en cours. Ceci est en fait"
+" identique à la commande <literal>die</literal> de Perl. Les autres niveaux "
+"génèrent seulement des messages de niveaux de priorité différents. Le fait "
+"que les messages d'un niveau de priorité particulier soient rapportés au "
+"client, écrit dans les journaux du serveur, voire les deux, est contrôlé par "
+"les variables de configuration <xref linkend=\"guc-log-min-messages\"/> et "
+"<xref linkend=\"guc-client-min-messages\"/>. Voir le <xref linkend=\"runtime-"
+"config\"/> pour plus d'informations."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: plperl.sgml:820
+msgid ""
+"<literal><function>quote_literal(<replaceable>string</replaceable>)</function></literal>"
+msgstr ""
+"<literal><function>quote_literal(<replaceable>string</replaceable>)</function></literal>"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: plperl.sgml:822
+msgid "quote_literal"
+msgstr "quote_literal"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plperl.sgml:828
+msgid ""
+"Return the given string suitably quoted to be used as a string literal in an "
+"SQL statement string. Embedded single-quotes and backslashes are properly "
+"doubled. Note that <function>quote_literal</function> returns undef on undef "
+"input; if the argument might be undef, <function>quote_nullable</function> is"
+" often more suitable."
+msgstr ""
+"Retourne la chaîne donnée convenablement placé entre simple guillemets pour "
+"être utilisée comme une chaîne littérale au sein d'une chaîne représentant un"
+" ordre SQL. Les simples guillemets et antislashs de la chaîne sont "
+"correctement doublés Notez que <function>quote_literal</function> retourne "
+"undef avec une entrée undef ; si l'argument peut être undef, "
+"<function>quote_nullable</function> est souvent plus approprié."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: plperl.sgml:838
+msgid ""
+"<literal><function>quote_nullable(<replaceable>string</replaceable>)</function></literal>"
+msgstr ""
+"<literal><function>quote_nullable(<replaceable>string</replaceable>)</function></literal>"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: plperl.sgml:840
+msgid "quote_nullable"
+msgstr "quote_nullable"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plperl.sgml:846
+msgid ""
+"Return the given string suitably quoted to be used as a string literal in an "
+"SQL statement string; or, if the argument is undef, return the unquoted "
+"string \"NULL\". Embedded single-quotes and backslashes are properly doubled."
+msgstr ""
+"Retourne la chaîne donnée convenablement placé entre simple guillemets pour "
+"être utilisée comme une chaîne littérale au sein d'une chaîne représentant un"
+" ordre SQL. Si l'argument d'entrée est undef, retourne la chaîne \"NULL\" "
+"sans simple guillemet. Les simples guillemets et antislashs de la chaîne sont"
+" correctement doublés"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: plperl.sgml:855
+msgid ""
+"<literal><function>quote_ident(<replaceable>string</replaceable>)</function></literal>"
+msgstr ""
+"<literal><function>quote_ident(<replaceable>string</replaceable>)</function></literal>"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: plperl.sgml:857
+msgid "quote_ident"
+msgstr "quote_ident"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plperl.sgml:863
+msgid ""
+"Return the given string suitably quoted to be used as an identifier in an SQL"
+" statement string. Quotes are added only if necessary (i.e., if the string "
+"contains non-identifier characters or would be case-folded). Embedded quotes "
+"are properly doubled."
+msgstr ""
+"Retourne la chaîne donnée convenablement placé entre guillemets pour être "
+"utilisée comme un identifiant au sein d'une chaîne représentant un ordre SQL."
+" Les guillemets sont ajoutées seulement si cela est nécessaire (i.e. si la "
+"chaîne contient des caractères non-identifiant ou est en majuscule). Les "
+"guillemets de la chaîne seront convenablement doublés."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: plperl.sgml:873
+msgid ""
+"<literal><function>decode_bytea(<replaceable>string</replaceable>)</function></literal>"
+msgstr ""
+"<literal><function>decode_bytea(<replaceable>string</replaceable>)</function></literal>"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: plperl.sgml:875
+msgid "decode_bytea"
+msgstr "decode_bytea"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plperl.sgml:881
+msgid ""
+"Return the unescaped binary data represented by the contents of the given "
+"string, which should be <type>bytea</type> encoded."
+msgstr ""
+"Retourne les données binaires non échappées représentées par le contenu de la"
+" chaîne donnée, qui doit être encodé au format <type>bytea</type>."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: plperl.sgml:889
+msgid ""
+"<literal><function>encode_bytea(<replaceable>string</replaceable>)</function></literal>"
+msgstr ""
+"<literal><function>encode_bytea(<replaceable>string</replaceable>)</function></literal>"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: plperl.sgml:891
+msgid "encode_bytea"
+msgstr "encode_bytea"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plperl.sgml:897
+msgid ""
+"Return the <type>bytea</type> encoded form of the binary data contents of the"
+" given string."
+msgstr ""
+"Retourne sous la forme d'un <type>bytea</type> le contenu binaire dans la "
+"chaîne passé en argument."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: plperl.sgml:904
+msgid ""
+"<literal><function>encode_array_literal(<replaceable>array</replaceable>)</function></literal>"
+msgstr ""
+"<literal><function>encode_array_literal(<replaceable>array</replaceable>)</function></literal>"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: plperl.sgml:906
+msgid "encode_array_literal"
+msgstr "encode_array_literal"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: plperl.sgml:911
+msgid ""
+"<literal><function>encode_array_literal(<replaceable>array</replaceable>, "
+"<replaceable>delimiter</replaceable>)</function></literal>"
+msgstr ""
+"<literal><function>encode_array_literal(<replaceable>array</replaceable>, "
+"<replaceable>delimiter</replaceable>)</function></literal>"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plperl.sgml:915
+msgid ""
+"Returns the contents of the referenced array as a string in array literal "
+"format (see <xref linkend=\"arrays-input\"/>). Returns the argument value "
+"unaltered if it's not a reference to an array. The delimiter used between "
+"elements of the array literal defaults to \"<literal>, </literal>\" if a "
+"delimiter is not specified or is undef."
+msgstr ""
+"Retourne le contenu de tableau passé par référence sous forme d'une chaîne "
+"littérale. (voir <xref linkend=\"arrays-input\"/>). Retourne la valeur de "
+"l'argument non altérée si ce n'est pas une référence à un tableau. Le "
+"délimiteur utilisé entre les éléments du tableau sous forme littérale sera "
+"par défaut \"<literal>, </literal>\" si aucun délimiteur n'est spécifié ou "
+"s'il est undef."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: plperl.sgml:926
+msgid ""
+"<literal><function>encode_typed_literal(<replaceable>value</replaceable>, "
+"<replaceable>typename</replaceable>)</function></literal>"
+msgstr ""
+"<literal><function>encode_typed_literal(<replaceable>value</replaceable>, "
+"<replaceable>typename</replaceable>)</function></literal>"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: plperl.sgml:928
+msgid "encode_typed_literal"
+msgstr "encode_typed_literal"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plperl.sgml:934
+msgid ""
+"Converts a Perl variable to the value of the data type passed as a second "
+"argument and returns a string representation of this value. Correctly handles"
+" nested arrays and values of composite types."
+msgstr ""
+"Convertit une variable Perl en une valeur du type de données passé en second "
+"argument et renvoie une représentation de type chaîne pour cette valeur. Gère"
+" correctement les tableaux imbriqués et les valeurs de types composites."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: plperl.sgml:943
+msgid ""
+"<literal><function>encode_array_constructor(<replaceable>array</replaceable>)</function></literal>"
+msgstr ""
+"<literal><function>encode_array_constructor(<replaceable>array</replaceable>)</function></literal>"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: plperl.sgml:945
+msgid "encode_array_constructor"
+msgstr "encode_array_constructor"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plperl.sgml:951
+msgid ""
+"Returns the contents of the referenced array as a string in array constructor"
+" format (see <xref linkend=\"sql-syntax-array-constructors\"/>). Individual "
+"values are quoted using <function>quote_nullable</function>. Returns the "
+"argument value, quoted using <function>quote_nullable</function>, if it's not"
+" a reference to an array."
+msgstr ""
+"Retourne le contenu de tableau passé par référence sous forme d'une chaîne "
+"permettant de construire un tableau en SQL. (voir <xref linkend=\"sql-syntax-"
+"array-constructors\"/>). Chaque élément est entouré de simple guillemets par "
+"<function>quote_nullable</function>. Retourne la valeur de l'argument, "
+"entouré de simple guillemets par <function>quote_nullable</function>, si ce "
+"n'est pas une référence à un tableau."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: plperl.sgml:962
+msgid ""
+"<literal><function>looks_like_number(<replaceable>string</replaceable>)</function></literal>"
+msgstr ""
+"<literal><function>looks_like_number(<replaceable>string</replaceable>)</function></literal>"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: plperl.sgml:964
+msgid "looks_like_number"
+msgstr "looks_like_number"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plperl.sgml:970
+msgid ""
+"Returns a true value if the content of the given string looks like a number, "
+"according to Perl, returns false otherwise. Returns undef if the argument is "
+"undef. Leading and trailing space is ignored. <literal>Inf</literal> and "
+"<literal>Infinity</literal> are regarded as numbers."
+msgstr ""
+"Retourne une valeur vraie si le contenu de la chaîne passée ressemble à un "
+"nombre, selon l'interprétation de Perl, et faux dans le cas contraire. "
+"Retourne undef si undef est passé en argument. Tout espace en début et fin de"
+" chaîne sont ignorés. <literal>Inf</literal> et <literal>Infinity</literal> "
+"sont vu comme des nombres."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: plperl.sgml:980
+msgid ""
+"<literal><function>is_array_ref(<replaceable>argument</replaceable>)</function></literal>"
+msgstr ""
+"<literal><function>is_array_ref(<replaceable>argument</replaceable>)</function></literal>"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: plperl.sgml:982
+msgid "is_array_ref"
+msgstr "is_array_ref"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plperl.sgml:988
+msgid ""
+"Returns a true value if the given argument may be treated as an array "
+"reference, that is, if ref of the argument is <literal>ARRAY</literal> or "
+"<literal>PostgreSQL::InServer::ARRAY</literal>. Returns false otherwise."
+msgstr ""
+"Renvoie une valeur true si l'argument donné peut être traité comme une "
+"référence de tableau, c'est-à-dire si la référence de l'argument est "
+"<literal>ARRAY</literal> ou <literal>PostgreSQL::InServer::ARRAY</literal>. "
+"Renvoie false sinon."
+
+#. chapter/sect1/title
+#: plperl.sgml:1000
+msgid "Global Values in PL/Perl"
+msgstr "Valeurs globales dans PL/Perl"
+
+#. chapter/sect1/para
+#: plperl.sgml:1003
+msgid ""
+"You can use the global hash <varname>%_SHARED</varname> to store data, "
+"including code references, between function calls for the lifetime of the "
+"current session."
+msgstr ""
+"Vous pouvez utiliser le hachage global <varname>%_SHARED</varname> pour "
+"stocker les données, incluant les références de code, entre les appels de "
+"fonction pour la durée de vie de la session en cours."
+
+#. chapter/sect1/para
+#: plperl.sgml:1009
+msgid "Here is a simple example for shared data:"
+msgstr "Voici un exemple simple pour des données partagées&nbsp;:"
+
+#. chapter/sect1/para
+#: plperl.sgml:1029
+msgid "Here is a slightly more complicated example using a code reference:"
+msgstr ""
+"Voici un exemple légèrement plus compliqué utilisant une référence de "
+"code&nbsp;:"
+
+#. chapter/sect1/para
+#: plperl.sgml:1051
+msgid ""
+"(You could have replaced the above with the one-liner <literal>return "
+"$_SHARED{myquote}-&gt;($_[0]);</literal> at the expense of readability.)"
+msgstr ""
+"(Vous pouviez avoir remplacé le code ci-dessus avec la seule ligne "
+"<literal>return $_SHARED{myquote}-&gt;($_[0]);</literal> au prix d'une "
+"mauvaise lisibilité.)"
+
+#. chapter/sect1/para
+#: plperl.sgml:1057
+msgid ""
+"For security reasons, PL/Perl executes functions called by any one SQL role "
+"in a separate Perl interpreter for that role. This prevents accidental or "
+"malicious interference by one user with the behavior of another user's "
+"PL/Perl functions. Each such interpreter has its own value of the "
+"<varname>%_SHARED</varname> variable and other global state. Thus, two "
+"PL/Perl functions will share the same value of <varname>%_SHARED</varname> if"
+" and only if they are executed by the same SQL role. In an application "
+"wherein a single session executes code under multiple SQL roles (via "
+"<literal>SECURITY DEFINER</literal> functions, use of <command>SET "
+"ROLE</command>, etc.) you may need to take explicit steps to ensure that "
+"PL/Perl functions can share data via <varname>%_SHARED</varname>. To do that,"
+" make sure that functions that should communicate are owned by the same user,"
+" and mark them <literal>SECURITY DEFINER</literal>. You must of course take "
+"care that such functions can't be used to do anything unintended."
+msgstr ""
+"Pour des raisons de sécurité, PL/Perl exécute des fonctions appelées par un "
+"rôle SQL dans un interpréteur Perl séparé pour ce rôle. Ceci empêche "
+"l'interférence accidentelle ou malicieuse d'un utilisateur avec le "
+"comportement des fonctions PL/Perl d'un autre utilisateur. Chaque "
+"interpréteur a sa propre valeur de la variable <varname>%_SHARED</varname> et"
+" des autres états globaux. Du coup, deux fonctions PL/Perl partageront la "
+"même valeur de <varname>%_SHARED</varname> si et seulement si elles sont "
+"exécutées par le même rôle SQL. Dans une application où une session seule "
+"exécute du code sous plusieurs rôles SQL (via des fonctions <literal>SECURITY"
+" DEFINER</literal>, l'utilisation de <command>SET ROLE</command>, etc), vous "
+"pouvez avoir besoin de mettre en place des étapes explicites pour vous "
+"assurer que les fonctions PL/Perl peuvent partager des données "
+"<varname>%_SHARED</varname>. Pour cela, assurez-vous que les fonctions qui "
+"doivent communiquer ont pour propriétaire le même utilisateur et marquez les "
+"comme <literal>SECURITY DEFINER</literal>. Bien sûr, vous devez faire "
+"attention à ce que ces fonctions ne puissent pas être utilisées pour faire "
+"des choses qu'elles ne sont pas sensées faire."
+
+#. chapter/sect1/title
+#: plperl.sgml:1075
+msgid "Trusted and Untrusted PL/Perl"
+msgstr "Niveaux de confiance de PL/Perl"
+
+#. chapter/sect1/indexterm/primary
+#: plperl.sgml:1078
+msgid "trusted"
+msgstr "trusted"
+
+#. chapter/sect1/para
+#: plperl.sgml:1083
+msgid ""
+"Normally, PL/Perl is installed as a <quote>trusted</quote> programming "
+"language named <literal>plperl</literal>. In this setup, certain Perl "
+"operations are disabled to preserve security. In general, the operations that"
+" are restricted are those that interact with the environment. This includes "
+"file handle operations, <literal>require</literal>, and "
+"<literal>use</literal> (for external modules). There is no way to access "
+"internals of the database server process or to gain OS-level access with the "
+"permissions of the server process, as a C function can do. Thus, any "
+"unprivileged database user can be permitted to use this language."
+msgstr ""
+"Normalement, PL/Perl est installé en tant que langage de programmation de "
+"<quote>confiance</quote>, de nom <literal>plperl</literal>. Durant cette "
+"installation, certaines commandes Perl sont désactivées pour préserver la "
+"sécurité. En général, les commandes qui interagissent avec l'environnement "
+"sont restreintes. Cela inclut les commandes sur les descripteurs de fichiers,"
+" <literal>require</literal> et <literal>use</literal> (pour les modules "
+"externes). Il n'est pas possible d'accéder aux fonctions et variables "
+"internes du processus du serveur de base de données ou d'obtenir un accès au "
+"niveau du système d'exploitation avec les droits du processus serveur, tel "
+"qu'une fonction C peut le faire. Ainsi, n'importe quel utilisateur sans "
+"droits sur la base de données est autorisé à utiliser ce langage."
+
+#. chapter/sect1/warning/para
+#: plperl.sgml:1098
+msgid ""
+"Trusted PL/Perl relies on the Perl <literal>Opcode</literal> module to "
+"preserve security. Perl <ulink "
+"url=\"https://perldoc.perl.org/Opcode#WARNING\">documents</ulink> that the "
+"module is not effective for the trusted PL/Perl use case. If your security "
+"needs are incompatible with the uncertainty in that warning, consider "
+"executing <literal>REVOKE USAGE ON LANGUAGE plperl FROM PUBLIC</literal>."
+msgstr ""
+"Le langage PL/Perl de confiance se base sur le module "
+"<literal>Opcode</literal> de Perl pour préserver la sécurité. Perl <ulink "
+"url=\"https://perldoc.perl.org/Opcode#WARNING\">documente</ulink> que ce "
+"module n'est pas efficace pour le cas d'utilisation d'un PL/Perl de "
+"confiance. Si vos besoins en sécurité sont incompatibles avec l'incertitude "
+"de cet avertissement, considérez d'exécuter <literal>REVOKE USAGE ON LANGUAGE"
+" plperl FROM PUBLIC</literal>."
+
+#. chapter/sect1/para
+#: plperl.sgml:1110
+msgid ""
+"Here is an example of a function that will not work because file system "
+"operations are not allowed for security reasons:"
+msgstr ""
+"Voici l'exemple d'une fonction qui ne fonctionnera pas car les commandes "
+"système ne sont pas autorisées pour des raisons de sécurité&nbsp;:"
+
+#. chapter/sect1/para
+#: plperl.sgml:1122
+msgid ""
+"The creation of this function will fail as its use of a forbidden operation "
+"will be caught by the validator."
+msgstr ""
+"La création de cette fonction échouera car le validateur détectera "
+"l'utilisation par cette fonction d'une opération interdite."
+
+#. chapter/sect1/para
+#: plperl.sgml:1127
+msgid ""
+"Sometimes it is desirable to write Perl functions that are not restricted. "
+"For example, one might want a Perl function that sends mail. To handle these "
+"cases, PL/Perl can also be installed as an <quote>untrusted</quote> language "
+"(usually called <application>PL/PerlU</application>"
+msgstr ""
+"Il est parfois souhaitable d'écrire des fonctions Perl qui ne sont pas "
+"restreintes. Par exemple, on peut souhaiter vouloir envoyer des courriers "
+"électroniques. Pour supporter ce cas de figure, PL/Perl peut aussi être "
+"installé comme un langage <quote>douteux</quote> (habituellement nommé "
+"<application>PL/PerlU</application>"
+
+#. chapter/sect1/para/indexterm/primary
+#: plperl.sgml:1131
+msgid "PL/PerlU"
+msgstr "PL/PerlU"
+
+#. chapter/sect1/para
+#: plperl.sgml:1131
+msgid ""
+"). In this case the full Perl language is available. When installing the "
+"language, the language name <literal>plperlu</literal> will select the "
+"untrusted PL/Perl variant."
+msgstr ""
+"). Dans ce cas, la totalité du langage Perl est accessible. Lors de "
+"l'installation du langage, le nom du langage <literal>plperlu</literal> "
+"sélectionnera la version douteuse de PL/Perl."
+
+#. chapter/sect1/para
+#: plperl.sgml:1138
+msgid ""
+"The writer of a <application>PL/PerlU</application> function must take care "
+"that the function cannot be used to do anything unwanted, since it will be "
+"able to do anything that could be done by a user logged in as the database "
+"administrator. Note that the database system allows only database superusers "
+"to create functions in untrusted languages."
+msgstr ""
+"Les auteurs des fonctions <application>PL/PerlU</application> doivent faire "
+"attention au fait que celles-ci ne puissent être utilisées pour faire quelque"
+" chose de non désiré car cela donnera la possibilité d'agir comme si l'on "
+"possédait les privilèges d'administrateur de la base de données. Il est à "
+"noter que le système de base de données ne permet qu'aux superutilisateurs de"
+" créer des fonctions dans un langage douteux."
+
+#. chapter/sect1/para
+#: plperl.sgml:1146
+msgid ""
+"If the above function was created by a superuser using the language "
+"<literal>plperlu</literal>, execution would succeed."
+msgstr ""
+"Si la fonction ci-dessus a été créée par un superutilisateur en utilisant le "
+"langage <literal>plperlu</literal>, l'exécution de celle-ci réussira."
+
+#. chapter/sect1/para
+#: plperl.sgml:1151
+msgid ""
+"In the same way, anonymous code blocks written in Perl can use restricted "
+"operations if the language is specified as <literal>plperlu</literal> rather "
+"than <literal>plperl</literal>, but the caller must be a superuser."
+msgstr ""
+"De la même façon, les blocs de procédure anonymes écris en perl peuvent "
+"utiliser les opérations restreintes si le langage est spécifié comme "
+"<literal>plperlu</literal> plutôt que <literal>plperl</literal>, mais "
+"l'appelant doit être un superutilisateur."
+
+#. chapter/sect1/note/para
+#: plperl.sgml:1159
+msgid ""
+"While <application>PL/Perl</application> functions run in a separate Perl "
+"interpreter for each SQL role, all <application>PL/PerlU</application> "
+"functions executed in a given session run in a single Perl interpreter (which"
+" is not any of the ones used for <application>PL/Perl</application> "
+"functions). This allows <application>PL/PerlU</application> functions to "
+"share data freely, but no communication can occur between "
+"<application>PL/Perl</application> and <application>PL/PerlU</application> "
+"functions."
+msgstr ""
+"Bien que les fonctions <application>PL/Perl</application> s'exécutent dans un"
+" interpréteur Perl séparé pour chaque rôle SQL, toutes les fonctions "
+"<application>PL/PerlU</application> exécutées dans la même session utilisent "
+"un seul interpréteur Perl (qui n'est pas un de ceux utilisés par les "
+"fonctions <application>PL/Perl</application>). Ceci permet aux fonctions "
+"<application>PL/PerlU</application> de partager librement des données, mais "
+"aucune communication ne peut survenir entre des fonctions "
+"<application>PL/Perl</application> et <application>PL/PerlU</application>."
+
+#. chapter/sect1/note/para
+#: plperl.sgml:1171
+msgid ""
+"Perl cannot support multiple interpreters within one process unless it was "
+"built with the appropriate flags, namely either "
+"<literal>usemultiplicity</literal> or <literal>useithreads</literal>. "
+"(<literal>usemultiplicity</literal> is preferred unless you actually need to "
+"use threads. For more details, see the <citerefentry>"
+msgstr ""
+"Perl ne peut pas supporter plusieurs interpréteurs à l'intérieur d'un seul "
+"processus sauf s'il a été construit avec les bonnes options, soit "
+"<literal>usemultiplicity</literal> soit <literal>useithreads</literal>. "
+"(<literal>usemultiplicity</literal> est préféré sauf si vous avez besoin "
+"d'utiliser des threads. Pour plus de détails, voir la page de manuel de "
+"<citerefentry>"
+
+#. chapter/sect1/note/para/refentrytitle
+#: plperl.sgml:1176
+msgid "perlembed"
+msgstr "perlembed"
+
+#. chapter/sect1/note/para
+#: plperl.sgml:1176
+msgid ""
+"</citerefentry> man page.) If <application>PL/Perl</application> is used with"
+" a copy of Perl that was not built this way, then it is only possible to have"
+" one Perl interpreter per session, and so any one session can only execute "
+"either <application>PL/PerlU</application> functions, or "
+"<application>PL/Perl</application> functions that are all called by the same "
+"SQL role."
+msgstr ""
+"</citerefentry>.) Si <application>PL/Perl</application> est utilisé avec une "
+"copie de Perl qui n'a pas été construite de cette façon, alors seul un "
+"interpréteur Perl par session sera disponible, et donc une session ne pourra "
+"exécuter soit que des fonctions <application>PL/PerlU</application>, soit que"
+" des fonctions <application>PL/Perl</application> qui sont appelées par le "
+"même rôle SQL."
+
+#. chapter/sect1/title
+#: plperl.sgml:1188
+msgid "PL/Perl Triggers"
+msgstr "Triggers PL/Perl"
+
+#. chapter/sect1/para
+#: plperl.sgml:1191
+msgid ""
+"PL/Perl can be used to write trigger functions. In a trigger function, the "
+"hash reference <varname>$_TD</varname> contains information about the current"
+" trigger event. <varname>$_TD</varname> is a global variable, which gets a "
+"separate local value for each invocation of the trigger. The fields of the "
+"<varname>$_TD</varname> hash reference are:"
+msgstr ""
+"PL/Perl peut être utilisé pour écrire des fonctions pour triggers. Dans une "
+"fonction trigger, la référence hachée <varname>$_TD</varname> contient des "
+"informations sur l'événement du trigger en cours. <varname>$_TD</varname> est"
+" une variable globale qui obtient une valeur locale séparée à chaque appel du"
+" trigger. Les champs de la référence de hachage <varname>$_TD</varname> "
+"sont&nbsp;:"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: plperl.sgml:1199
+msgid "<literal>$_TD-&gt;{new}{foo}</literal>"
+msgstr "<literal>$_TD-&gt;{new}{foo}</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: plperl.sgml:1208
+msgid "<literal>$_TD-&gt;{old}{foo}</literal>"
+msgstr "<literal>$_TD-&gt;{old}{foo}</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: plperl.sgml:1217
+msgid "<literal>$_TD-&gt;{name}</literal>"
+msgstr "<literal>$_TD-&gt;{name}</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: plperl.sgml:1220
+msgid "Name of the trigger being called"
+msgstr "Nom du trigger appelé"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: plperl.sgml:1226 plperl.sgml:1387
+msgid "<literal>$_TD-&gt;{event}</literal>"
+msgstr "<literal>$_TD-&gt;{event}</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: plperl.sgml:1229
+msgid ""
+"Trigger event: <literal>INSERT</literal>, <literal>UPDATE</literal>, "
+"<literal>DELETE</literal>, <literal>TRUNCATE</literal>, or "
+"<literal>UNKNOWN</literal>"
+msgstr ""
+"Événement du trigger&nbsp;: <literal>INSERT</literal>, "
+"<literal>UPDATE</literal>, <literal>DELETE</literal>, "
+"<literal>TRUNCATE</literal>, <literal>INSTEAD OF</literal> ou "
+"<literal>UNKNOWN</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: plperl.sgml:1236
+msgid "<literal>$_TD-&gt;{when}</literal>"
+msgstr "<literal>$_TD-&gt;{when}</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: plperl.sgml:1239
+msgid ""
+"When the trigger was called: <literal>BEFORE</literal>, "
+"<literal>AFTER</literal>, <literal>INSTEAD OF</literal>, or "
+"<literal>UNKNOWN</literal>"
+msgstr ""
+"Quand le trigger a été appelé&nbsp;: <literal>BEFORE</literal> (avant), "
+"<literal>AFTER</literal> (après) ou <literal>UNKNOWN</literal> (inconnu)"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: plperl.sgml:1247
+msgid "<literal>$_TD-&gt;{level}</literal>"
+msgstr "<literal>$_TD-&gt;{level}</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: plperl.sgml:1250
+msgid ""
+"The trigger level: <literal>ROW</literal>, <literal>STATEMENT</literal>, or "
+"<literal>UNKNOWN</literal>"
+msgstr ""
+"Le niveau du trigger&nbsp;: <literal>ROW</literal> (ligne), "
+"<literal>STATEMENT</literal> (instruction) ou <literal>UNKNOWN</literal> "
+"(inconnu)"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: plperl.sgml:1256
+msgid "<literal>$_TD-&gt;{relid}</literal>"
+msgstr "<literal>$_TD-&gt;{relid}</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: plperl.sgml:1259
+msgid "OID of the table on which the trigger fired"
+msgstr "L'OID de la table sur lequel le trigger a été exécuté"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: plperl.sgml:1265
+msgid "<literal>$_TD-&gt;{table_name}</literal>"
+msgstr "<literal>$_TD-&gt;{table_name}</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: plperl.sgml:1268
+msgid "Name of the table on which the trigger fired"
+msgstr "Nom de la table sur lequel le trigger a été exécuté"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: plperl.sgml:1274
+msgid "<literal>$_TD-&gt;{relname}</literal>"
+msgstr "<literal>$_TD-&gt;{relname}</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: plperl.sgml:1277
+msgid ""
+"Name of the table on which the trigger fired. This has been deprecated, and "
+"could be removed in a future release. Please use $_TD-&gt;{table_name} "
+"instead."
+msgstr ""
+"Nom de la table sur lequel le trigger a été exécuté. Elle est obsolète et "
+"pourrait être supprimée dans une prochaine version. Utilisez "
+"$_TD-&gt;{table_name} à la place."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: plperl.sgml:1285
+msgid "<literal>$_TD-&gt;{table_schema}</literal>"
+msgstr "<literal>$_TD-&gt;{table_schema}</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: plperl.sgml:1288
+msgid "Name of the schema in which the table on which the trigger fired, is"
+msgstr "Nom du schéma sur lequel le trigger a été exécuté."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: plperl.sgml:1294
+msgid "<literal>$_TD-&gt;{argc}</literal>"
+msgstr "<literal>$_TD-&gt;{argc}</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: plperl.sgml:1297
+msgid "Number of arguments of the trigger function"
+msgstr "Nombre d'arguments de la fonction trigger"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: plperl.sgml:1303
+msgid "<literal>@{$_TD-&gt;{args}}</literal>"
+msgstr "<literal>@{$_TD-&gt;{args}}</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: plperl.sgml:1306
+msgid ""
+"Arguments of the trigger function. Does not exist if "
+"<literal>$_TD-&gt;{argc}</literal> is 0."
+msgstr ""
+"Arguments de la fonction trigger. N'existe pas si "
+"<literal>$_TD-&gt;{argc}</literal> vaut 0."
+
+#. chapter/sect1/para
+#: plperl.sgml:1315
+msgid "Row-level triggers can return one of the following:"
+msgstr ""
+"Les triggers niveau ligne peuvent renvoyer un des éléments suivants&nbsp;:"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: plperl.sgml:1319
+msgid "<literal>return;</literal>"
+msgstr "<literal>return;</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: plperl.sgml:1322
+msgid "Execute the operation"
+msgstr "Exécute l'opération"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: plperl.sgml:1328
+msgid "<literal>\"SKIP\"</literal>"
+msgstr "<literal>\"SKIP\"</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: plperl.sgml:1331
+msgid "Don't execute the operation"
+msgstr "N'exécute pas l'opération"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: plperl.sgml:1337
+msgid "<literal>\"MODIFY\"</literal>"
+msgstr "<literal>\"MODIFY\"</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: plperl.sgml:1340
+msgid ""
+"Indicates that the <literal>NEW</literal> row was modified by the trigger "
+"function"
+msgstr ""
+"Indique que la ligne <literal>NEW</literal> a été modifiée par la fonction "
+"trigger"
+
+#. chapter/sect1/para
+#: plperl.sgml:1349
+msgid ""
+"Here is an example of a trigger function, illustrating some of the above:"
+msgstr ""
+"Voici un exemple d'une fonction trigger illustrant certains points ci-"
+"dessus&nbsp;:"
+
+#. chapter/sect1/title
+#: plperl.sgml:1376
+msgid "PL/Perl Event Triggers"
+msgstr "Triggers sur événements avec PL/Perl"
+
+#. chapter/sect1/para
+#: plperl.sgml:1379
+msgid ""
+"PL/Perl can be used to write event trigger functions. In an event trigger "
+"function, the hash reference <varname>$_TD</varname> contains information "
+"about the current trigger event. <varname>$_TD</varname> is a global "
+"variable, which gets a separate local value for each invocation of the "
+"trigger. The fields of the <varname>$_TD</varname> hash reference are:"
+msgstr ""
+"PL/Perl peut être utilisé pour écrire des fonctions trigger sur événement. "
+"Dans ce type de fonctions, la référence hachée <varname>$_TD</varname> "
+"contient des informations sur l'événement du trigger. <varname>$_TD</varname>"
+" est une variable globale, qui obtient une valeur locale séparée à chaque "
+"invocation du trigger. Les champs disponibles via <varname>$_TD</varname> "
+"sont&nbsp;:"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: plperl.sgml:1390
+msgid "The name of the event the trigger is fired for."
+msgstr "Le nom de l'événement pour lequel le trigger a été déclenché."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: plperl.sgml:1396
+msgid "<literal>$_TD-&gt;{tag}</literal>"
+msgstr "<literal>$_TD-&gt;{tag}</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: plperl.sgml:1399
+msgid "The command tag for which the trigger is fired."
+msgstr "La balise de la commande pour laquelle le trigger a été déclenché."
+
+#. chapter/sect1/para
+#: plperl.sgml:1407
+msgid "The return value of the trigger function is ignored."
+msgstr "Le code de retour de la fonction trigger est ignoré."
+
+#. chapter/sect1/para
+#: plperl.sgml:1411
+msgid ""
+"Here is an example of an event trigger function, illustrating some of the "
+"above:"
+msgstr ""
+"Voici un exemple de fonction trigger sur événement, illustrant certaines des "
+"informations ci-dessus&nbsp;:"
+
+#. chapter/sect1/title
+#: plperl.sgml:1426
+msgid "PL/Perl Under the Hood"
+msgstr "PL/Perl sous le capot"
+
+#. chapter/sect1/sect2/title
+#: plperl.sgml:1429
+msgid "Configuration"
+msgstr "Configuration"
+
+#. chapter/sect1/sect2/para
+#: plperl.sgml:1432
+msgid ""
+"This section lists configuration parameters that affect "
+"<application>PL/Perl</application>."
+msgstr ""
+"Cette section liste les paramètres de configuration de "
+"<application>PL/Perl</application>."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: plperl.sgml:1439
+msgid "<varname>plperl.on_init</varname> (<type>string</type>)"
+msgstr "<varname>plperl.on_init</varname> (<type>string</type>)"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: plperl.sgml:1441
+msgid "<varname>plperl.on_init</varname> configuration parameter"
+msgstr "paramètre de configuration <varname>plperl.on_init</varname>"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plperl.sgml:1446
+msgid ""
+"Specifies Perl code to be executed when a Perl interpreter is first "
+"initialized, before it is specialized for use by <literal>plperl</literal> or"
+" <literal>plperlu</literal>. The SPI functions are not available when this "
+"code is executed. If the code fails with an error it will abort the "
+"initialization of the interpreter and propagate out to the calling query, "
+"causing the current transaction or subtransaction to be aborted."
+msgstr ""
+"Spécifie un code perl à exécuter lorsque l'interpréteur Perl est initialisé "
+"pour la première fois et avant qu'il soit spécialisé pour être utilisé par "
+"<literal>plperl</literal> ou <literal>plperlu</literal>. Les fonction SPI ne "
+"sont pas disponible lorsque ce code est exécuté. Si le code lève une erreur, "
+"il interrompra l'initialisation de l'interpréteur et la propagera à la "
+"requête originale, provoquant ainsi l'annulation de la transaction ou sous-"
+"transaction courante."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plperl.sgml:1455
+msgid ""
+"The Perl code is limited to a single string. Longer code can be placed into a"
+" module and loaded by the <literal>on_init</literal> string. Examples:"
+msgstr ""
+"Le code Perl est limité à une seule ligne. Un code plus long peut être placé "
+"dans un module et chargé par <literal>on_init</literal>. Exemples:"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plperl.sgml:1464
+msgid ""
+"Any modules loaded by <literal>plperl.on_init</literal>, either directly or "
+"indirectly, will be available for use by <literal>plperl</literal>. This may "
+"create a security risk. To see what modules have been loaded you can use:"
+msgstr ""
+"Tous les modules chargés par <literal>plperl.on_init</literal>, directement "
+"ou indirectement, seront disponibles depuis <literal>plperl</literal>. Cela "
+"entraîne un problème de sécurité potentiel. Pour consulter la liste des "
+"modules chargés, vous pouvez utiliser :"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plperl.sgml:1472
+msgid ""
+"Initialization will happen in the postmaster if the <literal>plperl</literal>"
+" library is included in <xref linkend=\"guc-shared-preload-libraries\"/>, in "
+"which case extra consideration should be given to the risk of destabilizing "
+"the postmaster. The principal reason for making use of this feature is that "
+"Perl modules loaded by <literal>plperl.on_init</literal> need be loaded only "
+"at postmaster start, and will be instantly available without loading overhead"
+" in individual database sessions. However, keep in mind that the overhead is "
+"avoided only for the first Perl interpreter used by a database session "
+"&mdash; either PL/PerlU, or PL/Perl for the first SQL role that calls a "
+"PL/Perl function. Any additional Perl interpreters created in a database "
+"session will have to execute <literal>plperl.on_init</literal> afresh. Also, "
+"on Windows there will be no savings whatsoever from preloading, since the "
+"Perl interpreter created in the postmaster process does not propagate to "
+"child processes."
+msgstr ""
+"L'initialisation aura lieu au sein du postmaster si la librairie "
+"<literal>plperl</literal> est incluse dans le paramètre <xref linkend=\"guc-"
+"shared-preload-libraries\"/>), auquel cas une plus grande attention doit être"
+" portée au risque de déstabiliser ce dernier. La raison principale "
+"d'utilisation de cette fonctionnalité est que les modules Perl chargés par "
+"<literal>plperl.on_init</literal> doivent être chargés seulement au démarrage"
+" de postmaster, et seront instantanément disponible sans surcoût dans chaque "
+"session individuelle. Néanmoins, gardez en tête que la surcharge est "
+"seulement évitée pour le premier interpréteur Perl utilisé par une session de"
+" base de données &mdash; soit PL/PerlU, soit PL/Perl pour le premier rôle SQL"
+" qui appelle une fonction PL/Perl. Tout interpréteur Perl supplémentaire créé"
+" dans une session de base aura à exécuter <literal>plperl.on_init</literal>. "
+"De plus, sur Windows, il n'y aura aucun gain avec le préchargement car "
+"l'interpréteur Perl créé par le processus postmaster ne se propage pas aux "
+"processus fils."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plperl.sgml:1489
+msgid ""
+"This parameter can only be set in the <filename>postgresql.conf</filename> "
+"file or on the server command line."
+msgstr ""
+"Ce paramètre peut seulement être configuré dans le fichier "
+"<filename>postgresql.conf</filename> ou sur la ligne de commande du serveur."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: plperl.sgml:1496
+msgid "<varname>plperl.on_plperl_init</varname> (<type>string</type>)"
+msgstr "<varname>plperl.on_plperl_init</varname> (<type>string</type>)"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: plperl.sgml:1498
+msgid "<varname>plperl.on_plperl_init</varname> configuration parameter"
+msgstr "paramètre de configuration <varname>plperl.on_plperl_init</varname>"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: plperl.sgml:1502
+msgid "<varname>plperl.on_plperlu_init</varname> (<type>string</type>)"
+msgstr "<varname>plperl.on_plperlu_init</varname> (<type>string</type>)"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: plperl.sgml:1504
+msgid "<varname>plperl.on_plperlu_init</varname> configuration parameter"
+msgstr "paramètre de configuration <varname>plperl.on_plperlu_init</varname>"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plperl.sgml:1509
+msgid ""
+"These parameters specify Perl code to be executed when a Perl interpreter is "
+"specialized for <literal>plperl</literal> or <literal>plperlu</literal> "
+"respectively. This will happen when a PL/Perl or PL/PerlU function is first "
+"executed in a database session, or when an additional interpreter has to be "
+"created because the other language is called or a PL/Perl function is called "
+"by a new SQL role. This follows any initialization done by "
+"<literal>plperl.on_init</literal>. The SPI functions are not available when "
+"this code is executed. The Perl code in "
+"<literal>plperl.on_plperl_init</literal> is executed after <quote>locking "
+"down</quote> the interpreter, and thus it can only perform trusted "
+"operations."
+msgstr ""
+"Ces paramètres spécifient le code Perl à exécuter quand un interpréteur Perl "
+"est spécialisé respectivement pour <literal>plperl</literal> ou "
+"<literal>plperlu</literal>. Ceci n'arrivera que quand une fonction PL/Perl ou"
+" PL/PerlU est exécutée la première fois dans une session de base de données, "
+"ou quand un interpréteur supplémentaire doit être créé parce que l'autre "
+"langage a été appelé ou parce qu'une fonction PL/Perl a été appelée par un "
+"nouveau rôle SQL. Ceci suit toute initialisation réalisée par "
+"<literal>plperl.on_init</literal>. Les fonctions SPI ne sont pas disponibles "
+"quand ce code est exécuté. Le code Perl dans "
+"<literal>plperl.on_plperl_init</literal> est exécuté après le "
+"<quote>verrouillage</quote> de l'interpréteur, et donc il peut seulement "
+"réaliser des opérations de confiance."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plperl.sgml:1522
+msgid ""
+"If the code fails with an error it will abort the initialization and "
+"propagate out to the calling query, causing the current transaction or "
+"subtransaction to be aborted. Any actions already done within Perl won't be "
+"undone; however, that interpreter won't be used again. If the language is "
+"used again the initialization will be attempted again within a fresh Perl "
+"interpreter."
+msgstr ""
+"Si le code lève une erreur, il interrompra l'initialisation et la propagera à"
+" la requête originale, provoquant ainsi l'annulation de la transaction ou "
+"sous-transaction courante. Toute action déjà réalisée dans Perl ne sera pas "
+"défaite&nbsp;; néanmoins, cet interpréteur ne sera plus utilisé de nouveau. "
+"Si le langage est utilisé de nouveau, l'initialisation sera tentée de nouveau"
+" avec un nouvel interpréteur Perl."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plperl.sgml:1530
+msgid ""
+"Only superusers can change these settings. Although these settings can be "
+"changed within a session, such changes will not affect Perl interpreters that"
+" have already been used to execute functions."
+msgstr ""
+"Seuls les superutilisateurs peuvent modifier ces paramètres. Bien que ces "
+"paramètres peuvent être modifiés dans une session, de tels changements "
+"n'affecteront pas les interpréteurs Perl qui ont déjà été utilisés pour "
+"exécuter des fonctions."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: plperl.sgml:1539
+msgid "<varname>plperl.use_strict</varname> (<type>boolean</type>)"
+msgstr "<varname>plperl.use_strict</varname> (<type>boolean</type>)"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: plperl.sgml:1541
+msgid "<varname>plperl.use_strict</varname> configuration parameter"
+msgstr "paramètre de configuration <varname>plperl.use_strict</varname>"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: plperl.sgml:1546
+msgid ""
+"When set true subsequent compilations of PL/Perl functions will have the "
+"<literal>strict</literal> pragma enabled. This parameter does not affect "
+"functions already compiled in the current session."
+msgstr ""
+"Lorsqu'il est positionné à « true », les compilations des fonction PL/Perl "
+"suivantes auront le pragma <literal>strict</literal> activé. Ce paramètre "
+"n'affecte pas les fonctions déjà compilées au sein de la session courante."
+
+#. chapter/sect1/sect2/title
+#: plperl.sgml:1557
+msgid "Limitations and Missing Features"
+msgstr "Limitations et fonctionnalités absentes"
+
+#. chapter/sect1/sect2/para
+#: plperl.sgml:1560
+msgid ""
+"The following features are currently missing from PL/Perl, but they would "
+"make welcome contributions."
+msgstr ""
+"Les fonctionnalités suivantes ne sont actuellement pas implémentées dans "
+"PL/Perl, mais peuvent faire l'objet de contributions généreuses de votre "
+"part."
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: plperl.sgml:1566
+msgid "PL/Perl functions cannot call each other directly."
+msgstr "Les fonctions PL/Perl ne peuvent pas s'appeler entre elles."
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: plperl.sgml:1572
+msgid "SPI is not yet fully implemented."
+msgstr "SPI n'est pas complètement implémenté."
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: plperl.sgml:1578
+msgid ""
+"If you are fetching very large data sets using "
+"<literal>spi_exec_query</literal>, you should be aware that these will all go"
+" into memory. You can avoid this by using "
+"<literal>spi_query</literal>/<literal>spi_fetchrow</literal> as illustrated "
+"earlier."
+msgstr ""
+"Si vous récupérez des ensembles de données très importants en utilisant "
+"<literal>spi_exec_query</literal>, vous devez être conscient qu'ils iront "
+"tous en mémoire. Vous pouvez l'éviter en utilisant "
+"<literal>spi_query</literal>/<literal>spi_fetchrow</literal> comme montré "
+"précédemment."
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: plperl.sgml:1585
+msgid ""
+"A similar problem occurs if a set-returning function passes a large set of "
+"rows back to PostgreSQL via <literal>return</literal>. You can avoid this "
+"problem too by instead using <literal>return_next</literal> for each row "
+"returned, as shown previously."
+msgstr ""
+"Un problème similaire survient si une fonction renvoyant un ensemble passe un"
+" gros ensemble de lignes à PostgreSQL via <literal>return</literal>. Vous "
+"pouvez l'éviter aussi en utilisant à la place <literal>return_next</literal> "
+"pour chaque ligne renvoyée, comme indiqué précédemment."
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: plperl.sgml:1595
+msgid ""
+"When a session ends normally, not due to a fatal error, any "
+"<literal>END</literal> blocks that have been defined are executed. Currently "
+"no other actions are performed. Specifically, file handles are not "
+"automatically flushed and objects are not automatically destroyed."
+msgstr ""
+"Lorsqu'une session se termine normalement, et pas à cause d'une erreur "
+"fatale, tous les blocs <literal>END</literal> qui ont été définis sont "
+"exécutés. Actuellement, aucune autre action n'est réalisée. Spécifiquement, "
+"les descripteurs de fichiers ne sont pas vidés automatiquement et les objets "
+"ne sont pas détruits automatiquement."

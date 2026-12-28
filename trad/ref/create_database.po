@@ -1,0 +1,818 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 77 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/create_database.sgml:8 ref/create_database.sgml:12
+msgid "CREATE DATABASE"
+msgstr "CREATE DATABASE"
+
+#. refentry/refmeta
+#: ref/create_database.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/create_database.sgml:18
+msgid "<refname>CREATE DATABASE</refname>"
+msgstr "<refname>CREATE DATABASE</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/create_database.sgml:19
+msgid "create a new database"
+msgstr "Créer une nouvelle base de données"
+
+#. refentry/refsect1/title
+#: ref/create_database.sgml:46
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/create_database.sgml:49
+msgid ""
+"<command>CREATE DATABASE</command> creates a new "
+"<productname>PostgreSQL</productname> database."
+msgstr "<command>CREATE DATABASE</command> crée une nouvelle base de données."
+
+#. refentry/refsect1/para
+#: ref/create_database.sgml:54
+msgid ""
+"To create a database, you must be a superuser or have the special "
+"<literal>CREATEDB</literal> privilege. See <xref linkend=\"sql-"
+"createrole\"/>."
+msgstr ""
+"Pour créer une base de données, il faut être superutilisateur ou avoir le "
+"droit spécial <literal>CREATEDB</literal>. Voir à ce sujet <xref "
+"linkend=\"sql-createuser\"/>."
+
+#. refentry/refsect1/para
+#: ref/create_database.sgml:60
+msgid ""
+"By default, the new database will be created by cloning the standard system "
+"database <literal>template1</literal>. A different template can be specified "
+"by writing <literal>TEMPLATE <replaceable "
+"class=\"parameter\">name</replaceable></literal>. In particular, by writing "
+"<literal>TEMPLATE template0</literal>, you can create a pristine database "
+"(one where no user-defined objects exist and where the system objects have "
+"not been altered) containing only the standard objects predefined by your "
+"version of <productname>PostgreSQL</productname>. This is useful if you wish "
+"to avoid copying any installation-local objects that might have been added to"
+" <literal>template1</literal>."
+msgstr ""
+"Par défaut, la nouvelle base de données est créée en clonant la base système "
+"standard <literal>template1</literal>. Un modèle différent peut être utilisé "
+"en écrivant <literal>TEMPLATE <replaceable "
+"class=\"parameter\">nom</replaceable></literal>. En particulier, la clause "
+"<literal>TEMPLATE template0</literal> permet de créer une base de données "
+"vierge (une base où aucun objet défini par un utilisateur n'existe et où les "
+"objets système n'ont pas été modifiés) qui ne contient que les objets "
+"standards pré-définis dans la version de "
+"<productname>PostgreSQL</productname> utilisée. C'est utile pour ne pas "
+"copier les objets locaux ajoutés à <literal>template1</literal>."
+
+#. refentry/refsect1/title
+#: ref/create_database.sgml:76
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_database.sgml:80
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_database.sgml:83
+msgid "The name of a database to create."
+msgstr "Le nom de la base de données à créer."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_database.sgml:88
+msgid "<replaceable class=\"parameter\">user_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_utilisateur</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_database.sgml:91
+msgid ""
+"The role name of the user who will own the new database, or "
+"<literal>DEFAULT</literal> to use the default (namely, the user executing the"
+" command). To create a database owned by another role, you must be able to "
+"<literal>SET ROLE</literal> to that role."
+msgstr ""
+"Le nom de l'utilisateur propriétaire de la nouvelle base de données ou "
+"<literal>DEFAULT</literal> pour l'option par défaut (c'est-à-dire le nom de "
+"l'utilisateur qui exécute la commande). Pour créer une base de données dont "
+"le propriétaire est un autre rôle, vous devez être capable d'exécuter "
+"<literal>SET ROLE</literal> vers ce rôle."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_database.sgml:100
+msgid "<replaceable class=\"parameter\">template</replaceable>"
+msgstr "<replaceable class=\"parameter\">modèle</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_database.sgml:103
+msgid ""
+"The name of the template from which to create the new database, or "
+"<literal>DEFAULT</literal> to use the default template "
+"(<literal>template1</literal>)."
+msgstr ""
+"Le nom du modèle squelette de la nouvelle base de données ou "
+"<literal>DEFAULT</literal> pour le modèle par défaut "
+"(<literal>template1</literal>)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_database.sgml:110
+msgid "<replaceable class=\"parameter\">encoding</replaceable>"
+msgstr "<replaceable class=\"parameter\">encodage</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_database.sgml:113
+msgid ""
+"Character set encoding to use in the new database. Specify a string constant "
+"(e.g., <literal>'SQL_ASCII'</literal>), or an integer encoding number, or "
+"<literal>DEFAULT</literal> to use the default encoding (namely, the encoding "
+"of the template database). The character sets supported by the "
+"<productname>PostgreSQL</productname> server are described in <xref "
+"linkend=\"multibyte-charset-supported\"/>. See below for additional "
+"restrictions."
+msgstr ""
+"Le jeu de caractères de la nouvelle base de données. Peut-être une chaîne "
+"(par exemple <literal>'SQL_ASCII'</literal>), un nombre de jeu de caractères "
+"de type entier ou <literal>DEFAULT</literal> pour le jeu de caractères par "
+"défaut (en fait, celui de la base modèle). Les jeux de caractères supportés "
+"par le serveur <productname>PostgreSQL</productname> sont décrits dans <xref "
+"linkend=\"multibyte-charset-supported\"/>. Voir ci-dessous pour des "
+"restrictions supplémentaires."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_database.sgml:125
+msgid "<replaceable class=\"parameter\">strategy</replaceable>"
+msgstr "<replaceable class=\"parameter\">stratégie</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_database.sgml:128
+msgid ""
+"Strategy to be used in creating the new database. If the "
+"<literal>WAL_LOG</literal> strategy is used, the database will be copied "
+"block by block and each block will be separately written to the write-ahead "
+"log. This is the most efficient strategy in cases where the template database"
+" is small, and therefore it is the default. The older "
+"<literal>FILE_COPY</literal> strategy is also available. This strategy writes"
+" a small record to the write-ahead log for each tablespace used by the target"
+" database. Each such record represents copying an entire directory to a new "
+"location at the filesystem level. While this does reduce the write-ahead log "
+"volume substantially, especially if the template database is large, it also "
+"forces the system to perform a checkpoint both before and after the creation "
+"of the new database. In some situations, this may have a noticeable negative "
+"impact on overall system performance. The <literal>FILE_COPY</literal> "
+"strategy is affected by the <xref linkend=\"guc-file-copy-method\"/> setting."
+msgstr ""
+"Stratégie à utiliser pour la création d'un nouvelle base de données. Si la "
+"stratégie <literal>WAL_LOG</literal> est utilisée, la base sera copiée bloc "
+"par bloc et chaque bloc sera écrit séparément dans les journaux de "
+"transactions. C'est la stratégie la plus efficace dans le cas où la base est "
+"petit et, de ce fait, c'est la stratégie par défaut. La stratégie plus "
+"ancienne, <literal>FILE_COPY</literal>, est aussi disponible. Cette stratégie"
+" écrit un petit enregistrement dans le journal pour chaque tablespace utilisé"
+" par la base de données cible. Chaque enregistrement représente la copie d'un"
+" répertoire entier vers un nouvel emplacement au niveau du système de "
+"fichiers. Bien que cela réduise fortement le volume des journaux de "
+"transactions, tout spécialement si la base modèle est volumineuse, cela force"
+" aussi le système à exécuter un checkpoint avant et après la création de la "
+"nouvelle base. Dans certaines situations, ceci pourrait avoir un impact "
+"négatif visible sur les performances globales du système. La stratégie "
+"<literal>FILE_COPY</literal> est affectée par le paramètre <xref "
+"linkend=\"guc-file-copy-method\"/>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_database.sgml:148
+msgid "<replaceable class=\"parameter\">locale</replaceable>"
+msgstr "<replaceable class=\"parameter\">locale</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_database.sgml:151
+msgid ""
+"Sets the default collation order and character classification in the new "
+"database. Collation affects the sort order applied to strings, e.g., in "
+"queries with <literal>ORDER BY</literal>, as well as the order used in "
+"indexes on text columns. Character classification affects the categorization "
+"of characters, e.g., lower, upper, and digit. Also sets the associated "
+"aspects of the operating system environment, <literal>LC_COLLATE</literal> "
+"and <literal>LC_CTYPE</literal>. The default is the same setting as the "
+"template database. See <xref linkend=\"collation-managing-create-libc\"/> and"
+" <xref linkend=\"collation-managing-create-icu\"/> for details."
+msgstr ""
+"Configure la tri de collation et la classification des caractères par défaut "
+"dans la nouvelle base de données. La collation affecte l'ordre de tri "
+"appliqué aux chaînes, par exemple dans les requêtes avec <literal>ORDER "
+"BY</literal>, ainsi que l'ordre utilisé dans les index pour les colonnes de "
+"texte. La classification des caractères affecte la catégorisation des "
+"caractères, par exemple minuscule, majuscule et chiffre. De plus, configure "
+"les aspects associés de l'environnement du système d'exploitation, "
+"<literal>LC_COLLATE</literal> et <literal>LC_CTYPE</literal>. La valeur par "
+"défaut correspond au paramétrage de la base de données modèle. Voir <xref "
+"linkend=\"collation-managing-create-libc\"/> et <xref linkend=\"collation-"
+"managing-create-icu\"/> pour les détails."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_database.sgml:163
+msgid ""
+"Can be overridden by setting <xref linkend=\"create-database-lc-collate\"/>, "
+"<xref linkend=\"create-database-lc-ctype\"/>, <xref linkend=\"create-"
+"database-builtin-locale\"/>, or <xref linkend=\"create-database-icu-"
+"locale\"/> individually."
+msgstr ""
+"Peut être surchargé en configurant individuellement <xref linkend=\"create-"
+"database-lc-collate\"/>, <xref linkend=\"create-database-lc-ctype\"/>, <xref "
+"linkend=\"create-database-builtin-locale\"/> ou <xref linkend=\"create-"
+"database-icu-locale\"/>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_database.sgml:170
+msgid ""
+"If <xref linkend=\"create-database-locale-provider\"/> is "
+"<literal>builtin</literal>, then <replaceable>locale</replaceable> or "
+"<replaceable>builtin_locale</replaceable> must be specified and set to either"
+" <literal>C</literal>, <literal>C.UTF-8</literal>, or "
+"<literal>PG_UNICODE_FAST</literal>."
+msgstr ""
+"Si <xref linkend=\"create-database-locale-provider\"/> vaut "
+"<literal>builtin</literal>, alors <replaceable>locale</replaceable> ou "
+"<replaceable>builtin_locale</replaceable> doit être indiqué et configuré à "
+"<literal>C</literal>, à <literal>C.UTF-8</literal> ou à "
+"<literal>PG_UNICODE_FAST</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/tip/para
+#: ref/create_database.sgml:178
+msgid ""
+"The other locale settings <xref linkend=\"guc-lc-messages\"/>, <xref "
+"linkend=\"guc-lc-monetary\"/>, <xref linkend=\"guc-lc-numeric\"/>, and <xref "
+"linkend=\"guc-lc-time\"/> are not fixed per database and are not set by this "
+"command. If you want to make them the default for a specific database, you "
+"can use <literal>ALTER DATABASE ... SET</literal>."
+msgstr ""
+"Les autres paramètres de locales, à savoir <xref linkend=\"guc-lc-"
+"messages\"/>, <xref linkend=\"guc-lc-monetary\"/>, <xref linkend=\"guc-lc-"
+"numeric\"/> et <xref linkend=\"guc-lc-time\"/>, ne sont pas fixés par base de"
+" données et ne sont donc pas configurés par cette commande. Si vous voulez le"
+" faire pour une base spécifique, vous pouvez utiliser <literal>ALTER DATABASE"
+" ... SET</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_database.sgml:189
+msgid "<replaceable class=\"parameter\">lc_collate</replaceable>"
+msgstr "<replaceable class=\"parameter\">lc_collate</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_database.sgml:192
+msgid ""
+"Sets <literal>LC_COLLATE</literal> in the database server's operating system "
+"environment. The default is the setting of <xref linkend=\"create-database-"
+"locale\"/> if specified, otherwise the same setting as the template database."
+" See below for additional restrictions."
+msgstr ""
+"Configure <literal>LC_COLLATE</literal> dans l'environnement du système "
+"d'exploitation du serveur. La valeur par défaut est la configuration de <xref"
+" linkend=\"create-database-locale\"/> si indiqué. Sinon, la configuration est"
+" identique à la base modèle. Voir ci-dessous pour les restrictions "
+"supplémentaires.."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_database.sgml:199
+msgid ""
+"If <xref linkend=\"create-database-locale-provider\"/> is "
+"<literal>libc</literal>, also sets the default collation order to use in the "
+"new database, overriding the setting <xref linkend=\"create-database-"
+"locale\"/>."
+msgstr ""
+"Si <xref linkend=\"create-database-locale-provider\"/> vaut "
+"<literal>libc</literal>, alors configure l'ordre de collation par défaut à "
+"utiliser dans la nouvelle base de données, surchargeant ainsi la "
+"configuration de <xref linkend=\"create-database-locale\"/>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_database.sgml:207
+msgid "<replaceable class=\"parameter\">lc_ctype</replaceable>"
+msgstr "<replaceable class=\"parameter\">lc_ctype</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_database.sgml:210
+msgid ""
+"Sets <literal>LC_CTYPE</literal> in the database server's operating system "
+"environment. The default is the setting of <xref linkend=\"create-database-"
+"locale\"/> if specified, otherwise the same setting as the template database."
+" See below for additional restrictions."
+msgstr ""
+"Configure <literal>LC_CTYPE</literal> dans l'environnement du système "
+"d'exploitation du serveur. La valeur par défaut est la configuration de <xref"
+" linkend=\"create-database-locale\"/> si indiqué. Sinon, la configuration est"
+" identique à la base modèle. Voir ci-dessous pour les restrictions "
+"supplémentaires."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_database.sgml:217
+msgid ""
+"If <xref linkend=\"create-database-locale-provider\"/> is "
+"<literal>libc</literal>, also sets the default character classification to "
+"use in the new database, overriding the setting <xref linkend=\"create-"
+"database-locale\"/>."
+msgstr ""
+"Si <xref linkend=\"create-database-locale-provider\"/> vaut "
+"<literal>libc</literal>, alors configure la classification des caractères par"
+" défaut à utiliser dans la nouvelle base de données, surchargeant ainsi la "
+"configuration de <xref linkend=\"create-database-locale\"/>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_database.sgml:226
+msgid "<replaceable class=\"parameter\">builtin_locale</replaceable>"
+msgstr "<replaceable class=\"parameter\">builtin_locale</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_database.sgml:229
+msgid ""
+"Specifies the builtin provider locale for the database default collation "
+"order and character classification, overriding the setting <xref "
+"linkend=\"create-database-locale\"/>. The <link linkend=\"create-database-"
+"locale-provider\">locale provider</link> must be <literal>builtin</literal>. "
+"The default is the setting of <xref linkend=\"create-database-locale\"/> if "
+"specified; otherwise the same setting as the template database."
+msgstr ""
+"Indique la locale du fournisseur natif pour la classification d'ordre et de "
+"caractères par défaut de la base de données, surchargeant la configuration "
+"<xref linkend=\"create-database-locale\"/>. Le <link linkend=\"create-"
+"database-locale-provider\">fournisseur de locale</link> doit être "
+"<literal>builtin</literal>. La valeur par défaut correspond à la valeur de "
+"<xref linkend=\"create-database-locale\"/> si indiqué&nbsp;; sinon, c'est la "
+"même configuration que celle de la base modèle."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_database.sgml:238
+msgid ""
+"The locales available for the <literal>builtin</literal> provider are "
+"<literal>C</literal>, <literal>C.UTF-8</literal> and "
+"<literal>PG_UNICODE_FAST</literal>."
+msgstr ""
+"Les locales disponibles pour le fournisseur <literal>builtin</literal> sont "
+"<literal>C</literal>, <literal>C.UTF-8</literal> et "
+"<literal>PG_UNICODE_FAST</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_database.sgml:246
+msgid "<replaceable class=\"parameter\">icu_locale</replaceable>"
+msgstr "<replaceable class=\"parameter\">locale_icu</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_database.sgml:249
+msgid ""
+"Specifies the ICU locale (see <xref linkend=\"collation-managing-create-"
+"icu\"/>) for the database default collation order and character "
+"classification, overriding the setting <xref linkend=\"create-database-"
+"locale\"/>. The <link linkend=\"create-database-locale-provider\">locale "
+"provider</link> must be ICU. The default is the setting of <xref "
+"linkend=\"create-database-locale\"/> if specified; otherwise the same setting"
+" as the template database."
+msgstr ""
+"Indique la locale ICU (voir <xref linkend=\"collation-managing-create-"
+"icu\"/>) pour le tri de collation et la classification des caractères par "
+"défaut, surchargeant la configuration de <xref linkend=\"create-database-"
+"locale\"/>. le <link linkend=\"create-database-locale-provider\">fournisseur "
+"de locale</link> doit être ICU. La valeur par défaut correspond à la "
+"configuration de <xref linkend=\"create-database-locale\"/> si "
+"indiquée&nbsp;; sinon même configuration que la base de données modèle."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_database.sgml:261
+msgid "<replaceable class=\"parameter\">icu_rules</replaceable>"
+msgstr "<replaceable class=\"parameter\">règles_icu</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_database.sgml:264
+msgid ""
+"Specifies additional collation rules to customize the behavior of the default"
+" collation of this database. This is supported for ICU only. See <xref "
+"linkend=\"icu-tailoring-rules\"/> for details."
+msgstr ""
+"Indique les règles de collation supplémentaires pour personnaliser le "
+"comportement de la collation par défaut de cette base de données. Ceci est "
+"accepté uniquement par ICU. Voir <xref linkend=\"icu-tailoring-rules\"/> pour"
+" des détails."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_database.sgml:272
+msgid "<replaceable>locale_provider</replaceable>"
+msgstr "<replaceable>fournisseur_locale</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_database.sgml:276
+msgid ""
+"Specifies the provider to use for the default collation in this database. "
+"Possible values are <literal>builtin</literal>, <literal>icu</literal>"
+msgstr ""
+"Indique le fournisseur à utiliser pour la collation par défaut dans cette "
+"base. Les valeurs possibles sont&nbsp;: <literal>builtin</literal>, "
+"<literal>icu</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/indexterm/primary
+#: ref/create_database.sgml:278
+msgid "ICU"
+msgstr "ICU"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_database.sgml:279
+msgid ""
+"(if the server was built with ICU support) or <literal>libc</literal>. By "
+"default, the provider is the same as that of the <xref linkend=\"create-"
+"database-template\"/>. See <xref linkend=\"locale-providers\"/> for details."
+msgstr ""
+"(si le serveur a été compilé avec le support d'ICU) ou "
+"<literal>libc</literal>. Par défaut, le fournisseur est identique à celui de "
+"<xref linkend=\"create-database-template\"/>. Voir <xref linkend=\"locale-"
+"providers\"/> pour les détails."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_database.sgml:288
+msgid "<replaceable>collation_version</replaceable>"
+msgstr "<replaceable>version_collation</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_database.sgml:292
+msgid ""
+"Specifies the collation version string to store with the database. Normally, "
+"this should be omitted, which will cause the version to be computed from the "
+"actual version of the database collation as provided by the operating system."
+" This option is intended to be used by <command>pg_upgrade</command> for "
+"copying the version from an existing installation."
+msgstr ""
+"Indique la chaîne de version de la collation à enregistrer dans la base. "
+"Normalement, ceci devrait être omis, ce qui fera que la version sera calculée"
+" à partir de la version actuelle de la collation de la base, telle qu'elle "
+"était fournie par le système d'exploitation. Cette option a pour but d'être "
+"utilisée par <command>pg_upgrade</command> en codant la version d'une "
+"installation existante."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_database.sgml:301
+msgid ""
+"See also <xref linkend=\"sql-alterdatabase\"/> for how to handle database "
+"collation version mismatches."
+msgstr ""
+"Voir aussi <xref linkend=\"sql-alterdatabase\"/> pour savoir comment gérer "
+"les différences de version dans la collation."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_database.sgml:307
+msgid "<replaceable class=\"parameter\">tablespace_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_tablespace</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_database.sgml:310
+msgid ""
+"The name of the tablespace that will be associated with the new database, or "
+"<literal>DEFAULT</literal> to use the template database's tablespace. This "
+"tablespace will be the default tablespace used for objects created in this "
+"database. See <xref linkend=\"sql-createtablespace\"/> for more information."
+msgstr ""
+"Le nom du tablespace associé à la nouvelle base de données ou "
+"<literal>DEFAULT</literal> pour le tablespace de la base de données modèle. "
+"Ce tablespace est celui par défaut pour les objets créés dans cette base de "
+"données. Voir <xref linkend=\"sql-createtablespace\"/> pour plus "
+"d'informations."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_database.sgml:322
+msgid "<replaceable class=\"parameter\">allowconn</replaceable>"
+msgstr "<replaceable class=\"parameter\">connexions_autorisées</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_database.sgml:325
+msgid ""
+"If false then no one can connect to this database. The default is true, "
+"allowing connections (except as restricted by other mechanisms, such as "
+"<literal>GRANT</literal>/<literal>REVOKE CONNECT</literal>)."
+msgstr ""
+"À false, personne ne peut se connecter à cette base de données. La valeur par"
+" défaut est true, ce qui permet les connexions (sauf restriction par d'autres"
+" mécanismes, comme <literal>GRANT</literal>/<literal>REVOKE "
+"CONNECT</literal>)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_database.sgml:333
+msgid "<replaceable class=\"parameter\">connlimit</replaceable>"
+msgstr "<replaceable class=\"parameter\">limite_connexion</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_database.sgml:336
+msgid ""
+"How many concurrent connections can be made to this database. -1 (the "
+"default) means no limit."
+msgstr ""
+"Le nombre de connexions concurrentes à la base de données. -1 (valeur par "
+"défaut) signifie qu'il n'y a pas de limite."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_database.sgml:343
+msgid "<replaceable class=\"parameter\">istemplate</replaceable>"
+msgstr "<replaceable class=\"parameter\">est_modèle</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_database.sgml:346
+msgid ""
+"If true, then this database can be cloned by any user with "
+"<literal>CREATEDB</literal> privileges; if false (the default), then only "
+"superusers or the owner of the database can clone it."
+msgstr ""
+"À true, cette base de données peut être clonée par tout utilisateur ayant "
+"l'attribut <literal>CREATEDB</literal>&nbsp;; à false, seuls les "
+"superutilisateurs ou le propriétaire de la base de données peuvent la cloner."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_database.sgml:354
+msgid "<replaceable class=\"parameter\">oid</replaceable>"
+msgstr "<replaceable class=\"parameter\">oid</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_database.sgml:357
+msgid ""
+"The object identifier to be used for the new database. If this parameter is "
+"not specified, <productname>PostgreSQL</productname> will choose a suitable "
+"OID automatically. This parameter is primarily intended for internal use by "
+"<application>pg_upgrade</application>, and only "
+"<application>pg_upgrade</application> can specify a value less than 16384."
+msgstr ""
+"L'identifiant d'objet à utiliser pour la nouvelle base de données. Si ce "
+"paramètre n'est pas spécifié, <productname>PostgreSQL</productname> choisira "
+"automatiquement un OID convenable. Ce paramètre a principalement pour but une"
+" utilisation interne par <application>pg_upgrade</application>, et seul "
+"<application>pg_upgrade</application> peut indiquer une valeur inférieure à "
+"16384."
+
+#. refentry/refsect1/para
+#: ref/create_database.sgml:370
+msgid ""
+"Optional parameters can be written in any order, not only the order "
+"illustrated above."
+msgstr "L'ordre des paramètres optionnels n'a aucune importance."
+
+#. refentry/refsect1/title
+#: ref/create_database.sgml:376
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/create_database.sgml:379
+msgid ""
+"<command>CREATE DATABASE</command> cannot be executed inside a transaction "
+"block."
+msgstr ""
+"La commande <command>CREATE DATABASE</command> ne peut pas être exécutée à "
+"l'intérieur d'un bloc de transactions."
+
+#. refentry/refsect1/para
+#: ref/create_database.sgml:384
+msgid ""
+"Errors along the line of <quote>could not initialize database "
+"directory</quote> are most likely related to insufficient permissions on the "
+"data directory, a full disk, or other file system problems."
+msgstr ""
+"Les erreurs sur la ligne <quote>ne peut initialiser le répertoire de la base "
+"de données</quote> (<quote>could not initialize database directory</quote> "
+"dans la version originale) sont le plus souvent dues à des droits "
+"insuffisants sur le répertoire de données, à un disque plein ou à un autre "
+"problème relatif au système de fichiers."
+
+#. refentry/refsect1/para
+#: ref/create_database.sgml:390
+msgid ""
+"Use <link linkend=\"sql-dropdatabase\"><command>DROP "
+"DATABASE</command></link> to remove a database."
+msgstr ""
+"L'instruction <link linkend=\"sql-dropdatabase\"><command>DROP "
+"DATABASE</command></link> est utilisée pour supprimer la base de données."
+
+#. refentry/refsect1/para
+#: ref/create_database.sgml:394
+msgid ""
+"The program <xref linkend=\"app-createdb\"/> is a wrapper program around this"
+" command, provided for convenience."
+msgstr ""
+"Le programme <xref linkend=\"app-createdb\"/> est un enrobage de cette "
+"commande fourni par commodité."
+
+#. refentry/refsect1/para
+#: ref/create_database.sgml:399
+msgid ""
+"Database-level configuration parameters (set via <link linkend=\"sql-"
+"alterdatabase\"><command>ALTER DATABASE</command></link>) and database-level "
+"permissions (set via <link linkend=\"sql-"
+"grant\"><command>GRANT</command></link>) are not copied from the template "
+"database."
+msgstr ""
+"Les paramètres de configuration au niveau base de données, configurés avec "
+"<link linkend=\"sql-alterdatabase\"><command>ALTER DATABASE</command></link>)"
+" et les droits sur la base (configurés avec <link linkend=\"sql-"
+"grant\"><command>GRANT</command></link>) ne sont pas copiés à partir de la "
+"base de données modèle."
+
+#. refentry/refsect1/para
+#: ref/create_database.sgml:405
+msgid ""
+"Although it is possible to copy a database other than "
+"<literal>template1</literal> by specifying its name as the template, this is "
+"not (yet) intended as a general-purpose <quote><command>COPY "
+"DATABASE</command></quote> facility. The principal limitation is that no "
+"other sessions can be connected to the template database while it is being "
+"copied. <command>CREATE DATABASE</command> will fail if any other connection "
+"exists when it starts; otherwise, new connections to the template database "
+"are locked out until <command>CREATE DATABASE</command> completes. See <xref "
+"linkend=\"manage-ag-templatedbs\"/> for more information."
+msgstr ""
+"Bien qu'il soit possible de copier une base de données autre que "
+"<literal>template1</literal> en spécifiant son nom comme modèle, cela n'est "
+"pas (encore) prévu comme une fonctionnalité <quote><command>COPY "
+"DATABASE</command></quote> d'usage général. La limitation principale est "
+"qu'aucune autre session ne peut être connectée à la base modèle pendant sa "
+"copie. <command>CREATE DATABASE</command> échouera s'il y a une autre "
+"connexion au moment de son exécution&nbsp;; sinon, les nouveaux connexions à "
+"la base modèle seront verrouillées jusqu'à la fin de la commande "
+"<command>CREATE DATABASE</command>. La <xref linkend=\"manage-ag-"
+"templatedbs\"/> fournit plus d'informations à ce sujet."
+
+#. refentry/refsect1/para
+#: ref/create_database.sgml:417
+msgid ""
+"The character set encoding specified for the new database must be compatible "
+"with the chosen locale settings (<literal>LC_COLLATE</literal> and "
+"<literal>LC_CTYPE</literal>). If the locale is <literal>C</literal> (or "
+"equivalently <literal>POSIX</literal>), then all encodings are allowed, but "
+"for other locale settings there is only one encoding that will work properly."
+" (On Windows, however, UTF-8 encoding can be used with any locale.) "
+"<command>CREATE DATABASE</command> will allow superusers to specify "
+"<literal>SQL_ASCII</literal> encoding regardless of the locale settings, but "
+"this choice is deprecated and may result in misbehavior of character-string "
+"functions if data that is not encoding-compatible with the locale is stored "
+"in the database."
+msgstr ""
+"L'encodage du jeu de caractère spécifié pour la nouvelle base de données doit"
+" être compatible avec les paramètre de locale (<literal>LC_COLLATE</literal> "
+"et <literal>LC_CTYPE</literal>). Si la locale est <literal>C</literal> (ou de"
+" la même façon <literal>POSIX</literal>), alors tous les encodages sont "
+"autorisés. Pour d'autres paramètres de locale, il n'y a qu'un encodage qui "
+"fonctionnera correctement. (Néanmoins, sur Windows, l'encodage UTF-8 peut "
+"être utilisée avec toute locale.) <command>CREATE DATABASE</command> "
+"autorisera les superutilisateurs à spécifier l'encodage "
+"<literal>SQL_ASCII</literal> quelque soit le paramètre locale mais ce choix "
+"devient obsolète et peut occasionner un mauvais comportement des fonctions "
+"sur les chaînes si des données dont l'encodage n'est pas compatible avec la "
+"locale sont stockées dans la base."
+
+#. refentry/refsect1/para
+#: ref/create_database.sgml:431
+msgid ""
+"The encoding and locale settings must match those of the template database, "
+"except when <literal>template0</literal> is used as template. This is because"
+" other databases might contain data that does not match the specified "
+"encoding, or might contain indexes whose sort ordering is affected by "
+"<literal>LC_COLLATE</literal> and <literal>LC_CTYPE</literal>. Copying such "
+"data would result in a database that is corrupt according to the new "
+"settings. <literal>template0</literal>, however, is known to not contain any "
+"data or indexes that would be affected."
+msgstr ""
+"Les paramètres d'encodage et de locale doivent correspondre à ceux de la base"
+" modèle, excepté quand la base template0 est utilisée comme modèle. La raison"
+" en est que d'autres bases de données pourraient contenir des données qui ne "
+"correspondent pas à l'encodage indiqué, ou pourraient contenir des index dont"
+" l'ordre de tri est affecté par <literal>LC_COLLATE</literal> et "
+"<literal>LC_CTYPE</literal>. Copier ces données peut résulter en une base de "
+"données qui est corrompue suivant les nouveaux paramètres. "
+"<literal>template0</literal>, par contre, ne contient aucun index pouvant "
+"être affecté par ces paramètres."
+
+#. refentry/refsect1/para
+#: ref/create_database.sgml:442
+msgid ""
+"There is currently no option to use a database locale with nondeterministic "
+"comparisons (see <link linkend=\"sql-createcollation\"><command>CREATE "
+"COLLATION</command></link> for an explanation). If this is needed, then per-"
+"column collations would need to be used."
+msgstr ""
+"Il n'existe actuellement aucune option pour utiliser une locale de base avec "
+"des comparaisons non déterministes (voir <link linkend=\"sql-"
+"createcollation\"><command>CREATE COLLATION</command></link> pour une "
+"explication). Si c'est nécessaire, alors les collations par colonne devront "
+"être utilisées."
+
+#. refentry/refsect1/para
+#: ref/create_database.sgml:449
+msgid ""
+"The <literal>CONNECTION LIMIT</literal> option is only enforced "
+"approximately; if two new sessions start at about the same time when just one"
+" connection <quote>slot</quote> remains for the database, it is possible that"
+" both will fail. Also, the limit is not enforced against superusers or "
+"background worker processes."
+msgstr ""
+"L'option <literal>CONNECTION LIMIT</literal> n'est qu'approximativement "
+"contraignante&nbsp;; si deux nouvelles sessions commencent sensiblement en "
+"même temps alors qu'un seul <quote>connecteur</quote> à la base est "
+"disponible, il est possible que les deux échouent. De plus, les "
+"superutilisateurs et les processus worker ne sont pas soumis à cette limite."
+
+#. refentry/refsect1/title
+#: ref/create_database.sgml:458
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/create_database.sgml:461
+msgid "To create a new database:"
+msgstr "Créer une nouvelle base de données&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_database.sgml:469
+msgid ""
+"To create a database <literal>sales</literal> owned by user "
+"<literal>salesapp</literal> with a default tablespace of "
+"<literal>salesspace</literal>:"
+msgstr ""
+"Créer une base de données <literal>ventes</literal> possédée par "
+"l'utilisateur <literal>app_ventes</literal> utilisant le tablespace "
+"<literal>espace_ventes</literal> comme espace par défaut&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_database.sgml:478
+msgid "To create a database <literal>music</literal> with a different locale:"
+msgstr ""
+"Pour créer une base <literal>music</literal> avec une locale différente :"
+
+#. refentry/refsect1/para
+#: ref/create_database.sgml:484
+msgid ""
+"In this example, the <literal>TEMPLATE template0</literal> clause is required"
+" if the specified locale is different from the one in "
+"<literal>template1</literal>. (If it is not, then specifying the locale "
+"explicitly is redundant.)"
+msgstr ""
+"Dans cet exemple, la clause <literal>TEMPLATE template0</literal> est "
+"nécessaire si la locale spécifiée est différente de celle de "
+"<literal>template1</literal>. (Sinon, préciser explicitement la locale est "
+"redondant.)"
+
+#. refentry/refsect1/para
+#: ref/create_database.sgml:490
+msgid ""
+"To create a database <literal>music2</literal> with a different locale and a "
+"different character set encoding:"
+msgstr ""
+"Pour créer une base <literal>music2</literal> avec une locale différente et "
+"et un jeu de caractère différent :"
+
+#. refentry/refsect1/para
+#: ref/create_database.sgml:498
+msgid ""
+"The specified locale and encoding settings must match, or an error will be "
+"reported."
+msgstr ""
+"La locale et l'encodage spécifiés doivent correspondre, ou une erreur sera "
+"levée."
+
+#. refentry/refsect1/para
+#: ref/create_database.sgml:503
+msgid ""
+"Note that locale names are specific to the operating system, so that the "
+"above commands might not work in the same way everywhere."
+msgstr ""
+"Veuillez noter que les noms de locale sont spécifiques au système "
+"d'exploitation, par conséquent la commande précédente pourrait ne pas "
+"fonctionner de la même façon partout."
+
+#. refentry/refsect1/title
+#: ref/create_database.sgml:509
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/create_database.sgml:512
+msgid ""
+"There is no <command>CREATE DATABASE</command> statement in the SQL standard."
+" Databases are equivalent to catalogs, whose creation is implementation-"
+"defined."
+msgstr ""
+"Il n'existe pas d'instruction <command>CREATE DATABASE</command> dans le "
+"standard SQL. Les bases de données sont équivalentes aux catalogues, dont la "
+"création est définie par l'implantation."
+
+#. refentry/refsect1/title
+#: ref/create_database.sgml:519
+msgid "See Also"
+msgstr "Voir aussi"

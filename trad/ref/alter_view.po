@@ -1,0 +1,297 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 41 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/alter_view.sgml:8 ref/alter_view.sgml:12
+msgid "ALTER VIEW"
+msgstr "ALTER VIEW"
+
+#. refentry/refmeta
+#: ref/alter_view.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/alter_view.sgml:18
+msgid "<refname>ALTER VIEW</refname>"
+msgstr "<refname>ALTER VIEW</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/alter_view.sgml:19
+msgid "change the definition of a view"
+msgstr "modifier la définition d'une vue"
+
+#. refentry/refsect1/title
+#: ref/alter_view.sgml:36
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/alter_view.sgml:39
+msgid ""
+"<command>ALTER VIEW</command> changes various auxiliary properties of a view."
+" (If you want to modify the view's defining query, use <command>CREATE OR "
+"REPLACE VIEW</command>.)"
+msgstr ""
+"<command>ALTER VIEW</command> modifie différentes propriétés d'une vue. Si "
+"vous voulez modifier la requête définissant la vue, utilisez <command>CREATE "
+"OR REPLACE VIEW</command>.)"
+
+#. refentry/refsect1/para
+#: ref/alter_view.sgml:45
+msgid ""
+"You must own the view to use <command>ALTER VIEW</command>. To change a "
+"view's schema, you must also have <literal>CREATE</literal> privilege on the "
+"new schema. To alter the owner, you must be able to <literal>SET "
+"ROLE</literal> to the new owning role, and that role must have "
+"<literal>CREATE</literal> privilege on the view's schema. (These restrictions"
+" enforce that altering the owner doesn't do anything you couldn't do by "
+"dropping and recreating the view. However, a superuser can alter ownership of"
+" any view anyway.)"
+msgstr ""
+"Vous devez être le propriétaire de la vue pour utiliser <command>ALTER "
+"VIEW</command>. Pour modifier le schéma d'une vue, vous devez aussi avoir le "
+"droit <literal>CREATE</literal> sur le nouveau schéma. Pour modifier le "
+"propriétaire, vous devez être capable d'utiliser <literal>SET ROLE</literal> "
+"vers le nouveau rôle propriétaire, et ce rôle doit avoir le droit "
+"<literal>CREATE</literal> sur le schéma de la vue. Ces restrictions "
+"permettent de s'assurer que le changement de propriétaire ne fera pas plus "
+"que ce que vous pourriez faire en supprimant et en recréant la vue. "
+"Néanmoins, un superutilisateur peut changer le propriétaire de n'importe "
+"quelle vue."
+
+#. refentry/refsect1/title
+#: ref/alter_view.sgml:58
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_view.sgml:62
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_view.sgml:65
+msgid "The name (optionally schema-qualified) of an existing view."
+msgstr "Le nom de la vue (pouvant être qualifié du schéma)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_view.sgml:71
+msgid "<replaceable class=\"parameter\">column_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_colonne</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_view.sgml:74
+msgid "Name of an existing column."
+msgstr "Nom d'une colonne existante."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_view.sgml:80
+msgid "<replaceable class=\"parameter\">new_column_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_nom_colonne</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_view.sgml:83
+msgid "New name for an existing column."
+msgstr "Le nouveau nom d'une colonne existante."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_view.sgml:89
+msgid "<literal>IF EXISTS</literal>"
+msgstr "<literal>IF EXISTS</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_view.sgml:92
+msgid ""
+"Do not throw an error if the view does not exist. A notice is issued in this "
+"case."
+msgstr ""
+"Ne renvoie par d'erreur si la vue n'existe pas. Seul un message "
+"d'avertissement est renvoyé dans ce cas."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_view.sgml:99
+msgid "<literal>SET</literal>/<literal>DROP DEFAULT</literal>"
+msgstr "<literal>SET</literal>/<literal>DROP DEFAULT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_view.sgml:102
+msgid ""
+"These forms set or remove the default value for a column. A view column's "
+"default value is substituted into any <command>INSERT</command> or "
+"<command>UPDATE</command> command whose target is the view, before applying "
+"any rules or triggers for the view. The view's default will therefore take "
+"precedence over any default values from underlying relations."
+msgstr ""
+"Ces formes ajoutent ou suppriment la valeur par défaut pour une colonne. La "
+"valeur par défaut d'une colonne de la vue est substituée dans toute commande "
+"<command>INSERT</command> ou <command>UPDATE</command> dont la vue est la "
+"cible, avant d'appliquer les règles et triggers de la vue. Le comportement "
+"par défaut de la vue prendra précédence sur toute valeur par défaut à partir "
+"des relations sous-jacentes."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_view.sgml:113
+msgid "<replaceable class=\"parameter\">new_owner</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_propriétaire</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_view.sgml:116
+msgid "The user name of the new owner of the view."
+msgstr "Nom utilisateur du nouveau propriétaire de la vue."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_view.sgml:122
+msgid "<replaceable class=\"parameter\">new_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_nom</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_view.sgml:125
+msgid "The new name for the view."
+msgstr "Nouveau nom de la vue."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_view.sgml:131
+msgid "<replaceable class=\"parameter\">new_schema</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_schema</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_view.sgml:134
+msgid "The new schema for the view."
+msgstr "Nouveau schéma de la vue."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_view.sgml:140
+msgid ""
+"<literal>SET ( <replaceable "
+"class=\"parameter\">view_option_name</replaceable> [= <replaceable "
+"class=\"parameter\">view_option_value</replaceable>] [, ... ] )</literal>"
+msgstr ""
+"<literal>SET ( <replaceable class=\"parameter\">nom_option</replaceable> [= "
+"<replaceable class=\"parameter\">valeur_option</replaceable>] [, ... ] "
+")</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_view.sgml:141
+msgid ""
+"<literal>RESET ( <replaceable "
+"class=\"parameter\">view_option_name</replaceable> [, ... ] )</literal>"
+msgstr ""
+"<literal>RESET ( <replaceable class=\"parameter\">nom_option</replaceable> [,"
+" ... ] )</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_view.sgml:144
+msgid "Sets or resets a view option. Currently supported options are:"
+msgstr ""
+"Configure ou annule la configuration d'une option d'une vue. Les options "
+"actuellement supportées sont&nbsp;:"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/alter_view.sgml:147
+msgid "<literal>check_option</literal> (<type>enum</type>)"
+msgstr "<literal>check_option</literal> (<type>enum</type>)"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/alter_view.sgml:150
+msgid ""
+"Changes the check option of the view. The value must be "
+"<literal>local</literal> or <literal>cascaded</literal>."
+msgstr ""
+"Modifie l'option de vérification d'une valeur. Les valeurs autorisées sont "
+"<literal>local</literal> et <literal>cascaded</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/alter_view.sgml:156
+msgid "<literal>security_barrier</literal> (<type>boolean</type>)"
+msgstr "<literal>security_barrier</literal> (<type>boolean</type>)"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/alter_view.sgml:159
+msgid ""
+"Changes the security-barrier property of the view. The value must be a "
+"Boolean value, such as <literal>true</literal> or <literal>false</literal>."
+msgstr ""
+"Modifie la propriété security_barrier de la vue. Il s'agit d'une valeur "
+"booléenne, <literal>true</literal> ou <literal>false</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/alter_view.sgml:166
+msgid "<literal>security_invoker</literal> (<type>boolean</type>)"
+msgstr "<literal>security_invoker</literal> (<type>boolean</type>)"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/alter_view.sgml:169
+msgid ""
+"Changes the security-invoker property of the view. The value must be a "
+"Boolean value, such as <literal>true</literal> or <literal>false</literal>."
+msgstr ""
+"Modifie la propriété security-invoker de la vue. Il s'agit d'une valeur "
+"booléenne, <literal>true</literal> ou <literal>false</literal>."
+
+#. refentry/refsect1/title
+#: ref/alter_view.sgml:182
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/alter_view.sgml:185
+msgid ""
+"For historical reasons, <command>ALTER TABLE</command> can be used with views"
+" too; but the only variants of <command>ALTER TABLE</command> that are "
+"allowed with views are equivalent to the ones shown above."
+msgstr ""
+"Pour des raisons historiques, <command>ALTER TABLE</command> peut aussi être "
+"utilisé avec des vues&nbsp;; mais seules les variantes de <command>ALTER "
+"TABLE</command> qui sont acceptées avec les vues sont équivalentes à celles "
+"affichées ci-dessus."
+
+#. refentry/refsect1/title
+#: ref/alter_view.sgml:192
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/alter_view.sgml:195
+msgid "To rename the view <literal>foo</literal> to <literal>bar</literal>:"
+msgstr ""
+"Pour renommer la vue <literal>foo</literal> en <literal>bar</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_view.sgml:203
+msgid "To attach a default column value to an updatable view:"
+msgstr ""
+"Pour attacher une valeur par défaut à une colonne dans une vue "
+"modifiable&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/alter_view.sgml:214
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/alter_view.sgml:217
+msgid ""
+"<command>ALTER VIEW</command> is a <productname>PostgreSQL</productname> "
+"extension of the SQL standard."
+msgstr ""
+"<command>ALTER VIEW</command> est une extensions "
+"<productname>PostgreSQL</productname> du standard SQL."
+
+#. refentry/refsect1/title
+#: ref/alter_view.sgml:223
+msgid "See Also"
+msgstr "Voir aussi"

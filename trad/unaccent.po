@@ -1,0 +1,273 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 25 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: unaccent.sgml:4
+msgid "unaccent &mdash; a text search dictionary which removes diacritics"
+msgstr ""
+"unaccent &mdash; un dictionnaire de recherche plein texte qui supprime les "
+"accents"
+
+#. sect1/indexterm/primary
+#: unaccent.sgml:7 unaccent.sgml:195
+msgid "unaccent"
+msgstr "unaccent"
+
+#. sect1/para
+#: unaccent.sgml:11
+msgid ""
+"<filename>unaccent</filename> is a text search dictionary that removes "
+"accents (diacritic signs) from lexemes. It's a filtering dictionary, which "
+"means its output is always passed to the next dictionary (if any), unlike the"
+" normal behavior of dictionaries. This allows accent-insensitive processing "
+"for full text search."
+msgstr ""
+"<filename>unaccent</filename> est un dictionnaire de recherche plein texte "
+"qui supprime les accents d'un lexème. C'est un dictionnaire de filtre, ce qui"
+" signifie que sa sortie est passée au prochain dictionnaire (s'il y en a un),"
+" contrairement au comportement normal des dictionnaires. Cela permet le "
+"traitement des accents pour la recherche plein texte."
+
+#. sect1/para
+#: unaccent.sgml:20
+msgid ""
+"The current implementation of <filename>unaccent</filename> cannot be used as"
+" a normalizing dictionary for the <filename>thesaurus</filename> dictionary."
+msgstr ""
+"L'implémentation actuelle d'<filename>unaccent</filename> ne peut pas être "
+"utilisée comme un dictionnaire de normalisation pour un dictionnaire "
+"<filename>thesaurus</filename>."
+
+#. sect1/para
+#: unaccent.sgml:25
+msgid ""
+"This module is considered <quote>trusted</quote>, that is, it can be "
+"installed by non-superusers who have <literal>CREATE</literal> privilege on "
+"the current database."
+msgstr ""
+"Ce module est considéré comme <quote>trusted</quote>, ce qui signifie qu'il "
+"peut être installé par des utilisateurs simples (sans attribut "
+"<literal>SUPERUSER</literal>) et qui ont l'attribut <literal>CREATE</literal>"
+" sur la base de données courante."
+
+#. sect1/sect2/title
+#: unaccent.sgml:31
+msgid "Configuration"
+msgstr "Configuration"
+
+#. sect1/sect2/para
+#: unaccent.sgml:34
+msgid ""
+"An <literal>unaccent</literal> dictionary accepts the following options:"
+msgstr ""
+"Le dictionnaire <literal>unaccent</literal> accepte les options "
+"suivantes&nbsp;:"
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: unaccent.sgml:39
+msgid ""
+"<literal>RULES</literal> is the base name of the file containing the list of "
+"translation rules. This file must be stored in "
+"<filename>$SHAREDIR/tsearch_data/</filename> (where "
+"<literal>$SHAREDIR</literal> means the <productname>PostgreSQL</productname> "
+"installation's shared-data directory). Its name must end in "
+"<literal>.rules</literal> (which is not to be included in the "
+"<literal>RULES</literal> parameter)."
+msgstr ""
+"<literal>RULES</literal> est le nom de base du fichier contenant la liste des"
+" règles de traduction. Ce fichier doit être stocké dans le répertoire "
+"<filename>$SHAREDIR/tsearch_data/</filename> (<literal>$SHAREDIR</literal> "
+"étant le répertoire des données partagées de "
+"<productname>PostgreSQL</productname>). Son nom doit se terminer avec "
+"l'extension <literal>.rules</literal> (qui ne doit pas être inclus dans le "
+"paramètre <literal>RULES</literal>)."
+
+#. sect1/sect2/para
+#: unaccent.sgml:49
+msgid "The rules file has the following format:"
+msgstr "Le fichier rules a le format suivant&nbsp;:"
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: unaccent.sgml:54
+msgid ""
+"Each line represents one translation rule, consisting of a character with "
+"accent followed by a character without accent. The first is translated into "
+"the second. For example,"
+msgstr ""
+"Chaque ligne représente une règle de traduction, consistant en un caractère "
+"avec accent, suivi d'un caractère sans accent. Le premier est traduit avec le"
+" second. Par exemple&nbsp;:"
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: unaccent.sgml:66
+msgid ""
+"The two characters must be separated by whitespace, and any leading or "
+"trailing whitespace on a line is ignored."
+msgstr ""
+"Les deux caractères doivent être séparés par des espaces blancs, et tout "
+"espace blanc au début et à la fin d'une ligne est ignoré."
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: unaccent.sgml:73
+msgid ""
+"Alternatively, if only one character is given on a line, instances of that "
+"character are deleted; this is useful in languages where accents are "
+"represented by separate characters."
+msgstr ""
+"Sinon, si seulement un caractère est donné sur une ligne, les occurrences de "
+"ce caractère sont supprimées. Ceci est utile dans les langues où les accents "
+"sont représentés par des caractères séparés."
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: unaccent.sgml:81
+msgid ""
+"Actually, each <quote>character</quote> can be any string not containing "
+"whitespace, so <filename>unaccent</filename> dictionaries could be used for "
+"other sorts of substring substitutions besides diacritic removal."
+msgstr ""
+"Actuellement, chaque caractère peut être une chaîne ne contenant pas d'espace"
+" blanc, pour que les dictionnaires <filename>unaccent</filename> puissent "
+"être utilisés pour d'autres types de substitutions de sous- chaînes au delà "
+"des suppressions de signes diacritiques."
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: unaccent.sgml:89
+msgid ""
+"Some characters, like numeric symbols, may require whitespaces in their "
+"translation rule. It is possible to use double quotes around the translated "
+"characters in this case. A double quote needs to be escaped with a second "
+"double quote when including one in the translated character. For example:"
+msgstr ""
+"Certains caractères, comme les symboles numériques, peuvent réclamer des "
+"espaces blancs dans leur règle de traduction. Il est possible d'utiliser des "
+"guillemets doubles autour des caractères traduits dans ce cas. Un guillemet "
+"double a besoin d'être échappé avec un deuxième guillemet double lorsqu'il "
+"faut en inclure un dans les caractères traduits. Par exemple&nbsp;:"
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: unaccent.sgml:105
+msgid ""
+"As with other <productname>PostgreSQL</productname> text search configuration"
+" files, the rules file must be stored in UTF-8 encoding. The data is "
+"automatically translated into the current database's encoding when loaded. "
+"Any lines containing untranslatable characters are silently ignored, so that "
+"rules files can contain rules that are not applicable in the current "
+"encoding."
+msgstr ""
+"Comme avec d'autres fichiers de configuration de la recherche plein texte "
+"avec <productname>PostgreSQL</productname>, le fichier de règles doit être "
+"stocké dans l'encodage UTF-8. Les données sont automatiquement traduites dans"
+" l'encodage courant de la base de données lors du chargement. Toute ligne "
+"contenant des caractères non traduisibles est ignorée silencieusement, de "
+"façon à ce que les fichiers de règles puissent contenir des règles qui ne "
+"sont pas applicables dans l'encodage courant."
+
+#. sect1/sect2/para
+#: unaccent.sgml:116
+msgid ""
+"A more complete example, which is directly useful for most European "
+"languages, can be found in <filename>unaccent.rules</filename>, which is "
+"installed in <filename>$SHAREDIR/tsearch_data/</filename> when the "
+"<filename>unaccent</filename> module is installed. This rules file translates"
+" characters with accents to the same characters without accents, and it also "
+"expands ligatures into the equivalent series of simple characters (for "
+"example, &AElig; to AE)."
+msgstr ""
+"Un exemple plus complet, qui est directement utile pour les langages "
+"européens, se trouve dans <filename>unaccent.rules</filename>, qui est "
+"installé dans le répertoire <filename>$SHAREDIR/tsearch_data/</filename> une "
+"fois le module <filename>unaccent</filename> installé. Ce fichier de règles "
+"traduit les caractères avec accent vers le même caractère sans accent. Il "
+"étend aussi les ligatures en une série équivalente de caractères simples (par"
+" exemple, &AElig; devient AE)."
+
+#. sect1/sect2/title
+#: unaccent.sgml:127
+msgid "Usage"
+msgstr "Usage"
+
+#. sect1/sect2/para
+#: unaccent.sgml:130
+msgid ""
+"Installing the <literal>unaccent</literal> extension creates a text search "
+"template <literal>unaccent</literal> and a dictionary "
+"<literal>unaccent</literal> based on it. The <literal>unaccent</literal> "
+"dictionary has the default parameter setting "
+"<literal>RULES='unaccent'</literal>, which makes it immediately usable with "
+"the standard <filename>unaccent.rules</filename> file. If you wish, you can "
+"alter the parameter, for example"
+msgstr ""
+"Installer l'extension <literal>unaccent</literal> crée un modèle de recherche"
+" de texte appelé <literal>unaccent</literal> et un dictionnaire basé sur ce "
+"modèle, appelé lui-aussi <literal>unaccent</literal>. Le dictionnaire "
+"<literal>unaccent</literal> a le paramètre par défaut "
+"<literal>RULES='unaccent'</literal>, qui le rend directement utilisable avec "
+"le fichier standard <filename>unaccent.rules</filename>. Si vous le "
+"souhaitez, vous pouvez modifier le paramètre. Par exemple&nbsp;:"
+
+#. sect1/sect2/para
+#: unaccent.sgml:141
+msgid "or create new dictionaries based on the template."
+msgstr "ou créez de nouveaux dictionnaires à partir du modèle."
+
+#. sect1/sect2/para
+#: unaccent.sgml:145
+msgid "To test the dictionary, you can try:"
+msgstr ""
+"Pour tester le dictionnaire, vous pouvez essayer la requête suivante&nbsp;:"
+
+#. sect1/sect2/para
+#: unaccent.sgml:156
+msgid ""
+"Here is an example showing how to insert the <filename>unaccent</filename> "
+"dictionary into a text search configuration:"
+msgstr ""
+"Voici un exemple montrant comment installer le dictionnaire "
+"<filename>unaccent</filename> dans une configuration de recherche plein "
+"texte&nbsp;:"
+
+#. sect1/sect2/title
+#: unaccent.sgml:185
+msgid "Functions"
+msgstr "Fonctions"
+
+#. sect1/sect2/para
+#: unaccent.sgml:188
+msgid ""
+"The <function>unaccent()</function> function removes accents (diacritic "
+"signs) from a given string. Basically, it's a wrapper around "
+"<filename>unaccent</filename>-type dictionaries, but it can be used outside "
+"normal text search contexts."
+msgstr ""
+"La fonction <function>unaccent()</function> supprime les accents d'une chaîne"
+" de caractères donnée. Elle utilise un dictionnaire de type "
+"<filename>unaccent</filename> mais elle peut être utilisé en dehors du "
+"contexte normal de la recherche plein texte."
+
+#. sect1/sect2/para
+#: unaccent.sgml:203
+msgid ""
+"If the <replaceable class=\"parameter\">dictionary</replaceable> argument is "
+"omitted, the text search dictionary named <literal>unaccent</literal> and "
+"appearing in the same schema as the <function>unaccent()</function> function "
+"itself is used."
+msgstr ""
+"Si l'argument <replaceable class=\"parameter\">dictionary</replaceable> est "
+"omis, le dictionnaire de recherche plein texte nommé "
+"<literal>unaccent</literal> et apparaissant dans le même schéma que la "
+"fonction <function>unaccent()</function> elle-même est utilisé"
+
+#. sect1/sect2/para
+#: unaccent.sgml:210
+msgid "For example:"
+msgstr "Par exemple&nbsp;:"

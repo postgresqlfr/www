@@ -1,0 +1,188 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 24 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/drop_index.sgml:8 ref/drop_index.sgml:12
+msgid "DROP INDEX"
+msgstr "DROP INDEX"
+
+#. refentry/refmeta
+#: ref/drop_index.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/drop_index.sgml:18
+msgid "<refname>DROP INDEX</refname>"
+msgstr "<refname>DROP INDEX</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/drop_index.sgml:19
+msgid "remove an index"
+msgstr "Supprimer un index"
+
+#. refentry/refsect1/title
+#: ref/drop_index.sgml:29
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/drop_index.sgml:32
+msgid ""
+"<command>DROP INDEX</command> drops an existing index from the database "
+"system. To execute this command you must be the owner of the index."
+msgstr ""
+"<command>DROP INDEX</command> supprime un index. Seul le propriétaire de "
+"l'index peut exécuter cette commande."
+
+#. refentry/refsect1/title
+#: ref/drop_index.sgml:39
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_index.sgml:43
+msgid "<literal>CONCURRENTLY</literal>"
+msgstr "<literal>CONCURRENTLY</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_index.sgml:46
+msgid ""
+"Drop the index without locking out concurrent selects, inserts, updates, and "
+"deletes on the index's table. A normal <command>DROP INDEX</command> acquires"
+" an <literal>ACCESS EXCLUSIVE</literal> lock on the table, blocking other "
+"accesses until the index drop can be completed. With this option, the command"
+" instead waits until conflicting transactions have completed."
+msgstr ""
+"Supprime l'index sans verrouiller les lectures et les modifications "
+"(insertions, modifications, suppressions) sur la table de l'index. Un "
+"<command>DROP INDEX</command> standard acquiert un verrou de type "
+"<literal>ACCESS EXCLUSIVE</literal> sur la table, bloquant tous les autres "
+"accès jusqu'à ce que la suppression de l'index soit terminée. Avec cette "
+"option, la commande attends que toute transaction en conflit soit terminée."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_index.sgml:54
+msgid ""
+"There are several caveats to be aware of when using this option. Only one "
+"index name can be specified, and the <literal>CASCADE</literal> option is not"
+" supported. (Thus, an index that supports a <literal>UNIQUE</literal> or "
+"<literal>PRIMARY KEY</literal> constraint cannot be dropped this way.) Also, "
+"regular <command>DROP INDEX</command> commands can be performed within a "
+"transaction block, but <command>DROP INDEX CONCURRENTLY</command> cannot. "
+"Lastly, indexes on partitioned tables cannot be dropped using this option."
+msgstr ""
+"Cette option pose quelques soucis. Un seul index peut être indiqué, et "
+"l'option <literal>CASCADE</literal> n'est pas autorisée. (Du coup, un index "
+"qui renforce une contrainte <literal>UNIQUE</literal> ou <literal>PRIMARY "
+"KEY</literal> ne peut pas être supprimée ainsi.) De plus, les commandes "
+"<command>DROP INDEX</command> standards sont exécutées dans un bloc de "
+"transaction, mais <command>DROP INDEX CONCURRENTLY</command> ne le peut pas. "
+"Enfin, les index sur des tables partitionnées ne peuvent pas être supprimées "
+"en utilisant cette option."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_index.sgml:65
+msgid ""
+"For temporary tables, <command>DROP INDEX</command> is always non-concurrent,"
+" as no other session can access them, and non-concurrent index drop is "
+"cheaper."
+msgstr ""
+"Pour les tables temporaires, <command>DROP INDEX</command> est toujours non "
+"concurrent car aucune autre session n'y a accès, et la suppression d'index "
+"non concurrent est moins coûteuse."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_index.sgml:73
+msgid "<literal>IF EXISTS</literal>"
+msgstr "<literal>IF EXISTS</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_index.sgml:76
+msgid ""
+"Do not throw an error if the index does not exist. A notice is issued in this"
+" case."
+msgstr ""
+"Ne retourne par d'erreur si l'index n'existe pas. Seul un message "
+"d'avertissement est retourné dans ce cas."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_index.sgml:83
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_index.sgml:86
+msgid "The name (optionally schema-qualified) of an index to remove."
+msgstr ""
+"Le nom (éventuellement qualifié du nom du schéma) de l'index à supprimer."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_index.sgml:92
+msgid "<literal>CASCADE</literal>"
+msgstr "<literal>CASCADE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_index.sgml:95
+msgid ""
+"Automatically drop objects that depend on the index, and in turn all objects "
+"that depend on those objects (see <xref linkend=\"ddl-depend\"/>)."
+msgstr ""
+"Les objets qui dépendent de l'index sont automatiquement supprimés, ainsi que"
+" tous les objets dépendants de ces objets (voir <xref linkend=\"ddl-"
+"depend\"/>)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_index.sgml:103
+msgid "<literal>RESTRICT</literal>"
+msgstr "<literal>RESTRICT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_index.sgml:106
+msgid ""
+"Refuse to drop the index if any objects depend on it. This is the default."
+msgstr ""
+"L'index n'est pas supprimé si un objet en dépend. Comportement par défaut."
+
+#. refentry/refsect1/title
+#: ref/drop_index.sgml:115
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/drop_index.sgml:118
+msgid "This command will remove the index <literal>title_idx</literal>:"
+msgstr "Supprimer l'index <literal>title_idx</literal>&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/drop_index.sgml:126
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/drop_index.sgml:129
+msgid ""
+"<command>DROP INDEX</command> is a <productname>PostgreSQL</productname> "
+"language extension. There are no provisions for indexes in the SQL standard."
+msgstr ""
+"<command>DROP INDEX</command> est une extension "
+"<productname>PostgreSQL</productname>. Il n'est pas fait mention des index "
+"dans le standard SQL."
+
+#. refentry/refsect1/title
+#: ref/drop_index.sgml:136
+msgid "See Also"
+msgstr "Voir aussi"

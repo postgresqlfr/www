@@ -1,0 +1,307 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 37 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/drop_procedure.sgml:8 ref/drop_procedure.sgml:12
+msgid "DROP PROCEDURE"
+msgstr "DROP PROCEDURE"
+
+#. refentry/refmeta
+#: ref/drop_procedure.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/drop_procedure.sgml:18
+msgid "<refname>DROP PROCEDURE</refname>"
+msgstr "<refname>DROP PROCEDURE</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/drop_procedure.sgml:19
+msgid "remove a procedure"
+msgstr "supprimer une procédure"
+
+#. refentry/refsect1/title
+#: ref/drop_procedure.sgml:30
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/drop_procedure.sgml:33
+msgid ""
+"<command>DROP PROCEDURE</command> removes the definition of one or more "
+"existing procedures. To execute this command the user must be the owner of "
+"the procedure(s). The argument types to the procedure(s) usually must be "
+"specified, since several different procedures can exist with the same name "
+"and different argument lists."
+msgstr ""
+"<command>DROP PROCEDURE</command> supprime la définition d'une procédure "
+"existante ou de plusieurs. Pour exécuter cette commande, l'utilisateur doit "
+"être le propriétaire des procédures. Les types des arguments des procédures "
+"doivent être spécifiés, car plusieurs procédures différentes peuvent "
+"coexister avec le même nom et des listes d'arguments différentes."
+
+#. refentry/refsect1/title
+#: ref/drop_procedure.sgml:42
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_procedure.sgml:46
+msgid "<literal>IF EXISTS</literal>"
+msgstr "<literal>IF EXISTS</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_procedure.sgml:49
+msgid ""
+"Do not throw an error if the procedure does not exist. A notice is issued in "
+"this case."
+msgstr ""
+"Ne génère pas d'erreur si la procédure n'existe pas. Une notification est "
+"fournie dans ce cas."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_procedure.sgml:56
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_procedure.sgml:59
+msgid "The name (optionally schema-qualified) of an existing procedure."
+msgstr ""
+"Le nom d'une procédure existante (éventuellement qualifié par le schéma)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_procedure.sgml:65
+msgid "<replaceable class=\"parameter\">argmode</replaceable>"
+msgstr "<replaceable class=\"parameter\">mode_arg</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_procedure.sgml:69
+msgid ""
+"The mode of an argument: <literal>IN</literal>, <literal>OUT</literal>, "
+"<literal>INOUT</literal>, or <literal>VARIADIC</literal>. If omitted, the "
+"default is <literal>IN</literal> (but see below)."
+msgstr ""
+"Le mode d'un argument&nbsp;: <literal>IN</literal>, <literal>OUT</literal>, "
+"<literal>INOUT</literal> ou <literal>VARIADIC</literal>. Si non précisé, le "
+"défaut est <literal>IN</literal> (mais voir ci-dessous)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_procedure.sgml:77
+msgid "<replaceable class=\"parameter\">argname</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_arg</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_procedure.sgml:81
+msgid ""
+"The name of an argument. Note that <command>DROP PROCEDURE</command> does not"
+" actually pay any attention to argument names, since only the argument data "
+"types are used to determine the procedure's identity."
+msgstr ""
+"Le nom d'un argument. Notez que <command>DROP PROCEDURE</command> ne fait pas"
+" vraiment attention aux noms des arguments, puisqu'il n'a besoin que des "
+"types des arguments pour déterminer la procédure."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_procedure.sgml:90
+msgid "<replaceable class=\"parameter\">argtype</replaceable>"
+msgstr "<replaceable class=\"parameter\">type_arg</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_procedure.sgml:94
+msgid ""
+"The data type(s) of the procedure's arguments (optionally schema-qualified), "
+"if any. See below for details."
+msgstr ""
+"Les types de données des arguments de la procédure (éventuellement qualifiés "
+"par le schéma), s'il y en a. Voir ci-dessous pour les détails."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_procedure.sgml:102
+msgid "<literal>CASCADE</literal>"
+msgstr "<literal>CASCADE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_procedure.sgml:105
+msgid ""
+"Automatically drop objects that depend on the procedure, and in turn all "
+"objects that depend on those objects (see <xref linkend=\"ddl-depend\"/>)."
+msgstr ""
+"Supprime automatiquement les objets qui dépendent de la procédure, puis à "
+"leur tour tous les objets qui dépendent de ces objets. (voir <xref "
+"linkend=\"ddl-depend\"/>)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_procedure.sgml:113
+msgid "<literal>RESTRICT</literal>"
+msgstr "<literal>RESTRICT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_procedure.sgml:116
+msgid ""
+"Refuse to drop the procedure if any objects depend on it. This is the "
+"default."
+msgstr ""
+"Refuse de supprimer une procédure si un objet en dépend. C'est le "
+"comportement par défaut."
+
+#. refentry/refsect1/title
+#: ref/drop_procedure.sgml:125
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/drop_procedure.sgml:128
+msgid ""
+"If there is only one procedure of the given name, the argument list can be "
+"omitted. Omit the parentheses too in this case."
+msgstr ""
+"S'il n'existe qu'une seule procédure de ce nom, la liste d'arguments est "
+"omise. Omettez aussi les parenthèses dans ce cas."
+
+#. refentry/refsect1/para
+#: ref/drop_procedure.sgml:133
+msgid ""
+"In <productname>PostgreSQL</productname>, it's sufficient to list the input "
+"(including <literal>INOUT</literal>) arguments, because no two routines of "
+"the same name are allowed to share the same input-argument list. Moreover, "
+"the <command>DROP</command> command will not actually check that you wrote "
+"the types of <literal>OUT</literal> arguments correctly; so any arguments "
+"that are explicitly marked <literal>OUT</literal> are just noise. But writing"
+" them is recommendable for consistency with the corresponding "
+"<command>CREATE</command> command."
+msgstr ""
+"Dans <productname>PostgreSQL</productname>, il est suffisant de lister les "
+"arguments enentrée(en incluant arguments <literal>INOUT</literal>) parce "
+"qu'il n'est pas autorisé que deux routines qui partagent le même nom aient la"
+" même liste d'arguments en entrée. De plus, la commande "
+"<command>DROP</command> ne vérifiera pas que vous avez écrit les arguments "
+"<literal>OUT</literal> correctement&nbsp;; donc tout argument explicitement "
+"marqué <literal>OUT</literal> n'est que du bruit. Les indiquer est recommandé"
+" par cohérence avec la commande <command>CREATE</command>."
+
+#. refentry/refsect1/para
+#: ref/drop_procedure.sgml:145
+msgid ""
+"For compatibility with the SQL standard, it is also allowed to write all the "
+"argument data types (including those of <literal>OUT</literal> arguments) "
+"without any <replaceable class=\"parameter\">argmode</replaceable> markers. "
+"When this is done, the types of the procedure's <literal>OUT</literal> "
+"argument(s) <emphasis>will</emphasis> be verified against the command. This "
+"provision creates an ambiguity, in that when the argument list contains no "
+"<replaceable class=\"parameter\">argmode</replaceable> markers, it's unclear "
+"which rule is intended. The <command>DROP</command> command will attempt the "
+"lookup both ways, and will throw an error if two different procedures are "
+"found. To avoid the risk of such ambiguity, it's recommendable to write "
+"<literal>IN</literal> markers explicitly rather than letting them be "
+"defaulted, thus forcing the traditional <productname>PostgreSQL</productname>"
+" interpretation to be used."
+msgstr ""
+"Par compatibilité avec le standard SQL, il est aussi autorisé d'écrire tous "
+"les types de données des arguments (en incluant les arguments "
+"<literal>OUT</literal>) sans marqueurs <replaceable "
+"class=\"parameter\">argmode</replaceable>. Quand c'est fait, les types des "
+"arguments <literal>OUT</literal> de la procédure <emphasis>seront</emphasis> "
+"vérifiés avec lacommande. Cette provision crée une ambiguité, dans le fait "
+"que, quand la liste d'arguments ne contient aucun marqueurs <replaceable "
+"class=\"parameter\">argmode</replaceable>, il n'est pas clair de savoir quel "
+"règle suivre. La commande <command>DROP</command> tentera une recherche dans "
+"les deux sens et renverra une erreur si deux procédures différentes sont "
+"trouvées. Pour éviter le risque d'une telle ambiguité, il est recommandé "
+"d'écrire des marqueurs <literal>IN</literal> explicitement plutôt que de les "
+"laisser par défaut, forçant l'utilisation de l'interprétation traditionnelle "
+"de <productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/para
+#: ref/drop_procedure.sgml:164
+msgid ""
+"The lookup rules just explained are also used by other commands that act on "
+"existing procedures, such as <command>ALTER PROCEDURE</command> and "
+"<command>COMMENT ON PROCEDURE</command>."
+msgstr ""
+"Les règles de recherche sont aussi utilisées par d'autres commandes qui "
+"agissent sur les procédures existantes, par exemple <command>ALTER "
+"PROCEDURE</command> et <command>COMMENT ON PROCEDURE</command>."
+
+#. refentry/refsect1/title
+#: ref/drop_procedure.sgml:171
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/drop_procedure.sgml:174
+msgid ""
+"If there is only one procedure <literal>do_db_maintenance</literal>, this "
+"command is sufficient to drop it:"
+msgstr ""
+"S'il n'existe qu'une seule procédure <literal>do_db_maintenance</literal>, "
+"cette commande est suffisante pour la supprimer&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/drop_procedure.sgml:182
+msgid "Given this procedure definition:"
+msgstr "Étant donné cette définition de procédure&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/drop_procedure.sgml:186
+msgid "any one of these commands would work to drop it:"
+msgstr "n'importe laquelle de ces commandes pourrait la supprimer&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/drop_procedure.sgml:194
+msgid "However, the last example would be ambiguous if there is also, say,"
+msgstr ""
+"Néanmoins, le dernier exemple serait ambigu s'il existait aussi, "
+"disons&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/drop_procedure.sgml:201
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/drop_procedure.sgml:204
+msgid ""
+"This command conforms to the SQL standard, with these "
+"<productname>PostgreSQL</productname> extensions:"
+msgstr ""
+"Cette commande est conforme avec le standard SQL, avec ces extensions "
+"<productname>PostgreSQL</productname> :"
+
+#. refentry/refsect1/para/itemizedlist/listitem/para
+#: ref/drop_procedure.sgml:208
+msgid "The standard only allows one procedure to be dropped per command."
+msgstr "Le standard n'autorise qu'une seule procédure supprimée par commande."
+
+#. refentry/refsect1/para/itemizedlist/listitem/para
+#: ref/drop_procedure.sgml:211
+msgid "The <literal>IF EXISTS</literal> option is an extension."
+msgstr "L'option <literal>IF EXISTS</literal> est une extension."
+
+#. refentry/refsect1/para/itemizedlist/listitem/para
+#: ref/drop_procedure.sgml:214
+msgid ""
+"The ability to specify argument modes and names is an extension, and the "
+"lookup rules differ when modes are given."
+msgstr ""
+"La capacité de spécifier les modes et noms des arguments est une extension, "
+"et les règles de recherche diffèrent lorsque les modes sont fournis."
+
+#. refentry/refsect1/title
+#: ref/drop_procedure.sgml:221
+msgid "See Also"
+msgstr "Voir aussi"

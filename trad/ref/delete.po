@@ -1,0 +1,513 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 1 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. refentry/refsect1/para
+#: ref/delete.sgml:288
+msgid "Clear the table <structname>films</structname>:"
+msgstr ""
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 49 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/delete.sgml:8 ref/delete.sgml:12
+msgid "DELETE"
+msgstr "DELETE"
+
+#. refentry/refmeta
+#: ref/delete.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/delete.sgml:18
+msgid "<refname>DELETE</refname>"
+msgstr "<refname>DELETE</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/delete.sgml:19
+msgid "delete rows of a table"
+msgstr "Supprimer des lignes d'une table"
+
+#. refentry/refsect1/title
+#: ref/delete.sgml:34
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/delete.sgml:37
+msgid ""
+"<command>DELETE</command> deletes rows that satisfy the "
+"<literal>WHERE</literal> clause from the specified table. If the "
+"<literal>WHERE</literal> clause is absent, the effect is to delete all rows "
+"in the table. The result is a valid, but empty table."
+msgstr ""
+"<command>DELETE</command> supprime de la table spécifiée les lignes qui "
+"satisfont la clause <literal>WHERE</literal>. Si la clause "
+"<literal>WHERE</literal> est absente, toutes les lignes de la table sont "
+"supprimées. Le résultat est une table valide, mais vide."
+
+#. refentry/refsect1/tip/para
+#: ref/delete.sgml:45
+msgid ""
+"<link linkend=\"sql-truncate\"><command>TRUNCATE</command></link> provides a "
+"faster mechanism to remove all rows from a table."
+msgstr ""
+"<link linkend=\"sql-truncate\"><command>TRUNCATE</command></link> fournit un "
+"mécanisme plus rapide de suppression de l'ensemble des lignes d'une table."
+
+#. refentry/refsect1/para
+#: ref/delete.sgml:51
+msgid ""
+"There are two ways to delete rows in a table using information contained in "
+"other tables in the database: using sub-selects, or specifying additional "
+"tables in the <literal>USING</literal> clause. Which technique is more "
+"appropriate depends on the specific circumstances."
+msgstr ""
+"Il existe deux façons de supprimer des lignes d'une table en utilisant les "
+"informations d'autres tables de la base de données&nbsp;: les sous-sélections"
+" ou la spécification de tables supplémentaires dans la clause "
+"<literal>USING</literal>. La technique la plus appropriée dépend des "
+"circonstances."
+
+#. refentry/refsect1/para
+#: ref/delete.sgml:59
+msgid ""
+"The optional <literal>RETURNING</literal> clause causes "
+"<command>DELETE</command> to compute and return value(s) based on each row "
+"actually deleted. Any expression using the table's columns, and/or columns of"
+" other tables mentioned in <literal>USING</literal>, can be computed. The "
+"syntax of the <literal>RETURNING</literal> list is identical to that of the "
+"output list of <command>SELECT</command>."
+msgstr ""
+"La clause <literal>RETURNING</literal> optionnelle fait que "
+"<command>DELETE</command> calcule et renvoie le(s) valeur(s) basée(s) sur "
+"chaque ligne en cours de suppression. Toute expression utilisant les colonnes"
+" de la table et/ou les colonnes de toutes les tables mentionnées dans "
+"<literal>USING</literal> peut être calculée. La syntaxe de la liste "
+"<literal>RETURNING</literal> est identique à celle de la commande "
+"<command>SELECT</command>."
+
+#. refentry/refsect1/para
+#: ref/delete.sgml:68
+msgid ""
+"You must have the <literal>DELETE</literal> privilege on the table to delete "
+"from it, as well as the <literal>SELECT</literal> privilege for any table in "
+"the <literal>USING</literal> clause or whose values are read in the "
+"<replaceable class=\"parameter\">condition</replaceable>."
+msgstr ""
+"Il est nécessaire de posséder le droit <literal>DELETE</literal> sur la table"
+" pour en supprimer des lignes, et le droit <literal>SELECT</literal> sur "
+"toute table de la clause <literal>USING</literal> et sur toute table dont les"
+" valeurs sont lues dans la <replaceable "
+"class=\"parameter\">condition</replaceable>."
+
+#. refentry/refsect1/title
+#: ref/delete.sgml:77
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/delete.sgml:81
+msgid "<replaceable class=\"parameter\">with_query</replaceable>"
+msgstr "<replaceable class=\"parameter\">requête_with</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/delete.sgml:84
+msgid ""
+"The <literal>WITH</literal> clause allows you to specify one or more "
+"subqueries that can be referenced by name in the <command>DELETE</command> "
+"query. See <xref linkend=\"queries-with\"/> and <xref linkend=\"sql-"
+"select\"/> for details."
+msgstr ""
+"La clause <literal>WITH</literal> vous permet de spécifier une ou plusieurs "
+"sous-requêtes qui peuvent être référencées par nom dans la "
+"requête<command>DELETE</command>. Voir <xref linkend=\"queries-with\"/> et "
+"<xref linkend=\"sql-select\"/> pour les détails."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/delete.sgml:93
+msgid "<replaceable class=\"parameter\">table_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_table</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/delete.sgml:96
+msgid ""
+"The name (optionally schema-qualified) of the table to delete rows from. If "
+"<literal>ONLY</literal> is specified before the table name, matching rows are"
+" deleted from the named table only. If <literal>ONLY</literal> is not "
+"specified, matching rows are also deleted from any tables inheriting from the"
+" named table. Optionally, <literal>*</literal> can be specified after the "
+"table name to explicitly indicate that descendant tables are included."
+msgstr ""
+"Le nom (éventuellement qualifié du nom du schéma) de la table dans laquelle "
+"il faut supprimer des lignes. Si <literal>ONLY</literal> est indiqué avant le"
+" nom de la table, les lignes supprimées ne concernent que la table nommée. Si"
+" <literal>ONLY</literal> n'est pas indiquée, les lignes supprimées font "
+"partie de la table nommée et de ses tables filles. En option, "
+"<literal>*</literal> peut être ajouté après le nom de la table pour indiquer "
+"explicitement que les tables filles doivent être inclues."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/delete.sgml:108
+msgid "<replaceable class=\"parameter\">alias</replaceable>"
+msgstr "<replaceable class=\"parameter\">alias</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/delete.sgml:111
+msgid ""
+"A substitute name for the target table. When an alias is provided, it "
+"completely hides the actual name of the table. For example, given "
+"<literal>DELETE FROM foo AS f</literal>, the remainder of the "
+"<command>DELETE</command> statement must refer to this table as "
+"<literal>f</literal> not <literal>foo</literal>."
+msgstr ""
+"Un nom de substitution pour la table cible. Quand un alias est fourni, il "
+"cache complètement le nom réel de la table. Par exemple, avec <literal>DELETE"
+" FROM foo AS f</literal>, le reste de l'instruction <command>DELETE</command>"
+" doit référencer la table avec <literal>f</literal> et non plus "
+"<literal>foo</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/delete.sgml:121
+msgid "<replaceable class=\"parameter\">from_item</replaceable>"
+msgstr "<replaceable class=\"parameter\">element_from</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/delete.sgml:124
+msgid ""
+"A table expression allowing columns from other tables to appear in the "
+"<literal>WHERE</literal> condition. This uses the same syntax as the <link "
+"linkend=\"sql-from\"><literal>FROM</literal></link> clause of a "
+"<command>SELECT</command> statement; for example, an alias for the table name"
+" can be specified. Do not repeat the target table as a <replaceable "
+"class=\"parameter\">from_item</replaceable> unless you wish to set up a self-"
+"join (in which case it must appear with an alias in the "
+"<replaceable>from_item</replaceable>)."
+msgstr ""
+"Une expression de table, qui permet de faire apparaître des colonnes d'autres"
+" tables dans la condition <literal>WHERE</literal>. Cela utilise la même "
+"syntaxe que la clause <xref linkend=\"sql-from\"/> d'une instruction "
+"<command>SELECT</command>&nbsp;; par exemple, un alias peut être spécifié "
+"pour un nom de table. Ne pas répéter la table cible comme un <replaceable "
+"class=\"parameter\">element_from</replaceable> sauf si vous souhaitez "
+"configurer une jointure avec elle-même (auquel cas elle doit apparaître avec "
+"un alias dans <replaceable>element_from</replaceable>)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/delete.sgml:137
+msgid "<replaceable class=\"parameter\">condition</replaceable>"
+msgstr "<replaceable class=\"parameter\">condition</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/delete.sgml:140
+msgid ""
+"An expression that returns a value of type <type>boolean</type>. Only rows "
+"for which this expression returns <literal>true</literal> will be deleted."
+msgstr ""
+"Une expression retournant une valeur de type <type>boolean</type>. Seules les"
+" lignes pour lesquelles cette expression renvoie <literal>true</literal> "
+"seront supprimées."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/delete.sgml:148
+msgid "<replaceable class=\"parameter\">cursor_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_curseur</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/delete.sgml:151
+msgid ""
+"The name of the cursor to use in a <literal>WHERE CURRENT OF</literal> "
+"condition. The row to be deleted is the one most recently fetched from this "
+"cursor. The cursor must be a non-grouping query on the "
+"<command>DELETE</command>'s target table. Note that <literal>WHERE CURRENT "
+"OF</literal> cannot be specified together with a Boolean condition. See <xref"
+" linkend=\"sql-declare\"/> for more information about using cursors with "
+"<literal>WHERE CURRENT OF</literal>."
+msgstr ""
+"Le nom du curseur à utiliser dans une condition <literal>WHERE CURRENT "
+"OF</literal>. La ligne à supprimer est la dernière ligne récupérée avec ce "
+"curseur. Le curseur doit être une requête sans regroupement sur la table "
+"cible du <command>DELETE</command>. Notez que <literal>WHERE CURRENT "
+"OF</literal> ne peut pas se voir ajouter de condition booléenne. Voir <xref "
+"linkend=\"sql-declare\" /> pour plus d'informations sur l'utilisation des "
+"curseurs avec <literal>WHERE CURRENT OF</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/delete.sgml:165
+msgid "<replaceable class=\"parameter\">output_alias</replaceable>"
+msgstr "<replaceable class=\"parameter\">alias_sortie</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/delete.sgml:168
+msgid ""
+"An optional substitute name for <literal>OLD</literal> or "
+"<literal>NEW</literal> rows in the <literal>RETURNING</literal> list."
+msgstr ""
+"Un nom de substitut optionnel pour les lignes <literal>OLD</literal> ou "
+"<literal>NEW</literal> dans la liste <literal>RETURNING</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/delete.sgml:173
+msgid ""
+"By default, old values from the target table can be returned by writing "
+"<literal>OLD.<replaceable "
+"class=\"parameter\">column_name</replaceable></literal> or "
+"<literal>OLD.*</literal>, and new values can be returned by writing "
+"<literal>NEW.<replaceable "
+"class=\"parameter\">column_name</replaceable></literal> or "
+"<literal>NEW.*</literal>. When an alias is provided, these names are hidden "
+"and the old or new rows must be referred to using the alias. For example "
+"<literal>RETURNING WITH (OLD AS o, NEW AS n) o.*, n.*</literal>."
+msgstr ""
+"Par défaut, les anciennes valeurs de la table cible peuvent être récupérées "
+"en écrivant <literal>OLD.<replaceable "
+"class=\"parameter\">nom_colonne</replaceable></literal> ou "
+"<literal>OLD.*</literal>, et les nouvelles valeurs peuvent être récupérées en"
+" écrivant <literal>NEW.<replaceable "
+"class=\"parameter\">nom_colonne</replaceable></literal> ou "
+"<literal>NEW.*</literal>. Quand un alias est fourni, ces noms sont cachés et "
+"les anciennes et nouvelles lignes doivent être désignées en utilisant "
+"l'alias. Par exemple, <literal>RETURNING WITH (OLD AS o, NEW AS n) o.*, "
+"n.*</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/delete.sgml:185
+msgid "<replaceable class=\"parameter\">output_expression</replaceable>"
+msgstr "<replaceable class=\"parameter\">expression_sortie</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/delete.sgml:188
+msgid ""
+"An expression to be computed and returned by the <command>DELETE</command> "
+"command after each row is deleted. The expression can use any column names of"
+" the table named by <replaceable class=\"parameter\">table_name</replaceable>"
+" or table(s) listed in <literal>USING</literal>. Write <literal>*</literal> "
+"to return all columns."
+msgstr ""
+"Un nom de colonne ou <literal>*</literal> peut être qualifié en utilisant "
+"<literal>OLD</literal> ou <literal>NEW</literal>, ou le <replaceable "
+"class=\"parameter\">alias_sortie</replaceable> correspondant pour "
+"<literal>OLD</literal> ou <literal>NEW</literal>, pour récupérer les "
+"anciennes ou nouvelles valeurs. Un nom de colonne non qualifié ou "
+"<literal>*</literal> ou un nom de colonne qualifié ou <literal>*</literal> en"
+" utilisant le nom de la table cible ou son alias renverra les anciennes "
+"valeurs."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/delete.sgml:196
+msgid ""
+"A column name or <literal>*</literal> may be qualified using "
+"<literal>OLD</literal> or <literal>NEW</literal>, or the corresponding "
+"<replaceable class=\"parameter\">output_alias</replaceable> for "
+"<literal>OLD</literal> or <literal>NEW</literal>, to cause old or new values "
+"to be returned. An unqualified column name, or <literal>*</literal>, or a "
+"column name or <literal>*</literal> qualified using the target table name or "
+"alias will return old values."
+msgstr ""
+"Pour un simple <command>DELETE</command>, toutes les nouvelles valeurs seront"
+" <literal>NULL</literal>. Néanmoins, si une règle <literal>ON "
+"DELETE</literal> cause à la place l'exécution d'un <command>INSERT</command> "
+"ou d'un <command>UPDATE</command>, les nouvelles valeurs pourraient être "
+"différentes de <literal>NULL</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/delete.sgml:206
+msgid ""
+"For a simple <command>DELETE</command>, all new values will be "
+"<literal>NULL</literal>. However, if an <literal>ON DELETE</literal> rule "
+"causes an <command>INSERT</command> or <command>UPDATE</command> to be "
+"executed instead, the new values may be non-<literal>NULL</literal>."
+msgstr ""
+"Une expression à calculer et renvoyée par la commande "
+"<command>DELETE</command> après chaque suppression de ligne. L'expression "
+"peut utiliser tout nom de colonne de la table nommée <replaceable "
+"class=\"parameter\">nom_table</replaceable> ou des tables listées dans la "
+"clause <literal>USING</literal>. Indiquez <literal>*</literal> pour que "
+"toutes les colonnes soient renvoyées."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/delete.sgml:215
+msgid "<replaceable class=\"parameter\">output_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_sortie</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/delete.sgml:218
+msgid "A name to use for a returned column."
+msgstr "Un nom à utiliser pour une colonne renvoyée."
+
+#. refentry/refsect1/title
+#: ref/delete.sgml:226
+msgid "Outputs"
+msgstr "Sorties"
+
+#. refentry/refsect1/para
+#: ref/delete.sgml:229
+msgid ""
+"On successful completion, a <command>DELETE</command> command returns a "
+"command tag of the form"
+msgstr ""
+"En cas de succès, une commande <command>DELETE</command> renvoie une "
+"information de la forme"
+
+#. refentry/refsect1/para
+#: ref/delete.sgml:234
+msgid ""
+"The <replaceable class=\"parameter\">count</replaceable> is the number of "
+"rows deleted. Note that the number may be less than the number of rows that "
+"matched the <replaceable class=\"parameter\">condition</replaceable> when "
+"deletes were suppressed by a <literal>BEFORE DELETE</literal> trigger. If "
+"<replaceable class=\"parameter\">count</replaceable> is 0, no rows were "
+"deleted by the query (this is not considered an error)."
+msgstr ""
+"Le <replaceable class=\"parameter\">nombre</replaceable> correspond au nombre"
+" de lignes supprimées. Notez que ce nombre peut être inférieur au nombre de "
+"lignes qui satisfont la <replaceable "
+"class=\"parameter\">condition</replaceable> lorsque les lignes ont été "
+"supprimées via un trigger <literal>BEFORE DELETE</literal>. Si <replaceable "
+"class=\"parameter\">nombre</replaceable> vaut 0, aucune ligne n'a été "
+"supprimée par cette requête (ce qui n'est pas considéré comme une erreur)."
+
+#. refentry/refsect1/para
+#: ref/delete.sgml:244
+msgid ""
+"If the <command>DELETE</command> command contains a "
+"<literal>RETURNING</literal> clause, the result will be similar to that of a "
+"<command>SELECT</command> statement containing the columns and values defined"
+" in the <literal>RETURNING</literal> list, computed over the row(s) deleted "
+"by the command."
+msgstr ""
+"Si la commande <command>DELETE</command> contient une clause "
+"<literal>RETURNING</literal>, le résultat sera similaire à celui d'une "
+"instruction <command>SELECT</command> contenant les colonnes et les valeurs "
+"définies dans la liste <literal>RETURNING</literal>, à partir de la liste des"
+" lignes supprimées par la commande."
+
+#. refentry/refsect1/title
+#: ref/delete.sgml:253
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/delete.sgml:256
+msgid ""
+"<productname>PostgreSQL</productname> lets you reference columns of other "
+"tables in the <literal>WHERE</literal> condition by specifying the other "
+"tables in the <literal>USING</literal> clause. For example, to delete all "
+"films produced by a given producer, one can do:"
+msgstr ""
+"<productname>PostgreSQL</productname> autorise les références à des colonnes "
+"d'autres tables dans la condition <literal>WHERE</literal> par la "
+"spécification des autres tables dans la clause <literal>USING</literal>. Par "
+"exemple, pour supprimer tous les films produits par un producteur "
+"donné&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/delete.sgml:264
+msgid ""
+"What is essentially happening here is a join between "
+"<structname>films</structname> and <structname>producers</structname>, with "
+"all successfully joined <structname>films</structname> rows being marked for "
+"deletion. This syntax is not standard. A more standard way to do it is:"
+msgstr ""
+"Pour l'essentiel, une jointure est établie entre "
+"<structname>films</structname> et <structname>producteurs</structname> avec "
+"toutes les lignes jointes marquées pour suppression. Cette syntaxe n'est pas "
+"standard. Une façon plus standard de procéder consiste à utiliser une sous-"
+"selection&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/delete.sgml:272
+msgid ""
+"In some cases the join style is easier to write or faster to execute than the"
+" sub-select style."
+msgstr ""
+"Dans certains cas, la jointure est plus facile à écrire ou plus rapide à "
+"exécuter que la sous-sélection."
+
+#. refentry/refsect1/title
+#: ref/delete.sgml:278
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/delete.sgml:281
+msgid "Delete all films but musicals:"
+msgstr "Supprimer tous les films qui ne sont pas des films musicaux&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/delete.sgml:295
+msgid "Delete completed tasks, returning full details of the deleted rows:"
+msgstr ""
+"Supprimer les tâches terminées tout en renvoyant le détail complet des lignes"
+" supprimées&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/delete.sgml:302
+msgid ""
+"Delete the row of <structname>tasks</structname> on which the cursor "
+"<literal>c_tasks</literal> is currently positioned:"
+msgstr ""
+"Supprimer la ligne de <structname>taches</structname> sur lequel est "
+"positionné le curseur <literal>c_taches</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/delete.sgml:310
+msgid ""
+"While there is no <literal>LIMIT</literal> clause for "
+"<command>DELETE</command>, it is possible to get a similar effect using the "
+"same method described in <link linkend=\"update-limit\">the documentation of "
+"<command>UPDATE</command></link>:"
+msgstr ""
+"Bien qu'il n'existe pas de clause <literal>LIMIT</literal> pour "
+"<command>DELETE</command>, il est possible d'obtenir un effet similaire en "
+"utilisant la méthode décrite dans <link linkend=\"update-limit\">la "
+"documentation de <command>UPDATE</command></link>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/delete.sgml:326
+msgid ""
+"This use of <structfield>ctid</structfield> is only safe because the query is"
+" repeatedly run, avoiding the problem of changed "
+"<structfield>ctid</structfield>s."
+msgstr ""
+"Cette utilisation de <structfield>ctid</structfield> est correcte parce que "
+"la requête est exécutée de façon répétée, évitant le problème des "
+"<structfield>ctid</structfield> modifiés."
+
+#. refentry/refsect1/title
+#: ref/delete.sgml:333
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/delete.sgml:336
+msgid ""
+"This command conforms to the <acronym>SQL</acronym> standard, except that the"
+" <literal>USING</literal> and <literal>RETURNING</literal> clauses are "
+"<productname>PostgreSQL</productname> extensions, as is the ability to use "
+"<literal>WITH</literal> with <command>DELETE</command>."
+msgstr ""
+"Cette commande est conforme au standard SQL, à l'exception des clauses "
+"<literal>USING</literal> et <literal>RETURNING</literal>, qui sont des "
+"extensions de <productname>PostgreSQL</productname>, comme la possibilité "
+"d'utiliser la clause <literal>WITH</literal> avec <command>DELETE</command>."
+
+#. refentry/refsect1/title
+#: ref/delete.sgml:344
+msgid "See Also"
+msgstr "Voir aussi"

@@ -1,0 +1,1237 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 1 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_trigger.sgml:330
+msgid "This is a noise word. Constraint triggers are always enforced."
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 1 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:481
+#, fuzzy
+#| msgid ""
+#| "A column-specific trigger (one defined using the <literal>UPDATE OF "
+#| "<replaceable>column_name</replaceable></literal> syntax) will fire when any "
+#| "of its columns are listed as targets in the <command>UPDATE</command> "
+#| "command's <literal>SET</literal> list. It is possible for a column's value to"
+#| " change even when the trigger is not fired, because changes made to the row's"
+#| " contents by <literal>BEFORE UPDATE</literal> triggers are not considered. "
+#| "Conversely, a command such as <literal>UPDATE ... SET x = x ...</literal> "
+#| "will fire a trigger on column <literal>x</literal>, even though the column's "
+#| "value did not change."
+msgid ""
+"A column-specific trigger (one defined using the <literal>UPDATE OF "
+"<replaceable>column_name</replaceable></literal> syntax) will fire when any "
+"of its columns are listed as targets in the <command>UPDATE</command> "
+"command's <literal>SET</literal> list. It is possible for a column's value to"
+" change even when the trigger is not fired, because changes made to the row's"
+" contents by <literal>BEFORE UPDATE</literal> triggers are not considered. "
+"Conversely, a command such as <literal>UPDATE ... SET x = x ...</literal> "
+"will fire a trigger on column <structfield>x</structfield>, even though the "
+"column's value did not change."
+msgstr ""
+"Un trigger sur colonne spécifique (définie en utilisant la syntaxe "
+"<literal>UPDATE OF <replaceable>nom_colonne</replaceable></literal>) se "
+"déclenchera quand une des colonnes indiquées est listée comme cible de la "
+"liste <literal>SET</literal> pour la commande <command>UPDATE</command>. Il "
+"est possible qu'une valeur de colonne change même si le trigger n'est pas "
+"déclenché parce que les modifications au contenu de la ligne par les triggers"
+" <literal>BEFORE UPDATE</literal> ne sont pas pris en compte. De même, une "
+"commande comme <literal>UPDATE ... SET x = x ...</literal> déclenchera le "
+"trigger sur la colonne <literal>x</literal>, bien que la valeur de cette "
+"colonne ne change pas."
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 108 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/create_trigger.sgml:8 ref/create_trigger.sgml:17
+msgid "CREATE TRIGGER"
+msgstr "CREATE TRIGGER"
+
+#. refentry/indexterm/primary
+#: ref/create_trigger.sgml:12
+msgid "transition tables"
+msgstr "tables de transition"
+
+#. refentry/indexterm/seealso
+#: ref/create_trigger.sgml:13
+msgid "ephemeral named relation"
+msgstr "relation nommée éphémère"
+
+#. refentry/refmeta
+#: ref/create_trigger.sgml:18
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/create_trigger.sgml:23
+msgid "<refname>CREATE TRIGGER</refname>"
+msgstr "<refname>CREATE TRIGGER</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/create_trigger.sgml:24
+msgid "define a new trigger"
+msgstr "Définir un nouveau trigger"
+
+#. refentry/refsect1/title
+#: ref/create_trigger.sgml:48
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:51
+msgid ""
+"<command>CREATE TRIGGER</command> creates a new trigger. <command>CREATE OR "
+"REPLACE TRIGGER</command> will either create a new trigger, or replace an "
+"existing trigger. The trigger will be associated with the specified table, "
+"view, or foreign table and will execute the specified function <replaceable "
+"class=\"parameter\">function_name</replaceable> when certain operations are "
+"performed on that table."
+msgstr ""
+"<command>CREATE TRIGGER</command> crée un nouveau trigger. <command>CREATE OR"
+" REPLACE TRIGGER</command> va soit créer un nouveau trigger, soit remplacer "
+"un trigger existant. Le trigger est associé à la table, à la vue ou à la "
+"table distante spécifiée et exécute la fonction <replaceable "
+"class=\"parameter\">nom_fonction</replaceable> lorsque certaines opérations "
+"sont réalisées sur cette table."
+
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:61
+msgid ""
+"To replace the current definition of an existing trigger, use <command>CREATE"
+" OR REPLACE TRIGGER</command>, specifying the existing trigger's name and "
+"parent table. All other properties are replaced."
+msgstr ""
+"Pour remplacer la définition actuelle d'un trigger existant, utilisez "
+"<command>CREATE OR REPLACE TRIGGER</command>, en indiquant le nom du trigger "
+"existant et la table parent. Toutes les autres propriétés sont remplacés."
+
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:67
+msgid ""
+"The trigger can be specified to fire before the operation is attempted on a "
+"row (before constraints are checked and the <command>INSERT</command>, "
+"<command>UPDATE</command>, or <command>DELETE</command> is attempted); or "
+"after the operation has completed (after constraints are checked and the "
+"<command>INSERT</command>, <command>UPDATE</command>, or "
+"<command>DELETE</command> has completed); or instead of the operation (in the"
+" case of inserts, updates or deletes on a view). If the trigger fires before "
+"or instead of the event, the trigger can skip the operation for the current "
+"row, or change the row being inserted (for <command>INSERT</command> and "
+"<command>UPDATE</command> operations only). If the trigger fires after the "
+"event, all changes, including the effects of other triggers, are "
+"<quote>visible</quote> to the trigger."
+msgstr ""
+"L'appel du trigger peut avoir lieu avant que l'opération ne soit tentée sur "
+"une ligne (avant la vérification des contraintes et la tentative "
+"d'<command>INSERT</command>, <command>UPDATE</command> ou "
+"<command>DELETE</command>) ou une fois que l'opération est terminée (après la"
+" vérification des contraintes et la fin de la commande "
+"<command>INSERT</command>, <command>UPDATE</command> ou "
+"<command>DELETE</command>)&nbsp;; ou bien en remplacement de l'opération "
+"(dans le cas d'opérations INSERT, UPDATE ou DELETE sur une vue). Si le "
+"trigger est lancé avant l'événement ou en remplacement de l'événement, le "
+"trigger peut ignorer l'opération sur la ligne courante ou modifier la ligne "
+"en cours d'insertion (uniquement pour les opérations "
+"<command>INSERT</command> et <command>UPDATE</command>). Si le trigger est "
+"activé après l'événement, toute modification, dont celles effectuées par les "
+"autres triggers, est <quote>visible</quote> par le trigger."
+
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:84
+msgid ""
+"A trigger that is marked <literal>FOR EACH ROW</literal> is called once for "
+"every row that the operation modifies. For example, a "
+"<command>DELETE</command> that affects 10 rows will cause any <literal>ON "
+"DELETE</literal> triggers on the target relation to be called 10 separate "
+"times, once for each deleted row. In contrast, a trigger that is marked "
+"<literal>FOR EACH STATEMENT</literal> only executes once for any given "
+"operation, regardless of how many rows it modifies (in particular, an "
+"operation that modifies zero rows will still result in the execution of any "
+"applicable <literal>FOR EACH STATEMENT</literal> triggers)."
+msgstr ""
+"Un trigger marqué <literal>FOR EACH ROW</literal> est appelé pour chaque "
+"ligne que l'opération modifie. Par exemple, un <command>DELETE</command> "
+"affectant dix lignes entraîne dix appels distincts de tout trigger "
+"<literal>ON DELETE</literal> sur la relation cible, une fois par ligne "
+"supprimée. Au contraire, un trigger marqué <literal>FOR EACH "
+"STATEMENT</literal> ne s'exécute qu'une fois pour une opération donnée, "
+"quelque soit le nombre de lignes modifiées (en particulier, une opération qui"
+" ne modifie aucune ligne résulte toujours en l'exécution des triggers "
+"<literal>FOR EACH STATEMENT</literal> applicables)."
+
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:97
+msgid ""
+"Triggers that are specified to fire <literal>INSTEAD OF</literal> the trigger"
+" event must be marked <literal>FOR EACH ROW</literal>, and can only be "
+"defined on views. <literal>BEFORE</literal> and <literal>AFTER</literal> "
+"triggers on a view must be marked as <literal>FOR EACH STATEMENT</literal>."
+msgstr ""
+"Les triggers définis en remplacement (<literal>INSTEAD OF</literal>) doivent "
+"obligatoirement être marqués <literal>FOR EACH ROW</literal>, et ne peuvent "
+"être définis que sur des vues. Les triggers <literal>BEFORE</literal> et "
+"<literal>AFTER</literal> portant sur des vues devront quant à eux être "
+"marqués <literal>FOR EACH STATEMENT</literal>."
+
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:104
+msgid ""
+"In addition, triggers may be defined to fire for <command>TRUNCATE</command>,"
+" though only <literal>FOR EACH STATEMENT</literal>."
+msgstr ""
+"Les triggers peuvent également être définis pour l'événement "
+"<command>TRUNCATE</command>, mais ne pourront, dans ce cas, qu'être marqués "
+"<literal>FOR EACH STATEMENT</literal>."
+
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:110
+msgid ""
+"The following table summarizes which types of triggers may be used on tables,"
+" views, and foreign tables:"
+msgstr ""
+"Le tableau suivant récapitule quels types de triggers peuvent être utilisés "
+"sur les tables, les vues et les tables distantes&nbsp;:"
+
+#. refentry/refsect1/informaltable/tgroup/thead/row/entry
+#: ref/create_trigger.sgml:118
+msgid "When"
+msgstr "Déclenchement"
+
+#. refentry/refsect1/informaltable/tgroup/thead/row/entry
+#: ref/create_trigger.sgml:119
+msgid "Event"
+msgstr "Événement"
+
+#. refentry/refsect1/informaltable/tgroup/thead/row/entry
+#: ref/create_trigger.sgml:120
+msgid "Row-level"
+msgstr "Niveau ligne"
+
+#. refentry/refsect1/informaltable/tgroup/thead/row/entry
+#: ref/create_trigger.sgml:121
+msgid "Statement-level"
+msgstr "Niveau instruction"
+
+#. refentry/refsect1/informaltable/tgroup/tbody/row/entry
+#: ref/create_trigger.sgml:126 ref/create_trigger.sgml:246
+msgid "<literal>BEFORE</literal>"
+msgstr "<literal>BEFORE</literal>"
+
+#. refentry/refsect1/informaltable/tgroup/tbody/row/entry
+#: ref/create_trigger.sgml:127 ref/create_trigger.sgml:138
+#: ref/create_trigger.sgml:149
+msgid ""
+"<command>INSERT</command>/<command>UPDATE</command>/<command>DELETE</command>"
+msgstr ""
+"<command>INSERT</command>/<command>UPDATE</command>/<command>DELETE</command>"
+
+#. refentry/refsect1/informaltable/tgroup/tbody/row/entry
+#: ref/create_trigger.sgml:128 ref/create_trigger.sgml:134
+#: ref/create_trigger.sgml:139 ref/create_trigger.sgml:145
+msgid "Tables and foreign tables"
+msgstr "Tables et tables distantes"
+
+#. refentry/refsect1/informaltable/tgroup/tbody/row/entry
+#: ref/create_trigger.sgml:129 ref/create_trigger.sgml:140
+msgid "Tables, views, and foreign tables"
+msgstr "Tables, vues et tables distantes"
+
+#. refentry/refsect1/informaltable/tgroup/tbody/row/entry
+#: ref/create_trigger.sgml:132 ref/create_trigger.sgml:143
+#: ref/create_trigger.sgml:154
+msgid "<command>TRUNCATE</command>"
+msgstr "<command>TRUNCATE</command>"
+
+#. refentry/refsect1/informaltable/tgroup/tbody/row/entry
+#: ref/create_trigger.sgml:137 ref/create_trigger.sgml:247
+msgid "<literal>AFTER</literal>"
+msgstr "<literal>AFTER</literal>"
+
+#. refentry/refsect1/informaltable/tgroup/tbody/row/entry
+#: ref/create_trigger.sgml:148 ref/create_trigger.sgml:248
+msgid "<literal>INSTEAD OF</literal>"
+msgstr "<literal>INSTEAD OF</literal>"
+
+#. refentry/refsect1/informaltable/tgroup/tbody/row/entry
+#: ref/create_trigger.sgml:150
+msgid "Views"
+msgstr "Vues"
+
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:163
+msgid ""
+"Also, a trigger definition can specify a Boolean <literal>WHEN</literal> "
+"condition, which will be tested to see whether the trigger should be fired. "
+"In row-level triggers the <literal>WHEN</literal> condition can examine the "
+"old and/or new values of columns of the row. Statement-level triggers can "
+"also have <literal>WHEN</literal> conditions, although the feature is not so "
+"useful for them since the condition cannot refer to any values in the table."
+msgstr ""
+"En outre, la définition d'un trigger peut spécifier une condition "
+"<literal>WHEN</literal> qui sera testée pour vérifier si le trigger doit "
+"réellement être déclenché. Dans les triggers au niveau ligne, la condition "
+"<literal>WHEN</literal> peut examiner l'ancienne et/ou la nouvelle valeurs "
+"des colonnes de la ligne. Les triggers au niveau instruction peuvent aussi "
+"avoir des conditions <literal>WHEN</literal>, bien que la fonctionnalité "
+"n'est pas aussi utile pour elles car la condition ne peut pas faire référence"
+" aux valeurs de la table."
+
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:173
+msgid ""
+"If multiple triggers of the same kind are defined for the same event, they "
+"will be fired in alphabetical order by name."
+msgstr ""
+"Si plusieurs triggers du même genre sont définis pour le même événement, ils "
+"sont déclenchés suivant l'ordre alphabétique de leur nom."
+
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:178
+msgid ""
+"When the <literal>CONSTRAINT</literal> option is specified, this command "
+"creates a <firstterm>constraint trigger</firstterm>."
+msgstr ""
+"Lorsque l'option <literal>CONSTRAINT</literal> est spécifiée, cette commande "
+"crée un <firstterm>trigger contrainte</firstterm>."
+
+#. refentry/refsect1/para/indexterm/primary
+#: ref/create_trigger.sgml:179
+msgid "trigger"
+msgstr "trigger"
+
+#. refentry/refsect1/para/indexterm/secondary
+#: ref/create_trigger.sgml:180
+msgid "constraint trigger"
+msgstr "constraint trigger"
+
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:181
+msgid ""
+"This is the same as a regular trigger except that the timing of the trigger "
+"firing can be adjusted using <link linkend=\"sql-set-"
+"constraints\"><command>SET CONSTRAINTS</command></link>. Constraint triggers "
+"must be <literal>AFTER ROW</literal> triggers on plain tables (not foreign "
+"tables). They can be fired either at the end of the statement causing the "
+"triggering event, or at the end of the containing transaction; in the latter "
+"case they are said to be <firstterm>deferred</firstterm>. A pending deferred-"
+"trigger firing can also be forced to happen immediately by using <command>SET"
+" CONSTRAINTS</command>. Constraint triggers are expected to raise an "
+"exception when the constraints they implement are violated."
+msgstr ""
+"Ce nouvel objet est identique aux triggers normaux excepté le fait que le "
+"moment de déclenchement peut alors être ajusté via l'utilisation de <link "
+"linkend=\"sql-set-constraints\"><command>SET CONSTRAINTS</command></link>. "
+"Les triggers contraintes ne peuvent être que de type <literal>AFTER "
+"ROW</literal> sur des tables standards (pas des tables distantes). Ils "
+"peuvent être déclenchés soit à la fin de l'instruction causant l'événement, "
+"soit à la fin de la transaction ayant contenu l'instruction de "
+"déclenchement&nbsp;; dans ce dernier cas, ils sont alors définis comme "
+"<firstterm>différés</firstterm>. L'exécution d'un trigger différé peut "
+"également être forcée en utilisant l'option <command>SET "
+"CONSTRAINTS</command>. Le comportement attendu des triggers contraintes est "
+"de générer une exception en cas de violation de la contrainte qu'ils "
+"implémentent."
+
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:195
+msgid ""
+"The <literal>REFERENCING</literal> option enables collection of "
+"<firstterm>transition relations</firstterm>, which are row sets that include "
+"all of the rows inserted, deleted, or modified by the current SQL statement. "
+"This feature lets the trigger see a global view of what the statement did, "
+"not just one row at a time. This option is only allowed for an "
+"<literal>AFTER</literal> trigger on a plain table (not a foreign table). The "
+"trigger should not be a constraint trigger. Also, if the trigger is an "
+"<literal>UPDATE</literal> trigger, it must not specify a <replaceable "
+"class=\"parameter\">column_name</replaceable> list when using this option. "
+"<literal>OLD TABLE</literal> may only be specified once, and only for a "
+"trigger that can fire on <literal>UPDATE</literal> or "
+"<literal>DELETE</literal>; it creates a transition relation containing the "
+"<firstterm>before-images</firstterm> of all rows updated or deleted by the "
+"statement. Similarly, <literal>NEW TABLE</literal> may only be specified "
+"once, and only for a trigger that can fire on <literal>UPDATE</literal> or "
+"<literal>INSERT</literal>; it creates a transition relation containing the "
+"<firstterm>after-images</firstterm> of all rows updated or inserted by the "
+"statement."
+msgstr ""
+"L'option <literal>REFERENCING</literal> active la récupération des "
+"<firstterm>relations de transition</firstterm>, qui sont des ensembles de "
+"lignes incluant toutes les lignes insérées, supprimées ou modifiées par "
+"l'instruction SQL en cours. Cette fonctionnalité donne au trigger une vue "
+"globale de ce qu'a réalisé l'instruction, et non pas une vue ligne par ligne."
+" Cette option est seulement autorisée pour un trigger "
+"<literal>AFTER</literal> sur une table standard (pas une table distante). Ce "
+"trigger ne doit pas être un trigger de contrainte. De plus, si le trigger est"
+" un trigger <literal>UPDATE</literal>, il ne doit pas indiquer une liste de "
+"<replaceable class=\"parameter\">nom_colonne</replaceable> lors de "
+"l'utilisation de cette option. <literal>OLD TABLE</literal> peut seulement "
+"être indiqué une fois, et seulement pour un trigger qui est déclenché par un "
+"<literal>UPDATE</literal> ou un <literal>DELETE</literal>&nbsp;; il crée une "
+"relation de transition contenant les <firstterm>images-avant</firstterm> de "
+"toutes les lignes mises à jour ou supprimées par l'instruction. De la même "
+"façon, <literal>NEW TABLE</literal> ne peut être indiqué qu'une seule fois, "
+"et seulement pour un trigger déclenché par un <literal>UPDATE</literal> ou un"
+" <literal>INSERT</literal>&nbsp;; il crée une relation de transition "
+"contenant les <firstterm>images-après</firstterm> de toutes les lignes mises "
+"à jour ou insérées par l'instruction."
+
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:216
+msgid ""
+"<command>SELECT</command> does not modify any rows so you cannot create "
+"<command>SELECT</command> triggers. Rules and views may provide workable "
+"solutions to problems that seem to need <command>SELECT</command> triggers."
+msgstr ""
+"<command>SELECT</command> ne modifie aucune ligne&nbsp;; la création de "
+"triggers sur <command>SELECT</command> n'est donc pas possible. Les règles et"
+" vues peuvent fournir des solutions fonctionnelles aux problèmes qui "
+"nécessitent des triggers sur <command>SELECT</command>."
+
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:223
+msgid "Refer to <xref linkend=\"triggers\"/> for more information about triggers."
+msgstr ""
+"<xref linkend=\"triggers\"/> présente de plus amples informations sur les "
+"triggers."
+
+#. refentry/refsect1/title
+#: ref/create_trigger.sgml:228
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_trigger.sgml:232
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_trigger.sgml:235
+msgid ""
+"The name to give the new trigger. This must be distinct from the name of any "
+"other trigger for the same table. The name cannot be schema-qualified &mdash;"
+" the trigger inherits the schema of its table. For a constraint trigger, this"
+" is also the name to use when modifying the trigger's behavior using "
+"<command>SET CONSTRAINTS</command>."
+msgstr ""
+"Le nom du nouveau trigger. Il doit être distinct du nom de tout autre trigger"
+" sur la table. Le nom ne peut pas être qualifié d'un nom de schéma, le "
+"trigger héritant du schéma de sa table. Pour un trigger contrainte, c'est "
+"également le nom à utiliser lorsqu'il s'agira de modifier son comportement "
+"via la commande <command>SET CONSTRAINTS</command>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_trigger.sgml:251
+msgid ""
+"Determines whether the function is called before, after, or instead of the "
+"event. A constraint trigger can only be specified as "
+"<literal>AFTER</literal>."
+msgstr ""
+"Détermine si la fonction est appelée avant, après ou en remplacement de "
+"l'événement. Un trigger contrainte ne peut être spécifié "
+"qu'<literal>AFTER</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_trigger.sgml:259
+msgid "<replaceable class=\"parameter\">event</replaceable>"
+msgstr "<replaceable class=\"parameter\">evenement</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_trigger.sgml:262
+msgid ""
+"One of <literal>INSERT</literal>, <literal>UPDATE</literal>, "
+"<literal>DELETE</literal>, or <literal>TRUNCATE</literal>; this specifies the"
+" event that will fire the trigger. Multiple events can be specified using "
+"<literal>OR</literal>, except when transition relations are requested."
+msgstr ""
+"Peut-être <literal>INSERT</literal>, <literal>UPDATE</literal> ou "
+"<literal>DELETE</literal> ou <literal>TRUNCATE</literal>&nbsp;; précise "
+"l'événement qui active le trigger. Plusieurs événements peuvent être précisés"
+" en les séparant par <literal>OR</literal>, sauf quand les tables de "
+"transitions sont demandées."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_trigger.sgml:270
+msgid ""
+"For <literal>UPDATE</literal> events, it is possible to specify a list of "
+"columns using this syntax:"
+msgstr ""
+"Pour les triggers se déclenchant suite à un <literal>UPDATE</literal>, il est"
+" possible de spécifier une liste de colonnes utilisant cette syntaxe&nbsp;:"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_trigger.sgml:275
+msgid ""
+"The trigger will only fire if at least one of the listed columns is mentioned"
+" as a target of the <command>UPDATE</command> command or if one of the listed"
+" columns is a generated column that depends on a column that is the target of"
+" the <command>UPDATE</command>."
+msgstr ""
+"Le trigger se déclenchera seulement si au moins une des colonnes listées est "
+"mentionnée comme cible de la commande <command>UPDATE</command> ou si une des"
+" colonnes listées est une colonne générée qui dépend d'une colonne cible "
+"d'une commande <command>UPDATE</command>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_trigger.sgml:282
+msgid ""
+"<literal>INSTEAD OF UPDATE</literal> events do not allow a list of columns. A"
+" column list cannot be specified when requesting transition relations, "
+"either."
+msgstr ""
+"Les événements <literal>INSTEAD OF UPDATE</literal> n'acceptent pas de listes"
+" de colonnes. Une liste de colonnes ne peut pas être indiquée lorsque les "
+"tables de transition sont nécessaires."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_trigger.sgml:290
+msgid "<replaceable class=\"parameter\">table_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_table</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_trigger.sgml:293
+msgid ""
+"The name (optionally schema-qualified) of the table, view, or foreign table "
+"the trigger is for."
+msgstr ""
+"Le nom (éventuellement qualifié du nom du schéma) de la table, de la vue ou "
+"de la table distante à laquelle est rattaché le trigger."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_trigger.sgml:300
+msgid "<replaceable class=\"parameter\">referenced_table_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_table_referencee</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_trigger.sgml:303
+msgid ""
+"The (possibly schema-qualified) name of another table referenced by the "
+"constraint. This option is used for foreign-key constraints and is not "
+"recommended for general use. This can only be specified for constraint "
+"triggers."
+msgstr ""
+"Le nom d'une autre table (possiblement qualifiée par un nom de schéma) "
+"référencée par la contrainte. Cette option est à utiliser pour les "
+"contraintes de clés étrangères et n'est pas recommandée pour d'autres types "
+"d'utilisation. Elle ne peut être spécifiée que pour les triggers contraintes."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_trigger.sgml:312
+msgid "<literal>DEFERRABLE</literal>"
+msgstr "<literal>DEFERRABLE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_trigger.sgml:313
+msgid "<literal>NOT DEFERRABLE</literal>"
+msgstr "<literal>NOT DEFERRABLE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_trigger.sgml:314
+msgid "<literal>INITIALLY IMMEDIATE</literal>"
+msgstr "<literal>INITIALLY IMMEDIATE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_trigger.sgml:315
+msgid "<literal>INITIALLY DEFERRED</literal>"
+msgstr "<literal>INITIALLY DEFERRED</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_trigger.sgml:318
+msgid ""
+"The default timing of the trigger. See the <xref linkend=\"sql-"
+"createtable\"/> documentation for details of these constraint options. This "
+"can only be specified for constraint triggers."
+msgstr ""
+"La spécification du moment de déclenchement par défaut. Voir la partie <xref "
+"linkend=\"sql-createtable\"/> pour plus de détails sur cette option. Elle ne "
+"peut être spécifiée que pour les triggers contraintes."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_trigger.sgml:327
+msgid "<literal>ENFORCED</literal>"
+msgstr "<literal>ENFORCED</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_trigger.sgml:336
+msgid "<literal>REFERENCING</literal>"
+msgstr "<literal>REFERENCING</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_trigger.sgml:339
+msgid ""
+"This keyword immediately precedes the declaration of one or two relation "
+"names that provide access to the transition relations of the triggering "
+"statement."
+msgstr ""
+"Ce mot-clé précède immédiatement la déclaration d'une ou deux noms de table "
+"fournissant l'accès aux relations de transition de l'instruction trigger."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_trigger.sgml:347
+msgid "<literal>OLD TABLE</literal>"
+msgstr "<literal>OLD TABLE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_trigger.sgml:348
+msgid "<literal>NEW TABLE</literal>"
+msgstr "<literal>NEW TABLE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_trigger.sgml:351
+msgid ""
+"This clause indicates whether the following relation name is for the before-"
+"image transition relation or the after-image transition relation."
+msgstr ""
+"Cette clause indique si le nom de la relation suivante est pour la relation "
+"de transition précédente ou suivante."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_trigger.sgml:359
+msgid "<replaceable class=\"parameter\">transition_relation_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_relation_transition</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_trigger.sgml:362
+msgid ""
+"The (unqualified) name to be used within the trigger for this transition "
+"relation."
+msgstr ""
+"Le nom (non qualifié) à utiliser au sein du trigger pour cette relation de "
+"transition."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_trigger.sgml:369
+msgid "<literal>FOR EACH ROW</literal>"
+msgstr "<literal>FOR EACH ROW</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_trigger.sgml:370
+msgid "<literal>FOR EACH STATEMENT</literal>"
+msgstr "<literal>FOR EACH STATEMENT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_trigger.sgml:374
+msgid ""
+"This specifies whether the trigger function should be fired once for every "
+"row affected by the trigger event, or just once per SQL statement. If neither"
+" is specified, <literal>FOR EACH STATEMENT</literal> is the default. "
+"Constraint triggers can only be specified <literal>FOR EACH ROW</literal>."
+msgstr ""
+"Précise si la fonction trigger doit être lancée pour chaque ligne affectée "
+"par l'événement ou simplement pour chaque instruction SQL. <literal>FOR EACH "
+"STATEMENT</literal> est la valeur par défaut. Les triggers de contrainte ne "
+"peuvent être spécifiés que pour <literal>FOR EACH ROW</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_trigger.sgml:384
+msgid "<replaceable class=\"parameter\">condition</replaceable>"
+msgstr "<replaceable class=\"parameter\">condition</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_trigger.sgml:387
+msgid ""
+"A Boolean expression that determines whether the trigger function will "
+"actually be executed. If <literal>WHEN</literal> is specified, the function "
+"will only be called if the <replaceable "
+"class=\"parameter\">condition</replaceable> returns <literal>true</literal>. "
+"In <literal>FOR EACH ROW</literal> triggers, the <literal>WHEN</literal> "
+"condition can refer to columns of the old and/or new row values by writing "
+"<literal>OLD.<replaceable "
+"class=\"parameter\">column_name</replaceable></literal> or "
+"<literal>NEW.<replaceable "
+"class=\"parameter\">column_name</replaceable></literal> respectively. Of "
+"course, <literal>INSERT</literal> triggers cannot refer to "
+"<literal>OLD</literal> and <literal>DELETE</literal> triggers cannot refer to"
+" <literal>NEW</literal>."
+msgstr ""
+"Une expression booléenne qui détermine si la fonction trigger sera réellement"
+" exécutée. Si <literal>WHEN</literal> est indiqué, la fonction sera seulement"
+" appelée si la <replaceable class=\"parameter\">condition</replaceable> "
+"renvoie <literal>true</literal>. Pour les triggers <literal>FOR EACH "
+"ROW</literal>, la condition <literal>WHEN</literal> peut faire référence aux "
+"valeurs des colonnes des ancienne et nouvelle lignes en utilisant la notation"
+" <literal>OLD.<replaceable "
+"class=\"parameter\">nom_colonne</replaceable></literal> ou "
+"<literal>NEW.<replaceable "
+"class=\"parameter\">nom_colonne</replaceable></literal>, respectivement. Bien"
+" sûr, le triggers sur <literal>INSERT</literal> ne peuvent pas faire "
+"référence à <literal>OLD</literal> et ceux sur <literal>DELETE</literal> ne "
+"peuvent pas faire référence à <literal>NEW</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_trigger.sgml:401
+msgid ""
+"<literal>INSTEAD OF</literal> triggers do not support <literal>WHEN</literal>"
+" conditions."
+msgstr ""
+"Les triggers <literal>INSTEAD OF</literal> ne supportent pas de condition "
+"<literal>WHEN</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_trigger.sgml:406
+msgid ""
+"Currently, <literal>WHEN</literal> expressions cannot contain subqueries."
+msgstr ""
+"Actuellement, les expressions <literal>WHEN</literal> ne peuvent pas contenir"
+" de sous-requêtes."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_trigger.sgml:411
+msgid ""
+"Note that for constraint triggers, evaluation of the <literal>WHEN</literal> "
+"condition is not deferred, but occurs immediately after the row update "
+"operation is performed. If the condition does not evaluate to true then the "
+"trigger is not queued for deferred execution."
+msgstr ""
+"À noter que pour les triggers contraintes, l'évaluation de la clause "
+"<literal>WHEN</literal> n'est pas différée mais intervient immédiatement "
+"après que l'opération de mise à jour de la ligne soit effectuée. Si la "
+"condition n'est pas évaluée à vrai, alors le trigger n'est pas placé dans la "
+"file d'attente des exécutions différées."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_trigger.sgml:420
+msgid "<replaceable class=\"parameter\">function_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_fonction</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_trigger.sgml:423
+msgid ""
+"A user-supplied function that is declared as taking no arguments and "
+"returning type <literal>trigger</literal>, which is executed when the trigger"
+" fires."
+msgstr ""
+"Une fonction utilisateur, déclarée sans argument et renvoyant le type "
+"<literal>trigger</literal>, exécutée à l'activation du trigger."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_trigger.sgml:429
+msgid ""
+"In the syntax of <literal>CREATE TRIGGER</literal>, the keywords "
+"<literal>FUNCTION</literal> and <literal>PROCEDURE</literal> are equivalent, "
+"but the referenced function must in any case be a function, not a procedure. "
+"The use of the keyword <literal>PROCEDURE</literal> here is historical and "
+"deprecated."
+msgstr ""
+"Dans la syntaxe de <literal>CREATE TRIGGER</literal>, les mots-clés "
+"<literal>FUNCTION</literal> et <literal>PROCEDURE</literal> sont équivalents "
+"mais la fonction référencée doit dans tous les cas être une fonction, et non "
+"pas une procédure. L'utilisation du mot-clé <literal>PROCEDURE</literal> est "
+"ici historique et dépréciée."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_trigger.sgml:439
+msgid "<replaceable class=\"parameter\">arguments</replaceable>"
+msgstr "<replaceable class=\"parameter\">arguments</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_trigger.sgml:442
+msgid ""
+"An optional comma-separated list of arguments to be provided to the function "
+"when the trigger is executed. The arguments are literal string constants. "
+"Simple names and numeric constants can be written here, too, but they will "
+"all be converted to strings. Please check the description of the "
+"implementation language of the trigger function to find out how these "
+"arguments can be accessed within the function; it might be different from "
+"normal function arguments."
+msgstr ""
+"Une liste optionnelle d'arguments séparés par des virgules à fournir à la "
+"fonction lors de l'activation du trigger. Les arguments sont des chaînes "
+"littérales constantes. Il est possible d'écrire ici de simples noms et des "
+"constantes numériques mais ils sont tous convertis en chaîne. L'accès aux "
+"arguments du trigger depuis la fonction peut différer de l'accès aux "
+"arguments d'une fonction standard&nbsp;; la consultation des caractéristiques"
+" d'implantation du langage de la fonction peut alors s'avérer utile."
+
+#. refentry/refsect1/title
+#: ref/create_trigger.sgml:457
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:460
+msgid ""
+"To create or replace a trigger on a table, the user must have the "
+"<literal>TRIGGER</literal> privilege on the table. The user must also have "
+"<literal>EXECUTE</literal> privilege on the trigger function."
+msgstr ""
+"Pour créer ou remplacer un trigger sur une table, l'utilisateur doit posséder"
+" le droit <literal>TRIGGER</literal> sur la table. L'utilisateur doit aussi "
+"avoir le droit <literal>EXECUTE</literal> sur la fonction trigger."
+
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:466
+msgid ""
+"Use <link linkend=\"sql-droptrigger\"><command>DROP TRIGGER</command></link> "
+"to remove a trigger."
+msgstr ""
+"Utiliser <link linkend=\"sql-droptrigger\"><command>DROP "
+"TRIGGER</command></link> pour supprimer un trigger."
+
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:470
+msgid ""
+"Creating a row-level trigger on a partitioned table will cause an identical "
+"<quote>clone</quote> trigger to be created on each of its existing "
+"partitions; and any partitions created or attached later will have an "
+"identical trigger, too. If there is a conflictingly-named trigger on a child "
+"partition already, an error occurs unless <command>CREATE OR REPLACE "
+"TRIGGER</command> is used, in which case that trigger is replaced with a "
+"clone trigger. When a partition is detached from its parent, its clone "
+"triggers are removed."
+msgstr ""
+"Créer un trigger niveau ligne sur une table partitionnée causera la création "
+"d'un trigger <quote>clone</quote> identique sur chacune des partitions "
+"existantes&nbsp;; et toute partition créée ou attachée après aura aussi un "
+"trigger identique. S'il existe déjà un trigger de même nom sur une partition,"
+" une erreur est renvoyée sauf si <command>CREATE OR REPLACE TRIGGER</command>"
+" est utilisé, auquel cas ce trigger est remplacé avec un trigger clone. Quand"
+" une partition est détachée de son parent, ses triggers clone sont supprimés."
+
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:493
+msgid ""
+"In a <literal>BEFORE</literal> trigger, the <literal>WHEN</literal> condition"
+" is evaluated just before the function is or would be executed, so using "
+"<literal>WHEN</literal> is not materially different from testing the same "
+"condition at the beginning of the trigger function. Note in particular that "
+"the <literal>NEW</literal> row seen by the condition is the current value, as"
+" possibly modified by earlier triggers. Also, a <literal>BEFORE</literal> "
+"trigger's <literal>WHEN</literal> condition is not allowed to examine the "
+"system columns of the <literal>NEW</literal> row (such as "
+"<literal>ctid</literal>), because those won't have been set yet."
+msgstr ""
+"Dans un trigger <literal>BEFORE</literal>, la condition "
+"<literal>WHEN</literal> est évaluée juste avant l'exécution de la fonction, "
+"donc utiliser <literal>WHEN</literal> n'est pas matériellement différent de "
+"tester la même condition au début de la fonction trigger. Notez en "
+"particulier que la ligne <literal>NEW</literal> vu par la condition est sa "
+"valeur courante et possiblement modifiée par des triggers précédents. De "
+"plus, la condition <literal>WHEN</literal> d'un trigger "
+"<literal>BEFORE</literal> n'est pas autorisé à examiner les colonnes système "
+"de la ligne <literal>NEW</literal> (comme le <literal>ctid</literal>), car "
+"elles n'auront pas encore été initialisées."
+
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:505
+msgid ""
+"In an <literal>AFTER</literal> trigger, the <literal>WHEN</literal> condition"
+" is evaluated just after the row update occurs, and it determines whether an "
+"event is queued to fire the trigger at the end of statement. So when an "
+"<literal>AFTER</literal> trigger's <literal>WHEN</literal> condition does not"
+" return true, it is not necessary to queue an event nor to re-fetch the row "
+"at end of statement. This can result in significant speedups in statements "
+"that modify many rows, if the trigger only needs to be fired for a few of the"
+" rows."
+msgstr ""
+"Dans un trigger <literal>AFTER</literal>, la condition "
+"<literal>WHEN</literal> est évaluée juste après la mise à jour de la ligne et"
+" elle détermine si un événement doit déclencher le trigger à la fin de "
+"l'instruction. Donc, quand la condition <literal>WHEN</literal> d'un trigger "
+"<literal>AFTER</literal> ne renvoie pas true, il n'est pas nécessaire de "
+"préparer un événement ou de relire la ligne à la fin de l'instruction. Cela "
+"peut apporter une amélioration significative des performances dans les "
+"instructions qui modifient de nombreuses lignes, si le trigger a besoin "
+"d'être déclencher pour quelques lignes."
+
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:516
+msgid ""
+"In some cases it is possible for a single SQL command to fire more than one "
+"kind of trigger. For instance an <command>INSERT</command> with an "
+"<literal>ON CONFLICT DO UPDATE</literal> clause may cause both insert and "
+"update operations, so it will fire both kinds of triggers as needed. The "
+"transition relations supplied to triggers are specific to their event type; "
+"thus an <command>INSERT</command> trigger will see only the inserted rows, "
+"while an <command>UPDATE</command> trigger will see only the updated rows."
+msgstr ""
+"Dans certains cas, il est possible pour une seule commande SQL de déclencher "
+"plus d'un type de trigger. Par exemple, un <command>INSERT</command> avec une"
+" clause <literal>ON CONFLICT DO UPDATE</literal> peut être la cause du "
+"déclenchement d'opérations d'insertion et de mise à jour, donc il déclenchera"
+" l'exécution des deux types de trigger. Les relations de transition fournies "
+"par les triggers sont spécifique au type de l'événement. Donc un trigger "
+"<command>INSERT</command> ne verra que les lignes insérées, alors qu'un "
+"<command>UPDATE</command> ne verra que les lignes mises à jour."
+
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:527
+msgid ""
+"Row updates or deletions caused by foreign-key enforcement actions, such as "
+"<literal>ON UPDATE CASCADE</literal> or <literal>ON DELETE SET "
+"NULL</literal>, are treated as part of the SQL command that caused them (note"
+" that such actions are never deferred). Relevant triggers on the affected "
+"table will be fired, so that this provides another way in which an SQL "
+"command might fire triggers not directly matching its type. In simple cases, "
+"triggers that request transition relations will see all changes caused in "
+"their table by a single original SQL command as a single transition relation."
+" However, there are cases in which the presence of an <literal>AFTER "
+"ROW</literal> trigger that requests transition relations will cause the "
+"foreign-key enforcement actions triggered by a single SQL command to be split"
+" into multiple steps, each with its own transition relation(s). In such "
+"cases, any statement-level triggers that are present will be fired once per "
+"creation of a transition relation set, ensuring that the triggers see each "
+"affected row in a transition relation once and only once."
+msgstr ""
+"Les mises à jour et suppressions de lignes causées par des actions dûes aux "
+"clés étrangères, comme un <literal>ON UPDATE CASCADE</literal> ou un "
+"<literal>ON DELETE SET NULL</literal>, sont traitées comme faisant partie de "
+"la commande SQL qui les a causé (notez que ces actions ne sont jamais "
+"différées). Les triggers adéquats sur la table impactée seront déclenchées, "
+"donc cela fournit un autre moyen avec lequel une commande SQL pourrait "
+"déclencher des triggers ne correspondant pas directement à son type. Dans les"
+" cas simples, les triggers demandant les relations de transition verront tous"
+" les changements causés dans leur table par une commande SQL simple comme une"
+" relation de transition unique. Néanmoins, il existe des cas où la présence "
+"d'un trigger <literal>AFTER ROW</literal> réclament les relations de "
+"transition causera que les actions des clés étrangères déclenchées par une "
+"commande SQL simple soient séparées en plusieurs étapes, chacune avec ses "
+"propres relations de transition. Dans de tels cas, tout trigger de niveau "
+"instruction présent se déclenchera une fois par ensemble de relation de "
+"transition créé, s'assurant ainsi que les triggers voient bien chaque ligne "
+"affectée dans une seul relation de transition."
+
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:545
+msgid ""
+"Statement-level triggers on a view are fired only if the action on the view "
+"is handled by a row-level <literal>INSTEAD OF</literal> trigger. If the "
+"action is handled by an <literal>INSTEAD</literal> rule, then whatever "
+"statements are emitted by the rule are executed in place of the original "
+"statement naming the view, so that the triggers that will be fired are those "
+"on tables named in the replacement statements. Similarly, if the view is "
+"automatically updatable, then the action is handled by automatically "
+"rewriting the statement into an action on the view's base table, so that the "
+"base table's statement-level triggers are the ones that are fired."
+msgstr ""
+"Modifier une table partitionnée ou une table avec des enfants héritées "
+"déclenche les triggers au niveau requête attachés à cette table "
+"spécifiquement nommée, mais pas les triggers au niveau requête de ses "
+"partitions ou tables filles. Par contre, les triggers au niveau ligne sont "
+"déclenchés pour pour toutes les partitions et tables enfants affectées. Si un"
+" trigger au niveau requête a été défini avec des relations de transactions "
+"nommées par une clause <literal>REFERENCING</literal>, alors les images avant"
+" et après des lignes sont visibles pour toutes les partitions affectées et "
+"pour toutes les tables filles. Dans le cas de l'héritage, les images de ligne"
+" incluent seulement les colonnes présentes dans la table où le trigger est "
+"attaché."
+
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:558
+msgid ""
+"Modifying a partitioned table or a table with inheritance children fires "
+"statement-level triggers attached to the explicitly named table, but not "
+"statement-level triggers for its partitions or child tables. In contrast, "
+"row-level triggers are fired on the rows in affected partitions or child "
+"tables, even if they are not explicitly named in the query. If a statement-"
+"level trigger has been defined with transition relations named by a "
+"<literal>REFERENCING</literal> clause, then before and after images of rows "
+"are visible from all affected partitions or child tables. In the case of "
+"inheritance children, the row images include only columns that are present in"
+" the table that the trigger is attached to."
+msgstr ""
+"Actuellement, les triggers niveau ligne avec des relations de transition ne "
+"peuvent pas être définis sur des partitions ou des tables d'héritage. De "
+"plus, les triggers sur des tables partitionnées ne peuvent pas être "
+"<literal>INSTEAD OF</literal>."
+
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:571
+msgid ""
+"Currently, row-level triggers with transition relations cannot be defined on "
+"partitions or inheritance child tables. Also, triggers on partitioned tables "
+"may not be <literal>INSTEAD OF</literal>."
+msgstr ""
+"Actuellement, l'option <literal>OR REPLACE</literal> n'est pas supportée par "
+"les triggers de contrainte."
+
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:577
+msgid ""
+"Currently, the <literal>OR REPLACE</literal> option is not supported for "
+"constraint triggers."
+msgstr ""
+"Remplacer un trigger existant dans une transaction qui a déjà réalisée des "
+"actions de mises à jour sur la table du trigger n'est pas recommandé. Les "
+"décisions de déclenchement du trigger, ou des portions de ces décisions, qui "
+"ont déjà été réalisées ne seront pas reconsidérées, donc les effets "
+"pourraient être surprenant."
+
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:582
+msgid ""
+"Replacing an existing trigger within a transaction that has already performed"
+" updating actions on the trigger's table is not recommended. Trigger firing "
+"decisions, or portions of firing decisions, that have already been made will "
+"not be reconsidered, so the effects could be surprising."
+msgstr ""
+"Il existe quelques fonctions triggers natives pouvant être utilisées pour "
+"résoudre des problèmes communs sans avoir à écrire son propre code "
+"trigger&nbsp;; voir <xref linkend=\"functions-trigger\"/>."
+
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:590
+msgid ""
+"There are a few built-in trigger functions that can be used to solve common "
+"problems without having to write your own trigger code; see <xref "
+"linkend=\"functions-trigger\"/>."
+msgstr ""
+"Les triggers de niveau instruction sur une vue sont déclenchés uniquement si "
+"l'action sur la vue est géré par un trigger niveau ligne <literal>INSTEAD "
+"OF</literal>. Si l'action est gérée par une règle <literal>INSTEAD</literal>,"
+" alors toute instruction émise par la règle est exécutée à la place de "
+"l'instruction originale nommant la vue, pour que les triggers qui seront "
+"déclenchés soient ceux des tables nommées dans les instructions de "
+"remplacement. De façon similaire, si la vue est en mise à jour automatique, "
+"alors l'action est gérée en réécrivant automatiquement l'instruction en une "
+"action sur la table de base de la vue pour que les triggers niveau "
+"instruction de la table de base soient déclenchés."
+
+#. refentry/refsect1/title
+#: ref/create_trigger.sgml:597
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:600
+msgid ""
+"Execute the function <function>check_account_update</function> whenever a row"
+" of the table <structname>accounts</structname> is about to be updated:"
+msgstr ""
+"Exécutez la fonction <function>check_account_update</function> quand une "
+"ligne de la table <structname>accounts</structname> est sur le point d'être "
+"mise à jour&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:610
+msgid ""
+"Modify that trigger definition to only execute the function if column "
+"<structfield>balance</structfield> is specified as a target in the "
+"<command>UPDATE</command> command:"
+msgstr ""
+"Modifiez la définition du trigger pour seulement exécuter la fonction si la "
+"colonne <structfield>balance</structfield> est indiquée comme cible dans la "
+"commande <command>UPDATE</command>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:621
+msgid ""
+"This form only executes the function if column "
+"<structfield>balance</structfield> has in fact changed value:"
+msgstr ""
+"Cette forme exécute la fonction seulement si la colonne "
+"<structfield>balance</structfield> a réellement changé de valeur&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:632
+msgid ""
+"Call a function to log updates of <structname>accounts</structname>, but only"
+" if something changed:"
+msgstr ""
+"Appelle une fonction pour tracer les mises à jour de la table "
+"<structname>accounts</structname>, mais seulement si quelque chose a "
+"changé&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:643
+msgid ""
+"Execute the function <function>view_insert_row</function> for each row to "
+"insert rows into the tables underlying a view:"
+msgstr ""
+"Éxecute la fonction <function>view_insert_row</function> pour chacune des "
+"lignes à insérer dans la table sous-jacente à la vue my_view&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:653
+msgid ""
+"Execute the function <function>check_transfer_balances_to_zero</function> for"
+" each statement to confirm that the <literal>transfer</literal> rows offset "
+"to a net of zero:"
+msgstr ""
+"Exécute la fonction <function>check_transfer_balances_to_zero</function> pour"
+" chaque commande pour confirmer que les lignes de "
+"<literal>transfert</literal> engendrent un net de zéro :"
+
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:665
+msgid ""
+"Execute the function <function>check_matching_pairs</function> for each row "
+"to confirm that changes are made to matching pairs at the same time (by the "
+"same statement):"
+msgstr ""
+"Exécute la fonction <function>check_matching_pairs</function> pour chaque "
+"ligne pour confirmer que les changement sont fait sur des pairs "
+"correspondantes au même moment (par la même commande) :"
+
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:679
+msgid ""
+"<xref linkend=\"trigger-example\"/> contains a complete example of a trigger "
+"function written in C."
+msgstr ""
+"<xref linkend=\"trigger-example\"/> contient un exemple complet d'une "
+"fonction trigger écrit en C."
+
+#. refentry/refsect1/title
+#: ref/create_trigger.sgml:685
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:696
+msgid ""
+"The <command>CREATE TRIGGER</command> statement in "
+"<productname>PostgreSQL</productname> implements a subset of the "
+"<acronym>SQL</acronym> standard. The following functionalities are currently "
+"missing:"
+msgstr ""
+"L'instruction <command>CREATE TRIGGER</command> de "
+"<productname>PostgreSQL</productname> implante un sous-ensemble du standard "
+"<acronym>SQL</acronym>. Les fonctionnalités manquantes sont&nbsp;:"
+
+#. refentry/refsect1/para/itemizedlist/listitem/para
+#: ref/create_trigger.sgml:704
+msgid ""
+"While transition table names for <literal>AFTER</literal> triggers are "
+"specified using the <literal>REFERENCING</literal> clause in the standard "
+"way, the row variables used in <literal>FOR EACH ROW</literal> triggers may "
+"not be specified in a <literal>REFERENCING</literal> clause. They are "
+"available in a manner that is dependent on the language in which the trigger "
+"function is written, but is fixed for any one language. Some languages "
+"effectively behave as though there is a <literal>REFERENCING</literal> clause"
+" containing <literal>OLD ROW AS OLD NEW ROW AS NEW</literal>."
+msgstr ""
+"Bien que les tables de transition pour les triggers <literal>AFTER</literal> "
+"triggers sont spécifiés en utilisant la clause <literal>REFERENCING</literal>"
+" de la manière standard, les variables de lignes utilisées dans les triggers "
+"<literal>FOR EACH ROW</literal> peuvent ne pas être spécifiées dans la clause"
+" <literal>REFERENCING</literal>. Ils sont disponibles d'une façon qui dépend "
+"du langage dans lequel la fonction trigger est écrite, mais est fixe sur un "
+"langage. Certains langages se comportent effectivement comme s'il y avait une"
+" clause <literal>REFERENCING</literal> contenant <literal>OLD ROW AS OLD NEW "
+"ROW AS NEW</literal>."
+
+#. refentry/refsect1/para/itemizedlist/listitem/para
+#: ref/create_trigger.sgml:717
+msgid ""
+"The standard allows transition tables to be used with column-specific "
+"<literal>UPDATE</literal> triggers, but then the set of rows that should be "
+"visible in the transition tables depends on the trigger's column list. This "
+"is not currently implemented by <productname>PostgreSQL</productname>."
+msgstr ""
+"Le standard autorise l'utilisation de tables de transition avec les triggers "
+"<literal>UPDATE</literal> spécifique à une colonne mais dans ce cas, "
+"l'ensemble des lignes qui doit être visible dans les tables de transition "
+"dépend de la liste de colonnes du trigger. Ceci n'est pas encore implémenté "
+"dans <productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/para/itemizedlist/listitem/para
+#: ref/create_trigger.sgml:727
+msgid ""
+"<productname>PostgreSQL</productname> only allows the execution of a user-"
+"defined function for the triggered action. The standard allows the execution "
+"of a number of other SQL commands, such as <command>CREATE TABLE</command>, "
+"as the triggered action. This limitation is not hard to work around by "
+"creating a user-defined function that executes the desired commands."
+msgstr ""
+"<productname>PostgreSQL</productname> n'autorise comme action déclenchée que "
+"l'exécution d'une fonction utilisateur. Le standard SQL, en revanche, "
+"autorise l'exécution d'autres commandes SQL, telles que <command>CREATE "
+"TABLE</command>. Cette limitation de <productname>PostgreSQL</productname> "
+"peut être facilement contournée par la création d'une fonction utilisateur "
+"qui exécute les commandes désirées."
+
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:740
+msgid ""
+"SQL specifies that multiple triggers should be fired in time-of-creation "
+"order. <productname>PostgreSQL</productname> uses name order, which was "
+"judged to be more convenient."
+msgstr ""
+"Le standard SQL définit l'ordre de création comme ordre de lancement des "
+"triggers multiples. <productname>PostgreSQL</productname> utilise l'ordre "
+"alphabétique de leur nom, jugé plus pratique."
+
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:746
+msgid ""
+"SQL specifies that <literal>BEFORE DELETE</literal> triggers on cascaded "
+"deletes fire <emphasis>after</emphasis> the cascaded "
+"<literal>DELETE</literal> completes. The "
+"<productname>PostgreSQL</productname> behavior is for <literal>BEFORE "
+"DELETE</literal> to always fire before the delete action, even a cascading "
+"one. This is considered more consistent. There is also nonstandard behavior "
+"if <literal>BEFORE</literal> triggers modify rows or prevent updates during "
+"an update that is caused by a referential action. This can lead to constraint"
+" violations or stored data that does not honor the referential constraint."
+msgstr ""
+"Le standard SQL précise que les triggers <literal>BEFORE DELETE</literal> sur"
+" des suppressions en cascade se déclenchent <emphasis>après</emphasis> la fin"
+" du <literal>DELETE</literal> en cascade. "
+"<productname>PostgreSQL</productname> définit que <literal>BEFORE "
+"DELETE</literal> se déclenche toujours avant l'action de suppression, même "
+"lors d'une action en cascade. Cela semble plus cohérent. Il existe aussi un "
+"comportement non standard quand les triggers <literal>BEFORE</literal> "
+"modifient les lignes ou empêchent les mises à jour causées par une action "
+"référente. Ceci peut amener à des violations de contraintes ou au stockage de"
+" données qui n'honorent pas la contrainte référentielle."
+
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:758
+msgid ""
+"The ability to specify multiple actions for a single trigger using "
+"<literal>OR</literal> is a <productname>PostgreSQL</productname> extension of"
+" the SQL standard."
+msgstr ""
+"La capacité à préciser plusieurs actions pour un seul trigger avec "
+"<literal>OR</literal> est une extension "
+"<productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:764
+msgid ""
+"The ability to fire triggers for <command>TRUNCATE</command> is a "
+"<productname>PostgreSQL</productname> extension of the SQL standard, as is "
+"the ability to define statement-level triggers on views."
+msgstr ""
+"La possibilité d'exécuter un trigger suite à une commande "
+"<command>TRUNCATE</command> est une extension "
+"<productname>PostgreSQL</productname> du standard SQL, tout comme la "
+"possibilité de définir des triggers de niveau instruction sur des vues."
+
+#. refentry/refsect1/para
+#: ref/create_trigger.sgml:770
+msgid ""
+"<command>CREATE CONSTRAINT TRIGGER</command> is a "
+"<productname>PostgreSQL</productname> extension of the <acronym>SQL</acronym>"
+" standard. So is the <literal>OR REPLACE</literal> option."
+msgstr ""
+"<command>CREATE CONSTRAINT TRIGGER</command> est une extension spécifique à "
+"<productname>PostgreSQL</productname> du standard <acronym>SQL</acronym>. "
+"L'option <literal>OR REPLACE</literal> est aussi une extension."
+
+#. refentry/refsect1/title
+#: ref/create_trigger.sgml:779
+msgid "See Also"
+msgstr "Voir aussi"

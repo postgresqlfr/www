@@ -1,0 +1,279 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 32 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/alter_collation.sgml:8 ref/alter_collation.sgml:12
+msgid "ALTER COLLATION"
+msgstr "ALTER COLLATION"
+
+#. refentry/refmeta
+#: ref/alter_collation.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/alter_collation.sgml:18
+msgid "<refname>ALTER COLLATION</refname>"
+msgstr "<refname>ALTER COLLATION</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/alter_collation.sgml:19
+msgid "change the definition of a collation"
+msgstr "modifie la définition d'une collation"
+
+#. refentry/refsect1/title
+#: ref/alter_collation.sgml:33
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/alter_collation.sgml:36
+msgid ""
+"<command>ALTER COLLATION</command> changes the definition of a collation."
+msgstr ""
+"<command>ALTER COLLATION</command> modifie la définition d'une collation."
+
+#. refentry/refsect1/para
+#: ref/alter_collation.sgml:41
+msgid ""
+"You must own the collation to use <command>ALTER COLLATION</command>. To "
+"alter the owner, you must be able to <literal>SET ROLE</literal> to the new "
+"owning role, and that role must have <literal>CREATE</literal> privilege on "
+"the collation's schema. (These restrictions enforce that altering the owner "
+"doesn't do anything you couldn't do by dropping and recreating the collation."
+" However, a superuser can alter ownership of any collation anyway.)"
+msgstr ""
+"Vous devez être propriétaire de la collation pour utiliser <command>ALTER "
+"COLLATION</command>. Pour modifier le propriétaire, vous devez être capable "
+"d'utiliser <literal>SET ROLE</literal> vers le nouveau rôle propriétaire, et "
+"le rôle doit avoir le droit <literal>CREATE</literal> sur le schéma de la "
+"collation. (Ces restrictions garantissent que, en modifiant le propriétaire, "
+"vous ne pouvez rien faire qui ne soit impossible en supprimant et en recréant"
+" la collation. De toute manière, un superutilisateur peut modifier le "
+"propriétaire de n'importe quelle collation.)"
+
+#. refentry/refsect1/title
+#: ref/alter_collation.sgml:53
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_collation.sgml:57
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_collation.sgml:60
+msgid "The name (optionally schema-qualified) of an existing collation."
+msgstr ""
+"Le nom (éventuellement précédé par le schéma) d'une collation existante."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_collation.sgml:66
+msgid "<replaceable class=\"parameter\">new_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_nom</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_collation.sgml:69
+msgid "The new name of the collation."
+msgstr "Le nouveau nom de la collation."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_collation.sgml:75
+msgid "<replaceable class=\"parameter\">new_owner</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_propriétaire</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_collation.sgml:78
+msgid "The new owner of the collation."
+msgstr "Le nouveau propriétaire de la collation."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_collation.sgml:84
+msgid "<replaceable class=\"parameter\">new_schema</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_schema</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_collation.sgml:87
+msgid "The new schema for the collation."
+msgstr "Le nouveau schéma de la collation."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_collation.sgml:93
+msgid "<literal>REFRESH VERSION</literal>"
+msgstr "<literal>REFRESH VERSION</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_collation.sgml:96
+msgid ""
+"Update the collation's version. See <xref linkend=\"sql-altercollation-"
+"notes\"/> below."
+msgstr ""
+"Met à jour la version de la collation. Voir <xref linkend=\"sql-"
+"altercollation-notes\"/> ci-dessous."
+
+#. refentry/refsect1/title
+#: ref/alter_collation.sgml:105
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/alter_collation.sgml:108
+msgid ""
+"When a collation object is created, the provider-specific version of the "
+"collation is recorded in the system catalog. When the collation is used, the "
+"current version is checked against the recorded version, and a warning is "
+"issued when there is a mismatch, for example:"
+msgstr ""
+"Quand un objet de collation est créé, la version spécifique du fournisseur de"
+" la collation est enregistrée dans le catalogue système. Quand la collation "
+"est utilisée, la version courante est comparée à la version enregistrée, et "
+"un avertissement est émis en cas d'incompatibilité, par exemple&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_collation.sgml:118
+msgid ""
+"A change in collation definitions can lead to corrupt indexes and other "
+"problems because the database system relies on stored objects having a "
+"certain sort order. Generally, this should be avoided, but it can happen in "
+"legitimate circumstances, such as when upgrading the operating system to a "
+"new major version or when using <command>pg_upgrade</command> to upgrade to "
+"server binaries linked with a newer version of ICU. When this happens, all "
+"objects depending on the collation should be rebuilt, for example, using "
+"<command>REINDEX</command>. When that is done, the collation version can be "
+"refreshed using the command <literal>ALTER COLLATION ... REFRESH "
+"VERSION</literal>. This will update the system catalog to record the current "
+"collation version and will make the warning go away. Note that this does not "
+"actually check whether all affected objects have been rebuilt correctly."
+msgstr ""
+"Un changement dans des définitions de collations peut entraîner des "
+"corruptions d'index et d'autres problèmes, car le moteur de la base de "
+"données s'appuie sur le fait que les objets stockées ont un certain ordre. En"
+" général, cela devrait être évité, mais cela peut néanmoins arriver dans "
+"certaines circonstances légitimes, telles que la mise à jour d'un système "
+"d'exploitation vers une nouvelle version majeure ou comme l'utilisation de "
+"<command>pg_upgrade</command> pour mettre à jour vers des binaires du serveur"
+" liés à une version plus récente d'ICU. Dans ces circonstances, tous les "
+"objets dépendants de cette collation doivent être reconstruits, par exemple "
+"avec <command>REINDEX</command>. Cette opération terminée, la version de la "
+"collation peut être rafraîchie avec la commande <literal>ALTER COLLATION ... "
+"REFRESH VERSION</literal>. Elle mettra à jour le catalogue système avec la "
+"version courante de la collation et l'avertissement ne s'affichera plus. "
+"Notez que la commande ne vérifie pas que tous les objets affectés ont été "
+"reconstruits correctement."
+
+#. refentry/refsect1/para
+#: ref/alter_collation.sgml:134
+msgid ""
+"When using collations provided by <literal>libc</literal>, version "
+"information is recorded on systems using the GNU C library (most Linux "
+"systems), FreeBSD and Windows. When using collations provided by ICU, the "
+"version information is provided by the ICU library and is available on all "
+"platforms."
+msgstr ""
+"Avec les collations fournies par la <literal>libc</literal>, l'information "
+"sur la version est enregistrée sur les systèmes utilisant la bibliothèque C "
+"GNU (soit la plupart des systèmes sous Linux), sur FreeBSD, et Windows. Lors "
+"de l'utilisation de collations fournies par ICU, l'information de version est"
+" fournie par la bibliothèque ICU et est disponible sur toutes les "
+"plateformes."
+
+#. refentry/refsect1/note/para
+#: ref/alter_collation.sgml:142
+msgid ""
+"When using the GNU C library for collations, the C library's version is used "
+"as a proxy for the collation version. Many Linux distributions change "
+"collation definitions only when upgrading the C library, but this approach is"
+" imperfect as maintainers are free to back-port newer collation definitions "
+"to older C library releases."
+msgstr ""
+"Si les collations utilisent la bibliothèque C GNU, la version de la "
+"bibliothèque C est utilisée comme proxy pour la version de la collation. "
+"Beaucoup de distributions Linux ne changent les définitions de collation que "
+"lors des mises à jour de la bibliothèque C. Cette approche pose problème, car"
+" les mainteneurs sont libres de rétroporter des définitions de collation "
+"récentes vers des versions anciennes de la bibliothèque C."
+
+#. refentry/refsect1/note/para
+#: ref/alter_collation.sgml:149
+msgid ""
+"When using Windows for collations, version information is only available for "
+"collations defined with BCP 47 language tags such as <literal>en-"
+"US</literal>."
+msgstr ""
+"Si les collations utilisent celles de Windows, l'information de version n'est"
+" disponible que pour celles définies avec des étiquettes d'identification de "
+"langue BCP&nbsp;47, par exemple <literal>en-US</literal>."
+
+#. refentry/refsect1/para
+#: ref/alter_collation.sgml:155
+msgid ""
+"For the database default collation, there is an analogous command "
+"<literal>ALTER DATABASE ... REFRESH COLLATION VERSION</literal>."
+msgstr ""
+"Pour la collation par défaut de la base, il existe une commande analogue "
+"appelée <literal>ALTER DATABASE ... REFRESH COLLATION VERSION</literal>."
+
+#. refentry/refsect1/para
+#: ref/alter_collation.sgml:160
+msgid ""
+"The following query can be used to identify all collations in the current "
+"database that need to be refreshed and the objects that depend on them:"
+msgstr ""
+"La requête suivante peut être utilisée pour identifier toutes les collations "
+"de la base de données courante qui nécessitent d'être rafraîchies, ainsi que "
+"tous les objets qui en dépendent&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/alter_collation.sgml:173
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/alter_collation.sgml:176
+msgid ""
+"To rename the collation <literal>de_DE</literal> to "
+"<literal>german</literal>:"
+msgstr ""
+"Pour renommer la collation <literal>de_DE</literal> en "
+"<literal>german</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_collation.sgml:184
+msgid ""
+"To change the owner of the collation <literal>en_US</literal> to "
+"<literal>joe</literal>:"
+msgstr ""
+"Pour changer le propriétaire la propriété de la collation "
+"<literal>en_US</literal> par <literal>joe</literal>&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/alter_collation.sgml:192
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/alter_collation.sgml:195
+msgid ""
+"There is no <command>ALTER COLLATION</command> statement in the SQL standard."
+msgstr ""
+"Il n'y a pas de commande <command>ALTER COLLATION</command> dans le standard "
+"SQL."
+
+#. refentry/refsect1/title
+#: ref/alter_collation.sgml:201
+msgid "See Also"
+msgstr "Voir aussi"

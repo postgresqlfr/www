@@ -1,0 +1,32 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 2 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. appendix/title
+#: appendix-obsolete.sgml:4
+msgid "Obsolete or Renamed Features"
+msgstr "Fonctionnalités obsolètes ou renommées"
+
+#. appendix/para
+#: appendix-obsolete.sgml:7
+msgid ""
+"Functionality is sometimes removed from PostgreSQL, feature, setting and file"
+" names sometimes change, or documentation moves to different places. This "
+"section directs users coming from old versions of the documentation or from "
+"external links to the appropriate new location for the information they need."
+msgstr ""
+"Certaines fonctionnalités sont parfois supprimées de PostgreSQL. D'autres "
+"fonctionnalités, noms de paramètres, noms de fonctions peuvent changer. La "
+"documentation peut changer d'emplacement. Cette section dirige les "
+"utilisateurs provenant de vieilles versions de la documentation ou de liens "
+"externes vers le nouvel emplacement approprié pour l'information qu'ils "
+"recherchent."

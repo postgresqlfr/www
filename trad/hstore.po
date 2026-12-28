@@ -1,0 +1,1485 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 2 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. sect1/sect2/note/para
+#: hstore.sgml:72
+#, fuzzy
+#| msgid ""
+#| "Keep in mind that the <type>hstore</type> text format, when used for input, "
+#| "applies <emphasis>before</emphasis> any required quoting or escaping. If you "
+#| "are passing an <type>hstore</type> literal via a parameter, then no "
+#| "additional processing is needed. But if you're passing it as a quoted literal"
+#| " constant, then any single-quote characters and (depending on the setting of "
+#| "the <varname>standard_conforming_strings</varname> configuration parameter) "
+#| "backslash characters need to be escaped correctly. See <xref linkend=\"sql-"
+#| "syntax-strings\"/> for more on the handling of string constants."
+msgid ""
+"Keep in mind that the <type>hstore</type> text format, when used for input, "
+"applies <emphasis>before</emphasis> any required quoting or escaping. If you "
+"are passing an <type>hstore</type> literal via a parameter, then no "
+"additional processing is needed. But if you're passing it as a quoted literal"
+" constant, then any single-quote characters need to be escaped correctly. See"
+" <xref linkend=\"sql-syntax-strings\"/> for more on the handling of string "
+"constants."
+msgstr ""
+"Gardez en tête que le format texte <type>hstore</type>, lorsqu'il est utilisé"
+" en entrée, s'applique <emphasis>avant</emphasis> tout guillemet ou "
+"échappement nécessaire. Si vous passez une valeur littérale de type "
+"<type>hstore</type> via un paramètre, aucun traitement supplémentaire n'est "
+"nécessaire. Par contre, si vous la passez comme constante littérale entre "
+"guillemets, alors les guillemets simples et, suivant la configuration du "
+"paramètre <varname>standard_conforming_strings</varname>, les caractères "
+"antislash doivent être échappés correctement. Voir <xref linkend=\"sql-"
+"syntax-strings\"/> pour plus d'informations sur la gestion des chaînes "
+"constantes."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:601
+#, fuzzy
+#| msgid ""
+#| "<literal>select * from each('a=&gt;1,b=&gt;2')</literal> "
+#| "<returnvalue></returnvalue>"
+msgid ""
+"<literal>SELECT * FROM each('a=&gt;1,b=&gt;2')</literal> "
+"<returnvalue></returnvalue>"
+msgstr ""
+"<literal>select * from each('a=&gt;1,b=&gt;2')</literal> "
+"<returnvalue></returnvalue>"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 174 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: hstore.sgml:4
+msgid "hstore &mdash; hstore key/value datatype"
+msgstr "hstore &mdash; type de données clé/valeur hstore"
+
+#. sect1/indexterm/primary
+#: hstore.sgml:7 hstore.sgml:339
+msgid "hstore"
+msgstr "hstore"
+
+#. sect1/para
+#: hstore.sgml:11
+msgid ""
+"This module implements the <type>hstore</type> data type for storing sets of "
+"key/value pairs within a single <productname>PostgreSQL</productname> value. "
+"This can be useful in various scenarios, such as rows with many attributes "
+"that are rarely examined, or semi-structured data. Keys and values are simply"
+" text strings."
+msgstr ""
+"Ce module code le type de données <type>hstore</type>, qui permet de stocker "
+"des ensembles de paires clé/valeur dans une simple valeur "
+"<productname>PostgreSQL</productname>. Ce peut être utile dans divers cas, "
+"comme des lignes avec de nombreux attributs rarement examinés ou des données "
+"semi-structurées. Les clés et les valeurs sont de simples chaînes de texte."
+
+#. sect1/para
+#: hstore.sgml:19
+msgid ""
+"This module is considered <quote>trusted</quote>, that is, it can be "
+"installed by non-superusers who have <literal>CREATE</literal> privilege on "
+"the current database."
+msgstr ""
+"Ce module est considéré comme <quote>trusted</quote>, ce qui signifie qu'il "
+"peut être installé par des utilisateurs simples (sans attribut "
+"<literal>SUPERUSER</literal>) et qui ont l'attribut <literal>CREATE</literal>"
+" sur la base de données courante."
+
+#. sect1/sect2/title
+#: hstore.sgml:25
+msgid "<type>hstore</type> External Representation"
+msgstr "Représentation externe de <type>hstore</type>"
+
+#. sect1/sect2/para
+#: hstore.sgml:29
+msgid ""
+"The text representation of an <type>hstore</type>, used for input and output,"
+" includes zero or more <replaceable>key</replaceable> "
+"<literal>=&gt;</literal> <replaceable>value</replaceable> pairs separated by "
+"commas. Some examples:"
+msgstr ""
+"La représentation textuelle d'une valeur <type>hstore</type>, utilisée en "
+"entrée et en sortie, inclut zéro ou plusieurs paires "
+"<replaceable>clé</replaceable> <literal>=&gt;</literal> "
+"<replaceable>valeur</replaceable> séparées par des virgules. Par "
+"exemple&nbsp;:"
+
+#. sect1/sect2/para
+#: hstore.sgml:39
+msgid ""
+"The order of the pairs is not significant (and may not be reproduced on "
+"output). Whitespace between pairs or around the <literal>=&gt;</literal> sign"
+" is ignored. Double-quote keys and values that include whitespace, commas, "
+"<literal>=</literal>s or <literal>&gt;</literal>s. To include a double quote "
+"or a backslash in a key or value, escape it with a backslash."
+msgstr ""
+"L'ordre des paires n'est pas significatif (et peut ne pas être reproduit en "
+"sortie). Les espaces blancs entre les paires ou autour des signes "
+"<literal>=&gt;</literal> sont ignorés. Ajoutez des guillemets pour les clés "
+"et valeurs contenant des espaces, virgules, <literal>=</literal> ou "
+"<literal>&gt;</literal>. Pour inclure un guillemet double ou un antislash "
+"dans une clé ou une valeur, échappez-le avec un antislash."
+
+#. sect1/sect2/para
+#: hstore.sgml:47
+msgid ""
+"Each key in an <type>hstore</type> is unique. If you declare an "
+"<type>hstore</type> with duplicate keys, only one will be stored in the "
+"<type>hstore</type> and there is no guarantee as to which will be kept:"
+msgstr ""
+"Chaque clé dans un <type>hstore</type> est unique. Si vous déclarez un "
+"<type>hstore</type> avec des clés dupliquées, seule une sera stockée dans "
+"<type>hstore</type> et il n'y a pas de garantie sur celle qui sera "
+"conservée&nbsp;:"
+
+#. sect1/sect2/para
+#: hstore.sgml:60
+msgid ""
+"A value (but not a key) can be an SQL <literal>NULL</literal>. For example:"
+msgstr ""
+"Une valeur, mais pas une clé, peut être un <literal>NULL</literal> SQL. Par "
+"exemple&nbsp;:"
+
+#. sect1/sect2/para
+#: hstore.sgml:66
+msgid ""
+"The <literal>NULL</literal> keyword is case-insensitive. Double-quote the "
+"<literal>NULL</literal> to treat it as the ordinary string "
+"<quote>NULL</quote>."
+msgstr ""
+"Le mot-clé <literal>NULL</literal> est insensible à la casse. Ajoutez des "
+"guillemets autour du <literal>NULL</literal> pour qu'il soit traité comme "
+"toute autre chaîne."
+
+#. sect1/sect2/para
+#: hstore.sgml:83
+msgid ""
+"On output, double quotes always surround keys and values, even when it's not "
+"strictly necessary."
+msgstr ""
+"En sortie, mettez toujours des guillemets doubles autour des clés et valeurs,"
+" même quand cela n'est pas strictement nécessaire."
+
+#. sect1/sect2/title
+#: hstore.sgml:90
+msgid "<type>hstore</type> Operators and Functions"
+msgstr "Opérateurs et fonctions <type>hstore</type>"
+
+#. sect1/sect2/para
+#: hstore.sgml:93
+msgid ""
+"The operators provided by the <literal>hstore</literal> module are shown in "
+"<xref linkend=\"hstore-op-table\"/>, the functions in <xref linkend=\"hstore-"
+"func-table\"/>."
+msgstr ""
+"Les opérateurs fournis par le module <literal>hstore</literal> sont montrés "
+"dans <xref linkend=\"hstore-op-table\"/> et les fonctions dans <xref "
+"linkend=\"hstore-func-table\"/>."
+
+#. sect1/sect2/table/title
+#: hstore.sgml:99
+msgid "<type>hstore</type> Operators"
+msgstr "Opérateurs<type>hstore</type>"
+
+#. sect1/sect2/table/tgroup/thead/row/entry/para
+#: hstore.sgml:104
+msgid "Operator"
+msgstr "Opérateur"
+
+#. sect1/sect2/table/tgroup/thead/row/entry/para
+#: hstore.sgml:107 hstore.sgml:328
+msgid "Description"
+msgstr "Description"
+
+#. sect1/sect2/table/tgroup/thead/row/entry/para
+#: hstore.sgml:110 hstore.sgml:331
+msgid "Example(s)"
+msgstr "Exemple(s)"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:118
+msgid ""
+"<type>hstore</type> <literal>-&gt;</literal> <type>text</type> "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<type>hstore</type> <literal>-&gt;</literal> <type>text</type> "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:122
+msgid ""
+"Returns value associated with given key, or <literal>NULL</literal> if not "
+"present."
+msgstr ""
+"Renvoie la valeur associée à une clé donnée (<literal>NULL</literal> si "
+"inexistante)."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:126
+msgid ""
+"<literal>'a=&gt;x, b=&gt;y'::hstore -&gt; 'a'</literal> "
+"<returnvalue>x</returnvalue>"
+msgstr ""
+"<literal>'a=&gt;x, b=&gt;y'::hstore -&gt; 'a'</literal> "
+"<returnvalue>x</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:133
+msgid ""
+"<type>hstore</type> <literal>-&gt;</literal> <type>text[]</type> "
+"<returnvalue>text[]</returnvalue>"
+msgstr ""
+"<type>hstore</type> <literal>-&gt;</literal> <type>text[]</type> "
+"<returnvalue>text[]</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:137
+msgid ""
+"Returns values associated with given keys, or <literal>NULL</literal> if not "
+"present."
+msgstr ""
+"Retourne la valeur associée à des clés (<literal>NULL</literal> si "
+"inexistantes)."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:141
+msgid ""
+"<literal>'a=&gt;x, b=&gt;y, c=&gt;z'::hstore -&gt; ARRAY['c','a']</literal> "
+"<returnvalue>{\"z\",\"x\"}</returnvalue>"
+msgstr ""
+"<literal>'a=&gt;x, b=&gt;y, c=&gt;z'::hstore -&gt; ARRAY['c','a']</literal> "
+"<returnvalue>{\"z\",\"x\"}</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:148
+msgid ""
+"<type>hstore</type> <literal>||</literal> <type>hstore</type> "
+"<returnvalue>hstore</returnvalue>"
+msgstr ""
+"<type>hstore</type> <literal>||</literal> <type>hstore</type> "
+"<returnvalue>hstore</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:152
+msgid "Concatenates two <type>hstore</type>s."
+msgstr "Concatène deux <type>hstore</type>s."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:155
+msgid ""
+"<literal>'a=&gt;b, c=&gt;d'::hstore || 'c=&gt;x, d=&gt;q'::hstore</literal> "
+"<returnvalue>\"a\"=&gt;\"b\", \"c\"=&gt;\"x\", \"d\"=&gt;\"q\"</returnvalue>"
+msgstr ""
+"<literal>'a=&gt;b, c=&gt;d'::hstore || 'c=&gt;x, d=&gt;q'::hstore</literal> "
+"<returnvalue>\"a\"=&gt;\"b\", \"c\"=&gt;\"x\", \"d\"=&gt;\"q\"</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:162
+msgid ""
+"<type>hstore</type> <literal>?</literal> <type>text</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>hstore</type> <literal>?</literal> <type>text</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:166 hstore.sgml:619
+msgid "Does <type>hstore</type> contain key?"
+msgstr "Ce <type>hstore</type> contient-il une clé donnée&nbsp;?"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:169
+msgid "<literal>'a=&gt;1'::hstore ? 'a'</literal> <returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>'a=&gt;1'::hstore ? 'a'</literal> <returnvalue>t</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:176
+msgid ""
+"<type>hstore</type> <literal>?&amp;</literal> <type>text[]</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>hstore</type> <literal>?&amp;</literal> <type>text[]</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:180
+msgid "Does <type>hstore</type> contain all the specified keys?"
+msgstr "Ce <type>hstore</type> contient-il toutes les clés indiquées&nbsp;?"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:183
+msgid ""
+"<literal>'a=&gt;1,b=&gt;2'::hstore ?&amp; ARRAY['a','b']</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>'a=&gt;1,b=&gt;2'::hstore ?&amp; ARRAY['a','b']</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:190
+msgid ""
+"<type>hstore</type> <literal>?|</literal> <type>text[]</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>hstore</type> <literal>?|</literal> <type>text[]</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:194
+msgid "Does <type>hstore</type> contain any of the specified keys?"
+msgstr "Ce <type>hstore</type> contient-il une des clés indiquées&nbsp;?"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:197
+msgid ""
+"<literal>'a=&gt;1,b=&gt;2'::hstore ?| ARRAY['b','c']</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>'a=&gt;1,b=&gt;2'::hstore ?| ARRAY['b','c']</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:204
+msgid ""
+"<type>hstore</type> <literal>@&gt;</literal> <type>hstore</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>hstore</type> <literal>@&gt;</literal> <type>hstore</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:208
+msgid "Does left operand contain right?"
+msgstr "L'opérande gauche contient-il le droit&nbsp;?"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:211
+msgid ""
+"<literal>'a=&gt;b, b=&gt;1, c=&gt;NULL'::hstore @&gt; 'b=&gt;1'</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>'a=&gt;b, b=&gt;1, c=&gt;NULL'::hstore @&gt; 'b=&gt;1'</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:218
+msgid ""
+"<type>hstore</type> <literal>&lt;@</literal> <type>hstore</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>hstore</type> <literal>&lt;@</literal> <type>hstore</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:222
+msgid "Is left operand contained in right?"
+msgstr "L'opérande gauche est-il contenu dans le droit&nbsp;?"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:225
+msgid ""
+"<literal>'a=&gt;c'::hstore &lt;@ 'a=&gt;b, b=&gt;1, c=&gt;NULL'</literal> "
+"<returnvalue>f</returnvalue>"
+msgstr ""
+"<literal>'a=&gt;c'::hstore &lt;@ 'a=&gt;b, b=&gt;1, c=&gt;NULL'</literal> "
+"<returnvalue>f</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:232
+msgid ""
+"<type>hstore</type> <literal>-</literal> <type>text</type> "
+"<returnvalue>hstore</returnvalue>"
+msgstr ""
+"<type>hstore</type> <literal>-</literal> <type>text</type> "
+"<returnvalue>hstore</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:236
+msgid "Deletes key from left operand."
+msgstr "Supprime la clé dans l'opérande gauche."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:239
+msgid ""
+"<literal>'a=&gt;1, b=&gt;2, c=&gt;3'::hstore - 'b'::text</literal> "
+"<returnvalue>\"a\"=&gt;\"1\", \"c\"=&gt;\"3\"</returnvalue>"
+msgstr ""
+"<literal>'a=&gt;1, b=&gt;2, c=&gt;3'::hstore - 'b'::text</literal> "
+"<returnvalue>\"a\"=&gt;\"1\", \"c\"=&gt;\"3\"</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:246
+msgid ""
+"<type>hstore</type> <literal>-</literal> <type>text[]</type> "
+"<returnvalue>hstore</returnvalue>"
+msgstr ""
+"<type>hstore</type> <literal>-</literal> <type>text[]</type> "
+"<returnvalue>hstore</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:250
+msgid "Deletes keys from left operand."
+msgstr "Supprime les clés dans l'opérande gauche."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:253
+msgid ""
+"<literal>'a=&gt;1, b=&gt;2, c=&gt;3'::hstore - ARRAY['a','b']</literal> "
+"<returnvalue>\"c\"=&gt;\"3\"</returnvalue>"
+msgstr ""
+"<literal>'a=&gt;1, b=&gt;2, c=&gt;3'::hstore - ARRAY['a','b']</literal> "
+"<returnvalue>\"c\"=&gt;\"3\"</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:260
+msgid ""
+"<type>hstore</type> <literal>-</literal> <type>hstore</type> "
+"<returnvalue>hstore</returnvalue>"
+msgstr ""
+"<type>hstore</type> <literal>-</literal> <type>hstore</type> "
+"<returnvalue>hstore</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:264
+msgid "Deletes pairs from left operand that match pairs in the right operand."
+msgstr ""
+"Supprime les clés de l'opérande gauche qui correspondent à des paires de "
+"l'opérande droit."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:267
+msgid ""
+"<literal>'a=&gt;1, b=&gt;2, c=&gt;3'::hstore - 'a=&gt;4, "
+"b=&gt;2'::hstore</literal> <returnvalue>\"a\"=&gt;\"1\", "
+"\"c\"=&gt;\"3\"</returnvalue>"
+msgstr ""
+"<literal>'a=&gt;1, b=&gt;2, c=&gt;3'::hstore - 'a=&gt;4, "
+"b=&gt;2'::hstore</literal> <returnvalue>\"a\"=&gt;\"1\", "
+"\"c\"=&gt;\"3\"</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:274
+msgid ""
+"<type>anyelement</type> <literal>#=</literal> <type>hstore</type> "
+"<returnvalue>anyelement</returnvalue>"
+msgstr ""
+"<type>anyelement</type> <literal>#=</literal> <type>hstore</type> "
+"<returnvalue>anyelement</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:278 hstore.sgml:693
+msgid ""
+"Replaces fields in the left operand (which must be a composite type) with "
+"matching values from <type>hstore</type>."
+msgstr ""
+"Remplace les champs de l'opérande gauche (qui doit être un type composite) "
+"avec les valeurs correspondantes du <type>hstore</type>."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:282
+msgid ""
+"<literal>ROW(1,3) #= 'f1=>11'::hstore</literal> "
+"<returnvalue>(11,3)</returnvalue>"
+msgstr ""
+"<literal>ROW(1,3) #= 'f1=&gt;11'::hstore</literal> "
+"<returnvalue>(11,3)</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:289
+msgid ""
+"<literal>%%</literal> <type>hstore</type> <returnvalue>text[]</returnvalue>"
+msgstr ""
+"<literal>%%</literal> <type>hstore</type> <returnvalue>text[]</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:293
+msgid ""
+"Converts <type>hstore</type> to an array of alternating keys and values."
+msgstr ""
+"Convertit un <type>hstore</type> en tableau alternant les clés et les "
+"valeurs."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:297
+msgid ""
+"<literal>%% 'a=&gt;foo, b=&gt;bar'::hstore</literal> "
+"<returnvalue>{a,foo,b,bar}</returnvalue>"
+msgstr ""
+"<literal>%% 'a=&gt;foo, b=&gt;bar'::hstore</literal> "
+"<returnvalue>{a,foo,b,bar}</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:304
+msgid ""
+"<literal>%#</literal> <type>hstore</type> <returnvalue>text[]</returnvalue>"
+msgstr ""
+"<literal>%#</literal> <type>hstore</type> <returnvalue>text[]</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:308
+msgid "Converts <type>hstore</type> to a two-dimensional key/value array."
+msgstr ""
+"Convertit <type>hstore</type> en un tableau à deux dimensions clé/valeur."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:311
+msgid ""
+"<literal>%# 'a=&gt;foo, b=&gt;bar'::hstore</literal> "
+"<returnvalue>{{a,foo},{b,bar}}</returnvalue>"
+msgstr ""
+"<literal>%# 'a=&gt;foo, b=&gt;bar'::hstore</literal> "
+"<returnvalue>{{a,foo},{b,bar}}</returnvalue>"
+
+#. sect1/sect2/table/title
+#: hstore.sgml:320
+msgid "<type>hstore</type> Functions"
+msgstr "<type>hstore</type> Functions"
+
+#. sect1/sect2/table/tgroup/thead/row/entry/para
+#: hstore.sgml:325
+msgid "Function"
+msgstr "Fonction"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:340
+msgid ""
+"<function>hstore</function> ( <type>record</type> ) "
+"<returnvalue>hstore</returnvalue>"
+msgstr ""
+"<function>hstore</function> ( <type>record</type> ) "
+"<returnvalue>hstore</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:344
+msgid "Constructs an <type>hstore</type> from a record or row."
+msgstr ""
+"Construit un <type>hstore</type> à partir d'un enregistrement ou d'une ligne."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:347
+msgid ""
+"<literal>hstore(ROW(1,2))</literal> <returnvalue>\"f1\"=&gt;\"1\", "
+"\"f2\"=&gt;\"2\"</returnvalue>"
+msgstr ""
+"<literal>hstore(ROW(1,2))</literal> <returnvalue>\"f1\"=&gt;\"1\", "
+"\"f2\"=&gt;\"2\"</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:354
+msgid ""
+"<function>hstore</function> ( <type>text[]</type> ) "
+"<returnvalue>hstore</returnvalue>"
+msgstr ""
+"<function>hstore</function> ( <type>text[]</type> ) "
+"<returnvalue>hstore</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:358
+msgid ""
+"Constructs an <type>hstore</type> from an array, which may be either a "
+"key/value array, or a two-dimensional array."
+msgstr ""
+"Construit un <type>hstore</type> à partir d'un tableau, qui peut être soit un"
+" tableau clé/valeur, soit un tableau à deux dimensions."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:362
+msgid ""
+"<literal>hstore(ARRAY['a','1','b','2'])</literal> "
+"<returnvalue>\"a\"=&gt;\"1\", \"b\"=&gt;\"2\"</returnvalue>"
+msgstr ""
+"<literal>hstore(ARRAY['a','1','b','2'])</literal> "
+"<returnvalue>\"a\"=&gt;\"1\", \"b\"=&gt;\"2\"</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:366
+msgid ""
+"<literal>hstore(ARRAY[['c','3'],['d','4']])</literal> "
+"<returnvalue>\"c\"=&gt;\"3\", \"d\"=&gt;\"4\"</returnvalue>"
+msgstr ""
+"<literal>hstore(ARRAY[['c','3'],['d','4']])</literal> "
+"<returnvalue>\"c\"=&gt;\"3\", \"d\"=&gt;\"4\"</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:373
+msgid ""
+"<function>hstore</function> ( <type>text[]</type>, <type>text[]</type> ) "
+"<returnvalue>hstore</returnvalue>"
+msgstr ""
+"<function>hstore</function> ( <type>text[]</type>, <type>text[]</type> ) "
+"<returnvalue>hstore</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:377
+msgid "Constructs an <type>hstore</type> from separate key and value arrays."
+msgstr ""
+"Construit un <type>hstore</type> à partir de tableaux séparés pour les clés "
+"et les valeurs."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:380
+msgid ""
+"<literal>hstore(ARRAY['a','b'], ARRAY['1','2'])</literal> "
+"<returnvalue>\"a\"=&gt;\"1\", \"b\"=&gt;\"2\"</returnvalue>"
+msgstr ""
+"<literal>hstore(ARRAY['a','b'], ARRAY['1','2'])</literal> "
+"<returnvalue>\"a\"=&gt;\"1\", \"b\"=&gt;\"2\"</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:387
+msgid ""
+"<function>hstore</function> ( <type>text</type>, <type>text</type> ) "
+"<returnvalue>hstore</returnvalue>"
+msgstr ""
+"<function>hstore</function> ( <type>text</type>, <type>text</type> ) "
+"<returnvalue>hstore</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:391
+msgid "Makes a single-item <type>hstore</type>."
+msgstr "Construit un <type>hstore</type> à un seul élément."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:394
+msgid "<literal>hstore('a', 'b')</literal> <returnvalue>\"a\"=&gt;\"b\"</returnvalue>"
+msgstr "<literal>hstore('a', 'b')</literal> <returnvalue>\"a\"=&gt;\"b\"</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: hstore.sgml:401
+msgid "akeys"
+msgstr "akeys"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:402
+msgid ""
+"<function>akeys</function> ( <type>hstore</type> ) "
+"<returnvalue>text[]</returnvalue>"
+msgstr ""
+"<function>akeys</function> ( <type>hstore</type> ) "
+"<returnvalue>text[]</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:406
+msgid "Extracts an <type>hstore</type>'s keys as an array."
+msgstr "Extrait les clés du <type>hstore</type> dans un tableau."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:409
+msgid ""
+"<literal>akeys('a=&gt;1,b=&gt;2')</literal> <returnvalue>{a,b}</returnvalue>"
+msgstr ""
+"<literal>akeys('a=&gt;1,b=&gt;2')</literal> <returnvalue>{a,b}</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: hstore.sgml:416
+msgid "skeys"
+msgstr "skeys"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:417
+msgid ""
+"<function>skeys</function> ( <type>hstore</type> ) <returnvalue>setof "
+"text</returnvalue>"
+msgstr ""
+"<function>skeys</function> ( <type>hstore</type> ) <returnvalue>setof "
+"text</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:421
+msgid "Extracts an <type>hstore</type>'s keys as a set."
+msgstr "Extrait les clés du <type>hstore</type> dans un ensemble."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:424
+msgid "<literal>skeys('a=&gt;1,b=&gt;2')</literal> <returnvalue></returnvalue>"
+msgstr ""
+"<literal>skeys('a=&gt;1,b=&gt;2')</literal> <returnvalue></returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: hstore.sgml:435
+msgid "avals"
+msgstr "avals"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:436
+msgid ""
+"<function>avals</function> ( <type>hstore</type> ) "
+"<returnvalue>text[]</returnvalue>"
+msgstr ""
+"<function>avals</function> ( <type>hstore</type> ) "
+"<returnvalue>text[]</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:440
+msgid "Extracts an <type>hstore</type>'s values as an array."
+msgstr "Extrait les valeurs du <type>hstore</type> dans un tableau."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:443
+msgid ""
+"<literal>avals('a=&gt;1,b=&gt;2')</literal> <returnvalue>{1,2}</returnvalue>"
+msgstr ""
+"<literal>avals('a=&gt;1,b=&gt;2')</literal> <returnvalue>{1,2}</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: hstore.sgml:450
+msgid "svals"
+msgstr "svals"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:451
+msgid ""
+"<function>svals</function> ( <type>hstore</type> ) <returnvalue>setof "
+"text</returnvalue>"
+msgstr ""
+"<function>svals</function> ( <type>hstore</type> ) <returnvalue>setof "
+"text</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:455
+msgid "Extracts an <type>hstore</type>'s values as a set."
+msgstr "Extrait les valeurs du <type>hstore</type> dans un ensemble."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:458
+msgid "<literal>svals('a=&gt;1,b=&gt;2')</literal> <returnvalue></returnvalue>"
+msgstr ""
+"<literal>svals('a=&gt;1,b=&gt;2')</literal> <returnvalue></returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: hstore.sgml:469
+msgid "hstore_to_array"
+msgstr "hstore_to_array"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:470
+msgid ""
+"<function>hstore_to_array</function> ( <type>hstore</type> ) "
+"<returnvalue>text[]</returnvalue>"
+msgstr ""
+"<function>hstore_to_array</function> ( <type>hstore</type> ) "
+"<returnvalue>text[]</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:474
+msgid ""
+"Extracts an <type>hstore</type>'s keys and values as an array of alternating "
+"keys and values."
+msgstr ""
+"Extrait les clés et les valeurs du <type>hstore</type> sous la forme d'un "
+"tableau de clés et valeurs alternées."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:478
+msgid ""
+"<literal>hstore_to_array('a=&gt;1,b=&gt;2')</literal> "
+"<returnvalue>{a,1,b,2}</returnvalue>"
+msgstr ""
+"<literal>hstore_to_array('a=&gt;1,b=&gt;2')</literal> "
+"<returnvalue>{a,1,b,2}</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: hstore.sgml:485
+msgid "hstore_to_matrix"
+msgstr "hstore_to_matrix"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:486
+msgid ""
+"<function>hstore_to_matrix</function> ( <type>hstore</type> ) "
+"<returnvalue>text[]</returnvalue>"
+msgstr ""
+"<function>hstore_to_matrix</function> ( <type>hstore</type> ) "
+"<returnvalue>text[]</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:490
+msgid ""
+"Extracts an <type>hstore</type>'s keys and values as a two-dimensional array."
+msgstr ""
+"Extrait les clés et valeurs <type>hstore</type> sous la forme d'un tableau à "
+"deux dimensions."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:494
+msgid ""
+"<literal>hstore_to_matrix('a=&gt;1,b=&gt;2')</literal> "
+"<returnvalue>{{a,1},{b,2}}</returnvalue>"
+msgstr ""
+"<literal>hstore_to_matrix('a=&gt;1,b=&gt;2')</literal> "
+"<returnvalue>{{a,1},{b,2}}</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: hstore.sgml:501
+msgid "hstore_to_json"
+msgstr "hstore_to_json"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:502
+msgid ""
+"<function>hstore_to_json</function> ( <type>hstore</type> ) "
+"<returnvalue>json</returnvalue>"
+msgstr ""
+"<function>hstore_to_json</function> ( <type>hstore</type> ) "
+"<returnvalue>json</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:506
+msgid ""
+"Converts an <type>hstore</type> to a <type>json</type> value, converting all "
+"non-null values to JSON strings."
+msgstr ""
+"Convertit une valeur <type>hstore</type> en <type>json</type>, en "
+"convertissant toutes les valeurs non NULL en chaînes JSON."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:510
+msgid ""
+"This function is used implicitly when an <type>hstore</type> value is cast to"
+" <type>json</type>."
+msgstr ""
+"Cette fonction est appelée implicitement quand une valeur <type>hstore</type>"
+" est convertie vers du <type>json</type>."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:514
+msgid ""
+"<literal>hstore_to_json('\"a key\"=&gt;1, b=&gt;t, c=&gt;null, d=&gt;12345, "
+"e=&gt;012345, f=&gt;1.234, g=&gt;2.345e+4')</literal> <returnvalue>{\"a "
+"key\": \"1\", \"b\": \"t\", \"c\": null, \"d\": \"12345\", \"e\": \"012345\","
+" \"f\": \"1.234\", \"g\": \"2.345e+4\"}</returnvalue>"
+msgstr ""
+"<literal>hstore_to_json('\"a key\"=&gt;1, b=&gt;t, c=&gt;null, d=&gt;12345, "
+"e=&gt;012345, f=&gt;1.234, g=&gt;2.345e+4')</literal> <returnvalue>{\"a "
+"key\": \"1\", \"b\": \"t\", \"c\": null, \"d\": \"12345\", \"e\": \"012345\","
+" \"f\": \"1.234\", \"g\": \"2.345e+4\"}</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: hstore.sgml:521
+msgid "hstore_to_jsonb"
+msgstr "hstore_to_jsonb"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:522
+msgid ""
+"<function>hstore_to_jsonb</function> ( <type>hstore</type> ) "
+"<returnvalue>jsonb</returnvalue>"
+msgstr ""
+"<function>hstore_to_jsonb</function> ( <type>hstore</type> ) "
+"<returnvalue>jsonb</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:526
+msgid ""
+"Converts an <type>hstore</type> to a <type>jsonb</type> value, converting all"
+" non-null values to JSON strings."
+msgstr ""
+"Convertit une valeur <type>hstore</type> en <type>jsonb</type>, en "
+"convertissant toutes les valeurs non NULL en chaînes JSON."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:530
+msgid ""
+"This function is used implicitly when an <type>hstore</type> value is cast to"
+" <type>jsonb</type>."
+msgstr ""
+"Cette fonction est appelée implicitement quand une valeur <type>hstore</type>"
+" est convertie vers du <type>jsonb</type>."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:534
+msgid ""
+"<literal>hstore_to_jsonb('\"a key\"=&gt;1, b=&gt;t, c=&gt;null, d=&gt;12345, "
+"e=&gt;012345, f=&gt;1.234, g=&gt;2.345e+4')</literal> <returnvalue>{\"a "
+"key\": \"1\", \"b\": \"t\", \"c\": null, \"d\": \"12345\", \"e\": \"012345\","
+" \"f\": \"1.234\", \"g\": \"2.345e+4\"}</returnvalue>"
+msgstr ""
+"<literal>hstore_to_jsonb('\"a key\"=&gt;1, b=&gt;t, c=&gt;null, d=&gt;12345, "
+"e=&gt;012345, f=&gt;1.234, g=&gt;2.345e+4')</literal> <returnvalue>{\"a "
+"key\": \"1\", \"b\": \"t\", \"c\": null, \"d\": \"12345\", \"e\": \"012345\","
+" \"f\": \"1.234\", \"g\": \"2.345e+4\"}</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: hstore.sgml:541
+msgid "hstore_to_json_loose"
+msgstr "hstore_to_json_loose"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:542
+msgid ""
+"<function>hstore_to_json_loose</function> ( <type>hstore</type> ) "
+"<returnvalue>json</returnvalue>"
+msgstr ""
+"<function>hstore_to_json_loose</function> ( <type>hstore</type> ) "
+"<returnvalue>json</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:546
+msgid ""
+"Converts an <type>hstore</type> to a <type>json</type> value, but attempts to"
+" distinguish numerical and Boolean values so they are unquoted in the JSON."
+msgstr ""
+"Convertit un <type>hstore</type> en une valeur <type>json</type>, mais en "
+"essayant de repérer les valeurs numériques et booléennes pour qu'elles ne "
+"soient pas entre guillemets dans le JSON."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:551
+msgid ""
+"<literal>hstore_to_json_loose('\"a key\"=&gt;1, b=&gt;t, c=&gt;null, "
+"d=&gt;12345, e=&gt;012345, f=&gt;1.234, g=&gt;2.345e+4')</literal> "
+"<returnvalue>{\"a key\": 1, \"b\": true, \"c\": null, \"d\": 12345, \"e\": "
+"\"012345\", \"f\": 1.234, \"g\": 2.345e+4}</returnvalue>"
+msgstr ""
+"<literal>hstore_to_json_loose('\"a key\"=&gt;1, b=&gt;t, c=&gt;null, "
+"d=&gt;12345, e=&gt;012345, f=&gt;1.234, g=&gt;2.345e+4')</literal> "
+"<returnvalue>{\"a key\": 1, \"b\": true, \"c\": null, \"d\": 12345, \"e\": "
+"\"012345\", \"f\": 1.234, \"g\": 2.345e+4}</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: hstore.sgml:558
+msgid "hstore_to_jsonb_loose"
+msgstr "hstore_to_jsonb_loose"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:559
+msgid ""
+"<function>hstore_to_jsonb_loose</function> ( <type>hstore</type> ) "
+"<returnvalue>jsonb</returnvalue>"
+msgstr ""
+"<function>hstore_to_jsonb_loose</function> ( <type>hstore</type> ) "
+"<returnvalue>jsonb</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:563
+msgid ""
+"Converts an <type>hstore</type> to a <type>jsonb</type> value, but attempts "
+"to distinguish numerical and Boolean values so they are unquoted in the JSON."
+msgstr ""
+"Convertit un <type>hstore</type> en une valeur <type>jsonb</type>, mais en "
+"essayant de repérer les valeurs numériques et booléennes pour qu'elles ne "
+"soient pas entre guillemets dans le JSON."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:568
+msgid ""
+"<literal>hstore_to_jsonb_loose('\"a key\"=&gt;1, b=&gt;t, c=&gt;null, "
+"d=&gt;12345, e=&gt;012345, f=&gt;1.234, g=&gt;2.345e+4')</literal> "
+"<returnvalue>{\"a key\": 1, \"b\": true, \"c\": null, \"d\": 12345, \"e\": "
+"\"012345\", \"f\": 1.234, \"g\": 2.345e+4}</returnvalue>"
+msgstr ""
+"<literal>hstore_to_jsonb_loose('\"a key\"=&gt;1, b=&gt;t, c=&gt;null, "
+"d=&gt;12345, e=&gt;012345, f=&gt;1.234, g=&gt;2.345e+4')</literal> "
+"<returnvalue>{\"a key\": 1, \"b\": true, \"c\": null, \"d\": 12345, \"e\": "
+"\"012345\", \"f\": 1.234, \"g\": 2.345e+4}</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: hstore.sgml:575
+msgid "slice"
+msgstr "slice"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:576
+msgid ""
+"<function>slice</function> ( <type>hstore</type>, <type>text[]</type> ) "
+"<returnvalue>hstore</returnvalue>"
+msgstr ""
+"<function>slice</function> ( <type>hstore</type>, <type>text[]</type> ) "
+"<returnvalue>hstore</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:580
+msgid ""
+"Extracts a subset of an <type>hstore</type> containing only the specified "
+"keys."
+msgstr ""
+"Extrait un sous-ensemble d'un <type>hstore</type> contenant seulement les "
+"clés indiquées."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:584
+msgid ""
+"<literal>slice('a=&gt;1,b=&gt;2,c=&gt;3'::hstore, "
+"ARRAY['b','c','x'])</literal> <returnvalue>\"b\"=&gt;\"2\", "
+"\"c\"=&gt;\"3\"</returnvalue>"
+msgstr ""
+"<literal>slice('a=&gt;1,b=&gt;2,c=&gt;3'::hstore, "
+"ARRAY['b','c','x'])</literal> <returnvalue>\"b\"=&gt;\"2\", "
+"\"c\"=&gt;\"3\"</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: hstore.sgml:591
+msgid "each"
+msgstr "each"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:592
+msgid ""
+"<function>each</function> ( <type>hstore</type> ) <returnvalue>setof "
+"record</returnvalue> ( <parameter>key</parameter> <type>text</type>, "
+"<parameter>value</parameter> <type>text</type> )"
+msgstr ""
+"<function>each</function> ( <type>hstore</type> ) <returnvalue>setof "
+"record</returnvalue> ( <parameter>key</parameter> <type>text</type>, "
+"<parameter>value</parameter> <type>text</type> )"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:598
+msgid "Extracts an <type>hstore</type>'s keys and values as a set of records."
+msgstr ""
+"Extrait les clés et valeurs d'un <type>hstore</type> sous la forme d'un "
+"ensemble d'enregistrements."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: hstore.sgml:614
+msgid "exist"
+msgstr "exist"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:615
+msgid ""
+"<function>exist</function> ( <type>hstore</type>, <type>text</type> ) "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<function>exist</function> ( <type>hstore</type>, <type>text</type> ) "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:622
+msgid "<literal>exist('a=&gt;1', 'a')</literal> <returnvalue>t</returnvalue>"
+msgstr "<literal>exist('a=&gt;1', 'a')</literal> <returnvalue>t</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: hstore.sgml:629
+msgid "defined"
+msgstr "defined"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:630
+msgid ""
+"<function>defined</function> ( <type>hstore</type>, <type>text</type> ) "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<function>defined</function> ( <type>hstore</type>, <type>text</type> ) "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:634
+msgid ""
+"Does <type>hstore</type> contain a non-<literal>NULL</literal> value for key?"
+msgstr ""
+"Le <type>hstore</type> contient-il une valeur non <literal>NULL</literal> "
+"comme clé&nbsp;?"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:638
+msgid ""
+"<literal>defined('a=&gt;NULL', 'a')</literal> <returnvalue>f</returnvalue>"
+msgstr ""
+"<literal>defined('a=&gt;NULL', 'a')</literal> <returnvalue>f</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: hstore.sgml:645
+msgid "delete"
+msgstr "delete"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:646
+msgid ""
+"<function>delete</function> ( <type>hstore</type>, <type>text</type> ) "
+"<returnvalue>hstore</returnvalue>"
+msgstr ""
+"<function>delete</function> ( <type>hstore</type>, <type>text</type> ) "
+"<returnvalue>hstore</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:650
+msgid "Deletes pair with matching key."
+msgstr "Supprime la paire correspondant à une clé donnée."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:653
+msgid ""
+"<literal>delete('a=&gt;1,b=&gt;2', 'b')</literal> "
+"<returnvalue>\"a\"=&gt;\"1\"</returnvalue>"
+msgstr ""
+"<literal>delete('a=&gt;1,b=&gt;2', 'b')</literal> "
+"<returnvalue>\"a\"=&gt;\"1\"</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:660
+msgid ""
+"<function>delete</function> ( <type>hstore</type>, <type>text[]</type> ) "
+"<returnvalue>hstore</returnvalue>"
+msgstr ""
+"<function>delete</function> ( <type>hstore</type>, <type>text[]</type> ) "
+"<returnvalue>hstore</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:664
+msgid "Deletes pairs with matching keys."
+msgstr "Supprime toutes les paires correspondant à ces clés."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:667
+msgid ""
+"<literal>delete('a=&gt;1,b=&gt;2,c=&gt;3', ARRAY['a','b'])</literal> "
+"<returnvalue>\"c\"=&gt;\"3\"</returnvalue>"
+msgstr ""
+"<literal>delete('a=&gt;1,b=&gt;2,c=&gt;3', ARRAY['a','b'])</literal> "
+"<returnvalue>\"c\"=&gt;\"3\"</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:674
+msgid ""
+"<function>delete</function> ( <type>hstore</type>, <type>hstore</type> ) "
+"<returnvalue>hstore</returnvalue>"
+msgstr ""
+"<function>delete</function> ( <type>hstore</type>, <type>hstore</type> ) "
+"<returnvalue>hstore</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:678
+msgid "Deletes pairs matching those in the second argument."
+msgstr "Supprime les paires correspondant à celles du second argument."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:681
+msgid ""
+"<literal>delete('a=&gt;1,b=&gt;2', 'a=&gt;4,b=&gt;2'::hstore)</literal> "
+"<returnvalue>\"a\"=&gt;\"1\"</returnvalue>"
+msgstr ""
+"<literal>delete('a=&gt;1,b=&gt;2', 'a=&gt;4,b=&gt;2'::hstore)</literal> "
+"<returnvalue>\"a\"=&gt;\"1\"</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: hstore.sgml:688
+msgid "populate_record"
+msgstr "populate_record"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:689
+msgid ""
+"<function>populate_record</function> ( <type>anyelement</type>, "
+"<type>hstore</type> ) <returnvalue>anyelement</returnvalue>"
+msgstr ""
+"<function>populate_record</function> ( <type>anyelement</type>, "
+"<type>hstore</type> ) <returnvalue>anyelement</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: hstore.sgml:697
+msgid ""
+"<literal>populate_record(ROW(1,2), 'f1=>42'::hstore)</literal> "
+"<returnvalue>(42,2)</returnvalue>"
+msgstr ""
+"<literal>populate_record(ROW(1,2), 'f1=>42'::hstore)</literal> "
+"<returnvalue>(42,2)</returnvalue>"
+
+#. sect1/sect2/para
+#: hstore.sgml:706
+msgid ""
+"In addition to these operators and functions, values of the "
+"<type>hstore</type> type can be subscripted, allowing them to act like "
+"associative arrays. Only a single subscript of type <type>text</type> can be "
+"specified; it is interpreted as a key and the corresponding value is fetched "
+"or stored. For example,"
+msgstr ""
+"En plus de ces opérateurs et fonctions, les valeurs du type "
+"<type>hstore</type> peuvent utiliser des indices, leur permettant ainsi "
+"d'agir comme des tableaux associatifs. Seul un indice simple de type "
+"<type>text</type> peut être indiqué&nbsp;; il est interprété comme la clé, et"
+" la valeur correspondante est récupérée ou stockée. Par exemple,"
+
+#. sect1/sect2/para
+#: hstore.sgml:729
+msgid ""
+"A subscripted fetch returns <literal>NULL</literal> if the subscript is "
+"<literal>NULL</literal> or that key does not exist in the "
+"<type>hstore</type>. (Thus, a subscripted fetch is not greatly different from"
+" the <literal>-&gt;</literal> operator.) A subscripted update fails if the "
+"subscript is <literal>NULL</literal>; otherwise, it replaces the value for "
+"that key, adding an entry to the <type>hstore</type> if the key does not "
+"already exist."
+msgstr ""
+"Une lecture par indice renvoie <literal>NULL</literal> si l'indice est "
+"<literal>NULL</literal> ou si la clé n'existe pas dans ce "
+"<type>hstore</type>. (De ce fait, une lecture par indice n'est pas fortement "
+"différente de l'opérateur <literal>-&gt;</literal>.) Une mise à jour par "
+"indice échoue si l'indice est <literal>NULL</literal>&nbsp;; sinon elle "
+"remplace la valeur pour cette clé, ajoutant une entrée au <type>hstore</type>"
+" si la clé n'existe pas déjà."
+
+#. sect1/sect2/title
+#: hstore.sgml:740
+msgid "Indexes"
+msgstr "Index"
+
+#. sect1/sect2/para
+#: hstore.sgml:743
+msgid ""
+"<type>hstore</type> has GiST and GIN index support for the "
+"<literal>@&gt;</literal>, <literal>?</literal>, <literal>?&amp;</literal> and"
+" <literal>?|</literal> operators. For example:"
+msgstr ""
+"<type>hstore</type> est supporté par les index GiST et GIN pour les "
+"opérateurs <literal>@&gt;</literal>, <literal>?</literal>, "
+"<literal>?&amp;</literal> et <literal>?|</literal>. Par exemple&nbsp;:"
+
+#. sect1/sect2/para
+#: hstore.sgml:753
+msgid ""
+"<literal>gist_hstore_ops</literal> GiST opclass approximates a set of "
+"key/value pairs as a bitmap signature. Its optional integer parameter "
+"<literal>siglen</literal> determines the signature length in bytes. The "
+"default length is 16 bytes. Valid values of signature length are between 1 "
+"and 2024 bytes. Longer signatures lead to a more precise search (scanning a "
+"smaller fraction of the index and fewer heap pages), at the cost of a larger "
+"index."
+msgstr ""
+"La classe d'opérateurs GiST <literal>gist_hstore_ops</literal> opère une "
+"approximation d'un ensemble de clés/valeurs avec une signature bitmap. Son "
+"paramètre optionnel entier, <literal>siglen</literal>, détermine la longueur "
+"de la signature en octets. La longueur par défaut est 16 octets. Les valeurs "
+"valides de longueur de signature vont de 1 à 2024 octets. Des signatures plus"
+" longues mènent à des recherches plus précises (scannant une partie plus "
+"courte de l'index et moins de pages de la table), au prix d'un index plus "
+"gros."
+
+#. sect1/sect2/para
+#: hstore.sgml:763
+msgid "Example of creating such an index with a signature length of 32 bytes:"
+msgstr ""
+"Exemple de création d'un tel index avec une longueur de signature de 32 "
+"octets&nbsp;:"
+
+#. sect1/sect2/para
+#: hstore.sgml:770
+msgid ""
+"<type>hstore</type> also supports <type>btree</type> or <type>hash</type> "
+"indexes for the <literal>=</literal> operator. This allows "
+"<type>hstore</type> columns to be declared <literal>UNIQUE</literal>, or to "
+"be used in <literal>GROUP BY</literal>, <literal>ORDER BY</literal> or "
+"<literal>DISTINCT</literal> expressions. The sort ordering for "
+"<type>hstore</type> values is not particularly useful, but these indexes may "
+"be useful for equivalence lookups. Create indexes for <literal>=</literal> "
+"comparisons as follows:"
+msgstr ""
+"<type>hstore</type> supporte aussi les index <type>btree</type> ou "
+"<type>hash</type> pour l'opérateur <literal>=</literal>. Cela permet aux "
+"colonnes <type>hstore</type> d'être déclarées <literal>UNIQUE</literal> et "
+"d'être utilisées dans des expressions <literal>GROUP BY</literal>, "
+"<literal>ORDER BY</literal> et <literal>DISTINCT</literal>. L'ordre de tri "
+"pour les valeurs <type>hstore</type> n'est pas particulièrement utile mais "
+"ces index peuvent servir à des recherches d'équivalence. Créez des index de "
+"comparaisons <literal>=</literal> de la façon suivante&nbsp;:"
+
+#. sect1/sect2/title
+#: hstore.sgml:786
+msgid "Examples"
+msgstr "Exemples"
+
+#. sect1/sect2/para
+#: hstore.sgml:789
+msgid "Add a key, or update an existing key with a new value:"
+msgstr ""
+"Ajouter une clé, ou mettre à jour une clé existante avec une nouvelle "
+"valeur&nbsp;:"
+
+#. sect1/sect2/para
+#: hstore.sgml:793
+msgid "Another way to do the same thing is:"
+msgstr "Voici une autre façon de faire la même chose&nbsp;:"
+
+#. sect1/sect2/para
+#: hstore.sgml:797
+msgid ""
+"If multiple keys are to be added or changed in one operation, the "
+"concatenation approach is more efficient than subscripting:"
+msgstr ""
+"Si plusieurs clés doivent être ajoutées ou modifiées en une seule opération, "
+"l'approche par concaténation est plus efficace que par indice&nbsp;:"
+
+#. sect1/sect2/para
+#: hstore.sgml:805
+msgid "Delete a key:"
+msgstr "Supprimer une clé&nbsp;:"
+
+#. sect1/sect2/para
+#: hstore.sgml:812
+msgid "Convert a <type>record</type> to an <type>hstore</type>:"
+msgstr ""
+"Convertir un enregistrement (<type>record</type>) en un "
+"<type>hstore</type>&nbsp;:"
+
+#. sect1/sect2/para
+#: hstore.sgml:826
+msgid ""
+"Convert an <type>hstore</type> to a predefined <type>record</type> type:"
+msgstr ""
+"Convertir un type <type>hstore</type> en un type <type>record</type> "
+"prédéfini&nbsp;:"
+
+#. sect1/sect2/para
+#: hstore.sgml:840
+msgid "Modify an existing record using the values from an <type>hstore</type>:"
+msgstr ""
+"Modifier un enregistrement existant en utilisant les valeurs provenant d'un "
+"<type>hstore</type>&nbsp;:"
+
+#. sect1/sect2/title
+#: hstore.sgml:855
+msgid "Statistics"
+msgstr "Statistiques"
+
+#. sect1/sect2/para
+#: hstore.sgml:858
+msgid ""
+"The <type>hstore</type> type, because of its intrinsic liberality, could "
+"contain a lot of different keys. Checking for valid keys is the task of the "
+"application. The following examples demonstrate several techniques for "
+"checking keys and obtaining statistics."
+msgstr ""
+"Le type <type>hstore</type>, du fait de sa libéralité intrinsèque, peut "
+"contenir beaucoup de clés différentes. C'est à l'application de vérifier la "
+"validité des clés. Les exemples ci-dessous présentent plusieurs techniques "
+"pour vérifier les clés et obtenir des statistiques."
+
+#. sect1/sect2/para
+#: hstore.sgml:865
+msgid "Simple example:"
+msgstr "Exemple simple&nbsp;:"
+
+#. sect1/sect2/para
+#: hstore.sgml:872
+msgid "Using a table:"
+msgstr "En utilisant une table&nbsp;:"
+
+#. sect1/sect2/para
+#: hstore.sgml:879
+msgid "Online statistics:"
+msgstr "Statistiques en ligne&nbsp;:"
+
+#. sect1/sect2/title
+#: hstore.sgml:902
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. sect1/sect2/para
+#: hstore.sgml:905
+msgid ""
+"As of PostgreSQL 9.0, <type>hstore</type> uses a different internal "
+"representation than previous versions. This presents no obstacle for "
+"dump/restore upgrades since the text representation (used in the dump) is "
+"unchanged."
+msgstr ""
+"À partir de PostgreSQL 9.0, <type>hstore</type> utilise une représentation "
+"interne différente des anciennes versions. Cela ne présente aucun obstacle "
+"pour les mises à jour par sauvegarde/restauration car la représentation "
+"textuelle utilisée dans la sauvegarde n'est pas changée."
+
+#. sect1/sect2/para
+#: hstore.sgml:912
+msgid ""
+"In the event of a binary upgrade, upward compatibility is maintained by "
+"having the new code recognize old-format data. This will entail a slight "
+"performance penalty when processing data that has not yet been modified by "
+"the new code. It is possible to force an upgrade of all values in a table "
+"column by doing an <literal>UPDATE</literal> statement as follows:"
+msgstr ""
+"Dans le cas d'une mise à jour binaire, la compatibilité ascendante est "
+"maintenue en faisant en sorte que le nouveau code reconnaisse les données "
+"dans l'ancien format. Ceci aura pour conséquence une légère pénalité au "
+"niveau des performances lors du traitement de données qui n'auront pas été "
+"modifiées par le nouveau code. Il est possible de forcer une mise à jour de "
+"toutes les valeurs d'une colonne de la table en réalisant la requête "
+"<literal>UPDATE</literal> suivante&nbsp;:"
+
+#. sect1/sect2/para
+#: hstore.sgml:923
+msgid "Another way to do it is:"
+msgstr "Une autre façon de le faire&nbsp;:"
+
+#. sect1/sect2/para
+#: hstore.sgml:927
+msgid ""
+"The <command>ALTER TABLE</command> method requires an <literal>ACCESS "
+"EXCLUSIVE</literal> lock on the table, but does not result in bloating the "
+"table with old row versions."
+msgstr ""
+"La méthode <command>ALTER TABLE</command> requiert un verrou de type "
+"<literal>ACCESS EXCLUSIVE</literal> sur la table, mais n'a pas pour résultat "
+"un gonflement de la table à cause d'anciennes versions des lignes."
+
+#. sect1/sect2/title
+#: hstore.sgml:935
+msgid "Transforms"
+msgstr "Transformations"
+
+#. sect1/sect2/para
+#: hstore.sgml:938
+msgid ""
+"Additional extensions are available that implement transforms for the "
+"<type>hstore</type> type for the languages PL/Perl and PL/Python. The "
+"extensions for PL/Perl are called <literal>hstore_plperl</literal> and "
+"<literal>hstore_plperlu</literal>, for trusted and untrusted PL/Perl. If you "
+"install these transforms and specify them when creating a function, "
+"<type>hstore</type> values are mapped to Perl hashes. The extension for "
+"PL/Python is called <literal>hstore_plpython3u</literal>. If you use it, "
+"<type>hstore</type> values are mapped to Python dictionaries."
+msgstr ""
+"Des extensions supplémentaires sont disponibles, qui implémentent des "
+"transformations pour le type <type>hstore</type> pour les langages PL/Perl et"
+" PL/Python. Les extensions pour PL/Perl sont appelées "
+"<literal>hstore_plperl</literal> et <literal>hstore_plperlu</literal>, pour "
+"les deux versions de PL/Perl. Si vous installez ces transformations et si "
+"vous les spécifiez lors de la création d'une fonction, les valeurs "
+"<type>hstore</type> sont converties en hachage Perl. L'extension pour "
+"PL/Python s'appelle <literal>hstore_plpython3u</literal>. Si vous l'utilisez,"
+" les valeurs <type>hstore</type> sont converties en dictionnaires Python."
+
+#. sect1/sect2/title
+#: hstore.sgml:950
+msgid "Authors"
+msgstr "Auteurs"
+
+#. sect1/sect2/para
+#: hstore.sgml:953
+msgid ""
+"Oleg Bartunov <email>oleg@sai.msu.su</email>, Moscow, Moscow University, "
+"Russia"
+msgstr ""
+"Oleg Bartunov <email>oleg@sai.msu.su</email>, Moscou, Université de Moscou, "
+"Russie"
+
+#. sect1/sect2/para
+#: hstore.sgml:957
+msgid ""
+"Teodor Sigaev <email>teodor@sigaev.ru</email>, Moscow, Delta-Soft Ltd., "
+"Russia"
+msgstr ""
+"Teodor Sigaev <email>teodor@sigaev.ru</email>, Moscou, Delta-Soft Ltd., "
+"Russie"
+
+#. sect1/sect2/para
+#: hstore.sgml:961
+msgid ""
+"Additional enhancements by Andrew Gierth "
+"<email>andrew@tao11.riddles.org.uk</email>, United Kingdom"
+msgstr ""
+"Améliorations supplémentaires par Andrew Gierth "
+"<email>andrew@tao11.riddles.org.uk</email>, Royaume Uni"

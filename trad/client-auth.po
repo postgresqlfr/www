@@ -1,0 +1,3893 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 8 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:1567
+msgid ""
+"If set to 1, the domain's SAM-compatible name (also known as the NetBIOS "
+"name) is used for the <literal>include_realm</literal> option. This is the "
+"default. If set to 0, the true realm name from the Kerberos user principal "
+"name is used."
+msgstr ""
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:1573
+msgid ""
+"Do not disable this option unless your server runs under a domain account "
+"(this includes virtual service accounts on a domain member system) and all "
+"clients authenticating through SSPI are also using domain accounts, or "
+"authentication will fail."
+msgstr ""
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:1585
+msgid ""
+"If this option is enabled along with <literal>compat_realm</literal>, the "
+"user name from the Kerberos UPN is used for authentication. If it is disabled"
+" (the default), the SAM-compatible user name is used. By default, these two "
+"names are identical for new user accounts."
+msgstr ""
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:2413
+msgid "<literal>validator.<replaceable>option</replaceable></literal>"
+msgstr ""
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:2417
+msgid ""
+"Validator modules may <link linkend=\"oauth-validator-hba\">define</link> "
+"additional configuration options for <literal>oauth</literal> HBA entries. "
+"These validator-specific options are accessible via the "
+"<literal>validator.*</literal> \"namespace\". For example, a module may "
+"register the <literal>validator.foo</literal> and "
+"<literal>validator.bar</literal> options and define their effects on "
+"authentication."
+msgstr ""
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:2426
+msgid ""
+"The name, syntax, and behavior of each <replaceable>option</replaceable> are "
+"not determined by <productname>PostgreSQL</productname>; consult the "
+"documentation for the validator module in use."
+msgstr ""
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/warning/para
+#: client-auth.sgml:2432
+msgid ""
+"A limitation of the current implementation is that unrecognized "
+"<replaceable>option</replaceable> names will not be caught until connection "
+"time. A <literal>pg_ctl reload</literal> will succeed, but matching "
+"connections will fail:"
+msgstr ""
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/warning/para
+#: client-auth.sgml:2443
+msgid ""
+"Use caution when making changes to validator-specific HBA options in "
+"production systems."
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 3 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:305
+#, fuzzy
+#| msgid ""
+#| "Specifies which database user name(s) this record matches. The value "
+#| "<literal>all</literal> specifies that it matches all users. Otherwise, this "
+#| "is either the name of a specific database user, a regular expression (when "
+#| "starting with a slash (<literal>/</literal>), or a group name preceded by "
+#| "<literal>+</literal>. (Recall that there is no real distinction between users"
+#| " and groups in <productname>PostgreSQL</productname>; a <literal>+</literal> "
+#| "mark really means <quote>match any of the roles that are directly or "
+#| "indirectly members of this role</quote>, while a name without a "
+#| "<literal>+</literal> mark matches only that specific role.) For this purpose,"
+#| " a superuser is only considered to be a member of a role if they are "
+#| "explicitly a member of the role, directly or indirectly, and not just by "
+#| "virtue of being a superuser. Multiple user names and/or regular expressions "
+#| "can be supplied by separating them with commas."
+msgid ""
+"Specifies which database user name(s) this record matches. The value "
+"<literal>all</literal> specifies that it matches all users. Otherwise, this "
+"is either the name of a specific database user, a regular expression when "
+"starting with a slash (<literal>/</literal>), or a group name preceded by "
+"<literal>+</literal>. (Recall that there is no real distinction between users"
+" and groups in <productname>PostgreSQL</productname>; a <literal>+</literal> "
+"mark really means <quote>match any of the roles that are directly or "
+"indirectly members of this role</quote>, while a name without a "
+"<literal>+</literal> mark matches only that specific role.) For this purpose,"
+" a superuser is only considered to be a member of a role if they are "
+"explicitly a member of the role, directly or indirectly, and not just by "
+"virtue of being a superuser. Multiple user names and/or regular expressions "
+"can be supplied by separating them with commas."
+msgstr ""
+"Indique les utilisateurs de bases de données auxquels cet enregistrement "
+"correspond. La valeur <literal>all</literal> indique qu'il concerne tous les "
+"utilisateurs. Dans le cas contraire, il s'agit soit du nom d'un utilisateur "
+"spécifique de bases de données, une expression rationnelle (lorsqu'il "
+"commence par un slash (<literal>/</literal>) ou d'un nom de groupe précédé "
+"par un <literal>+</literal> (il n'existe pas de véritable distinction entre "
+"les utilisateurs et les groupes dans "
+"<productname>PostgreSQL</productname>&nbsp;; un <literal>+</literal> signifie"
+" exactement <quote>établit une correspondance pour tous les rôles faisant "
+"parti directement ou indirectement de ce rôle</quote> alors qu'un nom sans "
+"<literal>+</literal> établit une correspondance avec ce rôle spécifique). "
+"Ainsi, un superutilisateur n'est considéré comme membre d'un rôle que s'il "
+"est explicitement membre du rôle, directement ou indirectement, et non pas "
+"juste par ses droits de superutilisateur. Plusieurs noms d'utilisateurs et/ou"
+" plusieurs expressions rationnelles peuvent être fournies en les séparant par"
+" des virgules."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:1564
+#, fuzzy
+#| msgid "<literal>krb_realm</literal>"
+msgid "<literal>compat_realm</literal>"
+msgstr "<literal>krb_realm</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:1582
+#, fuzzy
+#| msgid "<literal>pam_use_hostname</literal>"
+msgid "<literal>upn_username</literal>"
+msgstr "<literal>pam_use_hostname</literal>"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 309 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. chapter/title
+#: client-auth.sgml:4
+msgid "Client Authentication"
+msgstr "Authentification du client"
+
+#. chapter/indexterm/primary
+#: client-auth.sgml:7
+msgid "client authentication"
+msgstr "authentification client"
+
+#. chapter/para
+#: client-auth.sgml:11
+msgid ""
+"When a client application connects to the database server, it specifies which"
+" <productname>PostgreSQL</productname> database user name it wants to connect"
+" as, much the same way one logs into a Unix computer as a particular user. "
+"Within the SQL environment the active database user name determines access "
+"privileges to database objects &mdash; see <xref linkend=\"user-manag\"/> for"
+" more information. Therefore, it is essential to restrict which database "
+"users can connect."
+msgstr ""
+"Quand une application client se connecte au serveur de bases de données, elle"
+" indique le nom de l'utilisateur de base de données à utiliser pour la "
+"connexion, de la même façon qu'on se connecte à un ordinateur Unix sous un "
+"nom d'utilisateur particulier. Au sein de l'environnement SQL, le nom "
+"d'utilisateur de la base de données active détermine les droits régissant "
+"l'accès aux objets de la base de données &mdash; voir le <xref "
+"linkend=\"user-manag\"/> pour plus d'informations. Ainsi, il est essentiel de"
+" limiter le nombre de bases de données auxquelles les utilisateurs peuvent se"
+" connecter."
+
+#. chapter/note/para
+#: client-auth.sgml:22
+msgid ""
+"As explained in <xref linkend=\"user-manag\"/>, "
+"<productname>PostgreSQL</productname> actually does privilege management in "
+"terms of <quote>roles</quote>. In this chapter, we consistently use "
+"<firstterm>database user</firstterm> to mean <quote>role with the "
+"<literal>LOGIN</literal> privilege</quote>."
+msgstr ""
+"Comme expliqué dans le <xref linkend=\"user-manag\"/>, "
+"<productname>PostgreSQL</productname> gère les droits par l'intermédiaire des"
+" <quote>rôles</quote>. Dans ce chapitre, le terme <firstterm>utilisateur de "
+"bases de données</firstterm> est utilisé pour signifier <quote>rôle disposant"
+" du droit <literal>LOGIN</literal></quote>."
+
+#. chapter/para
+#: client-auth.sgml:31
+msgid ""
+"<firstterm>Authentication</firstterm> is the process by which the database "
+"server establishes the identity of the client, and by extension determines "
+"whether the client application (or the user who runs the client application) "
+"is permitted to connect with the database user name that was requested."
+msgstr ""
+"L'<firstterm>authentification</firstterm> est le processus par lequel le "
+"serveur de bases de données établit l'identité du client et, par extension, "
+"détermine si l'application client (ou l'utilisateur qui l'utilise) est "
+"autorisée à se connecter avec le nom d'utilisateur de bases de données "
+"indiqué."
+
+#. chapter/para
+#: client-auth.sgml:39
+msgid ""
+"<productname>PostgreSQL</productname> offers a number of different client "
+"authentication methods. The method used to authenticate a particular client "
+"connection can be selected on the basis of (client) host address, database, "
+"and user."
+msgstr ""
+"<productname>PostgreSQL</productname> offre une quantité de méthodes "
+"d'authentification différentes. La méthode utilisée pour authentifier une "
+"connexion client particulière peut être sélectionnée d'après l'adresse (du "
+"client), la base de données et l'utilisateur."
+
+#. chapter/para
+#: client-auth.sgml:46
+msgid ""
+"<productname>PostgreSQL</productname> database user names are logically "
+"separate from user names of the operating system in which the server runs. If"
+" all the users of a particular server also have accounts on the server's "
+"machine, it makes sense to assign database user names that match their "
+"operating system user names. However, a server that accepts remote "
+"connections might have many database users who have no local operating system"
+" account, and in such cases there need be no connection between database user"
+" names and OS user names."
+msgstr ""
+"Les noms d'utilisateur de bases de données sont séparés de façon logique des "
+"noms d'utilisateur du système d'exploitation sur lequel tourne le serveur. Si"
+" tous les utilisateurs d'un serveur donné ont aussi des comptes sur la "
+"machine serveur, il peut être pertinent d'attribuer aux utilisateurs de bases"
+" de données des noms qui correspondent à ceux des utilisateurs du système "
+"d'exploitation. Cependant, un serveur qui accepte des connexions distantes "
+"peut avoir des utilisateurs de bases de données dépourvus de compte "
+"correspondant sur le système d'exploitation. Dans ce cas, aucune "
+"correspondance entre les noms n'est nécessaire."
+
+#. chapter/sect1/title
+#: client-auth.sgml:58
+msgid "The <filename>pg_hba.conf</filename> File"
+msgstr "Le fichier <filename>pg_hba.conf</filename>"
+
+#. chapter/sect1/indexterm/primary
+#: client-auth.sgml:61
+msgid "pg_hba.conf"
+msgstr "pg_hba.conf"
+
+#. chapter/sect1/para
+#: client-auth.sgml:65
+msgid ""
+"Client authentication is controlled by a configuration file, which "
+"traditionally is named <filename>pg_hba.conf</filename> and is stored in the "
+"database cluster's data directory. (<acronym>HBA</acronym> stands for host-"
+"based authentication.) A default <filename>pg_hba.conf</filename> file is "
+"installed when the data directory is initialized by <xref linkend=\"app-"
+"initdb\"/>. It is possible to place the authentication configuration file "
+"elsewhere, however; see the <xref linkend=\"guc-hba-file\"/> configuration "
+"parameter."
+msgstr ""
+"L'authentification du client est contrôlée par un fichier, traditionnellement"
+" nommé <filename>pg_hba.conf</filename> et situé dans le répertoire data du "
+"groupe de bases de données, par exemple "
+"<filename>/usr/local/pgsql/data/pg_hba.conf</filename> "
+"(<acronym>HBA</acronym> signifie <quote>host-based "
+"authentication</quote>&nbsp;: authentification fondée sur l'hôte.) Un fichier"
+" <filename>pg_hba.conf</filename> par défaut est installé lorsque le "
+"répertoire data est initialisé par <xref linkend=\"app-initdb\"/>. Néanmoins,"
+" il est possible de placer le fichier de configuration de l'authentification "
+"ailleurs&nbsp;; voir le paramètre de configuration <xref linkend=\"guc-hba-"
+"file\"/>."
+
+#. chapter/sect1/para
+#: client-auth.sgml:77
+msgid ""
+"The <filename>pg_hba.conf</filename> file is read on start-up and when the "
+"main server process receives a <systemitem>SIGHUP</systemitem>"
+msgstr ""
+"Le fichier <filename>pg_hba.conf</filename> est lu au démarrage et lorsque le"
+" processus serveur principal reçoit un signal <systemitem>SIGHUP</systemitem>"
+
+#. chapter/sect1/para/indexterm/primary
+#: client-auth.sgml:79 client-auth.sgml:950
+msgid "SIGHUP"
+msgstr "SIGHUP"
+
+#. chapter/sect1/para
+#: client-auth.sgml:80 client-auth.sgml:951
+msgid ""
+"signal. If you edit the file on an active system, you will need to signal the"
+" postmaster (using <literal>pg_ctl reload</literal>, calling the SQL function"
+" <function>pg_reload_conf()</function>, or using <literal>kill "
+"-HUP</literal>) to make it re-read the file."
+msgstr ""
+". Si le fichier est édité sur un système actif, on peut signaler au "
+"postmaster (en utilisant <literal>pg_ctl reload</literal>, en appelant la "
+"fonction SQL <function>pg_reload_conf()</function>, ou <literal>kill "
+"-HUP</literal>) de relire le fichier."
+
+#. chapter/sect1/note/para
+#: client-auth.sgml:89
+msgid ""
+"The preceding statement is not true on Microsoft Windows: there, any changes "
+"in the <filename>pg_hba.conf</filename> file are immediately applied by "
+"subsequent new connections."
+msgstr ""
+"L'information précédente n'est pas vraie sous Microsoft Windows&nbsp;: ici, "
+"tout changement dans le fichier <filename>pg_hba.conf</filename> est "
+"immédiatement appliqué à toute nouvelle connexion."
+
+#. chapter/sect1/para
+#: client-auth.sgml:96
+msgid ""
+"The system view <link linkend=\"view-pg-hba-file-"
+"rules\"><structname>pg_hba_file_rules</structname></link> can be helpful for "
+"pre-testing changes to the <filename>pg_hba.conf</filename> file, or for "
+"diagnosing problems if loading of the file did not have the desired effects. "
+"Rows in the view with non-null <structfield>error</structfield> fields "
+"indicate problems in the corresponding lines of the file."
+msgstr ""
+"La vue système <link linkend=\"view-pg-hba-file-"
+"rules\"><structname>pg_hba_file_rules</structname></link> peut aider pour "
+"pré-tester les changements dans le fichier <filename>pg_hba.conf</filename>, "
+"ou pour diagnostiquer des problèmes si le rechargement du fichier n'a pas eu "
+"les effets escomptés. Les lignes dans la vue avec des champs "
+"<structfield>error</structfield> non vides indiquent des problèmes dans les "
+"lignes correspondantes du fichier."
+
+#. chapter/sect1/para
+#: client-auth.sgml:106
+msgid ""
+"The general format of the <filename>pg_hba.conf</filename> file is a set of "
+"records, one per line. Blank lines are ignored, as is any text after the "
+"<literal>#</literal> comment character. A record can be continued onto the "
+"next line by ending the line with a backslash. (Backslashes are not special "
+"except at the end of a line.) A record is made up of a number of fields which"
+" are separated by spaces and/or tabs. Fields can contain white space if the "
+"field value is double-quoted. Quoting one of the keywords in a database, "
+"user, or address field (e.g., <literal>all</literal> or "
+"<literal>replication</literal>) makes the word lose its special meaning, and "
+"just match a database, user, or host with that name. Backslash line "
+"continuation applies even within quoted text or comments."
+msgstr ""
+"Le format général du fichier <filename>pg_hba.conf</filename> est un ensemble"
+" d'enregistrements, un par ligne. Les lignes vides sont ignorées tout comme "
+"n'importe quel texte placé après le caractère de commentaire "
+"<literal>#</literal>. Un enregistrement peut être continué sur la ligne "
+"suivante en terminant la ligne avec un antislash. (Les antislashs ne sont pas"
+" spéciaux sauf à la fin d'une ligne.) Un enregistrement est constitué d'un "
+"certain nombre de champs séparés par des espaces et/ou des tabulations. Les "
+"champs peuvent contenir des espaces si la valeur du champ est mise entre "
+"guillemets doubles. Mettre entre guillemets un des mots-clés dans un champ "
+"base de données, utilisateur ou adresse (par exemple, <literal>all</literal> "
+"ou <literal>replication</literal>) fait que le mot perd son interprétation "
+"spéciale, ou correspond à la base de données, à l'utilisateur ou à l'hôte "
+"ayant ce nom. La continuation d'une ligne avec un antislash s'applique même "
+"dans le texte entre guillemets et les commentaires."
+
+#. chapter/sect1/para
+#: client-auth.sgml:121
+msgid ""
+"Each authentication record specifies a connection type, a client IP address "
+"range (if relevant for the connection type), a database name, a user name, "
+"and the authentication method to be used for connections matching these "
+"parameters. The first record with a matching connection type, client address,"
+" requested database, and user name is used to perform authentication. There "
+"is no <quote>fall-through</quote> or <quote>backup</quote>: if one record is "
+"chosen and the authentication fails, subsequent records are not considered. "
+"If no record matches, access is denied."
+msgstr ""
+"Chaque enregistrement d'authentification précise un type de connexion, une "
+"plage d'adresses IP (si approprié au type de connexion), un nom de base de "
+"données, un nom d'utilisateur et la méthode d'authentification à utiliser "
+"pour les connexions correspondant à ces paramètres. Le premier enregistrement"
+" qui correspond au type de connexion, à l'adresse client, à la base de "
+"données demandée et au nom d'utilisateur est utilisé pour effectuer "
+"l'authentification. Il n'y a pas de suite après une erreur (<quote>fall-"
+"through</quote> ou <quote>backup</quote>)&nbsp;: si un enregistrement est "
+"choisi et que l'authentification échoue, les enregistrements suivants ne sont"
+" pas considérés. Si aucun enregistrement ne correspond, l'accès est refusé."
+
+#. chapter/sect1/para
+#: client-auth.sgml:133
+msgid ""
+"Each record can be an include directive or an authentication record. Include "
+"directives specify files that can be included, that contain additional "
+"records. The records will be inserted in place of the include directives. "
+"Include directives only contain two fields: <literal>include</literal>, "
+"<literal>include_if_exists</literal> or <literal>include_dir</literal> "
+"directive and the file or directory to be included. The file or directory can"
+" be a relative or absolute path, and can be double-quoted. For the "
+"<literal>include_dir</literal> form, all files not starting with a "
+"<literal>.</literal> and ending with <literal>.conf</literal> will be "
+"included. Multiple files within an include directory are processed in file "
+"name order (according to C locale rules, i.e., numbers before letters, and "
+"uppercase letters before lowercase ones)."
+msgstr ""
+"Chaque enregistrement peut être une directive d'inclusion ou un "
+"enregistrement d'authentification. Les directives d'inclusion indiquent des "
+"fichiers contenant des enregistrements supplémentaires à inclure. Les "
+"enregistrements seront insérés à la place des directives d'inclusion Les "
+"directives d'inclusion contiennent seulement deux champs&nbsp;: la directive "
+"<literal>include</literal>, <literal>include_if_exists</literal> ou "
+"<literal>include_dir</literal> et le fichier ou le répertoire à inclure. Le "
+"fichier ou répertoire peut être un chemin relatif ou absolu, et peut être "
+"entre guillemets doubles. Pour la forme <literal>include_dir</literal>, tous "
+"les fichiers ne commençant pas par <literal>.</literal> et finissant avec "
+"<literal>.conf</literal> seront inclus. Les fichiers d'un répertoire inclus "
+"sont traités dans l'ordre des noms de fichiers (suivant les règles de la "
+"locale C, autrement dit les chiffres avant les lettres, et les majuscules "
+"avant les minuscules)."
+
+#. chapter/sect1/para
+#: client-auth.sgml:148
+msgid "A record can have several formats:"
+msgstr "Un enregistrement peut avoir différents formats&nbsp;:"
+
+#. chapter/sect1/para
+#: client-auth.sgml:165
+msgid "The meaning of the fields is as follows:"
+msgstr "La signification des champs est la suivante&nbsp;:"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:169
+msgid "<literal>local</literal>"
+msgstr "<literal>local</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:172
+msgid ""
+"This record matches connection attempts using Unix-domain sockets. Without a "
+"record of this type, Unix-domain socket connections are disallowed."
+msgstr ""
+"Cet enregistrement intercepte les tentatives de connexion qui utilise les "
+"sockets du domaine Unix. Sans enregistrement de ce type, les connexions de "
+"sockets du domaine Unix ne sont pas autorisées."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:180
+msgid "<literal>host</literal>"
+msgstr "<literal>host</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:183
+msgid ""
+"This record matches connection attempts made using TCP/IP. "
+"<literal>host</literal> records match <acronym>SSL</acronym> or "
+"non-<acronym>SSL</acronym> connection attempts as well as "
+"<acronym>GSSAPI</acronym> encrypted or non-<acronym>GSSAPI</acronym> "
+"encrypted connection attempts."
+msgstr ""
+"Cet enregistrement intercepte les tentatives de connexion par TCP/IP. Les "
+"lignes <literal>host</literal> s'appliquent à toute tentative de connexion, "
+"<acronym>SSL</acronym> ou non, ainsi qu'à toute tentative de connexion "
+"<acronym>GSSAPI</acronym> chiffrée ou non."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/note/para
+#: client-auth.sgml:191
+msgid ""
+"Remote TCP/IP connections will not be possible unless the server is started "
+"with an appropriate value for the <xref linkend=\"guc-listen-addresses\"/> "
+"configuration parameter, since the default behavior is to listen for TCP/IP "
+"connections only on the local loopback address <literal>localhost</literal>."
+msgstr ""
+"Les connexions TCP/IP ne sont pas autorisées si le serveur n'est pas démarré "
+"avec la valeur appropriée du paramètre de configuration <xref linkend=\"guc-"
+"listen-addresses\"/>. En effet, par défaut, le serveur n'écoute que les "
+"connexions TCP/IP en provenance de l'adresse <literal>loopback</literal> "
+"locale, <literal>localhost</literal>."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:202
+msgid "<literal>hostssl</literal>"
+msgstr "<literal>hostssl</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:205
+msgid ""
+"This record matches connection attempts made using TCP/IP, but only when the "
+"connection is made with <acronym>SSL</acronym> encryption."
+msgstr ""
+"Cet enregistrement intercepte les seules tentatives de connexions par TCP/IP "
+"qui utilisent le chiffrement <acronym>SSL</acronym>."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:211
+msgid ""
+"To make use of this option the server must be built with "
+"<acronym>SSL</acronym> support. Furthermore, <acronym>SSL</acronym> must be "
+"enabled by setting the <xref linkend=\"guc-ssl\"/> configuration parameter "
+"(see <xref linkend=\"ssl-tcp\"/> for more information). Otherwise, the "
+"<literal>hostssl</literal> record is ignored except for logging a warning "
+"that it cannot match any connections."
+msgstr ""
+"Pour utiliser cette fonction, le serveur doit être compilé avec le support de"
+" <acronym>SSL</acronym>. De plus, <acronym>SSL</acronym> doit être activé en "
+"positionnant le paramètre de configuration <xref linkend=\"guc-ssl\"/> (voir "
+"la <xref linkend=\"ssl-tcp\"/> pour plus d'informations). Dans le cas "
+"contraire, l'enregistrement <literal>hostssl</literal> est ignoré à "
+"l'exception d'une alerte dans les traces indiquant qu'il n'y a aucune "
+"connexion correspondante."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:223
+msgid "<literal>hostnossl</literal>"
+msgstr "<literal>hostnossl</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:226
+msgid ""
+"This record type has the opposite behavior of <literal>hostssl</literal>; it "
+"only matches connection attempts made over TCP/IP that do not use "
+"<acronym>SSL</acronym>."
+msgstr ""
+"Cet enregistrement a un comportement opposé à "
+"<literal>hostssl</literal>&nbsp;: il n'intercepte que les tentatives de "
+"connexion qui n'utilisent pas <acronym>SSL</acronym>."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:234
+msgid "<literal>hostgssenc</literal>"
+msgstr "<literal>hostgssenc</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:237
+msgid ""
+"This record matches connection attempts made using TCP/IP, but only when the "
+"connection is made with <acronym>GSSAPI</acronym> encryption."
+msgstr ""
+"Cet enregistrement intercepte les tentatives de connexions par TCP/IP, mais "
+"seulement si la connexion est faite avec un chiffrement "
+"<acronym>GSSAPI</acronym> encryption."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:243
+msgid ""
+"To make use of this option the server must be built with "
+"<acronym>GSSAPI</acronym> support. Otherwise, the "
+"<literal>hostgssenc</literal> record is ignored except for logging a warning "
+"that it cannot match any connections."
+msgstr ""
+"Pour utiliser cette fonction, le serveur doit être compilé avec le support de"
+" <acronym>GSSAPI</acronym> activé. Dans le cas contraire, l'enregistrement "
+"<literal>hostgssenc</literal> est ignoré à l'exception d'une alerte dans les "
+"traces indiquant qu'il n'y a aucune connexion correspondante."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:252
+msgid "<literal>hostnogssenc</literal>"
+msgstr "<literal>hostnogssenc</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:255
+msgid ""
+"This record type has the opposite behavior of <literal>hostgssenc</literal>; "
+"it only matches connection attempts made over TCP/IP that do not use "
+"<acronym>GSSAPI</acronym> encryption."
+msgstr ""
+"Cet enregistrement a un comportement opposé à <literal>hostgssenc</literal>; "
+"il n'intercepte que les tentatives de connexion qui n'utilisent pas le "
+"chiffrement <acronym>GSSAPI</acronym>."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:263
+msgid "<replaceable>database</replaceable>"
+msgstr "<replaceable>database</replaceable>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:266
+msgid ""
+"Specifies which database name(s) this record matches. The value "
+"<literal>all</literal> specifies that it matches all databases. The value "
+"<literal>sameuser</literal> specifies that the record matches if the "
+"requested database has the same name as the requested user. The value "
+"<literal>samerole</literal> specifies that the requested user must be a "
+"member of the role with the same name as the requested database. "
+"(<literal>samegroup</literal> is an obsolete but still accepted spelling of "
+"<literal>samerole</literal>.) Superusers are not considered to be members of "
+"a role for the purposes of <literal>samerole</literal> unless they are "
+"explicitly members of the role, directly or indirectly, and not just by "
+"virtue of being a superuser. The value <literal>replication</literal> "
+"specifies that the record matches if a physical replication connection is "
+"requested, however, it doesn't match with logical replication connections. "
+"Note that physical replication connections do not specify any particular "
+"database whereas logical replication connections do specify it. Otherwise, "
+"this is the name of a specific <productname>PostgreSQL</productname> database"
+" or a regular expression. Multiple database names and/or regular expressions "
+"can be supplied by separating them with commas."
+msgstr ""
+"Indique les noms des bases de données concernées par l'enregistrement. La "
+"valeur <literal>all</literal> indique qu'il concerne toutes les bases de "
+"données. Le terme <literal>sameuser</literal> indique que l'enregistrement "
+"coïncide si la base de données demandée a le même nom que l'utilisateur "
+"demandé. Le terme <literal>samerole</literal> indique que l'utilisateur "
+"demandé doit être membre du rôle portant le même nom que la base de données "
+"demandée (<literal>samegroup</literal> est obsolète bien qu'il soit toujours "
+"accepté comme écriture alternative de <literal>samerole</literal>.). Les "
+"superutilisateurs ne sont pas considérés comme membres d'un rôle dans le "
+"cadre de <literal>samerole</literal> à moins qu'ils ne soient explicitement "
+"membres du rôle, de manière directe ou indirecte, et non pas juste par ses "
+"droits de superutilisateur. La valeur <literal>replication</literal> indique "
+"que l'enregistrement établit une correspondance si une connexion de "
+"réplication physique est demandée. Néanmoins, il n'établit pas de "
+"correspondance pour les connexions de réplication logique. Notez que les "
+"connexions de réplication ne ciblent pas une base de données particulière "
+"alors que les connexions de réplication logique le font. Sinon, c'est le nom "
+"d'une base de données <productname>PostgreSQL</productname> spécifique ou une"
+" expression rationnelle. Plusieurs noms de bases et/ou expressions "
+"rationnelles peuvent être fournis en les séparant par des virgules."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:289
+msgid ""
+"If the database name starts with a slash (<literal>/</literal>), the "
+"remainder of the name is treated as a regular expression. (See <xref "
+"linkend=\"posix-syntax-details\"/> for details of "
+"<productname>PostgreSQL</productname>'s regular expression syntax.)"
+msgstr ""
+"Si le nom de la base commence par un slash (<literal>/</literal>), le reste "
+"du nom est traité comme une expression rationnelle. (Voir <xref "
+"linkend=\"posix-syntax-details\"/> pour des détails sur la syntaxe des "
+"expressions rationnelles de <productname>PostgreSQL</productname>.)"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:295
+msgid ""
+"A separate file containing database names and/or regular expressions can be "
+"specified by preceding the file name with <literal>@</literal>."
+msgstr ""
+"Un fichier séparé contenant les noms des bases et les expressions "
+"rationnelles peut être indiquant en faisant précéder le nom du fichier par le"
+" caractère <literal>@</literal>."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:302
+msgid "<replaceable>user</replaceable>"
+msgstr "<replaceable>user</replaceable>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:322
+msgid ""
+"If the user name starts with a slash (<literal>/</literal>), the remainder of"
+" the name is treated as a regular expression. (See <xref linkend=\"posix-"
+"syntax-details\"/> for details of <productname>PostgreSQL</productname>'s "
+"regular expression syntax.)"
+msgstr ""
+"Si le nom de l'utilisateur commence avec un slash (<literal>/</literal>), le "
+"reste du nom est traité comme une expression rationnelle. (Voir <xref "
+"linkend=\"posix-syntax-details\"/> pour les détails de la syntaxe des "
+"expressions rationnelles avec <productname>PostgreSQL</productname>.)"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:328
+msgid ""
+"A separate file containing user names and/or regular expressions can be "
+"specified by preceding the file name with <literal>@</literal>."
+msgstr ""
+"Un fichier séparé contenant les noms d'utilisateurs et/ou les expressions "
+"rationnelles peut être indiqué en précédant le nom du fichier avec un "
+"caractère <literal>@</literal>."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:335
+msgid "<replaceable>address</replaceable>"
+msgstr "<replaceable>address</replaceable>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:338
+msgid ""
+"Specifies the client machine address(es) that this record matches. This field"
+" can contain either a host name, an IP address range, or one of the special "
+"key words mentioned below."
+msgstr ""
+"Une plage d'adresses IP est spécifiée en utilisant la notation numérique "
+"standard (adresse de début de plage, suivi d'un slash (<literal>/</literal>) "
+"et suivi de la longueur du masque <acronym>CIDR</acronym>. La longueur du "
+"masque indique le nombre de bits forts pour lesquels une correspondance doit "
+"être trouvée avec l'adresse IP du client. Les bits de droite doivent valoir "
+"zéro dans l'adresse IP indiquée. Il ne doit y avoir aucune espace entre "
+"l'adresse IP, le <literal>/</literal> et la longueur du masque CIDR."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:344
+msgid ""
+"An IP address range is specified using standard numeric notation for the "
+"range's starting address, then a slash (<literal>/</literal>) and a "
+"<acronym>CIDR</acronym> mask length. The mask length indicates the number of "
+"high-order bits of the client IP address that must match. Bits to the right "
+"of this should be zero in the given IP address. There must not be any white "
+"space between the IP address, the <literal>/</literal>, and the CIDR mask "
+"length."
+msgstr ""
+"À la place du <replaceable>CIDR-address</replaceable>, vous pouvez écrire "
+"<literal>samehost</literal> pour correspondre aux adresses IP du serveur ou "
+"<literal>samenet</literal> pour correspondre à toute adresse du sous-réseau "
+"auquel le serveur est directement connecté."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:355
+msgid ""
+"Typical examples of an IPv4 address range specified this way are "
+"<literal>172.20.143.89/32</literal> for a single host, or "
+"<literal>172.20.143.0/24</literal> for a small network, or "
+"<literal>10.6.0.0/16</literal> for a larger one. An IPv6 address range might "
+"look like <literal>::1/128</literal> for a single host (in this case the IPv6"
+" loopback address) or <literal>fe80::7a31:c1ff:0000:0000/96</literal> for a "
+"small network. <literal>0.0.0.0/0</literal> represents all IPv4 addresses, "
+"and <literal>::0/0</literal> represents all IPv6 addresses. To specify a "
+"single host, use a mask length of 32 for IPv4 or 128 for IPv6. In a network "
+"address, do not omit trailing zeroes."
+msgstr ""
+"Une plage d'adresses IPv4 spécifiée au format CIDR est typiquement "
+"<literal>172.20.143.89/32</literal> pour un hôte seul, "
+"<literal>172.20.143.0/24</literal> pour un petit réseau ou "
+"<literal>10.6.0.0/16</literal> pour un réseau plus grand. Une plage "
+"d'adresses IPv6 spécifiée au format CIDR est par exemple "
+"<literal>::1/128</literal> pour un hôte seul (dans ce cas la boucle locale "
+"IPv6) ou <literal>fe80::7a31:c1ff:0000:0000/96</literal> pour un petit "
+"réseau. <literal>0.0.0.0/0</literal> représente toutes les adresses IPv4, et "
+"<literal>::0/0</literal> représente l'ensemble des adresses IPv6. Pour "
+"n'indiquer qu'un seul hôte, on utilise une longueur de masque de 32 pour IPv4"
+" ou 128 pour IPv6. Dans une adresse réseau, ne pas oublier les zéros "
+"terminaux."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:371
+msgid ""
+"An entry given in IPv4 format will match only IPv4 connections, and an entry "
+"given in IPv6 format will match only IPv6 connections, even if the "
+"represented address is in the IPv4-in-IPv6 range."
+msgstr ""
+"Une entrée donnée dans le format IPv4 correspondra seulement aux connexions "
+"IPv4, et une entrée donnée dans le format IPv6 correspondra seulement aux "
+"connexions IPv6, même si l'adresse représentée est dans la plage IPv4-in-"
+"IPv6."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:377
+msgid ""
+"You can also write <literal>all</literal> to match any IP address, "
+"<literal>samehost</literal> to match any of the server's own IP addresses, or"
+" <literal>samenet</literal> to match any address in any subnet that the "
+"server is directly connected to."
+msgstr ""
+"La valeur <literal>all</literal> permet de cibler n'importe quelle adresse IP"
+" cliente, <literal>samehost</literal> n'importe quelle adresse IP du serveur "
+"ou <literal>samenet</literal> pour toute adresse IP faisant partie du même "
+"sous-réseau que le serveur."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:384
+msgid ""
+"If a host name is specified (anything that is not an IP address range or a "
+"special key word is treated as a host name), that name is compared with the "
+"result of a reverse name resolution of the client's IP address (e.g., reverse"
+" DNS lookup, if DNS is used). Host name comparisons are case insensitive. If "
+"there is a match, then a forward name resolution (e.g., forward DNS lookup) "
+"is performed on the host name to check whether any of the addresses it "
+"resolves to are equal to the client's IP address. If both directions match, "
+"then the entry is considered to match. (The host name that is used in "
+"<filename>pg_hba.conf</filename> should be the one that address-to-name "
+"resolution of the client's IP address returns, otherwise the line won't be "
+"matched. Some host name databases allow associating an IP address with "
+"multiple host names, but the operating system will only return one host name "
+"when asked to resolve an IP address.)"
+msgstr ""
+"Si un nom d'hôte est renseigné (dans les faits tout ce qui ne correspond pas "
+"à une plage d'adresse ou une plage d'adresses IP, ni à un mot clé, sera "
+"traité comme un nom d'hôte), ce nom est comparé au résultat d'une résolution "
+"de nom inverse de l'adresse IP du client (ou une recherche DNS inverse si un "
+"DNS est utilisé). Les comparaisons de noms d'hôtes ne sont pas sensibles à la"
+" casse. En cas de correspondance, une nouvelle recherche récursive de nom "
+"sera lancée afin de déterminer que le nom d'hôte concorde bel et bien avec "
+"l'adresse IP du client. L'enregistrement n'est validé qu'en cas de "
+"concordance entre la résolution inverse et la résolution récursive pour "
+"l'adresse IP cliente. (Le nom d'hôte fourni dans le fichier "
+"<filename>pg_hba.conf</filename> doit donc correspondre à au moins l'une des "
+"adresses IP fournies par le mécanisme de résolution de noms, sinon "
+"l'enregistrement ne sera pas pris en considération. Certains serveurs de noms"
+" réseau permettent d'associer une adresse IP à de multiples noms d'hôtes "
+"(alias DNS), mais bien souvent le système d'exploitation ne retourne qu'un "
+"seul nom d'hôte lors de la résolution d'une adresse IP.)"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:403
+msgid ""
+"A host name specification that starts with a dot (<literal>.</literal>) "
+"matches a suffix of the actual host name. So <literal>.example.com</literal> "
+"would match <literal>foo.example.com</literal> (but not just "
+"<literal>example.com</literal>)."
+msgstr ""
+"Un nom d'hôte débutant par un point (<literal>.</literal>) ciblera le suffixe"
+" du nom d'hôte du poste client. Du coup, indiquer "
+"<literal>.exemple.com</literal> correspondra à la machine "
+"<literal>foo.exemple.com</literal> (mais pas au client "
+"<literal>exemple.com</literal>)."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:411
+msgid ""
+"When host names are specified in <filename>pg_hba.conf</filename>, you should"
+" make sure that name resolution is reasonably fast. It can be of advantage to"
+" set up a local name resolution cache such as <command>nscd</command>. Also, "
+"you may wish to enable the configuration parameter "
+"<varname>log_hostname</varname> to see the client's host name instead of the "
+"IP address in the log."
+msgstr ""
+"Lorsque vous spécifiez des noms d'hôtes dans le fichier "
+"<filename>pg_hba.conf</filename>, vous devez vous assurer que la résolution "
+"de noms soit raisonnablement rapide. À défaut, il peut être avantageux de "
+"configurer un serveur-cache local pour effectuer la résolution de noms, tel "
+"que <command>nscd</command>. Vous pouvez également valider le paramètre de "
+"configuration <varname>log_hostname</varname> afin de retrouver dans les "
+"journaux le nom d'hôte du client au lieu de sa simple adresse IP."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:421 client-auth.sgml:473
+msgid "These fields do not apply to <literal>local</literal> records."
+msgstr ""
+"Ces champs ne concernent pas les enregistrements <literal>local</literal>."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/note/para
+#: client-auth.sgml:426
+msgid ""
+"Users sometimes wonder why host names are handled in this seemingly "
+"complicated way, with two name resolutions including a reverse lookup of the "
+"client's IP address. This complicates use of the feature in case the client's"
+" reverse DNS entry is not set up or yields some undesirable host name. It is "
+"done primarily for efficiency: this way, a connection attempt requires at "
+"most two resolver lookups, one reverse and one forward. If there is a "
+"resolver problem with some address, it becomes only that client's problem. A "
+"hypothetical alternative implementation that only did forward lookups would "
+"have to resolve every host name mentioned in <filename>pg_hba.conf</filename>"
+" during every connection attempt. That could be quite slow if many names are "
+"listed. And if there is a resolver problem with one of the host names, it "
+"becomes everyone's problem."
+msgstr ""
+"Les utilisateurs se demandent parfois pourquoi les noms d'hôte sont gérés de "
+"cette manière apparemment si compliquée, avec deux résolutions de nom "
+"incluant une résolution inverse de l'adresse IP du client. Cela complique "
+"l'utilisation de cette fonctionnalité dans le cas où l'entrée de reverse-DNS "
+"n'est pas remplie ou retourne un nom d'hôte indésirable. Cela est fait "
+"essentiellement pour raison d'efficacité&nbsp;: de cette manière, une "
+"tentative de connexion nécessite au plus deux recherches de résolution, dont "
+"une inversée. S'il y a un problème de résolution avec une adresse, cela "
+"devient le problème du client. Une alternative d'implémentation hypothétique "
+"qui ne ferait pas de recherche inverse se verrait obligée de résoudre chaque "
+"nom d'hôte mentionné dans <filename>pg_hba.conf</filename> à chaque tentative"
+" de connexion. Cela serait plutôt lent si de nombreux noms étaient listés. De"
+" plus, s'il y a un problème de résolution pour un seul des noms d'hôte, cela "
+"devient le problème de tout le monde."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/note/para
+#: client-auth.sgml:444
+msgid ""
+"Also, a reverse lookup is necessary to implement the suffix matching feature,"
+" because the actual client host name needs to be known in order to match it "
+"against the pattern."
+msgstr ""
+"De plus, une résolution inverse est nécessaire pour implémenter la "
+"fonctionnalité de correspondance par suffixe dans la mesure où le nom d'hôte "
+"du candidat à la connexion doit être connu afin de pouvoir effectuer cette "
+"comparaison."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/note/para
+#: client-auth.sgml:450
+msgid ""
+"Note that this behavior is consistent with other popular implementations of "
+"host name-based access control, such as the Apache HTTP Server and TCP "
+"Wrappers."
+msgstr ""
+"Enfin, cette méthode est couramment adoptée par d'autres implémentations du "
+"contrôle d'accès basé sur les noms d'hôtes, tels que le serveur web Apache ou"
+" TCP-wrapper."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:459
+msgid "<replaceable>IP-address</replaceable>"
+msgstr "<replaceable>IP-address</replaceable>"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:460
+msgid "<replaceable>IP-mask</replaceable>"
+msgstr "<replaceable>IP-mask</replaceable>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:463
+msgid ""
+"These two fields can be used as an alternative to the <replaceable>IP-"
+"address</replaceable><literal>/</literal><replaceable>mask-"
+"length</replaceable> notation. Instead of specifying the mask length, the "
+"actual mask is specified in a separate column. For example, "
+"<literal>255.0.0.0</literal> represents an IPv4 CIDR mask length of 8, and "
+"<literal>255.255.255.255</literal> represents a CIDR mask length of 32."
+msgstr ""
+"Ces champs peuvent être utilisés comme alternative à la notation "
+"<replaceable>adresse "
+"IP</replaceable><literal>/</literal><replaceable>longueur "
+"masque</replaceable>. Au lieu de spécifier la longueur du masque, le masque "
+"réel est indiquée dans une colonne distincte. Par exemple, "
+"<literal>255.0.0.0</literal> représente une longueur de masque CIDR IPv4 de "
+"8, et <literal>255.255.255.255</literal> représente une longueur de masque de"
+" 32."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:479
+msgid "<replaceable>auth-method</replaceable>"
+msgstr "<replaceable>auth-method</replaceable>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:482
+msgid ""
+"Specifies the authentication method to use when a connection matches this "
+"record. The possible choices are summarized here; details are in <xref "
+"linkend=\"auth-methods\"/>. All the options are lower case and treated case "
+"sensitively, so even acronyms like <literal>ldap</literal> must be specified "
+"as lower case."
+msgstr ""
+"Indique la méthode d'authentification à utiliser lors d'une connexion via cet"
+" enregistrement. Les choix possibles sont résumés ici&nbsp;; les détails se "
+"trouvent dans la <xref linkend=\"auth-methods\"/>. Toutes les options sont en"
+" minuscules et traitées avec une sensibilité à la casse, donc même les "
+"acronymes comme <literal>ldap</literal> doivent être écrits en minuscule."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: client-auth.sgml:490
+msgid "<literal>trust</literal>"
+msgstr "<literal>trust</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:493
+msgid ""
+"Allow the connection unconditionally. This method allows anyone that can "
+"connect to the <productname>PostgreSQL</productname> database server to login"
+" as any <productname>PostgreSQL</productname> user they wish, without the "
+"need for a password or any other authentication. See <xref linkend=\"auth-"
+"trust\"/> for details."
+msgstr ""
+"Autorise la connexion sans condition. Cette méthode permet à quiconque peut "
+"se connecter au serveur de bases de données de s'enregistrer sous n'importe "
+"quel utilisateur <productname>PostgreSQL</productname> de son choix sans mot "
+"de passe ou autre authentification. Voir la <xref linkend=\"auth-trust\"/> "
+"pour les détails."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: client-auth.sgml:504
+msgid "<literal>reject</literal>"
+msgstr "<literal>reject</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:507
+msgid ""
+"Reject the connection unconditionally. This is useful for <quote>filtering "
+"out</quote> certain hosts from a group, for example a "
+"<literal>reject</literal> line could block a specific host from connecting, "
+"while a later line allows the remaining hosts in a specific network to "
+"connect."
+msgstr ""
+"Rejette la connexion sans condition. Ce cas est utile pour "
+"<quote>filtrer</quote> certains hôtes d'un groupe, par exemple une ligne "
+"<literal>reject</literal> peut bloquer la connexion d'un hôte spécifique "
+"alors qu'une ligne plus bas permettra aux autres hôtes de se connecter à "
+"partir d'un réseau spécifique."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: client-auth.sgml:517 client-auth.sgml:1237
+msgid "<literal>scram-sha-256</literal>"
+msgstr "<literal>scram-sha-256</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:520
+msgid ""
+"Perform SCRAM-SHA-256 authentication to verify the user's password. See <xref"
+" linkend=\"auth-password\"/> for details."
+msgstr ""
+"Réalise une authentification SCRAM-SHA-256 afin de vérifier le mot de passe "
+"utilisateur. Voir <xref linkend=\"auth-password\"/> pour les détails."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: client-auth.sgml:527 client-auth.sgml:1256
+msgid "<literal>md5</literal>"
+msgstr "<literal>md5</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:530
+msgid ""
+"Perform SCRAM-SHA-256 or MD5 authentication to verify the user's password. "
+"See <xref linkend=\"auth-password\"/> for details."
+msgstr ""
+"Réalise une authentification SCRAM-SHA-256 ou MD5 afin de vérifier le mot de "
+"passe utilisateur. Voir <xref linkend=\"auth-password\"/> pour les détails."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/warning/para
+#: client-auth.sgml:536
+msgid ""
+"Support for MD5-encrypted passwords is deprecated and will be removed in a "
+"future release of <productname>PostgreSQL</productname>. Refer to <xref "
+"linkend=\"auth-password\"/> for details about migrating to another password "
+"type."
+msgstr ""
+"Le support des mots de passe chiffrés en MD5 est abandonné et sera supprimée "
+"dans une version future de <productname>PostgreSQL</productname>. Référez-"
+"vous à <xref linkend=\"auth-password\"/> pour plus de détails sur la "
+"migration vers un autre type de chiffrement de mot de passe."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: client-auth.sgml:547 client-auth.sgml:1286
+msgid "<literal>password</literal>"
+msgstr "<literal>password</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:550
+msgid ""
+"Require the client to supply an unencrypted password for authentication. "
+"Since the password is sent in clear text over the network, this should not be"
+" used on untrusted networks. See <xref linkend=\"auth-password\"/> for "
+"details."
+msgstr ""
+"Requiert que le client fournisse un mot de passe non chiffré pour "
+"l'authentification. Comme le mot de passe est envoyé en clair sur le réseau, "
+"ceci ne doit pas être utilisé sur des réseaux non dignes de confiance. Voir "
+"la <xref linkend=\"auth-password\"/> pour les détails."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: client-auth.sgml:560
+msgid "<literal>gss</literal>"
+msgstr "<literal>gss</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:563
+msgid ""
+"Use GSSAPI to authenticate the user. This is only available for TCP/IP "
+"connections. See <xref linkend=\"gssapi-auth\"/> for details. It can be used "
+"in conjunction with GSSAPI encryption."
+msgstr ""
+"Utilise GSSAPI pour authentifier l'utilisateur. Disponible uniquement pour "
+"les connexions TCP/IP. Voir <xref linkend=\"gssapi-auth\"/> pour les détails."
+" Il peut être utilisé conjointement avec le chiffrement GSSAPI."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: client-auth.sgml:572
+msgid "<literal>sspi</literal>"
+msgstr "<literal>sspi</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:575
+msgid ""
+"Use SSPI to authenticate the user. This is only available on Windows. See "
+"<xref linkend=\"sspi-auth\"/> for details."
+msgstr ""
+"Utilise SSPI pour authentifier l'utilisateur. Disponible uniquement sur "
+"Windows. Voir <xref linkend=\"sspi-auth\"/> pour plus de détails."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: client-auth.sgml:583
+msgid "<literal>ident</literal>"
+msgstr "<literal>ident</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:586
+msgid ""
+"Obtain the operating system user name of the client by contacting the ident "
+"server on the client and check if it matches the requested database user "
+"name. Ident authentication can only be used on TCP/IP connections. When "
+"specified for local connections, peer authentication will be used instead. "
+"See <xref linkend=\"auth-ident\"/> for details."
+msgstr ""
+"Récupère le nom de l'utilisateur en contactant le serveur d'identification "
+"sur le poste client, et vérifie que cela correspond au nom d'utilisateur de "
+"base de données demandé. L'authentification Ident ne peut être utilisée que "
+"pour les connexions TCP/IP. Pour les connexions locales, elle sera remplacée "
+"par l'authentification peer."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: client-auth.sgml:598
+msgid "<literal>peer</literal>"
+msgstr "<literal>peer</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:601
+msgid ""
+"Obtain the client's operating system user name from the operating system and "
+"check if it matches the requested database user name. This is only available "
+"for local connections. See <xref linkend=\"auth-peer\"/> for details."
+msgstr ""
+"Récupère le nom d'utilisateur identifié par le système d'exploitation du "
+"client et vérifie que cela correspond au nom d'utilisateur de base de données"
+" demandé. Peer ne peut être utilisée que pour les connexions locales. Voir la"
+" <xref linkend=\"auth-peer\"/> ci-dessous pour les details."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: client-auth.sgml:610
+msgid "<literal>ldap</literal>"
+msgstr "<literal>ldap</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:613
+msgid ""
+"Authenticate using an <acronym>LDAP</acronym> server. See <xref "
+"linkend=\"auth-ldap\"/> for details."
+msgstr ""
+"Authentification par un serveur <acronym>LDAP</acronym>. Voir la <xref "
+"linkend=\"auth-ldap\"/> pour les détails."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: client-auth.sgml:620
+msgid "<literal>cert</literal>"
+msgstr "<literal>cert</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:623
+msgid ""
+"Authenticate using SSL client certificates. See <xref linkend=\"auth-cert\"/>"
+" for details."
+msgstr ""
+"Authentification par certificat client SSL. Voir <xref linkend=\"auth-"
+"cert\"/> pour les détails."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: client-auth.sgml:630
+msgid "<literal>pam</literal>"
+msgstr "<literal>pam</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:633
+msgid ""
+"Authenticate using the Pluggable Authentication Modules (PAM) service "
+"provided by the operating system. See <xref linkend=\"auth-pam\"/> for "
+"details."
+msgstr ""
+"Authentification par les Pluggable Authentification Modules (PAM) fournis par"
+" le système d'exploitation. Voir la <xref linkend=\"auth-pam\"/> pour les "
+"détails."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: client-auth.sgml:641
+msgid "<literal>bsd</literal>"
+msgstr "<literal>bsd</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:644
+msgid ""
+"Authenticate using the BSD Authentication service provided by the operating "
+"system. See <xref linkend=\"auth-bsd\"/> for details."
+msgstr ""
+"Authentification utilisant le service BSD Authentication fourni par le "
+"système d'exploitation. Voir <xref linkend=\"auth-bsd\"/> pour plus de "
+"détails."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: client-auth.sgml:651
+msgid "<literal>oauth</literal>"
+msgstr "<literal>oauth</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:654
+msgid ""
+"Authorize and optionally authenticate using a third-party OAuth 2.0 identity "
+"provider. Since the bearer token is sent in clear text over the network, this"
+" should not be used on untrusted networks. See <xref linkend=\"auth-oauth\"/>"
+" for details."
+msgstr ""
+"Autorise, et éventuellement, authentifie en utilisant un fournisseur "
+"d'identité tiers compatible OAuth 2.0. Voir <xref linkend=\"auth-oauth\"/> "
+"pour plus de détails."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:668
+msgid "<replaceable>auth-options</replaceable>"
+msgstr "<replaceable>auth-options</replaceable>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:671
+msgid ""
+"After the <replaceable>auth-method</replaceable> field, there can be field(s)"
+" of the form "
+"<replaceable>name</replaceable><literal>=</literal><replaceable>value</replaceable>"
+" that specify options for the authentication method. Details about which "
+"options are available for which authentication methods appear below."
+msgstr ""
+"Après le champ <replaceable>auth-method</replaceable>, on peut trouver des "
+"champs de la forme "
+"<replaceable>nom</replaceable><literal>=</literal><replaceable>valeur</replaceable>"
+" qui spécifient des options pour la méthode d'authentification. Les détails "
+"sur les options disponibles apparaissent ci-dessous pour chaque méthode "
+"d'authentification."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:678
+msgid ""
+"In addition to the method-specific options listed below, there is a method-"
+"independent authentication option <literal>clientcert</literal>, which can be"
+" specified in any <literal>hostssl</literal> record. This option can be set "
+"to <literal>verify-ca</literal> or <literal>verify-full</literal>. Both "
+"options require the client to present a valid (trusted) SSL certificate, "
+"while <literal>verify-full</literal> additionally enforces that the "
+"<literal>cn</literal> (Common Name) in the certificate matches the username "
+"or an applicable mapping. This behavior is similar to the "
+"<literal>cert</literal> authentication method (see <xref linkend=\"auth-"
+"cert\"/>) but enables pairing the verification of client certificates with "
+"any authentication method that supports <literal>hostssl</literal> entries."
+msgstr ""
+"En plus des options spécifiques à une méthode listées ci-dessous, il existe "
+"une option d'authentification indépendante de la méthode, appelée "
+"<literal>clientcert</literal>, qui peut être indiquée dans tout "
+"enregistrement <literal>hostssl</literal>. Cette option peut être positionnée"
+" à <literal>verify-ca</literal> ou <literal>verify-full</literal>. Ces deux "
+"options nécessitent que le client présente un certificat valide (de "
+"confiance), alors que <literal>verify-full</literal> valide également que le "
+"<literal>cn</literal> (Common Name) dans le certificat corresponde au nom "
+"d'utilisateur ou a une correspondance adéquate. Ce comportement est similaire"
+" à la méthode d'authentification <literal>cert</literal> (voir <xref "
+"linkend=\"auth-cert\"/> ) mais autorise à appairer la vérification du "
+"certificat client avec toute méthode d'authentification qui supporte les "
+"entrées <literal>hostssl</literal>."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:693
+msgid ""
+"On any record using client certificate authentication (i.e. one using the "
+"<literal>cert</literal> authentication method or one using the "
+"<literal>clientcert</literal> option), you can specify which part of the "
+"client certificate credentials to match using the "
+"<literal>clientname</literal> option. This option can have one of two values."
+" If you specify <literal>clientname=CN</literal>, which is the default, the "
+"username is matched against the certificate's <literal>Common Name "
+"(CN)</literal>. If instead you specify <literal>clientname=DN</literal> the "
+"username is matched against the entire <literal>Distinguished Name "
+"(DN)</literal> of the certificate. This option is probably best used in "
+"conjunction with a username map. The comparison is done with the "
+"<literal>DN</literal> in <ulink "
+"url=\"https://datatracker.ietf.org/doc/html/rfc2253\">RFC 2253</ulink> "
+"format. To see the <literal>DN</literal> of a client certificate in this "
+"format, do"
+msgstr ""
+"Pour tous les enregistrements utilisant une authentification par certificat "
+"client (autrement dit, ceux qui utilisent la méthode d'authentification "
+"<literal>cert</literal> ou ceux utilisant l'option "
+"<literal>clientcert</literal>), vous pouvez indiquer quel partie du "
+"certificat client doit faire correspondance en utilisant l'option "
+"<literal>clientname</literal>. Cette option doit avoir une valeur parmi deux."
+" Si vous indiquez <literal>clientname=CN</literal>, qui est le comportement "
+"par défait, le nom de l'utilisateur doit établir une correspondance avec le "
+"<literal>Common Name (CN)</literal> du certificat. Si vous indiquez à la "
+"place <literal>clientname=DN</literal>, le nom de l'utilisateur doit faire "
+"une correspondance avec le <literal>Distinguished Name (DN)</literal> entier "
+"du certificat. Cette option est probablement mieux utilisée en conjonction "
+"avec une carte de noms d'utilisateurs. La comparaison est faire avec le "
+"<literal>DN</literal> au format <ulink "
+"url=\"https://datatracker.ietf.org/doc/html/rfc2253\">RFC 2253</ulink>. Pour "
+"voir le <literal>DN</literal> d'un certificat client dans ce format, faire"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:711
+msgid ""
+"Care needs to be taken when using this option, especially when using regular "
+"expression matching against the <literal>DN</literal>."
+msgstr ""
+"Il est important de faire attention lors de l'utilisation de cette option, "
+"tout spécialement lors de l'utilisation d'expression rationnelle avec le "
+"<literal>DN</literal>."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:718
+msgid "<literal>include</literal>"
+msgstr "<literal>include</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:721
+msgid "This line will be replaced by the contents of the given file."
+msgstr "Cette ligne sera remplacée par le contenu du fichier indiqué."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:727
+msgid "<literal>include_if_exists</literal>"
+msgstr "<literal>include_if_exists</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:730
+msgid ""
+"This line will be replaced by the content of the given file if the file "
+"exists. Otherwise, a message is logged to indicate that the file has been "
+"skipped."
+msgstr ""
+"Cette ligne sera remplacée par le contenu du fichier indiqué si le fichier "
+"existe. Sinon, un message est tracé pour indiquer que le fichier a été "
+"ignoré."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:738
+msgid "<literal>include_dir</literal>"
+msgstr "<literal>include_dir</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:741
+msgid ""
+"This line will be replaced by the contents of all the files found in the "
+"directory, if they don't start with a <literal>.</literal> and end with "
+"<literal>.conf</literal>, processed in file name order (according to C locale"
+" rules, i.e., numbers before letters, and uppercase letters before lowercase "
+"ones)."
+msgstr ""
+"Cette ligne sera remplacée par le contenu de tous les fichiers trouvés dans "
+"le répertoire, s'ils ne commencent pas avec un <literal>.</literal> et s'ils "
+"finissent avec <literal>.conf</literal>. Ils sont traités dans l'ordre des "
+"noms de fichier (suivant les règles de la locale C, autrement dit les "
+"chiffres avant les lettres, les majuscules avant les minuscules)."
+
+#. chapter/sect1/para
+#: client-auth.sgml:753
+msgid ""
+"Files included by <literal>@</literal> constructs are read as lists of names,"
+" which can be separated by either whitespace or commas. Comments are "
+"introduced by <literal>#</literal>, just as in "
+"<filename>pg_hba.conf</filename>, and nested <literal>@</literal> constructs "
+"are allowed. Unless the file name following <literal>@</literal> is an "
+"absolute path, it is taken to be relative to the directory containing the "
+"referencing file."
+msgstr ""
+"Les fichiers inclus par les constructions <literal>@</literal> sont lus comme"
+" des listes de noms, séparés soit par des espaces soit par des virgules. Les "
+"commentaires sont introduits par le caractère <literal>#</literal> comme dans"
+" <filename>pg_hba.conf</filename>, et les constructions <literal>@</literal> "
+"imbriquées sont autorisées. À moins que le nom du fichier qui suit "
+"<literal>@</literal> ne soit un chemin absolu, il est supposé relatif au "
+"répertoire contenant le fichier le référençant."
+
+#. chapter/sect1/para
+#: client-auth.sgml:763
+msgid ""
+"Since the <filename>pg_hba.conf</filename> records are examined sequentially "
+"for each connection attempt, the order of the records is significant. "
+"Typically, earlier records will have tight connection match parameters and "
+"weaker authentication methods, while later records will have looser match "
+"parameters and stronger authentication methods. For example, one might wish "
+"to use <literal>trust</literal> authentication for local TCP/IP connections "
+"but require a password for remote TCP/IP connections. In this case a record "
+"specifying <literal>trust</literal> authentication for connections from "
+"127.0.0.1 would appear before a record specifying password authentication for"
+" a wider range of allowed client IP addresses."
+msgstr ""
+"Les enregistrements du fichier <filename>pg_hba.conf</filename> sont examinés"
+" séquentiellement à chaque tentative de connexion, l'ordre des "
+"enregistrements est donc significatif. Généralement, les premiers "
+"enregistrements ont des paramètres d'interception de connexions stricts et "
+"des méthodes d'authentification peu restrictives tandis que les "
+"enregistrements suivants ont des paramètres plus larges et des méthodes "
+"d'authentification plus fortes. Par exemple, on peut souhaiter utiliser "
+"l'authentification <literal>trust</literal> pour les connexions TCP/IP "
+"locales mais demander un mot de passe pour les connexion TCP/IP distantes. "
+"Dans ce cas, l'enregistrement précisant une authentification "
+"<literal>trust</literal> pour les connexions issues de 127.0.0.1 apparaît "
+"avant un enregistrement indiquant une authentification par mot de passe pour "
+"une plage plus étendue d'adresses IP client autorisées."
+
+#. chapter/sect1/tip/para
+#: client-auth.sgml:778
+msgid ""
+"To connect to a particular database, a user must not only pass the "
+"<filename>pg_hba.conf</filename> checks, but must have the "
+"<literal>CONNECT</literal> privilege for the database. If you wish to "
+"restrict which users can connect to which databases, it's usually easier to "
+"control this by granting/revoking <literal>CONNECT</literal> privilege than "
+"to put the rules in <filename>pg_hba.conf</filename> entries."
+msgstr ""
+"Pour se connecter à une base particulière, un utilisateur doit non seulement "
+"passer les vérifications de <filename>pg_hba.conf</filename> mais doit "
+"également avoir le droit <literal>CONNECT</literal> sur cette base. Pour "
+"contrôler qui peut se connecter à quelles bases, il est en général plus "
+"facile de le faire en donnant ou retirant le privilège "
+"<literal>CONNECT</literal> plutôt qu'en plaçant des règles dans le fichier "
+"<filename>pg_hba.conf</filename>."
+
+#. chapter/sect1/para
+#: client-auth.sgml:788
+msgid ""
+"Some examples of <filename>pg_hba.conf</filename> entries are shown in <xref "
+"linkend=\"example-pg-hba.conf\"/>. See the next section for details on the "
+"different authentication methods."
+msgstr ""
+"Quelques exemples d'entrées de <filename>pg_hba.conf</filename> sont donnés "
+"ci-dessous dans l'<xref linkend=\"example-pg-hba.conf\"/>. Voir la section "
+"suivante pour les détails des méthodes d'authentification."
+
+#. chapter/sect1/example/title
+#: client-auth.sgml:794
+msgid "Example <filename>pg_hba.conf</filename> Entries"
+msgstr "Exemple d'entrées de <filename>pg_hba.conf</filename>"
+
+#. chapter/sect1/title
+#: client-auth.sgml:899
+msgid "User Name Maps"
+msgstr "Correspondances d'utilisateurs"
+
+#. chapter/sect1/indexterm/primary
+#: client-auth.sgml:902
+msgid "User name maps"
+msgstr "Correspondance d'identités"
+
+#. chapter/sect1/para
+#: client-auth.sgml:906
+msgid ""
+"When using an external authentication system such as Ident or GSSAPI, the "
+"name of the operating system user that initiated the connection might not be "
+"the same as the database user (role) that is to be used. In this case, a user"
+" name map can be applied to map the operating system user name to a database "
+"user. To use user name mapping, specify "
+"<literal>map</literal>=<replaceable>map-name</replaceable> in the options "
+"field in <filename>pg_hba.conf</filename>. This option is supported for all "
+"authentication methods that receive external user names. Since different "
+"mappings might be needed for different connections, the name of the map to be"
+" used is specified in the <replaceable>map-name</replaceable> parameter in "
+"<filename>pg_hba.conf</filename> to indicate which map to use for each "
+"individual connection."
+msgstr ""
+"Lorsqu'on utilise une authentification externe telle que Ident ou GSSAPI, le "
+"nom de l'utilisateur du système d'exploitation qui a initié la connexion peut"
+" ne pas être le même que celui de l'utilisateur de la base à laquelle il "
+"tente de se connecter. Dans ce cas, une table de correspondance d'identités "
+"peut être mise en place pour faire correspondre le nom d'utilisateur système "
+"au nom d'utilisateur base de donnée. Pour utiliser une table de "
+"correspondance d'identités, spécifiez "
+"<literal>map</literal>=<replaceable>nom-table</replaceable> dans le champ "
+"options de <filename>pg_hba.conf</filename>. Cette option est supportée pour "
+"toutes les méthodes d'authentification qui reçoivent des noms d'utilisateurs "
+"externes. Comme différentes correspondances peuvent être nécessaires pour "
+"différentes connexions, le nom de la table à utiliser doit être spécifié dans"
+" le paramètre <replaceable>nom-table</replaceable> de "
+"<filename>pg_hba.conf</filename> afin d'indiquer quelle table utiliser pour "
+"chaque connexion."
+
+#. chapter/sect1/para
+#: client-auth.sgml:921
+msgid ""
+"User name maps are defined in the ident map file, which by default is named "
+"<filename>pg_ident.conf</filename>"
+msgstr ""
+"Les tables de correspondance de noms d'utilisateurs sont définies dans le "
+"fichier de correspondance, qui par défaut s'appelle "
+"<filename>pg_ident.conf</filename>"
+
+#. chapter/sect1/para/indexterm/primary
+#: client-auth.sgml:922
+msgid "pg_ident.conf"
+msgstr "pg_ident.conf"
+
+#. chapter/sect1/para
+#: client-auth.sgml:923
+msgid ""
+"and is stored in the cluster's data directory. (It is possible to place the "
+"map file elsewhere, however; see the <xref linkend=\"guc-ident-file\"/> "
+"configuration parameter.) The ident map file contains lines of the general "
+"forms:"
+msgstr ""
+"et est stocké dans le répertoire de données du cluster. (Toutefois, il est "
+"possible de placer la table de correspondance ailleurs&nbsp;; voir le "
+"paramètre de configuration <xref linkend=\"guc-ident-file\"/>.) Le fichier de"
+" table de correspondance contient des lignes de la forme suivante&nbsp;:"
+
+#. chapter/sect1/para
+#: client-auth.sgml:934
+msgid ""
+"Comments, whitespace and line continuations are handled in the same way as in"
+" <filename>pg_hba.conf</filename>. The <replaceable>map-name</replaceable> is"
+" an arbitrary name that will be used to refer to this mapping in "
+"<filename>pg_hba.conf</filename>. The other two fields specify an operating "
+"system user name and a matching database user name. The same "
+"<replaceable>map-name</replaceable> can be used repeatedly to specify "
+"multiple user-mappings within a single map."
+msgstr ""
+"Les commentaires, les blancs et les continuations de ligne sont traités de la"
+" même façon que dans <filename>pg_hba.conf</filename>. Le <replaceable>nom-"
+"table</replaceable> est un nom arbitraire qui sera utilisé pour faire "
+"référence à cette table de correspondance dans "
+"<filename>pg_hba.conf</filename>. Les deux autres champs spécifient un nom "
+"d'utilisateur du système d'exploitation et un nom d'utilisateur de la base de"
+" données correspondant. Le même <replaceable>nom-correspondance</replaceable>"
+" peut être utilisé de façon répétée pour indiquer plusieurs correspondances "
+"d'utilisateur dans la même carte."
+
+#. chapter/sect1/para
+#: client-auth.sgml:943
+msgid ""
+"As for <filename>pg_hba.conf</filename>, the lines in this file can be "
+"include directives, following the same rules."
+msgstr ""
+"Comme pour <filename>pg_hba.conf</filename>, les lignes dans ce fichier "
+"peuvent inclure des directives, en suivant les mêmes règles."
+
+#. chapter/sect1/para
+#: client-auth.sgml:948
+msgid ""
+"The <filename>pg_ident.conf</filename> file is read on start-up and when the "
+"main server process receives a <systemitem>SIGHUP</systemitem>"
+msgstr ""
+"Le fichier <filename>pg_ident.conf</filename> est lu au démarrage et quand le"
+" processus principal du serveur reçoit un signal "
+"<systemitem>SIGHUP</systemitem>"
+
+#. chapter/sect1/para
+#: client-auth.sgml:959
+msgid ""
+"The system view <link linkend=\"view-pg-ident-file-"
+"mappings\"><structname>pg_ident_file_mappings</structname></link> can be "
+"helpful for pre-testing changes to the <filename>pg_ident.conf</filename> "
+"file, or for diagnosing problems if loading of the file did not have the "
+"desired effects. Rows in the view with non-null "
+"<structfield>error</structfield> fields indicate problems in the "
+"corresponding lines of the file."
+msgstr ""
+"La vue système <link linkend=\"view-pg-ident-file-"
+"mappings\"><structname>pg_ident_file_mappings</structname></link> peut être "
+"utile pour tester des modifications du fichier "
+"<filename>pg_ident.conf</filename> et pour diagnostiquer des problèmes si le "
+"chargement du fichier n'a pas eu les effets désirés. Les lignes de la vue "
+"avec le champ <structfield>error</structfield> non NULL indiquent des "
+"problèmes dans les lignes correspondantes du fichier."
+
+#. chapter/sect1/para
+#: client-auth.sgml:969
+msgid ""
+"There is no restriction regarding how many database users a given operating "
+"system user can correspond to, nor vice versa. Thus, entries in a map should "
+"be thought of as meaning <quote>this operating system user is allowed to "
+"connect as this database user</quote>, rather than implying that they are "
+"equivalent. The connection will be allowed if there is any map entry that "
+"pairs the user name obtained from the external authentication system with the"
+" database user name that the user has requested to connect as. The value "
+"<literal>all</literal> can be used as the <replaceable>database-"
+"username</replaceable> to specify that if the <replaceable>system-"
+"username</replaceable> matches, then this user is allowed to log in as any of"
+" the existing database users. Quoting <literal>all</literal> makes the "
+"keyword lose its special meaning."
+msgstr ""
+"Il n'y a aucune restriction sur le nombre d'utilisateurs de base de données "
+"auxquels un utilisateur du système d'exploitation peut correspondre et vice-"
+"versa. Du coup, les entrées dans une carte signifient que <quote>cet "
+"utilisateur du système d'exploitation est autorisé à se connecter en tant que"
+" cet utilisateur de la base de données</quote>, plutôt que supposer qu'ils "
+"sont équivalents. La connexion sera autorisée s'il existe une entrée dans la "
+"carte qui correspond au nom d'utilisateur obtenu à partir du système "
+"d'authentification externe pour le nom de l'utilisateur de la base de données"
+" que l'utilisateur a indiqué. La valeur <literal>all</literal> peut être "
+"utilisé comme <replaceable>database-username</replaceable> pour indiquer que,"
+" si <replaceable>system-username</replaceable> correspond, alors cet "
+"utilisateur est autorisé à se connecter en tant que n'importe quel "
+"utilisateur de base existant. Ajouter des guillemets à <literal>all</literal>"
+" lui fait perdre sa signification spéciale."
+
+#. chapter/sect1/para
+#: client-auth.sgml:983
+msgid ""
+"If the <replaceable>database-username</replaceable> begins with a "
+"<literal>+</literal> character, then the operating system user can login as "
+"any user belonging to that role, similarly to how user names beginning with "
+"<literal>+</literal> are treated in <literal>pg_hba.conf</literal>. Thus, a "
+"<literal>+</literal> mark means <quote>match any of the roles that are "
+"directly or indirectly members of this role</quote>, while a name without a "
+"<literal>+</literal> mark matches only that specific role. Quoting a username"
+" starting with a <literal>+</literal> makes the <literal>+</literal> lose its"
+" special meaning."
+msgstr ""
+"Si le champ <replaceable>database-username</replaceable> commence avec un "
+"caractère <literal>+</literal>, alors l'utilisateur du système d'exploitation"
+" peut se connecter en tant que n'importe quel utilisateur appartenant à ce "
+"rôle, de façon similaire à la façon dont sont traités les noms d'utilisateur "
+"commençant par <literal>+</literal> dans <literal>pg_hba.conf</literal>. De "
+"ce fait, une symbole <literal>+</literal> signifie <quote>correspond à tout "
+"rôle membre direct ou indirect de ce rôle</quote>, alors qu'un nom sans "
+"<literal>+</literal> correspond uniquement à ce rôle spécifique. Mettre entre"
+" guillemet un nom de rôle commençant par <literal>+</literal> fait perdre au "
+"<literal>+</literal> sa signification spéciale."
+
+#. chapter/sect1/para
+#: client-auth.sgml:994
+msgid ""
+"If the <replaceable>system-username</replaceable> field starts with a slash "
+"(<literal>/</literal>), the remainder of the field is treated as a regular "
+"expression. (See <xref linkend=\"posix-syntax-details\"/> for details of "
+"<productname>PostgreSQL</productname>'s regular expression syntax.) The "
+"regular expression can include a single capture, or parenthesized "
+"subexpression. The portion of the system user name that matched the capture "
+"can then be referenced in the <replaceable>database-username</replaceable> "
+"field as <literal>\\1</literal> (backslash-one). This allows the mapping of "
+"multiple user names in a single line, which is particularly useful for simple"
+" syntax substitutions. For example, these entries"
+msgstr ""
+"Si le champ <replaceable>system-username</replaceable> commence avec un slash"
+" (<literal>/</literal>), le reste du champ est traité comme une expression "
+"rationnelle. (Voir <xref linkend=\"posix-syntax-details\"/> pour les détails "
+"de la syntaxe des expressions rationnelles avec "
+"<productname>PostgreSQL</productname>.). L'expression rationnelle peut "
+"inclure une copie simple ou une sous-expression entre parenthèses. La portion"
+" du nom d'utilisateur système qui correspond à la copie peut ensuite être "
+"référencée dans le champ <replaceable>database-username</replaceable> avec le"
+" joker <literal>\\1</literal> (antislash-un). Ceci permet la correspondance "
+"de plusieurs noms d'utilisateurs sur une seule ligne, ce qui est "
+"particulièrement utile pour les substitutions simples. Par exemple, ces "
+"entrées"
+
+#. chapter/sect1/para
+#: client-auth.sgml:1008
+msgid ""
+"will remove the domain part for users with system user names that end with "
+"<literal>@mydomain.com</literal>, and allow any user whose system name ends "
+"with <literal>@otherdomain.com</literal> to log in as "
+"<literal>guest</literal>. Quoting a <replaceable>database-"
+"username</replaceable> containing <literal>\\1</literal> <emphasis>does "
+"not</emphasis> make <literal>\\1</literal> lose its special meaning."
+msgstr ""
+"supprimeront la partie domaine pour les utilisateurs de système "
+"d'exploitation dont le nom finissent avec <literal>@mydomain.com</literal>, "
+"et permettront aux utilisateurs dont le nom se termine avec "
+"<literal>@otherdomain.com</literal> de se connecter en tant que "
+"<literal>guest</literal>. Mettre entre guillemets un <replaceable>database-"
+"username</replaceable> contenant <literal>\\1</literal> <emphasis>ne fait "
+"pas</emphasis> perdre sa signification spéciale à <literal>\\1</literal>."
+
+#. chapter/sect1/para
+#: client-auth.sgml:1016
+msgid ""
+"If the <replaceable>database-username</replaceable> field starts with a slash"
+" (<literal>/</literal>), the remainder of the field is treated as a regular "
+"expression. When the <replaceable>database-username</replaceable> field is a "
+"regular expression, it is not possible to use <literal>\\1</literal> within "
+"it to refer to a capture from the <replaceable>system-username</replaceable> "
+"field."
+msgstr ""
+"Si le champ <replaceable>database-username</replaceable> commence avec un "
+"slash (<literal>/</literal>), le reste du champ est traité comme une "
+"expression rationnelle. Quand le champ <replaceable>database-"
+"username</replaceable> est une expression rationnelle, il n'est pas possible "
+"d'utiliser <literal>\\1</literal> à l'intérieur pour faire référence à une "
+"copie du champ <replaceable>system-username</replaceable>."
+
+#. chapter/sect1/tip/para
+#: client-auth.sgml:1027
+msgid ""
+"Keep in mind that by default, a regular expression can match just part of a "
+"string. It's usually wise to use <literal>^</literal> and "
+"<literal>$</literal>, as shown in the above example, to force the match to be"
+" to the entire system user name."
+msgstr ""
+"Gardez en tête que, par défaut, une expression rationnelle peut correspondre "
+"à une petite partie d'une chaîne. Il est généralement conseillé d'utiliser "
+"les jokers <literal>^</literal> et <literal>$</literal>, comme indiqué dans "
+"l'exemple ci-dessus, pour forcer une correspondance sur le nom entier de "
+"l'utilisateur du système d'exploitation."
+
+#. chapter/sect1/para
+#: client-auth.sgml:1035
+msgid ""
+"A <filename>pg_ident.conf</filename> file that could be used in conjunction "
+"with the <filename>pg_hba.conf</filename> file in <xref linkend=\"example-pg-"
+"hba.conf\"/> is shown in <xref linkend=\"example-pg-ident.conf\"/>. In this "
+"example, anyone logged in to a machine on the 192.168 network that does not "
+"have the operating system user name <literal>bryanh</literal>, "
+"<literal>ann</literal>, or <literal>robert</literal> would not be granted "
+"access. Unix user <literal>robert</literal> would only be allowed access when"
+" he tries to connect as <productname>PostgreSQL</productname> user "
+"<literal>bob</literal>, not as <literal>robert</literal> or anyone else. "
+"<literal>ann</literal> would only be allowed to connect as "
+"<literal>ann</literal>. User <literal>bryanh</literal> would be allowed to "
+"connect as either <literal>bryanh</literal> or as <literal>guest1</literal>."
+msgstr ""
+"Un fichier <filename>pg_ident.conf</filename> qui pourrait être utilisé avec "
+"le fichier <filename>pg_hba.conf</filename> de <xref linkend=\"example-pg-"
+"hba.conf\"/> est montré en <xref linkend=\"example-pg-ident.conf\"/>. Dans "
+"cet exemple, toute personne connectée sur une machine du réseau 192.168 qui "
+"n'a pas le nom d'utilisateur du système d'exploitation "
+"<literal>bryanh</literal>, <literal>ann</literal>, ou "
+"<literal>robert</literal> verrait son accès refusé. L'utilisateur Unix "
+"<literal>robert</literal> ne verrait son accès autorisé que lorsqu'il essaie "
+"de se connecter en tant qu'utilisateur <productname>PostgreSQL</productname> "
+"<literal>bob</literal>, pas en tant que <literal>robert</literal> ou qui que "
+"ce soit d'autre. <literal>ann</literal> ne serait autorisée à se connecter "
+"qu'en tant que <literal>ann</literal>. L'utilisateur "
+"<literal>bryanh</literal> aurait le droit de se connecter soit en tant que "
+"<literal>bryanh</literal>, soit en tant que <literal>guest1</literal>."
+
+#. chapter/sect1/example/title
+#: client-auth.sgml:1051
+msgid "An Example <filename>pg_ident.conf</filename> File"
+msgstr "Un exemple de fichier <filename>pg_ident.conf</filename>"
+
+#. chapter/sect1/title
+#: client-auth.sgml:1066
+msgid "Authentication Methods"
+msgstr "Méthodes d'authentification"
+
+#. chapter/sect1/para
+#: client-auth.sgml:1069
+msgid ""
+"<productname>PostgreSQL</productname> provides various methods for "
+"authenticating users:"
+msgstr ""
+"<productname>PostgreSQL</productname> fournit différentes méthodes pour "
+"l'authentification des utilisateurs&nbsp;:"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: client-auth.sgml:1075
+msgid ""
+"<link linkend=\"auth-trust\">Trust authentication</link>, which simply trusts"
+" that users are who they say they are."
+msgstr ""
+"<link linkend=\"auth-trust\">Authentification Trust</link>, qui fait "
+"confiance aux utilisateurs à l'identification connue."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: client-auth.sgml:1081
+msgid ""
+"<link linkend=\"auth-password\">Password authentication</link>, which "
+"requires that users send a password."
+msgstr ""
+"<link linkend=\"auth-password\">Authentification Password</link>, qui réclame"
+" un mot de passe aux utilisateurs."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: client-auth.sgml:1087
+msgid ""
+"<link linkend=\"gssapi-auth\">GSSAPI authentication</link>, which relies on a"
+" GSSAPI-compatible security library. Typically this is used to access an "
+"authentication server such as a Kerberos or Microsoft Active Directory "
+"server."
+msgstr ""
+"<link linkend=\"gssapi-auth\">Authentification GSSAPI</link>, qui se base sur"
+" une bibliothèque de sécurité compatible GSSAPI. C'est typiquement utilisé "
+"pour accéder à un serveur d'authentification tel que Kerberos ou Microsoft "
+"Active Directory server."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: client-auth.sgml:1095
+msgid ""
+"<link linkend=\"sspi-auth\">SSPI authentication</link>, which uses a Windows-"
+"specific protocol similar to GSSAPI."
+msgstr ""
+"<link linkend=\"sspi-auth\">Authentification SSPI</link>, qui utilise un "
+"protocole spécifique Windows similaire à GSSAPI."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: client-auth.sgml:1101
+msgid ""
+"<link linkend=\"auth-ident\">Ident authentication</link>, which relies on an "
+"<quote>Identification Protocol</quote> (<ulink "
+"url=\"https://datatracker.ietf.org/doc/html/rfc1413\">RFC 1413</ulink>) "
+"service on the client's machine. (On local Unix-socket connections, this is "
+"treated as peer authentication.)"
+msgstr ""
+"<link linkend=\"auth-ident\">Authentification Ident</link>, qui se base sur "
+"le service <quote>Identification Protocol</quote> (<ulink "
+"url=\"https://datatracker.ietf.org/doc/html/rfc1413\">RFC 1413</ulink>) de la"
+" machine cliente. (Pour des connexions locales par socket Unix, ceci est "
+"traité comme une authentification peer.)"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: client-auth.sgml:1110
+msgid ""
+"<link linkend=\"auth-peer\">Peer authentication</link>, which relies on "
+"operating system facilities to identify the process at the other end of a "
+"local connection. This is not supported for remote connections."
+msgstr ""
+"<link linkend=\"auth-peer\">Authentification Peer</link>, qui se base sur les"
+" capacités du système d'exploitation pour identifier le processus à l'autre "
+"bout d'une connexion locale. Ceci n'est pas supporté pour les connexions "
+"distantes."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: client-auth.sgml:1118
+msgid ""
+"<link linkend=\"auth-ldap\">LDAP authentication</link>, which relies on an "
+"LDAP authentication server."
+msgstr ""
+"<link linkend=\"auth-ldap\">Authentification LDAP</link>, qui se base sur un "
+"serveur d'authentification LDAP."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: client-auth.sgml:1124
+msgid ""
+"<link linkend=\"auth-cert\">Certificate authentication</link>, which requires"
+" an SSL connection and authenticates users by checking the SSL certificate "
+"they send."
+msgstr ""
+"<link linkend=\"auth-cert\">Authentification Certificate</link>, qui "
+"nécessite une connexion SSL et authentifie les utilisateurs en vérifiant le "
+"certificat SSL qu'ils envoient."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: client-auth.sgml:1131
+msgid ""
+"<link linkend=\"auth-pam\">PAM authentication</link>, which relies on a PAM "
+"(Pluggable Authentication Modules) library."
+msgstr ""
+"<link linkend=\"auth-pam\">Authentification PAM</link>, qui se base sur la "
+"bibliothèque PAM (Pluggable Authentication Modules)."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: client-auth.sgml:1137
+msgid ""
+"<link linkend=\"auth-bsd\">BSD authentication</link>, which relies on the BSD"
+" Authentication framework (currently available only on OpenBSD)."
+msgstr ""
+"<link linkend=\"auth-bsd\">Authentification BSD</link>, qui se base sur le "
+"système d'authentification BSD (actuellement seulement disponible sur "
+"OpenBSD)."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: client-auth.sgml:1144
+msgid ""
+"<link linkend=\"auth-oauth\">OAuth authorization/authentication</link>, which"
+" relies on an external OAuth 2.0 identity provider."
+msgstr ""
+"<link linkend=\"auth-oauth\">OAuth authorization/authentication</link>, which"
+" relies on an external OAuth 2.0 identity provider."
+
+#. chapter/sect1/para
+#: client-auth.sgml:1152
+msgid ""
+"Peer authentication is usually recommendable for local connections, though "
+"trust authentication might be sufficient in some circumstances. Password "
+"authentication is the easiest choice for remote connections. All the other "
+"options require some kind of external security infrastructure (usually an "
+"authentication server or a certificate authority for issuing SSL "
+"certificates), or are platform-specific."
+msgstr ""
+"L'authentification peer est recommandable généralement pour les connexions "
+"locales, même si l'authentification trust pourrait être suffisante dans "
+"certains contextes. L'authentification password est le choix le plus simple "
+"pour les connexions distantes. Toutes les autres options nécessitent une "
+"forme d'infrastructure de sécurité externe (habituellement un serveur "
+"d'authentification ou une autorité de certificat pour créer des certificats "
+"SSL) ou sont spécifiques à la plateforme."
+
+#. chapter/sect1/para
+#: client-auth.sgml:1161
+msgid ""
+"The following sections describe each of these authentication methods in more "
+"detail."
+msgstr ""
+"Les sections suivantes décrivent chacune des méthodes d'authentification en "
+"détail."
+
+#. chapter/sect1/title
+#: client-auth.sgml:1167
+msgid "Trust Authentication"
+msgstr "Authentification trust"
+
+#. chapter/sect1/para
+#: client-auth.sgml:1170
+msgid ""
+"When <literal>trust</literal> authentication is specified, "
+"<productname>PostgreSQL</productname> assumes that anyone who can connect to "
+"the server is authorized to access the database with whatever database user "
+"name they specify (even superuser names). Of course, restrictions made in the"
+" <literal>database</literal> and <literal>user</literal> columns still apply."
+" This method should only be used when there is adequate operating-system-"
+"level protection on connections to the server."
+msgstr ""
+"Quand l'authentification <literal>trust</literal> est utilisée, "
+"<productname>PostgreSQL</productname> considère que quiconque peut se "
+"connecter au serveur est autorisé à accéder à la base de données quel que "
+"soit le nom d'utilisateur de bases de données qu'il fournit (même les noms "
+"des superutilisateurs). Les restrictions apportées dans les colonnes "
+"<literal>database</literal> et <literal>user</literal> continuent évidemment "
+"de s'appliquer. Cette méthode ne doit être utilisée que si le système assure "
+"un contrôle adéquat des connexions au serveur."
+
+#. chapter/sect1/para
+#: client-auth.sgml:1181
+msgid ""
+"<literal>trust</literal> authentication is appropriate and very convenient "
+"for local connections on a single-user workstation. It is usually "
+"<emphasis>not</emphasis> appropriate by itself on a multiuser machine. "
+"However, you might be able to use <literal>trust</literal> even on a "
+"multiuser machine, if you restrict access to the server's Unix-domain socket "
+"file using file-system permissions. To do this, set the "
+"<varname>unix_socket_permissions</varname> (and possibly "
+"<varname>unix_socket_group</varname>) configuration parameters as described "
+"in <xref linkend=\"runtime-config-connection\"/>. Or you could set the "
+"<varname>unix_socket_directories</varname> configuration parameter to place "
+"the socket file in a suitably restricted directory."
+msgstr ""
+"L'authentification <literal>trust</literal> est appropriée et très pratique "
+"pour les connexions locales sur une station de travail mono-utilisateur. Elle"
+" n'est généralement <emphasis>pas</emphasis> appropriée en soi sur une "
+"machine multi-utilisateur. Cependant, <literal>trust</literal> peut tout de "
+"même être utilisé sur une machine multi-utilisateur, si l'accès au fichier "
+"socket de domaine Unix est restreint par les permissions du système de "
+"fichiers. Pour ce faire, on peut positionner les paramètres de configuration "
+"<varname>unix_socket_permissions</varname> (et au besoin "
+"<varname>unix_socket_group</varname>) comme cela est décrit dans la <xref "
+"linkend=\"runtime-config-connection\"/>. On peut également positionner le "
+"paramètre de configuration <varname>unix_socket_directories</varname> pour "
+"placer le fichier de socket dans un répertoire à l'accès convenablement "
+"restreint."
+
+#. chapter/sect1/para
+#: client-auth.sgml:1196
+msgid ""
+"Setting file-system permissions only helps for Unix-socket connections. Local"
+" TCP/IP connections are not restricted by file-system permissions. Therefore,"
+" if you want to use file-system permissions for local security, remove the "
+"<literal>host ... 127.0.0.1 ...</literal> line from "
+"<filename>pg_hba.conf</filename>, or change it to a "
+"non-<literal>trust</literal> authentication method."
+msgstr ""
+"Le réglage des droits du système de fichiers n'a d'intérêt que le cas de "
+"connexions par les sockets Unix. Les droits du système de fichiers ne "
+"restreignent pas les connexions TCP/IP locales. Ainsi, pour utiliser les "
+"droits du système de fichiers pour assurer la sécurité locale, il faut "
+"supprimer la ligne <literal>host ...127.0.0.1 ...</literal> de "
+"<filename>pg_hba.conf</filename> ou la modifier pour utiliser une méthode "
+"d'authentification différente de <literal>trust</literal>."
+
+#. chapter/sect1/para
+#: client-auth.sgml:1205
+msgid ""
+"<literal>trust</literal> authentication is only suitable for TCP/IP "
+"connections if you trust every user on every machine that is allowed to "
+"connect to the server by the <filename>pg_hba.conf</filename> lines that "
+"specify <literal>trust</literal>. It is seldom reasonable to use "
+"<literal>trust</literal> for any TCP/IP connections other than those from "
+"<systemitem>localhost</systemitem> (127.0.0.1)."
+msgstr ""
+"L'authentification <literal>trust</literal> n'est envisageable, pour les "
+"connexions TCP/IP, que si chaque utilisateur de chaque machine autorisée à se"
+" connecter au serveur par les lignes <literal>trust</literal> du fichier "
+"<filename>pg_hba.conf</filename> est digne de confiance. Il est rarement "
+"raisonnable d'utiliser <literal>trust</literal> pour les connexions autres "
+"que celles issues de <systemitem>localhost</systemitem> (127.0.0.1)."
+
+#. chapter/sect1/title
+#: client-auth.sgml:1215
+msgid "Password Authentication"
+msgstr "Authentification par mot de passe"
+
+#. chapter/sect1/indexterm/primary
+#: client-auth.sgml:1218
+msgid "MD5"
+msgstr "MD5"
+
+#. chapter/sect1/indexterm/primary
+#: client-auth.sgml:1221
+msgid "SCRAM"
+msgstr "SCRAM"
+
+#. chapter/sect1/indexterm/primary
+#: client-auth.sgml:1224
+msgid "password"
+msgstr "password"
+
+#. chapter/sect1/indexterm/secondary
+#: client-auth.sgml:1225
+msgid "authentication"
+msgstr "authentification"
+
+#. chapter/sect1/para
+#: client-auth.sgml:1229
+msgid ""
+"There are several password-based authentication methods. These methods "
+"operate similarly but differ in how the users' passwords are stored on the "
+"server and how the password provided by a client is sent across the "
+"connection."
+msgstr ""
+"Il existe plusieurs méthodes d'authentification basées sur un mot de passe. "
+"Ces méthodes opèrent de façon similaire mais diffèrent sur la façon dont les "
+"mots de passe des utilisateurs sont enregistrés sur le serveur et comment le "
+"mot de passe fourni par un client est envoyé au serveur."
+
+#. chapter/sect1/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:1240
+msgid ""
+"The method <literal>scram-sha-256</literal> performs SCRAM-SHA-256 "
+"authentication, as described in <ulink "
+"url=\"https://datatracker.ietf.org/doc/html/rfc7677\">RFC 7677</ulink>. It is"
+" a challenge-response scheme that prevents password sniffing on untrusted "
+"connections and supports storing passwords on the server in a "
+"cryptographically hashed form that is thought to be secure."
+msgstr ""
+"La méthode <literal>scram-sha-256</literal> réalise une authentification "
+"SCRAM-SHA-256, tel qu'elle est décrite dans la <ulink "
+"url=\"https:///datatracker.ietf.org/doc/html/rfc7677\">RFC 7677</ulink>. Il "
+"s'agit d'un système de question/réponse qui empêche la récupération du mot de"
+" passe sur des connexions non sécurisées et supporte l'enregistrement des "
+"mots de passe sur le serveur avec un hachage cryptographique normalement "
+"sécurisé."
+
+#. chapter/sect1/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:1249
+msgid ""
+"This is the most secure of the currently provided methods, but it is not "
+"supported by older client libraries."
+msgstr ""
+"C'est actuellement la méthode interne la plus sécurisée, mais elle n'est pas "
+"supportée par les anciennes bibliothèques clients."
+
+#. chapter/sect1/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:1259
+msgid ""
+"The method <literal>md5</literal> uses a custom less secure challenge-"
+"response mechanism. It prevents password sniffing and avoids storing "
+"passwords on the server in plain text but provides no protection if an "
+"attacker manages to steal the password hash from the server. Also, the MD5 "
+"hash algorithm is nowadays no longer considered secure against determined "
+"attacks."
+msgstr ""
+"La méthode <literal>md5</literal> utilise un mécanisme de question/réponse "
+"moins sécurisé. Il empêche la récupération du mot de passe et évite "
+"d'enregistrer les mots de passe en clair sur le serveur, mais ne fournit "
+"aucune protection si l'attaquant réussit à voler le mot de passe haché du "
+"serveur. De plus, l'algorithme de hachage MD5 n'est plus considéré de nos "
+"jours comme suffisamment sécurisé avec des attaques déterminées."
+
+#. chapter/sect1/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:1268
+msgid ""
+"To ease transition from the <literal>md5</literal> method to the newer SCRAM "
+"method, if <literal>md5</literal> is specified as a method in "
+"<filename>pg_hba.conf</filename> but the user's password on the server is "
+"encrypted for SCRAM (see below), then SCRAM-based authentication will "
+"automatically be chosen instead."
+msgstr ""
+"Pour faciliter la transition de la méthode <literal>md5</literal> à la "
+"méthode SCRAM, si <literal>md5</literal> est indiqué comme méthode "
+"d'authentification dans <filename>pg_hba.conf</filename> mais que le mot de "
+"passe de l'utilisateur sur le serveur est chiffré avec SCRAM (voir ci-"
+"dessous), l'authentification SCRAM est automatiquement utilisée à la place."
+
+#. chapter/sect1/variablelist/varlistentry/listitem/warning/para
+#: client-auth.sgml:1277
+msgid ""
+"Support for MD5-encrypted passwords is deprecated and will be removed in a "
+"future release of <productname>PostgreSQL</productname>. Refer to the text "
+"below for details about migrating to another password type."
+msgstr ""
+"La prise en charge des mots de passe chiffrés avec MD5 est obsolète et sera "
+"supprimée dans une future version de <productname>PostgreSQL</productname>. "
+"Se référer au texte ci-dessous pour les détails sur la migration vers un "
+"autre type de mot de passe."
+
+#. chapter/sect1/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:1289
+msgid ""
+"The method <literal>password</literal> sends the password in clear-text and "
+"is therefore vulnerable to password <quote>sniffing</quote> attacks. It "
+"should always be avoided if possible. If the connection is protected by SSL "
+"encryption then <literal>password</literal> can be used safely, though. "
+"(Though SSL certificate authentication might be a better choice if one is "
+"depending on using SSL)."
+msgstr ""
+"La méthode <literal>password</literal> envoie le mot de passe en clair et est"
+" de ce fait vulnérable aux attaques de type <quote>sniffing</quote>. Elle "
+"doit être évitée chaque fois que possible. Si la connexion est protégée par "
+"le chiffrage SSL, alors <literal>password</literal> peut être utilisé de "
+"façon sécurisée. (Ceci étant dit, l'authentification par certificat SSL "
+"serait un meilleur choix en cas d'utilisation de SSL)."
+
+#. chapter/sect1/para
+#: client-auth.sgml:1301
+msgid ""
+"<productname>PostgreSQL</productname> database passwords are separate from "
+"operating system user passwords. The password for each database user is "
+"stored in the <literal>pg_authid</literal> system catalog. Passwords can be "
+"managed with the SQL commands <xref linkend=\"sql-createrole\"/> and <xref "
+"linkend=\"sql-alterrole\"/>, e.g., <userinput>CREATE ROLE foo WITH LOGIN "
+"PASSWORD 'secret'</userinput>, or the <application>psql</application> command"
+" <literal>\\password</literal>. If no password has been set up for a user, "
+"the stored password is null and password authentication will always fail for "
+"that user."
+msgstr ""
+"Les mots de passe <productname>PostgreSQL</productname> sont distincts des "
+"mots de passe du système d'exploitation. Le mot de passe de chaque "
+"utilisateur est enregistré dans le catalogue système "
+"<literal>pg_authid</literal>. Ils peuvent être gérés avec les commandes SQL "
+"<xref linkend=\"sql-createrole\"/> et <xref linkend=\"sql-alterrole\"/>. "
+"Ainsi, par exemple, <userinput>CREATE ROLE foo WITH LOGIN PASSWORD "
+"'secret';</userinput> ou la méta-commande <literal>\\password</literal> de "
+"<application>psql</application>. Si aucun mot de passe n'est enregistré pour "
+"un utilisateur, le mot de passe enregistré est nul et l'authentification par "
+"mot de passe échoue systématiquement pour cet utilisateur."
+
+#. chapter/sect1/para
+#: client-auth.sgml:1315
+msgid ""
+"The availability of the different password-based authentication methods "
+"depends on how a user's password on the server is encrypted (or hashed, more "
+"accurately). This is controlled by the configuration parameter <xref "
+"linkend=\"guc-password-encryption\"/> at the time the password is set. If a "
+"password was encrypted using the <literal>scram-sha-256</literal> setting, "
+"then it can be used for the authentication methods <literal>scram-"
+"sha-256</literal> and <literal>password</literal> (but password transmission "
+"will be in plain text in the latter case). The authentication method "
+"specification <literal>md5</literal> will automatically switch to using the "
+"<literal>scram-sha-256</literal> method in this case, as explained above, so "
+"it will also work. If a password was encrypted using the "
+"<literal>md5</literal> setting, then it can be used only for the "
+"<literal>md5</literal> and <literal>password</literal> authentication method "
+"specifications (again, with the password transmitted in plain text in the "
+"latter case). (Previous PostgreSQL releases supported storing the password on"
+" the server in plain text. This is no longer possible.) To check the "
+"currently stored password hashes, see the system catalog "
+"<literal>pg_authid</literal>."
+msgstr ""
+"La disponibilité des différentes méthodes d'authentification basées sur des "
+"mots de passe dépend de comment un mot de passe utilisateur est chiffré sur "
+"le serveur (ou haché pour être plus précis). Ceci est contrôlé par le "
+"paramètre de configuration <xref linkend=\"guc-password-encryption\"/> au "
+"moment où le mot de passe est configuré. Si un mot de passe est chiffré en "
+"utilisant le paramètre <literal>scram- sha-256</literal>, alors il peut être "
+"utilisé par les méthodes d'authentification <literal>scram-sha-256</literal> "
+"et <literal>password</literal> (mais la transmission du mot de passe sera en "
+"clair dans ce dernier cas). La méthode d'authentification "
+"<literal>md5</literal> sera automatiquement basculée vers la méthode "
+"<literal>scram-sha-256</literal> dans ce cas, comme expliqué ci-dessus, donc "
+"cela fonctionnera aussi. Si un mot de passe était chiffré en utilisant la "
+"configuration <literal>md5</literal>, alors il peut seulement être utilisé "
+"pour les méthodes d'authentification <literal>md5</literal> et "
+"<literal>password</literal> (de nouveau, avec le mot de passe transmis en "
+"clair dans ce dernier cas). (Les anciennes versions de PostgreSQL "
+"supportaient le stockage en clair du mot de passe sur le serveur. Ceci n'est "
+"plus possible.) Pour vérifier les hachages de mot de passe actuellement "
+"enregistrés, voir le catalogue système <literal>pg_authid</literal>."
+
+#. chapter/sect1/para
+#: client-auth.sgml:1337
+msgid ""
+"To upgrade an existing installation from <literal>md5</literal> to "
+"<literal>scram-sha-256</literal>, after having ensured that all client "
+"libraries in use are new enough to support SCRAM, set "
+"<literal>password_encryption = 'scram-sha-256'</literal> in "
+"<filename>postgresql.conf</filename>, make all users set new passwords, and "
+"change the authentication method specifications in "
+"<filename>pg_hba.conf</filename> to <literal>scram-sha-256</literal>."
+msgstr ""
+"Pour mettre à jour une installation existante de <literal>md5</literal> vers "
+"<literal>scram-sha-256</literal>, après s'être assuré que toutes les "
+"bibliothèques courantes sont suffisamment récentes pour supporter SCRAM, "
+"configurez <literal>password_encryption = 'scram-sha-256'</literal> dans "
+"<filename>postgresql.conf</filename>, demandez à chaque utilisateur de "
+"configurer un nouveau mot de passe, et modifiez la méthode d'authentification"
+" dans <filename>pg_hba.conf</filename> avec <literal>scram-sha-256</literal>."
+
+#. chapter/sect1/title
+#: client-auth.sgml:1348
+msgid "GSSAPI Authentication"
+msgstr "Authentification GSSAPI"
+
+#. chapter/sect1/indexterm/primary
+#: client-auth.sgml:1351
+msgid "GSSAPI"
+msgstr "GSSAPI"
+
+#. chapter/sect1/para
+#: client-auth.sgml:1355
+msgid ""
+"<productname>GSSAPI</productname> is an industry-standard protocol for secure"
+" authentication defined in <ulink "
+"url=\"https://datatracker.ietf.org/doc/html/rfc2743\">RFC 2743</ulink>. "
+"<productname>PostgreSQL</productname> supports "
+"<productname>GSSAPI</productname> for authentication, communications "
+"encryption, or both. <productname>GSSAPI</productname> provides automatic "
+"authentication (single sign-on) for systems that support it. The "
+"authentication itself is secure. If <productname>GSSAPI</productname> "
+"encryption or <acronym>SSL</acronym> encryption is used, the data sent along "
+"the database connection will be encrypted; otherwise, it will not."
+msgstr ""
+"<productname>GSSAPI</productname> est un protocole du standard de l'industrie"
+" pour l'authentification sécurisée définie dans <ulink "
+"url=\"https://datatracker.ietf.org/doc/html/rfc2743\">RFC 2743</ulink>. "
+"<productname>PostgreSQL</productname> supporte "
+"<productname>GSSAPI</productname> pour l'authentification, le chiffrement des"
+" communications, ou les deux. <productname>GSSAPI</productname> fournit une "
+"authentification automatique (single sign-on) pour les systèmes qui le "
+"supportent. L'authentification elle-même est sécurisée. Si le chiffrement "
+"<productname>GSSAPI</productname> ou le chiffrement <acronym>SSL</acronym> "
+"est utilisé, les données envoyées au travers de la connexion à la base de "
+"données seront chiffrées, sinon elles ne le seront pas."
+
+#. chapter/sect1/para
+#: client-auth.sgml:1370
+msgid ""
+"GSSAPI support has to be enabled when <productname>PostgreSQL</productname> "
+"is built; see <xref linkend=\"installation\"/> for more information."
+msgstr ""
+"Le support de GSSAPI doit être activé quand "
+"<productname>PostgreSQL</productname> est compilé&nbsp;; voir <xref "
+"linkend=\"installation\"/> pour plus d'informations."
+
+#. chapter/sect1/para
+#: client-auth.sgml:1375
+msgid ""
+"When <productname>GSSAPI</productname> uses "
+"<productname>Kerberos</productname>, it uses a standard service principal "
+"(authentication identity) name in the format "
+"<literal><replaceable>servicename</replaceable>/<replaceable>hostname</replaceable>@<replaceable>realm</replaceable></literal>."
+" The principal name used by a particular installation is not encoded in the "
+"<productname>PostgreSQL</productname> server in any way; rather it is "
+"specified in the <firstterm>keytab</firstterm> file that the server reads to "
+"determine its identity. If multiple principals are listed in the keytab file,"
+" the server will accept any one of them. The server's realm name is the "
+"preferred realm specified in the Kerberos configuration file(s) accessible to"
+" the server."
+msgstr ""
+"Quand <productname>GSSAPI</productname> passe par "
+"<productname>Kerberos</productname>, il utilise un principal service standard"
+" au format "
+"<literal><replaceable>nom_service</replaceable>/<replaceable>nom_hôte</replaceable>@<replaceable>domaine</replaceable></literal>."
+" Le nom utilisé pour le principal sur une installation particulière n'est pas"
+" encodé dans le serveur <productname>PostgreSQL</productname>&nbsp;; il est "
+"en fait indiqué dans le fichier <firstterm>keytab</firstterm> que le serveur "
+"lit pour déterminer son identité. Si plusieurs principaux sont listés dans le"
+" fichier keytab, le serveur acceptera n'importe lequel parmi eux. Le nom de "
+"royaume du serveur est le royaume préféré indiqué dans le fichier de "
+"configuration Kerberos accessible au serveur."
+
+#. chapter/sect1/para
+#: client-auth.sgml:1389
+msgid ""
+"When connecting, the client must know the principal name of the server it "
+"intends to connect to. The <replaceable>servicename</replaceable> part of the"
+" principal is ordinarily <literal>postgres</literal>, but another value can "
+"be selected via <application>libpq</application>'s <xref linkend=\"libpq-"
+"connect-krbsrvname\"/> connection parameter. The "
+"<replaceable>hostname</replaceable> part is the fully qualified host name "
+"that <application>libpq</application> is told to connect to. The realm name "
+"is the preferred realm specified in the Kerberos configuration file(s) "
+"accessible to the client."
+msgstr ""
+"Lors de la connexion, le client doit connaître le nom du principal du serveur"
+" où il souhaite se connecter. La partie "
+"<replaceable>servicename</replaceable> est habituellement "
+"<literal>postgres</literal>, mais une autre valeur peut être sélectionnée via"
+" le paramètre de connexion <xref linkend=\"libpq-connect-krbsrvname\"/> de "
+"<application>libpq</application>. La partie "
+"<replaceable>hostname</replaceable> est le nom d'hôte complètement qualifié "
+"auquel <application>libpq</application> se connecte. Le nom de royaume est le"
+" royaume préféré indiqué dans le fichier de configuration Kerberos accessible"
+" au client."
+
+#. chapter/sect1/para
+#: client-auth.sgml:1401
+msgid ""
+"The client will also have a principal name for its own identity (and it must "
+"have a valid ticket for this principal). To use "
+"<productname>GSSAPI</productname> for authentication, the client principal "
+"must be associated with a <productname>PostgreSQL</productname> database user"
+" name. The <filename>pg_ident.conf</filename> configuration file can be used "
+"to map principals to user names; for example, "
+"<literal>pgusername@realm</literal> could be mapped to just "
+"<literal>pgusername</literal>. Alternatively, you can use the full "
+"<literal>username@realm</literal> principal as the role name in "
+"<productname>PostgreSQL</productname> without any mapping."
+msgstr ""
+"Le client aura aussi un nom de principal pour sa propre identité (et il doit "
+"avoir un ticket valide pour ce principal). Pour utiliser "
+"<productname>GSSAPI</productname> pour l'authentification, le principal du "
+"client doit être associé avec un nom d'utilisateur de base "
+"<productname>PostgreSQL</productname>. Le fichier de configuration "
+"<filename>pg_ident.conf</filename> peut être utilisé pour établir une "
+"correspondance entre les principaux et les noms d'utilisateurs. Par exemple, "
+"<literal>pgusername@realm</literal> pourrait correspondre à "
+"<literal>pgusername</literal>. De la même façon, vous pouvez utiliser le "
+"principal complet <literal>username@realm</literal> comme nom de rôle dans "
+"<productname>PostgreSQL</productname> sans aucune correspondance."
+
+#. chapter/sect1/para
+#: client-auth.sgml:1414
+msgid ""
+"<productname>PostgreSQL</productname> also supports mapping client principals"
+" to user names by just stripping the realm from the principal. This method is"
+" supported for backwards compatibility and is strongly discouraged as it is "
+"then impossible to distinguish different users with the same user name but "
+"coming from different realms. To enable this, set "
+"<literal>include_realm</literal> to 0. For simple single-realm installations,"
+" doing that combined with setting the <literal>krb_realm</literal> parameter "
+"(which checks that the principal's realm matches exactly what is in the "
+"<literal>krb_realm</literal> parameter) is still secure; but this is a less "
+"capable approach compared to specifying an explicit mapping in "
+"<filename>pg_ident.conf</filename>."
+msgstr ""
+"<productname>PostgreSQL</productname> supporte aussi la correspondance entre "
+"principaux de clients et noms d'utilisateur en supprimant le royaume du "
+"principal. Cette méthode est supportée pour des raisons de compatibilité "
+"ascendante et est fortement déconseillé car il est ensuite impossible de "
+"distinguer différents utilisateurs avec le même nom d'utilisateur mais un "
+"domaine différent. Pour l'activer, configurez "
+"<literal>include_realm</literal> à 0. Pour des installations simples à un "
+"seul royaume, le faire en combinant avec la configuration du paramètre "
+"<literal>krb_realm</literal> (qui vérifie que le royaume du principal "
+"correspond exactement à ce qui est dans le paramètre "
+"<literal>krb_realm</literal>) est toujours sécurisé mais cette approche offre"
+" moins de possibilités en comparaison à la spécification d'une correspondance"
+" explicite."
+
+#. chapter/sect1/para
+#: client-auth.sgml:1429
+msgid ""
+"The location of the server's keytab file is specified by the <xref "
+"linkend=\"guc-krb-server-keyfile\"/> configuration parameter. For security "
+"reasons, it is recommended to use a separate keytab just for the "
+"<productname>PostgreSQL</productname> server rather than allowing the server "
+"to read the system keytab file. Make sure that your server keytab file is "
+"readable (and preferably only readable, not writable) by the "
+"<productname>PostgreSQL</productname> server account. (See also <xref "
+"linkend=\"postgres-user\"/>.)"
+msgstr ""
+"L'emplacement du fichier keytab du serveur est indiqué grâce au paramètre de "
+"configuration <xref linkend=\"guc-krb-server-keyfile\"/>. Pour des raisons de"
+" sécurité, il est recommandé d'utiliser un fichier de clés séparé pour "
+"<productname>PostgreSQL</productname> uniquement plutôt que d'autoriser le "
+"serveur à lire le fichier keytab du système. Assurez-vous que le fichier "
+"keytab du serveur est lisible (et de préférence seulement lisible, pas "
+"modifiable) par le compte serveur <productname>PostgreSQL</productname> (voir"
+" aussi <xref linkend=\"postgres-user\"/>)."
+
+#. chapter/sect1/para
+#: client-auth.sgml:1440
+msgid ""
+"The keytab file is generated using the Kerberos software; see the Kerberos "
+"documentation for details. The following example shows doing this using the "
+"<application>kadmin</application> tool of MIT Kerberos:"
+msgstr ""
+"Le fichier de clés est généré en utilisant le logiciel Kerberos&nbsp;; voir "
+"la documentation de Kerberos pour plus de détails. L'exemple suivant montre "
+"comment le faire en utilisant l'outil <application>kadmin</application> des "
+"implémentations compatibles MIT de Kerberos&nbsp;:"
+
+#. chapter/sect1/para
+#: client-auth.sgml:1451
+msgid ""
+"The following authentication options are supported for the "
+"<productname>GSSAPI</productname> authentication method:"
+msgstr ""
+"Les options d'authentification suivantes sont supportées pour la méthode "
+"d'authentification <productname>GSSAPI</productname>&nbsp;:"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:1455 client-auth.sgml:1547
+msgid "<literal>include_realm</literal>"
+msgstr "<literal>include_realm</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:1458 client-auth.sgml:1550
+msgid ""
+"If set to 0, the realm name from the authenticated user principal is stripped"
+" off before being passed through the user name mapping (<xref linkend=\"auth-"
+"username-maps\"/>). This is discouraged and is primarily available for "
+"backwards compatibility, as it is not secure in multi-realm environments "
+"unless <literal>krb_realm</literal> is also used. It is recommended to leave "
+"<literal>include_realm</literal> set to the default (1) and to provide an "
+"explicit mapping in <filename>pg_ident.conf</filename> to convert principal "
+"names to <productname>PostgreSQL</productname> user names."
+msgstr ""
+"Si configuré à 0, le nom du royaume provenant du principal de l'utilisateur "
+"authentifié est supprimé avant d'être passé à la correspondance du nom "
+"d'utilisateur (<xref linkend=\"auth-username-maps\"/>). Ceci n'est pas "
+"conseillé mais reste disponible principalement pour des raisons de "
+"compatibilité ascendante car ce n'est pas sûr dans des environnements avec "
+"plusieurs royaumes sauf si <literal>krb_realm</literal> est aussi utilisé. Il"
+" est recommandé de laisser <literal>include_realm</literal> configurer à sa "
+"valeur par défaut et de fournir une correspondance explicite dans "
+"<filename>pg_ident.conf</filename> pour convertir les noms de principaux en "
+"noms d'utilisateurs <productname>PostgreSQL</productname>."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:1472 client-auth.sgml:1601 client-auth.sgml:1659
+#: client-auth.sgml:1733 client-auth.sgml:2110 client-auth.sgml:2451
+msgid "<literal>map</literal>"
+msgstr "<literal>compat_realm</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:1475
+msgid ""
+"Allows mapping from client principals to database user names. See <xref "
+"linkend=\"auth-username-maps\"/> for details. For a GSSAPI/Kerberos "
+"principal, such as <literal>username@EXAMPLE.COM</literal> (or, less "
+"commonly, <literal>username/hostbased@EXAMPLE.COM</literal>), the user name "
+"used for mapping is <literal>username@EXAMPLE.COM</literal> (or "
+"<literal>username/hostbased@EXAMPLE.COM</literal>, respectively), unless "
+"<literal>include_realm</literal> has been set to 0, in which case "
+"<literal>username</literal> (or <literal>username/hostbased</literal>) is "
+"what is seen as the system user name when mapping."
+msgstr ""
+"Si configuré à 1, le nom, compatible SAM, du domaine (aussi connu en tant que"
+" nom NetBIOS) est utilisé pour l'option <literal>include_realm</literal>. "
+"C'est la valeur par défaut. Si configuré à 0, le vrai nom de royaume "
+"provenant de nom du principal Kerberos est utilisé."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:1490 client-auth.sgml:1619
+msgid "<literal>krb_realm</literal>"
+msgstr "<literal>krb_realm</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:1493 client-auth.sgml:1622
+msgid ""
+"Sets the realm to match user principal names against. If this parameter is "
+"set, only users of that realm will be accepted. If it is not set, users of "
+"any realm can connect, subject to whatever user name mapping is done."
+msgstr ""
+"Configure le domaine pour la correspondance du principal de l'utilisateur. Si"
+" ce paramètre est configuré, seuls les utilisateurs de ce domaine seront "
+"acceptés. S'il n'est pas configuré, les utilisateurs de tout domaine peuvent "
+"se connecter, à condition que la correspondance du nom de l'utilisateur est "
+"faite."
+
+#. chapter/sect1/para
+#: client-auth.sgml:1504
+msgid ""
+"In addition to these settings, which can be different for different "
+"<filename>pg_hba.conf</filename> entries, there is the server-wide <xref "
+"linkend=\"guc-krb-caseins-users\"/> configuration parameter. If that is set "
+"to true, client principals are matched to user map entries case-"
+"insensitively. <literal>krb_realm</literal>, if set, is also matched case-"
+"insensitively."
+msgstr ""
+"En plus de ces paramètres, qui peuvent être différents pour différentes "
+"entrées <filename>pg_hba.conf</filename>, il existe le paramètre serveur de "
+"configuration <xref linkend=\"guc-krb-caseins-users\"/>. S'il est configuré à"
+" true, les principaux clients sont comparés aux entrées de la carte "
+"utilisateurs, sans attention à la casse. Si <literal>krb_realm</literal> est "
+"configuré, il est aussi comparé sans attention à la casse."
+
+#. chapter/sect1/title
+#: client-auth.sgml:1514
+msgid "SSPI Authentication"
+msgstr "Authentification SSPI"
+
+#. chapter/sect1/indexterm/primary
+#: client-auth.sgml:1517
+msgid "SSPI"
+msgstr "SSPI"
+
+#. chapter/sect1/para
+#: client-auth.sgml:1521
+msgid ""
+"<productname>SSPI</productname> is a <productname>Windows</productname> "
+"technology for secure authentication with single sign-on. "
+"<productname>PostgreSQL</productname> will use SSPI in "
+"<literal>negotiate</literal> mode, which will use "
+"<productname>Kerberos</productname> when possible and automatically fall back"
+" to <productname>NTLM</productname> in other cases. "
+"<productname>SSPI</productname> and <productname>GSSAPI</productname> "
+"interoperate as clients and servers, e.g., an <productname>SSPI</productname>"
+" client can authenticate to an <productname>GSSAPI</productname> server. It "
+"is recommended to use <productname>SSPI</productname> on Windows clients and "
+"servers and <productname>GSSAPI</productname> on non-Windows platforms."
+msgstr ""
+"<productname>SSPI</productname> est une technologie "
+"<productname>Windows</productname> pour l'authentification sécurisée avec "
+"<foreignphrase>single sign-on</foreignphrase>. "
+"<productname>PostgreSQL</productname> utilise SSPI dans un mode de "
+"négociation (<literal>negotiate</literal>) qui utilise "
+"<productname>Kerberos</productname> si possible et "
+"<productname>NTLM</productname> sinon. L'authentification "
+"<productname>SSPI</productname> et <productname>GSSAPI</productname> "
+"interopèrent comme clients et serveurs, par exemple un client "
+"<productname>SSPI</productname> peut s'authentifier avec un serveur "
+"<productname>GSSAPI</productname>. Il est recommandé d'utiliser "
+"<productname>SSPI</productname> sur les clients et serveurs Windows et "
+"<productname>GSSAPI</productname> sur les autres plateformes."
+
+#. chapter/sect1/para
+#: client-auth.sgml:1536
+msgid ""
+"When using <productname>Kerberos</productname> authentication, "
+"<productname>SSPI</productname> works the same way "
+"<productname>GSSAPI</productname> does; see <xref linkend=\"gssapi-auth\"/> "
+"for details."
+msgstr ""
+"Lorsque <productname>Kerberos</productname> est utilisé, "
+"<productname>SSPI</productname> fonctionne de la même façon que "
+"<productname>GSSAPI</productname>. Voir <xref linkend=\"gssapi-auth\"/> pour "
+"les détails."
+
+#. chapter/sect1/para
+#: client-auth.sgml:1543
+msgid ""
+"The following configuration options are supported for "
+"<productname>SSPI</productname>:"
+msgstr ""
+"Les options de configuration suivantes sont supportées pour "
+"<productname>SSPI</productname>&nbsp;:"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:1591
+msgid ""
+"Note that <application>libpq</application> uses the SAM-compatible name if no"
+" explicit user name is specified. If you use <application>libpq</application>"
+" or a driver based on it, you should leave this option disabled or explicitly"
+" specify user name in the connection string."
+msgstr ""
+"Si configuré à 0, le nom du royaume provenant du principal de l'utilisateur "
+"authentifié est supprimé avant d'être passé à la correspondance du nom "
+"d'utilisateur (<xref linkend=\"auth-username-maps\"/>). Ceci n'est pas "
+"conseillé mais reste disponible principalement pour des raisons de "
+"compatibilité ascendante car ce n'est pas sûr dans des environnements avec "
+"plusieurs royaumes sauf si <literal>krb_realm</literal> est aussi utilisé. Il"
+" est recommandé aux utilisateurs de laisser include_realm configuré à sa "
+"valeur par défaut (1) et de fournir une correspondance explicite dans "
+"<filename>pg_ident.conf</filename>."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:1604
+msgid ""
+"Allows for mapping between system and database user names. See <xref "
+"linkend=\"auth-username-maps\"/> for details. For an SSPI/Kerberos principal,"
+" such as <literal>username@EXAMPLE.COM</literal> (or, less commonly, "
+"<literal>username/hostbased@EXAMPLE.COM</literal>), the user name used for "
+"mapping is <literal>username@EXAMPLE.COM</literal> (or "
+"<literal>username/hostbased@EXAMPLE.COM</literal>, respectively), unless "
+"<literal>include_realm</literal> has been set to 0, in which case "
+"<literal>username</literal> (or <literal>username/hostbased</literal>) is "
+"what is seen as the system user name when mapping."
+msgstr ""
+"Permet la mise en correspondance entre les noms système et base de données. "
+"Voir <xref linkend=\"auth-username-maps\"/> pour plus de détails. Pour un "
+"principal GSSAPI/Kerberos, tel que <literal>username@EXAMPLE.COM</literal> "
+"(ou, moins communément, <literal>username/hostbased@EXAMPLE.COM</literal>), "
+"le nom d'utilisateur utilisé pour la correspondance est "
+"<literal>username@EXAMPLE.COM</literal> (ou "
+"<literal>username/hostbased@EXAMPLE.COM</literal>, respectivement), sauf si "
+"<literal>include_realm</literal> a été configuré à 0, auquel cas "
+"<literal>username</literal> (ou <literal>username/hostbased</literal>) est ce"
+" qui est vu comme le nom d'utilisateur du système lors de la recherche de "
+"correspondance."
+
+#. chapter/sect1/title
+#: client-auth.sgml:1634
+msgid "Ident Authentication"
+msgstr "Authentification fondée sur ident"
+
+#. chapter/sect1/indexterm/primary
+#: client-auth.sgml:1637
+msgid "ident"
+msgstr "ident"
+
+#. chapter/sect1/para
+#: client-auth.sgml:1641
+msgid ""
+"The ident authentication method works by obtaining the client's operating "
+"system user name from an ident server and using it as the allowed database "
+"user name (with an optional user name mapping). This is only supported on "
+"TCP/IP connections."
+msgstr ""
+"La méthode d'authentification ident fonctionne en obtenant le nom de "
+"l'opérateur du système depuis le serveur ident distant et en l'appliquant "
+"comme nom de l'utilisateur de la base de données (et après une éventuelle "
+"mise en correspondance). Cette méthode n'est supportée que pour les "
+"connexions TCP/IP."
+
+#. chapter/sect1/note/para
+#: client-auth.sgml:1649
+msgid ""
+"When ident is specified for a local (non-TCP/IP) connection, peer "
+"authentication (see <xref linkend=\"auth-peer\"/>) will be used instead."
+msgstr ""
+"Lorsqu'ident est spécifié pour une connexion locale (c'est-à-dire non "
+"TCP/IP), l'authentification peer (voir <xref linkend=\"auth-peer\"/>) lui est"
+" automatiquement substituée."
+
+#. chapter/sect1/para
+#: client-auth.sgml:1656
+msgid ""
+"The following configuration options are supported for "
+"<literal>ident</literal>:"
+msgstr ""
+"Les options de configuration suivantes sont supportées pour "
+"<literal>ident</literal>&nbsp;:"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:1662 client-auth.sgml:1736 client-auth.sgml:2113
+msgid ""
+"Allows for mapping between system and database user names. See <xref "
+"linkend=\"auth-username-maps\"/> for details."
+msgstr ""
+"Permet la mise en correspondance entre les noms système et base de données. "
+"Voir <xref linkend=\"auth-username-maps\"/> pour plus de détails."
+
+#. chapter/sect1/para
+#: client-auth.sgml:1671
+msgid ""
+"The <quote>Identification Protocol</quote> is described in <ulink "
+"url=\"https://datatracker.ietf.org/doc/html/rfc1413\">RFC 1413</ulink>. "
+"Virtually every Unix-like operating system ships with an ident server that "
+"listens on TCP port 113 by default. The basic functionality of an ident "
+"server is to answer questions like <quote>What user initiated the connection "
+"that goes out of your port <replaceable>X</replaceable> and connects to my "
+"port <replaceable>Y</replaceable>?</quote>. Since "
+"<productname>PostgreSQL</productname> knows both <replaceable>X</replaceable>"
+" and <replaceable>Y</replaceable> when a physical connection is established, "
+"it can interrogate the ident server on the host of the connecting client and "
+"can theoretically determine the operating system user for any given "
+"connection."
+msgstr ""
+"Le <quote>protocole d'identification</quote> est décrit dans la <ulink "
+"url=\"https://datatracker.ietf.org/doc/html/rfc1413\">RFC 1413</ulink>. "
+"Théoriquement, chaque système d'exploitation de type Unix contient un serveur"
+" ident qui écoute par défaut sur le port TCP 113. La fonctionnalité basique "
+"d'un serveur ident est de répondre aux questions telles que&nbsp;: "
+"<quote>Quel utilisateur a initié la connexion qui sort du port "
+"<replaceable>X</replaceable> et se connecte à mon port "
+"<replaceable>Y</replaceable>?</quote>. Puisque "
+"<productname>PostgreSQL</productname> connaît <replaceable>X</replaceable> et"
+" <replaceable>Y</replaceable> dès lors qu'une connexion physique est établie,"
+" il peut interroger le serveur ident de l'hôte du client qui se connecte et "
+"peut ainsi théoriquement déterminer l'utilisateur du système d'exploitation "
+"pour n'importe quelle connexion."
+
+#. chapter/sect1/para
+#: client-auth.sgml:1687
+msgid ""
+"The drawback of this procedure is that it depends on the integrity of the "
+"client: if the client machine is untrusted or compromised, an attacker could "
+"run just about any program on port 113 and return any user name they choose. "
+"This authentication method is therefore only appropriate for closed networks "
+"where each client machine is under tight control and where the database and "
+"system administrators operate in close contact. In other words, you must "
+"trust the machine running the ident server. Heed the warning:"
+msgstr ""
+"Le revers de cette procédure est qu'elle dépend de l'intégrité du "
+"client&nbsp;: si la machine cliente est douteuse ou compromise, un attaquant "
+"peut lancer n'importe quel programme sur le port 113 et retourner un nom "
+"d'utilisateur de son choix. Cette méthode d'authentification n'est, par "
+"conséquent, appropriée que dans le cas de réseaux fermés dans lesquels chaque"
+" machine cliente est soumise à un contrôle strict et dans lesquels les "
+"administrateurs système et de bases de données opèrent en étroite "
+"collaboration. En d'autres mots, il faut pouvoir faire confiance à la machine"
+" hébergeant le serveur d'identification. Cet avertissement doit être gardé à "
+"l'esprit&nbsp;:"
+
+#. chapter/sect1/para/blockquote/attribution
+#: client-auth.sgml:1697
+msgid "RFC 1413"
+msgstr "RFC 1413"
+
+#. chapter/sect1/para/blockquote/para
+#: client-auth.sgml:1699
+msgid ""
+"The Identification Protocol is not intended as an authorization or access "
+"control protocol."
+msgstr ""
+"Le protocole d'identification n'a pas vocation à être un protocole "
+"d'autorisation ou de contrôle d'accès."
+
+#. chapter/sect1/para
+#: client-auth.sgml:1706
+msgid ""
+"Some ident servers have a nonstandard option that causes the returned user "
+"name to be encrypted, using a key that only the originating machine's "
+"administrator knows. This option <emphasis>must not</emphasis> be used when "
+"using the ident server with <productname>PostgreSQL</productname>, since "
+"<productname>PostgreSQL</productname> does not have any way to decrypt the "
+"returned string to determine the actual user name."
+msgstr ""
+"Certains serveurs ident ont une option non standard qui chiffre le nom de "
+"l'utilisateur retourné à l'aide d'une clé connue du seul administrateur de la"
+" machine dont émane la connexion. Cette option <emphasis>ne doit "
+"pas</emphasis> être employée lorsque le serveur ident est utilisé avec "
+"<productname>PostgreSQL</productname> car "
+"<productname>PostgreSQL</productname> n'a aucun moyen de déchiffrer la chaîne"
+" renvoyée pour déterminer le nom réel de l'utilisateur."
+
+#. chapter/sect1/title
+#: client-auth.sgml:1716
+msgid "Peer Authentication"
+msgstr "Authentification Peer"
+
+#. chapter/sect1/indexterm/primary
+#: client-auth.sgml:1719
+msgid "peer"
+msgstr "peer"
+
+#. chapter/sect1/para
+#: client-auth.sgml:1723
+msgid ""
+"The peer authentication method works by obtaining the client's operating "
+"system user name from the kernel and using it as the allowed database user "
+"name (with optional user name mapping). This method is only supported on "
+"local connections."
+msgstr ""
+"La méthode d'authentification peer utilise les services du système "
+"d'exploitation afin d'obtenir le nom de l'opérateur ayant lancé la commande "
+"client de connexion et l'utilise (après une éventuelle mise en "
+"correspondance) comme nom d'utilisateur de la base de données. Cette méthode "
+"n'est supportée que pour les connexions locales."
+
+#. chapter/sect1/para
+#: client-auth.sgml:1730
+msgid ""
+"The following configuration options are supported for "
+"<literal>peer</literal>:"
+msgstr ""
+"Les options de configuration suivantes sont supportées pour "
+"l'authentification <literal>peer</literal>&nbsp;:"
+
+#. chapter/sect1/para
+#: client-auth.sgml:1745
+msgid ""
+"Peer authentication is only available on operating systems providing the "
+"<function>getpeereid()</function> function, the <symbol>SO_PEERCRED</symbol> "
+"socket parameter, or similar mechanisms. Currently that includes <systemitem "
+"class=\"osname\">Linux</systemitem>, most flavors of <systemitem "
+"class=\"osname\">BSD</systemitem> including <systemitem "
+"class=\"osname\">macOS</systemitem>, and <systemitem "
+"class=\"osname\">Solaris</systemitem>."
+msgstr ""
+"L'authentification peer n'est disponible que sur les systèmes d'exploitation "
+"fournissant la fonction <function>getpeereid()</function>, le paramètre "
+"<symbol>SO_PEERCRED</symbol> pour les sockets ou un mécanisme similaire. "
+"Actuellement, cela inclut <systemitem class=\"osname\">Linux</systemitem>, la"
+" plupart des variantes <systemitem class=\"osname\">BSD</systemitem> (et donc"
+" <systemitem class=\"osname\">macOS</systemitem>), ainsi que <systemitem "
+"class=\"osname\">Solaris</systemitem>."
+
+#. chapter/sect1/title
+#: client-auth.sgml:1757
+msgid "LDAP Authentication"
+msgstr "Authentification LDAP"
+
+#. chapter/sect1/indexterm/primary
+#: client-auth.sgml:1760
+msgid "LDAP"
+msgstr "LDAP"
+
+#. chapter/sect1/para
+#: client-auth.sgml:1764
+msgid ""
+"This authentication method operates similarly to <literal>password</literal> "
+"except that it uses LDAP as the password verification method. LDAP is used "
+"only to validate the user name/password pairs. Therefore the user must "
+"already exist in the database before LDAP can be used for authentication."
+msgstr ""
+"Ce mécanisme d'authentification opère de façon similaire à "
+"<literal>password</literal> à ceci près qu'il utilise LDAP comme méthode de "
+"vérification des mots de passe. LDAP n'est utilisé que pour valider les "
+"paires nom d'utilisateur/mot de passe. De ce fait, pour pouvoir utiliser LDAP"
+" comme méthode d'authentification, l'utilisateur doit préalablement exister "
+"dans la base."
+
+#. chapter/sect1/para
+#: client-auth.sgml:1773
+msgid ""
+"LDAP authentication can operate in two modes. In the first mode, which we "
+"will call the simple bind mode, the server will bind to the distinguished "
+"name constructed as <replaceable>prefix</replaceable> "
+"<replaceable>username</replaceable> <replaceable>suffix</replaceable>. "
+"Typically, the <replaceable>prefix</replaceable> parameter is used to specify"
+" <literal>cn=</literal>, or "
+"<replaceable>DOMAIN</replaceable><literal>\\</literal> in an Active Directory"
+" environment. <replaceable>suffix</replaceable> is used to specify the "
+"remaining part of the DN in a non-Active Directory environment."
+msgstr ""
+"L'authentification LDAP peut opérer en deux modes. Dans le premier mode, que "
+"nous appellerons le mode « simple bind », le serveur fera un « bind » sur le "
+"nom distingué comme <replaceable>préfixe</replaceable> "
+"<replaceable>nom_utilisateur</replaceable> "
+"<replaceable>suffixe</replaceable>. Typiquement, le paramètre "
+"<replaceable>prefix</replaceable> est utilisé pour spécifier "
+"<literal>cn=</literal> ou "
+"<replaceable>DOMAIN</replaceable><literal>\\</literal> dans un environnement "
+"Active Directory. <replaceable>suffix</replaceable> est utilisé pour "
+"spécifier le reste du DN dans un environnement autre qu'Active Directory."
+
+#. chapter/sect1/para
+#: client-auth.sgml:1784
+msgid ""
+"In the second mode, which we will call the search+bind mode, the server first"
+" binds to the LDAP directory with a fixed user name and password, specified "
+"with <replaceable>ldapbinddn</replaceable> and "
+"<replaceable>ldapbindpasswd</replaceable>, and performs a search for the user"
+" trying to log in to the database. If no user and password is configured, an "
+"anonymous bind will be attempted to the directory. The search will be "
+"performed over the subtree at <replaceable>ldapbasedn</replaceable>, and will"
+" try to do an exact match of the attribute specified in "
+"<replaceable>ldapsearchattribute</replaceable>. Once the user has been found "
+"in this search, the server re-binds to the directory as this user, using the "
+"password specified by the client, to verify that the login is correct. This "
+"mode is the same as that used by LDAP authentication schemes in other "
+"software, such as Apache <literal>mod_authnz_ldap</literal> and "
+"<literal>pam_ldap</literal>. This method allows for significantly more "
+"flexibility in where the user objects are located in the directory, but will "
+"cause two additional requests to the LDAP server to be made."
+msgstr ""
+"Dans le second mode, que nous appellerons mode « search+bind », le serveur "
+"commence un « bind » sur le répertoire LDAP avec un nom d'utilisateur et un "
+"mot de passe fixés, qu'il indique à <replaceable>ldapbinddn</replaceable> et "
+"<replaceable>ldapbindpasswd</replaceable>. Il réalise une recherche de "
+"l'utilisateur en essayant de se connecter à la base de données. Si aucun "
+"utilisateur et aucun mot de passe n'est configuré, un « bind » anonyme sera "
+"tenté sur le répertoire. La recherche sera réalisée sur le sous-arbre sur "
+"<replaceable>ldapbasedn</replaceable>, et essaiera une correspondance exacte "
+"de l'attribut indiqué par <replaceable>ldapsearchattribute</replaceable>. Une"
+" fois que l'utilisateur a été trouvé lors de cette recherche, le serveur "
+"effectue un nouveau « bind » au répertoire en tant que cet utilisateur, en "
+"utilisant le mot de passe indiqué par le client pour vérifier que la chaîne "
+"de connexion est correcte. Ce mode est identique à celui utilisé par les "
+"schémas d'authentification LDAP dans les autres logiciels, tels que les "
+"modules Apache <literal>mod_authnz_ldap</literal> et "
+"<literal>pam_ldap</literal>. Cette méthode permet une plus grande flexibilité"
+" sur l'emplacement des objets utilisateurs dans le répertoire mais causera "
+"deux requêtes supplémentaires au serveur LDAP."
+
+#. chapter/sect1/para
+#: client-auth.sgml:1804
+msgid "The following configuration options are used in both modes:"
+msgstr ""
+"Les options de configuration suivantes sont utilisées dans les deux "
+"modes&nbsp;:"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:1807
+msgid "<literal>ldapserver</literal>"
+msgstr "<literal>ldapserver</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:1810
+msgid ""
+"Names or IP addresses of LDAP servers to connect to. Multiple servers may be "
+"specified, separated by spaces."
+msgstr ""
+"Noms ou adresses IP des serveurs LDAP auxquels se connecter. Plusieurs "
+"serveurs peuvent être indiqués, en les séparant par des espaces."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:1816
+msgid "<literal>ldapport</literal>"
+msgstr "<literal>ldapport</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:1819
+msgid ""
+"Port number on LDAP server to connect to. If no port is specified, the LDAP "
+"library's default port setting will be used."
+msgstr ""
+"Numéro de port du serveur LDAP auquel se connecter. Si aucun port n'est "
+"spécifié, le port par défaut de la bibliothèque LDAP sera utilisé."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:1825
+msgid "<literal>ldapscheme</literal>"
+msgstr "<literal>ldapscheme</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:1828
+msgid ""
+"Set to <literal>ldaps</literal> to use LDAPS. This is a non-standard way of "
+"using LDAP over SSL, supported by some LDAP server implementations. See also "
+"the <literal>ldaptls</literal> option for an alternative."
+msgstr ""
+"Positionner à <literal>ldaps</literal> pour utiliser LDAPS. Il s'agit d'une "
+"utilisation non standard de LDAP sur SSL, supportée par certaines "
+"implémentations de serveurs LDAP. Voir aussi l'option "
+"<literal>ldaptls</literal> pour une méthode alternative."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:1836
+msgid "<literal>ldaptls</literal>"
+msgstr "<literal>ldaptls</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:1839
+msgid ""
+"Set to 1 to make the connection between PostgreSQL and the LDAP server use "
+"TLS encryption. This uses the <literal>StartTLS</literal> operation per "
+"<ulink url=\"https://datatracker.ietf.org/doc/html/rfc4513\">RFC "
+"4513</ulink>. See also the <literal>ldapscheme</literal> option for an "
+"alternative."
+msgstr ""
+"Positionnez à 1 pour que la connexion entre PostgreSQL et le serveur LDAP "
+"utilise du chiffrage TLS. Ceci utilise l'opération "
+"<literal>StartTLS</literal> d'après la <ulink "
+"url=\"https://datatracker.ietf.org/doc/html/rfc4513\">RFC 4513</ulink>. Voir "
+"aussi l'option <literal>ldapscheme</literal> pour une alternative."
+
+#. chapter/sect1/para
+#: client-auth.sgml:1850
+msgid ""
+"Note that using <literal>ldapscheme</literal> or <literal>ldaptls</literal> "
+"only encrypts the traffic between the PostgreSQL server and the LDAP server. "
+"The connection between the PostgreSQL server and the PostgreSQL client will "
+"still be unencrypted unless SSL is used there as well."
+msgstr ""
+"Veuillez noter que l'utilisation de <literal>ldapscheme</literal> ou de "
+"<literal>ldaptls</literal> ne chiffre que le trafic entre le serveur "
+"PostgreSQL et le serveur LDAP. La connexion entre le serveur PostgreSQL et le"
+" client PostgreSQL ne sera pas pour autant chiffée, à moins que SSL ne soit "
+"également utilisé pour la connexion."
+
+#. chapter/sect1/para
+#: client-auth.sgml:1858
+msgid "The following options are used in simple bind mode only:"
+msgstr ""
+"Les options suivantes sont utilisées uniquement dans le mode « simple bind "
+"»&nbsp;:"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:1861
+msgid "<literal>ldapprefix</literal>"
+msgstr "<literal>ldapprefix</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:1864
+msgid ""
+"String to prepend to the user name when forming the DN to bind as, when doing"
+" simple bind authentication."
+msgstr ""
+"Chaîne à préfixer au nom de l'utilisateur pour former le DN utilisé comme "
+"lien lors d'une simple authentification <foreignphrase>bind</foreignphrase>."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:1870
+msgid "<literal>ldapsuffix</literal>"
+msgstr "<literal>ldapsuffix</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:1873
+msgid ""
+"String to append to the user name when forming the DN to bind as, when doing "
+"simple bind authentication."
+msgstr ""
+"Chaîne à suffixer au nom de l'utilisateur pour former le DN utilisé comme "
+"lien lors d'une simple authentification <foreignphrase>bind</foreignphrase>."
+
+#. chapter/sect1/para
+#: client-auth.sgml:1882
+msgid "The following options are used in search+bind mode only:"
+msgstr ""
+"Les options suivantes sont utilisées uniquement dans le mode « search+bind "
+"»&nbsp;:"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:1885
+msgid "<literal>ldapbasedn</literal>"
+msgstr "<literal>ldapbasedn</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:1888
+msgid ""
+"Root DN to begin the search for the user in, when doing search+bind "
+"authentication."
+msgstr ""
+"Racine DN pour commencer la recherche de l'utilisateur lors d'une "
+"authentification <foreignphrase>search+bind</foreignphrase>."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:1894
+msgid "<literal>ldapbinddn</literal>"
+msgstr "<literal>ldapbinddn</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:1897
+msgid ""
+"DN of user to bind to the directory with to perform the search when doing "
+"search+bind authentication."
+msgstr ""
+"DN de l'utilisateur pour se lier au répertoire avec lequel effectuer la "
+"recherche lors d'une authentification "
+"<foreignphrase>search+bind</foreignphrase>."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:1903
+msgid "<literal>ldapbindpasswd</literal>"
+msgstr "<literal>ldapbindpasswd</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:1906
+msgid ""
+"Password for user to bind to the directory with to perform the search when "
+"doing search+bind authentication."
+msgstr ""
+"Mot de passe de l'utilisateur pour se lier au répertoire avec lequel "
+"effectuer la recherche lors d'une authentification "
+"<foreignphrase>search+bind</foreignphrase>."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:1912
+msgid "<literal>ldapsearchattribute</literal>"
+msgstr "<literal>ldapsearchattribute</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:1915
+msgid ""
+"Attribute to match against the user name in the search when doing search+bind"
+" authentication. If no attribute is specified, the <literal>uid</literal> "
+"attribute will be used."
+msgstr ""
+"Attribut à faire correspondre au nom d'utilisateur dans la recherche lors "
+"d'une authentification <foreignphrase>search+bind</foreignphrase>. Si aucun "
+"attribut n'est indiqué, l'attribut <literal>uid</literal> sera utilisé."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:1922
+msgid "<literal>ldapsearchfilter</literal>"
+msgstr "<literal>ldapsearchfilter</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:1925
+msgid ""
+"The search filter to use when doing search+bind authentication. Occurrences "
+"of <literal>$username</literal> will be replaced with the user name. This "
+"allows for more flexible search filters than "
+"<literal>ldapsearchattribute</literal>."
+msgstr ""
+"Le filtre de recherche à utiliser lors d'une authentification search+bind. "
+"Toutes les occurrences de <literal>$username</literal> seront remplacées par "
+"le nom d'utilisateur. Cela permet des filtres de recherche plus flexibles que"
+" <literal>ldapsearchattribute</literal>."
+
+#. chapter/sect1/para
+#: client-auth.sgml:1936
+msgid ""
+"The following option may be used as an alternative way to write some of the "
+"above LDAP options in a more compact and standard form:"
+msgstr ""
+"L'option suivante peut être utilisée comme une autre manière d'écrire "
+"certaines options LDPH ci-dessus, de façon plus compacte et conforme aux "
+"standards."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:1940
+msgid "<literal>ldapurl</literal>"
+msgstr "<literal>ldapurl</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:1943
+msgid ""
+"An <ulink url=\"https://datatracker.ietf.org/doc/html/rfc4516\">RFC "
+"4516</ulink> LDAP URL. The format is"
+msgstr ""
+"Une URL LDAP dont le format est spécifié par la <ulink "
+"url=\"https://datatracker.ietf.org/doc/html/rfc4516\">RFC 4516</ulink>. Le "
+"format est&nbsp;:"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:1948
+msgid ""
+"<replaceable>scope</replaceable> must be one of <literal>base</literal>, "
+"<literal>one</literal>, <literal>sub</literal>, typically the last. (The "
+"default is <literal>base</literal>, which is normally not useful in this "
+"application.) <replaceable>attribute</replaceable> can nominate a single "
+"attribute, in which case it is used as a value for "
+"<literal>ldapsearchattribute</literal>. If "
+"<replaceable>attribute</replaceable> is empty then "
+"<replaceable>filter</replaceable> can be used as a value for "
+"<literal>ldapsearchfilter</literal>."
+msgstr ""
+"<replaceable>scope</replaceable> doit faire partie des possibilités "
+"suivantes&nbsp;: <literal>base</literal>, <literal>one</literal>, "
+"<literal>sub</literal>. Ce sera généralement la dernière possibilité. (La "
+"valeur par défaut est <literal>base</literal>, qui n'est généralement pas "
+"utile dans ce cadre là.) <replaceable>attribute</replaceable> peut désigner "
+"un unique attribut, auquel cas il sera utilisé comme valeur pour "
+"<literal>ldapsearchattribute</literal>. Si "
+"<replaceable>attribute</replaceable> est vide, alors "
+"<replaceable>filter</replaceable> peut être utilisé comme valeur pour "
+"<literal>ldapsearchfilter</literal>."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:1960
+msgid ""
+"The URL scheme <literal>ldaps</literal> chooses the LDAPS method for making "
+"LDAP connections over SSL, equivalent to using "
+"<literal>ldapscheme=ldaps</literal>. To use encrypted LDAP connections using "
+"the <literal>StartTLS</literal> operation, use the normal URL scheme "
+"<literal>ldap</literal> and specify the <literal>ldaptls</literal> option in "
+"addition to <literal>ldapurl</literal>."
+msgstr ""
+"Le schéma d'URL <literal>ldaps</literal> choisit la méthode LDAPS pour "
+"établir une connexion LDAP sur SSL, qui est équivalent à l'utilisation de "
+"<literal>ldapscheme=ldaps</literal>. Pour utiliser une connexion LDAP "
+"chiffrée en utilisant l'opération <literal>StartTLS</literal>, utilisez le "
+"schéma d'URL normal <literal>ldap</literal> et spécifiez l'option "
+"<literal>ldaptls</literal> en plus de <literal>ldapurl</literal>."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:1970
+msgid ""
+"For non-anonymous binds, <literal>ldapbinddn</literal> and "
+"<literal>ldapbindpasswd</literal> must be specified as separate options."
+msgstr ""
+"Pour les « bind » non anonymes, <literal>ldapbinddn</literal> et "
+"<literal>ldapbindpasswd</literal> doivent être spécifiées comme des options "
+"séparées."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:1976
+msgid ""
+"LDAP URLs are currently only supported with "
+"<productname>OpenLDAP</productname>, not on Windows."
+msgstr ""
+"Les URL LDAP sont actuellement seulement supportées par "
+"<productname>OpenLDAP</productname>, et pas sous Windows."
+
+#. chapter/sect1/para
+#: client-auth.sgml:1985
+msgid ""
+"It is an error to mix configuration options for simple bind with options for "
+"search+bind. To use <literal>ldapurl</literal> in simple bind mode, the URL "
+"must not contain a <literal>basedn</literal> or query elements."
+msgstr ""
+"Mixer les options de configurations du mode « simple bind » et du mode « "
+"search+bind » est une erreur. Pour utiliser <literal>ldapurl</literal> en "
+"mode simple bind, l'URL ne doit contenir ni <literal>basedn</literal> ni "
+"d'éléments de requête."
+
+#. chapter/sect1/para
+#: client-auth.sgml:1991
+msgid ""
+"When using search+bind mode, the search can be performed using a single "
+"attribute specified with <literal>ldapsearchattribute</literal>, or using a "
+"custom search filter specified with <literal>ldapsearchfilter</literal>. "
+"Specifying <literal>ldapsearchattribute=foo</literal> is equivalent to "
+"specifying <literal>ldapsearchfilter=\"(foo=$username)\"</literal>. If "
+"neither option is specified the default is "
+"<literal>ldapsearchattribute=uid</literal>."
+msgstr ""
+"Lorsque vous utilisez le mode search+bind mode, la recherche peut être "
+"effectuée en utilisant l'attribut unique spécifié avec "
+"<literal>ldapsearchattribute</literal>, ou en utilisant un filtre de "
+"recherche personnalisé avec <literal>ldapsearchfilter</literal>. Spécifier "
+"<literal>ldapsearchattribute=foo</literal> est équivalent à spécifier "
+"<literal>ldapsearchfilter=\"(foo=$username)\"</literal>. Si aucune de ces "
+"options n'est spécifiée, le comportement par défaut est "
+"<literal>ldapsearchattribute=uid</literal>."
+
+#. chapter/sect1/para
+#: client-auth.sgml:2002
+msgid ""
+"If <productname>PostgreSQL</productname> was compiled with "
+"<productname>OpenLDAP</productname> as the LDAP client library, the "
+"<literal>ldapserver</literal> setting may be omitted. In that case, a list of"
+" host names and ports is looked up via <ulink "
+"url=\"https://datatracker.ietf.org/doc/html/rfc2782\">RFC 2782</ulink> DNS "
+"SRV records. The name <literal>_ldap._tcp.DOMAIN</literal> is looked up, "
+"where <literal>DOMAIN</literal> is extracted from "
+"<literal>ldapbasedn</literal>."
+msgstr ""
+"Si <productname>PostgreSQL</productname> a été compilé avec "
+"<productname>OpenLDAP</productname> comme bibliothèque LDAP cliente, l'option"
+" de configuration <literal>ldapserver</literal> peut être omise. Dans ce cas,"
+" une liste de noms d'hôtes et ports sera recherchée via les enregistrements "
+"<ulink url=\"https://datatracker.ietf.org/doc/html/rfc2782\">RFC 2782</ulink>"
+" DNS SRV. Le nom <literal>_ldap._tcp.DOMAIN</literal> est recherché, où "
+"<literal>DOMAIN</literal> est extrait de <literal>ldapbasedn</literal>."
+
+#. chapter/sect1/para
+#: client-auth.sgml:2012
+msgid "Here is an example for a simple-bind LDAP configuration:"
+msgstr ""
+"Voici un exemple de configuration LDAP pour le mode « simple bind »&nbsp;:"
+
+#. chapter/sect1/para
+#: client-auth.sgml:2016
+msgid ""
+"When a connection to the database server as database user "
+"<literal>someuser</literal> is requested, PostgreSQL will attempt to bind to "
+"the LDAP server using the DN <literal>cn=someuser, dc=example, "
+"dc=net</literal> and the password provided by the client. If that connection "
+"succeeds, the database access is granted."
+msgstr ""
+"Quand une connexion au serveur de base de données est demandée en tant que "
+"<literal>un_utilisateur</literal>, PostgreSQL tentera un « bind » vers le "
+"serveur LDAP en utilisant le DN <literal>cn=un_utilisateur, dc=example, "
+"dc=net</literal> et le mot de passe fourni par le client. Si cette connexion "
+"réussit, l'accès à la base de données est accepté."
+
+#. chapter/sect1/para
+#: client-auth.sgml:2024
+msgid ""
+"Here is a different simple-bind configuration, which uses the LDAPS scheme "
+"and a custom port number, written as a URL:"
+msgstr ""
+"Voici une configuration simple-bind différente, qui utilise le schéma LDAPS "
+"et un port personnalisé, écrite sous forme d'URL&nbsp;:"
+
+#. chapter/sect1/para
+#: client-auth.sgml:2029
+msgid ""
+"This is slightly more compact than specifying <literal>ldapserver</literal>, "
+"<literal>ldapscheme</literal>, and <literal>ldapport</literal> separately."
+msgstr ""
+"Cette syntaxe est légèrement plus compacte que de spécifier "
+"<literal>ldapserver</literal>, <literal>ldapscheme</literal>, et "
+"<literal>ldapport</literal> séparément."
+
+#. chapter/sect1/para
+#: client-auth.sgml:2034
+msgid "Here is an example for a search+bind configuration:"
+msgstr ""
+"Voici un exemple de configuration LDAP pour le mode « search+bind »&nbsp;:"
+
+#. chapter/sect1/para
+#: client-auth.sgml:2038
+msgid ""
+"When a connection to the database server as database user "
+"<literal>someuser</literal> is requested, PostgreSQL will attempt to bind "
+"anonymously (since <literal>ldapbinddn</literal> was not specified) to the "
+"LDAP server, perform a search for <literal>(uid=someuser)</literal> under the"
+" specified base DN. If an entry is found, it will then attempt to bind using "
+"that found information and the password supplied by the client. If that "
+"second bind succeeds, the database access is granted."
+msgstr ""
+"Quand une connexion au serveur de base de données est tentée en tant que "
+"<literal>un_utilisateur</literal>, PostgreSQL tentera un « bind » anonyme "
+"(car <literal>ldapbinddn</literal> n'a pas été précisé) au serveur LDAP, "
+"effectuera une recherche pour <literal>(uid=un_utilisateur)</literal> sous le"
+" DN de base spécifié. Si une entrée est trouvée, il tentera alors de faire un"
+" « bind » en utilisant l'information trouvée et le mot de passe fourni par le"
+" client. Si ce deuxième « bind » réussit, l'accès à la base est autorisé."
+
+#. chapter/sect1/para
+#: client-auth.sgml:2048
+msgid "Here is the same search+bind configuration written as a URL:"
+msgstr ""
+"Voici la même configuration « search+bind » écrite sous la forme d'une "
+"URL&nbsp;:"
+
+#. chapter/sect1/para
+#: client-auth.sgml:2052
+msgid ""
+"Some other software that supports authentication against LDAP uses the same "
+"URL format, so it will be easier to share the configuration."
+msgstr ""
+"D'autres logiciels qui supportent l'authentification LDAP utilisent le même "
+"format d'URL donc cela facilitera le partage de configuration."
+
+#. chapter/sect1/para
+#: client-auth.sgml:2057
+msgid ""
+"Here is an example for a search+bind configuration that uses "
+"<literal>ldapsearchfilter</literal> instead of "
+"<literal>ldapsearchattribute</literal> to allow authentication by user ID or "
+"email address:"
+msgstr ""
+"Voici un exemple de configuration search+bind configuration qui utilise "
+"<literal>ldapsearchfilter</literal> plutôt que "
+"<literal>ldapsearchattribute</literal> pour permettre l'authentification par "
+"nom d'utilisateur ou adresse mail&nbsp;:"
+
+#. chapter/sect1/para
+#: client-auth.sgml:2067
+msgid ""
+"Here is an example for a search+bind configuration that uses DNS SRV "
+"discovery to find the host name(s) and port(s) for the LDAP service for the "
+"domain name <literal>example.net</literal>:"
+msgstr ""
+"Voici un exemple de configuration search+bind qui utilise la découverte DNS "
+"SRV pour trouver le(s) nom(s) d'hôte et port(s) pour le service LDAP pour le "
+"nom de domaine <literal>example.net</literal>&nbsp;:"
+
+#. chapter/sect1/tip/para
+#: client-auth.sgml:2077
+msgid ""
+"Since LDAP often uses commas and spaces to separate the different parts of a "
+"DN, it is often necessary to use double-quoted parameter values when "
+"configuring LDAP options, as shown in the examples."
+msgstr ""
+"Comme LDAP utilise souvent des virgules et des espaces pour séparer les "
+"différentes parties d'un DN, il est souvent nécessaire d'utiliser des "
+"paramètres entourés de guillemets durant le paramétrage des options LDAP, "
+"comme montré dans les exemples."
+
+#. chapter/sect1/title
+#: client-auth.sgml:2086
+msgid "Certificate Authentication"
+msgstr "Authentification de certificat"
+
+#. chapter/sect1/indexterm/primary
+#: client-auth.sgml:2089
+msgid "Certificate"
+msgstr "Certificat"
+
+#. chapter/sect1/para
+#: client-auth.sgml:2093
+msgid ""
+"This authentication method uses SSL client certificates to perform "
+"authentication. It is therefore only available for SSL connections; see <xref"
+" linkend=\"ssl-openssl-config\"/> for SSL configuration instructions. When "
+"using this authentication method, the server will require that the client "
+"provide a valid, trusted certificate. No password prompt will be sent to the "
+"client. The <literal>cn</literal> (Common Name) attribute of the certificate "
+"will be compared to the requested database user name, and if they match the "
+"login will be allowed. User name mapping can be used to allow "
+"<literal>cn</literal> to be different from the database user name."
+msgstr ""
+"Cette méthode d'authentification utilise des clients SSL pour procéder à "
+"l'authentification. Elle n'est par conséquent disponible que pour les "
+"connexions SSL&nbsp;; voir <xref linkend=\"ssl-openssl-config\"/> pour les "
+"instructions de configuration SSL. Quand cette méthode est utilisée, le "
+"serveur exigera que le client fournisse un certificat valide et de confiance."
+" Aucune invite de saisie de mot de passe ne sera envoyée au client. "
+"L'attribut <literal>cn</literal> (<acronym>Common Name</acronym>) du "
+"certificat sera comparé au nom d'utilisateur de base de données demandé. "
+"S'ils correspondent, la connexion sera autorisée. La correspondance des noms "
+"d'utilisateurs peut être utilisé pour permettre au <literal>cn</literal> "
+"d'être différent du nom d'utilisateur de la base de données."
+
+#. chapter/sect1/para
+#: client-auth.sgml:2106
+msgid ""
+"The following configuration options are supported for SSL certificate "
+"authentication:"
+msgstr ""
+"Les options de configuration suivantes sont supportées pour "
+"l'authentification par certificat SSL&nbsp;:"
+
+#. chapter/sect1/para
+#: client-auth.sgml:2122
+msgid ""
+"It is redundant to use the <literal>clientcert</literal> option with "
+"<literal>cert</literal> authentication because <literal>cert</literal> "
+"authentication is effectively <literal>trust</literal> authentication with "
+"<literal>clientcert=verify-full</literal>."
+msgstr ""
+"Il est redondant d'utiliser l'option <literal>clientcert</literal> avec "
+"l'authentification <literal>cert</literal> parce que l'authentification "
+"<literal>cert</literal> est réellement l'authentification "
+"<literal>trust</literal> avec <literal>clientcert=verify-full</literal>."
+
+#. chapter/sect1/title
+#: client-auth.sgml:2130
+msgid "PAM Authentication"
+msgstr "Authentification PAM"
+
+#. chapter/sect1/indexterm/primary
+#: client-auth.sgml:2133
+msgid "PAM"
+msgstr "PAM"
+
+#. chapter/sect1/para
+#: client-auth.sgml:2137
+msgid ""
+"This authentication method operates similarly to <literal>password</literal> "
+"except that it uses PAM (Pluggable Authentication Modules) as the "
+"authentication mechanism. The default PAM service name is "
+"<literal>postgresql</literal>. PAM is used only to validate user "
+"name/password pairs and optionally the connected remote host name or IP "
+"address. Therefore the user must already exist in the database before PAM can"
+" be used for authentication. For more information about PAM, please read the "
+"<ulink url=\"https://www.kernel.org/pub/linux/libs/pam/\"> "
+"<productname>Linux-PAM</productname> Page</ulink>."
+msgstr ""
+"Ce mécanisme d'authentification fonctionne de façon similaire à "
+"<literal>password</literal> à ceci près qu'il utilise PAM (Pluggable "
+"Authentication Modules) comme méthode d'authentification. Le nom du service "
+"PAM par défaut est <literal>postgresql</literal>. PAM n'est utilisé que pour "
+"valider des paires nom utilisateur/mot de passe et en option le nom de l'hôte"
+" distant connecté ou de l'adresse IP. De ce fait, avant de pouvoir utiliser "
+"PAM pour l'authentification, l'utilisateur doit préalablement exister dans la"
+" base de données. Pour plus d'informations sur PAM, merci de lire la <ulink "
+"url=\"https://www.kernel.org/pub/linux/libs/pam/\">page <productname>Linux-"
+"PAM</productname></ulink>."
+
+#. chapter/sect1/para
+#: client-auth.sgml:2150
+msgid "The following configuration options are supported for PAM:"
+msgstr "Les options suivantes sont supportées pour PAM&nbsp;:"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:2153
+msgid "<literal>pamservice</literal>"
+msgstr "<literal>pamservice</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:2156
+msgid "PAM service name."
+msgstr "Nom de service PAM."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:2161
+msgid "<literal>pam_use_hostname</literal>"
+msgstr "<literal>pam_use_hostname</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:2164
+msgid ""
+"Determines whether the remote IP address or the host name is provided to PAM "
+"modules through the <symbol>PAM_RHOST</symbol> item. By default, the IP "
+"address is used. Set this option to 1 to use the resolved host name instead. "
+"Host name resolution can lead to login delays. (Most PAM configurations don't"
+" use this information, so it is only necessary to consider this setting if a "
+"PAM configuration was specifically created to make use of it.)"
+msgstr ""
+"Détermine si l'adresse IP ou le nom d'hôte distant est fourni aux modules PAM"
+" via l'élément <symbol>PAM_RHOST</symbol>. Par défaut, l'adresse IP est "
+"utilisé. Configurez cette option à 1 pour utiliser à la place le nom d'hôte "
+"résolu. La résolution de nom d'hôte peut amener des délais de connexion. (La "
+"plupart des configurations PAM n'utilise pas cette information, donc il est "
+"seulement nécessaire de considérer ce paramètre si une configuration PAM a "
+"été créée spécifiquement pour l'utiliser.)"
+
+#. chapter/sect1/note/para
+#: client-auth.sgml:2179
+msgid ""
+"If PAM is set up to read <filename>/etc/shadow</filename>, authentication "
+"will fail because the PostgreSQL server is started by a non-root user. "
+"However, this is not an issue when PAM is configured to use LDAP or other "
+"authentication methods."
+msgstr ""
+"Si PAM est configuré pour lire <filename>/etc/shadow</filename>, "
+"l'authentification échoue car le serveur PostgreSQL est exécuté en tant "
+"qu'utilisateur standard. Ce n'est toutefois pas un problème quand PAM est "
+"configuré pour utiliser LDAP ou les autres méthodes d'authentification."
+
+#. chapter/sect1/title
+#: client-auth.sgml:2188 client-auth.sgml:2191
+msgid "BSD Authentication"
+msgstr "Authentification BSD"
+
+#. chapter/sect1/para
+#: client-auth.sgml:2195
+msgid ""
+"This authentication method operates similarly to <literal>password</literal> "
+"except that it uses BSD Authentication to verify the password. BSD "
+"Authentication is used only to validate user name/password pairs. Therefore "
+"the user's role must already exist in the database before BSD Authentication "
+"can be used for authentication. The BSD Authentication framework is currently"
+" only available on OpenBSD."
+msgstr ""
+"Cette méthode d'authentification opère de façon similaire à "
+"<literal>password</literal> sauf qu'elle utilise l'authentification BSD pour "
+"vérifier le mot de passe. L'authentification BSD est seulement utilisée pour "
+"valider la paire nom d'utilisateur/mot de passe. De ce fait, le rôle de "
+"l'utilisation doit déjà exister dans la base de données avant que "
+"l'authentification BSD puisse être utilisée pour l'authentification. Cette "
+"méthode est actuellement uniquement disponible sur OpenBSD."
+
+#. chapter/sect1/para
+#: client-auth.sgml:2205
+msgid ""
+"BSD Authentication in <productname>PostgreSQL</productname> uses the "
+"<literal>auth-postgresql</literal> login type and authenticates with the "
+"<literal>postgresql</literal> login class if that's defined in "
+"<filename>login.conf</filename>. By default that login class does not exist, "
+"and <productname>PostgreSQL</productname> will use the default login class."
+msgstr ""
+"L'authentification BSD dans <productname>PostgreSQL</productname> utilise le "
+"type de login <literal>auth-postgresql</literal> et s'authentifie avec la "
+"classe de login <literal>postgresql</literal> si c'est défini dans "
+"<filename>login.conf</filename>. Par défaut, cette classe de login n'existe "
+"pas, et <productname>PostgreSQL</productname> utilisera la classe de login "
+"par défaut."
+
+#. chapter/sect1/note/para
+#: client-auth.sgml:2214
+msgid ""
+"To use BSD Authentication, the PostgreSQL user account (that is, the "
+"operating system user running the server) must first be added to the "
+"<literal>auth</literal> group. The <literal>auth</literal> group exists by "
+"default on OpenBSD systems."
+msgstr ""
+"Pour utiliser l'authentification BSD, le compte utilisateur PostgreSQL "
+"(c'est-à-dire l'utilisateur système qui exécute le serveur) doit d'abord être"
+" ajouté dans le groupe <literal>auth</literal>. Le groupe "
+"<literal>auth</literal> existe par défaut sur les systèmes OpenBSD."
+
+#. chapter/sect1/title
+#: client-auth.sgml:2223 client-auth.sgml:2226
+msgid "OAuth Authorization/Authentication"
+msgstr "Autorisation et authentification OAuth"
+
+#. chapter/sect1/para
+#: client-auth.sgml:2230
+msgid ""
+"OAuth 2.0 is an industry-standard framework, defined in <ulink "
+"url=\"https://datatracker.ietf.org/doc/html/rfc6749\">RFC 6749</ulink>, to "
+"enable third-party applications to obtain limited access to a protected "
+"resource. OAuth client support has to be enabled when "
+"<productname>PostgreSQL</productname> is built, see <xref "
+"linkend=\"installation\"/> for more information."
+msgstr ""
+"OAuth 2.0 est un cadre standardisé de l'industrie, défini dans la <ulink "
+"url=\"https://datatracker.ietf.org/doc/html/rfc6749\">RFC 6749</ulink>, qui "
+"permet à des applications tierces d'obtenir un accès limité à une ressource "
+"protégée. Le support du client Oauth doit être activé lors de la compilation "
+"de <productname>PostgreSQL</productname>&nbsp;; voir <xref "
+"linkend=\"installation\"/> pour plus d'informations."
+
+#. chapter/sect1/para
+#: client-auth.sgml:2240
+msgid ""
+"This documentation uses the following terminology when discussing the OAuth "
+"ecosystem:"
+msgstr ""
+"Cette documentation utilise la terminologie suivante pour décrire "
+"l'écosystème OAuth&nbsp;:"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:2246
+msgid "Resource Owner (or End User)"
+msgstr "Propriétaire de la ressource (ou utilisateur final)"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:2249
+msgid ""
+"The user or system who owns protected resources and can grant access to them."
+" This documentation also uses the term <emphasis>end user</emphasis> when the"
+" resource owner is a person. When you use <application>psql</application> to "
+"connect to the database using OAuth, you are the resource owner/end user."
+msgstr ""
+"L'utilisateur ou le système qui possède des ressources protégées et peut "
+"accorder un accès à celles-ci. Cette documentation utilise également le terme"
+" <emphasis>utilisateur final</emphasis> lorsque le propriétaire de la "
+"ressource est une personne. Lorsque vous utilisez "
+"<application>psql</application> pour vous connecter à la base de données via "
+"OAuth, vous êtes le propriétaire de la ressource / utilisateur final."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:2259
+msgid "Client"
+msgstr "Client"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:2262
+msgid ""
+"The system which accesses the protected resources using access tokens. "
+"Applications using libpq, such as <application>psql</application>, are the "
+"OAuth clients when connecting to a <productname>PostgreSQL</productname> "
+"cluster."
+msgstr ""
+"Le système qui accès aux ressources protégées en utilisant des jetons "
+"d'accès. Les applications utilisant libpq, comme "
+"<application>psql</application>, sont les clients OAuth lorsqu'elles se "
+"connectent à une instance <productname>PostgreSQL</productname>."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:2271
+msgid "Resource Server"
+msgstr "Serveur de ressources"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:2274
+msgid ""
+"The system hosting the protected resources which are accessed by the client. "
+"The <productname>PostgreSQL</productname> cluster being connected to is the "
+"resource server."
+msgstr ""
+"Le système hébergeant les ressources protégées auxquelles le client accède. "
+"L'instance <productname>PostgreSQL</productname> auquel on se connecte est le"
+" serveur de ressources."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:2282
+msgid "Provider"
+msgstr "Fournisseur"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:2285
+msgid ""
+"The organization, product vendor, or other entity which develops and/or "
+"administers the OAuth authorization servers and clients for a given "
+"application. Different providers typically choose different implementation "
+"details for their OAuth systems; a client of one provider is not generally "
+"guaranteed to have access to the servers of another."
+msgstr ""
+"L'organisation, l'éditeur de produit ou toute autre entité qui développe "
+"et/ou administre les serveurs d'autorisation OAuth et les clients pour une "
+"application donnée. Les différents fournisseurs choisissent généralement des "
+"détails d'implémentation différents pour leurs systèmes OAuth&nbsp;; un "
+"client d'un fournisseur n'a généralement pas accès aux serveurs d'un autre."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:2292
+msgid ""
+"This use of the term \"provider\" is not standard, but it seems to be in wide"
+" use colloquially. (It should not be confused with OpenID's similar term "
+"\"Identity Provider\". While the implementation of OAuth in "
+"<productname>PostgreSQL</productname> is intended to be interoperable and "
+"compatible with OpenID Connect/OIDC, it is not itself an OIDC client and does"
+" not require its use.)"
+msgstr ""
+"Cette utilisation du terme «&nbsp;fournisseur&nbsp;; n'est pas standard, mais"
+" elle semble largement répandue de manière informelle. (À ne pas confondre "
+"avec le terme similaire d'OpenID «&nbsp;fournisseur d'identité&nbsp;». Bien "
+"que l'implémentation OAuth dans <productname>PostgreSQL</productname> soit "
+"conçue pour être interopérable et compatible avec OpenID Connect / OIDC, elle"
+" n'est pas elle-même un client OIDC et ne requiert pas son utilisation)"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:2303
+msgid "Authorization Server"
+msgstr "Serveur d'autorisation"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:2306
+msgid ""
+"The system which receives requests from, and issues access tokens to, the "
+"client after the authenticated resource owner has given approval. "
+"<productname>PostgreSQL</productname> does not provide an authorization "
+"server; it is the responsibility of the OAuth provider."
+msgstr ""
+"Le système qui reçoit les requêtes du client et émet des jetons d'accès après"
+" que le propriétaire de la ressource s'est authentifié et a donné son accord."
+" <productname>PostgreSQL</productname> ne fournit pas de serveur "
+"d'autorisation&nbsp;; cela relève de la responsabilité du fournisseur OAuth."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:2315
+msgid "Issuer"
+msgstr "Émetteur"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:2318
+msgid ""
+"An identifier for an authorization server, printed as an "
+"<literal>https://</literal> URL, which provides a trusted \"namespace\" for "
+"OAuth clients and applications. The issuer identifier allows a single "
+"authorization server to talk to the clients of mutually untrusting entities, "
+"as long as they maintain separate issuers."
+msgstr ""
+"Un identifiant pour un serveur d'autorisation, présenté sous forme d'URL "
+"<literal>https://</literal>, qui fournit un «&nbsp;espace de noms&nbsp;» de "
+"confiance pour les clients et les applications OAuth. L'identifiant "
+"d'émetteur permet à un serveur d'autorisation unique de communiquer avec les "
+"clients d'entités mutuellement indépendantes, à condition qu'elles "
+"maintiennent des identifiants distincts."
+
+#. chapter/sect1/para/note/para
+#: client-auth.sgml:2331
+msgid ""
+"For small deployments, there may not be a meaningful distinction between the "
+"\"provider\", \"authorization server\", and \"issuer\". However, for more "
+"complicated setups, there may be a one-to-many (or many-to-many) "
+"relationship: a provider may rent out multiple issuer identifiers to separate"
+" tenants, then provide multiple authorization servers, possibly with "
+"different supported feature sets, to interact with their clients."
+msgstr ""
+"Pour les petits déploiements, il peut ne pas y avoir de distinction "
+"significative entre le «&nbsp;fournisseur&nbsp;», le «&nbsp;serveur "
+"d'autorisation&nbsp;» et l'«&nbsp;émetteur&nbsp;». Toutefois, dans des "
+"configurations plus complexes, il peut exister une relation de type un-à-"
+"plusieurs (ou plusieurs-à-plusieurs)&nbsp;: un fournisseur peut déléguer "
+"plusieurs identifiants d'émetteur à différents locataires, puis fournir "
+"plusieurs serveurs d'autorisation - éventuellement avec des ensembles de "
+"fonctionnalités différents — pour interagir avec leurs clients."
+
+#. chapter/sect1/para
+#: client-auth.sgml:2342
+msgid ""
+"<productname>PostgreSQL</productname> supports bearer tokens, defined in "
+"<ulink url=\"https://datatracker.ietf.org/doc/html/rfc6750\">RFC "
+"6750</ulink>, which are a type of access token used with OAuth 2.0 where the "
+"token is an opaque string. The format of the access token is implementation "
+"specific and is chosen by each authorization server. The bearer token is sent"
+" in clear-text, and is vulnerable to network sniffing. For this reason OAuth "
+"should only be used over SSL connections."
+msgstr ""
+"<productname>PostgreSQL</productname> prend en charge les jetons de porteur, "
+"définis dans <ulink url=\"https://datatracker.ietf.org/doc/html/rfc6750\">RFC"
+" 6750</ulink>, qui sont un type de jeton d'accès utilisé avec OAuth 2.0, dans"
+" lequel le jeton est une chaîne opaque. Le format du jeton d'accès dépend de "
+"l'implémentation et est choisi par chaque serveur d'autorisation."
+
+#. chapter/sect1/para
+#: client-auth.sgml:2352
+msgid "The following configuration options are supported for OAuth:"
+msgstr ""
+"Les options de configuration suivantes sont prises en charge pour "
+"OAuth&nbsp;:"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:2355
+msgid "<literal>issuer</literal>"
+msgstr "<literal>issuer</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:2358
+msgid ""
+"An HTTPS URL which is either the exact <link linkend=\"auth-oauth-"
+"issuer\">issuer identifier</link> of the authorization server, as defined by "
+"its discovery document, or a well-known URI that points directly to that "
+"discovery document. This parameter is required."
+msgstr ""
+"Une URL HTTPS correspondant soit exactement à <link linkend=\"auth-oauth-"
+"issuer\">l'identifiant d'émetteur</link> du serveur d'autorisation, tel que "
+"défini dans son document de découverte, soit à un URI bien connu pointant "
+"directement vers ce document de découverte. Ce paramètre est requis."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:2365
+msgid ""
+"When an OAuth client connects to the server, a URL for the discovery document"
+" will be constructed using the issuer identifier. By default, this URL uses "
+"the conventions of OpenID Connect Discovery: the path <literal>/.well-"
+"known/openid-configuration</literal> will be appended to the end of the "
+"issuer identifier. Alternatively, if the <literal>issuer</literal> contains a"
+" <literal>/.well-known/</literal> path segment, that URL will be provided to "
+"the client as-is."
+msgstr ""
+"Lorsqu'un client OAuth se connecte au serveur, une URL pour le document de "
+"découverte est construite à partir de l'identifiant d'émetteur. Par défaut, "
+"cette URL suit les conventions d'OpenID Connect Discovery&nbsp;: le chemin "
+"<literal>/.well-known/openid-configuration</literal> est ajouté à la fin de "
+"l'identifiant d'émetteur. Alternativement, si l'attribut "
+"<literal>issuer</literal> contient un segment de chemin <literal>/.well-"
+"known/</literal>, cette URL est utilisée telle quelle."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/warning/para
+#: client-auth.sgml:2375
+msgid ""
+"The OAuth client in libpq requires the server's issuer setting to exactly "
+"match the issuer identifier which is provided in the discovery document, "
+"which must in turn match the client's <xref linkend=\"libpq-connect-oauth-"
+"issuer\"/> setting. No variations in case or formatting are permitted."
+msgstr ""
+"Le client OAuth dans libpq exige que la valeur <literal>issuer</literal> "
+"configurée sur le serveur corresponde exactement à l'identifiant d'émetteur "
+"fourni dans le document de découverte, lequel doit à son tour correspondre à "
+"la configuration <xref linkend=\"libpq-connect-oauth-issuer\"/> du client. "
+"Aucune variation de casse ou de format n'est autorisée."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:2386
+msgid "<literal>scope</literal>"
+msgstr "<literal>scope</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:2389
+msgid ""
+"A space-separated list of the OAuth scopes needed for the server to both "
+"authorize the client and authenticate the user. Appropriate values are "
+"determined by the authorization server and the OAuth validation module used "
+"(see <xref linkend=\"oauth-validators\" /> for more information on "
+"validators). This parameter is required."
+msgstr ""
+"Une liste d'étendues OAuth, séparées par des espaces, nécessaires au serveur "
+"pour autoriser le client et authentifier l'utilisateur. Les valeurs "
+"appropriées sont déterminées par le serveur d'autorisation et le module de "
+"validation OAuth utilisé (voir <xref linkend=\"oauth-validators\"/> pour plus"
+" d'informations sur les validateurs). Ce paramètre est requis."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:2399
+msgid "<literal>validator</literal>"
+msgstr "<literal>validator</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:2402
+msgid ""
+"The library to use for validating bearer tokens. If given, the name must "
+"exactly match one of the libraries listed in <xref linkend=\"guc-oauth-"
+"validator-libraries\" />. This parameter is optional unless "
+"<literal>oauth_validator_libraries</literal> contains more than one library, "
+"in which case it is required."
+msgstr ""
+"La bibliothèque à utiliser pour valider les jetons de porteur. Si elle est "
+"fournie, son nom doit correspondre exactement à l'une des bibliothèques "
+"listées dans <xref linkend=\"guc-oauth-validator-libraries\" />. Ce paramètre"
+" est optionnel, sauf si <literal>oauth_validator_libraries</literal> contient"
+" plus d'une bibliothèque, auquel cas il est requis."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:2454
+msgid ""
+"Allows for mapping between OAuth identity provider and database user names. "
+"See <xref linkend=\"auth-username-maps\"/> for details. If a map is not "
+"specified, the user name associated with the token (as determined by the "
+"OAuth validator) must exactly match the role name being requested. This "
+"parameter is optional."
+msgstr ""
+"Permet de faire la correspondance entre l'identité OAuth et les utilisateurs "
+"de la base de données. Voir <xref linkend=\"auth-username-maps\"/> pour plus "
+"de détails. Si aucune correspondance n'est spécifiée, le nom d'utilisateur "
+"associé au jeton (tel que déterminé par le validateur OAuth) doit "
+"correspondre exactement au nom du rôle demandé. Ce paramètre est optionnel."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: client-auth.sgml:2465
+msgid "<literal>delegate_ident_mapping</literal>"
+msgstr "<literal>delegate_ident_mapping</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:2469
+msgid "An advanced option which is not intended for common use."
+msgstr "Une option avancée qui n'est pas destinée à un usage courant."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:2472
+msgid ""
+"When set to <literal>1</literal>, standard user mapping with "
+"<filename>pg_ident.conf</filename> is skipped, and the OAuth validator takes "
+"full responsibility for mapping end user identities to database roles. If the"
+" validator authorizes the token, the server trusts that the user is allowed "
+"to connect under the requested role, and the connection is allowed to proceed"
+" regardless of the authentication status of the user."
+msgstr ""
+"Lorsqu'elle est définie à <literal>1</literal>, la correspondance utilisateur"
+" standard via <filename>pg_ident.conf</filename> est ignorée, et le "
+"validateur OAuth prend l'entière responsabilité de la correspondance entre "
+"les identités et les rôles. Si le validateur autorise le jeton, le serveur "
+"fait confiance à l'autorisation de connexion sous le rôle demandé, et la "
+"connexion est acceptée, quelle que soit l'authentification de l'utilisateur."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: client-auth.sgml:2481
+msgid "This parameter is incompatible with <literal>map</literal>."
+msgstr "Ce paramètre est incompatible avec <literal>map</literal>."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/warning/para
+#: client-auth.sgml:2485
+msgid ""
+"<literal>delegate_ident_mapping</literal> provides additional flexibility in "
+"the design of the authentication system, but it also requires careful "
+"implementation of the OAuth validator, which must determine whether the "
+"provided token carries sufficient end-user privileges in addition to the "
+"<link linkend=\"oauth-validators\">standard checks</link> required of all "
+"validators. Use with caution."
+msgstr ""
+"<literal>delegate_ident_mapping</literal> offre une flexibilité "
+"supplémentaire dans la conception du système d'authentification, mais "
+"nécessite une implémentation rigoureuse du validateur Oauth, qui doit "
+"s'assurer que le jeton fourni confère bien les privilèges nécessaires à "
+"l'utilisateur, en plus des <link linkend=\"oauth-validators\">vérifications "
+"standard</link> exigées pour tous les validateurs. À utiliser avec "
+"précaution."
+
+#. chapter/sect1/title
+#: client-auth.sgml:2500
+msgid "Authentication Problems"
+msgstr "Problèmes d'authentification"
+
+#. chapter/sect1/para
+#: client-auth.sgml:2503
+msgid ""
+"Authentication failures and related problems generally manifest themselves "
+"through error messages like the following:"
+msgstr ""
+"Les erreurs et problèmes d'authentification se manifestent généralement par "
+"des messages d'erreurs tels que ceux qui suivent."
+
+#. chapter/sect1/para
+#: client-auth.sgml:2511
+msgid ""
+"This is what you are most likely to get if you succeed in contacting the "
+"server, but it does not want to talk to you. As the message suggests, the "
+"server refused the connection request because it found no matching entry in "
+"its <filename>pg_hba.conf</filename> configuration file."
+msgstr "ou, en français,"
+
+#. chapter/sect1/para
+#: client-auth.sgml:2522
+msgid ""
+"Messages like this indicate that you contacted the server, and it is willing "
+"to talk to you, but not until you pass the authorization method specified in "
+"the <filename>pg_hba.conf</filename> file. Check the password you are "
+"providing, or check your Kerberos or ident software if the complaint mentions"
+" one of those authentication types."
+msgstr ""
+"C'est le message le plus probable lorsque le contact peut être établi avec le"
+" serveur mais qu'il refuse de communiquer. Comme le suggère le message, le "
+"serveur a refusé la demande de connexion parce qu'il n'a trouvé aucune entrée"
+" correspondante dans son fichier de configuration "
+"<filename>pg_hba.conf</filename>."
+
+#. chapter/sect1/para
+#: client-auth.sgml:2534
+msgid "The indicated database user name was not found."
+msgstr "ou, en français,"
+
+#. chapter/sect1/para
+#: client-auth.sgml:2541
+msgid ""
+"The database you are trying to connect to does not exist. Note that if you do"
+" not specify a database name, it defaults to the database user name."
+msgstr ""
+"Les messages de ce type indiquent que le serveur a été contacté et qu'il "
+"accepte la communication, mais pas avant que la méthode d'authentification "
+"indiquée dans le fichier <filename>pg_hba.conf</filename> n'ait été franchie "
+"avec succès. Le mot de passe fourni, le logiciel d'identification ou le "
+"logiciel Kerberos doivent être vérifiés en fonction du type "
+"d'authentification mentionné dans le message d'erreur."
+
+#. chapter/sect1/tip/para
+#: client-auth.sgml:2548
+msgid ""
+"The server log might contain more information about an authentication failure"
+" than is reported to the client. If you are confused about the reason for a "
+"failure, check the server log."
+msgstr ""
+"Les traces du serveur contiennent plus d'informations sur une erreur "
+"d'authentification que ce qui est rapporté au client. En cas de doute sur les"
+" raisons d'un échec, il peut s'avérer utile de les consulter."

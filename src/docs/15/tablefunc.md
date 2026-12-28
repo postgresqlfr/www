@@ -2,7 +2,7 @@
 title: "F.43. tablefunc"
 ---
 
-<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 15.19</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules supplémentaires fournis</a></span> » <span class="breadcrumb-node">tablefunc</span><div class="supported-versions">Supported Versions: <a href="../18/tablefunc.html">18</a> / <a href="../17/tablefunc.html">17</a> / <a href="../16/tablefunc.html">16</a> / <strong>15</strong></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sslinfo.html" title="F.42. sslinfo">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="tcn.html" title="F.44. tcn">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.42. sslinfo </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 15.19">Sommaire</a></td><td width="40%" align="right" valign="top"> F.44. tcn</td></tr></table></div></div>
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 15.19</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules supplémentaires fournis</a></span> » <span class="breadcrumb-node">tablefunc</span><div class="supported-versions">Supported Versions: <a href="../18/tablefunc.html">18</a> / <a href="../17/tablefunc.html">17</a> / <a href="../16/tablefunc.html">16</a> / <strong>15</strong></div><nav class="pg-nav"><a class="pg-nav-prev" href="sslinfo.html" title="F.42. sslinfo"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> F.42. sslinfo</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 15.19"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="contrib.html" title="Annexe F. Modules supplémentaires fournis"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/15/tablefunc.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="tcn.html" title="F.44. tcn">F.44. tcn <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav></div>
 
 ## F\.43\. tablefunc { id="TABLEFUNC" }
 
@@ -171,9 +171,14 @@ row2    val21   val22   val23   ...
     définis dans la clause <code class="literal">FROM</code> de l'instruction
     <code class="command">SELECT</code> appelante. Par exemple :
     statement, for example:
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
     SELECT * FROM crosstab('...') AS ct(row_name text, category_1 text, category_2 text);
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
     Cet exemple produit un ensemble ressemblant à ceci :
    </p><pre class="programlisting">
            &lt;== value  columns  ==&gt;
@@ -210,7 +215,9 @@ row_name   category_1   category_2
     colonne apparaissent dans la page.
    </p><p>
     Voici un exemple complet :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 CREATE TABLE ct(id SERIAL, rowid TEXT, attribute TEXT, value TEXT);
 INSERT INTO ct(rowid, attribute, value) VALUES('test1','att1','val1');
 INSERT INTO ct(rowid, attribute, value) VALUES('test1','att2','val2');
@@ -234,7 +241,10 @@ AS ct(row_name text, category_1 text, category_2 text, category_3 text);
  test1    | val2       | val3       |
  test2    | val6       | val7       |
 (2 rows)
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
     Vous pouvez toujours éviter d'avoir à écrire une clause
     <code class="literal">FROM</code> pour définir les colonnes en sortie, en définissant
     une fonction crosstab personnalisée qui a le type de ligne désiré en
@@ -261,7 +271,9 @@ crosstab<em class="replaceable"><code>N</code></em>(text sql)
     <code class="function">crosstab2</code>, <code class="function">crosstab3</code> et
     <code class="function">crosstab4</code>, dont les types de ligne en sortie sont
     définis ainsi :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 CREATE TYPE tablefunc_crosstab_N AS (
     row_name TEXT,
     category_1 TEXT,
@@ -271,7 +283,10 @@ CREATE TYPE tablefunc_crosstab_N AS (
         .
     category_N TEXT
 );
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
     Du coup, ces fonctions peuvent être utilisées directement quand la
     requête en entrée produit des colonnes <code class="structfield">row_name</code>
     et <code class="structfield">value</code> de type <code class="type">text</code>, et que vous
@@ -280,14 +295,19 @@ CREATE TYPE tablefunc_crosstab_N AS (
     précédemment.
    </p><p>
     L'exemple de la section précédente pourrait aussi fonctionner ainsi :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 SELECT *
 FROM crosstab3(
   'select rowid, attribute, value
    from ct
    where attribute = ''att2'' or attribute = ''att3''
    order by 1,2');
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
     Ces fonctions sont fournies principalement comme exemples. Vous pouvez
     créer vos propres types de retour et fonctions basées sur la fonction
     <code class="function">crosstab()</code>. Il existe deux façons de le faire :
@@ -362,7 +382,10 @@ crosstab(text source_sql, text category_sql)
    </p><p>
     Par exemple, <em class="parameter"><code>source_sql</code></em> produit un ensemble
     ressemblant à ceci :
-   </p><pre class="programlisting">SELECT row_name, extra_col, cat, value FROM foo ORDER BY 1;
+   </p></div>
+
+```sql
+SELECT row_name, extra_col, cat, value FROM foo ORDER BY 1;
 
  row_name    extra_col   cat    value
 ----------+------------+-----+---------
@@ -372,14 +395,19 @@ crosstab(text source_sql, text category_sql)
   row2         extra2    cat1    val5
   row2         extra2    cat2    val6
   row2         extra2    cat3    val7
-  row2         extra2    cat4    val8</pre><p>
+  row2         extra2    cat4    val8
+```
+
+<div class="pgContent"><p>
     <em class="parameter"><code>category_sql</code></em> est une instruction SQL qui produit
     l'ensemble des catégories. Cette instruction doit renvoyer seulement une
     colonne. Cela doit produire au moins une ligne, sinon une erreur sera
     générée. De plus, cela ne doit pas produire de valeurs dupliquées, sinon
     une erreur sera aussi générée. <em class="parameter"><code>category_sql</code></em> doit
     ressembler à ceci :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 SELECT DISTINCT cat FROM foo ORDER BY 1;
     cat
   -------
@@ -387,15 +415,23 @@ SELECT DISTINCT cat FROM foo ORDER BY 1;
     cat2
     cat3
     cat4
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
     La fonction <code class="function">crosstab</code> déclare renvoyer <code class="type">setof
      record</code>, donc les noms et types réels des colonnes en sortie
     doivent être définis dans la clause <code class="literal">FROM</code> de la requête
     <code class="command">SELECT</code> appelante, par exemple :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
     SELECT * FROM crosstab('...', '...')
       AS ct(row_name text, extra text, cat1 text, cat2 text, cat3 text, cat4 text);
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
     Ceci produira un résultat ressemblant à ceci :
    </p><pre class="programlisting">
                               &lt;==  value  columns   ==&gt;
@@ -438,7 +474,9 @@ SELECT DISTINCT cat FROM foo ORDER BY 1;
     spécifiées en sortie.
    </p><p>
     Voici deux exemples complets :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 create table sales(year int, month int, qty int);
 insert into sales values(2007, 1, 1000);
 insert into sales values(2007, 2, 1500);
@@ -470,7 +508,10 @@ select * from crosstab(
  2007 | 1000 | 1500 |     |     |     |     | 500 |     |     |     | 1500 | 2000
  2008 | 1000 |      |     |     |     |     |     |     |     |     |      |
 (2 rows)
-   </pre><pre class="programlisting">
+   
+```
+
+```sql
 CREATE TABLE cth(rowid text, rowdt timestamp, attribute text, val text);
 INSERT INTO cth VALUES('test1','01 March 2003','temperature','42');
 INSERT INTO cth VALUES('test1','01 March 2003','test_result','PASS');
@@ -499,7 +540,10 @@ AS
  test1 | Sat Mar 01 00:00:00 2003 |          42 | PASS        |                          | 2.6987
  test2 | Sun Mar 02 00:00:00 2003 |          53 | FAIL        | Sat Mar 01 00:00:00 2003 | 3.1234
 (2 rows)
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
     Vous pouvez créer des fonctions prédéfinies pour éviter d'avoir à écrire
     les noms et types des colonnes en résultat dans chaque requête. Voir les
     exemples dans la section précédente. La fonction C sous-jacente pour cette
@@ -532,10 +576,15 @@ connectby(text relname, text keyid_fld, text parent_keyid_fld
      record</code>, donc les noms et types réels des colonnes en sortie
     doivent être définis dans la clause <code class="literal">FROM</code> de
     l'instruction <code class="command">SELECT</code> appelante, par exemple :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
     SELECT * FROM connectby('connectby_tree', 'keyid', 'parent_keyid', 'pos', 'row2', 0, '~')
       AS t(keyid text, parent_keyid text, level int, branch text, pos int);
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
     Des deux premières colonnes en sortie sont utilisées pour la clé de la
     ligne en cours et la clé de son parent ; elles doivent correspondre
     au type du champ clé de la table. La troisième colonne est la
@@ -580,7 +629,9 @@ connectby(text relname, text keyid_fld, text parent_keyid_fld
     
    </p><p>
     Voici un exemple :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 CREATE TABLE connectby_tree(keyid text, parent_keyid text, pos int);
 
 INSERT INTO connectby_tree VALUES('row1',NULL, 0);
@@ -644,10 +695,11 @@ SELECT * FROM connectby('connectby_tree', 'keyid', 'parent_keyid', 'pos', 'row2'
  row6  | row4         |     2 |   5
  row8  | row6         |     3 |   6
 (6 rows)
-   </pre></div>
+   
+```
 
 ### F\.43\.2\. Auteur { id="id-1.11.7.53.6" }
 
 <div class="pgContent"><p>
    Joe Conway
-  </p></div>
+  </p><nav class="pg-nav pg-nav-bottom"><a class="pg-nav-prev" href="sslinfo.html" title="F.42. sslinfo"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> F.42. sslinfo</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 15.19"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="contrib.html" title="Annexe F. Modules supplémentaires fournis"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/15/tablefunc.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="tcn.html" title="F.44. tcn">F.44. tcn <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav><div class="pg-correction"><p class="pg-correction-title">Proposer une correction</p><ul><li><strong>Sur le fond</strong> : si vous voyez quelque chose dans la documentation qui n'est pas correct, qui ne correspond pas à votre expérience de la fonctionnalité concernée ou qui demande à être précisé, utilisez <a href="https://www.postgresql.org/account/comments/new/15/tablefunc.html">ce formulaire</a> pour signaler un problème de documentation au projet PostgreSQL (en anglais).</li><li><strong>Sur la traduction</strong> : si la traduction française est fausse, maladroite ou incomplète, <a href="https://github.com/postgresqlfr/www/edit/main/trad/tablefunc.po">modifiez le fichier de traduction</a> sur GitHub.</li></ul></div></div>

@@ -1,0 +1,513 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 1 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. refentry/refsect1/para
+#: ref/create_operator.sgml:90
+#, fuzzy
+#| msgid ""
+#| "For binary operators, both <literal>LEFTARG</literal> and "
+#| "<literal>RIGHTARG</literal> must be defined. For prefix operators only "
+#| "<literal>RIGHTARG</literal> should be defined. The <replaceable "
+#| "class=\"parameter\">function_name</replaceable> function must have been "
+#| "previously defined using <command>CREATE FUNCTION</command> and must be "
+#| "defined to accept the correct number of arguments (either one or two) of the "
+#| "indicated types."
+msgid ""
+"For binary operators, both <literal>LEFTARG</literal> and "
+"<literal>RIGHTARG</literal> must be defined. For prefix operators, only "
+"<literal>RIGHTARG</literal> must be defined. The <replaceable "
+"class=\"parameter\">function_name</replaceable> function must have been "
+"previously defined using <command>CREATE FUNCTION</command> and must be "
+"defined to accept the correct number of arguments (either one or two) of the "
+"indicated types."
+msgstr ""
+"Pour les opérateurs binaires, <literal>LEFTARG</literal> et "
+"<literal>RIGHTARG</literal> doivent être définis. Pour les opérateurs "
+"préfixes, seul <literal>RIGHTARG</literal> devrait être défini. La fonction "
+"<replaceable class=\"parameter\">nom_fonction</replaceable> doit avoir été "
+"précédemment définie par <command>CREATE FUNCTION</command> et doit accepter "
+"le bon nombre d'arguments (un ou deux) des types indiqués."
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 54 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/create_operator.sgml:8 ref/create_operator.sgml:12
+msgid "CREATE OPERATOR"
+msgstr "CREATE OPERATOR"
+
+#. refentry/refmeta
+#: ref/create_operator.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/create_operator.sgml:18
+msgid "<refname>CREATE OPERATOR</refname>"
+msgstr "<refname>CREATE OPERATOR</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/create_operator.sgml:19
+msgid "define a new operator"
+msgstr "Définir un nouvel opérateur"
+
+#. refentry/refsect1/title
+#: ref/create_operator.sgml:35
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/create_operator.sgml:38
+msgid ""
+"<command>CREATE OPERATOR</command> defines a new operator, <replaceable "
+"class=\"parameter\">name</replaceable>. The user who defines an operator "
+"becomes its owner. If a schema name is given then the operator is created in "
+"the specified schema. Otherwise it is created in the current schema."
+msgstr ""
+"<command>CREATE OPERATOR</command> définit un nouvel opérateur, <replaceable "
+"class=\"parameter\">nom</replaceable>. L'utilisateur qui définit un opérateur"
+" en devient propriétaire. Si un nom de schéma est donné, l'opérateur est créé"
+" dans le schéma spécifié. Sinon, il est créé dans le schéma courant."
+
+#. refentry/refsect1/para
+#: ref/create_operator.sgml:46
+msgid ""
+"The operator name is a sequence of up to <symbol>NAMEDATALEN</symbol>-1 (63 "
+"by default) characters from the following list:"
+msgstr ""
+"Le nom de l'opérateur est une séquence d'au plus "
+"<symbol>NAMEDATALEN</symbol>-1 (63 par défaut) caractères parmi la liste "
+"suivante&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_operator.sgml:52
+msgid "There are a few restrictions on your choice of name:"
+msgstr "Il existe quelques restrictions dans le choix du nom&nbsp;:"
+
+#. refentry/refsect1/para/itemizedlist/listitem/para
+#: ref/create_operator.sgml:56
+msgid ""
+"<literal>--</literal> and <literal>/*</literal> cannot appear anywhere in an "
+"operator name, since they will be taken as the start of a comment."
+msgstr ""
+"<literal>--</literal> et <literal>/*</literal> ne peuvent pas apparaître dans"
+" le nom d'un opérateur car ils sont pris pour le début d'un commentaire."
+
+#. refentry/refsect1/para/itemizedlist/listitem/para
+#: ref/create_operator.sgml:62
+msgid ""
+"A multicharacter operator name cannot end in <literal>+</literal> or "
+"<literal>-</literal>, unless the name also contains at least one of these "
+"characters:"
+msgstr ""
+"Un nom d'opérateur multicaractères ne peut pas finir avec "
+"<literal>+</literal> ou <literal>-</literal> sauf si le nom contient l'un, au"
+" moins, de ces caractères&nbsp;:"
+
+#. refentry/refsect1/para/itemizedlist/listitem/para
+#: ref/create_operator.sgml:68
+msgid ""
+"For example, <literal>@-</literal> is an allowed operator name, but "
+"<literal>*-</literal> is not. This restriction allows "
+"<productname>PostgreSQL</productname> to parse SQL-compliant commands without"
+" requiring spaces between tokens."
+msgstr ""
+"Par exemple, <literal>@-</literal> est un nom d'opérateur autorisé mais "
+"<literal>*-</literal> n'en est pas un. Cette restriction permet à "
+"<productname>PostgreSQL</productname> d'analyser les commandes compatibles "
+"SQL sans nécessiter d'espaces entre les lexèmes."
+
+#. refentry/refsect1/para/itemizedlist/listitem/para
+#: ref/create_operator.sgml:76
+msgid ""
+"The symbol <literal>=&gt;</literal> is reserved by the SQL grammar, so it "
+"cannot be used as an operator name."
+msgstr ""
+"Le symbole <literal>=&gt;</literal> est réservé par la grammaire SQL, donc il"
+" ne peut pas être utilisé comme nom d'opérateur."
+
+#. refentry/refsect1/para
+#: ref/create_operator.sgml:84
+msgid ""
+"The operator <literal>!=</literal> is mapped to <literal>&lt;&gt;</literal> "
+"on input, so these two names are always equivalent."
+msgstr ""
+"L'opérateur <literal>!=</literal> est remplacé par "
+"<literal>&lt;&gt;</literal> à la saisie, ces deux noms sont donc toujours "
+"équivalents."
+
+#. refentry/refsect1/para
+#: ref/create_operator.sgml:100
+msgid ""
+"In the syntax of <literal>CREATE OPERATOR</literal>, the keywords "
+"<literal>FUNCTION</literal> and <literal>PROCEDURE</literal> are equivalent, "
+"but the referenced function must in any case be a function, not a procedure. "
+"The use of the keyword <literal>PROCEDURE</literal> here is historical and "
+"deprecated."
+msgstr ""
+"Dans la syntaxe de <literal>CREATE OPERATOR</literal>, les mot-clés "
+"<literal>FUNCTION</literal> et <literal>PROCEDURE</literal> sont équivalents "
+"mais la fonction référencée doit dans tous les cas être une fonction et non "
+"pas une procédure. L'utilisation du mot clé <literal>PROCEDURE</literal> est "
+"ici historique et dépréciée."
+
+#. refentry/refsect1/para
+#: ref/create_operator.sgml:108
+msgid ""
+"The other clauses specify optional operator optimization attributes. Their "
+"meaning is detailed in <xref linkend=\"xoper-optimization\"/>."
+msgstr ""
+"Les autres clauses spécifient des attributs optionnels d'optimisation "
+"d'opérateur. Leur signification est détaillée dans <xref linkend=\"xoper-"
+"optimization\"/>."
+
+#. refentry/refsect1/para
+#: ref/create_operator.sgml:113
+msgid ""
+"To be able to create an operator, you must have <literal>USAGE</literal> "
+"privilege on the argument types and the return type, as well as "
+"<literal>EXECUTE</literal> privilege on the underlying function. If a "
+"commutator or negator operator is specified, you must own those operators."
+msgstr ""
+"Pour pouvoir créer un opérateur, vous devez avoir le droit "
+"<literal>USAGE</literal> sur le type des arguments et sur le type en retour. "
+"Vous devez aussi avoir le droit <literal>EXECUTE</literal> sur la fonction "
+"sous-jacente. Si un opérateur de commutation ou de négation est spécifié, "
+"vous devez être le propriétaire de ces opérateurs."
+
+#. refentry/refsect1/title
+#: ref/create_operator.sgml:121
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_operator.sgml:125
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_operator.sgml:128
+msgid ""
+"The name of the operator to be defined. See above for allowable characters. "
+"The name can be schema-qualified, for example <literal>CREATE OPERATOR "
+"myschema.+ (...)</literal>. If not, then the operator is created in the "
+"current schema. Two operators in the same schema can have the same name if "
+"they operate on different data types. This is called "
+"<firstterm>overloading</firstterm>."
+msgstr ""
+"Le nom de l'opérateur à définir. Voir ci-dessus pour les caractères "
+"autorisés. Le nom peut être qualifié du nom du schéma, par exemple "
+"<literal>CREATE OPERATOR monschema.+ (...)</literal>. Dans le cas contraire, "
+"il est créé dans le schéma courant. Deux opérateurs dans le même schéma "
+"peuvent avoir le même nom s'ils opérent sur des types de données différents. "
+"On parle alors de <firstterm>surchargement</firstterm>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_operator.sgml:140
+msgid "<replaceable class=\"parameter\">function_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_fonction</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_operator.sgml:143
+msgid "The function used to implement this operator."
+msgstr "La fonction utilisée pour implanter cet opérateur."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_operator.sgml:149
+msgid "<replaceable class=\"parameter\">left_type</replaceable>"
+msgstr "<replaceable class=\"parameter\">type_gauche</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_operator.sgml:152
+msgid ""
+"The data type of the operator's left operand, if any. This option would be "
+"omitted for a prefix operator."
+msgstr ""
+"Le type de données de l'opérande gauche de l'opérateur, s'il existe. Cette "
+"option est omise pour un opérateur préfixe."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_operator.sgml:159
+msgid "<replaceable class=\"parameter\">right_type</replaceable>"
+msgstr "<replaceable class=\"parameter\">type_droit</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_operator.sgml:162
+msgid "The data type of the operator's right operand."
+msgstr "Le type de données de l'opérande droit de l'opérateur."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_operator.sgml:168
+msgid "<replaceable class=\"parameter\">com_op</replaceable>"
+msgstr "<replaceable class=\"parameter\">op_com</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_operator.sgml:171
+msgid "The commutator of this operator."
+msgstr "Le commutateur de cet opérateur."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_operator.sgml:177
+msgid "<replaceable class=\"parameter\">neg_op</replaceable>"
+msgstr "<replaceable class=\"parameter\">op_neg</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_operator.sgml:180
+msgid "The negator of this operator."
+msgstr "La négation de cet opérateur."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_operator.sgml:186
+msgid "<replaceable class=\"parameter\">res_proc</replaceable>"
+msgstr "<replaceable class=\"parameter\">proc_res</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_operator.sgml:189
+msgid "The restriction selectivity estimator function for this operator."
+msgstr ""
+"La fonction d'estimation de la sélectivité de restriction pour cet opérateur."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_operator.sgml:195
+msgid "<replaceable class=\"parameter\">join_proc</replaceable>"
+msgstr "<replaceable class=\"parameter\">join_proc</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_operator.sgml:198
+msgid "The join selectivity estimator function for this operator."
+msgstr ""
+"La fonction d'estimation de la sélectivité de jointure pour cet opérateur."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_operator.sgml:204
+msgid "<literal>HASHES</literal>"
+msgstr "<literal>HASHES</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_operator.sgml:207
+msgid "Indicates this operator can support a hash join."
+msgstr "L'opérateur peut supporter une jointure de hachage."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_operator.sgml:213
+msgid "<literal>MERGES</literal>"
+msgstr "<literal>MERGES</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_operator.sgml:216
+msgid "Indicates this operator can support a merge join."
+msgstr "L'opérateur peut supporter une jointure de fusion."
+
+#. refentry/refsect1/para
+#: ref/create_operator.sgml:223
+msgid ""
+"To give a schema-qualified operator name in <replaceable "
+"class=\"parameter\">com_op</replaceable> or the other optional arguments, use"
+" the <literal>OPERATOR()</literal> syntax, for example:"
+msgstr ""
+"La syntaxe <literal>OPERATOR()</literal> est utilisée pour préciser un nom "
+"d'opérateur qualifié d'un schéma dans <replaceable "
+"class=\"parameter\">op_com</replaceable> ou dans les autres arguments "
+"optionnels. Par exemple&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/create_operator.sgml:232
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/create_operator.sgml:235
+msgid ""
+"Refer to <xref linkend=\"xoper\"/> and <xref linkend=\"xoper-optimization\"/>"
+" for further information."
+msgstr ""
+"Référez-vous à <xref linkend=\"xoper\"/> et <xref linkend=\"xoper-"
+"optimization\"/> pour plus d'informations."
+
+#. refentry/refsect1/para
+#: ref/create_operator.sgml:240
+msgid ""
+"When you are defining a self-commutative operator, you just do it. When you "
+"are defining a pair of commutative operators, things are a little trickier: "
+"how can the first one to be defined refer to the other one, which you haven't"
+" defined yet? There are three solutions to this problem:"
+msgstr ""
+"Quand vous définissez un opérateur auto-commutatif, vous le faites "
+"directement. Quand vous définissez une paire d'opérateurs commutatifs, cela "
+"devient un peu plus compliqué&nbsp;: comment pouvez-vous définir le premier "
+"qui fait référence au second que vous n'avez pas encore défini&nbsp;? Il "
+"existe trois solutions à ce problème&nbsp;:"
+
+#. refentry/refsect1/para/itemizedlist/listitem/para
+#: ref/create_operator.sgml:249
+msgid ""
+"One way is to omit the <literal>COMMUTATOR</literal> clause in the first "
+"operator that you define, and then provide one in the second operator's "
+"definition. Since <productname>PostgreSQL</productname> knows that "
+"commutative operators come in pairs, when it sees the second definition it "
+"will automatically go back and fill in the missing "
+"<literal>COMMUTATOR</literal> clause in the first definition."
+msgstr ""
+"Un premier moyen est d'omettre la clause <literal>COMMUTATOR</literal> dans "
+"le premier opérateur que vous définissez, puis de fournir le premier dans la "
+"définition du second. Comme <productname>PostgreSQL</productname> sait que "
+"les opérateurs commutatifs viennent en paire, alors quand il voit la deuxième"
+" définition, il retourne sur la première définition et remplit "
+"automatiquement la clause <literal>COMMUTATOR</literal> manquante."
+
+#. refentry/refsect1/para/itemizedlist/listitem/para
+#: ref/create_operator.sgml:261
+msgid ""
+"Another, more straightforward way is just to include "
+"<literal>COMMUTATOR</literal> clauses in both definitions. When "
+"<productname>PostgreSQL</productname> processes the first definition and "
+"realizes that <literal>COMMUTATOR</literal> refers to a nonexistent operator,"
+" the system will make a dummy entry for that operator in the system catalog. "
+"This dummy entry will have valid data only for the operator name, left and "
+"right operand types, and owner, since that's all that "
+"<productname>PostgreSQL</productname> can deduce at this point. The first "
+"operator's catalog entry will link to this dummy entry. Later, when you "
+"define the second operator, the system updates the dummy entry with the "
+"additional information from the second definition. If you try to use the "
+"dummy operator before it's been filled in, you'll just get an error message."
+msgstr ""
+"Une autre moyen, plus direct, revient juste à inclure les clauses "
+"<literal>COMMUTATOR</literal> dans les deux définitions. Quand "
+"<productname>PostgreSQL</productname> traite la première définition et "
+"réalise que <literal>COMMUTATOR</literal> fait référence à un opérateur "
+"inexistant, le système fait une entrée inopérante pour cet opérateur dans le "
+"catalogue système. Cette entrée aura des données valides uniquement pour le "
+"nom de l'opérateur, les types d'opérande gauche et droit, et le propriétaire "
+"car ce sont les seuls que <productname>PostgreSQL</productname> peut déduire "
+"à ce moment. L'entrée du catalogue pour le premier opérateur se liera à cette"
+" entrée inopérante. Plus tard, quand vous définirez le deuxième opérateur, le"
+" système mettra à jour l'entre inopérante avec l'information supplémentaire "
+"provenant de la deuxième définition. Si vous essayez d'utiliser l'entrée "
+"inopérante avant qu'elle ne soit complètement remplie, vous obtiendrez un "
+"message d'erreur."
+
+#. refentry/refsect1/para/itemizedlist/listitem/para
+#: ref/create_operator.sgml:280
+msgid ""
+"Alternatively, both operators can be defined without "
+"<literal>COMMUTATOR</literal> clauses and then <command>ALTER "
+"OPERATOR</command> can be used to set their commutator links. It's sufficient"
+" to <command>ALTER</command> either one of the pair."
+msgstr ""
+"Enfin, les deux opérateurs peuvent être définis sans les clauses "
+"<literal>COMMUTATOR</literal>, puis <command>ALTER OPERATOR</command> peut "
+"être utilisé pour configurer les liens des commutateurs. Il est suffisant "
+"d'utiliser <command>ALTER</command> sur chaque paire."
+
+#. refentry/refsect1/para
+#: ref/create_operator.sgml:289
+msgid ""
+"In all three cases, you must own both operators in order to mark them as "
+"commutators."
+msgstr ""
+"Dans les trois cas, vous devez être propriétaire des deux opérateurs pour les"
+" marquer comme commutateurs."
+
+#. refentry/refsect1/para
+#: ref/create_operator.sgml:294
+msgid ""
+"Pairs of negator operators can be defined using the same methods as for "
+"commutator pairs."
+msgstr ""
+"Les paires d'opérateurs de nagétion peuvent être définies en utilisant les "
+"mêmes méthodes que celles des paires de commutateurs."
+
+#. refentry/refsect1/para
+#: ref/create_operator.sgml:299
+msgid ""
+"It is not possible to specify an operator's lexical precedence in "
+"<command>CREATE OPERATOR</command>, because the parser's precedence behavior "
+"is hard-wired. See <xref linkend=\"sql-precedence\"/> for precedence details."
+msgstr ""
+"Il n'est pas possible de spécifier la précédence lexicale d'un opérateur dans"
+" <command>CREATE OPERATOR</command> car le comportement de précédence de "
+"l'analyseur n'est pas modifiable. Voir <xref linkend=\"sql-precedence\"/> "
+"pour des détails sur la gestion de la précédence."
+
+#. refentry/refsect1/para
+#: ref/create_operator.sgml:305
+msgid ""
+"The obsolete options <literal>SORT1</literal>, <literal>SORT2</literal>, "
+"<literal>LTCMP</literal>, and <literal>GTCMP</literal> were formerly used to "
+"specify the names of sort operators associated with a merge-joinable "
+"operator. This is no longer necessary, since information about associated "
+"operators is found by looking at B-tree operator families instead. If one of "
+"these options is given, it is ignored except for implicitly setting "
+"<literal>MERGES</literal> true."
+msgstr ""
+"Les options obsolètes, <literal>SORT1</literal>, <literal>SORT2</literal>, "
+"<literal>LTCMP</literal> et <literal>GTCMP</literal> étaient utilisées "
+"auparavant pour spécifier les noms des opérateurs de tris associés avec un "
+"opérateur joignable par fusion (<literal>mergejoinable</literal>). Ceci n'est"
+" plus nécessaire car l'information sur les opérateurs associés est disponible"
+" en cherchant les familles d'opérateur B-tree. Si une des ces options est "
+"fournie, elle est ignorée mais configure implicitement "
+"<literal>MERGES</literal> à true."
+
+#. refentry/refsect1/para
+#: ref/create_operator.sgml:315
+msgid ""
+"Use <link linkend=\"sql-dropoperator\"><command>DROP "
+"OPERATOR</command></link> to delete user-defined operators from a database. "
+"Use <link linkend=\"sql-alteroperator\"><command>ALTER "
+"OPERATOR</command></link> to modify operators in a database."
+msgstr ""
+"<link linkend=\"sql-dropoperator\"><command>DROP OPERATOR</command></link> "
+"est utilisé pour supprimer les opérateurs utilisateur, <link linkend=\"sql-"
+"alteroperator\"><command>ALTER OPERATOR</command></link> pour les modifier."
+
+#. refentry/refsect1/title
+#: ref/create_operator.sgml:322
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/create_operator.sgml:325
+msgid ""
+"The following command defines a new operator, area-equality, for the data "
+"type <type>box</type>:"
+msgstr ""
+"La commande suivante définit un nouvel opérateur, <quote>area-"
+"equality</quote>, pour le type de données <type>box</type>&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/create_operator.sgml:342
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/create_operator.sgml:345
+msgid ""
+"<command>CREATE OPERATOR</command> is a <productname>PostgreSQL</productname>"
+" extension. There are no provisions for user-defined operators in the SQL "
+"standard."
+msgstr ""
+"<command>CREATE OPERATOR</command> est une extension "
+"<productname>PostgreSQL</productname>. Il n'existe pas d'opérateurs "
+"utilisateur dans le standard SQL."
+
+#. refentry/refsect1/title
+#: ref/create_operator.sgml:352
+msgid "See Also"
+msgstr "Voir aussi"

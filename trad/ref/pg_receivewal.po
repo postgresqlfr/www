@@ -1,0 +1,919 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 97 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/pg_receivewal.sgml:8
+msgid "pg_receivewal"
+msgstr "pg_receivewal"
+
+#. refentry/refmeta/refentrytitle
+#: ref/pg_receivewal.sgml:12
+msgid "<application>pg_receivewal</application>"
+msgstr "<application>pg_receivewal</application>"
+
+#. refentry/refmeta
+#: ref/pg_receivewal.sgml:13
+msgid "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+msgstr "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/pg_receivewal.sgml:18
+msgid "<refname>pg_receivewal</refname>"
+msgstr "<refname>pg_receivewal</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/pg_receivewal.sgml:19
+msgid ""
+"stream write-ahead logs from a <productname>PostgreSQL</productname> server"
+msgstr ""
+"suit le flux des journaux de transactions d'un serveur "
+"<productname>PostgreSQL</productname>"
+
+#. refentry/refsect1/title
+#: ref/pg_receivewal.sgml:30
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/pg_receivewal.sgml:32
+msgid ""
+"<application>pg_receivewal</application> is used to stream the write-ahead "
+"log from a running <productname>PostgreSQL</productname> cluster. The write-"
+"ahead log is streamed using the streaming replication protocol, and is "
+"written to a local directory of files. This directory can be used as the "
+"archive location for doing a restore using point-in-time recovery (see <xref "
+"linkend=\"continuous-archiving\"/>)."
+msgstr ""
+"<application>pg_receivewal</application> est utilisé pour suivre le flux des "
+"journaux de transactions d'une instance de "
+"<productname>PostgreSQL</productname> en cours d'activité. Les journaux de "
+"transactions sont suivis en utilisant le flux du protocole de réplication, et"
+" sont écrits sous forme de fichiers dans un répertoire local. Ce répertoire "
+"peut être utilisé comme emplacement des archives dans l'optique d'une "
+"restauration utilisant le mécanisme de sauvegarde à chaud et de récupération "
+"à un instant t (<foreignphrase>PITR</foreignphrase>, voir <xref "
+"linkend=\"continuous-archiving\"/>)."
+
+#. refentry/refsect1/para
+#: ref/pg_receivewal.sgml:41
+msgid ""
+"<application>pg_receivewal</application> streams the write-ahead log in real "
+"time as it's being generated on the server, and does not wait for segments to"
+" complete like <xref linkend=\"guc-archive-command\"/> and <xref "
+"linkend=\"guc-archive-library\"/> do. For this reason, it is not necessary to"
+" set <xref linkend=\"guc-archive-timeout\"/> when using "
+"<application>pg_receivewal</application>."
+msgstr ""
+"<application>pg_receivewal</application> suit le flux des journaux de "
+"transactions en temps réel alors qu'il est généré sur le serveur principal. "
+"Il n'attend pas la fin de l'écriture d'un segment complet d'un journal de "
+"transactions comme <xref linkend=\"guc-archive-command\"/> et <xref "
+"linkend=\"guc-archive-library\"/> le font. Pour ces raisons, il n'est pas "
+"nécessaire de configurer <xref linkend=\"guc-archive-timeout\"/> lors de "
+"l'utilisation de <application>pg_receivewal</application>"
+
+#. refentry/refsect1/para
+#: ref/pg_receivewal.sgml:51
+msgid ""
+"Unlike the WAL receiver of a PostgreSQL standby server, "
+"<application>pg_receivewal</application> by default flushes WAL data only "
+"when a WAL file is closed. The option <option>--synchronous</option> must be "
+"specified to flush WAL data in real time. Since "
+"<application>pg_receivewal</application> does not apply WAL, you should not "
+"allow it to become a synchronous standby when <xref linkend=\"guc-"
+"synchronous-commit\"/> equals <literal>remote_apply</literal>. If it does, it"
+" will appear to be a standby that never catches up, and will cause "
+"transaction commits to block. To avoid this, you should either configure an "
+"appropriate value for <xref linkend=\"guc-synchronous-standby-names\"/>, or "
+"specify <varname>application_name</varname> for "
+"<application>pg_receivewal</application> that does not match it, or change "
+"the value of <varname>synchronous_commit</varname> to something other than "
+"<literal>remote_apply</literal>."
+msgstr ""
+"Contrairement au receveur de WAL d'un serveur PostgreSQL standby, "
+"<application>pg_receivewal</application> place les données WAL sur disque par"
+" défaut uniquement quand un fichier WAL est fermé. L'option "
+"<option>--synchronous</option> doit être ajoutée pour que les données WAL "
+"soient écrites en temps réel. Comme <application>pg_receivewal</application> "
+"n'applique pas les WAL, vous ne devez pas lui permettre de devenir un standby"
+" synchrone quand <xref linkend=\"guc-synchronous-commit\"/> vaut "
+"<literal>remote_apply</literal>. Dans le cas contraire, ce sera un standby "
+"qui ne réussit jamais à rattraper son retard et causera le blocage des "
+"validations des transactions. Pour éviter ceci, vous devez soit configurer "
+"une valeur appropriée pour <xref linkend=\"guc-synchronous-standby-names\"/>,"
+" soit spécifier une valeur pour le paramètre "
+"<varname>application_name</varname> pour "
+"<application>pg_receivexlog</application> qui ne correspond pas, soit "
+"modifier la valeur du paramètre <varname>synchronous_commit</varname> à "
+"quelque chose d'autres que <literal>remote_apply</literal>."
+
+#. refentry/refsect1/para
+#: ref/pg_receivewal.sgml:68
+msgid ""
+"The write-ahead log is streamed over a regular "
+"<productname>PostgreSQL</productname> connection and uses the replication "
+"protocol. The connection must be made with a user having "
+"<literal>REPLICATION</literal> permissions (see <xref linkend=\"role-"
+"attributes\"/>) or a superuser, and <filename>pg_hba.conf</filename> must "
+"permit the replication connection. The server must also be configured with "
+"<xref linkend=\"guc-max-wal-senders\"/> set high enough to leave at least one"
+" session available for the stream."
+msgstr ""
+"Le journal de transactions est envoyé via une connexion "
+"<productname>PostgreSQL</productname> traditionnelle, et utilise le protocole"
+" de réplication. La connexion doit être créée avec un compte superutilisateur"
+" ou utilisateur disposant des droits <literal>REPLICATION</literal> (voir "
+"<xref linkend=\"role-attributes\"/>) et le fichier "
+"<filename>pg_hba.conf</filename> doit permettre la connexion de réplication. "
+"Le serveur doit aussi être configuré avec une valeur suffisamment haute du "
+"paramètre <xref linkend=\"guc-max-wal-senders\"/> pour laisser au moins une "
+"session disponible pour le flux."
+
+#. refentry/refsect1/para
+#: ref/pg_receivewal.sgml:80
+msgid ""
+"The starting point of the write-ahead log streaming is calculated when "
+"<application>pg_receivewal</application> starts:"
+msgstr ""
+"Le point de démarrage du flux des journaux de transactions est calculé quand "
+"<application>pg_receivewal</application> démarre&nbsp;:"
+
+#. refentry/refsect1/para/orderedlist/listitem/para
+#: ref/pg_receivewal.sgml:85
+msgid ""
+"First, scan the directory where the WAL segment files are written and find "
+"the newest completed segment file, using as the starting point the beginning "
+"of the next WAL segment file."
+msgstr ""
+"Tout d'abord, il parcourt le répertoire où les segments de journaux de "
+"transactions sont écrits et trouver le segment terminé le plus récent pour "
+"l'utiliser comme point de départ du prochain segment."
+
+#. refentry/refsect1/para/orderedlist/listitem/para
+#: ref/pg_receivewal.sgml:93
+msgid ""
+"If a starting point cannot be calculated with the previous method, and if a "
+"replication slot is used, an extra <command>READ_REPLICATION_SLOT</command> "
+"command is issued to retrieve the slot's <literal>restart_lsn</literal> to "
+"use as the starting point. This option is only available when streaming "
+"write-ahead logs from <productname>PostgreSQL</productname> 15 and up."
+msgstr ""
+"Si un point de démarrage ne peut pas être calculé avec la méthode précédente "
+"et si un slot de réplication est utilisé, une commande "
+"<command>READ_REPLICATION_SLOT</command> supplémentaire est exécutée pour "
+"récupérer le <literal>restart_lsn</literal> du slot et l'utiliser comme point"
+" de démarrage. Cette option est seulement disponible quand les journaux de "
+"transactions en flux proviennent de <productname>PostgreSQL</productname> 15 "
+"ou ultérieur."
+
+#. refentry/refsect1/para/orderedlist/listitem/para
+#: ref/pg_receivewal.sgml:104
+msgid ""
+"If a starting point cannot be calculated with the previous method, the latest"
+" WAL flush location is used as reported by the server from an "
+"<literal>IDENTIFY_SYSTEM</literal> command."
+msgstr ""
+"Si un point de démarrage ne peut pas être calculé avec la méthode précédente,"
+" l'emplacement de vidage des journaux de transactions est utilisé comme "
+"indiqué par le serveur à partir d'une commande "
+"<literal>IDENTIFY_SYSTEM</literal>."
+
+#. refentry/refsect1/para
+#: ref/pg_receivewal.sgml:113
+msgid ""
+"If the connection is lost, or if it cannot be initially established, with a "
+"non-fatal error, <application>pg_receivewal</application> will retry the "
+"connection indefinitely, and reestablish streaming as soon as possible. To "
+"avoid this behavior, use the <literal>-n</literal> parameter."
+msgstr ""
+"Si la connexion est perdue ou si elle ne peux pas être établie initialement, "
+"via une erreur non fatale, <application>pg_receivewal</application> essaiera "
+"à nouveau indéfiniment, et rétablira le flux dès que possible. Pour éviter ce"
+" comportement, utilisez le paramètre <literal>-n</literal>."
+
+#. refentry/refsect1/para
+#: ref/pg_receivewal.sgml:121
+msgid ""
+"In the absence of fatal errors, <application>pg_receivewal</application> will"
+" run until terminated by the <systemitem>SIGINT</systemitem> (<keycombo "
+"action=\"simul\"><keycap>Control</keycap><keycap>C</keycap></keycombo>) or "
+"<systemitem>SIGTERM</systemitem> signal."
+msgstr ""
+"En l'absence d'erreurs fatales, <application>pg_receivewal</application> "
+"s'exécutera jusqu'à recevoir le signal <systemitem>SIGINT</systemitem> "
+"(<keycombo "
+"action=\"simul\"><keycap>Control</keycap><keycap>C</keycap></keycombo>) ou "
+"<systemitem>SIGTERM</systemitem>."
+
+#. refentry/refsect1/title
+#: ref/pg_receivewal.sgml:129
+msgid "Options"
+msgstr "Options"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_receivewal.sgml:133
+msgid ""
+"<option>-D <replaceable class=\"parameter\">directory</replaceable></option>"
+msgstr ""
+"<option>-D <replaceable class=\"parameter\">répertoire</replaceable></option>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_receivewal.sgml:134
+msgid ""
+"<option>--directory=<replaceable "
+"class=\"parameter\">directory</replaceable></option>"
+msgstr ""
+"<option>--directory=<replaceable "
+"class=\"parameter\">répertoire</replaceable></option>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_receivewal.sgml:137
+msgid "Directory to write the output to."
+msgstr "Répertoire dans lequel écrire le résultat."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_receivewal.sgml:140
+msgid "This parameter is required."
+msgstr "Ce paramètre est obligatoire."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_receivewal.sgml:146
+msgid "<option>-E <replaceable>lsn</replaceable></option>"
+msgstr "<option>-E <replaceable>lsn</replaceable></option>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_receivewal.sgml:147
+msgid "<option>--endpos=<replaceable>lsn</replaceable></option>"
+msgstr "<option>--endpos=<replaceable>lsn</replaceable></option>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_receivewal.sgml:150
+msgid ""
+"Automatically stop replication and exit with normal exit status 0 when "
+"receiving reaches the specified LSN."
+msgstr ""
+"Arrête automatiquement la réplication et quitte avec le code de sortie "
+"standard 0 une fois arrivé au LSN indiqué."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_receivewal.sgml:155
+msgid ""
+"If there is a record with LSN exactly equal to "
+"<replaceable>lsn</replaceable>, the record will be processed."
+msgstr ""
+"S'il n'y a pas d'enregistrement avec un LSN strictement identique à "
+"<replaceable>lsn</replaceable>, l'enregistrement sera traité."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_receivewal.sgml:162
+msgid "<option>--if-not-exists</option>"
+msgstr "<option>--if-not-exists</option>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_receivewal.sgml:165
+msgid ""
+"Do not error out when <option>--create-slot</option> is specified and a slot "
+"with the specified name already exists."
+msgstr ""
+"Ne renvoie pas une erreur quand <option>--create-slot</option> est indiqué et"
+" qu'un slot de même nom existe déjà."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_receivewal.sgml:172
+msgid "<option>-n</option>"
+msgstr "<option>-n</option>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_receivewal.sgml:173
+msgid "<option>--no-loop</option>"
+msgstr "<option>--no-loop</option>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_receivewal.sgml:176
+msgid ""
+"Don't loop on connection errors. Instead, exit right away with an error."
+msgstr ""
+"N'effectue pas de nouvelle tentative en cas d'erreur à la connexion. À la "
+"place, le programme s'arrête en retournant une erreur."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_receivewal.sgml:183
+msgid "<option>--no-sync</option>"
+msgstr "<option>--no-sync</option>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_receivewal.sgml:186
+msgid ""
+"This option causes <command>pg_receivewal</command> to not force WAL data to "
+"be flushed to disk. This is faster, but means that a subsequent operating "
+"system crash can leave the WAL segments corrupt. Generally, this option is "
+"useful for testing but should not be used when doing WAL archiving on a "
+"production deployment."
+msgstr ""
+"Cette option force <command>pg_receivewal</command> à ne pas imposer de vider"
+" les données WAL sur disque. C'est plus rapide mais cela signifie aussi qu'un"
+" crash du système d'exploitation peut laisser les segments WAL corrompus. En "
+"règle général, cette option est utile pour des tests mais ne devrait pas être"
+" utilisée lors de l'archivage de journaux de transactions sur un système en "
+"production."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_receivewal.sgml:194
+msgid "This option is incompatible with <literal>--synchronous</literal>."
+msgstr "Cette option est incompatible avec <literal>--synchronous</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_receivewal.sgml:200
+msgid "<option>-s <replaceable class=\"parameter\">interval</replaceable></option>"
+msgstr ""
+"<option>-s <replaceable class=\"parameter\">interval</replaceable></option>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_receivewal.sgml:201
+msgid ""
+"<option>--status-interval=<replaceable "
+"class=\"parameter\">interval</replaceable></option>"
+msgstr ""
+"<option>--status-interval=<replaceable "
+"class=\"parameter\">interval</replaceable></option>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_receivewal.sgml:204
+msgid ""
+"Specifies the number of seconds between status packets sent back to the "
+"server. This allows for easier monitoring of the progress from server. A "
+"value of zero disables the periodic status updates completely, although an "
+"update will still be sent when requested by the server, to avoid timeout "
+"disconnect. The default value is 10 seconds."
+msgstr ""
+"Spécifie le rythme en secondes de l'envoi des paquets au serveur informant de"
+" l'état en cours. Ceci permet une supervision plus simple du progrès à partir"
+" du serveur. Une valeur de zéro désactive complètement la mise à jour "
+"périodique du statut, bien qu'une mise à jour sera toujours envoyée si elle "
+"est réclamée par le serveur pour éviter la déconnexion après un certain "
+"délai. La valeur par défaut est de 10 secondes."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_receivewal.sgml:214
+msgid "<option>-S <replaceable>slotname</replaceable></option>"
+msgstr "<option>-S <replaceable>nom_slot</replaceable></option>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_receivewal.sgml:215
+msgid ""
+"<option>--slot=<replaceable "
+"class=\"parameter\">slotname</replaceable></option>"
+msgstr ""
+"<option>--slot=<replaceable "
+"class=\"parameter\">nom_slot</replaceable></option>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_receivewal.sgml:218
+msgid ""
+"Require <application>pg_receivewal</application> to use an existing "
+"replication slot (see <xref linkend=\"streaming-replication-slots\"/>). When "
+"this option is used, <application>pg_receivewal</application> will report a "
+"flush position to the server, indicating when each segment has been "
+"synchronized to disk so that the server can remove that segment if it is not "
+"otherwise needed."
+msgstr ""
+"Requiert l'utilisation d'un slot de réplication existant avec "
+"<application>pg_receivewal</application> (voir <xref linkend=\"streaming-"
+"replication-slots\"/>). Quand cette option est utilisée, "
+"<application>pg_receivewal</application> renverra une position de vidage au "
+"serveur, indiquant quand chaque segment a été synchronisé sur disque. Cela "
+"permet au serveur de supprimer ce segment s'il n'est pas utile ailleurs."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_receivewal.sgml:227
+msgid ""
+"When the replication client of <application>pg_receivewal</application> is "
+"configured on the server as a synchronous standby, then using a replication "
+"slot will report the flush position to the server, but only when a WAL file "
+"is closed. Therefore, that configuration will cause transactions on the "
+"primary to wait for a long time and effectively not work satisfactorily. The "
+"option <literal>--synchronous</literal> (see below) must be specified in "
+"addition to make this work correctly."
+msgstr ""
+"Quand le client de réplication <application>pg_receivewal</application> est "
+"configuré sur le serveur comme un standby synchrone, l'utilisation d'un slot "
+"de réplication renverra la position de vidage sur disque du serveur, mais "
+"seulement lors de la fermeture d'un fichier WAL. De ce fait, cette "
+"configuration entraînera que les transactions sur le primaire attendront un "
+"long moment, ce qui aura pour effet de ne pas fonctionner de manière "
+"satisfaisante. L'option <literal>--synchronous</literal> (voir ci- dessous) "
+"doit être ajoutée pour que cela fonctionne correctement."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_receivewal.sgml:240
+msgid "<option>--synchronous</option>"
+msgstr "<option>--synchronous</option>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_receivewal.sgml:243
+msgid ""
+"Flush the WAL data to disk immediately after it has been received. Also send "
+"a status packet back to the server immediately after flushing, regardless of "
+"<literal>--status-interval</literal>."
+msgstr ""
+"Vide les données WAL sur disque dès leur réception. De plus, envoie un paquet"
+" de statut au serveur immédiatement après le vidage, quelque soit la "
+"configuration de l'option <literal>--status-interval</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_receivewal.sgml:249
+msgid ""
+"This option should be specified if the replication client of "
+"<application>pg_receivewal</application> is configured on the server as a "
+"synchronous standby, to ensure that timely feedback is sent to the server."
+msgstr ""
+"Cette option doit être utilisée si le client de réplication de "
+"<application>pg_receivewal</application> est configuré en tant que serveur "
+"standby synchrone pour s'assurer que le retour est renvoyé à temps au serveur"
+" principal."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_receivewal.sgml:258
+msgid "<option>-v</option>"
+msgstr "<option>-v</option>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_receivewal.sgml:259
+msgid "<option>--verbose</option>"
+msgstr "<option>--verbose</option>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_receivewal.sgml:262
+msgid "Enables verbose mode."
+msgstr "Active le mode verbeux."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_receivewal.sgml:268
+msgid "<option>-Z <replaceable class=\"parameter\">level</replaceable></option>"
+msgstr "<option>-Z <replaceable class=\"parameter\">niveau</replaceable></option>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_receivewal.sgml:269
+msgid ""
+"<option>-Z <replaceable "
+"class=\"parameter\">method</replaceable>[:<replaceable>detail</replaceable>]</option>"
+msgstr ""
+"<option>-Z <replaceable "
+"class=\"parameter\">méthode</replaceable>[:<replaceable>détail</replaceable>]</option>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_receivewal.sgml:270
+msgid ""
+"<option>--compress=<replaceable "
+"class=\"parameter\">level</replaceable></option>"
+msgstr ""
+"<option>--compress=<replaceable "
+"class=\"parameter\">niveau</replaceable></option>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_receivewal.sgml:271
+msgid ""
+"<option>--compress=<replaceable "
+"class=\"parameter\">method</replaceable>[:<replaceable>detail</replaceable>]</option>"
+msgstr ""
+"<option>--compress=<replaceable "
+"class=\"parameter\">méthode</replaceable>[:<replaceable>détail</replaceable>]</option>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_receivewal.sgml:274
+msgid "Enables compression of write-ahead logs."
+msgstr "Active la compression des journaux de transactions."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_receivewal.sgml:277
+msgid ""
+"The compression method can be set to <literal>gzip</literal>, "
+"<literal>lz4</literal> (if <productname>PostgreSQL</productname> was compiled"
+" with <option>--with-lz4</option>) or <literal>none</literal> for no "
+"compression. A compression detail string can optionally be specified. If the "
+"detail string is an integer, it specifies the compression level. Otherwise, "
+"it should be a comma-separated list of items, each of the form "
+"<replaceable>keyword</replaceable> or "
+"<replaceable>keyword=value</replaceable>. Currently, the only supported "
+"keyword is <literal>level</literal>."
+msgstr ""
+"La méthode de compression peut être configurée à <literal>gzip</literal>, "
+"<literal>lz4</literal> (si <productname>PostgreSQL</productname> a été "
+"configuré avec <option>--with-lz4</option>) ou <literal>none</literal> pour "
+"aucune compression. Une chaîne de détails sur la compression peut être "
+"indiquée en option. Si la chaîne est un entier, elle précise le niveau de "
+"compression. Sinon, cela pourrait être une liste d'éléments séparés par des "
+"virgules, chaque élément devant être de la forme "
+"<replaceable>motclé</replaceable> ou "
+"<replaceable>motclé=valeur</replaceable>. Actuellement, le seul mot clé "
+"supporté est <literal>level</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_receivewal.sgml:289
+msgid ""
+"If no compression level is specified, the default compression level will be "
+"used. If only a level is specified without mentioning an algorithm, "
+"<literal>gzip</literal> compression will be used if the level is greater than"
+" 0, and no compression will be used if the level is 0."
+msgstr ""
+"Si aucun niveau de compression n'est indiqué, le niveau de compression par "
+"défaut sera utilisé. Si seulement un niveau est indiqué sans mention d'un "
+"algorithme, la compression <literal>gzip</literal> sera utilisée si le niveau"
+" est supérieur à zéro, et aucune compression ne sera utilisée si le niveau "
+"est 0."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_receivewal.sgml:296
+msgid ""
+"The suffix <filename>.gz</filename> will automatically be added to all "
+"filenames when using <literal>gzip</literal>, and the suffix "
+"<filename>.lz4</filename> is added when using <literal>lz4</literal>."
+msgstr ""
+"Le suffixe <filename>.gz</filename> sera automatiquement ajouté à tous les "
+"noms de fichier lors de l'utilisation de <literal>gzip</literal>, et le "
+"suffixe <filename>.lz4</filename> sera ajouté lors de l'utilisation de "
+"<literal>lz4</literal>."
+
+#. refentry/refsect1/para
+#: ref/pg_receivewal.sgml:305
+msgid ""
+"The following command-line options control the database connection "
+"parameters."
+msgstr ""
+"Les options de ligne de commande suivantes contrôlent les paramètres de "
+"connexion&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_receivewal.sgml:309
+msgid "<option>-d <replaceable class=\"parameter\">connstr</replaceable></option>"
+msgstr "<option>-d <replaceable class=\"parameter\">connstr</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_receivewal.sgml:310
+msgid ""
+"<option>--dbname=<replaceable "
+"class=\"parameter\">connstr</replaceable></option>"
+msgstr ""
+"<option>--dbname=<replaceable "
+"class=\"parameter\">connstr</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_receivewal.sgml:313
+msgid ""
+"Specifies parameters used to connect to the server, as a <link "
+"linkend=\"libpq-connstring\">connection string</link>; these will override "
+"any conflicting command line options."
+msgstr ""
+"Indique les paramètres utilisés pour se connecter au serveur sous la forme "
+"d'une <link linkend=\"libpq-connstring\">chaîne de connexion</link>&nbsp;; "
+"elles surchargeront les options en ligne de commande conflictuelles."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_receivewal.sgml:318
+msgid ""
+"This option is called <literal>--dbname</literal> for consistency with other "
+"client applications, but because <application>pg_receivewal</application> "
+"doesn't connect to any particular database in the cluster, any database name "
+"included in the connection string will be ignored by the server. However, a "
+"database name supplied that way overrides the default database name "
+"(<literal>replication</literal>) for purposes of looking up the replication "
+"connection's password in <filename>~/.pgpass</filename>. Similarly, "
+"middleware or proxies used in connecting to "
+"<productname>PostgreSQL</productname> might utilize the name for purposes "
+"such as connection routing."
+msgstr ""
+"Cette option est nommée <literal>--dbname</literal> par cohérence avec les "
+"autres applications clients mais, comme "
+"<application>pg_receivewal</application> ne se connecte à aucune base de "
+"données en particulier dans l'instance, tout nom de la base dans la chaîne de"
+" connexion sera ignoré by <productname>PostgreSQL</productname>. Néanmoins, "
+"un nom de base fourni de cette façon surcharge le nom de base par défaut "
+"(<literal>replication</literal>) pour rechercher le mot de passe de la "
+"connexion de réplication dans <filename>~/.pgpass</filename>. De façon "
+"similaire, les logiciels tiers et proxies utilisés dans la connexion à "
+"<productname>PostgreSQL</productname> pourraient utiliser le nom pour le "
+"routage de connexion."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_receivewal.sgml:333
+msgid "<option>-h <replaceable class=\"parameter\">host</replaceable></option>"
+msgstr "<option>-h <replaceable class=\"parameter\">hôte</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_receivewal.sgml:334
+msgid "<option>--host=<replaceable class=\"parameter\">host</replaceable></option>"
+msgstr ""
+"<option>--host=<replaceable class=\"parameter\">hôte</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_receivewal.sgml:337
+msgid ""
+"Specifies the host name of the machine on which the server is running. If the"
+" value begins with a slash, it is used as the directory for the Unix domain "
+"socket. The default is taken from the <envar>PGHOST</envar> environment "
+"variable, if set, else a Unix domain socket connection is attempted."
+msgstr ""
+"Indique le nom d'hôte de la machine sur laquelle le serveur de bases de "
+"données est en cours d'exécution. Si la valeur commence par une barre oblique"
+" (/), elle est interprétée comme le répertoire du socket de domaine Unix. Par"
+" défaut, la valeur est tirée de la variable d'environnement "
+"<envar>PGHOST</envar>, si elle est définie&nbsp;; sinon, une connexion via "
+"socket de domaine Unix est tentée."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_receivewal.sgml:347
+msgid "<option>-p <replaceable class=\"parameter\">port</replaceable></option>"
+msgstr "<option>-p <replaceable class=\"parameter\">port</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_receivewal.sgml:348
+msgid "<option>--port=<replaceable class=\"parameter\">port</replaceable></option>"
+msgstr ""
+"<option>--port=<replaceable class=\"parameter\">port</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_receivewal.sgml:351
+msgid ""
+"Specifies the TCP port or local Unix domain socket file extension on which "
+"the server is listening for connections. Defaults to the "
+"<envar>PGPORT</envar> environment variable, if set, or a compiled-in default."
+msgstr ""
+"Indique le port TCP ou l'extension du fichier local de socket de domaine Unix"
+" sur lequel le serveur écoute les connexions. La valeur par défaut est "
+"fournie par la variable d'environnement <envar>PGPORT</envar>, si elle est en"
+" place&nbsp;; sinon il s'agit de la valeur fournie à la compilation."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_receivewal.sgml:360
+msgid "<option>-U <replaceable>username</replaceable></option>"
+msgstr "<option>-U <replaceable>nom_utilisateur</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_receivewal.sgml:361
+msgid ""
+"<option>--username=<replaceable "
+"class=\"parameter\">username</replaceable></option>"
+msgstr ""
+"<option>--username=<replaceable "
+"class=\"parameter\">nom_utilisateur</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_receivewal.sgml:364
+msgid "User name to connect as."
+msgstr "Le nom de l'utilisateur utilisé pour la connexion."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_receivewal.sgml:370
+msgid "<option>-w</option>"
+msgstr "<option>-w</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_receivewal.sgml:371
+msgid "<option>--no-password</option>"
+msgstr "<option>--no-password</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_receivewal.sgml:374
+msgid ""
+"Never issue a password prompt. If the server requires password authentication"
+" and a password is not available by other means such as a "
+"<filename>.pgpass</filename> file, the connection attempt will fail. This "
+"option can be useful in batch jobs and scripts where no user is present to "
+"enter a password."
+msgstr ""
+"Ne demande jamais un mot de passe. Si le serveur en réclame un pour "
+"l'authentification et qu'un mot de passe n'est pas disponible d'une autre "
+"façon (par exemple avec le fichier <filename>.pgpass</filename>), la "
+"tentative de connexion échouera. Cette option peut être utile pour les "
+"scripts où aucun utilisateur n'est présent pour saisir un mot de passe."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_receivewal.sgml:385
+msgid "<option>-W</option>"
+msgstr "<option>-W</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_receivewal.sgml:386
+msgid "<option>--password</option>"
+msgstr "<option>--password</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_receivewal.sgml:389
+msgid ""
+"Force <application>pg_receivewal</application> to prompt for a password "
+"before connecting to a database."
+msgstr ""
+"Oblige <application>pg_receivewal</application> à demander un mot de passe "
+"avant de se connecter à la base."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_receivewal.sgml:394
+msgid ""
+"This option is never essential, since "
+"<application>pg_receivewal</application> will automatically prompt for a "
+"password if the server demands password authentication. However, "
+"<application>pg_receivewal</application> will waste a connection attempt "
+"finding out that the server wants a password. In some cases it is worth "
+"typing <option>-W</option> to avoid the extra connection attempt."
+msgstr ""
+"Cette option n'est pas indispensable car "
+"<application>pg_receivewal</application> demandera automatiquement un mot de "
+"passe si le serveur nécessite une authentification par mot de passe. "
+"Cependant, <application>pg_receivewal</application> perdra une tentative de "
+"connexion avant de savoir si le serveur nécessite un mot de passe. Dans "
+"certain cas, il est possible d'ajouter l'option <option>-W</option> pour "
+"éviter une tentative de connexion superflue."
+
+#. refentry/refsect1/para
+#: ref/pg_receivewal.sgml:408
+msgid ""
+"<application>pg_receivewal</application> can perform one of the two following"
+" actions in order to control physical replication slots:"
+msgstr ""
+"<application>pg_receivewal</application> peut réaliser une des deux actions "
+"suivantes pour contrôler les slots de réplication physiques&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_receivewal.sgml:413
+msgid "<option>--create-slot</option>"
+msgstr "<option>--create-slot</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_receivewal.sgml:416
+msgid ""
+"Create a new physical replication slot with the name specified in "
+"<option>--slot</option>, then exit."
+msgstr ""
+"Crée un slot de réplication physique avec le nom spécifié par l'option "
+"<option>--slot</option>, puis quitte."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_receivewal.sgml:423
+msgid "<option>--drop-slot</option>"
+msgstr "<option>--drop-slot</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_receivewal.sgml:426
+msgid ""
+"Drop the replication slot with the name specified in <option>--slot</option>,"
+" then exit."
+msgstr ""
+"Supprime le slot de réplication dont le nom est spécifié par l'option "
+"<option>--slot</option>, puis quitte."
+
+#. refentry/refsect1/para
+#: ref/pg_receivewal.sgml:435
+msgid "Other options are also available:"
+msgstr "D'autres options sont aussi disponibles&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_receivewal.sgml:439
+msgid "<option>-V</option>"
+msgstr "<option>-V</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_receivewal.sgml:440
+msgid "<option>--version</option>"
+msgstr "<option>--version</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_receivewal.sgml:443
+msgid "Print the <application>pg_receivewal</application> version and exit."
+msgstr ""
+"Affiche la version de <application>pg_receivewal</application> et quitte le "
+"programme."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_receivewal.sgml:450
+msgid "<option>--help</option>"
+msgstr "<option>--help</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_receivewal.sgml:453
+msgid ""
+"Show help about <application>pg_receivewal</application> command line "
+"arguments, and exit."
+msgstr ""
+"Affiche l'aide concernant les arguments en ligne de commande de "
+"<application>pg_receivewal</application>, et quitte le programme."
+
+#. refentry/refsect1/title
+#: ref/pg_receivewal.sgml:465
+msgid "Exit Status"
+msgstr "Code de sortie"
+
+#. refentry/refsect1/para
+#: ref/pg_receivewal.sgml:468
+msgid ""
+"<application>pg_receivewal</application> will exit with status 0 when "
+"terminated by the <systemitem>SIGINT</systemitem> or "
+"<systemitem>SIGTERM</systemitem> signal. (That is the normal way to end it. "
+"Hence it is not an error.) For fatal errors or other signals, the exit status"
+" will be nonzero."
+msgstr ""
+"<application>pg_receivewal</application> sortira avec un code 0 quand il est "
+"terminé par le signal <systemitem>SIGINT</systemitem> ou "
+"<systemitem>SIGTERM</systemitem>. (C'est la façon normale de l'arrêter, d'où "
+"le fait qu'il ne s'agit pas d'une erreur.) Pour les erreurs fatales ou pour "
+"tout autre signal, le code de sortie sera différent de zéro."
+
+#. refentry/refsect1/title
+#: ref/pg_receivewal.sgml:478
+msgid "Environment"
+msgstr "Environnement"
+
+#. refentry/refsect1/para
+#: ref/pg_receivewal.sgml:481
+msgid ""
+"This utility, like most other <productname>PostgreSQL</productname> "
+"utilities, uses the environment variables supported by "
+"<application>libpq</application> (see <xref linkend=\"libpq-envars\"/>)."
+msgstr ""
+"Cet outil, comme la plupart des outils <productname>PostgreSQL</productname>,"
+" utilise les variables d'environnement supportées par "
+"<application>libpq</application> (voir <xref linkend=\"libpq-envars\"/>)."
+
+#. refentry/refsect1/para
+#: ref/pg_receivewal.sgml:487
+msgid ""
+"The environment variable <envar>PG_COLOR</envar> specifies whether to use "
+"color in diagnostic messages. Possible values are <literal>always</literal>, "
+"<literal>auto</literal> and <literal>never</literal>."
+msgstr ""
+"La variable d'environnement <envar>PG_COLOR</envar> indique s'il faut "
+"utiliser la couleur dans les messages de diagnostic. Les valeurs possibles "
+"sont <literal>always</literal>, <literal>auto</literal> et "
+"<literal>never</literal>."
+
+#. refentry/refsect1/title
+#: ref/pg_receivewal.sgml:495
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/pg_receivewal.sgml:498
+msgid ""
+"When using <application>pg_receivewal</application> instead of <xref "
+"linkend=\"guc-archive-command\"/> or <xref linkend=\"guc-archive-library\"/> "
+"as the main WAL backup method, it is strongly recommended to use replication "
+"slots. Otherwise, the server is free to recycle or remove write-ahead log "
+"files before they are backed up, because it does not have any information, "
+"either from <xref linkend=\"guc-archive-command\"/> or <xref linkend=\"guc-"
+"archive-library\"/> or the replication slots, about how far the WAL stream "
+"has been archived. Note, however, that a replication slot will fill up the "
+"server's disk space if the receiver does not keep up with fetching the WAL "
+"data."
+msgstr ""
+"Lorsque vous utilisez <application>pg_receivewal</application> à la place de "
+"<xref linkend=\"guc-archive-command\"/> ou <xref linkend=\"guc-archive-"
+"library\"/> comme méthode principale de sauvegarde des WAL, il est fortement "
+"recommandé d'utiliser les slots de réplication. Dans le cas contraire, le "
+"serveur est libre de recycler ou supprimer les fichiers des journaux de "
+"transactions avant qu'ils ne soient sauvegardés car il n'a aucune "
+"information, provenant soit de <xref linkend=\"guc-archive-command\"/>, soit "
+"de <xref linkend=\"guc-archive-library\"/> soit des slots de réplication, sur"
+" la quantité de WAL déjà archivée. Néanmoins, notez qu'un slot de réplication"
+" remplira l'espace disque du serveur si le receveur n'arrive pas à suivre le "
+"rythme de récupération des données WAL."
+
+#. refentry/refsect1/para
+#: ref/pg_receivewal.sgml:512
+msgid ""
+"<application>pg_receivewal</application> will preserve group permissions on "
+"the received WAL files if group permissions are enabled on the source "
+"cluster."
+msgstr ""
+"<application>pg_receivewal</application> conservera les droits sur le groupe "
+"pour les fichiers WAL reçus si les droits du groupe sont activés sur "
+"l'instance source."
+
+#. refentry/refsect1/title
+#: ref/pg_receivewal.sgml:520
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/pg_receivewal.sgml:523
+msgid ""
+"To stream the write-ahead log from the server at "
+"<literal>mydbserver</literal> and store it in the local directory "
+"<filename>/usr/local/pgsql/archive</filename>:"
+msgstr ""
+"Pour suivre le flux des journaux de transactions du serveur <literal>mon-"
+"serveur-de-donnees</literal> et les stocker dans le répertoire local "
+"<filename>/usr/local/pgsql/archive</filename>&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/pg_receivewal.sgml:532
+msgid "See Also"
+msgstr "Voir aussi"

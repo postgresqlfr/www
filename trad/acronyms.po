@@ -1,0 +1,1233 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 176 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. appendix/title
+#: acronyms.sgml:4
+msgid "Acronyms"
+msgstr "Acronymes"
+
+#. appendix/para
+#: acronyms.sgml:7
+msgid ""
+"This is a list of acronyms commonly used in the "
+"<productname>PostgreSQL</productname> documentation and in discussions about "
+"<productname>PostgreSQL</productname>."
+msgstr ""
+"La suite présente la liste des acronymes habituellement utilisés dans la "
+"documentation de <productname>PostgreSQL</productname> et les discussions qui"
+" tournent autour de <productname>PostgreSQL</productname>."
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:13
+msgid "<acronym>AIO</acronym>"
+msgstr "<acronym>AIO</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:16
+msgid "<link linkend=\"glossary-aio\">Asynchronous <acronym>I/O</acronym></link>"
+msgstr ""
+"<link linkend=\"glossary-aio\">Asynchronous <acronym>I/O</acronym></link>, "
+"Entrées/Sorties asynchrones"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:22
+msgid "<acronym>ACL</acronym>"
+msgstr "<acronym>ACL</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:25
+msgid ""
+"<ulink url=\"https://en.wikipedia.org/wiki/Access-control_list\">Access "
+"Control List</ulink>"
+msgstr ""
+"<ulink url=\"https://fr.wikipedia.org/wiki/Access_Control_List\">Access "
+"Control List</ulink>, liste de contrôle d'accès"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:31
+msgid "<acronym>AM</acronym>"
+msgstr "<acronym>AM</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:34
+msgid "<link linkend=\"glossary-am\">Access Method</link>"
+msgstr ""
+"<link linkend=\"glossary-am\">Méthode d'accès (<foreignphrase>Access "
+"Method</foreignphrase>)</link>"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:40
+msgid "<acronym>ANSI</acronym>"
+msgstr "<acronym>ANSI</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:43
+msgid ""
+"<ulink "
+"url=\"https://en.wikipedia.org/wiki/American_National_Standards_Institute\"> "
+"American National Standards Institute</ulink>"
+msgstr ""
+"<ulink "
+"url=\"https://fr.wikipedia.org/wiki/American_National_Standards_Institute\"> "
+"American National Standards Institute</ulink>, l'Institut National Américain "
+"des Standards"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:50
+msgid "<acronym>API</acronym>"
+msgstr "<acronym>API</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:53
+msgid ""
+"<ulink url=\"https://en.wikipedia.org/wiki/API\">Application Programming "
+"Interface</ulink>"
+msgstr ""
+"<ulink url=\"https://fr.wikipedia.org/wiki/API\">Application Programming "
+"Interface</ulink>, interface de programmation applicative"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:59
+msgid "<acronym>ASCII</acronym>"
+msgstr "<acronym>ASCII</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:62
+msgid ""
+"<ulink url=\"https://en.wikipedia.org/wiki/ASCII\">American Standard Code for"
+" Information Interchange</ulink>"
+msgstr ""
+"<ulink url=\"https://fr.wikipedia.org/wiki/ASCII\">American Standard Code for"
+" Information Interchange</ulink>, Code Standard Américain pour l'échange "
+"d'informations"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:69
+msgid "<acronym>BKI</acronym>"
+msgstr "<acronym>BKI</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:72
+msgid "<link linkend=\"bki\">Backend Interface</link>"
+msgstr "<link linkend=\"bki\">Backend Interface</link>, interface serveur"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:78
+msgid "<acronym>CA</acronym>"
+msgstr "<acronym>CA</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:81
+msgid ""
+"<ulink "
+"url=\"https://en.wikipedia.org/wiki/Certificate_authority\">Certificate "
+"Authority</ulink>"
+msgstr ""
+"<ulink "
+"url=\"https://fr.wikipedia.org/wiki/Certificate_authority\">Certificate "
+"Authority</ulink>, autorité de certification"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:87
+msgid "<acronym>CIDR</acronym>"
+msgstr "<acronym>CIDR</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:90
+msgid ""
+"<ulink url=\"https://en.wikipedia.org/wiki/Classless_Inter-"
+"Domain_Routing\">Classless Inter-Domain Routing</ulink>"
+msgstr ""
+"<ulink url=\"https://fr.wikipedia.org/wiki/Classless_Inter-"
+"Domain_Routing\">Classless Inter-Domain Routing</ulink>, routage inter-"
+"domaine dépourvu de classe"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:98
+msgid "<acronym>CPAN</acronym>"
+msgstr "<acronym>CPAN</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:101
+msgid ""
+"<ulink url=\"https://www.cpan.org/\">Comprehensive Perl Archive "
+"Network</ulink>"
+msgstr ""
+"<ulink url=\"https://www.cpan.org/\">Comprehensive Perl Archive "
+"Network</ulink>, réseau d'archives Perl"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:107
+msgid "<acronym>CRL</acronym>"
+msgstr "<acronym>CRL</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:110
+msgid ""
+"<ulink "
+"url=\"https://en.wikipedia.org/wiki/Certificate_revocation_list\">Certificate"
+" Revocation List</ulink>"
+msgstr ""
+"<ulink "
+"url=\"https://fr.wikipedia.org/wiki/Certificate_revocation_list\">Certificate"
+" Revocation List</ulink>, liste de révocation de certificats"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:118
+msgid "<acronym>CSV</acronym>"
+msgstr "<acronym>CSV</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:121
+msgid ""
+"<ulink url=\"https://en.wikipedia.org/wiki/Comma-separated_values\">Comma "
+"Separated Values</ulink>"
+msgstr ""
+"<ulink url=\"https://fr.wikipedia.org/wiki/Comma-separated_values\"> Comma-"
+"Separated Values</ulink>, valeurs séparées par des virgules (format de "
+"fichier présentant les données en ligne en séparant les colonnes par des "
+"virgules ou points-virgules)"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:129
+msgid "<acronym>CTE</acronym>"
+msgstr "<acronym>CTE</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:132
+msgid "<link linkend=\"queries-with\">Common Table Expression</link>"
+msgstr "<link linkend=\"queries-with\">Common Table Expression</link>"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:138
+msgid "<acronym>CVE</acronym>"
+msgstr "<acronym>CVE</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:141
+msgid ""
+"<ulink url=\"https://cve.mitre.org/\">Common Vulnerabilities and "
+"Exposures</ulink>"
+msgstr ""
+"<ulink url=\"https://cve.mitre.org/\">Common Vulnerabilities and "
+"Exposures</ulink>, vulnérabilités et expositions courantes"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:147
+msgid "<acronym>DBA</acronym>"
+msgstr "<acronym>DBA</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:150
+msgid ""
+"<ulink url=\"https://en.wikipedia.org/wiki/Database_administrator\">Database "
+"Administrator</ulink>"
+msgstr ""
+"<ulink url=\"https://fr.wikipedia.org/wiki/Database_administrator\">Database "
+"Administrator</ulink>, administrateur de bases de données"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:158
+msgid "<acronym>DBI</acronym>"
+msgstr "<acronym>DBI</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:161
+msgid "<ulink url=\"https://dbi.perl.org/\">Database Interface (Perl)</ulink>"
+msgstr ""
+"<ulink url=\"https://dbi.perl.org/\">Database Interface (Perl)</ulink>, "
+"interface avec la base de données"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:167
+msgid "<acronym>DBMS</acronym>"
+msgstr "<acronym>DBMS</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:170
+msgid ""
+"<ulink "
+"url=\"https://en.wikipedia.org/wiki/Database#Database_management_system\">Database"
+" Management System</ulink>"
+msgstr ""
+"<ulink "
+"url=\"https://fr.wikipedia.org/wiki/Syst%C3%A8me_de_gestion_de_base_de_donn%C3%A9es\">Database"
+" Management System</ulink>, système de gestion de bases de données (SGBD)"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:177
+msgid "<acronym>DDL</acronym>"
+msgstr "<acronym>DDL</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:180
+msgid ""
+"<ulink url=\"https://en.wikipedia.org/wiki/Data_definition_language\">Data "
+"Definition Language</ulink>, SQL commands such as <command>CREATE "
+"TABLE</command>, <command>ALTER USER</command>"
+msgstr ""
+"<ulink url=\"https://fr.wikipedia.org/wiki/Data_definition_language\">Data "
+"Definition Language</ulink>, langage de définition des données, qui regroupe "
+"les commandes SQL telles que <command>CREATE TABLE</command>, <command>ALTER "
+"USER</command>"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:189
+msgid "<acronym>DML</acronym>"
+msgstr "<acronym>DML</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:192
+msgid ""
+"<ulink url=\"https://en.wikipedia.org/wiki/Data_manipulation_language\">Data "
+"Manipulation Language</ulink>, SQL commands such as "
+"<command>INSERT</command>, <command>UPDATE</command>, "
+"<command>DELETE</command>"
+msgstr ""
+"<ulink url=\"https://fr.wikipedia.org/wiki/Data_manipulation_language\">Data "
+"Manipulation Language</ulink>, langage de manipulation des données, qui "
+"regroupe les commandes SQL telles que <command>INSERT</command>, "
+"<command>UPDATE</command>, <command>DELETE</command>"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:201
+msgid "<acronym>DST</acronym>"
+msgstr "<acronym>DST</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:204
+msgid ""
+"<ulink url=\"https://en.wikipedia.org/wiki/Daylight_saving_time\">Daylight "
+"Saving Time</ulink>"
+msgstr ""
+"<ulink url=\"https://fr.wikipedia.org/wiki/Daylight_saving_time\">Daylight "
+"Saving Time</ulink>, gestion des changements d'heure instaurés pour des "
+"raisons d'économie d'énergie"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:212
+msgid "<acronym>ECPG</acronym>"
+msgstr "<acronym>ECPG</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:215
+msgid "<link linkend=\"ecpg\">Embedded C for PostgreSQL</link>"
+msgstr ""
+"<link linkend=\"ecpg\">Embedded C for PostgreSQL</link>, C embarqué pour "
+"PostgreSQL"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:221
+msgid "<acronym>ESQL</acronym>"
+msgstr "<acronym>ESQL</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:224
+msgid ""
+"<ulink url=\"https://en.wikipedia.org/wiki/Embedded_SQL\">Embedded "
+"SQL</ulink>"
+msgstr ""
+"<ulink url=\"https://fr.wikipedia.org/wiki/Embedded_SQL\">Embedded "
+"SQL</ulink>, SQL embarqué"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:231
+msgid "<acronym>FAQ</acronym>"
+msgstr "<acronym>FAQ</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:234
+msgid ""
+"<ulink url=\"https://en.wikipedia.org/wiki/FAQ\">Frequently Asked "
+"Questions</ulink>"
+msgstr ""
+"<ulink url=\"https://fr.wikipedia.org/wiki/FAQ\">Frequently Asked "
+"Questions</ulink>, Foire aux Questions"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:241
+msgid "<acronym>FSM</acronym>"
+msgstr "<acronym>FSM</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:244
+msgid "<link linkend=\"storage-fsm\">Free Space Map</link>"
+msgstr ""
+"<link linkend=\"storage-fsm\">Free Space Map</link>, cartographie de l'espace"
+" libre"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:250
+msgid "<acronym>GEQO</acronym>"
+msgstr "<acronym>GEQO</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:253
+msgid "<link linkend=\"geqo\">Genetic Query Optimizer</link>"
+msgstr ""
+"<link linkend=\"geqo\">Genetic Query Optimizer</link>, optimiseur de requête "
+"génétique"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:259
+msgid "<acronym>GIN</acronym>"
+msgstr "<acronym>GIN</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:262
+msgid "<link linkend=\"gin\">Generalized Inverted Index</link>"
+msgstr ""
+"<link linkend=\"gin\">Generalized Inverted Index</link>, index inversé "
+"généralisé"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:268
+msgid "<acronym>GiST</acronym>"
+msgstr "<acronym>GiST</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:271
+msgid "<link linkend=\"gist\">Generalized Search Tree</link>"
+msgstr ""
+"<link linkend=\"gist\">Generalized Search Tree</link>, arbre de recherche "
+"généralisé"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:277
+msgid "<acronym>Git</acronym>"
+msgstr "<acronym>Git</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:280
+msgid "<ulink url=\"https://en.wikipedia.org/wiki/Git\">Git</ulink>"
+msgstr "<ulink url=\"https://fr.wikipedia.org/wiki/Git\">Git</ulink>"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:287
+msgid "<acronym>GMT</acronym>"
+msgstr "<acronym>GMT</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:290
+msgid ""
+"<ulink url=\"https://en.wikipedia.org/wiki/Greenwich_Mean_Time\">Greenwich "
+"Mean Time</ulink>"
+msgstr ""
+"<ulink "
+"url=\"https://fr.wikipedia.org/wiki/Temps_moyen_de_Greenwich\">Greenwich Mean"
+" Time</ulink>, heure au méridien de Greenwich"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:296
+msgid "<acronym>GSSAPI</acronym>"
+msgstr "<acronym>GSSAPI</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:299
+msgid ""
+"<ulink "
+"url=\"https://en.wikipedia.org/wiki/Generic_Security_Services_Application_Program_Interface\">Generic"
+" Security Services Application Programming Interface</ulink>"
+msgstr ""
+"<ulink "
+"url=\"https://fr.wikipedia.org/wiki/Generic_Security_Services_Application_Program_Interface\">Generic"
+" Security Services Application Programming Interface</ulink>, Interface de "
+"programmation applicative pour les services de sécurité génériques"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:307
+msgid "<acronym>GUC</acronym>"
+msgstr "<acronym>GUC</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:310
+msgid ""
+"<link linkend=\"config-setting\">Grand Unified Configuration</link>, the "
+"<productname>PostgreSQL</productname> subsystem that handles server "
+"configuration"
+msgstr ""
+"<link linkend=\"config-setting\">Grand Unified Configuration</link>, "
+"Configuration générale unifiée, le sous-système "
+"<productname>PostgreSQL</productname> qui gère la configuration du serveur"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:317
+msgid "<acronym>HBA</acronym>"
+msgstr "<acronym>HBA</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:320
+msgid "<link linkend=\"auth-pg-hba-conf\">Host-Based Authentication</link>"
+msgstr ""
+"<link linkend=\"auth-pg-hba-conf\">Host-Based Authentication</link>, "
+"authentification fondée sur l'hôte"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:326
+msgid "<acronym>HOT</acronym>"
+msgstr "<acronym>HOT</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:329
+msgid "<link linkend=\"storage-hot\">Heap-Only Tuples</link>"
+msgstr "<link linkend=\"storage-hot\">Heap-Only Tuples</link>"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:335
+msgid "<acronym>IEC</acronym>"
+msgstr "<acronym>IEC</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:338
+msgid ""
+"<ulink "
+"url=\"https://en.wikipedia.org/wiki/International_Electrotechnical_Commission\">International"
+" Electrotechnical Commission</ulink>"
+msgstr ""
+"<ulink "
+"url=\"https://fr.wikipedia.org/wiki/International_Electrotechnical_Commission\">International"
+" Electrotechnical Commission</ulink>, Commission internationale "
+"d'électrotechnique"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:346
+msgid "<acronym>IEEE</acronym>"
+msgstr "<acronym>IEEE</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:349
+msgid ""
+"<ulink url=\"https://standards.ieee.org/\">Institute of Electrical and "
+"Electronics Engineers</ulink>"
+msgstr ""
+"<ulink url=\"https://standards.ieee.org/\">Institute of Electrical and "
+"Electronics Engineers</ulink>, institut des ingénieurs en électrique et "
+"électronique"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:356
+msgid "<acronym>IPC</acronym>"
+msgstr "<acronym>IPC</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:359
+msgid ""
+"<ulink url=\"https://en.wikipedia.org/wiki/Inter-"
+"process_communication\">Inter-Process Communication</ulink>"
+msgstr ""
+"<ulink url=\"https://fr.wikipedia.org/wiki/Inter-"
+"process_communication\">Inter-Process Communication</ulink>, communication "
+"inter-processus"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:367
+msgid "<acronym>I/O</acronym>"
+msgstr "<acronym>I/O</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:370
+msgid "<link linkend=\"glossary-io\">Input/Output</link>"
+msgstr "<link linkend=\"glossary-io\">Input/Output</link>, Entrée/Sortie"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:376
+msgid "<acronym>ISO</acronym>"
+msgstr "<acronym>ISO</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:379
+msgid ""
+"<ulink url=\"https://www.iso.org/home.html\">International Organization for "
+"Standardization</ulink>"
+msgstr ""
+"<ulink url=\"https://www.iso.org/iso/home.htm\">International Organization "
+"for Standardization</ulink>, Organisation de standardisation internationale"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:386
+msgid "<acronym>ISSN</acronym>"
+msgstr "<acronym>ISSN</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:389
+msgid ""
+"<ulink url=\"https://en.wikipedia.org/wiki/ISSN\">International Standard "
+"Serial Number</ulink>"
+msgstr ""
+"<ulink url=\"https://fr.wikipedia.org/wiki/ISSN\">International Standard "
+"Serial Number</ulink>, numéro de série international standardisé"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:396
+msgid "<acronym>JDBC</acronym>"
+msgstr "<acronym>JDBC</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:399
+msgid ""
+"<ulink url=\"https://en.wikipedia.org/wiki/Java_Database_Connectivity\">Java "
+"Database Connectivity</ulink>"
+msgstr ""
+"<ulink url=\"https://fr.wikipedia.org/wiki/Java_Database_Connectivity\">Java "
+"Database Connectivity</ulink>, connecteur de bases de données en Java"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:407
+msgid "<acronym>JIT</acronym>"
+msgstr "<acronym>JIT</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:410
+msgid ""
+"<ulink url=\"https://en.wikipedia.org/wiki/Just-in-time_compilation\">Just-"
+"in-Time compilation</ulink>"
+msgstr ""
+"<ulink "
+"url=\"https://fr.wikipedia.org/wiki/Compilation_%C3%A0_la_vol%C3%A9e\">Just-"
+"in-Time compilation</ulink>, Compilation à la volée"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:417
+msgid "<acronym>JSON</acronym>"
+msgstr "<acronym>JSON</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:420
+msgid "<ulink url=\"https://www.json.org\">JavaScript Object Notation</ulink>"
+msgstr "<ulink url=\"http://json.org\">JavaScript Object Notation</ulink>"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:427
+msgid "<acronym>LDAP</acronym>"
+msgstr "<acronym>LDAP</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:430
+msgid ""
+"<ulink "
+"url=\"https://en.wikipedia.org/wiki/Lightweight_Directory_Access_Protocol\">Lightweight"
+" Directory Access Protocol</ulink>"
+msgstr ""
+"<ulink "
+"url=\"https://fr.wikipedia.org/wiki/Lightweight_Directory_Access_Protocol\">Lightweight"
+" Directory Access Protocol</ulink>, protocole léger d'accès aux annuaires"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:438
+msgid "<acronym>LSN</acronym>"
+msgstr "<acronym>LSN</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para/glossterm
+#: acronyms.sgml:441
+msgid "Log Sequence Number"
+msgstr "Log Sequence Number"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:447
+msgid "<acronym>MCF</acronym>"
+msgstr "<acronym>MCF</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:450
+msgid ""
+"Most Common Frequency, that is the frequency associated with some Most Common"
+" Value"
+msgstr ""
+"Most Common Frequency, fréquence associée à une des valeurs les plus "
+"fréquentes (MCV)"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:457
+msgid "<acronym>MCV</acronym>"
+msgstr "<acronym>MCV</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:460
+msgid ""
+"Most Common Value, one of the values appearing most often within a particular"
+" table column"
+msgstr ""
+"Most Common Value, valeur la plus commune, une des valeurs qui apparaît le "
+"plus souvent dans une colonne spécifique d'une table."
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:467
+msgid "<acronym>MITM</acronym>"
+msgstr "<acronym>MITM</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:470
+msgid ""
+"<ulink url=\"https://en.wikipedia.org/wiki/Man-in-the-middle_attack\"> Man-"
+"in-the-middle attack</ulink>"
+msgstr ""
+"<ulink url=\"https://fr.wikipedia.org/wiki/Attaque_de_l%27homme_du_milieu\"> "
+"Attaque Man-in-the-middle</ulink>, attaque de l'homme du milieu"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:478
+msgid "<acronym>MSVC</acronym>"
+msgstr "<acronym>MSVC</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:481
+msgid ""
+"<ulink "
+"url=\"https://en.wikipedia.org/wiki/Microsoft_Visual_C%2B%2B\"><productname>Microsoft"
+" Visual C</productname></ulink>"
+msgstr ""
+"<ulink "
+"url=\"https://fr.wikipedia.org/wiki/Visual_C++\"><productname>Microsoft "
+"Visual C++</productname></ulink>"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:489
+msgid "<acronym>MVCC</acronym>"
+msgstr "<acronym>MVCC</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:492
+msgid "<link linkend=\"mvcc\">Multi-Version Concurrency Control</link>"
+msgstr ""
+"<link linkend=\"mvcc\">Multi-Version Concurrency Control</link>, Contrôle de "
+"concurrence par multi-versionnage"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:498
+msgid "<acronym>NLS</acronym>"
+msgstr "<acronym>NLS</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:501
+msgid ""
+"<ulink "
+"url=\"https://en.wikipedia.org/wiki/Internationalization_and_localization\">National"
+" Language Support</ulink>"
+msgstr ""
+"<ulink "
+"url=\"https://fr.wikipedia.org/wiki/Internationalization_and_localization\">National"
+" Language Support</ulink>, support des langages nationaux"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:509
+msgid "<acronym>ODBC</acronym>"
+msgstr "<acronym>ODBC</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:512
+msgid ""
+"<ulink url=\"https://en.wikipedia.org/wiki/Open_Database_Connectivity\">Open "
+"Database Connectivity</ulink>"
+msgstr ""
+"<ulink url=\"https://fr.wikipedia.org/wiki/Open_Database_Connectivity\">Open "
+"Database Connectivity</ulink>, connecteur ouvert de bases de données"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:520
+msgid "<acronym>OID</acronym>"
+msgstr "<acronym>OID</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:523
+msgid "<link linkend=\"datatype-oid\">Object Identifier</link>"
+msgstr "<link linkend=\"datatype-oid\">Object Identifier</link>, identifiant objet"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:529
+msgid "<acronym>OLAP</acronym>"
+msgstr "<acronym>OLAP</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:532
+msgid ""
+"<ulink "
+"url=\"https://en.wikipedia.org/wiki/Online_analytical_processing\">Online "
+"Analytical Processing</ulink>"
+msgstr ""
+"<ulink "
+"url=\"https://fr.wikipedia.org/wiki/Traitement_analytique_en_ligne\">Online "
+"Analytical Processing</ulink>, traitement analytique en ligne"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:539
+msgid "<acronym>OLTP</acronym>"
+msgstr "<acronym>OLTP</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:542
+msgid ""
+"<ulink "
+"url=\"https://en.wikipedia.org/wiki/Online_transaction_processing\">Online "
+"Transaction Processing</ulink>"
+msgstr ""
+"<ulink "
+"url=\"https://fr.wikipedia.org/wiki/Traitement_transactionnel_en_ligne\">Online"
+" Transaction Processing</ulink>, traitement transactionnel en ligne"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:549
+msgid "<acronym>ORDBMS</acronym>"
+msgstr "<acronym>ORDBMS</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:552
+msgid ""
+"<ulink "
+"url=\"https://en.wikipedia.org/wiki/Object%E2%80%93relational_database\">Object-"
+"Relational Database Management System</ulink>"
+msgstr ""
+"<ulink "
+"url=\"https://fr.wikipedia.org/wiki/Syst%C3%A8me_de_gestion_de_base_de_donn%C3%A9es_relationnel-"
+"objet\">Object-Relational Database Management System</ulink>, système de "
+"gestion de bases de données relationnelles objet (SGBR/O)"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:559
+msgid "<acronym>PAM</acronym>"
+msgstr "<acronym>PAM</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:562
+msgid ""
+"<ulink "
+"url=\"https://en.wikipedia.org/wiki/Pluggable_authentication_module\">Pluggable"
+" Authentication Modules</ulink>"
+msgstr ""
+"<ulink "
+"url=\"https://fr.wikipedia.org/wiki/Pluggable_Authentication_Modules\">Pluggable"
+" Authentication Modules</ulink>, modules d'authentification connectables"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:570
+msgid "<acronym>PGSQL</acronym>"
+msgstr "<acronym>PGSQL</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:573
+msgid "<link linkend=\"postgres\"><productname>PostgreSQL</productname></link>"
+msgstr "<link linkend=\"postgres\"><productname>PostgreSQL</productname></link>"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:579
+msgid "<acronym>PGXS</acronym>"
+msgstr "<acronym>PGXS</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:582
+msgid ""
+"<link linkend=\"extend-pgxs\"><productname>PostgreSQL</productname> Extension"
+" System</link>"
+msgstr ""
+"<link linkend=\"extend-pgxs\"><productname>PostgreSQL</productname> Extension"
+" System</link>, système d'extension de PostgreSQL"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:588
+msgid "<acronym>PID</acronym>"
+msgstr "<acronym>PID</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:591
+msgid ""
+"<ulink url=\"https://en.wikipedia.org/wiki/Process_identifier\">Process "
+"Identifier</ulink>"
+msgstr ""
+"<ulink url=\"https://fr.wikipedia.org/wiki/Process_identifier\">Process "
+"Identifier</ulink>, identifiant processus"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:597
+msgid "<acronym>PITR</acronym>"
+msgstr "<acronym>PITR</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:600
+msgid ""
+"<link linkend=\"continuous-archiving\">Point-In-Time Recovery</link> "
+"(Continuous Archiving)"
+msgstr ""
+"<link linkend=\"continuous-archiving\">Point-In-Time Recovery</link>, "
+"Restauration d'un instantané"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:607
+msgid "<acronym>PL</acronym>"
+msgstr "<acronym>PL</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:610
+msgid ""
+"<link linkend=\"server-programming\">Procedural Languages (server-"
+"side)</link>"
+msgstr ""
+"<link linkend=\"server-programming\">Procedural Languages</link>, langages "
+"procéduraux côté serveur"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:616
+msgid "<acronym>POSIX</acronym>"
+msgstr "<acronym>POSIX</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:619
+msgid ""
+"<ulink url=\"https://en.wikipedia.org/wiki/POSIX\">Portable Operating System "
+"Interface</ulink>"
+msgstr ""
+"<ulink url=\"https://fr.wikipedia.org/wiki/POSIX\">Portable Operating System "
+"Interface</ulink>, interface portable au système d'exploitation"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:626
+msgid "<acronym>RDBMS</acronym>"
+msgstr "<acronym>RDBMS</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:629
+msgid ""
+"<ulink "
+"url=\"https://en.wikipedia.org/wiki/Relational_database#RDBMS\">Relational "
+"Database Management System</ulink>"
+msgstr ""
+"<ulink "
+"url=\"https://fr.wikipedia.org/wiki/Base_de_donn%C3%A9es_relationnelle\">Relational"
+" Database Management System</ulink>, système de gestion de bases de données "
+"relationnelles (SGBDR)"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:637
+msgid "<acronym>RFC</acronym>"
+msgstr "<acronym>RFC</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:640
+msgid ""
+"<ulink url=\"https://en.wikipedia.org/wiki/Request_for_Comments\">Request For"
+" Comments</ulink>"
+msgstr ""
+"<ulink url=\"https://fr.wikipedia.org/wiki/Request_for_Comments\">Request For"
+" Comments</ulink>, demande de commentaires"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:648
+msgid "<acronym>SGML</acronym>"
+msgstr "<acronym>SGML</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:651
+msgid ""
+"<ulink "
+"url=\"https://en.wikipedia.org/wiki/Standard_Generalized_Markup_Language\">Standard"
+" Generalized Markup Language</ulink>"
+msgstr ""
+"<ulink url=\"https://fr.wikipedia.org/wiki/SGML\">Standard Generalized Markup"
+" Language</ulink>, langage de balisage généralisé normalisé"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:658
+msgid "<acronym>SNI</acronym>"
+msgstr "<acronym>SNI</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:661
+msgid ""
+"<ulink url=\"https://en.wikipedia.org/wiki/Server_Name_Indication\"> Server "
+"Name Indication</ulink>, <ulink "
+"url=\"https://datatracker.ietf.org/doc/html/rfc6066#section-3\">RFC "
+"6066</ulink>"
+msgstr ""
+"<ulink url=\"https://fr.wikipedia.org/wiki/Server_Name_Indication\"> Server "
+"Name Indication</ulink>, indication du nom de serveur <ulink "
+"url=\"https://datatracker.ietf.org/doc/html/rfc6066#section-3\">RFC "
+"6066</ulink>"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:670
+msgid "<acronym>SPI</acronym>"
+msgstr "<acronym>SPI</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:673
+msgid "<link linkend=\"spi\">Server Programming Interface</link>"
+msgstr ""
+"<link linkend=\"spi\">Server Programming Interface</link>, interface de "
+"programmation serveur"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:679
+msgid "<acronym>SP-GiST</acronym>"
+msgstr "<acronym>SP-GiST</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:682
+msgid "<link linkend=\"spgist\">Space-Partitioned Generalized Search Tree</link>"
+msgstr ""
+"<link linkend=\"spgist\">Space-Partitioned Generalized Search Tree</link>, "
+"arbre de recherche généralisé partitionné spatialement"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:688
+msgid "<acronym>SQL</acronym>"
+msgstr "<acronym>SQL</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:691
+msgid ""
+"<ulink url=\"https://en.wikipedia.org/wiki/SQL\">Structured Query "
+"Language</ulink>"
+msgstr ""
+"<ulink url=\"https://fr.wikipedia.org/wiki/SQL\">Structured Query "
+"Language</ulink>, langage de requête structuré"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:697
+msgid "<acronym>SRF</acronym>"
+msgstr "<acronym>SRF</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:700
+msgid "<link linkend=\"xfunc-c-return-set\">Set-Returning Function</link>"
+msgstr ""
+"<link linkend=\"xfunc-c-return-set\">Set-Returning Function</link>, fonction "
+"retournant un ensemble"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:706
+msgid "<acronym>SSH</acronym>"
+msgstr "<acronym>SSH</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:709
+msgid ""
+"<ulink url=\"https://en.wikipedia.org/wiki/Secure_Shell\">Secure "
+"Shell</ulink>"
+msgstr ""
+"<ulink url=\"https://fr.wikipedia.org/wiki/Secure_Shell\">Secure "
+"Shell</ulink>"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:716
+msgid "<acronym>SSL</acronym>"
+msgstr "<acronym>SSL</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:719
+msgid ""
+"<ulink "
+"url=\"https://en.wikipedia.org/wiki/Transport_Layer_Security#SSL_1.0,_2.0,_and_3.0\">Secure"
+" Sockets Layer</ulink>"
+msgstr ""
+"<ulink url=\"https://fr.wikipedia.org/wiki/Secure_Sockets_Layer\">Secure "
+"Sockets Layer</ulink>"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:725
+msgid "<acronym>SSPI</acronym>"
+msgstr "<acronym>SSPI</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:728
+msgid ""
+"<ulink url=\"https://msdn.microsoft.com/en-"
+"us/library/aa380493%28VS.85%29.aspx\">Security Support Provider "
+"Interface</ulink>"
+msgstr ""
+"<ulink url=\"https://msdn.microsoft.com/en-"
+"us/library/aa380493%28VS.85%29.aspx\"> Security Support Provider "
+"Interface</ulink>"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:735
+msgid "<acronym>SYSV</acronym>"
+msgstr "<acronym>SYSV</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:738
+msgid ""
+"<ulink url=\"https://en.wikipedia.org/wiki/UNIX_System_V\">Unix System "
+"V</ulink>"
+msgstr ""
+"<ulink url=\"https://fr.wikipedia.org/wiki/System_V\">Unix System V</ulink>"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:744
+msgid "<acronym>TCP/IP</acronym>"
+msgstr "<acronym>TCP/IP</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:747
+msgid ""
+"<ulink "
+"url=\"https://en.wikipedia.org/wiki/Transmission_Control_Protocol\">Transmission"
+" Control Protocol (TCP) / Internet Protocol (IP)</ulink>"
+msgstr ""
+"<ulink "
+"url=\"https://fr.wikipedia.org/wiki/Transmission_Control_Protocol\">Transmission"
+" Control Protocol (TCP) / Internet Protocol (IP)</ulink>"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:755
+msgid "<acronym>TID</acronym>"
+msgstr "<acronym>TID</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:758
+msgid "<link linkend=\"datatype-oid\">Tuple Identifier</link>"
+msgstr ""
+"<link linkend=\"datatype-oid\">Tuple Identifier</link>, identifiant de tuple"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:764
+msgid "<acronym>TLS</acronym>"
+msgstr "<acronym>TLS</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:767
+msgid ""
+"<ulink url=\"https://en.wikipedia.org/wiki/Transport_Layer_Security\"> "
+"Transport Layer Security</ulink>"
+msgstr ""
+"<ulink url=\"https://fr.wikipedia.org/wiki/Transport_Layer_Security\"> "
+"Transport Layer Security</ulink>"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:774
+msgid "<acronym>TOAST</acronym>"
+msgstr "<acronym>TOAST</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:777
+msgid ""
+"<link linkend=\"storage-toast\">The Oversized-Attribute Storage "
+"Technique</link>"
+msgstr ""
+"<link linkend=\"storage-toast\">The Oversized-Attribute Storage "
+"Technique</link>, technique de stockage des données surdimensionnées"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:783
+msgid "<acronym>TPC</acronym>"
+msgstr "<acronym>TPC</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:786
+msgid ""
+"<ulink url=\"http://www.tpc.org/\">Transaction Processing Performance "
+"Council</ulink>"
+msgstr ""
+"<ulink url=\"http://www.tpc.org/\">Transaction Processing Performance "
+"Council</ulink>"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:793
+msgid "<acronym>URL</acronym>"
+msgstr "<acronym>URL</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:796
+msgid ""
+"<ulink url=\"https://en.wikipedia.org/wiki/URL\">Uniform Resource "
+"Locator</ulink>"
+msgstr ""
+"<ulink url=\"https://fr.wikipedia.org/wiki/URL\">Uniform Resource "
+"Locator</ulink>"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:803
+msgid "<acronym>UTC</acronym>"
+msgstr "<acronym>UTC</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:806
+msgid ""
+"<ulink "
+"url=\"https://en.wikipedia.org/wiki/Coordinated_Universal_Time\">Coordinated "
+"Universal Time</ulink>"
+msgstr ""
+"<ulink "
+"url=\"https://fr.wikipedia.org/wiki/Coordinated_Universal_Time\">Coordinated "
+"Universal Time</ulink>"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:814
+msgid "<acronym>UTF</acronym>"
+msgstr "<acronym>UTF</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:817
+msgid ""
+"<ulink url=\"https://www.unicode.org/\">Unicode Transformation Format</ulink>"
+msgstr ""
+"<ulink url=\"https://www.unicode.org/\">Unicode Transformation Format</ulink>"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:824
+msgid "<acronym>UTF8</acronym>"
+msgstr "<acronym>UTF8</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:827
+msgid ""
+"<ulink url=\"https://en.wikipedia.org/wiki/UTF-8\">Eight-Bit Unicode "
+"Transformation Format</ulink>"
+msgstr ""
+"<ulink url=\"https://fr.wikipedia.org/wiki/Utf8\">Eight-Bit Unicode "
+"Transformation Format</ulink>"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:834
+msgid "<acronym>UUID</acronym>"
+msgstr "<acronym>UUID</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:837
+msgid "<link linkend=\"datatype-uuid\">Universally Unique Identifier</link>"
+msgstr ""
+"<link linkend=\"datatype-uuid\">Universally Unique Identifier</link>, "
+"identifiant universel unique"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:843
+msgid "<acronym>WAL</acronym>"
+msgstr "<acronym>WAL</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:846
+msgid "<link linkend=\"wal\">Write-Ahead Log</link>"
+msgstr "<link linkend=\"wal\">Write-Ahead Log</link>"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:852
+msgid "<acronym>XID</acronym>"
+msgstr "<acronym>XID</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:855
+msgid "<link linkend=\"datatype-oid\">Transaction Identifier</link>"
+msgstr ""
+"<link linkend=\"datatype-oid\">Transaction Identifier</link>, identifiant de "
+"transaction"
+
+#. appendix/para/variablelist/varlistentry/term
+#: acronyms.sgml:861
+msgid "<acronym>XML</acronym>"
+msgstr "<acronym>XML</acronym>"
+
+#. appendix/para/variablelist/varlistentry/listitem/para
+#: acronyms.sgml:864
+msgid ""
+"<ulink url=\"https://en.wikipedia.org/wiki/XML\">Extensible Markup "
+"Language</ulink>"
+msgstr ""
+"<ulink url=\"https://fr.wikipedia.org/wiki/XML\">Extensible Markup "
+"Language</ulink>"

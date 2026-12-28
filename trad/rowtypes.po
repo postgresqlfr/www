@@ -1,0 +1,816 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 71 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: rowtypes.sgml:4
+msgid "Composite Types"
+msgstr "Types Composite"
+
+#. sect1/indexterm/primary
+#: rowtypes.sgml:7 rowtypes.sgml:98
+msgid "composite type"
+msgstr "type composé"
+
+#. sect1/indexterm/primary
+#: rowtypes.sgml:11
+msgid "row type"
+msgstr "type de ligne"
+
+#. sect1/para
+#: rowtypes.sgml:15
+msgid ""
+"A <firstterm>composite type</firstterm> represents the structure of a row or "
+"record; it is essentially just a list of field names and their data types. "
+"<productname>PostgreSQL</productname> allows composite types to be used in "
+"many of the same ways that simple types can be used. For example, a column of"
+" a table can be declared to be of a composite type."
+msgstr ""
+"Un <firstterm>type composite</firstterm> représente la structure d'une ligne "
+"ou d'un enregistrement&nbsp;; il est en essence une simple liste de noms de "
+"champs et de leurs types de données. <productname>PostgreSQL</productname> "
+"autorise l'utilisation de types composites identiques de plusieurs façons à "
+"l'utilisation des types simples. Par exemple, une colonne d'une table peut "
+"être déclarée comme étant de type composite."
+
+#. sect1/sect2/title
+#: rowtypes.sgml:23
+msgid "Declaration of Composite Types"
+msgstr "Déclaration de types composites"
+
+#. sect1/sect2/para
+#: rowtypes.sgml:26
+msgid "Here are two simple examples of defining composite types:"
+msgstr "Voici deux exemples simples de définition de types composites&nbsp;:"
+
+#. sect1/sect2/para
+#: rowtypes.sgml:39
+msgid ""
+"The syntax is comparable to <command>CREATE TABLE</command>, except that only"
+" field names and types can be specified; no constraints (such as <literal>NOT"
+" NULL</literal>) can presently be included. Note that the "
+"<literal>AS</literal> keyword is essential; without it, the system will think"
+" a different kind of <command>CREATE TYPE</command> command is meant, and you"
+" will get odd syntax errors."
+msgstr ""
+"La syntaxe est comparable à <command>CREATE TABLE</command>, sauf que seuls "
+"les noms de champs et leurs types peuvent être spécifiés&nbsp;; aucune "
+"contrainte (telle que <literal>NOT NULL</literal>) ne peut être incluse "
+"actuellement. Notez que le mot-clé <literal>AS</literal> est essentiel&nbsp;;"
+" sans lui, le système penserait à un autre genre de commande <command>CREATE "
+"TYPE</command> et vous obtiendriez d'étranges erreurs de syntaxe."
+
+#. sect1/sect2/para
+#: rowtypes.sgml:48
+msgid "Having defined the types, we can use them to create tables:"
+msgstr ""
+"Après avoir défini les types, nous pouvons les utiliser pour créer des "
+"tables&nbsp;:"
+
+#. sect1/sect2/para
+#: rowtypes.sgml:59
+msgid "or functions:"
+msgstr "ou des fonctions&nbsp;:"
+
+#. sect1/sect2/para
+#: rowtypes.sgml:71
+msgid ""
+"Whenever you create a table, a composite type is also automatically created, "
+"with the same name as the table, to represent the table's row type. For "
+"example, had we said:"
+msgstr ""
+"Quand vous créez une table, un type composite est automatiquement créé, avec "
+"le même nom que la table, pour représenter le type de ligne de la table. Par "
+"exemple, si nous avions dit&nbsp;:"
+
+#. sect1/sect2/para
+#: rowtypes.sgml:81
+msgid ""
+"then the same <literal>inventory_item</literal> composite type shown above "
+"would come into being as a byproduct, and could be used just as above. Note "
+"however an important restriction of the current implementation: since no "
+"constraints are associated with a composite type, the constraints shown in "
+"the table definition <emphasis>do not apply</emphasis> to values of the "
+"composite type outside the table. (To work around this, create a"
+msgstr ""
+"alors le même type composite <literal>element_inventaire</literal> montré ci-"
+"dessus aurait été créé et pourrait être utilisé comme ci-dessus. Néanmoins, "
+"notez une restriction importante de l'implémentation actuelle&nbsp;: comme "
+"aucune contrainte n'est associée avec un type composite, les contraintes "
+"indiquées dans la définition de la table <emphasis>ne sont pas "
+"appliquées</emphasis> aux valeurs du type composite en dehors de la table. "
+"(Pour contourner ceci, créer un"
+
+#. sect1/sect2/para/glossterm
+#: rowtypes.sgml:88
+msgid "domain"
+msgstr "domaine"
+
+#. sect1/sect2/para
+#: rowtypes.sgml:88
+msgid ""
+"over the composite type, and apply the desired constraints as "
+"<literal>CHECK</literal> constraints of the domain.)"
+msgstr ""
+"sur le type composite, et appliquer les contraintes désirées en tant que "
+"contraintes <literal>CHECK</literal> du domaine.)"
+
+#. sect1/sect2/title
+#: rowtypes.sgml:95
+msgid "Constructing Composite Values"
+msgstr "Construire des valeurs composites"
+
+#. sect1/sect2/indexterm/secondary
+#: rowtypes.sgml:99
+msgid "constant"
+msgstr "constante"
+
+#. sect1/sect2/para
+#: rowtypes.sgml:103
+msgid ""
+"To write a composite value as a literal constant, enclose the field values "
+"within parentheses and separate them by commas. You can put double quotes "
+"around any field value, and must do so if it contains commas or parentheses. "
+"(More details appear <link linkend=\"rowtypes-io-syntax\">below</link>.) "
+"Thus, the general format of a composite constant is the following:"
+msgstr ""
+"Pour écrire une valeur composite comme une constante littérale, englobez les "
+"valeurs du champ dans des parenthèses et séparez-les par des virgules. Vous "
+"pouvez placer des guillemets doubles autour de chaque valeur de champ et vous"
+" devez le faire si elle contient des virgules ou des parenthèses (plus de "
+"détails <link linkend=\"rowtypes-io-syntax\">ci-dessous</link>). Donc, le "
+"format général d'une constante composite est le suivant&nbsp;:"
+
+#. sect1/sect2/para
+#: rowtypes.sgml:112
+msgid "An example is:"
+msgstr "Voici un exemple&nbsp;:"
+
+#. sect1/sect2/para
+#: rowtypes.sgml:116
+msgid ""
+"which would be a valid value of the <literal>inventory_item</literal> type "
+"defined above. To make a field be NULL, write no characters at all in its "
+"position in the list. For example, this constant specifies a NULL third "
+"field:"
+msgstr ""
+"qui serait une valeur valide du type <literal>element_inventaire</literal> "
+"défini ci-dessus. Pour rendre un champ NULL, n'écrivez aucun caractère dans "
+"sa position dans la liste. Par exemple, cette constante spécifie un troisième"
+" champ NULL&nbsp;:"
+
+#. sect1/sect2/para
+#: rowtypes.sgml:123
+msgid "If you want an empty string rather than NULL, write double quotes:"
+msgstr ""
+"Si vous voulez un champ vide au lieu d'une valeur NULL, saisissez deux "
+"guillemets&nbsp;:"
+
+#. sect1/sect2/para
+#: rowtypes.sgml:127
+msgid "Here the first field is a non-NULL empty string, the third is NULL."
+msgstr ""
+"Ici, le premier champ est une chaîne vide non NULL alors que le troisième est"
+" NULL."
+
+#. sect1/sect2/para
+#: rowtypes.sgml:131
+msgid ""
+"(These constants are actually only a special case of the generic type "
+"constants discussed in <xref linkend=\"sql-syntax-constants-generic\"/>. The "
+"constant is initially treated as a string and passed to the composite-type "
+"input conversion routine. An explicit type specification might be necessary "
+"to tell which type to convert the constant to.)"
+msgstr ""
+"(Ces constantes sont réellement seulement un cas spécial de constantes "
+"génériques de type discutées dans la <xref linkend=\"sql-syntax-constants-"
+"generic\"/>. La constante est initialement traitée comme une chaîne et passée"
+" à la routine de conversion de l'entrée de type composite. Une spécification "
+"explicite de type pourrait être nécessaire pour préciser le type à utiliser "
+"pour la conversion de la constante.)"
+
+#. sect1/sect2/para
+#: rowtypes.sgml:140
+msgid ""
+"The <literal>ROW</literal> expression syntax can also be used to construct "
+"composite values. In most cases this is considerably simpler to use than the "
+"string-literal syntax since you don't have to worry about multiple layers of "
+"quoting. We already used this method above:"
+msgstr ""
+"La syntaxe d'expression <literal>ROW</literal> pourrait aussi être utilisée "
+"pour construire des valeurs composites. Dans la plupart des cas, ceci est "
+"considérablement plus simple à utiliser que la syntaxe de chaîne littérale, "
+"car vous n'avez pas à vous inquiéter des multiples couches de guillemets. "
+"Nous avons déjà utilisé cette méthode ci-dessus&nbsp;:"
+
+#. sect1/sect2/para
+#: rowtypes.sgml:149
+msgid ""
+"The ROW keyword is actually optional as long as you have more than one field "
+"in the expression, so these can be simplified to:"
+msgstr ""
+"Le mot-clé ROW est optionnel si vous avez plus d'un champ dans l'expression, "
+"donc ceci peut être simplifié avec"
+
+#. sect1/sect2/para
+#: rowtypes.sgml:155
+msgid ""
+"The <literal>ROW</literal> expression syntax is discussed in more detail in "
+"<xref linkend=\"sql-syntax-row-constructors\"/>."
+msgstr ""
+"La syntaxe de l'expression <literal>ROW</literal> est discutée avec plus de "
+"détails dans la <xref linkend=\"sql-syntax-row-constructors\"/>."
+
+#. sect1/sect2/title
+#: rowtypes.sgml:161
+msgid "Accessing Composite Types"
+msgstr "Accéder aux types composites"
+
+#. sect1/sect2/para
+#: rowtypes.sgml:164
+msgid ""
+"To access a field of a composite column, one writes a dot and the field name,"
+" much like selecting a field from a table name. In fact, it's so much like "
+"selecting from a table name that you often have to use parentheses to keep "
+"from confusing the parser. For example, you might try to select some "
+"subfields from our <literal>on_hand</literal> example table with something "
+"like:"
+msgstr ""
+"Pour accéder à un champ d'une colonne composite, vous pouvez écrire un point "
+"et le nom du champ, un peu comme la sélection d'un champ à partir d'un nom de"
+" table. En fait, c'est tellement similaire que vous pouvez souvent utiliser "
+"des parenthèses pour éviter une confusion de l'analyseur. Par exemple, vous "
+"pouvez essayer de sélectionner des sous-champs à partir de notre exemple de "
+"table, <literal>disponible</literal>, avec quelque chose comme&nbsp;:"
+
+#. sect1/sect2/para
+#: rowtypes.sgml:175
+msgid ""
+"This will not work since the name <literal>item</literal> is taken to be a "
+"table name, not a column name of <literal>on_hand</literal>, per SQL syntax "
+"rules. You must write it like this:"
+msgstr ""
+"Ceci ne fonctionnera pas, car le nom <literal>element</literal> est pris pour"
+" le nom d'une table, et non pas d'une colonne de "
+"<literal>disponible</literal>, suivant les règles de la syntaxe SQL. Vous "
+"devez l'écrire ainsi&nbsp;:"
+
+#. sect1/sect2/para
+#: rowtypes.sgml:183
+msgid ""
+"or if you need to use the table name as well (for instance in a multitable "
+"query), like this:"
+msgstr ""
+"ou si vous avez aussi besoin d'utiliser le nom de la table (par exemple dans "
+"une requête multitable), de cette façon&nbsp;:"
+
+#. sect1/sect2/para
+#: rowtypes.sgml:190
+msgid ""
+"Now the parenthesized object is correctly interpreted as a reference to the "
+"<literal>item</literal> column, and then the subfield can be selected from "
+"it."
+msgstr ""
+"Maintenant, l'objet entre parenthèses est correctement interprété comme une "
+"référence à la colonne <literal>element</literal>, puis le sous-champ peut "
+"être sélectionné à partir de lui."
+
+#. sect1/sect2/para
+#: rowtypes.sgml:195
+msgid ""
+"Similar syntactic issues apply whenever you select a field from a composite "
+"value. For instance, to select just one field from the result of a function "
+"that returns a composite value, you'd need to write something like:"
+msgstr ""
+"Des problèmes syntaxiques similaires s'appliquent quand vous sélectionnez un "
+"champ à partir d'une valeur composite. En fait, pour sélectionner un seul "
+"champ à partir du résultat d'une fonction renvoyant une valeur composite, "
+"vous aurez besoin d'écrire quelque chose comme&nbsp;:"
+
+#. sect1/sect2/para
+#: rowtypes.sgml:203
+msgid "Without the extra parentheses, this will generate a syntax error."
+msgstr "Sans les parenthèses supplémentaires, ceci provoquera une erreur."
+
+#. sect1/sect2/para
+#: rowtypes.sgml:207
+msgid ""
+"The special field name <literal>*</literal> means <quote>all fields</quote>, "
+"as further explained in <xref linkend=\"rowtypes-usage\"/>."
+msgstr ""
+"Le nom du champ spécial <literal>*</literal> signifie <quote>tous les "
+"champs</quote>, comme expliqué dans <xref linkend=\"rowtypes-usage\"/>."
+
+#. sect1/sect2/title
+#: rowtypes.sgml:213
+msgid "Modifying Composite Types"
+msgstr "Modifier les types composites"
+
+#. sect1/sect2/para
+#: rowtypes.sgml:216
+msgid ""
+"Here are some examples of the proper syntax for inserting and updating "
+"composite columns. First, inserting or updating a whole column:"
+msgstr ""
+"Voici quelques exemples de la bonne syntaxe pour insérer et mettre à jour des"
+" colonnes composites. Tout d'abord, pour insérer ou modifier une colonne "
+"entière&nbsp;:"
+
+#. sect1/sect2/para
+#: rowtypes.sgml:226
+msgid ""
+"The first example omits <literal>ROW</literal>, the second uses it; we could "
+"have done it either way."
+msgstr ""
+"Le premier exemple omet <literal>ROW</literal>, le deuxième l'utilise&nbsp;; "
+"nous pouvons le faire des deux façons."
+
+#. sect1/sect2/para
+#: rowtypes.sgml:231
+msgid "We can update an individual subfield of a composite column:"
+msgstr ""
+"Nous pouvons mettre à jour un sous-champ individuel d'une colonne "
+"composite&nbsp;:"
+
+#. sect1/sect2/para
+#: rowtypes.sgml:237
+msgid ""
+"Notice here that we don't need to (and indeed cannot) put parentheses around "
+"the column name appearing just after <literal>SET</literal>, but we do need "
+"parentheses when referencing the same column in the expression to the right "
+"of the equal sign."
+msgstr ""
+"Notez ici que nous n'avons pas besoin de (et, en fait, ne pouvons pas) placer"
+" des parenthèses autour des noms de colonnes apparaissant juste après "
+"<literal>SET</literal>, mais nous avons besoin de parenthèses lors de la "
+"référence à la même colonne dans l'expression à droite du signe d'égalité."
+
+#. sect1/sect2/para
+#: rowtypes.sgml:244
+msgid ""
+"And we can specify subfields as targets for <command>INSERT</command>, too:"
+msgstr ""
+"Et nous pouvons aussi spécifier des sous-champs comme cibles de la commande "
+"<command>INSERT</command>&nbsp;:"
+
+#. sect1/sect2/para
+#: rowtypes.sgml:250
+msgid ""
+"Had we not supplied values for all the subfields of the column, the remaining"
+" subfields would have been filled with null values."
+msgstr ""
+"Si tous les sous-champs d'une colonne ne sont pas spécifiés, ils sont remplis"
+" avec une valeur NULL."
+
+#. sect1/sect2/title
+#: rowtypes.sgml:256
+msgid "Using Composite Types in Queries"
+msgstr "Utiliser des types composites dans les requêtes"
+
+#. sect1/sect2/para
+#: rowtypes.sgml:259
+msgid ""
+"There are various special syntax rules and behaviors associated with "
+"composite types in queries. These rules provide useful shortcuts, but can be "
+"confusing if you don't know the logic behind them."
+msgstr ""
+"Il existe différentes règles spéciales de syntaxe et de différents "
+"comportements associés avec les types composites dans les requêtes. Ces "
+"règles fournissent des raccourcis utiles, mais peuvent être difficiles à "
+"appréhender si vous ne connaissez pas la logique qui y est associée."
+
+#. sect1/sect2/para
+#: rowtypes.sgml:265
+msgid ""
+"In <productname>PostgreSQL</productname>, a reference to a table name (or "
+"alias) in a query is effectively a reference to the composite value of the "
+"table's current row. For example, if we had a table "
+"<structname>inventory_item</structname> as shown <link linkend=\"rowtypes-"
+"declaring\">above</link>, we could write:"
+msgstr ""
+"Dans <productname>PostgreSQL</productname>, une référence à un nom de table "
+"(ou à un alias) dans une requête est réellement une référence au type "
+"composite de la ligne courante de la table. Par exemple, si nous avons une "
+"table <structname>element_inventaire</structname> comme définie <link "
+"linkend=\"rowtypes-declaring\">ci-dessus</link>, nous pouvons écrire&nbsp;:"
+
+#. sect1/sect2/para
+#: rowtypes.sgml:273
+msgid ""
+"This query produces a single composite-valued column, so we might get output "
+"like:"
+msgstr ""
+"Cette requête renvoie une seule colonne comprenant une valeur composite, et "
+"nous pourrions obtenir l'affichage suivant&nbsp;:"
+
+#. sect1/sect2/para
+#: rowtypes.sgml:281
+msgid ""
+"Note however that simple names are matched to column names before table "
+"names, so this example works only because there is no column named "
+"<structfield>c</structfield> in the query's tables."
+msgstr ""
+"Il faut noter néanmoins que les noms simples (c.-à-d. sans qualifiant) sont "
+"traités comme des noms de colonnes puis comme des noms de table s'il n'y a "
+"pas de correspondance avec les noms de colonnes. Donc cet exemple fonctionne "
+"seulement parce qu'il n'existe pas de colonne nommée "
+"<structfield>c</structfield> dans les tables de la requête."
+
+#. sect1/sect2/para
+#: rowtypes.sgml:287
+msgid ""
+"The ordinary qualified-column-name syntax "
+"<replaceable>table_name</replaceable><literal>.</literal><replaceable>column_name</replaceable>"
+" can be understood as applying <link linkend=\"field-selection\">field "
+"selection</link> to the composite value of the table's current row. (For "
+"efficiency reasons, it's not actually implemented that way.)"
+msgstr ""
+"La syntaxe habituelle avec des noms de colonne qualifiés (comme "
+"<replaceable>nom_table</replaceable><literal>.</literal><replaceable>nom_colonne</replaceable>)"
+" peut se comprendre en appliquant la <link linkend=\"field-"
+"selection\">sélection de champs</link> à la valeur composite de la ligne "
+"actuelle de la table. (Pour des raisons d'efficacité, ce n'est pas réellement"
+" implémenté de cette façon.)"
+
+#. sect1/sect2/para
+#: rowtypes.sgml:295
+msgid "When we write"
+msgstr "Quand nous écrivons"
+
+#. sect1/sect2/para
+#: rowtypes.sgml:299
+msgid ""
+"then, according to the SQL standard, we should get the contents of the table "
+"expanded into separate columns:"
+msgstr ""
+"alors, d'après le standard SQL, nous devrions obtenir le contenu de la table "
+"étendu en des colonnes séparées&nbsp;:"
+
+#. sect1/sect2/para
+#: rowtypes.sgml:307
+msgid "as if the query were"
+msgstr "comme si la requête avait été écrite ainsi&nbsp;:"
+
+#. sect1/sect2/para
+#: rowtypes.sgml:311
+msgid ""
+"<productname>PostgreSQL</productname> will apply this expansion behavior to "
+"any composite-valued expression, although as shown <link linkend=\"rowtypes-"
+"accessing\">above</link>, you need to write parentheses around the value that"
+" <literal>.*</literal> is applied to whenever it's not a simple table name. "
+"For example, if <function>myfunc()</function> is a function returning a "
+"composite type with columns <structfield>a</structfield>, "
+"<structfield>b</structfield>, and <structfield>c</structfield>, then these "
+"two queries have the same result:"
+msgstr ""
+"<productname>PostgreSQL</productname> appliquera ce comportement étendu à "
+"toute expression de valeur composite, bien que, comme indiqué <link "
+"linkend=\"rowtypes-accessing\">ci-dessus</link>, il est nécessaire d'ajouter "
+"des parenthèses autour de la valeur à qui <literal>.*</literal> est appliquée"
+" à chaque fois qu'il ne s'agit pas d'un nom de table. Par exemple, si "
+"<function>ma_fonction()</function> est une fonction renvoyant un type "
+"composite avec les colonnes <structfield>a</structfield>, "
+"<structfield>b</structfield> et <structfield>c</structfield>, alors ces deux "
+"requêtes donnent le même résultat&nbsp;:"
+
+#. sect1/sect2/tip/para
+#: rowtypes.sgml:327
+msgid ""
+"<productname>PostgreSQL</productname> handles column expansion by actually "
+"transforming the first form into the second. So, in this example, "
+"<function>myfunc()</function> would get invoked three times per row with "
+"either syntax. If it's an expensive function you may wish to avoid that, "
+"which you can do with a query like:"
+msgstr ""
+"<productname>PostgreSQL</productname> gère le fait d'étendre les colonnes en "
+"transformant la première forme en la seconde. De ce fait, dans cet exemple, "
+"<function>ma_fonction()</function> serait appelé trois fois par ligne, quelle"
+" que soit la syntaxe utilisée. S'il s'agit d'une fonction peu performante, "
+"vous pourriez souhaiter éviter cela, ce que vous pouvez faire avec une "
+"requête de ce type&nbsp;:"
+
+#. sect1/sect2/tip/para
+#: rowtypes.sgml:335
+msgid ""
+"Placing the function in a <literal>LATERAL</literal> <literal>FROM</literal> "
+"item keeps it from being invoked more than once per row. "
+"<literal>m.*</literal> is still expanded into <literal>m.a, m.b, "
+"m.c</literal>, but now those variables are just references to the output of "
+"the <literal>FROM</literal> item. (The <literal>LATERAL</literal> keyword is "
+"optional here, but we show it to clarify that the function is getting "
+"<structfield>x</structfield> from <structname>some_table</structname>.)"
+msgstr ""
+"Placer la fonction dans un élément <literal>LATERAL</literal> du "
+"<literal>FROM</literal> l'aide à ne pas être invoquée plus d'une fois par "
+"ligne. <literal>m.*</literal> est toujours étendu en <literal>m.a, m.b, "
+"m.c</literal>, mais maintenant ces variables sont juste des références à la "
+"sortie de l'élément <literal>FROM</literal>. (Le mot-clé "
+"<literal>LATERAL</literal> est optionnel ici, mais nous le montrons pour "
+"clarifier que la fonction obtient <structfield>x</structfield> de la "
+"<structname>some_table</structname>.)"
+
+#. sect1/sect2/para
+#: rowtypes.sgml:347
+msgid ""
+"The <replaceable>composite_value</replaceable><literal>.*</literal> syntax "
+"results in column expansion of this kind when it appears at the top level of "
+"a <link linkend=\"queries-select-lists\"><command>SELECT</command> output "
+"list</link>, a <link linkend=\"dml-returning\"><literal>RETURNING</literal> "
+"list</link> in "
+"<command>INSERT</command>/<command>UPDATE</command>/<command>DELETE</command>/<command>MERGE</command>,"
+" a <link linkend=\"queries-values\"><literal>VALUES</literal> clause</link>, "
+"or a <link linkend=\"sql-syntax-row-constructors\">row constructor</link>. In"
+" all other contexts (including when nested inside one of those constructs), "
+"attaching <literal>.*</literal> to a composite value does not change the "
+"value, since it means <quote>all columns</quote> and so the same composite "
+"value is produced again. For example, if <function>somefunc()</function> "
+"accepts a composite-valued argument, these queries are the same:"
+msgstr ""
+"La syntaxe <replaceable>valeur_composite</replaceable><literal>.*</literal> "
+"étend les colonnes avec un résultat de ce type quand il apparaît au niveau "
+"haut d'une <link linkend=\"queries-select-lists\">liste en sortie du "
+"<command>SELECT</command></link>, d'une <link linkend=\"dml-returning\">liste"
+" <literal>RETURNING</literal></link> dans des commandes "
+"<command>INSERT</command>/<command>UPDATE</command>/<command>DELETE</command>/<command>MERGE</command>,"
+" d'une <link linkend=\"queries-values\">clause "
+"<literal>VALUES</literal></link>, ou d'un <link linkend=\"sql-syntax-row-"
+"constructors\">constructeur de ligne</link>. Dans tous les autres contextes "
+"(incluant l'imbrication dans une de ces constructions), attacher "
+"<literal>.*</literal> à une valeur composite ne change pas la valeur, car "
+"cela signifie <quote>toutes les colonnes</quote> et donc la valeur composite "
+"est produite de nouveau. Par exemple, si <function>une_fonction()</function> "
+"accepte un argument de valeur composite, ces requêtes ont un résultat "
+"identique&nbsp;:"
+
+#. sect1/sect2/para
+#: rowtypes.sgml:366
+msgid ""
+"In both cases, the current row of <structname>inventory_item</structname> is "
+"passed to the function as a single composite-valued argument. Even though "
+"<literal>.*</literal> does nothing in such cases, using it is good style, "
+"since it makes clear that a composite value is intended. In particular, the "
+"parser will consider <literal>c</literal> in <literal>c.*</literal> to refer "
+"to a table name or alias, not to a column name, so that there is no "
+"ambiguity; whereas without <literal>.*</literal>, it is not clear whether "
+"<literal>c</literal> means a table name or a column name, and in fact the "
+"column-name interpretation will be preferred if there is a column named "
+"<literal>c</literal>."
+msgstr ""
+"Dans les deux cas, la ligne courante de "
+"<structname>element_inventaire</structname> est passée à la fonction sous la "
+"forme d'un seul argument de type composite. Même si <literal>.*</literal> ne "
+"fait rien dans de tels cas, l'utiliser est intéressant, car il est clair à sa"
+" lecture qu'on attend une valeur composite. En particulier, l'analyseur "
+"considérera <literal>c</literal> dans <literal>c.*</literal> comme une "
+"référence au nom de la table ou de l'alias, et non pas comme un nom de "
+"colonne, pour qu'il n'y ait pas d'ambiguïté. Sans le <literal>.*</literal>, "
+"il n'est pas clair si <literal>c</literal> est un nom de table ou de colonne "
+"et, de ce fait, l'interprétation préférée sera celle d'un nom de colonne si "
+"une colonne nommée <literal>c</literal> existe."
+
+#. sect1/sect2/para
+#: rowtypes.sgml:379
+msgid ""
+"Another example demonstrating these concepts is that all these queries mean "
+"the same thing:"
+msgstr ""
+"Voici un autre exemple démontrant ces concepts avec toutes ces requêtes qui "
+"ont la même signification&nbsp;:"
+
+#. sect1/sect2/para
+#: rowtypes.sgml:386
+msgid ""
+"All of these <literal>ORDER BY</literal> clauses specify the row's composite "
+"value, resulting in sorting the rows according to the rules described in "
+"<xref linkend=\"composite-type-comparison\"/>. However, if "
+"<structname>inventory_item</structname> contained a column named "
+"<structfield>c</structfield>, the first case would be different from the "
+"others, as it would mean to sort by that column only. Given the column names "
+"previously shown, these queries are also equivalent to those above:"
+msgstr ""
+"Toutes ces clauses <literal>ORDER BY</literal> indiquent la valeur composite "
+"de la ligne. Néanmoins, si <structname>element_inventaire</structname> "
+"contenait une colonne nommée <structfield>c</structfield>, le premier cas "
+"serait différent des autres, car le tri se ferait uniquement sur cette "
+"colonne. Avec les noms de colonne indiqués précédemment, ces requêtes sont "
+"aussi équivalentes à celles-ci&nbsp;:"
+
+#. sect1/sect2/para
+#: rowtypes.sgml:397
+msgid ""
+"(The last case uses a row constructor with the key word "
+"<literal>ROW</literal> omitted.)"
+msgstr ""
+"(Le dernier cas utilise un constructeur de ligne avec le mot-clé "
+"<literal>ROW</literal> omis.)"
+
+#. sect1/sect2/para
+#: rowtypes.sgml:402
+msgid ""
+"Another special syntactical behavior associated with composite values is that"
+" we can use <firstterm>functional notation</firstterm> for extracting a field"
+" of a composite value. The simple way to explain this is that the notations "
+"<literal><replaceable>field</replaceable>(<replaceable>table</replaceable>)</literal>"
+" and "
+"<literal><replaceable>table</replaceable>.<replaceable>field</replaceable></literal>"
+" are interchangeable. For example, these queries are equivalent:"
+msgstr ""
+"Un autre comportement syntaxique spécial avec les valeurs composites est que "
+"nous pouvons utiliser la <firstterm>notation fonctionnelle</firstterm> pour "
+"extraire un champ d'une valeur composite. La façon simple d'expliquer ceci "
+"est que les notations "
+"<literal><replaceable>champ</replaceable>(<replaceable>table</replaceable>)</literal>"
+" et "
+"<literal><replaceable>table</replaceable>.<replaceable>champ</replaceable></literal>"
+" sont interchangeables. Par exemple, ces requêtes sont équivalentes&nbsp;:"
+
+#. sect1/sect2/para
+#: rowtypes.sgml:414
+msgid ""
+"Moreover, if we have a function that accepts a single argument of a composite"
+" type, we can call it with either notation. These queries are all equivalent:"
+msgstr ""
+"De plus, si nous avons une fonction qui accepte un seul argument de type "
+"composite, nous pouvons l'appeler avec une de ces notations. Ces requêtes "
+"sont toutes équivalentes&nbsp;:"
+
+#. sect1/sect2/para
+#: rowtypes.sgml:426
+msgid ""
+"This equivalence between functional notation and field notation makes it "
+"possible to use functions on composite types to implement <quote>computed "
+"fields</quote>."
+msgstr ""
+"Cette équivalence entre la notation fonctionnelle et la notation par champ "
+"rend possible l'utilisation de fonctions sur les types composites pour "
+"implémenter les <quote>champs calculés</quote>."
+
+#. sect1/sect2/para/indexterm/primary
+#: rowtypes.sgml:430
+msgid "computed field"
+msgstr "champ calculé"
+
+#. sect1/sect2/para/indexterm/primary
+#: rowtypes.sgml:433
+msgid "field"
+msgstr "champ"
+
+#. sect1/sect2/para/indexterm/secondary
+#: rowtypes.sgml:434
+msgid "computed"
+msgstr "calculé"
+
+#. sect1/sect2/para
+#: rowtypes.sgml:436
+msgid ""
+"An application using the last query above wouldn't need to be directly aware "
+"that <literal>somefunc</literal> isn't a real column of the table."
+msgstr ""
+"Une application utilisant la dernière requête ci-dessus n'aurait pas besoin "
+"d'être directement attentive au fait que <literal>une_fonction</literal> "
+"n'est pas une vraie colonne de la table."
+
+#. sect1/sect2/tip/para
+#: rowtypes.sgml:442
+msgid ""
+"Because of this behavior, it's unwise to give a function that takes a single "
+"composite-type argument the same name as any of the fields of that composite "
+"type. If there is ambiguity, the field-name interpretation will be chosen if "
+"field-name syntax is used, while the function will be chosen if function-call"
+" syntax is used. However, <productname>PostgreSQL</productname> versions "
+"before 11 always chose the field-name interpretation, unless the syntax of "
+"the call required it to be a function call. One way to force the function "
+"interpretation in older versions is to schema-qualify the function name, that"
+" is, write "
+"<literal><replaceable>schema</replaceable>.<replaceable>func</replaceable>(<replaceable>compositevalue</replaceable>)</literal>."
+msgstr ""
+"À cause de ce comportement, il est déconseillé de donner une fonction qui "
+"prend un argument de type composite simple du même nom que n'importe quel "
+"champ de ce type composite. S'il existe une ambiguïté, l'interprétation du "
+"nom de champ sera choisie si la syntaxe de nom de champ est utilisée, alors "
+"que la fonction sera choisie si la syntaxe d'appel de fonction est utilisée. "
+"Néanmoins, les versions de <productname>PostgreSQL</productname> antérieures "
+"à la 11 choisiront toujours l'interprétation du nom de champ, sauf si la "
+"syntaxe de l'appel requiert un appel de fonction. Une façon de forcer "
+"l'interprétation en fonction pour les versions antérieures est de qualifier "
+"le nom de la fonction avec le nom du schéma, autrement dit "
+"<literal><replaceable>schéma</replaceable>.<replaceable>fonction</replaceable>(<replaceable>valeurcomposite</replaceable>)</literal>."
+
+#. sect1/sect2/title
+#: rowtypes.sgml:457
+msgid "Composite Type Input and Output Syntax"
+msgstr "Syntaxe en entrée et sortie d'un type composite"
+
+#. sect1/sect2/para
+#: rowtypes.sgml:460
+msgid ""
+"The external text representation of a composite value consists of items that "
+"are interpreted according to the I/O conversion rules for the individual "
+"field types, plus decoration that indicates the composite structure. The "
+"decoration consists of parentheses (<literal>(</literal> and "
+"<literal>)</literal>) around the whole value, plus commas "
+"(<literal>,</literal>) between adjacent items. Whitespace outside the "
+"parentheses is ignored, but within the parentheses it is considered part of "
+"the field value, and might or might not be significant depending on the input"
+" conversion rules for the field data type. For example, in:"
+msgstr ""
+"La représentation texte externe d'une valeur composite consiste en des "
+"éléments qui sont interprétés suivant les règles de conversion "
+"d'entrées/sorties pour les types de champs individuels, plus des décorations "
+"indiquant la structure composite. Ces décorations consistent en des "
+"parenthèses (<literal>(</literal> et <literal>)</literal>) autour de la "
+"valeur entière, ainsi que des virgules (<literal>,</literal>) entre les "
+"éléments adjacents. Des espaces blancs en dehors des parenthèses sont "
+"ignorés, mais à l'intérieur des parenthèses, ils sont considérés comme "
+"faisant partie de la valeur du champ et pourraient ou non être significatifs "
+"suivant les règles de conversion de l'entrée pour le type de données du "
+"champ. Par exemple, dans&nbsp;:"
+
+#. sect1/sect2/para
+#: rowtypes.sgml:472
+msgid ""
+"the whitespace will be ignored if the field type is integer, but not if it is"
+" text."
+msgstr ""
+"l'espace blanc sera ignoré si le type du champ est un entier, mais pas s'il "
+"s'agit d'un champ de type texte."
+
+#. sect1/sect2/para
+#: rowtypes.sgml:477
+msgid ""
+"As shown previously, when writing a composite value you can write double "
+"quotes around any individual field value. You <emphasis>must</emphasis> do so"
+" if the field value would otherwise confuse the composite-value parser. In "
+"particular, fields containing parentheses, commas, double quotes, or "
+"backslashes must be double-quoted. To put a double quote or backslash in a "
+"quoted composite field value, precede it with a backslash. (Also, a pair of "
+"double quotes within a double-quoted field value is taken to represent a "
+"double quote character, analogously to the rules for single quotes in SQL "
+"literal strings.) Alternatively, you can avoid quoting and use backslash-"
+"escaping to protect all data characters that would otherwise be taken as "
+"composite syntax."
+msgstr ""
+"Comme indiqué précédemment, lors de l'écriture d'une valeur composite, vous "
+"pouvez utiliser des guillemets doubles autour de chaque valeur de champ "
+"individuel. Vous <emphasis>devez</emphasis> le faire si la valeur du champ "
+"était susceptible de gêner l'analyseur de la valeur du champ composite. En "
+"particulier, les champs contenant des parenthèses, des virgules, des "
+"guillemets doubles ou des antislashs doivent être entre guillemets doubles. "
+"Pour placer un guillemet double ou un antislash dans la valeur d'un champ "
+"composite entre guillemets, faites-le précéder d'un antislash. (De plus, une "
+"paire de guillemets doubles à l'intérieur d'une valeur de champ à guillemets "
+"doubles est prise pour représenter un caractère guillemet double, en analogie"
+" avec les règles des guillemets simples dans les chaînes SQL littérales.) "
+"Autrement, vous pouvez éviter les guillemets et utiliser l'échappement par "
+"antislash pour protéger tous les caractères de données qui auraient été pris "
+"pour une syntaxe composite."
+
+#. sect1/sect2/para
+#: rowtypes.sgml:492
+msgid ""
+"A completely empty field value (no characters at all between the commas or "
+"parentheses) represents a NULL. To write a value that is an empty string "
+"rather than NULL, write <literal>\"\"</literal>."
+msgstr ""
+"Une valeur de champ composite vide (aucun caractère entre les virgules ou "
+"parenthèses) représente une valeur NULL. Pour écrire une valeur qui est une "
+"chaîne vide plutôt qu'une valeur NULL, écrivez <literal>\"\"</literal>."
+
+#. sect1/sect2/para
+#: rowtypes.sgml:498
+msgid ""
+"The composite output routine will put double quotes around field values if "
+"they are empty strings or contain parentheses, commas, double quotes, "
+"backslashes, or white space. (Doing so for white space is not essential, but "
+"aids legibility.) Double quotes and backslashes embedded in field values will"
+" be doubled."
+msgstr ""
+"La routine de sortie composite placera des guillemets doubles autour des "
+"valeurs de champs si elles sont des chaînes vides ou si elles contiennent des"
+" parenthèses, virgules, guillemets doubles, antislash ou espaces blancs. "
+"(Faire ainsi pour les espaces blancs n'est pas essentiel, mais aide à la "
+"lecture.) Les guillemets doubles et antislashs dans les valeurs des champs "
+"seront doublés."
+
+#. sect1/sect2/tip/para
+#: rowtypes.sgml:507
+msgid ""
+"The <literal>ROW</literal> constructor syntax is usually easier to work with "
+"than the composite-literal syntax when writing composite values in SQL "
+"commands. In <literal>ROW</literal>, individual field values are written the "
+"same way they would be written when not members of a composite."
+msgstr ""
+"La syntaxe du constructeur <literal>ROW</literal> est habituellement plus "
+"simple à utiliser que la syntaxe du littéral composite lors de l'écriture de "
+"valeurs composites dans des commandes SQL. Dans <literal>ROW</literal>, les "
+"valeurs individuelles d'un champ sont écrites de la même façon qu'elles "
+"l'auraient été en n'étant pas membres du composite."

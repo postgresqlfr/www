@@ -34,7 +34,7 @@ régénèrent aussi la liste des dernières versions de PostgreSQL
 <https://www.postgresql.org/versions.json>.
 
 Si un changement n'apparaît pas, notamment après une modification des scripts
-de `custom/scripts/`, relancez une construction complète avec
+de `scripts/build/`, relancez une construction complète avec
 `uv run zensical build --clean`.
 
 

@@ -1,0 +1,333 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 33 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/values.sgml:8 ref/values.sgml:12
+msgid "VALUES"
+msgstr "VALUES"
+
+#. refentry/refmeta
+#: ref/values.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/values.sgml:18
+msgid "<refname>VALUES</refname>"
+msgstr "<refname>VALUES</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/values.sgml:19
+msgid "compute a set of rows"
+msgstr "calcule un ensemble de lignes"
+
+#. refentry/refsect1/title
+#: ref/values.sgml:33
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/values.sgml:36
+msgid ""
+"<command>VALUES</command> computes a row value or set of row values specified"
+" by value expressions. It is most commonly used to generate a <quote>constant"
+" table</quote> within a larger command, but it can be used on its own."
+msgstr ""
+"<command>VALUES</command> calcule une valeur de ligne ou un ensemble de "
+"valeurs de lignes spécifiées par des expressions. C'est généralement utilisé "
+"pour générer une <quote>table statique</quote> à l'intérieur d'une commande "
+"plus large mais elle peut aussi être utilisée séparément."
+
+#. refentry/refsect1/para
+#: ref/values.sgml:43
+msgid ""
+"When more than one row is specified, all the rows must have the same number "
+"of elements. The data types of the resulting table's columns are determined "
+"by combining the explicit or inferred types of the expressions appearing in "
+"that column, using the same rules as for <literal>UNION</literal> (see <xref "
+"linkend=\"typeconv-union-case\"/>)."
+msgstr ""
+"Quand plus d'une ligne est indiquée, toutes les lignes doivent avoir le même "
+"nombre d'éléments. Les types de données des colonnes de la table résultante "
+"sont déterminés en combinant les types explicites et les types inférés des "
+"expressions apparaissant dans cette colonne, en utilisant les mêmes règles "
+"que pour l'<literal>UNION</literal> (voir <xref linkend=\"typeconv-union-"
+"case\"/>)."
+
+#. refentry/refsect1/para
+#: ref/values.sgml:51
+msgid ""
+"Within larger commands, <command>VALUES</command> is syntactically allowed "
+"anywhere that <command>SELECT</command> is. Because it is treated like a "
+"<command>SELECT</command> by the grammar, it is possible to use the "
+"<literal>ORDER BY</literal>, <literal>LIMIT</literal> (or equivalently "
+"<literal>FETCH FIRST</literal>), and <literal>OFFSET</literal> clauses with a"
+" <command>VALUES</command> command."
+msgstr ""
+"À l'intérieur de grosses commandes, <command>VALUES</command> est autorisé au"
+" niveau de la syntaxe partout où la commande <command>SELECT</command> l'est."
+" Comme la grammaire traite cette commande comme un <command>SELECT</command>,"
+" il est possible d'utiliser les clauses <literal>ORDER BY</literal>, "
+"<literal>LIMIT</literal> (ou de façon équivalente <literal>FETCH "
+"FIRST</literal>) et <literal>OFFSET</literal> avec une commande "
+"<command>VALUES</command>."
+
+#. refentry/refsect1/title
+#: ref/values.sgml:62
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/values.sgml:66
+msgid "<replaceable class=\"parameter\">expression</replaceable>"
+msgstr "<replaceable class=\"parameter\">expression</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/values.sgml:69
+msgid ""
+"A constant or expression to compute and insert at the indicated place in the "
+"resulting table (set of rows). In a <command>VALUES</command> list appearing "
+"at the top level of an <command>INSERT</command>, an <replaceable "
+"class=\"parameter\">expression</replaceable> can be replaced by "
+"<literal>DEFAULT</literal> to indicate that the destination column's default "
+"value should be inserted. <literal>DEFAULT</literal> cannot be used when "
+"<command>VALUES</command> appears in other contexts."
+msgstr ""
+"Une constante ou une expression à calculer et à insérer à l'emplacement "
+"indiqué dans la table résultante (ensemble de lignes). Dans une liste "
+"<command>VALUES</command> apparaissant en haut d'une commande "
+"<command>INSERT</command>, une <replaceable "
+"class=\"parameter\">expression</replaceable> peut être remplacée par "
+"<literal>DEFAULT</literal> pour demander l'insertion de la valeur par défaut "
+"de la colonne de destination. <literal>DEFAULT</literal> ne peut pas être "
+"utilisé quand <command>VALUES</command> apparaît dans d'autres contextes."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/values.sgml:81
+msgid "<replaceable class=\"parameter\">sort_expression</replaceable>"
+msgstr "<replaceable class=\"parameter\">expression_de_tri</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/values.sgml:84
+msgid ""
+"An expression or integer constant indicating how to sort the result rows. "
+"This expression can refer to the columns of the <command>VALUES</command> "
+"result as <literal>column1</literal>, <literal>column2</literal>, etc. For "
+"more details see <xref linkend=\"sql-orderby\"/> in the <xref linkend=\"sql-"
+"select\"/> documentation."
+msgstr ""
+"Une expression ou un entier indiquant comment trier les lignes de résultat. "
+"Cette expression peut faire référence aux colonnes de "
+"<command>VALUES</command> en tant que <literal>column1</literal>, "
+"<literal>column2</literal>, etc. Pour plus de détails, voir <xref "
+"linkend=\"sql-orderby\"/> dans la documentation <xref linkend=\"sql-"
+"select\"/>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/values.sgml:95
+msgid "<replaceable class=\"parameter\">operator</replaceable>"
+msgstr "<replaceable class=\"parameter\">operateur</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/values.sgml:98
+msgid ""
+"A sorting operator. For details see <xref linkend=\"sql-orderby\"/> in the "
+"<xref linkend=\"sql-select\"/> documentation."
+msgstr ""
+"Un opérateur de tri. Pour plus de détails, voir <xref linkend=\"sql-"
+"orderby\"/> dans la documentation <xref linkend=\"sql-select\"/>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/values.sgml:106
+msgid "<replaceable class=\"parameter\">count</replaceable>"
+msgstr "<replaceable class=\"parameter\">nombre</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/values.sgml:109
+msgid ""
+"The maximum number of rows to return. For details see <xref linkend=\"sql-"
+"limit\"/> in the <xref linkend=\"sql-select\"/> documentation."
+msgstr ""
+"Le nombre maximum de lignes à renvoyer. Pour plus de détails, voir <xref "
+"linkend=\"sql-limit\"/> dans la documentation <xref linkend=\"sql-select\"/>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/values.sgml:117
+msgid "<replaceable class=\"parameter\">start</replaceable>"
+msgstr "<replaceable class=\"parameter\">début</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/values.sgml:120
+msgid ""
+"The number of rows to skip before starting to return rows. For details see "
+"<xref linkend=\"sql-limit\"/> in the <xref linkend=\"sql-select\"/> "
+"documentation."
+msgstr ""
+"Le nombre de lignes à échapper avant de commencer à renvoyer des lignes. Pour"
+" plus de détails, <xref linkend=\"sql-limit\"/> dans la documentation <xref "
+"linkend=\"sql-select\"/>."
+
+#. refentry/refsect1/title
+#: ref/values.sgml:130
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/values.sgml:133
+msgid ""
+"<command>VALUES</command> lists with very large numbers of rows should be "
+"avoided, as you might encounter out-of-memory failures or poor performance. "
+"<command>VALUES</command> appearing within <command>INSERT</command> is a "
+"special case (because the desired column types are known from the "
+"<command>INSERT</command>'s target table, and need not be inferred by "
+"scanning the <command>VALUES</command> list), so it can handle larger lists "
+"than are practical in other contexts."
+msgstr ""
+"Évitez les listes <command>VALUES</command> comprenant un très grand nombre "
+"de lignes car vous pourriez rencontrer des problèmes comme un manque de "
+"mémoire et/ou des performances pauvres. Un <command>VALUES</command> "
+"apparaissant dans un <command>INSERT</command> est un cas spécial (parce que "
+"le type des colonnes est trouvé à partir de la table cible du "
+"<command>INSERT</command> et n'a donc pas besoin d'être deviné en parcourant "
+"la liste <command>VALUES</command>), du coup il peut gérer des listes plus "
+"importantes que dans d'autres contextes."
+
+#. refentry/refsect1/title
+#: ref/values.sgml:143
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/values.sgml:146
+msgid "A bare <command>VALUES</command> command:"
+msgstr "Une simple commande <command>VALUES</command>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/values.sgml:152
+msgid ""
+"This will return a table of two columns and three rows. It's effectively "
+"equivalent to:"
+msgstr ""
+"Ceci renverra une table statique comprenant deux colonnes et trois lignes. En"
+" fait, c'est équivalent à&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/values.sgml:166
+msgid ""
+"More usually, <command>VALUES</command> is used within a larger SQL command. "
+"The most common use is in <command>INSERT</command>:"
+msgstr ""
+"Plus généralement, <command>VALUES</command> est utilisé dans une commande "
+"SQL plus importante. L'utilisation la plus fréquente est dans un "
+"<command>INSERT</command>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/values.sgml:176
+msgid ""
+"In the context of <command>INSERT</command>, entries of a "
+"<command>VALUES</command> list can be <literal>DEFAULT</literal> to indicate "
+"that the column default should be used here instead of specifying a value:"
+msgstr ""
+"Dans le contexte de la commande <command>INSERT</command>, les entrées d'une "
+"liste <command>VALUES</command> peuvent être <literal>DEFAULT</literal> pour "
+"indiquer que la valeur par défaut de la colonne ciblée doit être "
+"utilisée&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/values.sgml:188
+msgid ""
+"<command>VALUES</command> can also be used where a "
+"sub-<command>SELECT</command> might be written, for example in a "
+"<literal>FROM</literal> clause:"
+msgstr ""
+"<command>VALUES</command> peut aussi être utilisé là où un "
+"sous-<command>SELECT</command> peut être écrit, par exemple dans une clause "
+"<literal>FROM</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/values.sgml:201
+msgid ""
+"Note that if <command>VALUES</command> is used in a <literal>FROM</literal> "
+"clause, a table alias is optional. Assigning alias names to the columns of "
+"the <command>VALUES</command> list is optional, but is good practice. (The "
+"default column names for <command>VALUES</command> are "
+"<literal>column1</literal>, <literal>column2</literal>, etc. in "
+"<productname>PostgreSQL</productname>, but these names might be different in "
+"other database systems.)"
+msgstr ""
+"Notez qu'une clause <literal>AS</literal> est requise quand "
+"<command>VALUES</command> est utilisé dans une clause "
+"<literal>FROM</literal>, par exemple dans un <command>SELECT</command>. Il "
+"n'est pas nécessaire de spécifier les noms de toutes les colonnes dans une "
+"clause <literal>AS</literal> c'est une bonne pratique (les noms des colonnes "
+"par défaut pour <command>VALUES</command> sont <literal>column1</literal>, "
+"<literal>column2</literal>, etc dans <productname>PostgreSQL</productname> "
+"mais ces noms pourraient être différents dans d'autres SGBD)."
+
+#. refentry/refsect1/para
+#: ref/values.sgml:210
+msgid ""
+"When <command>VALUES</command> is used in <command>INSERT</command>, the "
+"values are all automatically coerced to the data type of the corresponding "
+"destination column. When it's used in other contexts, it might be necessary "
+"to specify the correct data type. If the entries are all quoted literal "
+"constants, coercing the first is sufficient to determine the assumed type for"
+" all:"
+msgstr ""
+"Quand <command>VALUES</command> est utilisé dans <command>INSERT</command>, "
+"les valeurs sont toutes automatiquement converties dans le type de données de"
+" la colonne destination correspondante. Quand elle est utilisée dans d'autres"
+" contextes, il pourrait être nécessaire de spécifier le bon type de données. "
+"Si les entrées sont toutes des constantes litérales entre guillemets, "
+"convertir la première est suffisante pour déterminer le type de toutes&nbsp;:"
+
+#. refentry/refsect1/tip/para
+#: ref/values.sgml:223
+msgid ""
+"For simple <literal>IN</literal> tests, it's better to rely on the <link "
+"linkend=\"functions-comparisons-in-scalar\">list-of-scalars</link> form of "
+"<literal>IN</literal> than to write a <command>VALUES</command> query as "
+"shown above. The list of scalars method requires less writing and is often "
+"more efficient."
+msgstr ""
+"Pour de simples tests <literal>IN</literal>, il est préférable de se baser "
+"sur des <link linkend=\"functions-comparisons-in-scalar\">listes de "
+"valeurs</link> pour <literal>IN</literal> que d'écrire une requête "
+"<command>VALUES</command> comme indiquée ci-dessus. La méthode des listes de "
+"valeurs simples requiert moins d'écriture et est souvent plus efficace."
+
+#. refentry/refsect1/title
+#: ref/values.sgml:233
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/values.sgml:235
+msgid ""
+"<command>VALUES</command> conforms to the SQL standard. "
+"<literal>LIMIT</literal> and <literal>OFFSET</literal> are "
+"<productname>PostgreSQL</productname> extensions; see also under <xref "
+"linkend=\"sql-select\"/>."
+msgstr ""
+"<command>VALUES</command> est conforme au standard SQL. Les clauses "
+"<literal>LIMIT</literal> et <literal>OFFSET</literal> sont des extensions "
+"<productname>PostgreSQL</productname>&nbsp;; voir aussi <xref linkend=\"sql-"
+"select\"/>."
+
+#. refentry/refsect1/title
+#: ref/values.sgml:243
+msgid "See Also"
+msgstr "Voir aussi"

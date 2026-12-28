@@ -1,0 +1,928 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 3 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. refentry/refsect1/refsect2/para
+#: ref/create_view.sgml:422
+msgid ""
+"If an automatically updatable view contains a <literal>WHERE</literal> "
+"condition, the condition restricts which rows of the base relation are "
+"available to be modified by <command>UPDATE</command>, "
+"<command>DELETE</command>, and <command>MERGE</command> statements on the "
+"view. Likewise, an <command>INSERT</command> with an <literal>ON CONFLICT DO "
+"SELECT</literal> or <literal>ON CONFLICT DO UPDATE</literal> clause may only "
+"act on a conflicting base-relation row that is visible through the view: if "
+"the row does not satisfy the <literal>WHERE</literal> condition, or that of "
+"any view that the view is defined on, an error is raised. However, an "
+"<command>UPDATE</command>, <command>MERGE</command>, or "
+"<command>INSERT</command> with an <literal>ON CONFLICT DO UPDATE</literal> "
+"clause is allowed to change a row so that it no longer satisfies the "
+"<literal>WHERE</literal> condition, and thus is no longer visible through the"
+" view. Similarly, an <command>INSERT</command> or <command>MERGE</command> "
+"command can potentially insert base-relation rows that do not satisfy the "
+"<literal>WHERE</literal> condition and thus are not visible through the view."
+" The <literal>CHECK OPTION</literal> may be used to prevent "
+"<command>INSERT</command>, <command>UPDATE</command>, and "
+"<command>MERGE</command> commands from creating such rows that are not "
+"visible through the view."
+msgstr ""
+
+#. refentry/refsect1/para
+#: ref/create_view.sgml:533
+msgid ""
+"This will create a view that checks both the <structfield>kind</structfield> "
+"and <structfield>classification</structfield> of new rows."
+msgstr ""
+
+#. refentry/refsect1/para
+#: ref/create_view.sgml:550
+msgid ""
+"This view will support <command>INSERT</command>, <command>UPDATE</command> "
+"and <command>DELETE</command>. All the columns from the "
+"<structname>films</structname> table will be updatable, whereas the computed "
+"columns <structfield>country</structfield> and "
+"<structfield>avg_rating</structfield> will be read-only."
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 3 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. refentry/refsect1/refsect2/para
+#: ref/create_view.sgml:413
+#, fuzzy
+#| msgid ""
+#| "If the view is automatically updatable the system will convert any "
+#| "<command>INSERT</command>, <command>UPDATE</command>, "
+#| "<command>DELETE</command>, or <command>MERGE</command> statement on the view "
+#| "into the corresponding statement on the underlying base relation. "
+#| "<command>INSERT</command> statements that have an <literal>ON CONFLICT "
+#| "UPDATE</literal> clause are fully supported."
+msgid ""
+"If the view is automatically updatable the system will convert any "
+"<command>INSERT</command>, <command>UPDATE</command>, "
+"<command>DELETE</command>, or <command>MERGE</command> statement on the view "
+"into the corresponding statement on the underlying base relation. "
+"<command>INSERT</command> statements that have an <literal>ON "
+"CONFLICT</literal> clause are fully supported."
+msgstr ""
+"Si la vue est modifiable automatiquement, le système convertira "
+"automatiquement toute commande <command>INSERT</command>, "
+"<command>UPDATE</command>, <command>DELETE</command> ou "
+"<command>MERGE</command> sur la vue dans la commande correspondante sur la "
+"relation sous-jacente. Les requêtes <command>INSERT</command> qui ont une "
+"clause <literal>ON CONFLICT UPDATE</literal> sont supportées."
+
+#. refentry/refsect1/para
+#: ref/create_view.sgml:499
+#, fuzzy
+#| msgid ""
+#| "This will create a view containing the columns that are in the "
+#| "<literal>film</literal> table at the time of view creation. Though "
+#| "<literal>*</literal> was used to create the view, columns added later to the "
+#| "table will not be part of the view."
+msgid ""
+"This will create a view containing the columns that are in the "
+"<structname>film</structname> table at the time of view creation. Though "
+"<literal>*</literal> was used to create the view, columns added later to the "
+"table will not be part of the view."
+msgstr ""
+"Cette requête crée une vue contenant les colonnes de la table "
+"<literal>film</literal> au moment de la création de la vue. Bien que l'étoile"
+" (<literal>*</literal>) soit utilisée pour créer la vue, les colonnes "
+"ajoutées par la suite à la table <literal>film</literal> ne feront pas partie"
+" de la vue."
+
+#. refentry/refsect1/para
+#: ref/create_view.sgml:515
+#, fuzzy
+#| msgid ""
+#| "This will create a view based on the <literal>comedies</literal> view, "
+#| "showing only films with <literal>kind = 'Comedy'</literal> and "
+#| "<literal>classification = 'U'</literal>. Any attempt to "
+#| "<command>INSERT</command> or <command>UPDATE</command> a row in the view will"
+#| " be rejected if the new row doesn't have <literal>classification = "
+#| "'U'</literal>, but the film <literal>kind</literal> will not be checked."
+msgid ""
+"This will create a view based on the <structname>comedies</structname> view, "
+"showing only films with <literal>kind = 'Comedy'</literal> and "
+"<literal>classification = 'U'</literal>. Any attempt to "
+"<command>INSERT</command> or <command>UPDATE</command> a row in the view will"
+" be rejected if the new row doesn't have <literal>classification = "
+"'U'</literal>, but the film <structfield>kind</structfield> will not be "
+"checked."
+msgstr ""
+"Ceci créera une vue basée sur la vue <literal>comedies</literal>, ne montrant"
+" que les films pour lesquels <literal>kind = 'Comedy'</literal> et "
+"<literal>classification = 'U'</literal>. Toute tentative "
+"d'<command>INSERT</command> ou d'<command>UPDATE</command> d'une ligne dans "
+"la vue sera rejeté si la nouvelle ligne ne correspond pas à "
+"<literal>classification = 'U'</literal>, mais le type du film (colonne "
+"<literal>genre</literal>) ne sera pas vérifié."
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 75 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/create_view.sgml:8 ref/create_view.sgml:12
+msgid "CREATE VIEW"
+msgstr "CREATE VIEW"
+
+#. refentry/refmeta
+#: ref/create_view.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/create_view.sgml:18
+msgid "<refname>CREATE VIEW</refname>"
+msgstr "<refname>CREATE VIEW</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/create_view.sgml:19
+msgid "define a new view"
+msgstr "Définir une vue"
+
+#. refentry/refsect1/title
+#: ref/create_view.sgml:32
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/create_view.sgml:35
+msgid ""
+"<command>CREATE VIEW</command> defines a view of a query. The view is not "
+"physically materialized. Instead, the query is run every time the view is "
+"referenced in a query."
+msgstr ""
+"<command>CREATE VIEW</command> définit une vue d'après une requête. La vue "
+"n'est pas matérialisée physiquement. Au lieu de cela, la requête est lancée "
+"chaque fois qu'une vue est utilisée dans une requête."
+
+#. refentry/refsect1/para
+#: ref/create_view.sgml:41
+msgid ""
+"<command>CREATE OR REPLACE VIEW</command> is similar, but if a view of the "
+"same name already exists, it is replaced. The new query must generate the "
+"same columns that were generated by the existing view query (that is, the "
+"same column names in the same order and with the same data types), but it may"
+" add additional columns to the end of the list. The calculations giving rise "
+"to the output columns may be completely different."
+msgstr ""
+"<command>CREATE OR REPLACE VIEW</command> a la même finalité, mais si une vue"
+" du même nom existe déjà, elle est remplacée. La nouvelle requête doit "
+"générer les mêmes colonnes que celles de l'ancienne requête (c-est-à-dire les"
+" mêmes noms de colonnes dans le même ordre avec les mêmes types de données). "
+"Par contre, elle peut ajouter des colonnes supplémentaires en fin de liste. "
+"Les traitements qui donnent les colonnes en sortie pourraient être "
+"complètement différents."
+
+#. refentry/refsect1/para
+#: ref/create_view.sgml:50
+msgid ""
+"If a schema name is given (for example, <literal>CREATE VIEW myschema.myview "
+"...</literal>) then the view is created in the specified schema. Otherwise it"
+" is created in the current schema. Temporary views exist in a special schema,"
+" so a schema name cannot be given when creating a temporary view. The name of"
+" the view must be distinct from the name of any other relation (table, "
+"sequence, index, view, materialized view, or foreign table) in the same "
+"schema."
+msgstr ""
+"Si un nom de schéma est donné (par exemple <literal>CREATE VIEW "
+"monschema.mavue ...</literal>), alors la vue est créée dans ce schéma. Dans "
+"le cas contraire, elle est créée dans le schéma courant. Les vues temporaires"
+" existent dans un schéma spécial. Il n'est donc pas nécessaire de fournir de "
+"schéma pour les vues temporaires. Le nom de la vue doit être différent du nom"
+" de toute autre relation (table, séquence, index, vue, vue matérialisée ou "
+"table distante) du même schéma."
+
+#. refentry/refsect1/title
+#: ref/create_view.sgml:61
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_view.sgml:65
+msgid "<literal>TEMPORARY</literal> or <literal>TEMP</literal>"
+msgstr "<literal>TEMPORARY</literal> ou <literal>TEMP</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_view.sgml:68
+msgid ""
+"If specified, the view is created as a temporary view. Temporary views are "
+"automatically dropped at the end of the current session. Existing permanent "
+"relations with the same name are not visible to the current session while the"
+" temporary view exists, unless they are referenced with schema-qualified "
+"names."
+msgstr ""
+"La vue est temporaire. Les vues temporaires sont automatiquement supprimées "
+"en fin de session. Les relations permanentes qui portent le même nom ne sont "
+"plus visibles pour la session tant que la vue temporaire existe, sauf s'il y "
+"est fait référence avec le nom du schéma."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_view.sgml:77
+msgid ""
+"If any of the tables referenced by the view are temporary, the view is "
+"created as a temporary view (whether <literal>TEMPORARY</literal> is "
+"specified or not)."
+msgstr ""
+"Si l'une des tables référencées par la vue est temporaire, la vue est alors "
+"elle-aussi temporaire (que <literal>TEMPORARY</literal> soit spécifié ou "
+"non)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_view.sgml:85
+msgid "<literal>RECURSIVE</literal>"
+msgstr "<literal>RECURSIVE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term/indexterm/primary
+#: ref/create_view.sgml:87
+msgid "RECURSIVE"
+msgstr "RECURSIVE"
+
+#. refentry/refsect1/variablelist/varlistentry/term/indexterm/secondary
+#: ref/create_view.sgml:88
+msgid "in views"
+msgstr "dans les vues"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_view.sgml:93
+msgid "Creates a recursive view. The syntax"
+msgstr "Crée une vue récursive. La syntaxe"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_view.sgml:97
+msgid "is equivalent to"
+msgstr "est équivalent à&nbsp;:"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_view.sgml:101
+msgid "A view column name list must be specified for a recursive view."
+msgstr ""
+"Une liste de noms de colonne doit être spécifiée pour la vue récursive."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_view.sgml:107
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_view.sgml:110
+msgid "The name (optionally schema-qualified) of a view to be created."
+msgstr "Le nom de la vue à créer (éventuellement qualifié du nom du schéma)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_view.sgml:116
+msgid "<replaceable class=\"parameter\">column_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_colonne</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_view.sgml:119
+msgid ""
+"An optional list of names to be used for columns of the view. If not given, "
+"the column names are deduced from the query."
+msgstr ""
+"Une liste optionnelle de noms à utiliser pour les colonnes de la vue. Si elle"
+" n'est pas donnée, le nom des colonnes est déduit de la requête."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_view.sgml:126
+msgid ""
+"<literal>WITH ( <replaceable "
+"class=\"parameter\">view_option_name</replaceable> [= <replaceable "
+"class=\"parameter\">view_option_value</replaceable>] [, ... ] )</literal>"
+msgstr ""
+"<literal>WITH ( <replaceable class=\"parameter\">nom de l'option de "
+"vue</replaceable> [= <replaceable class=\"parameter\">valeur de "
+"l'option</replaceable>] [, ... ] )</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_view.sgml:129
+msgid ""
+"This clause specifies optional parameters for a view; the following "
+"parameters are supported:"
+msgstr ""
+"Cette clause spécifie des paramètres optionnels pour une vue. Les paramètres "
+"supportés sont les suivants&nbsp;:"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/create_view.sgml:134
+msgid "<literal>check_option</literal> (<type>enum</type>)"
+msgstr "<literal>check_option</literal> (<type>enum</type>)"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_view.sgml:137
+msgid ""
+"This parameter may be either <literal>local</literal> or "
+"<literal>cascaded</literal>, and is equivalent to specifying <literal>WITH [ "
+"CASCADED | LOCAL ] CHECK OPTION</literal> (see below)."
+msgstr ""
+"Ce paramètre peut avoir soit <literal>local</literal> soit "
+"<literal>cascaded</literal>, et est l'équivalent de spécifier <literal>WITH ["
+" CASCADED | LOCAL ] CHECK OPTION</literal> (voir ci-dessous)."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/create_view.sgml:145
+msgid "<literal>security_barrier</literal> (<type>boolean</type>)"
+msgstr "<literal>security_barrier</literal> (<type>boolean</type>)"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_view.sgml:148
+msgid ""
+"This should be used if the view is intended to provide row-level security. "
+"See <xref linkend=\"rules-privileges\"/> for full details."
+msgstr ""
+"Ceci doit être utilisé si la vue a pour but de fournir une sécurité au niveau"
+" ligne. Voir <xref linkend=\"rules-privileges\"/> pour plus de détails."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/create_view.sgml:155
+msgid "<literal>security_invoker</literal> (<type>boolean</type>)"
+msgstr "<literal>security_invoker</literal> (<type>boolean</type>)"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_view.sgml:158
+msgid ""
+"This option causes the underlying base relations to be checked against the "
+"privileges of the user of the view rather than the view owner. See the notes "
+"below for full details."
+msgstr ""
+"Cette option fait que les relations de base sous-jacentes soient vérifiées "
+"par rapport aux droits de l'utilisateur de la base, plutôt que par rapport à "
+"son créateur. Voir les notes ci-dessous pour plus de détails."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_view.sgml:166
+msgid ""
+"All of the above options can be changed on existing views using <link "
+"linkend=\"sql-alterview\"><command>ALTER VIEW</command></link>."
+msgstr ""
+"Toutes les options ci-dessous peuvent être modifiées sur les vues existantes "
+"en utilisant <link linkend=\"sql-alterview\"><command>ALTER "
+"VIEW</command></link>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_view.sgml:173
+msgid "<replaceable class=\"parameter\">query</replaceable>"
+msgstr "<replaceable class=\"parameter\">query</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_view.sgml:176
+msgid ""
+"A <link linkend=\"sql-select\"><command>SELECT</command></link> or <link "
+"linkend=\"sql-values\"><command>VALUES</command></link> command which will "
+"provide the columns and rows of the view."
+msgstr ""
+"Une commande <link linkend=\"sql-select\"><command>SELECT</command></link> ou"
+" <link linkend=\"sql-values\"><command>VALUES</command></link> qui fournira "
+"les colonnes et lignes de la vue."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_view.sgml:184
+msgid "<literal>WITH [ CASCADED | LOCAL ] CHECK OPTION</literal>"
+msgstr "<literal>WITH [ CASCADED | LOCAL ] CHECK OPTION</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term/indexterm/primary
+#: ref/create_view.sgml:186
+msgid "CHECK OPTION"
+msgstr "CHECK OPTION"
+
+#. refentry/refsect1/variablelist/varlistentry/term/indexterm/primary
+#: ref/create_view.sgml:189
+msgid "WITH CHECK OPTION"
+msgstr "WITH CHECK OPTION"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_view.sgml:194
+msgid ""
+"This option controls the behavior of automatically updatable views. When this"
+" option is specified, <command>INSERT</command>, <command>UPDATE</command>, "
+"and <command>MERGE</command> commands on the view will be checked to ensure "
+"that new rows satisfy the view-defining condition (that is, the new rows are "
+"checked to ensure that they are visible through the view). If they are not, "
+"the update will be rejected. If the <literal>CHECK OPTION</literal> is not "
+"specified, <command>INSERT</command>, <command>UPDATE</command>, and "
+"<command>MERGE</command> commands on the view are allowed to create rows that"
+" are not visible through the view. The following check options are supported:"
+msgstr ""
+"Cette option contrôle le comportement des vues automatiquement modifiables. "
+"Quand cette option est spécifiée, les commandes <command>INSERT</command>, "
+"<command>UPDATE</command> et <command>MERGE</command> sur la vue seront "
+"vérifiées pour s'assurer que les nouvelles lignes satisfont la condition "
+"définie dans la vue (autrement dit, les nouvelles lignes sont vérifiées pour "
+"s'assurer qu'elles sont visibles par la vue). Dans le cas contraire, la mise "
+"à jour est rejetée. Si l'option <literal>CHECK OPTION</literal> n'est pas "
+"indiquée, les commandes <command>INSERT</command>, <command>UPDATE</command> "
+"et <command>MERGE</command> sur la vue sont autorisées à créer des lignes qui"
+" ne sont pas visibles avec la vue. Les options de vérification suivantes sont"
+" supportées&nbsp;:"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/create_view.sgml:208
+msgid "<literal>LOCAL</literal>"
+msgstr "<literal>LOCAL</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_view.sgml:211
+msgid ""
+"New rows are only checked against the conditions defined directly in the view"
+" itself. Any conditions defined on underlying base views are not checked "
+"(unless they also specify the <literal>CHECK OPTION</literal>)."
+msgstr ""
+"Les nouvelles lignes sont seulement vérifiées avec les conditions définies "
+"directement dans la vue. Toute condition définie dans les relations sous-"
+"jacentes ne sont pas vérifiées (sauf si elles disposent elles-même de "
+"l'option <literal>CHECK OPTION</literal>)."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/create_view.sgml:219
+msgid "<literal>CASCADED</literal>"
+msgstr "<literal>CASCADED</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_view.sgml:222
+msgid ""
+"New rows are checked against the conditions of the view and all underlying "
+"base views. If the <literal>CHECK OPTION</literal> is specified, and neither "
+"<literal>LOCAL</literal> nor <literal>CASCADED</literal> is specified, then "
+"<literal>CASCADED</literal> is assumed."
+msgstr ""
+"Les nouvelles lignes sont vérifiées avec les conditions de la vue et de "
+"toutes les relations sous-jacentes. Si l'option <literal>CHECK "
+"OPTION</literal> est précisée, et que ni <literal>LOCAL</literal> ni "
+"<literal>CASCADED</literal> ne le sont, alors <literal>CASCADED</literal> est"
+" supposé."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_view.sgml:233
+msgid ""
+"The <literal>CHECK OPTION</literal> may not be used with "
+"<literal>RECURSIVE</literal> views."
+msgstr ""
+"L'option <literal>CHECK OPTION</literal> ne peut pas être utilisé dans les "
+"vues <literal>RECURSIVE</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_view.sgml:238
+msgid ""
+"Note that the <literal>CHECK OPTION</literal> is only supported on views that"
+" are automatically updatable, and do not have <literal>INSTEAD OF</literal> "
+"triggers or <literal>INSTEAD</literal> rules. If an automatically updatable "
+"view is defined on top of a base view that has <literal>INSTEAD OF</literal> "
+"triggers, then the <literal>LOCAL CHECK OPTION</literal> may be used to check"
+" the conditions on the automatically updatable view, but the conditions on "
+"the base view with <literal>INSTEAD OF</literal> triggers will not be checked"
+" (a cascaded check option will not cascade down to a trigger-updatable view, "
+"and any check options defined directly on a trigger-updatable view will be "
+"ignored). If the view or any of its base relations has an "
+"<literal>INSTEAD</literal> rule that causes the <command>INSERT</command> or "
+"<command>UPDATE</command> command to be rewritten, then all check options "
+"will be ignored in the rewritten query, including any checks from "
+"automatically updatable views defined on top of the relation with the "
+"<literal>INSTEAD</literal> rule. <command>MERGE</command> is not supported if"
+" the view or any of its base relations have rules."
+msgstr ""
+"Il faut noter que l'option <literal>CHECK OPTION</literal> est seulement "
+"acceptée sur les vues qui sont automatiquement modifiables, et n'ont pas de "
+"triggers <literal>INSTEAD OF</literal> ou de règles "
+"<literal>INSTEAD</literal>. Si une vue modifiable automatiquement est définie"
+" au-dessus d'une vue de base qui dispose de triggers <literal>INSTEAD "
+"OF</literal>, alors l'option <literal>LOCAL CHECK OPTION</literal> peut être "
+"utilisé pour vérifier les conditions de la vue automatiquement modifiable "
+"mais les conditions de la vue de base comprenant des triggers "
+"<literal>INSTEAD OF</literal> ne seront pas vérifiées (une option de "
+"vérification en cascade ne continuera pas après vue avec trigger et toute "
+"option de vérification définie directement sur une vue automatiquement "
+"modifiable sera ignorée). Si la vue ou une des relations sous-jacentes a une "
+"règle <literal>INSTEAD</literal> qui cause la réécriture des commandes "
+"<command>INSERT</command> ou <command>UPDATE</command>, alors toutes les "
+"options de vérification seront ignorées dans la requête réécrite, ainsi que "
+"toutes les vérifications provenant de vues automatiquement modifiables "
+"définies au niveau haut d'une relation avec la règle "
+"<literal>INSTEAD</literal>. <command>MERGE</command> n'est pas accepté si la "
+"vue ou une de ses relations de base ont des règles."
+
+#. refentry/refsect1/title
+#: ref/create_view.sgml:261
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/create_view.sgml:264
+msgid ""
+"Use the <link linkend=\"sql-dropview\"><command>DROP VIEW</command></link> "
+"statement to drop views."
+msgstr ""
+"L'instruction <link linkend=\"sql-dropview\"><command>DROP "
+"VIEW</command></link> est utilisée pour supprimer les vues."
+
+#. refentry/refsect1/para
+#: ref/create_view.sgml:269
+msgid ""
+"Be careful that the names and types of the view's columns will be assigned "
+"the way you want. For example:"
+msgstr ""
+"Il est important de s'assurer que le nom et le type des colonnes de la vue "
+"correspondent à ce qui est souhaité. Ainsi&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_view.sgml:274
+msgid ""
+"is bad form because the column name defaults to <literal>?column?</literal>; "
+"also, the column data type defaults to <type>text</type>, which might not be "
+"what you wanted. Better style for a string literal in a view's result is "
+"something like:"
+msgstr ""
+"est une mauvaise façon de procéder car le nom de la colonne vaudra par "
+"défaut<literal>?column?</literal>; de plus, le type de donnée de la colonne "
+"vaudra par défaut <type>text</type>, ce qui pourrait ne pas être ce que vous "
+"voulez. Un meilleur style pour une chaîne litérale dans le résultat d'une vue"
+" est quelque chose comme :"
+
+#. refentry/refsect1/para
+#: ref/create_view.sgml:284
+msgid ""
+"By default, access to the underlying base relations referenced in the view is"
+" determined by the permissions of the view owner. In some cases, this can be "
+"used to provide secure but restricted access to the underlying tables. "
+"However, not all views are secure against tampering; see <xref "
+"linkend=\"rules-privileges\"/> for details."
+msgstr ""
+"Par défaut, l'accès aux relations de base sous-jacentes est déterminée par "
+"les droits du propriétaire de la vue. Dans certains cas, ceci peut être "
+"utilisé pour fournir des accès sécurisé et restreint aux tables sous-"
+"jacentes. Néanmoins, les vues ne sont pas toutes sécurisées contre des accès "
+"inattendus&nbsp;; voir <xref linkend=\"rules-privileges\"/> pour plus de "
+"détails."
+
+#. refentry/refsect1/para
+#: ref/create_view.sgml:292
+msgid ""
+"If the view has the <literal>security_invoker</literal> property set to "
+"<literal>true</literal>, access to the underlying base relations is "
+"determined by the permissions of the user executing the query, rather than "
+"the view owner. Thus, the user of a security invoker view must have the "
+"relevant permissions on the view and its underlying base relations."
+msgstr ""
+"Si la propriété <literal>security_invoker</literal> de la vue est configurée "
+"à <literal>true</literal>, l'accès aux relations de base sous-jacentes est "
+"déterminée par les droits de l'utilisateur exécutant la requête, plutôt que "
+"par ceux de son propriétaire. De ce fait, l'utilisateur d'une vue "
+"<foreignphrase>security invoker</foreignphrase> doit avoir les droits "
+"adéquats sur la vue et sur les relations de base sous-jacentes."
+
+#. refentry/refsect1/para
+#: ref/create_view.sgml:300
+msgid ""
+"If any of the underlying base relations is a security invoker view, it will "
+"be treated as if it had been accessed directly from the original query. Thus,"
+" a security invoker view will always check its underlying base relations "
+"using the permissions of the current user, even if it is accessed from a view"
+" without the <literal>security_invoker</literal> property."
+msgstr ""
+"Si une des relations de base sous-jacentes est une vue "
+"<foreignphrase>security invoker</foreignphrase>, elle sera traitée comme si "
+"elle avait été accédée directement depuis la requête originale. De ce fait, "
+"une vue <foreignphrase>security invoker</foreignphrase> vérifiera toujours "
+"ses relations de base sous-jacentes en utilisant les droits de l'utilisateur "
+"courant, même si elle est accédée à partir d'une vue sans propriété "
+"<literal>security_invoker</literal>."
+
+#. refentry/refsect1/para
+#: ref/create_view.sgml:309
+msgid ""
+"If any of the underlying base relations has <link linkend=\"ddl-"
+"rowsecurity\">row-level security</link> enabled, then by default, the row-"
+"level security policies of the view owner are applied, and access to any "
+"additional relations referred to by those policies is determined by the "
+"permissions of the view owner. However, if the view has "
+"<literal>security_invoker</literal> set to <literal>true</literal>, then the "
+"policies and permissions of the invoking user are used instead, as if the "
+"base relations had been referenced directly from the query using the view."
+msgstr ""
+"Si une des relations de base sous-jacentes dispose de l'activation de la "
+"<link linkend=\"ddl-rowsecurity\">sécurité niveau ligne</link>, alors, par "
+"défaut, les politiques de sécurité niveau ligne du propriétaire de la vue "
+"sont appliquées, et l'accès à toute relation supplémentaire auquel ces "
+"politiques font références est déterminé par les droits du propriétaire de la"
+" vue. Néanmoins, si l'option <literal>security_invoker</literal> de la vue "
+"est configurée à <literal>true</literal>, alors les politiques et les droits "
+"de l'utilisateur invoqué sont utilisés à la place, comme si les relations de "
+"base avaient été référencées directement à partir de la requête utilisant la "
+"vue."
+
+#. refentry/refsect1/para
+#: ref/create_view.sgml:321
+msgid ""
+"Functions called in the view are treated the same as if they had been called "
+"directly from the query using the view. Therefore, the user of a view must "
+"have permissions to call all functions used by the view. Functions in the "
+"view are executed with the privileges of the user executing the query or the "
+"function owner, depending on whether the functions are defined as "
+"<literal>SECURITY INVOKER</literal> or <literal>SECURITY DEFINER</literal>. "
+"Thus, for example, calling <literal>CURRENT_USER</literal> directly in a view"
+" will always return the invoking user, not the view owner. This is not "
+"affected by the view's <literal>security_invoker</literal> setting, and so a "
+"view with <literal>security_invoker</literal> set to <literal>false</literal>"
+" is <emphasis>not</emphasis> equivalent to a <literal>SECURITY "
+"DEFINER</literal> function and those concepts should not be confused."
+msgstr ""
+"Les fonctions appelées dans la vue sont traitées de la même façon que si "
+"elles avaient été appelées directement à partir de la requête utilisant la "
+"vue. De ce fait, l'utilisateur d'une vue doit avoir les droits pour appeler "
+"toutes les fonctions utilisées par la vue. Les fonctions dans la vue sont "
+"exécutées avec les droits de l'utilisateur exécutant la requête ou le "
+"propriétaire de la fonction, suivant si les fonctions sont définies comme "
+"<literal>SECURITY INVOKER</literal> ou <literal>SECURITY DEFINER</literal>. "
+"Par exemple, appeler <literal>CURRENT_USER</literal> directement dans une vue"
+" renverra toujours l'utilisateur appelant, et non pas le propriétaire de la "
+"vue. Ceci n'est pas affecté par la configuration "
+"<literal>security_invoker</literal>, et donc une vue pour laquelle "
+"<literal>security_invoker</literal> est configurée à <literal>false</literal>"
+" n'est <emphasis>pas</emphasis> équivalent à une fonction <literal>SECURITY "
+"DEFINER</literal> et ces concepts ne doivent pas être confondus."
+
+#. refentry/refsect1/para
+#: ref/create_view.sgml:338
+msgid ""
+"The user creating or replacing a view must have <literal>USAGE</literal> "
+"privileges on any schemas referred to in the view query, in order to look up "
+"the referenced objects in those schemas. Note, however, that this lookup only"
+" happens when the view is created or replaced. Therefore, the user of the "
+"view only requires the <literal>USAGE</literal> privilege on the schema "
+"containing the view, not on the schemas referred to in the view query, even "
+"for a security invoker view."
+msgstr ""
+"L'utilisateur créant et remplaçant une vue doit avoir les droits "
+"<literal>USAGE</literal> sur tout schéma référencé dans la requête de la vue,"
+" pour rechercher les objets référencés dans ces schémas. Néanmoins, notez que"
+" cette recherche survient seulement quand la vue est créée ou remplacée. De "
+"ce fait, l'utilisateur de la vue a uniquement besoin du droit "
+"<literal>USAGE</literal> sur le schéma contenant la vue, pas sur les schémas "
+"référencés dans la requête de la vue, y compris pour une vue "
+"<foreignphrase>security invoker</foreignphrase>."
+
+#. refentry/refsect1/para
+#: ref/create_view.sgml:348
+msgid ""
+"When <command>CREATE OR REPLACE VIEW</command> is used on an existing view, "
+"only the view's defining SELECT rule, plus any <literal>WITH ( ... "
+")</literal> parameters and its <literal>CHECK OPTION</literal> are changed. "
+"Other view properties, including ownership, permissions, and non-SELECT "
+"rules, remain unchanged. You must own the view to replace it (this includes "
+"being a member of the owning role)."
+msgstr ""
+"Quand <command>CREATE OR REPLACE VIEW</command> est utilisé sur une vue "
+"existante, seuls la règle SELECT définissant la vue, plus tout paramètre "
+"<literal>WITH ( ... )</literal> et ses <literal>CHECK OPTION</literal> sont "
+"modifiés. Les autres propriétés, comme les droits, le propriétaire et les "
+"règles autres que le SELECT, ne sont pas modifiées. Vous devez être le "
+"propriétaire de la vue pour la remplacer (ceci incluant aussi les membres du "
+"rôle propriétaire)."
+
+#. refentry/refsect1/refsect2/title
+#: ref/create_view.sgml:358
+msgid "Updatable Views"
+msgstr "Vues modifiables"
+
+#. refentry/refsect1/refsect2/indexterm/primary
+#: ref/create_view.sgml:361
+msgid "updatable views"
+msgstr "vues modifiables"
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_view.sgml:365
+msgid ""
+"Simple views are automatically updatable: the system will allow "
+"<command>INSERT</command>, <command>UPDATE</command>, "
+"<command>DELETE</command>, and <command>MERGE</command> statements to be used"
+" on the view in the same way as on a regular table. A view is automatically "
+"updatable if it satisfies all of the following conditions:"
+msgstr ""
+"Les vues simples sont automatiquement modifiables&nbsp;: le système autorise "
+"l'utilisation des commandes <command>INSERT</command>, "
+"<command>UPDATE</command>, <command>DELETE</command> et "
+"<command>MERGE</command> sur les vues comme sur les tables. Une vue est "
+"modifiable automatiquement si elle satisfait les conditions suivantes&nbsp;:"
+
+#. refentry/refsect1/refsect2/para/itemizedlist/listitem/para
+#: ref/create_view.sgml:374
+msgid ""
+"The view must have exactly one entry in its <literal>FROM</literal> list, "
+"which must be a table or another updatable view."
+msgstr ""
+"La vue doit avoir exactement une entrée (une table ou une autre vue "
+"modifiable) dans la liste <literal>FROM</literal>."
+
+#. refentry/refsect1/refsect2/para/itemizedlist/listitem/para
+#: ref/create_view.sgml:381
+msgid ""
+"The view definition must not contain <literal>WITH</literal>, "
+"<literal>DISTINCT</literal>, <literal>GROUP BY</literal>, "
+"<literal>HAVING</literal>, <literal>LIMIT</literal>, or "
+"<literal>OFFSET</literal> clauses at the top level."
+msgstr ""
+"La définition de la vue ne doit pas contenir de clauses "
+"<literal>WITH</literal>, <literal>DISTINCT</literal>, <literal>GROUP "
+"BY</literal>, <literal>HAVING</literal>, <literal>LIMIT</literal> ou "
+"<literal>OFFSET</literal> au niveau le plus haut."
+
+#. refentry/refsect1/refsect2/para/itemizedlist/listitem/para
+#: ref/create_view.sgml:389
+msgid ""
+"The view definition must not contain set operations "
+"(<literal>UNION</literal>, <literal>INTERSECT</literal> or "
+"<literal>EXCEPT</literal>) at the top level."
+msgstr ""
+"La définition de la vue ne doit pas contenir d'opérations sur des ensembles "
+"(<literal>UNION</literal>, <literal>INTERSECT</literal> ou "
+"<literal>EXCEPT</literal>) au niveau le plus haut."
+
+#. refentry/refsect1/refsect2/para/itemizedlist/listitem/para
+#: ref/create_view.sgml:396
+msgid ""
+"The view's select list must not contain any aggregates, window functions or "
+"set-returning functions."
+msgstr ""
+"La liste de sélection de la vue ne doit pas contenir d'agrégats, de fonctions"
+" de fenêtrage ou de fonctions renvoyant des ensembles de lignes."
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_view.sgml:404
+msgid ""
+"An automatically updatable view may contain a mix of updatable and non-"
+"updatable columns. A column is updatable if it is a simple reference to an "
+"updatable column of the underlying base relation; otherwise the column is "
+"read-only, and an error will be raised if an <command>INSERT</command>, "
+"<command>UPDATE</command>, or <command>MERGE</command> statement attempts to "
+"assign a value to it."
+msgstr ""
+"Une vue à mise à jour automatique peut contenir un mélange de colonnes "
+"modifiables et non modifiables. Une colonne est modifiable si elle est une "
+"référence simple à une colonne modifiable de la relation sous-jacente. Dans "
+"le cas contraire, la colonne est en lecture seule et une erreur sera levée si"
+" une instruction <command>INSERT</command>, <command>UPDATE</command> ou "
+"<command>MERGE</command> tente d'assigner une valeur à cette colonne."
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_view.sgml:447
+msgid ""
+"If an automatically updatable view is marked with the "
+"<literal>security_barrier</literal> property then all the view's "
+"<literal>WHERE</literal> conditions (and any conditions using operators which"
+" are marked as <literal>LEAKPROOF</literal>) will always be evaluated before "
+"any conditions that a user of the view has added. See <xref linkend=\"rules-"
+"privileges\"/> for full details. Note that, due to this, rows which are not "
+"ultimately returned (because they do not pass the user's "
+"<literal>WHERE</literal> conditions) may still end up being locked. "
+"<command>EXPLAIN</command> can be used to see which conditions are applied at"
+" the relation level (and therefore do not lock rows) and which are not."
+msgstr ""
+"Si une vue modifiable automatiquement est marquée avec la propriété "
+"<literal>security_barrier</literal>, alors toutes les conditions de la clause"
+" <literal>WHERE</literal> (et toutes les conditions utilisant des opérateurs "
+"marqués <literal>LEAKPROOF</literal>) seront toujours évaluées avant les "
+"conditions ajoutées par l'utilisateur de la vue. Voir <xref linkend=\"rules-"
+"privileges\"/> pour les détails complets. Notez qu'à cause de ce "
+"comportement, les lignes qui ne sont pas renvoyées (parce qu'elles ne "
+"satisfont pas les conditions de la clause <literal>WHERE</literal> de "
+"l'utilisateur) pourraient quand même se trouver bloquées. "
+"<command>EXPLAIN</command> peut être utilisé pour voir les conditions "
+"appliquées au niveau de la relation (pas de verrou des lignes dans ce cas) et"
+" celles qui ne le sont pas."
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_view.sgml:460
+msgid ""
+"A more complex view that does not satisfy all these conditions is read-only "
+"by default: the system will not allow an <command>INSERT</command>, "
+"<command>UPDATE</command>, <command>DELETE</command>, or "
+"<command>MERGE</command> on the view. You can get the effect of an updatable "
+"view by creating <literal>INSTEAD OF</literal> triggers on the view, which "
+"must convert attempted inserts, etc. on the view into appropriate actions on "
+"other tables. For more information see <xref linkend=\"sql-createtrigger\"/>."
+" Another possibility is to create rules (see <xref linkend=\"sql-"
+"createrule\"/>), but in practice triggers are easier to understand and use "
+"correctly. Also note that <command>MERGE</command> is not supported on "
+"relations with rules."
+msgstr ""
+"Une vue plus complexe qui ne satisfait par toutes les conditions ci-dessus "
+"est par défaut en lecture seule&nbsp;: le système ne permettra ni "
+"<command>INSERT</command>, ni <command>UPDATE</command> ni "
+"<command>DELETE</command> ni <command>MERGE</command> sur la vue. Vous pouvez"
+" obtenir le même effet qu'une vue modifiable en créant des triggers "
+"<literal>INSTEAD OF</literal> sur la vue. Ces triggers doivent convertir "
+"l'insertion, ... tentée sur la vue par l'action appropriée sur les autres "
+"tables. Pour plus d'informations, voir <xref linkend=\"sql-createtrigger\"/>."
+" Une autre possibilité revient à créer des règles (voir <xref linkend=\"sql-"
+"createrule\"/>). Cependant, en pratique, les triggers sont plus simples à "
+"comprendre et à utiliser correctement. De plus, notez que "
+"<command>MERGE</command> n'est pas accepté sur les relations qui ont des "
+"règles."
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_view.sgml:474
+msgid ""
+"Note that the user performing the insert, update or delete on the view must "
+"have the corresponding insert, update or delete privilege on the view. In "
+"addition, by default, the view's owner must have the relevant privileges on "
+"the underlying base relations, whereas the user performing the update does "
+"not need any permissions on the underlying base relations (see <xref "
+"linkend=\"rules-privileges\"/>). However, if the view has "
+"<literal>security_invoker</literal> set to <literal>true</literal>, the user "
+"performing the update, rather than the view owner, must have the relevant "
+"privileges on the underlying base relations."
+msgstr ""
+"Notez que l'utilisateur réalisant l'insertion, la mise à jour ou la "
+"suppression sur la vue doit avoir les droits correspondants sur la vue. De "
+"plus, par défaut, le propriétaire de la vue doit avoir les droits "
+"correspondants sur les relations sous-jacentes mais l'utilisateur réalisant "
+"la mise à jour n'a pas besoin de droits sur les relations sous-jacentes (voir"
+" <xref linkend=\"rules-privileges\"/>). Néanmoins, si l'option "
+"<literal>security_invoker</literal> de la vue est configurée à "
+"<literal>true</literal>, l'utilisateur réalisant la mise à jour, plutôt que "
+"celui qui a créé la vue, doit avoir les droits adéquats sur les relations de "
+"base sous-jacentes."
+
+#. refentry/refsect1/title
+#: ref/create_view.sgml:488
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/create_view.sgml:491
+msgid "Create a view consisting of all comedy films:"
+msgstr "Créer une vue composée des comédies&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_view.sgml:506
+msgid "Create a view with <literal>LOCAL CHECK OPTION</literal>:"
+msgstr ""
+"Créer une vue avec l'option <literal>LOCAL CHECK OPTION</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_view.sgml:524
+msgid "Create a view with <literal>CASCADED CHECK OPTION</literal>:"
+msgstr "Créer une vue avec <literal>CASCADED CHECK OPTION</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_view.sgml:538
+msgid "Create a view with a mix of updatable and non-updatable columns:"
+msgstr ""
+"Créer une vue avec un ensemble de colonnes modifiables et non "
+"modifiables&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_view.sgml:557
+msgid "Create a recursive view consisting of the numbers from 1 to 100:"
+msgstr "Créer une vue récursive consistant en des nombres 1 à 100&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_view.sgml:564
+msgid ""
+"Notice that although the recursive view's name is schema-qualified in this "
+"<command>CREATE</command>, its internal self-reference is not schema-"
+"qualified. This is because the implicitly-created CTE's name cannot be "
+"schema-qualified."
+msgstr ""
+"Notez que, bien que le nom de la vue récursive est qualifié du schéma dans "
+"cette commande <command>CREATE</command>, sa propre référence interne n'est "
+"pas qualifiée du schéma. Ceci est dû au fait que le nom, implicitement créé, "
+"de la CTE ne peut pas être qualifié d'un schéma."
+
+#. refentry/refsect1/title
+#: ref/create_view.sgml:572
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/create_view.sgml:575
+msgid ""
+"<command>CREATE OR REPLACE VIEW</command> is a "
+"<productname>PostgreSQL</productname> language extension. So is the concept "
+"of a temporary view. The <literal>WITH ( ... )</literal> clause is an "
+"extension as well, as are security barrier views and security invoker views."
+msgstr ""
+"Le standard SQL spécifie quelques possibilités supplémentaires pour "
+"l'instruction <command>CREATE VIEW</command>&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/create_view.sgml:584
+msgid "See Also"
+msgstr "Voir aussi"

@@ -1,0 +1,965 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 105 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. appendix/title
+#: docguide.sgml:4
+msgid "Documentation"
+msgstr "Documentation"
+
+#. appendix/para
+#: docguide.sgml:7
+msgid ""
+"<productname>PostgreSQL</productname> has four primary documentation formats:"
+msgstr ""
+"<productname>PostgreSQL</productname> fournit quatre formats principaux de "
+"documentation&nbsp;:"
+
+#. appendix/para/itemizedlist/listitem/para
+#: docguide.sgml:13
+msgid "Plain text, for pre-installation information"
+msgstr "le texte brut, pour les informations de pré-installation&nbsp;;"
+
+#. appendix/para/itemizedlist/listitem/para
+#: docguide.sgml:18
+msgid "<acronym>HTML</acronym>, for on-line browsing and reference"
+msgstr ""
+"<acronym>HTML</acronym>, pour la lecture en ligne et les références&nbsp;;"
+
+#. appendix/para/itemizedlist/listitem/para
+#: docguide.sgml:23
+msgid "PDF, for printing"
+msgstr "PDF, pour l'impression&nbsp;;"
+
+#. appendix/para/itemizedlist/listitem/para
+#: docguide.sgml:28
+msgid "man pages, for quick reference."
+msgstr "les pages man (de manuel), pour la référence rapide."
+
+#. appendix/para
+#: docguide.sgml:33
+msgid ""
+"Additionally, a number of plain-text <filename>README</filename> files can be"
+" found throughout the <productname>PostgreSQL</productname> source tree, "
+"documenting various implementation issues."
+msgstr ""
+"De plus, un certain nombre de fichiers <filename>README</filename> peuvent "
+"être trouvés à divers endroits de l'arbre des sources de "
+"<productname>PostgreSQL</productname>. Ils renseignent l'utilisateur sur "
+"différents points d'implantation."
+
+#. appendix/para
+#: docguide.sgml:39
+msgid ""
+"<acronym>HTML</acronym> documentation and man pages are part of a standard "
+"distribution and are installed by default. PDF format documentation is "
+"available separately for download."
+msgstr ""
+"La documentation <acronym>HTML</acronym> et les pages de manuel font parties "
+"de la distribution standard et sont installées par défaut. Les documents au "
+"format PDF sont disponibles indépendemment par téléchargement."
+
+#. appendix/sect1/title
+#: docguide.sgml:46
+msgid "DocBook"
+msgstr "DocBook"
+
+#. appendix/sect1/para
+#: docguide.sgml:48
+msgid ""
+"The documentation sources are written in <firstterm>DocBook</firstterm>, "
+"which is a markup language defined in <acronym>XML</acronym>. In what "
+"follows, the terms DocBook and <acronym>XML</acronym> are both used, but "
+"technically they are not interchangeable."
+msgstr ""
+"Les sources de la documentation sont écrites en "
+"<firstterm>DocBook</firstterm>, langage assez semblable au "
+"<acronym>XML</acronym>. Dans ce qui suit, les termes DocBook et "
+"<acronym>XML</acronym> sont tous deux utilisés, mais ils ne sont pas "
+"techniquement interchangeables."
+
+#. appendix/sect1/para
+#: docguide.sgml:56
+msgid ""
+"<productname>DocBook</productname> allows an author to specify the structure "
+"and content of a technical document without worrying about presentation "
+"details. A document style defines how that content is rendered into one of "
+"several final forms. DocBook is maintained by the <ulink "
+"url=\"https://www.oasis-open.org\"> OASIS group</ulink>. The <ulink "
+"url=\"https://www.oasis-open.org/docbook/\"> official DocBook site</ulink> "
+"has good introductory and reference documentation and a complete O'Reilly "
+"book for your online reading pleasure. The <ulink "
+"url=\"https://www.freebsd.org/docproj/\"> FreeBSD Documentation "
+"Project</ulink> also uses DocBook and has some good information, including a "
+"number of style guidelines that might be worth considering."
+msgstr ""
+"<productname>DocBook</productname> permet à l'auteur de spécifier la "
+"structure et le contenu d'un document technique sans qu'il ait à se soucier "
+"du détail de la présentation. Un style de document définit le rendu du "
+"contenu dans un des formats de sortie finaux. DocBook est maintenu par le "
+"groupe <ulink url=\"https://www.oasis-open.org\">OASIS</ulink>. Le <ulink "
+"url=\"https://www.oasis-open.org/docbook\">site officiel de DocBook</ulink> "
+"présente une bonne documentation d'introduction et de référence ainsi qu'un "
+"livre complet de chez O'Reilly disponible à la lecture en ligne. Le <ulink "
+"url=\"https://www.freebsd.org/docproj/\">projet de documentation "
+"FreeBSD</ulink> utilise également DocBook et fournit également de bonnes "
+"informations, incluant un certain nombre de lignes directrices qu'il peut "
+"être bon de prendre en considération."
+
+#. appendix/sect1/title
+#: docguide.sgml:73
+msgid "Tool Sets"
+msgstr "Ensemble d'outils"
+
+#. appendix/sect1/para
+#: docguide.sgml:76
+msgid ""
+"The following tools are used to process the documentation. Some might be "
+"optional, as noted."
+msgstr ""
+"Les outils qui suivent sont utilisés pour produire la documentation. Certains"
+" sont optionnels (comme mentionné)."
+
+#. appendix/sect1/para/variablelist/varlistentry/term
+#: docguide.sgml:81
+msgid "<ulink url=\"https://www.oasis-open.org/docbook/\">DocBook DTD</ulink>"
+msgstr "<ulink url=\"https://www.oasis-open.org/docbook/\">DTD DocBook</ulink>"
+
+#. appendix/sect1/para/variablelist/varlistentry/listitem/para
+#: docguide.sgml:84
+msgid ""
+"This is the definition of DocBook itself. We currently use version 4.5; you "
+"cannot use later or earlier versions. You need the <acronym>XML</acronym> "
+"variant of the DocBook DTD, not the <acronym>SGML</acronym> variant."
+msgstr ""
+"Il s'agit de la définition de DocBook elle-même. C'est actuellement la "
+"version 4.5 qui est utilisée. Vous avez besoin de la variante "
+"<acronym>XML</acronym> de la DTD DocBook, et non pas <acronym>SGML</acronym>,"
+" de même version. Ils seront généralement dans des paquets séparés."
+
+#. appendix/sect1/para/variablelist/varlistentry/term
+#: docguide.sgml:93
+msgid ""
+"<ulink "
+"url=\"https://github.com/docbook/wiki/wiki/DocBookXslStylesheets\">DocBook "
+"XSL Stylesheets</ulink>"
+msgstr ""
+"<ulink "
+"url=\"https://github.com/docbook/wiki/wiki/DocBookXslStylesheets\">DocBook "
+"XSL Stylesheets</ulink>"
+
+#. appendix/sect1/para/variablelist/varlistentry/listitem/para
+#: docguide.sgml:96
+msgid ""
+"These contain the processing instructions for converting the DocBook sources "
+"to other formats, such as <acronym>HTML</acronym>."
+msgstr ""
+"Ils contiennent les instructions de traitement pour convertir les sources "
+"DocBook vers d'autres formats, comme par exemple le <acronym>HTML</acronym>."
+
+#. appendix/sect1/para/variablelist/varlistentry/listitem/para
+#: docguide.sgml:102
+msgid ""
+"The minimum required version is currently 1.77.0, but it is recommended to "
+"use the latest available version for best results."
+msgstr ""
+"La version minimale requise est actuellement la 1.77.0, mais il est "
+"recommandé d'utiliser la dernière version disponible pour de meilleurs "
+"résultats."
+
+#. appendix/sect1/para/variablelist/varlistentry/term
+#: docguide.sgml:109
+msgid ""
+"<ulink url=\"http://xmlsoft.org/\">Libxml2</ulink> for "
+"<command>xmllint</command>"
+msgstr ""
+"<ulink url=\"http://xmlsoft.org/\">Libxml2</ulink> for "
+"<command>xmllint</command>"
+
+#. appendix/sect1/para/variablelist/varlistentry/listitem/para
+#: docguide.sgml:112
+msgid ""
+"This library and the <command>xmllint</command> tool it contains are used for"
+" processing XML. Many developers will already have "
+"<application>Libxml2</application> installed, because it is also used when "
+"building the PostgreSQL code. Note, however, that <command>xmllint</command> "
+"might need to be installed from a separate subpackage."
+msgstr ""
+"Cette bibliothèque et l'outil <command>xmllint</command> qu'il contient sont "
+"utilisés pour traiter du XML. Beaucoup de développeurs ont déjà "
+"<application>Libxml2</application> installé car il est aussi utilisé lors de "
+"la compilation de PostgreSQL. Néanmoins, notez que <command>xmllint</command>"
+" doit être installé à partir d'un sous-paquet séparé."
+
+#. appendix/sect1/para/variablelist/varlistentry/term
+#: docguide.sgml:123
+msgid ""
+"<ulink url=\"http://xmlsoft.org/XSLT/\">Libxslt</ulink> for "
+"<command>xsltproc</command>"
+msgstr ""
+"<ulink url=\"http://xmlsoft.org/XSLT/\">Libxslt</ulink> pour "
+"<command>xsltproc</command>"
+
+#. appendix/sect1/para/variablelist/varlistentry/listitem/para
+#: docguide.sgml:126
+msgid ""
+"<command>xsltproc</command> is an XSLT processor, that is, a program to "
+"convert XML to other formats using XSLT stylesheets."
+msgstr ""
+"<command>xsltproc</command> est un processeur XSLT, c'est-à-dire, un "
+"programme pour convertir le XML vers d'autres formats en utilisant des "
+"fichiers de style XSLT."
+
+#. appendix/sect1/para/variablelist/varlistentry/term
+#: docguide.sgml:133
+msgid "<ulink url=\"https://xmlgraphics.apache.org/fop/\">FOP</ulink>"
+msgstr "<ulink url=\"https://xmlgraphics.apache.org/fop/\">FOP</ulink>"
+
+#. appendix/sect1/para/variablelist/varlistentry/listitem/para
+#: docguide.sgml:136
+msgid ""
+"This is a program for converting, among other things, XML to PDF. It is "
+"needed only if you want to build the documentation in PDF format."
+msgstr ""
+"Il s'agit d'un programme pour convertir, entre autres choses, du XML vers du "
+"PDF. Il est uniquement nécessaire si vous voulez construire la documentation "
+"au format PDF."
+
+#. appendix/sect1/para
+#: docguide.sgml:145
+msgid ""
+"We have documented experience with several installation methods for the "
+"various tools that are needed to process the documentation. These will be "
+"described below. There might be some other packaged distributions for these "
+"tools. Please report package status to the documentation mailing list, and we"
+" will include that information here."
+msgstr ""
+"Différentes méthodes d'installation sont détaillées ci-après pour les divers "
+"outils nécessaires au traitement de la documentation. Il peut exister "
+"d'autres types de distributions empaquetées de ces outils. Tout changement du"
+" statut d'un paquetage peut être rapporté auprès de la liste de discussion de"
+" la documentation, afin d'inclure ces informations ici-même."
+
+#. appendix/sect1/sect2/title
+#: docguide.sgml:154
+msgid "Installation on Fedora, RHEL, and Derivatives"
+msgstr "Installation sur Fedora, RHEL et dérivés"
+
+#. appendix/sect1/sect2/para
+#: docguide.sgml:157
+msgid "To install the required packages, use:"
+msgstr "Pour installer les packages requis, lancez&nbsp;:"
+
+#. appendix/sect1/sect2/title
+#: docguide.sgml:165
+msgid "Installation on FreeBSD"
+msgstr "Installation sur FreeBSD"
+
+#. appendix/sect1/sect2/para
+#: docguide.sgml:168
+msgid "To install the required packages with <command>pkg</command>, use:"
+msgstr ""
+"Pour installer les paquets requis avec <command>pkg</command>, utiliser :"
+
+#. appendix/sect1/sect2/para
+#: docguide.sgml:175
+msgid ""
+"When building the documentation from the <filename>doc</filename> directory "
+"you'll need to use <command>gmake</command>, because the makefile provided is"
+" not suitable for FreeBSD's <command>make</command>."
+msgstr ""
+"Quand vous compilez la documentation depuis le répertoire "
+"<filename>doc</filename> vous aurez besoin d'utiliser "
+"<command>gmake</command>, car le makefile fourni n'est pas correct pour le "
+"<command>make</command> de FreeBSD."
+
+#. appendix/sect1/sect2/title
+#: docguide.sgml:182
+msgid "Debian Packages"
+msgstr "Paquetages Debian"
+
+#. appendix/sect1/sect2/para
+#: docguide.sgml:185
+msgid ""
+"There is a full set of packages of the documentation tools available for "
+"<productname>Debian GNU/Linux</productname>. To install, simply use:"
+msgstr ""
+"Un ensemble complet de paquetages d'outils de documentation est disponible "
+"pour <productname>Debian GNU/Linux</productname>. Pour l'installer, il suffit"
+" de taper&nbsp;:"
+
+#. appendix/sect1/sect2/title
+#: docguide.sgml:195
+msgid "macOS"
+msgstr "macOS"
+
+#. appendix/sect1/sect2/para
+#: docguide.sgml:198
+msgid "If you use MacPorts, the following will get you set up:"
+msgstr ""
+"Si vous utilisez MacPorts, les commandes suivantes vous aideront à la "
+"configuration du système&nbsp;:"
+
+#. appendix/sect1/sect2/para
+#: docguide.sgml:202
+msgid "If you use Homebrew, use this:"
+msgstr "Si vous utilisez Homebrew, utilisez plutôt ceci&nbsp;:"
+
+#. appendix/sect1/sect2/para
+#: docguide.sgml:209
+msgid ""
+"The Homebrew-supplied programs require the following environment variable to "
+"be set. For Intel based machines, use this:"
+msgstr ""
+"Le programme fourni par Homebrew requiert la configuration de la variable "
+"d'environnement suivante&nbsp;:"
+
+#. appendix/sect1/sect2/para
+#: docguide.sgml:214
+msgid "On Apple Silicon based machines, use this:"
+msgstr "Sur les machines Apple Silicon, utilisez ceci&nbsp;:"
+
+#. appendix/sect1/sect2/para
+#: docguide.sgml:218
+msgid "Without it, <command>xsltproc</command> will throw errors like this:"
+msgstr ""
+"Sans cela, <command>xsltproc</command> renverra ce genre d'erreurs&nbsp;:"
+
+#. appendix/sect1/sect2/para
+#: docguide.sgml:227
+msgid ""
+"While it is possible to use the Apple-provided versions of "
+"<command>xmllint</command> and <command>xsltproc</command> instead of those "
+"from MacPorts or Homebrew, you'll still need to install the DocBook DTD and "
+"stylesheets, and set up a catalog file that points to them."
+msgstr ""
+"Alors qu'il est possible d'utiliser les versions fournies par Apple de "
+"<command>xmllint</command> et <command>xsltproc</command> à la place de "
+"celles fournies par MacPorts ou Homebrew, vous aurez toujours besoin "
+"d'installer les DTD et feuilles de style DocBook, et de configurer un fichier"
+" catalogue qui pointe vers eux."
+
+#. appendix/sect1/sect2/title
+#: docguide.sgml:236
+msgid "Detection by <command>configure</command>"
+msgstr "Détection par <command>configure</command>"
+
+#. appendix/sect1/sect2/para
+#: docguide.sgml:239
+msgid ""
+"Before you can build the documentation you need to run the "
+"<filename>configure</filename> script, as you would when building the "
+"<productname>PostgreSQL</productname> programs themselves. Check the output "
+"near the end of the run; it should look something like this:"
+msgstr ""
+"Avant de pouvoir construire la documentation, le script "
+"<filename>configure</filename> doit être lancé, comme cela se fait pour la "
+"construction des programmes <productname>PostgreSQL</productname> eux-mêmes. "
+"La fin de l'affichage de l'exécution de ce script doit ressembler à&nbsp;:"
+
+#. appendix/sect1/sect2/para
+#: docguide.sgml:250
+msgid ""
+"If <filename>xmllint</filename> or <filename>xsltproc</filename> is not "
+"found, you will not be able to build any of the documentation. "
+"<filename>fop</filename> is only needed to build the documentation in PDF "
+"format. <filename>dbtoepub</filename> is only needed to build the "
+"documentation in EPUB format."
+msgstr ""
+"Si <filename>xmllint</filename> ou <filename>xsltproc</filename> est "
+"introuvable, vous ne pourrez pas construire la documentation. "
+"<filename>fop</filename> est seulement nécessaire pour construire la "
+"documentation en PDF. <filename>dbtoepub</filename> est seulement nécessaire "
+"pour construire la documentation en EPUB."
+
+#. appendix/sect1/sect2/para
+#: docguide.sgml:259
+msgid ""
+"If necessary, you can tell <filename>configure</filename> where to find these"
+" programs, for example"
+msgstr ""
+"Si nécessaire, vous pouvez indiquer à <filename>configure</filename> où "
+"trouver ces programmes, par exemple"
+
+#. appendix/sect1/sect2/para
+#: docguide.sgml:267
+msgid ""
+"If you prefer to build <productname>PostgreSQL</productname> using Meson, "
+"instead run <command>meson setup</command> as described in <xref "
+"linkend=\"install-meson\"/>, and then see <xref linkend=\"docguide-build-"
+"meson\"/>."
+msgstr ""
+"Si vous préférez construire <productname>PostgreSQL</productname> en "
+"utilisant Meson, exécutez à la place <command>meson setup</command> comme "
+"décrit dans <xref linkend=\"install-meson\"/>, et ensuite allez voir <xref "
+"linkend=\"docguide-build-meson\"/>."
+
+#. appendix/sect1/title
+#: docguide.sgml:276
+msgid "Building the Documentation with Make"
+msgstr "Construire la documentation avec Make"
+
+#. appendix/sect1/para
+#: docguide.sgml:279
+msgid ""
+"Once you have everything set up, change to the directory "
+"<filename>doc/src/sgml</filename> and run one of the commands described in "
+"the following subsections to build the documentation. (Remember to use GNU "
+"make.)"
+msgstr ""
+"Lorsque tout est en place, se placer dans le répertoire "
+"<filename>doc/src/sgml</filename> et lancer une des commandes décrites dans "
+"les sections suivantes afin de produire la documentation. (Il est impératif "
+"d'utiliser la version GNU de make.)"
+
+#. appendix/sect1/sect2/title
+#: docguide.sgml:286
+msgid "HTML"
+msgstr "HTML"
+
+#. appendix/sect1/sect2/para
+#: docguide.sgml:289
+msgid "To build the <acronym>HTML</acronym> version of the documentation:"
+msgstr ""
+"Pour engendrer la version <acronym>HTML</acronym> de la documentation, "
+"effectuer&nbsp;:"
+
+#. appendix/sect1/sect2/para
+#: docguide.sgml:293
+msgid ""
+"This is also the default target. The output appears in the subdirectory "
+"<filename>html</filename>."
+msgstr ""
+"Il s'agit également de la cible par défaut. La sortie apparaît dans le sous-"
+"répertoire <filename>html</filename>."
+
+#. appendix/sect1/sect2/para
+#: docguide.sgml:298
+msgid ""
+"To produce HTML documentation with the stylesheet used on <ulink "
+"url=\"https://www.postgresql.org/docs/current/\">postgresql.org</ulink> "
+"instead of the default simple style use:"
+msgstr ""
+"Pour générer la documentation HTML avec la feuille de style utilisée sur "
+"<ulink "
+"url=\"https://www.postgresql.org/docs/current/\">postgresql.org</ulink> à la "
+"place de la feuille de style par défaut, utilisez&nbsp;:"
+
+#. appendix/sect1/sect2/para
+#: docguide.sgml:307
+msgid ""
+"If the <literal>STYLE=website</literal> option is used, the generated HTML "
+"files include references to stylesheets hosted on <ulink "
+"url=\"https://www.postgresql.org/docs/current/\">postgresql.org</ulink> and "
+"require network access to view."
+msgstr ""
+"Si l'option <literal>STYLE=website</literal> est utilisé, les fichiers HTML "
+"générés incluent des références aux feuilles de style intégrées sur <ulink "
+"url=\"https://www.postgresql.org/docs/current/\">postgresql.org</ulink> et "
+"nécessite l'accès réseau pour les visualiser."
+
+#. appendix/sect1/sect2/title
+#: docguide.sgml:315
+msgid "Manpages"
+msgstr "Pages man (de manuel)"
+
+#. appendix/sect1/sect2/para
+#: docguide.sgml:318
+msgid ""
+"We use the DocBook XSL stylesheets to convert "
+"<productname>DocBook</productname> <sgmltag>refentry</sgmltag> pages to *roff"
+" output suitable for man pages. To create the man pages, use the command:"
+msgstr ""
+"Nous utilisons les feuilles de style XSL DocBook pour convertir les pages de "
+"références <productname>DocBook</productname> dans un format *roff compatible"
+" avec les pages man. Pour créer les pages man, utiliser les commandes&nbsp;:"
+
+#. appendix/sect1/sect2/title
+#: docguide.sgml:329
+msgid "PDF"
+msgstr "PDF"
+
+#. appendix/sect1/sect2/para
+#: docguide.sgml:332
+msgid ""
+"To produce a PDF rendition of the documentation using "
+"<productname>FOP</productname>, you can use one of the following commands, "
+"depending on the preferred paper format:"
+msgstr ""
+"Pour produire un rendu PDF de la documentation en utilisant "
+"<productname>FOP</productname>, vous pouvez utiliser l'une des commandes "
+"suivantes, en fonction du format de papier préféré :"
+
+#. appendix/sect1/sect2/para/itemizedlist/listitem/para
+#: docguide.sgml:339
+msgid "For A4 format:"
+msgstr "Pour un format A4&nbsp;:"
+
+#. appendix/sect1/sect2/para/itemizedlist/listitem/para
+#: docguide.sgml:348
+msgid "For U.S. letter format:"
+msgstr "Pour un format U.S. letter&nbsp;:"
+
+#. appendix/sect1/sect2/para
+#: docguide.sgml:358
+msgid ""
+"Because the PostgreSQL documentation is fairly big, "
+"<productname>FOP</productname> will require a significant amount of memory. "
+"Because of that, on some systems, the build will fail with a memory-related "
+"error message. This can usually be fixed by configuring Java heap settings in"
+" the configuration file <filename>~/.foprc</filename>, for example:"
+msgstr ""
+"Puisque la documentation de PostgreSQL est assez grosse, "
+"<productname>FOP</productname> nécessitera une quantité de mémoire "
+"significative. À cause de ça, sur certains systèmes, la compilation échouera "
+"avec un message d'erreur lié à la mémoire. Cela peut généralement être "
+"corrigé en configurant les réglages de mémoire Java dans le fichier de "
+"configuration <filename>~/.foprc</filename>, par exemple :"
+
+#. appendix/sect1/sect2/para
+#: docguide.sgml:372
+msgid ""
+"There is a minimum amount of memory that is required, and to some extent more"
+" memory appears to make things a bit faster. On systems with very little "
+"memory (less than 1 GB), the build will either be very slow due to swapping "
+"or will not work at all."
+msgstr ""
+"Il y a une quantité minimale de mémoire qui est nécessaire, et utiliser plus "
+"de mémoire à l'air de rendre les choses plus rapides jusqu'à un certain "
+"point. Sur les systèmes disposant de très peu de mémoire (moins d'1 Go), la "
+"compilation sera soit très lente du faire de l'utilisation du SWAP ou ne "
+"fonctionnera pas du tout."
+
+#. appendix/sect1/sect2/para
+#: docguide.sgml:379
+msgid ""
+"In its default configuration <productname>FOP</productname> will emit an "
+"<literal>INFO</literal> message for each page. The log level can be changed "
+"via <filename>~/.foprc</filename>:"
+msgstr ""
+"Dans sa configuration par défaut, <productname>FOP</productname> émettra un "
+"message <literal>INFO</literal> pour chaque page. Le niveau de trace peut "
+"être changé via le fichier <filename>~/.foprc</filename>&nbsp;:"
+
+#. appendix/sect1/sect2/para
+#: docguide.sgml:389
+msgid ""
+"Other XSL-FO processors can also be used manually, but the automated build "
+"process only supports FOP."
+msgstr ""
+"D'autres processeurs XSL-FO peuvent également être utilisés manuellement, "
+"mais le processus de compilation automatique ne supporte que FOP."
+
+#. appendix/sect1/sect2/title
+#: docguide.sgml:395
+msgid "Syntax Check"
+msgstr "Vérification syntaxique"
+
+#. appendix/sect1/sect2/para
+#: docguide.sgml:398
+msgid ""
+"Building the documentation can take very long. But there is a method to just "
+"check the correct syntax of the documentation files, which only takes a few "
+"seconds:"
+msgstr ""
+"Fabriquer la documentation peut prendre beaucoup de temps. Il existe "
+"cependant une méthode, qui ne prend que quelques secondes, permettant juste "
+"de vérifier que la syntaxe est correcte dans les fichiers de "
+"documentation&nbsp;:"
+
+#. appendix/sect1/title
+#: docguide.sgml:410
+msgid "Building the Documentation with Meson"
+msgstr "Construire la documentation avec Meson"
+
+#. appendix/sect1/para
+#: docguide.sgml:413
+msgid ""
+"To build the documentation using Meson, change to the "
+"<filename>build</filename> directory before running one of these commands, or"
+" add <option>-C build</option> to the command."
+msgstr ""
+"Deux options sont fournies pour construire la documentation en utilisant "
+"Meson. Positionnez-vous dans le répertoire <filename>build</filename> avant "
+"d'exécuter une de ces commandes, ou ajoutez <option>-C build</option> à la "
+"commande."
+
+#. appendix/sect1/para
+#: docguide.sgml:419
+msgid "To build just the <acronym>HTML</acronym> version of the documentation:"
+msgstr ""
+"Pour construire uniquement la version <acronym>HTML</acronym> de la "
+"documentation&nbsp;:"
+
+#. appendix/sect1/para
+#: docguide.sgml:423
+msgid ""
+"For a list of other documentation targets see <xref linkend=\"targets-meson-"
+"documentation\"/>. The output appears in the subdirectory "
+"<filename>build/doc/src/sgml</filename>."
+msgstr ""
+"Pour une liste des autres cibles de documentation, voir <xref "
+"linkend=\"targets-meson-documentation\"/>. La sortie apparaît dans le sous-"
+"répertoire <filename>build/doc/src/sgml</filename>."
+
+#. appendix/sect1/title
+#: docguide.sgml:433
+msgid "Documentation Authoring"
+msgstr "Écriture de la documentation"
+
+#. appendix/sect1/para
+#: docguide.sgml:436
+msgid ""
+"The documentation sources are most conveniently modified with an editor that "
+"has a mode for editing XML, and even more so if it has some awareness of XML "
+"schema languages so that it can know about <productname>DocBook</productname>"
+" syntax specifically."
+msgstr ""
+"Les sources de la documentation sont généralement modifiés avec un éditeur "
+"disposant d'un mode d'édition XML, et encore plus s'il a certaines "
+"connaissances des langages du schéma XML pour qu'il puisse connaître la "
+"syntaxe <productname>DocBook</productname>."
+
+#. appendix/sect1/para
+#: docguide.sgml:443
+msgid ""
+"Note that for historical reasons the documentation source files are named "
+"with an extension <filename>.sgml</filename> even though they are now XML "
+"files. So you might need to adjust your editor configuration to set the "
+"correct mode."
+msgstr ""
+"Notez que pour des raisons historiques, les fichiers sources de la "
+"documentation sont nommés avec une extension <filename>.sgml</filename> même "
+"si ce sont maintenant des fichiers XML. Donc vous aurez besoin d'ajuster la "
+"configuration de votre éditeur pour configurer le bon mode."
+
+#. appendix/sect1/sect2/title
+#: docguide.sgml:450
+msgid "Emacs"
+msgstr "Emacs"
+
+#. appendix/sect1/sect2/para
+#: docguide.sgml:453
+msgid ""
+"<productname>nXML Mode</productname>, which ships with "
+"<productname>Emacs</productname>, is the most common mode for editing "
+"<acronym>XML</acronym> documents with <productname>Emacs</productname>. It "
+"will allow you to use <application>Emacs</application> to insert tags and "
+"check markup consistency, and it supports <productname>DocBook</productname> "
+"out of the box. Check the <ulink "
+"url=\"https://www.gnu.org/software/emacs/manual/html_mono/nxml-mode.html\"> "
+"nXML manual</ulink> for detailed documentation."
+msgstr ""
+"<productname>nXML Mode</productname>, qui est fourni avec "
+"<productname>Emacs</productname>, est le mode le plus commun pour éditer des "
+"documents <acronym>XML</acronym> avec <productname>Emacs</productname>. Il "
+"vous permettra d'utiliser <application>Emacs</application> pour insérer les "
+"balises et vérifier la cohérence des balises. Il supporte "
+"<productname>DocBook</productname> directement. Vérifiez le <ulink "
+"url=\"https://www.gnu.org/software/emacs/manual/html_mono/nxml-mode.html\"> "
+"manuel nXML</ulink> pour une documentation détaillée."
+
+#. appendix/sect1/sect2/para
+#: docguide.sgml:464
+msgid ""
+"<filename>src/tools/editors/emacs.samples</filename> contains recommended "
+"settings for this mode."
+msgstr ""
+"<filename>src/tools/editors/emacs.samples</filename> contient les "
+"configurations recommendées pour ce mode."
+
+#. appendix/sect1/title
+#: docguide.sgml:473
+msgid "Style Guide"
+msgstr "Guide des styles"
+
+#. appendix/sect1/sect2/title
+#: docguide.sgml:476
+msgid "Reference Pages"
+msgstr "Pages de références"
+
+#. appendix/sect1/sect2/para
+#: docguide.sgml:479
+msgid ""
+"Reference pages should follow a standard layout. This allows users to find "
+"the desired information more quickly, and it also encourages writers to "
+"document all relevant aspects of a command. Consistency is not only desired "
+"among <productname>PostgreSQL</productname> reference pages, but also with "
+"reference pages provided by the operating system and other packages. Hence "
+"the following guidelines have been developed. They are for the most part "
+"consistent with similar guidelines established by various operating systems."
+msgstr ""
+"Les pages de références obéissent à des règles de standardisation. De cette "
+"façon, les utilisateurs retrouvent plus rapidement l'information souhaitée, "
+"et cela encourage également les rédacteurs à documenter tous les aspects "
+"relatifs à une commande. Cette cohérence n'est pas uniquement souhaitée pour "
+"les pages de références <productname>PostgreSQL</productname>, mais également"
+" pour les pages de références fournies par le système d'exploitation et les "
+"autres paquetages. C'est pour cela que les règles suivantes ont été "
+"développées. Elles sont, pour la plupart, cohérentes avec les règles "
+"similaires établies pour différents systèmes d'exploitation."
+
+#. appendix/sect1/sect2/para
+#: docguide.sgml:491
+msgid ""
+"Reference pages that describe executable commands should contain the "
+"following sections, in this order. Sections that do not apply can be omitted."
+" Additional top-level sections should only be used in special circumstances; "
+"often that information belongs in the <quote>Usage</quote> section."
+msgstr ""
+"Les pages de référence qui décrivent des commandes exécutables doivent "
+"contenir les sections qui suivent dans l'ordre indiqué. Les sections qui ne "
+"sont pas applicables peuvent être omises. Des sections de premier niveau "
+"additionnelles ne doivent être utilisées que dans des circonstances "
+"particulières&nbsp;; dans la plupart des cas, les informations qui y "
+"figureraient relèvent de la section <quote>Usage</quote>."
+
+#. appendix/sect1/sect2/para/variablelist/varlistentry/term
+#: docguide.sgml:499
+msgid "Name"
+msgstr "Nom"
+
+#. appendix/sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: docguide.sgml:502
+msgid ""
+"This section is generated automatically. It contains the command name and a "
+"half-sentence summary of its functionality."
+msgstr ""
+"Cette section est produite automatiquement. Elle contient le nom de la "
+"commande et une courte phrase résumant sa fonctionnalité."
+
+#. appendix/sect1/sect2/para/variablelist/varlistentry/term
+#: docguide.sgml:509
+msgid "Synopsis"
+msgstr "Synopsis"
+
+#. appendix/sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: docguide.sgml:512
+msgid ""
+"This section contains the syntax diagram of the command. The synopsis should "
+"normally not list each command-line option; that is done below. Instead, list"
+" the major components of the command line, such as where input and output "
+"files go."
+msgstr ""
+"Cette section contient le schéma syntaxique de la commande. Le synopsis ne "
+"doit en général pas lister toutes les options de la commande, cela se fait "
+"juste au dessous. À la place, il est important de lister les composantes "
+"majeures de la ligne de commande comme, par exemple, l'emplacement des "
+"fichiers d'entrée et sortie."
+
+#. appendix/sect1/sect2/para/variablelist/varlistentry/term
+#: docguide.sgml:521
+msgid "Description"
+msgstr "Description"
+
+#. appendix/sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: docguide.sgml:524
+msgid "Several paragraphs explaining what the command does."
+msgstr "Plusieurs paragraphes décrivant ce que permet de faire la commande."
+
+#. appendix/sect1/sect2/para/variablelist/varlistentry/term
+#: docguide.sgml:530
+msgid "Options"
+msgstr "Options"
+
+#. appendix/sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: docguide.sgml:533
+msgid ""
+"A list describing each command-line option. If there are a lot of options, "
+"subsections can be used."
+msgstr ""
+"Une liste décrivant chacune des options de la ligne de commande. S'il y a "
+"beaucoup d'options, il est possible d'utiliser des sous-sections."
+
+#. appendix/sect1/sect2/para/variablelist/varlistentry/term
+#: docguide.sgml:540
+msgid "Exit Status"
+msgstr "Code de sortie"
+
+#. appendix/sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: docguide.sgml:543
+msgid ""
+"If the program uses 0 for success and non-zero for failure, then you do not "
+"need to document it. If there is a meaning behind the different non-zero exit"
+" codes, list them here."
+msgstr ""
+"Si le programme utilise 0 en cas de succès et une valeur non-nulle dans le "
+"cas contraire, il n'est pas nécessaire de le documenter. S'il y a une "
+"signification particulière au code de retour différent de zéro, c'est ici "
+"qu'ils faut décrire les codes de retour."
+
+#. appendix/sect1/sect2/para/variablelist/varlistentry/term
+#: docguide.sgml:551
+msgid "Usage"
+msgstr "Usage"
+
+#. appendix/sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: docguide.sgml:554
+msgid ""
+"Describe any sublanguage or run-time interface of the program. If the program"
+" is not interactive, this section can usually be omitted. Otherwise, this "
+"section is a catch-all for describing run-time features. Use subsections if "
+"appropriate."
+msgstr ""
+"Décrire ici tout sous-programme ou interface de lancement du programme. Si le"
+" programme n'est pas interactif, cette section peut être omise. Dans les "
+"autres cas, cette section est un fourre-tout pour les fonctionnalités "
+"disponibles lors de l'utilisation du programme. Utiliser des sous-sections si"
+" cela est approprié."
+
+#. appendix/sect1/sect2/para/variablelist/varlistentry/term
+#: docguide.sgml:563
+msgid "Environment"
+msgstr "Environnement"
+
+#. appendix/sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: docguide.sgml:566
+msgid ""
+"List all environment variables that the program might use. Try to be "
+"complete; even seemingly trivial variables like <envar>SHELL</envar> might be"
+" of interest to the user."
+msgstr ""
+"Lister ici toute variable d'environnement utilisable. Il est préférable de ne"
+" rien omettre. Même des variables qui semblent triviales, comme "
+"<envar>SHELL</envar>, peuvent être d'un quelconque intérêt pour "
+"l'utilisateur."
+
+#. appendix/sect1/sect2/para/variablelist/varlistentry/term
+#: docguide.sgml:574
+msgid "Files"
+msgstr "Fichiers"
+
+#. appendix/sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: docguide.sgml:577
+msgid ""
+"List any files that the program might access implicitly. That is, do not list"
+" input and output files that were specified on the command line, but list "
+"configuration files, etc."
+msgstr ""
+"Lister tout fichier que le programme peut accéder, même implicitement. Les "
+"fichiers d'entrée ou de sortie indiqués sur la ligne de commande ne sont pas "
+"listés, mais plutôt les fichiers de configuration, etc."
+
+#. appendix/sect1/sect2/para/variablelist/varlistentry/term
+#: docguide.sgml:585
+msgid "Diagnostics"
+msgstr "Diagnostics"
+
+#. appendix/sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: docguide.sgml:588
+msgid ""
+"Explain any unusual output that the program might create. Refrain from "
+"listing every possible error message. This is a lot of work and has little "
+"use in practice. But if, say, the error messages have a standard format that "
+"the user can parse, this would be the place to explain it."
+msgstr ""
+"C'est ici que l'ont trouve l'explication de tout message inhabituel produit "
+"par le programme. Il est inutile de lister tous les messages d'erreur "
+"possibles. C'est un travail considérable et cela n'a que peu d'intérêt dans "
+"la pratique. En revanche, si les messages d'erreurs ont un format "
+"particulier, que l'utilisateur peut traiter, c'est dans cette section que ce "
+"format doit être décrit."
+
+#. appendix/sect1/sect2/para/variablelist/varlistentry/term
+#: docguide.sgml:598
+msgid "Notes"
+msgstr "Notes"
+
+#. appendix/sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: docguide.sgml:601
+msgid ""
+"Anything that doesn't fit elsewhere, but in particular bugs, implementation "
+"flaws, security considerations, compatibility issues."
+msgstr ""
+"Tout ce qui ne peut être contenu dans les autres sections peut être placé "
+"ici. En particulier les bogues, les carences d'une implantation, les "
+"considérations de sécurité et les problèmes de compatibilité."
+
+#. appendix/sect1/sect2/para/variablelist/varlistentry/term
+#: docguide.sgml:609 docguide.sgml:612
+msgid "Examples"
+msgstr "Exemples"
+
+#. appendix/sect1/sect2/para/variablelist/varlistentry/term
+#: docguide.sgml:618
+msgid "History"
+msgstr "Historique"
+
+#. appendix/sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: docguide.sgml:621
+msgid ""
+"If there were some major milestones in the history of the program, they might"
+" be listed here. Usually, this section can be omitted."
+msgstr ""
+"S'il y a eu des échéances majeures dans l'histoire du programme, elles "
+"peuvent être listées ici. Habituellement, cette section peut être omise."
+
+#. appendix/sect1/sect2/para/variablelist/varlistentry/term
+#: docguide.sgml:629
+msgid "Author"
+msgstr "Auteur"
+
+#. appendix/sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: docguide.sgml:632
+msgid "Author (only used in the contrib section)"
+msgstr "Auteur (seulement utilisé dans la section des modules supplémentaires)"
+
+#. appendix/sect1/sect2/para/variablelist/varlistentry/term
+#: docguide.sgml:638
+msgid "See Also"
+msgstr "Voir aussi"
+
+#. appendix/sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: docguide.sgml:641
+msgid ""
+"Cross-references, listed in the following order: other "
+"<productname>PostgreSQL</productname> command reference pages, "
+"<productname>PostgreSQL</productname> SQL command reference pages, citation "
+"of <productname>PostgreSQL</productname> manuals, other reference pages "
+"(e.g., operating system, other packages), other documentation. Items in the "
+"same group are listed alphabetically."
+msgstr ""
+"Des références croisées, listées dans l'ordre suivant&nbsp;: pages de "
+"référence vers d'autres commandes <productname>PostgreSQL</productname>, "
+"pages de référence de commandes SQL de <productname>PostgreSQL</productname>,"
+" citation des manuels <productname>PostgreSQL</productname>, autres pages de "
+"référence (système d'exploitation, autres paquetages, par exemple), autre "
+"documentation. Les éléments d'un même groupe sont listés dans l'ordre "
+"alphabétique."
+
+#. appendix/sect1/sect2/para
+#: docguide.sgml:656
+msgid ""
+"Reference pages describing SQL commands should contain the following "
+"sections: Name, Synopsis, Description, Parameters, Outputs, Notes, Examples, "
+"Compatibility, History, See Also. The Parameters section is like the Options "
+"section, but there is more freedom about which clauses of the command can be "
+"listed. The Outputs section is only needed if the command returns something "
+"other than a default command-completion tag. The Compatibility section should"
+" explain to what extent this command conforms to the SQL standard(s), or to "
+"which other database system it is compatible. The See Also section of SQL "
+"commands should list SQL commands before cross-references to programs."
+msgstr ""
+"Les pages de référence qui décrivent les commandes SQL doivent contenir les "
+"sections suivantes&nbsp;: <quote>Nom</quote>, <quote>Synopsis</quote>, "
+"<quote>Description</quote>, <quote>Paramètres</quote>, "
+"<quote>Sorties</quote>, <quote>Notes</quote>, <quote>Exemples</quote>, "
+"<quote>Compatibilité</quote>, <quote>Historique</quote>, <quote>Voir "
+"aussi</quote>. La section <quote>Paramètres</quote> est identique à la "
+"section <quote>Options</quote> mais elle offre plus de liberté sur les "
+"clauses qui peuvent être listées. La section <quote>Sorties</quote> n'est "
+"nécessaire que si la commande renvoie autre chose qu'un complément de "
+"commande par défaut. La section <quote>Compatibilité</quote> doit expliquer "
+"dans quelle mesure une commande se conforme au standard SQL, ou avec quel "
+"autre système de gestion de base de données elle est compatible. La section "
+"<quote>Voir aussi</quote> des commandes SQL doit lister les commandes SQL "
+"avant de faire référence aux programmes."

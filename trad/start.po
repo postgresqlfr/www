@@ -1,0 +1,630 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 53 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. chapter/title
+#: start.sgml:4
+msgid "Getting Started"
+msgstr "Démarrage"
+
+#. chapter/sect1/title
+#: start.sgml:7
+msgid "Installation"
+msgstr "Installation"
+
+#. chapter/sect1/para
+#: start.sgml:10
+msgid ""
+"Before you can use <productname>PostgreSQL</productname> you need to install "
+"it, of course. It is possible that <productname>PostgreSQL</productname> is "
+"already installed at your site, either because it was included in your "
+"operating system distribution or because the system administrator already "
+"installed it. If that is the case, you should obtain information from the "
+"operating system documentation or your system administrator about how to "
+"access <productname>PostgreSQL</productname>."
+msgstr ""
+"Avant de pouvoir utiliser <productname>PostgreSQL</productname>, vous devez "
+"l'installer. Il est possible que <productname>PostgreSQL</productname> soit "
+"déjà installé dans votre environnement, soit parce qu'il est inclus dans "
+"votre distribution, soit parce que votre administrateur système s'en est "
+"chargé. Dans ce cas, vous devriez obtenir les informations nécessaires pour "
+"accéder à <productname>PostgreSQL</productname> dans la documentation de "
+"votre distribution ou de la part de votre administrateur."
+
+#. chapter/sect1/para
+#: start.sgml:21
+msgid ""
+"If you are not sure whether <productname>PostgreSQL</productname> is already "
+"available or whether you can use it for your experimentation then you can "
+"install it yourself. Doing so is not hard and it can be a good exercise. "
+"<productname>PostgreSQL</productname> can be installed by any unprivileged "
+"user; no superuser (<systemitem>root</systemitem>) access is required."
+msgstr ""
+"Si vous n'êtes pas sûr que <productname>PostgreSQL</productname> soit déjà "
+"disponible ou que vous puissiez l'utiliser pour vos tests, vous avez la "
+"possibilité de l'installer vous-même. Le faire n'est pas difficile et peut "
+"être un bon exercice. <productname>PostgreSQL</productname> peut être "
+"installé par n'importe quel utilisateur sans droit particulier. Aucun accès "
+"administrateur (<systemitem>root</systemitem>) n'est requis."
+
+#. chapter/sect1/para
+#: start.sgml:31
+msgid ""
+"If you are installing <productname>PostgreSQL</productname> yourself, then "
+"refer to <xref linkend=\"installation\"/> for instructions on installation, "
+"and return to this guide when the installation is complete. Be sure to follow"
+" closely the section about setting up the appropriate environment variables."
+msgstr ""
+"Si vous installez <productname>PostgreSQL</productname> vous-même, référez-"
+"vous au <xref linkend=\"installation\"/>, pour les instructions sur "
+"l'installation, puis revenez à ce guide quand l'installation est terminée. "
+"Nous vous conseillons de suivre attentivement la section sur la configuration"
+" des variables d'environnement appropriées."
+
+#. chapter/sect1/para
+#: start.sgml:40
+msgid ""
+"If your site administrator has not set things up in the default way, you "
+"might have some more work to do. For example, if the database server machine "
+"is a remote machine, you will need to set the <envar>PGHOST</envar> "
+"environment variable to the name of the database server machine. The "
+"environment variable <envar>PGPORT</envar> might also have to be set. The "
+"bottom line is this: if you try to start an application program and it "
+"complains that it cannot connect to the database, you should consult your "
+"site administrator or, if that is you, the documentation to make sure that "
+"your environment is properly set up. If you did not understand the preceding "
+"paragraph then read the next section."
+msgstr ""
+"Si votre administrateur n'a pas fait une installation par défaut, vous pouvez"
+" avoir à effectuer un paramétrage supplémentaire. Par exemple, si le serveur "
+"de bases de données est une machine distante, vous aurez besoin de configurer"
+" la variable d'environnement <envar>PGHOST</envar> avec le nom du serveur de "
+"bases de données. Il sera aussi peut-être nécessaire de configurer la "
+"variable d'environnement <envar>PGPORT</envar>. La démarche est la "
+"suivante&nbsp;: si vous essayez de démarrer un programme et qu'il se plaint "
+"de ne pas pouvoir se connecter à la base de données, vous devez consulter "
+"votre administrateur ou, si c'est vous, la documentation pour être sûr que "
+"votre environnement est correctement paramétré. Si vous n'avez pas compris le"
+" paragraphe précédent, lisez donc la prochaine section."
+
+#. chapter/sect1/title
+#: start.sgml:56
+msgid "Architectural Fundamentals"
+msgstr "Concepts architecturaux de base"
+
+#. chapter/sect1/para
+#: start.sgml:59
+msgid ""
+"Before we proceed, you should understand the basic "
+"<productname>PostgreSQL</productname> system architecture. Understanding how "
+"the parts of <productname>PostgreSQL</productname> interact will make this "
+"chapter somewhat clearer."
+msgstr ""
+"Avant de continuer, vous devez connaître les bases de l'architecture système "
+"de <productname>PostgreSQL</productname>. Comprendre comment les parties de "
+"<productname>PostgreSQL</productname> interagissent entre elles rendra ce "
+"chapitre un peu plus clair."
+
+#. chapter/sect1/para
+#: start.sgml:67
+msgid ""
+"In database jargon, <productname>PostgreSQL</productname> uses a "
+"client/server model. A <productname>PostgreSQL</productname> session consists"
+" of the following cooperating processes (programs):"
+msgstr ""
+"Dans le jargon des bases de données, <productname>PostgreSQL</productname> "
+"utilise un modèle client/serveur. Une session "
+"<productname>PostgreSQL</productname> est le résultat de la coopération des "
+"processus (programmes) suivants&nbsp;:"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: start.sgml:75
+msgid ""
+"A server process, which manages the database files, accepts connections to "
+"the database from client applications, and performs database actions on "
+"behalf of the clients. The database server program is called "
+"<filename>postgres</filename>."
+msgstr ""
+"Un processus serveur, qui gère les fichiers de la base de données, accepte "
+"les connexions à la base de la part des applications clientes et effectue sur"
+" la base les actions des clients. Le programme serveur est appelé "
+"<filename>postgres</filename>."
+
+#. chapter/sect1/para/itemizedlist/listitem/para/indexterm/primary
+#: start.sgml:80
+msgid "postgres"
+msgstr "postgres"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: start.sgml:86
+msgid ""
+"The user's client (frontend) application that wants to perform database "
+"operations. Client applications can be very diverse in nature: a client could"
+" be a text-oriented tool, a graphical application, a web server that accesses"
+" the database to display web pages, or a specialized database maintenance "
+"tool. Some client applications are supplied with the "
+"<productname>PostgreSQL</productname> distribution; most are developed by "
+"users."
+msgstr ""
+"L'application cliente (l'application de l'utilisateur), qui veut effectuer "
+"des opérations sur la base de données. Les applications clientes peuvent être"
+" de natures très différentes&nbsp;: un client peut être un outil texte, une "
+"application graphique, un serveur web qui accède à la base de données pour "
+"afficher des pages web ou un outil spécialisé dans la maintenance de bases de"
+" données. Certaines applications clientes sont fournies avec "
+"<productname>PostgreSQL</productname>&nbsp;; la plupart sont développées par "
+"les utilisateurs."
+
+#. chapter/sect1/para
+#: start.sgml:101
+msgid ""
+"As is typical of client/server applications, the client and the server can be"
+" on different hosts. In that case they communicate over a TCP/IP network "
+"connection. You should keep this in mind, because the files that can be "
+"accessed on a client machine might not be accessible (or might only be "
+"accessible using a different file name) on the database server machine."
+msgstr ""
+"Comme souvent avec les applications client/serveur, le client et le serveur "
+"peuvent être sur des hôtes différents. Dans ce cas, ils communiquent à "
+"travers une connexion réseau TCP/IP. Vous devez garder cela à l'esprit, car "
+"les fichiers qui sont accessibles sur la machine cliente peuvent ne pas "
+"l'être (ou l'être seulement en utilisant des noms de fichiers différents) sur"
+" la machine exécutant le serveur de bases de données."
+
+#. chapter/sect1/para
+#: start.sgml:110
+msgid ""
+"The <productname>PostgreSQL</productname> server can handle multiple "
+"concurrent connections from clients. To achieve this it starts "
+"(<quote>forks</quote>) a new process for each connection. From that point on,"
+" the client and the new server process communicate without intervention by "
+"the original <filename>postgres</filename> process. Thus, the supervisor "
+"server process is always running, waiting for client connections, whereas "
+"client and associated server processes come and go. (All of this is of course"
+" invisible to the user. We only mention it here for completeness.)"
+msgstr ""
+"Le serveur <productname>PostgreSQL</productname> peut traiter de multiples "
+"connexions simultanées depuis les clients. Dans ce but, il démarre un nouveau"
+" processus pour chaque connexion. À ce moment, le client et le nouveau "
+"processus serveur communiquent sans intervention de la part du processus "
+"<filename>postgres</filename> original. Ainsi, le processus serveur principal"
+" s'exécute toujours, attendant de nouvelles connexions clientes, tandis que "
+"le client et les processus serveur associés vont et viennent (bien sûr, tout "
+"ceci est invisible pour l'utilisateur&nbsp;; nous le mentionnons ici "
+"seulement par exhaustivité)."
+
+#. chapter/sect1/title
+#: start.sgml:125
+msgid "Creating a Database"
+msgstr "Création d'une base de données"
+
+#. chapter/sect1/indexterm/primary
+#: start.sgml:128
+msgid "database"
+msgstr "base"
+
+#. chapter/sect1/indexterm/secondary
+#: start.sgml:129
+msgid "creating"
+msgstr "création"
+
+#. chapter/sect1/indexterm/primary
+#: start.sgml:133
+msgid "createdb"
+msgstr "createdb"
+
+#. chapter/sect1/para
+#: start.sgml:137
+msgid ""
+"The first test to see whether you can access the database server is to try to"
+" create a database. A running <productname>PostgreSQL</productname> server "
+"can manage many databases. Typically, a separate database is used for each "
+"project or for each user."
+msgstr ""
+"Le premier test pour voir si vous pouvez accéder au serveur de bases de "
+"données consiste à essayer de créer une base. Un serveur "
+"<productname>PostgreSQL</productname> peut gérer plusieurs bases de données. "
+"Généralement, une base de données distincte est utilisée pour chaque projet "
+"ou pour chaque utilisateur."
+
+#. chapter/sect1/para
+#: start.sgml:145
+msgid ""
+"Possibly, your site administrator has already created a database for your "
+"use. In that case you can omit this step and skip ahead to the next section."
+msgstr ""
+"Il est possible que votre administrateur ait déjà créé une base pour vous. "
+"Dans ce cas, vous pouvez omettre cette étape et aller directement à la "
+"prochaine section."
+
+#. chapter/sect1/para
+#: start.sgml:151
+msgid ""
+"To create a new database from the command line, in this example named "
+"<literal>mydb</literal>, you use the following command:"
+msgstr ""
+"Pour créer une nouvelle base à partir de la ligne de commande, nommée "
+"<literal>ma_base</literal> dans cet exemple, utilisez la commande "
+"suivante&nbsp;:"
+
+#. chapter/sect1/para
+#: start.sgml:156
+msgid ""
+"If this produces no response then this step was successful and you can skip "
+"over the remainder of this section."
+msgstr ""
+"Si cette commande ne fournit aucune réponse, cette étape est réussie et vous "
+"pouvez sauter le reste de cette section."
+
+#. chapter/sect1/para
+#: start.sgml:161
+msgid "If you see a message similar to:"
+msgstr "Si vous voyez un message similaire à&nbsp;:"
+
+#. chapter/sect1/para
+#: start.sgml:165
+msgid ""
+"then <productname>PostgreSQL</productname> was not installed properly. Either"
+" it was not installed at all or your shell's search path was not set to "
+"include it. Try calling the command with an absolute path instead:"
+msgstr ""
+"alors <productname>PostgreSQL</productname> n'a pas été installé "
+"correctement. Soit il n'a pas été installé du tout, soit le chemin système "
+"n'a pas été configuré pour l'inclure. Essayez d'appeler la commande avec le "
+"chemin absolu&nbsp;:"
+
+#. chapter/sect1/para
+#: start.sgml:171
+msgid ""
+"The path at your site might be different. Contact your site administrator or "
+"check the installation instructions to correct the situation."
+msgstr ""
+"Le chemin sur votre serveur peut être différent. Contactez votre "
+"administrateur ou vérifiez dans les instructions d'installation pour corriger"
+" la commande."
+
+#. chapter/sect1/para
+#: start.sgml:177 start.sgml:188
+msgid "Another response could be this:"
+msgstr "Voici une autre réponse possible&nbsp;:"
+
+#. chapter/sect1/para
+#: start.sgml:182
+msgid ""
+"This means that the server was not started, or it is not listening where "
+"<command>createdb</command> expects to contact it. Again, check the "
+"installation instructions or consult the administrator."
+msgstr ""
+"Cela signifie que le serveur n'était pas démarré, ou qu'il n'écoutait pas là "
+"où <command>createdb</command> s'attendait à le contacter. Une fois encore, "
+"vérifiez les instructions d'installation ou consultez votre administrateur."
+
+#. chapter/sect1/para
+#: start.sgml:192
+msgid ""
+"where your own login name is mentioned. This will happen if the administrator"
+" has not created a <productname>PostgreSQL</productname> user account for "
+"you. (<productname>PostgreSQL</productname> user accounts are distinct from "
+"operating system user accounts.) If you are the administrator, see <xref "
+"linkend=\"user-manag\"/> for help creating accounts. You will need to become "
+"the operating system user under which <productname>PostgreSQL</productname> "
+"was installed (usually <literal>postgres</literal>) to create the first user "
+"account. It could also be that you were assigned a "
+"<productname>PostgreSQL</productname> user name that is different from your "
+"operating system user name; in that case you need to use the "
+"<option>-U</option> switch or set the <envar>PGUSER</envar> environment "
+"variable to specify your <productname>PostgreSQL</productname> user name."
+msgstr ""
+"mais avec votre propre nom de connexion mentionné à la place de joe. Ceci "
+"survient si l'administrateur n'a pas créé de compte utilisateur "
+"<productname>PostgreSQL</productname> pour vous (les comptes utilisateurs "
+"<productname>PostgreSQL</productname> sont distincts de ceux du système "
+"d'exploitation). Si vous êtes l'administrateur, la lecture du <xref "
+"linkend=\"user-manag\"/> vous expliquera comment créer de tels comptes. Vous "
+"aurez besoin de prendre l'identité de l'utilisateur du système d'exploitation"
+" sous lequel <productname>PostgreSQL</productname> a été installé "
+"(généralement <literal>postgres</literal>) pour créer le compte du premier "
+"utilisateur. Cela pourrait aussi signifier que vous avez un nom d'utilisateur"
+" <productname>PostgreSQL</productname> qui est différent de celui de votre "
+"compte utilisateur du système d'exploitation. Dans ce cas, vous avez besoin "
+"d'utiliser l'option <option>-U</option> ou de configurer la variable "
+"d'environnement <envar>PGUSER</envar> pour spécifier votre nom d'utilisateur "
+"<productname>PostgreSQL</productname>."
+
+#. chapter/sect1/para
+#: start.sgml:207
+msgid ""
+"If you have a user account but it does not have the privileges required to "
+"create a database, you will see the following:"
+msgstr ""
+"Si vous n'avez pas les droits requis pour créer une base, vous verrez le "
+"message suivant&nbsp;:"
+
+#. chapter/sect1/para
+#: start.sgml:212
+msgid ""
+"Not every user has authorization to create new databases. If "
+"<productname>PostgreSQL</productname> refuses to create databases for you "
+"then the site administrator needs to grant you permission to create "
+"databases. Consult your site administrator if this occurs. If you installed "
+"<productname>PostgreSQL</productname> yourself then you should log in for the"
+" purposes of this tutorial under the user account that you started the server"
+" as."
+msgstr ""
+"Tous les utilisateurs n'ont pas l'autorisation de créer de nouvelles bases de"
+" données. Si <productname>PostgreSQL</productname> refuse de créer des bases "
+"pour vous, alors il faut que l'administrateur vous accorde ce droit. "
+"Consultez votre administrateur si cela arrive. Si vous avez installé vous-"
+"même l'instance <productname>PostgreSQL</productname>, alors vous devez "
+"ouvrir une session sous le compte utilisateur que vous avez utilisé pour "
+"démarrer le serveur."
+
+#. chapter/sect1/para/footnote/para
+#: start.sgml:222
+msgid ""
+"As an explanation for why this works: <productname>PostgreSQL</productname> "
+"user names are separate from operating system user accounts. When you connect"
+" to a database, you can choose what <productname>PostgreSQL</productname> "
+"user name to connect as; if you don't, it will default to the same name as "
+"your current operating system account. As it happens, there will always be a "
+"<productname>PostgreSQL</productname> user account that has the same name as "
+"the operating system user that started the server, and it also happens that "
+"that user always has permission to create databases. Instead of logging in as"
+" that user you can also specify the <option>-U</option> option everywhere to "
+"select a <productname>PostgreSQL</productname> user name to connect as."
+msgstr ""
+"Quelques explications&nbsp;: les noms d'utilisateurs de "
+"<productname>PostgreSQL</productname> sont différents des comptes "
+"utilisateurs du système d'exploitation. Quand vous vous connectez à une base "
+"de données, vous pouvez choisir le nom d'utilisateur "
+"<productname>PostgreSQL</productname> que vous utilisez. Si vous ne spécifiez"
+" rien, cela sera par défaut le même nom que votre compte système courant. En "
+"fait, il existe toujours un compte utilisateur "
+"<productname>PostgreSQL</productname> qui a le même nom que l'utilisateur du "
+"système d'exploitation qui a démarré le serveur, et cet utilisateur a "
+"toujours le droit de créer des bases. Au lieu de vous connecter au système en"
+" tant que cet utilisateur, vous pouvez spécifier partout l'option "
+"<option>-U</option> pour sélectionner un nom d'utilisateur "
+"<productname>PostgreSQL</productname> sous lequel vous connecter."
+
+#. chapter/sect1/para
+#: start.sgml:240
+msgid ""
+"You can also create databases with other names. "
+"<productname>PostgreSQL</productname> allows you to create any number of "
+"databases at a given site. Database names must have an alphabetic first "
+"character and are limited to 63 bytes in length. A convenient choice is to "
+"create a database with the same name as your current user name. Many tools "
+"assume that database name as the default, so it can save you some typing. To "
+"create that database, simply type:"
+msgstr ""
+"Vous pouvez aussi créer des bases de données avec d'autres noms. "
+"<productname>PostgreSQL</productname> vous permet de créer un nombre "
+"quelconque de bases sur un site donné. Le nom des bases doit avoir comme "
+"premier caractère un caractère alphabétique et est limité à 63 octets de "
+"longueur. Un choix pratique est de créer une base avec le même nom que votre "
+"nom d'utilisateur courant. Beaucoup d'outils utilisent ce nom comme nom par "
+"défaut pour la base&nbsp;: cela permet de gagner du temps en saisie. Pour "
+"créer cette base, tapez simplement&nbsp;:"
+
+#. chapter/sect1/para
+#: start.sgml:254
+msgid ""
+"If you do not want to use your database anymore you can remove it. For "
+"example, if you are the owner (creator) of the database "
+"<literal>mydb</literal>, you can destroy it using the following command:"
+msgstr ""
+"Si vous ne voulez plus utiliser votre base, vous pouvez la supprimer. Par "
+"exemple, si vous êtes le propriétaire (créateur) de la base "
+"<literal>ma_base</literal>, vous pouvez la détruire en utilisant la commande "
+"suivante&nbsp;:"
+
+#. chapter/sect1/para
+#: start.sgml:261
+msgid ""
+"(For this command, the database name does not default to the user account "
+"name. You always need to specify it.) This action physically removes all "
+"files associated with the database and cannot be undone, so this should only "
+"be done with a great deal of forethought."
+msgstr ""
+"(Pour cette commande, le nom de la base n'est pas par défaut le nom du compte"
+" utilisateur. Vous devez toujours en spécifier un.) Cette action supprime "
+"physiquement tous les fichiers associés avec la base de données et elle ne "
+"peut pas être annulée, donc cela doit se faire avec beaucoup de prudence."
+
+#. chapter/sect1/para
+#: start.sgml:269
+msgid ""
+"More about <command>createdb</command> and <command>dropdb</command> can be "
+"found in <xref linkend=\"app-createdb\"/> and <xref linkend=\"app-dropdb\"/> "
+"respectively."
+msgstr ""
+"<xref linkend=\"app-createdb\"/> et <xref linkend=\"app-dropdb\"/> apportent "
+"beaucoup plus d'informations sur <command>createdb</command> et "
+"<command>dropdb</command>."
+
+#. chapter/sect1/title
+#: start.sgml:277
+msgid "Accessing a Database"
+msgstr "Accéder à une base"
+
+#. chapter/sect1/indexterm/primary
+#: start.sgml:280
+msgid "psql"
+msgstr "psql"
+
+#. chapter/sect1/para
+#: start.sgml:284
+msgid "Once you have created a database, you can access it by:"
+msgstr "Une fois que vous avez créé la base, vous pouvez y accéder&nbsp;:"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: start.sgml:289
+msgid ""
+"Running the <productname>PostgreSQL</productname> interactive terminal "
+"program, called <application><firstterm>psql</firstterm></application>, which"
+" allows you to interactively enter, edit, and execute <acronym>SQL</acronym> "
+"commands."
+msgstr ""
+"Démarrez le programme en ligne de commande de "
+"<productname>PostgreSQL</productname>, appelé "
+"<application><firstterm>psql</firstterm></application>, qui vous permet de "
+"saisir, d'éditer et d'exécuter de manière interactive des commandes "
+"<acronym>SQL</acronym>."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: start.sgml:298
+msgid ""
+"Using an existing graphical frontend tool like "
+"<application>pgAdmin</application> or an office suite with "
+"<acronym>ODBC</acronym> or <acronym>JDBC</acronym> support to create and "
+"manipulate a database. These possibilities are not covered in this tutorial."
+msgstr ""
+"Utilisez un outil existant avec une interface graphique comme "
+"<application>pgAdmin</application> ou une suite bureautique avec un support "
+"<acronym>ODBC</acronym> ou <acronym>JDBC</acronym> pour créer et manipuler "
+"une base. Ces possibilités ne sont pas couvertes dans ce tutoriel."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: start.sgml:308
+msgid ""
+"Writing a custom application, using one of the several available language "
+"bindings. These possibilities are discussed further in <xref "
+"linkend=\"client-interfaces\"/>."
+msgstr ""
+"Écrivez une application personnalisée en utilisant un des nombreux langages "
+"disponibles. Ces possibilités sont davantage examinées dans la <xref "
+"linkend=\"client-interfaces\"/>."
+
+#. chapter/sect1/para
+#: start.sgml:315
+msgid ""
+"You probably want to start up <command>psql</command> to try the examples in "
+"this tutorial. It can be activated for the <literal>mydb</literal> database "
+"by typing the command:"
+msgstr ""
+"Vous aurez probablement besoin de lancer <command>psql</command> pour essayer"
+" les exemples de ce tutoriel. Pour cela, saisissez la commande "
+"suivante&nbsp;:"
+
+#. chapter/sect1/para
+#: start.sgml:321
+msgid ""
+"If you do not supply the database name then it will default to your user "
+"account name. You already discovered this scheme in the previous section "
+"using <command>createdb</command>."
+msgstr ""
+"Si vous n'indiquez pas le nom de la base, alors <command>psql</command> "
+"utilisera par défaut le nom de votre compte utilisateur. Vous avez déjà "
+"découvert ce principe dans la section précédente en utilisant "
+"<command>createdb</command>."
+
+#. chapter/sect1/para
+#: start.sgml:327
+msgid ""
+"In <command>psql</command>, you will be greeted with the following message:"
+msgstr ""
+"Dans <command>psql</command>, vous serez accueilli avec le message "
+"suivant&nbsp;:"
+
+#. chapter/sect1/para/indexterm/primary
+#: start.sgml:335
+msgid "superuser"
+msgstr "superutilisateur"
+
+#. chapter/sect1/para
+#: start.sgml:336
+msgid "The last line could also be:"
+msgstr "La dernière ligne peut aussi être&nbsp;:"
+
+#. chapter/sect1/para
+#: start.sgml:340
+msgid ""
+"That would mean you are a database superuser, which is most likely the case "
+"if you installed the <productname>PostgreSQL</productname> instance yourself."
+" Being a superuser means that you are not subject to access controls. For the"
+" purposes of this tutorial that is not important."
+msgstr ""
+"Cela veut dire que vous êtes le superutilisateur de la base de données, ce "
+"qui est souvent le cas si vous avez installé "
+"<productname>PostgreSQL</productname> vous-même. Être superutilisateur ou "
+"administrateur signifie que vous n'êtes pas sujet aux contrôles d'accès. "
+"Concernant ce tutoriel, cela n'a pas d'importance."
+
+#. chapter/sect1/para
+#: start.sgml:348
+msgid ""
+"If you encounter problems starting <command>psql</command> then go back to "
+"the previous section. The diagnostics of <command>createdb</command> and "
+"<command>psql</command> are similar, and if the former worked the latter "
+"should work as well."
+msgstr ""
+"Si vous rencontrez des problèmes en exécutant <command>psql</command>, alors "
+"retournez à la section précédente. Les diagnostics de <command>psql</command>"
+" et de <command>createdb</command> sont semblables. Si le dernier "
+"fonctionnait, alors le premier devrait fonctionner également."
+
+#. chapter/sect1/para
+#: start.sgml:355
+msgid ""
+"The last line printed out by <command>psql</command> is the prompt, and it "
+"indicates that <command>psql</command> is listening to you and that you can "
+"type <acronym>SQL</acronym> queries into a work space maintained by "
+"<command>psql</command>. Try out these commands:"
+msgstr ""
+"La dernière ligne affichée par <command>psql</command> est l'invite. Cela "
+"indique que <command>psql</command> est à l'écoute et que vous pouvez saisir "
+"des requêtes <acronym>SQL</acronym> dans l'espace de travail maintenu par "
+"<command>psql</command>. Essayez ces commandes&nbsp;:"
+
+#. chapter/sect1/para/indexterm/primary
+#: start.sgml:360
+msgid "version"
+msgstr "version"
+
+#. chapter/sect1/para
+#: start.sgml:383
+msgid ""
+"The <command>psql</command> program has a number of internal commands that "
+"are not SQL commands. They begin with the backslash character, "
+"<quote><literal>\\</literal></quote>. For example, you can get help on the "
+"syntax of various <productname>PostgreSQL</productname> "
+"<acronym>SQL</acronym> commands by typing:"
+msgstr ""
+"Le programme <command>psql</command> dispose d'un certain nombre de commandes"
+" internes qui ne sont pas des commandes SQL. Elles commencent avec le "
+"caractère antislash (une barre oblique inverse, "
+"<quote><literal>\\</literal></quote>). Par exemple, vous pouvez obtenir de "
+"l'aide sur la syntaxe de nombreuses commandes <acronym>SQL</acronym> de "
+"<productname>PostgreSQL</productname> en exécutant&nbsp;:"
+
+#. chapter/sect1/para
+#: start.sgml:396
+msgid "To get out of <command>psql</command>, type:"
+msgstr "Pour sortir de <command>psql</command>, saisissez&nbsp;:"
+
+#. chapter/sect1/para
+#: start.sgml:400
+msgid ""
+"and <command>psql</command> will quit and return you to your command shell. "
+"(For more internal commands, type <literal>\\?</literal> at the "
+"<command>psql</command> prompt.) The full capabilities of "
+"<command>psql</command> are documented in <xref linkend=\"app-psql\"/>. In "
+"this tutorial we will not use these features explicitly, but you can use them"
+" yourself when it is helpful."
+msgstr ""
+"et <command>psql</command> se terminera et vous ramènera à votre shell. Pour "
+"plus de commandes internes, saisissez <literal>\\?</literal> à l'invite de "
+"<command>psql</command>. Les possibilités complètes de "
+"<command>psql</command> sont documentées dans <xref linkend=\"app-psql\"/>. "
+"Dans ce tutoriel, nous ne verrons pas ces caractéristiques explicitement, "
+"mais vous pouvez les utiliser vous-même quand cela vous est utile."

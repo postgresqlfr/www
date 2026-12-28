@@ -1,0 +1,374 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 35 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: func/func-conditional.sgml:2
+msgid "Conditional Expressions"
+msgstr "Expressions conditionnelles"
+
+#. sect1/indexterm/primary
+#: func/func-conditional.sgml:5
+msgid "CASE"
+msgstr "CASE"
+
+#. sect1/indexterm/primary
+#: func/func-conditional.sgml:9
+msgid "conditional expression"
+msgstr "expression conditionnelle"
+
+#. sect1/para
+#: func/func-conditional.sgml:13
+msgid ""
+"This section describes the <acronym>SQL</acronym>-compliant conditional "
+"expressions available in <productname>PostgreSQL</productname>."
+msgstr ""
+"Cette section décrit les expressions conditionnelles compatibles "
+"<acronym>SQL</acronym> disponibles dans "
+"<productname>PostgreSQL</productname>."
+
+#. sect1/tip/para
+#: func/func-conditional.sgml:19
+msgid ""
+"If your needs go beyond the capabilities of these conditional expressions, "
+"you might want to consider writing a server-side function in a more "
+"expressive programming language."
+msgstr ""
+"Si vos besoins dépassent les possibilités de ces expressions conditionnelles,"
+" il faudrait considérer l'écriture d'une fonction serveur dans un langage de "
+"programmation plus expressif."
+
+#. sect1/note/para
+#: func/func-conditional.sgml:27
+msgid ""
+"Although <token>COALESCE</token>, <token>GREATEST</token>, and "
+"<token>LEAST</token> are syntactically similar to functions, they are not "
+"ordinary functions, and thus cannot be used with explicit "
+"<token>VARIADIC</token> array arguments."
+msgstr ""
+"Bien que <token>COALESCE</token>, <token>GREATEST</token> et "
+"<token>LEAST</token> sont syntaxiquement similaires aux fonctions, ce ne sont"
+" pas des fonctions ordinaires et, de ce fait, ne peuvent pas être utilisées "
+"avec des arguments de tableau <token>VARIADIC</token>."
+
+#. sect1/sect2/title
+#: func/func-conditional.sgml:35
+msgid "<literal>CASE</literal>"
+msgstr "<literal>CASE</literal>"
+
+#. sect1/sect2/para
+#: func/func-conditional.sgml:38
+msgid ""
+"The <acronym>SQL</acronym> <token>CASE</token> expression is a generic "
+"conditional expression, similar to if/else statements in other programming "
+"languages:"
+msgstr ""
+"L'expression <acronym>SQL</acronym> <token>CASE</token> est une expression "
+"conditionnelle générique, similaire à des instructions if/else dans les "
+"autres langages de programmation&nbsp;:"
+
+#. sect1/sect2/para
+#: func/func-conditional.sgml:49
+msgid ""
+"<token>CASE</token> clauses can be used wherever an expression is valid. Each"
+" <replaceable>condition</replaceable> is an expression that returns a "
+"<type>boolean</type> result. If the condition's result is true, the value of "
+"the <token>CASE</token> expression is the <replaceable>result</replaceable> "
+"that follows the condition, and the remainder of the <token>CASE</token> "
+"expression is not processed. If the condition's result is not true, any "
+"subsequent <token>WHEN</token> clauses are examined in the same manner. If no"
+" <token>WHEN</token> <replaceable>condition</replaceable> yields true, the "
+"value of the <token>CASE</token> expression is the "
+"<replaceable>result</replaceable> of the <token>ELSE</token> clause. If the "
+"<token>ELSE</token> clause is omitted and no condition is true, the result is"
+" null."
+msgstr ""
+"Les clauses <token>CASE</token> peuvent être utilisées partout où une "
+"expression est valide. Chaque <replaceable>condition</replaceable> est une "
+"expression qui renvoie un résultat <type>boolean</type>. Si le résultat de la"
+" condition est true, la valeur de l'expression <token>CASE</token> est le "
+"résultat <replaceable>result</replaceable> qui suit la condition, et le reste"
+" de l'expression <token>CASE</token> n'est pas traité. Si le résultat de la "
+"condition ne vaut pas true, toutes les clauses <token>WHEN</token> suivants "
+"sont examinées de la même manière. Si aucun <token>WHEN</token> "
+"<replaceable>condition</replaceable> ne renvoie true, la valeur de "
+"l'expression <token>CASE</token> est le <replaceable>result</replaceable> de "
+"la clause <token>ELSE</token>. S'il n'y a pas de clause <token>ELSE</token> "
+"et qu'aucune condition ne vaut true, le résultat est NULL."
+
+#. sect1/sect2/para
+#: func/func-conditional.sgml:64
+msgid "An example:"
+msgstr "An example:"
+
+#. sect1/sect2/para
+#: func/func-conditional.sgml:91
+msgid ""
+"The data types of all the <replaceable>result</replaceable> expressions must "
+"be convertible to a single output type. See <xref linkend=\"typeconv-union-"
+"case\"/> for more details."
+msgstr ""
+"Les types de données de toutes les expressions "
+"<replaceable>result</replaceable> doivent être convertibles en un seul type "
+"de sortie. Voir <xref linkend=\"typeconv-union-case\"/> pour plus de détails."
+
+#. sect1/sect2/para
+#: func/func-conditional.sgml:97
+msgid ""
+"There is a <quote>simple</quote> form of <token>CASE</token> expression that "
+"is a variant of the general form above:"
+msgstr ""
+"Il existe une forme <quote>simple</quote> d'expression <token>CASE</token> "
+"qui est une variante de la forme générale ci-dessus&nbsp;:"
+
+#. sect1/sect2/para
+#: func/func-conditional.sgml:108
+msgid ""
+"The first <replaceable>expression</replaceable> is computed, then compared to"
+" each of the <replaceable>value</replaceable> expressions in the "
+"<token>WHEN</token> clauses until one is found that is equal to it. If no "
+"match is found, the <replaceable>result</replaceable> of the "
+"<token>ELSE</token> clause (or a null value) is returned. This is similar to "
+"the <function>switch</function> statement in C."
+msgstr ""
+"La première <replaceable>expression</replaceable> est calculée, puis comparée"
+" à chacune des expressions <replaceable>value</replaceable> dans les clauses "
+"<token>WHEN</token> jusqu'à ce qu'une valeur égale soit trouvée. Si aucune "
+"égalité n'est trouvée, l'expression <replaceable>result</replaceable> de la "
+"clause <token>ELSE</token> (ou une valeur NULL) est renvoyée. Ceci est "
+"similaire à l'instruction <function>switch</function> en C."
+
+#. sect1/sect2/para
+#: func/func-conditional.sgml:118
+msgid ""
+"The example above can be written using the simple <token>CASE</token> syntax:"
+msgstr ""
+"L'exemple ci-dessus peut être écrit en utilisant la syntaxe simple "
+"<token>CASE</token>&nbsp;:"
+
+#. sect1/sect2/para
+#: func/func-conditional.sgml:137
+msgid ""
+"A <token>CASE</token> expression does not evaluate any subexpressions that "
+"are not needed to determine the result. For example, this is a possible way "
+"of avoiding a division-by-zero failure:"
+msgstr ""
+"Une expression <token>CASE</token> n'évalue pas les sous-expressions qui ne "
+"sont pas nécessaires pour déterminer le résultat. Par exemple, voici une "
+"façon possible d'éviter une erreur de division par zéro&nbsp;:"
+
+#. sect1/sect2/note/para
+#: func/func-conditional.sgml:147
+msgid ""
+"As described in <xref linkend=\"syntax-express-eval\"/>, there are various "
+"situations in which subexpressions of an expression are evaluated at "
+"different times, so that the principle that <quote><token>CASE</token> "
+"evaluates only necessary subexpressions</quote> is not ironclad. For example "
+"a constant <literal>1/0</literal> subexpression will usually result in a "
+"division-by-zero failure at planning time, even if it's within a "
+"<token>CASE</token> arm that would never be entered at run time."
+msgstr ""
+"Comme décrit dans <xref linkend=\"syntax-express-eval\"/>, il existe "
+"différentes situations pour lesquelles les sous-expressions d'une expression "
+"sont évaluées à différents moments, donc le principe pour lequel "
+"<quote><token>CASE</token> évalue seulement les sous-expressions "
+"nécessaires</quote> n'est pas sûr. Par exemple, une sous-expression constante"
+" <literal>1/0</literal> pourrait donner une erreur de division par zéro lors "
+"de l'optimisation de la requête, même si elle est dans une partie du "
+"<token>CASE</token> qui n'aurait pas été exécutée au moment de l'exécution."
+
+#. sect1/sect2/title
+#: func/func-conditional.sgml:159
+msgid "<literal>COALESCE</literal>"
+msgstr "<literal>COALESCE</literal>"
+
+#. sect1/sect2/indexterm/primary
+#: func/func-conditional.sgml:162
+msgid "COALESCE"
+msgstr "COALESCE"
+
+#. sect1/sect2/indexterm/primary
+#: func/func-conditional.sgml:166
+msgid "NVL"
+msgstr "NVL"
+
+#. sect1/sect2/indexterm/primary
+#: func/func-conditional.sgml:170
+msgid "IFNULL"
+msgstr "IFNULL"
+
+#. sect1/sect2/para
+#: func/func-conditional.sgml:178
+msgid ""
+"The <function>COALESCE</function> function returns the first of its arguments"
+" that is not null. Null is returned only if all arguments are null. It is "
+"often used to substitute a default value for null values when data is "
+"retrieved for display, for example:"
+msgstr ""
+"La fonction <function>COALESCE</function> renvoie le premier de ses arguments"
+" non NULL. NULL est renvoyé seulement si tous les arguments sont NULL. Elle "
+"est souvent utilisée pour substituer une valeur par défaut pour les valeurs "
+"NULL quand les données sont récupérées pour affichage. Par exemple&nbsp;:"
+
+#. sect1/sect2/para
+#: func/func-conditional.sgml:185
+msgid ""
+"This returns <varname>description</varname> if it is not null, otherwise "
+"<varname>short_description</varname> if it is not null, otherwise "
+"<literal>(none)</literal>."
+msgstr ""
+"Ceci renvoie <varname>description</varname> si ce champ n'est pas NULL, sinon"
+" <varname>short_description</varname> si ce champ n'est pas NULL, et sinon "
+"<literal>(none)</literal>."
+
+#. sect1/sect2/para
+#: func/func-conditional.sgml:190
+msgid ""
+"The arguments must all be convertible to a common data type, which will be "
+"the type of the result (see <xref linkend=\"typeconv-union-case\"/> for "
+"details)."
+msgstr ""
+"Les arguments doivent tous être convertibles vers un type de données commun, "
+"qui* sera le type du résultat (voir <xref linkend=\"typeconv-union-case\"/> "
+"pour les détails)."
+
+#. sect1/sect2/para
+#: func/func-conditional.sgml:196
+msgid ""
+"Like a <token>CASE</token> expression, <function>COALESCE</function> only "
+"evaluates the arguments that are needed to determine the result; that is, "
+"arguments to the right of the first non-null argument are not evaluated. This"
+" SQL-standard function provides capabilities similar to "
+"<function>NVL</function> and <function>IFNULL</function>, which are used in "
+"some other database systems."
+msgstr ""
+"Comme une expression <token>CASE</token>, <function>COALESCE</function> "
+"évalue seulement les arguments qui sont nécessaires pour déterminer le "
+"résultat&nbsp;; c'est-à-dire les arguments à droite du premier argument non "
+"NULL ne sont pas évalués. Cette fonction du standard SQL fournit des "
+"possibilités similaires à <function>NVL</function> et "
+"<function>IFNULL</function>, qui sont utilisées dans d'autres systèmes de "
+"bases de données."
+
+#. sect1/sect2/title
+#: func/func-conditional.sgml:206
+msgid "<literal>NULLIF</literal>"
+msgstr "<literal>NULLIF</literal>"
+
+#. sect1/sect2/indexterm/primary
+#: func/func-conditional.sgml:209
+msgid "NULLIF"
+msgstr "NULLIF"
+
+#. sect1/sect2/para
+#: func/func-conditional.sgml:217
+msgid ""
+"The <function>NULLIF</function> function returns a null value if "
+"<replaceable>value1</replaceable> equals <replaceable>value2</replaceable>; "
+"otherwise it returns <replaceable>value1</replaceable>. This can be used to "
+"perform the inverse operation of the <function>COALESCE</function> example "
+"given above:"
+msgstr ""
+"La fonction <function>NULLIF</function> renvoie une valeur NULL si "
+"<replaceable>value1</replaceable> est égal à "
+"<replaceable>value2</replaceable>&nbsp;; sinon, elle renvoie "
+"<replaceable>value1</replaceable>. Elle peut être utilisée pour réaliser "
+"l'opération inverse de l'exemple <function>COALESCE</function> donné ci-"
+"dessus&nbsp;:"
+
+#. sect1/sect2/para
+#: func/func-conditional.sgml:225
+msgid ""
+"In this example, if <literal>value</literal> is <literal>(none)</literal>, "
+"null is returned, otherwise the value of <literal>value</literal> is "
+"returned."
+msgstr ""
+"Dans cet exemple, si <literal>value</literal> vaut <literal>(none)</literal>,"
+" NULL est renvoyé, sinon la valeur de <literal>value</literal> est renvoyée."
+
+#. sect1/sect2/para
+#: func/func-conditional.sgml:231
+msgid ""
+"The two arguments must be of comparable types. To be specific, they are "
+"compared exactly as if you had written "
+"<literal><replaceable>value1</replaceable> = "
+"<replaceable>value2</replaceable></literal>, so there must be a suitable "
+"<literal>=</literal> operator available."
+msgstr ""
+"Les deux arguments doit être de types comparables. Pour être spécifique, ils "
+"sont comparés exactement comme si vous aviez écrit "
+"<literal><replaceable>value1</replaceable> = "
+"<replaceable>value2</replaceable></literal>, donc il doit y avoir un "
+"opérateur <literal>=</literal> convenable de disponible."
+
+#. sect1/sect2/para
+#: func/func-conditional.sgml:239
+msgid ""
+"The result has the same type as the first argument &mdash; but there is a "
+"subtlety. What is actually returned is the first argument of the implied "
+"<literal>=</literal> operator, and in some cases that will have been promoted"
+" to match the second argument's type. For example, <literal>NULLIF(1, "
+"2.2)</literal> yields <type>numeric</type>, because there is no "
+"<type>integer</type> <literal>=</literal> <type>numeric</type> operator, only"
+" <type>numeric</type> <literal>=</literal> <type>numeric</type>."
+msgstr ""
+"Le résultat a le même type que le premier argument &mdash; mais il existe une"
+" subtilité. Ce qui est réellement renvoyé est le premier argument de "
+"l'opérateur <literal>=</literal> impliqué et, dans certains cas, aura été "
+"promu pour correspondre au type du deuxième argument. Par exemple, "
+"<literal>NULLIF(1, 2.2)</literal> renvoie <type>numeric</type> parce qu'il "
+"n'y a pas d'opérateur <type>integer</type> <literal>=</literal> "
+"<type>numeric</type>, seulement un <type>numeric</type> <literal>=</literal> "
+"<type>numeric</type>."
+
+#. sect1/sect2/title
+#: func/func-conditional.sgml:252
+msgid "<literal>GREATEST</literal> and <literal>LEAST</literal>"
+msgstr "<literal>GREATEST</literal> et <literal>LEAST</literal>"
+
+#. sect1/sect2/indexterm/primary
+#: func/func-conditional.sgml:255
+msgid "GREATEST"
+msgstr "GREATEST"
+
+#. sect1/sect2/indexterm/primary
+#: func/func-conditional.sgml:258
+msgid "LEAST"
+msgstr "LEAST"
+
+#. sect1/sect2/para
+#: func/func-conditional.sgml:269
+msgid ""
+"The <function>GREATEST</function> and <function>LEAST</function> functions "
+"select the largest or smallest value from a list of any number of "
+"expressions. The expressions must all be convertible to a common data type, "
+"which will be the type of the result (see <xref linkend=\"typeconv-union-"
+"case\"/> for details)."
+msgstr ""
+"Les fonctions <function>GREATEST</function> et <function>LEAST</function> "
+"sélectionnent la valeur la plus grande ou la plus petite d'une liste "
+"d'expressions. Les expressions doivent toutes être convertibles en un type de"
+" donnée commun, qui sera le type du résultat (voir <xref linkend=\"typeconv-"
+"union-case\"/> pour les détails)."
+
+#. sect1/sect2/para
+#: func/func-conditional.sgml:277
+msgid ""
+"NULL values in the argument list are ignored. The result will be NULL only if"
+" all the expressions evaluate to NULL. (This is a deviation from the SQL "
+"standard. According to the standard, the return value is NULL if any argument"
+" is NULL. Some other databases behave this way.)"
+msgstr ""
+"Les valeurs NULL sont ignorées dans la liste d'arguments. Le résultat sera "
+"NULL seulement si tous les expressions s'évaluent à NULL. (Ceci dévie du "
+"standard SQL. D'après le standard, la valeur de retour est NULL si un "
+"argument est NULL. Certaines autres bases se comportent ainsi.)"

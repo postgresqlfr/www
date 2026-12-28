@@ -1,0 +1,437 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 43 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/create_domain.sgml:8 ref/create_domain.sgml:12
+msgid "CREATE DOMAIN"
+msgstr "CREATE DOMAIN"
+
+#. refentry/refmeta
+#: ref/create_domain.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/create_domain.sgml:18
+msgid "<refname>CREATE DOMAIN</refname>"
+msgstr "<refname>CREATE DOMAIN</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/create_domain.sgml:19
+msgid "define a new domain"
+msgstr "Définir un nouveau domaine"
+
+#. refentry/refsect1/title
+#: ref/create_domain.sgml:37
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/create_domain.sgml:40
+msgid ""
+"<command>CREATE DOMAIN</command> creates a new domain. A domain is "
+"essentially a data type with optional constraints (restrictions on the "
+"allowed set of values). The user who defines a domain becomes its owner."
+msgstr ""
+"<command>CREATE DOMAIN</command> crée un nouveau domaine. Un domaine est "
+"essentiellement un type de données avec des contraintes optionnelles "
+"(restrictions sur l'ensemble de valeurs autorisées). L'utilisateur qui "
+"définit un domaine devient son propriétaire."
+
+#. refentry/refsect1/para
+#: ref/create_domain.sgml:47
+msgid ""
+"If a schema name is given (for example, <literal>CREATE DOMAIN "
+"myschema.mydomain ...</literal>) then the domain is created in the specified "
+"schema. Otherwise it is created in the current schema. The domain name must "
+"be unique among the types and domains existing in its schema."
+msgstr ""
+"Si un nom de schéma est donné (par exemple, <literal>CREATE DOMAIN "
+"monschema.mondomaine ...</literal>), alors le domaine est créé dans le schéma"
+" spécifié. Sinon, il est créé dans le schéma courant. Le nom du domaine doit "
+"être unique parmi les types et domaines existant dans son schéma."
+
+#. refentry/refsect1/para
+#: ref/create_domain.sgml:55
+msgid ""
+"Domains are useful for abstracting common constraints on fields into a single"
+" location for maintenance. For example, several tables might contain email "
+"address columns, all requiring the same CHECK constraint to verify the "
+"address syntax. Define a domain rather than setting up each table's "
+"constraint individually."
+msgstr ""
+"Les domaines permettent d'extraire des contraintes communes à plusieurs "
+"tables et de les regrouper en un seul emplacement, ce qui en facilite la "
+"maintenance. Par exemple, plusieurs tables pourraient contenir des colonnes "
+"d'adresses email, toutes nécessitant la même contrainte de vérification "
+"(CHECK) permettant de vérifier que le contenu de la colonne est bien une "
+"adresse email. Définissez un domaine plutôt que de configurer la contrainte "
+"individuellement sur chaque table."
+
+#. refentry/refsect1/para
+#: ref/create_domain.sgml:64
+msgid ""
+"To be able to create a domain, you must have <literal>USAGE</literal> "
+"privilege on the underlying type."
+msgstr ""
+"Pour pouvoir créer un domaine, vous devez avoir le droit "
+"<literal>USAGE</literal> sur le type sous-jacent."
+
+#. refentry/refsect1/title
+#: ref/create_domain.sgml:70
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_domain.sgml:74
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_domain.sgml:77
+msgid "The name (optionally schema-qualified) of a domain to be created."
+msgstr "Le nom du domaine à créer (éventuellement qualifié du nom du schéma)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_domain.sgml:83
+msgid "<replaceable class=\"parameter\">data_type</replaceable>"
+msgstr "<replaceable class=\"parameter\">type_données</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_domain.sgml:86
+msgid ""
+"The underlying data type of the domain. This can include array specifiers."
+msgstr ""
+"Le type de données sous-jacent au domaine. Il peut contenir des "
+"spécifications de tableau."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_domain.sgml:93
+msgid "<replaceable>collation</replaceable>"
+msgstr "<replaceable>collation</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_domain.sgml:96
+msgid ""
+"An optional collation for the domain. If no collation is specified, the "
+"domain has the same collation behavior as its underlying data type. The "
+"underlying type must be collatable if <literal>COLLATE</literal> is "
+"specified."
+msgstr ""
+"Un collationement optionnel pour le domaine. Si aucun collationnement n'est "
+"spécifié, le domaine a le même comportement pour le collationement que son "
+"type sous-jacent."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_domain.sgml:106
+msgid "<literal>DEFAULT <replaceable>expression</replaceable></literal>"
+msgstr "<literal>DEFAULT <replaceable>expression</replaceable></literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_domain.sgml:110
+msgid ""
+"The <literal>DEFAULT</literal> clause specifies a default value for columns "
+"of the domain data type. The value is any variable-free expression (but "
+"subqueries are not allowed). The data type of the default expression must "
+"match the data type of the domain. If no default value is specified, then the"
+" default value is the null value."
+msgstr ""
+"La clause <literal>DEFAULT</literal> permet de définir une valeur par défaut "
+"pour les colonnes d'un type de données du domaine. La valeur est une "
+"expression quelconque sans variable (les sous-requêtes ne sont pas "
+"autorisées). Le type de données de l'expression par défaut doit correspondre "
+"à celui du domaine. Si la valeur par défaut n'est pas indiquée, alors il "
+"s'agit de la valeur NULL."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_domain.sgml:119
+msgid ""
+"The default expression will be used in any insert operation that does not "
+"specify a value for the column. If a default value is defined for a "
+"particular column, it overrides any default associated with the domain. In "
+"turn, the domain default overrides any default value associated with the "
+"underlying data type."
+msgstr ""
+"L'expression par défaut est utilisée dans toute opération d'insertion qui ne "
+"spécifie pas de valeur pour cette colonne. Si une valeur par défaut est "
+"définie sur une colonne particulière, elle surcharge toute valeur par défaut "
+"du domaine. De même, la valeur par défaut surcharge toute valeur par défaut "
+"associée au type de données sous-jacent."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_domain.sgml:130
+msgid ""
+"<literal>CONSTRAINT <replaceable "
+"class=\"parameter\">constraint_name</replaceable></literal>"
+msgstr ""
+"<literal>CONSTRAINT <replaceable "
+"class=\"parameter\">nom_contrainte</replaceable></literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_domain.sgml:133
+msgid ""
+"An optional name for a constraint. If not specified, the system generates a "
+"name."
+msgstr ""
+"Un nom optionnel pour une contrainte. S'il n'est pas spécifié, le système en "
+"engendre un."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_domain.sgml:140
+msgid "<literal>NOT NULL</literal>"
+msgstr "<literal>NOT NULL</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_domain.sgml:143
+msgid ""
+"Values of this domain are prevented from being null (but see notes below)."
+msgstr ""
+"Les valeurs de ce domaine sont protégées comme les valeurs NULL. Cependant, "
+"voir les notes ci-dessous."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_domain.sgml:150
+msgid "<literal>NULL</literal>"
+msgstr "<literal>NULL</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_domain.sgml:153
+msgid "Values of this domain are allowed to be null. This is the default."
+msgstr ""
+"Les valeurs de ce domaine peuvent être NULL. C'est la valeur par défaut."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_domain.sgml:157
+msgid ""
+"This clause is only intended for compatibility with nonstandard SQL "
+"databases. Its use is discouraged in new applications."
+msgstr ""
+"Cette clause a pour seul but la compatibilité avec les bases de données SQL "
+"non standard. Son utilisation est découragée dans les applications nouvelles."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_domain.sgml:165
+msgid ""
+"<literal>CHECK (<replaceable "
+"class=\"parameter\">expression</replaceable>)</literal>"
+msgstr ""
+"<literal>CHECK (<replaceable "
+"class=\"parameter\">expression</replaceable>)</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_domain.sgml:167
+msgid ""
+"<literal>CHECK</literal> clauses specify integrity constraints or tests which"
+" values of the domain must satisfy. Each constraint must be an expression "
+"producing a Boolean result. It should use the key word "
+"<literal>VALUE</literal> to refer to the value being tested. Expressions "
+"evaluating to TRUE or UNKNOWN succeed. If the expression produces a FALSE "
+"result, an error is reported and the value is not allowed to be converted to "
+"the domain type."
+msgstr ""
+"Les clauses <literal>CHECK</literal> spécifient des contraintes d'intégrité "
+"ou des tests que les valeurs du domaine doivent satisfaire. Chaque contrainte"
+" doit être une expression produisant un résultat booléen. "
+"<literal>VALUE</literal> est obligatoirement utilisé pour se référer à la "
+"valeur testée. Les expressions qui renvoient TRUE ou UNKNOWN réussissent. Si "
+"l'expression produit le résultat FALSE, une erreur est rapportée et la valeur"
+" n'est pas autorisée à être convertie dans le type du domaine."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_domain.sgml:178
+msgid ""
+"Currently, <literal>CHECK</literal> expressions cannot contain subqueries nor"
+" refer to variables other than <literal>VALUE</literal>."
+msgstr ""
+"Actuellement, les expressions <literal>CHECK</literal> ne peuvent ni contenir"
+" de sous-requêtes ni se référer à des variables autres que "
+"<literal>VALUE</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_domain.sgml:183
+msgid ""
+"When a domain has multiple <literal>CHECK</literal> constraints, they will be"
+" tested in alphabetical order by name. (<productname>PostgreSQL</productname>"
+" versions before 9.5 did not honor any particular firing order for "
+"<literal>CHECK</literal> constraints.)"
+msgstr ""
+"Quand un domaine dispose de plusieurs contraintes <literal>CHECK</literal>, "
+"elles seront testées dans l'ordre alphabétique de leur nom. (Les versions de "
+"<productname>PostgreSQL</productname> antérieures à la 9.5 n'utilisaient pas "
+"un ordre particulier pour la vérification des contraintes "
+"<literal>CHECK</literal>.)"
+
+#. refentry/refsect1/title
+#: ref/create_domain.sgml:194
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/create_domain.sgml:197
+msgid ""
+"Domain constraints, particularly <literal>NOT NULL</literal>, are checked "
+"when converting a value to the domain type. It is possible for a column that "
+"is nominally of the domain type to read as null despite there being such a "
+"constraint. For example, this can happen in an outer-join query, if the "
+"domain column is on the nullable side of the outer join. A more subtle "
+"example is"
+msgstr ""
+"Les contraintes de domaine, tout particulièrement <literal>NOT "
+"NULL</literal>, sont vérifiées lors de la conversion d'une valeur vers le "
+"type du domaine. Il est possible qu'une colonne du type du domaine soit lue "
+"comme un NULL bien qu'il y ait une contrainte spécifiant le contraire. Par "
+"exemple, ceci peut arriver dans une requête de jointure externe si la colonne"
+" de domaine est du côté de la jointure qui peut être NULL. En voici un "
+"exemple&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_domain.sgml:206
+msgid ""
+"The empty scalar sub-SELECT will produce a null value that is considered to "
+"be of the domain type, so no further constraint checking is applied to it, "
+"and the insertion will succeed."
+msgstr ""
+"Le sous-SELECT vide produira une valeur NULL qui est considéré du type du "
+"domaine, donc aucune vérification supplémentaire de la contrainte n'est "
+"effectuée, et l'insertion réussira."
+
+#. refentry/refsect1/para
+#: ref/create_domain.sgml:212
+msgid ""
+"It is very difficult to avoid such problems, because of SQL's general "
+"assumption that a null value is a valid value of every data type. Best "
+"practice therefore is to design a domain's constraints so that a null value "
+"is allowed, and then to apply column <literal>NOT NULL</literal> constraints "
+"to columns of the domain type as needed, rather than directly to the domain "
+"type."
+msgstr ""
+"Il est très difficile d'éviter de tels problèmes car l'hypothèse générale du "
+"SQL est qu'une valeur NULL est une valeur valide pour tout type de données. "
+"Une bonne pratique est donc de concevoir les contraintes du domaine pour "
+"qu'une valeur NULL soit acceptée, puis d'appliquer les contraintes "
+"<literal>NOT NULL</literal> aux colonnes du type du domaine quand cela est "
+"nécessaire, plutôt que de l'appliquer au type du domaine lui-même."
+
+#. refentry/refsect1/para
+#: ref/create_domain.sgml:220
+msgid ""
+"<productname>PostgreSQL</productname> assumes that <literal>CHECK</literal> "
+"constraints' conditions are immutable, that is, they will always give the "
+"same result for the same input value. This assumption is what justifies "
+"examining <literal>CHECK</literal> constraints only when a value is first "
+"converted to be of a domain type, and not at other times. (This is "
+"essentially the same as the treatment of table <literal>CHECK</literal> "
+"constraints, as described in <xref linkend=\"ddl-constraints-check-"
+"constraints\"/>.)"
+msgstr ""
+"<productname>PostgreSQL</productname> suppose que les conditions des "
+"contraintes <literal>CHECK</literal> sont immuables, c'est-à-dire qu'elles "
+"produisent toujours les mêmes résultats pour les mêmes valeurs d'entrée. "
+"Cette supposition justifie que l'examen des contraintes "
+"<literal>CHECK</literal> est effectué seulement quand une valeur est "
+"initialement convertie vers le type domaine, et pas à d'autres moments. "
+"(C'est essentiellement le même traitement que les contraintes "
+"<literal>CHECK</literal> s'appliquant aux tables, comme décrit dans <xref "
+"linkend=\"ddl-constraints-check-constraints\"/>.)"
+
+#. refentry/refsect1/para
+#: ref/create_domain.sgml:231
+msgid ""
+"An example of a common way to break this assumption is to reference a user-"
+"defined function in a <literal>CHECK</literal> expression, and then change "
+"the behavior of that function. <productname>PostgreSQL</productname> does not"
+" disallow that, but it will not notice if there are stored values of the "
+"domain type that now violate the <literal>CHECK</literal> constraint. That "
+"would cause a subsequent database dump and restore to fail. The recommended "
+"way to handle such a change is to drop the constraint (using <command>ALTER "
+"DOMAIN</command>), adjust the function definition, and re-add the constraint,"
+" thereby rechecking it against stored data."
+msgstr ""
+"Un exemple typique contrevenant à cette supposition consiste à faire "
+"référence à une fonction définie par l'utilisateur dans l'expression "
+"<literal>CHECK</literal>, puis de modifier le comportement de cette fonction."
+" <productname>PostgreSQL</productname> n'interdit pas cela, mais il ne pourra"
+" pas remarquer qu'il y a des valeurs stockées dans le type du domaine qui "
+"seraient en violation de la contrainte <literal>CHECK</literal>. Cette "
+"situation peut ainsi provoquer l'échec du rechargement d'une sauvegarde faite"
+" par export. La méthode recommandée pour mener à bien ce type de changement "
+"consiste à supprimer la contrainte (en utilisant <command>ALTER "
+"DOMAIN</command>), à changer la définition de la fonction, puis à remettre la"
+" contrainte, ce qui la testera sur les données stockées."
+
+#. refentry/refsect1/para
+#: ref/create_domain.sgml:244
+msgid ""
+"It's also good practice to ensure that domain <literal>CHECK</literal> "
+"expressions will not throw errors."
+msgstr ""
+"Une bonne pratique revient à s'assurer que les expressions "
+"<literal>CHECK</literal> de domaines ne renvoient pas d'erreurs."
+
+#. refentry/refsect1/title
+#: ref/create_domain.sgml:250
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/create_domain.sgml:253
+msgid ""
+"This example creates the <type>us_postal_code</type> data type and then uses "
+"the type in a table definition. A regular expression test is used to verify "
+"that the value looks like a valid US postal code:"
+msgstr ""
+"Créer le type de données <type>code_postal_us</type>, et l'utiliser dans la "
+"définition d'une table. Un test d'expression rationnelle est utilisé pour "
+"vérifier que la valeur ressemble à un code postal US valide&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/create_domain.sgml:276
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/create_domain.sgml:279
+msgid ""
+"The command <command>CREATE DOMAIN</command> conforms to the SQL standard."
+msgstr ""
+"La commande <command>CREATE DOMAIN</command> est conforme au standard SQL."
+
+#. refentry/refsect1/para
+#: ref/create_domain.sgml:284
+msgid ""
+"The syntax <literal>NOT NULL</literal> in this command is a "
+"<productname>PostgreSQL</productname> extension. (A standard-conforming way "
+"to write the same for non-composite data types would be <literal>CHECK (VALUE"
+" IS NOT NULL)</literal>. However, per <xref linkend=\"sql-createdomain-"
+"notes\"/>, such constraints are best avoided in practice anyway.) The "
+"<literal>NULL</literal> <quote>constraint</quote> is a "
+"<productname>PostgreSQL</productname> extension (see also <xref "
+"linkend=\"sql-createtable-compatibility\"/>)."
+msgstr ""
+"La syntaxe <literal>NOT NULL</literal> dans cette commande est une extension "
+"<productname>PostgreSQL</productname>. (Une façon conforme au standard "
+"d'écrire la même chose pour des types de données non composites serait "
+"<literal>CHECK (VALUE IS NOT NULL)</literal>. Néanmoins, d'après <xref "
+"linkend=\"sql-createdomain-notes\"/>, il est préférable d'éviter de telles "
+"contraintes de toute façon.) La <quote>contrainte</quote> "
+"<literal>NULL</literal> est une extension "
+"<productname>PostgreSQL</productname> (voir aussi <xref linkend=\"sql-"
+"createtable-compatibility\"/>)."
+
+#. refentry/refsect1/title
+#: ref/create_domain.sgml:297
+msgid "See Also"
+msgstr "Voir aussi"

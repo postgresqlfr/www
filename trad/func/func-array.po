@@ -1,0 +1,1105 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 1 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:627
+#, fuzzy
+#| msgid ""
+#| "<literal>select * from unnest(ARRAY[1,2], ARRAY['foo','bar','baz']) as "
+#| "x(a,b)</literal> <returnvalue></returnvalue>"
+msgid ""
+"<literal>SELECT * FROM unnest(ARRAY[1, 2], ARRAY['foo', 'bar', 'baz']) AS "
+"x(a, b)</literal> <returnvalue></returnvalue>"
+msgstr ""
+"<literal>select * from unnest(ARRAY[1,2], ARRAY['foo','bar','baz']) as "
+"x(a,b)</literal> <returnvalue></returnvalue>"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 122 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: func/func-array.sgml:2
+msgid "Array Functions and Operators"
+msgstr "Fonctions et opérateurs tableau"
+
+#. sect1/para
+#: func/func-array.sgml:5
+msgid ""
+"<xref linkend=\"array-operators-table\"/> shows the specialized operators "
+"available for array types. In addition to those, the usual comparison "
+"operators shown in <xref linkend=\"functions-comparison-op-table\"/> are "
+"available for arrays. The comparison operators compare the array contents "
+"element-by-element, using the default B-tree comparison function for the "
+"element data type, and sort based on the first difference. In "
+"multidimensional arrays the elements are visited in row-major order (last "
+"subscript varies most rapidly). If the contents of two arrays are equal but "
+"the dimensionality is different, the first difference in the dimensionality "
+"information determines the sort order."
+msgstr ""
+"<xref linkend=\"array-operators-table\"/> montre les opérateurs spécialisés "
+"disponibles pour les types tableau. En plus de ces derniers, les opérateurs "
+"habituels de comparaison montrés dans <xref linkend=\"functions-comparison-"
+"op-table\"/> sont disponibles pour les tableaux. Les opérateurs de "
+"comparaison comparent le contenu des tableaux éléments par éléments, en "
+"utilisant la fonction de comparaison B-tree par défaut pour le type de "
+"données de l'élément, et trient en se basant sur la première différence "
+"rencontrée. Dans les tableaux multi-dimensionnels, les éléments sont visités "
+"dans l'ordre des lignes (le dernier indice varie plus rapidement). Si les "
+"contenus de deux tableaux sont identiques mais que leur dimension est "
+"différente, la première différence dans l'information de dimension détermine "
+"l'ordre de tri."
+
+#. sect1/table/title
+#: func/func-array.sgml:20
+msgid "Array Operators"
+msgstr "Opérateurs de tableau"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-array.sgml:25
+msgid "Operator"
+msgstr "Opérateur"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-array.sgml:28 func/func-array.sgml:160
+msgid "Description"
+msgstr "Description"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-array.sgml:31 func/func-array.sgml:163
+msgid "Example(s)"
+msgstr "Exemple(s)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:39
+msgid ""
+"<type>anyarray</type> <literal>@&gt;</literal> <type>anyarray</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>anyarray</type> <literal>@&gt;</literal> <type>anyarray</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:43
+msgid ""
+"Does the first array contain the second, that is, does each element appearing"
+" in the second array equal some element of the first array? (Duplicates are "
+"not treated specially, thus <literal>ARRAY[1]</literal> and "
+"<literal>ARRAY[1,1]</literal> are each considered to contain the other.)"
+msgstr ""
+"Est-ce que le premier tableau contient le second, autrement dit, est-ce que "
+"chaque élément apparaissant dans le deuxième tableau est égal à un élément du"
+" premier tableau&nbsp;? (les duplicats ne sont pas traités spécialement, donc"
+" <literal>ARRAY[1]</literal> et <literal>ARRAY[1,1]</literal> sont tous les "
+"deux considérés comme contenant l'autre.)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:50
+msgid ""
+"<literal>ARRAY[1,4,3] @&gt; ARRAY[3,1,3]</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>ARRAY[1,4,3] @&gt; ARRAY[3,1,3]</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:57
+msgid ""
+"<type>anyarray</type> <literal>&lt;@</literal> <type>anyarray</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>anyarray</type> <literal>&lt;@</literal> <type>anyarray</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:61
+msgid "Is the first array contained by the second?"
+msgstr "Est-ce que le premier tableau est contenu par le second&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:64
+msgid ""
+"<literal>ARRAY[2,2,7] &lt;@ ARRAY[1,7,4,2,6]</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>ARRAY[2,2,7] &lt;@ ARRAY[1,7,4,2,6]</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:71
+msgid ""
+"<type>anyarray</type> <literal>&amp;&amp;</literal> <type>anyarray</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>anyarray</type> <literal>&amp;&amp;</literal> <type>anyarray</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:75
+msgid "Do the arrays overlap, that is, have any elements in common?"
+msgstr ""
+"Est-ce que les tableaux se surchargent, autrement dit ont des éléments en "
+"commun&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:78
+msgid ""
+"<literal>ARRAY[1,4,3] &amp;&amp; ARRAY[2,1]</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>ARRAY[1,4,3] &amp;&amp; ARRAY[2,1]</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:85
+msgid ""
+"<type>anycompatiblearray</type> <literal>||</literal> "
+"<type>anycompatiblearray</type> <returnvalue>anycompatiblearray</returnvalue>"
+msgstr ""
+"<type>anycompatiblearray</type> <literal>||</literal> "
+"<type>anycompatiblearray</type> <returnvalue>anycompatiblearray</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:89
+msgid ""
+"Concatenates the two arrays. Concatenating a null or empty array is a no-op; "
+"otherwise the arrays must have the same number of dimensions (as illustrated "
+"by the first example) or differ in number of dimensions by one (as "
+"illustrated by the second). If the arrays are not of identical element types,"
+" they will be coerced to a common type (see <xref linkend=\"typeconv-union-"
+"case\"/>)."
+msgstr ""
+"Concatène les deux tableaux. Concaténer un tableau NULL ou un tableau vide "
+"est une opération vide&nbsp;; sinon les tableaux doivent avoir le même nombre"
+" de dimensions (comme illustré dans le premier exemple) ou différer de 1 dans"
+" le nombre de dimensions (comme illustré dans le second exemple). Si les "
+"tableaux n'ont pas des éléments de types identiques, ils seront convertis "
+"dans un type commun (voir <xref linkend=\"typeconv-union-case\"/>)."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:97
+msgid ""
+"<literal>ARRAY[1,2,3] || ARRAY[4,5,6,7]</literal> "
+"<returnvalue>{1,2,3,4,5,6,7}</returnvalue>"
+msgstr ""
+"<literal>ARRAY[1,2,3] || ARRAY[4,5,6,7]</literal> "
+"<returnvalue>{1,2,3,4,5,6,7}</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:101
+msgid ""
+"<literal>ARRAY[1,2,3] || ARRAY[[4,5,6],[7,8,9.9]]</literal> "
+"<returnvalue>{{1,2,3},{4,5,6},{7,8,9.9}}</returnvalue>"
+msgstr ""
+"<literal>ARRAY[1,2,3] || ARRAY[[4,5,6],[7,8,9.9]]</literal> "
+"<returnvalue>{{1,2,3},{4,5,6},{7,8,9.9}}</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:108
+msgid ""
+"<type>anycompatible</type> <literal>||</literal> "
+"<type>anycompatiblearray</type> <returnvalue>anycompatiblearray</returnvalue>"
+msgstr ""
+"<type>anycompatible</type> <literal>||</literal> "
+"<type>anycompatiblearray</type> <returnvalue>anycompatiblearray</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:112
+msgid ""
+"Concatenates an element onto the front of an array (which must be empty or "
+"one-dimensional)."
+msgstr ""
+"Concatène un élément au début d'un tableau (qui doit être vide ou à une "
+"dimension)."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:116
+msgid ""
+"<literal>3 || ARRAY[4,5,6]</literal> <returnvalue>{3,4,5,6}</returnvalue>"
+msgstr ""
+"<literal>3 || ARRAY[4,5,6]</literal> <returnvalue>{3,4,5,6}</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:123
+msgid ""
+"<type>anycompatiblearray</type> <literal>||</literal> "
+"<type>anycompatible</type> <returnvalue>anycompatiblearray</returnvalue>"
+msgstr ""
+"<type>anycompatiblearray</type> <literal>||</literal> "
+"<type>anycompatible</type> <returnvalue>anycompatiblearray</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:127
+msgid ""
+"Concatenates an element onto the end of an array (which must be empty or one-"
+"dimensional)."
+msgstr ""
+"Concatène un élément à la fin d'un tableau (qui doit être vide ou à une "
+"dimension)."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:131
+msgid ""
+"<literal>ARRAY[4,5,6] || 7</literal> <returnvalue>{4,5,6,7}</returnvalue>"
+msgstr ""
+"<literal>ARRAY[4,5,6] || 7</literal> <returnvalue>{4,5,6,7}</returnvalue>"
+
+#. sect1/para
+#: func/func-array.sgml:140
+msgid ""
+"See <xref linkend=\"arrays\"/> for more details about array operator "
+"behavior. See <xref linkend=\"indexes-types\"/> for more details about which "
+"operators support indexed operations."
+msgstr ""
+"Voir <xref linkend=\"arrays\"/> pour plus de détails sur le comportement des "
+"opérateurs pour tableau. Voir <xref linkend=\"indexes-types\"/> pour plus de "
+"détails sur les opérateurs supportant des opérations indexées."
+
+#. sect1/para
+#: func/func-array.sgml:146
+msgid ""
+"<xref linkend=\"array-functions-table\"/> shows the functions available for "
+"use with array types. See <xref linkend=\"arrays\"/> for more information and"
+" examples of the use of these functions."
+msgstr ""
+"<xref linkend=\"array-functions-table\"/> montre les fonctions disponibles "
+"pour utilisation avec des types tableau. Voir <xref linkend=\"arrays\"/> pour"
+" plus d'informations et d'exemples sur l'utilisation de ces fonctions."
+
+#. sect1/table/title
+#: func/func-array.sgml:152
+msgid "Array Functions"
+msgstr "Fonctions tableau"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-array.sgml:157
+msgid "Function"
+msgstr "Fonction"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-array.sgml:172
+msgid "array_append"
+msgstr "array_append"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:174
+msgid ""
+"<function>array_append</function> ( <type>anycompatiblearray</type>, "
+"<type>anycompatible</type> ) <returnvalue>anycompatiblearray</returnvalue>"
+msgstr ""
+"<function>array_append</function> ( <type>anycompatiblearray</type>, "
+"<type>anycompatible</type> ) <returnvalue>anycompatiblearray</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:178
+msgid ""
+"Appends an element to the end of an array (same as the "
+"<type>anycompatiblearray</type> <literal>||</literal> "
+"<type>anycompatible</type> operator)."
+msgstr ""
+"Ajoute un élément à la fin d'un tableau (identique à l'opérateur "
+"<type>anycompatiblearray</type> <literal>||</literal> "
+"<type>anycompatible</type>)."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:183
+msgid ""
+"<literal>array_append(ARRAY[1,2], 3)</literal> "
+"<returnvalue>{1,2,3}</returnvalue>"
+msgstr ""
+"<literal>array_append(ARRAY[1,2], 3)</literal> "
+"<returnvalue>{1,2,3}</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-array.sgml:191
+msgid "array_cat"
+msgstr "array_cat"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:193
+msgid ""
+"<function>array_cat</function> ( <type>anycompatiblearray</type>, "
+"<type>anycompatiblearray</type> ) "
+"<returnvalue>anycompatiblearray</returnvalue>"
+msgstr ""
+"<function>array_cat</function> ( <type>anycompatiblearray</type>, "
+"<type>anycompatiblearray</type> ) "
+"<returnvalue>anycompatiblearray</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:197
+msgid ""
+"Concatenates two arrays (same as the <type>anycompatiblearray</type> "
+"<literal>||</literal> <type>anycompatiblearray</type> operator)."
+msgstr ""
+"Concatène deux tableaux (identique à l'opérateur "
+"<type>anycompatiblearray</type> <literal>||</literal> "
+"<type>anycompatiblearray</type>)."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:202
+msgid ""
+"<literal>array_cat(ARRAY[1,2,3], ARRAY[4,5])</literal> "
+"<returnvalue>{1,2,3,4,5}</returnvalue>"
+msgstr ""
+"<literal>array_cat(ARRAY[1,2,3], ARRAY[4,5])</literal> "
+"<returnvalue>{1,2,3,4,5}</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-array.sgml:210
+msgid "array_dims"
+msgstr "array_dims"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:212
+msgid ""
+"<function>array_dims</function> ( <type>anyarray</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>array_dims</function> ( <type>anyarray</type> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:216
+msgid "Returns a text representation of the array's dimensions."
+msgstr "Renvoie une représentation textuelle des dimensions du tableau."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:219
+msgid ""
+"<literal>array_dims(ARRAY[[1,2,3], [4,5,6]])</literal> "
+"<returnvalue>[1:2][1:3]</returnvalue>"
+msgstr ""
+"<literal>array_dims(ARRAY[[1,2,3], [4,5,6]])</literal> "
+"<returnvalue>[1:2][1:3]</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-array.sgml:227
+msgid "array_fill"
+msgstr "array_fill"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:229
+msgid ""
+"<function>array_fill</function> ( <type>anyelement</type>, "
+"<type>integer[]</type> <optional>, <type>integer[]</type> </optional> ) "
+"<returnvalue>anyarray</returnvalue>"
+msgstr ""
+"<function>array_fill</function> ( <type>anyelement</type>, "
+"<type>integer[]</type> <optional>, <type>integer[]</type> </optional> ) "
+"<returnvalue>anyarray</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:234
+msgid ""
+"Returns an array filled with copies of the given value, having dimensions of "
+"the lengths specified by the second argument. The optional third argument "
+"supplies lower-bound values for each dimension (which default to all "
+"<literal>1</literal>)."
+msgstr ""
+"Renvoie un tableau rempli de copies de la valeur donnée, ayant les dimensions"
+" de longueurs spécifiés par le deuxième argument. Le troisième argument "
+"optionnel fournit des valeurs de limite basse pour chaque dimension (qui vaut"
+" par défaut <literal>1</literal>)."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:240
+msgid ""
+"<literal>array_fill(11, ARRAY[2,3])</literal> "
+"<returnvalue>{{11,11,11},{11,11,11}}</returnvalue>"
+msgstr ""
+"<literal>array_fill(11, ARRAY[2,3])</literal> "
+"<returnvalue>{{11,11,11},{11,11,11}}</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:244
+msgid ""
+"<literal>array_fill(7, ARRAY[3], ARRAY[2])</literal> "
+"<returnvalue>[2:4]={7,7,7}</returnvalue>"
+msgstr ""
+"<literal>array_fill(7, ARRAY[3], ARRAY[2])</literal> "
+"<returnvalue>[2:4]={7,7,7}</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-array.sgml:252
+msgid "array_length"
+msgstr "array_length"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:254
+msgid ""
+"<function>array_length</function> ( <type>anyarray</type>, "
+"<type>integer</type> ) <returnvalue>integer</returnvalue>"
+msgstr ""
+"<function>array_length</function> ( <type>anyarray</type>, "
+"<type>integer</type> ) <returnvalue>integer</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:258
+msgid ""
+"Returns the length of the requested array dimension. (Produces NULL instead "
+"of 0 for empty or missing array dimensions.)"
+msgstr ""
+"Renvoie la longueur de la dimension réclamée du tableau. (Renvoie NULL à la "
+"place de 0 pour des dimensions vides ou manquantes.)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:262
+msgid ""
+"<literal>array_length(array[1,2,3], 1)</literal> <returnvalue>3</returnvalue>"
+msgstr ""
+"<literal>array_length(array[1,2,3], 1)</literal> <returnvalue>3</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:266
+msgid ""
+"<literal>array_length(array[]::int[], 1)</literal> "
+"<returnvalue>NULL</returnvalue>"
+msgstr ""
+"<literal>array_length(array[]::int[], 1)</literal> "
+"<returnvalue>NULL</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:270
+msgid ""
+"<literal>array_length(array['text'], 2)</literal> "
+"<returnvalue>NULL</returnvalue>"
+msgstr ""
+"<literal>array_length(array['text'], 2)</literal> "
+"<returnvalue>NULL</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-array.sgml:278
+msgid "array_lower"
+msgstr "array_lower"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:280
+msgid ""
+"<function>array_lower</function> ( <type>anyarray</type>, "
+"<type>integer</type> ) <returnvalue>integer</returnvalue>"
+msgstr ""
+"<function>array_lower</function> ( <type>anyarray</type>, "
+"<type>integer</type> ) <returnvalue>integer</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:284
+msgid "Returns the lower bound of the requested array dimension."
+msgstr "Renvoie la limite basse de la dimension réclamée du tableau."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:287
+msgid ""
+"<literal>array_lower('[0:2]={1,2,3}'::integer[], 1)</literal> "
+"<returnvalue>0</returnvalue>"
+msgstr ""
+"<literal>array_lower('[0:2]={1,2,3}'::integer[], 1)</literal> "
+"<returnvalue>0</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-array.sgml:295
+msgid "array_ndims"
+msgstr "array_ndims"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:297
+msgid ""
+"<function>array_ndims</function> ( <type>anyarray</type> ) "
+"<returnvalue>integer</returnvalue>"
+msgstr ""
+"<function>array_ndims</function> ( <type>anyarray</type> ) "
+"<returnvalue>integer</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:301
+msgid "Returns the number of dimensions of the array."
+msgstr "Renvoie le nombre de dimensions du tableau."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:304
+msgid ""
+"<literal>array_ndims(ARRAY[[1,2,3], [4,5,6]])</literal> "
+"<returnvalue>2</returnvalue>"
+msgstr ""
+"<literal>array_ndims(ARRAY[[1,2,3], [4,5,6]])</literal> "
+"<returnvalue>2</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-array.sgml:312
+msgid "array_position"
+msgstr "array_position"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:314
+msgid ""
+"<function>array_position</function> ( <type>anycompatiblearray</type>, "
+"<type>anycompatible</type> <optional>, <type>integer</type> </optional> ) "
+"<returnvalue>integer</returnvalue>"
+msgstr ""
+"<function>array_position</function> ( <type>anycompatiblearray</type>, "
+"<type>anycompatible</type> <optional>, <type>integer</type> </optional> ) "
+"<returnvalue>integer</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:318
+msgid ""
+"Returns the subscript of the first occurrence of the second argument in the "
+"array, or <literal>NULL</literal> if it's not present. If the third argument "
+"is given, the search begins at that subscript. The array must be one-"
+"dimensional. Comparisons are done using <literal>IS NOT DISTINCT "
+"FROM</literal> semantics, so it is possible to search for "
+"<literal>NULL</literal>."
+msgstr ""
+"Renvoie l'indice de la première occurrence du second argument dans le "
+"tableau, ou <literal>NULL</literal> s'il n'est pas présent. Si le troisième "
+"argument est donné, la recherche commence à cet indice. Le tableau doit être "
+"d'une dimension. Les comparaisons se font en utilisant les sémantiques de "
+"<literal>IS NOT DISTINCT FROM</literal>, donc il est possible de rechercher "
+"un <literal>NULL</literal>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:326
+msgid ""
+"<literal>array_position(ARRAY['sun', 'mon', 'tue', 'wed', 'thu', 'fri', "
+"'sat'], 'mon')</literal> <returnvalue>2</returnvalue>"
+msgstr ""
+"<literal>array_position(ARRAY['sun', 'mon', 'tue', 'wed', 'thu', 'fri', "
+"'sat'], 'mon')</literal> <returnvalue>2</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-array.sgml:334
+msgid "array_positions"
+msgstr "array_positions"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:336
+msgid ""
+"<function>array_positions</function> ( <type>anycompatiblearray</type>, "
+"<type>anycompatible</type> ) <returnvalue>integer[]</returnvalue>"
+msgstr ""
+"<function>array_positions</function> ( <type>anycompatiblearray</type>, "
+"<type>anycompatible</type> ) <returnvalue>integer[]</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:340
+msgid ""
+"Returns an array of the subscripts of all occurrences of the second argument "
+"in the array given as first argument. The array must be one-dimensional. "
+"Comparisons are done using <literal>IS NOT DISTINCT FROM</literal> semantics,"
+" so it is possible to search for <literal>NULL</literal>. "
+"<literal>NULL</literal> is returned only if the array is "
+"<literal>NULL</literal>; if the value is not found in the array, an empty "
+"array is returned."
+msgstr ""
+"Renvoie un tableau des indices de toutes les occurrences du deuxième argument"
+" dans le tableau donné comme premier argument. Le tableau doit être à une "
+"dimension. Les comparaisons sont effectuées en utilisant les sémantiques de "
+"<literal>IS NOT DISTINCT FROM</literal>, il est donc possible de rechercher "
+"un <literal>NULL</literal>. <literal>NULL</literal> n'est renvoyé que si le "
+"tableau vaut <literal>NULL</literal>&nbsp;; si la valeur n'est pas trouvée "
+"dans le tableau, un tableau vide est renvoyé."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:350
+msgid ""
+"<literal>array_positions(ARRAY['A','A','B','A'], 'A')</literal> "
+"<returnvalue>{1,2,4}</returnvalue>"
+msgstr ""
+"<literal>array_positions(ARRAY['A','A','B','A'], 'A')</literal> "
+"<returnvalue>{1,2,4}</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-array.sgml:358
+msgid "array_prepend"
+msgstr "array_prepend"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:360
+msgid ""
+"<function>array_prepend</function> ( <type>anycompatible</type>, "
+"<type>anycompatiblearray</type> ) "
+"<returnvalue>anycompatiblearray</returnvalue>"
+msgstr ""
+"<function>array_prepend</function> ( <type>anycompatible</type>, "
+"<type>anycompatiblearray</type> ) "
+"<returnvalue>anycompatiblearray</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:364
+msgid ""
+"Prepends an element to the beginning of an array (same as the "
+"<type>anycompatible</type> <literal>||</literal> "
+"<type>anycompatiblearray</type> operator)."
+msgstr ""
+"Ajoute un élément au début d'un tableau (identique à l'opérateur "
+"<type>anyelement</type> <literal>||</literal> <type>anyarray</type>)."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:369
+msgid ""
+"<literal>array_prepend(1, ARRAY[2,3])</literal> "
+"<returnvalue>{1,2,3}</returnvalue>"
+msgstr ""
+"<literal>array_prepend(1, ARRAY[2,3])</literal> "
+"<returnvalue>{1,2,3}</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-array.sgml:377
+msgid "array_remove"
+msgstr "array_remove"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:379
+msgid ""
+"<function>array_remove</function> ( <type>anycompatiblearray</type>, "
+"<type>anycompatible</type> ) <returnvalue>anycompatiblearray</returnvalue>"
+msgstr ""
+"<function>array_remove</function> ( <type>anycompatiblearray</type>, "
+"<type>anycompatible</type> ) <returnvalue>anycompatiblearray</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:383
+msgid ""
+"Removes all elements equal to the given value from the array. The array must "
+"be one-dimensional. Comparisons are done using <literal>IS NOT DISTINCT "
+"FROM</literal> semantics, so it is possible to remove "
+"<literal>NULL</literal>s."
+msgstr ""
+"Supprime tous les éléments identiques à la valeur donnée à partir du tableau."
+" Le tableau doit être à une dimension. Les comparaisons sont faites en "
+"utilisant les sémantiques de <literal>IS NOT DISTINCT FROM</literal>, dont il"
+" est possible de supprimer un <literal>NULL</literal>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:389
+msgid ""
+"<literal>array_remove(ARRAY[1,2,3,2], 2)</literal> "
+"<returnvalue>{1,3}</returnvalue>"
+msgstr ""
+"<literal>array_remove(ARRAY[1,2,3,2], 2)</literal> "
+"<returnvalue>{1,3}</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-array.sgml:397
+msgid "array_replace"
+msgstr "array_replace"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:399
+msgid ""
+"<function>array_replace</function> ( <type>anycompatiblearray</type>, "
+"<type>anycompatible</type>, <type>anycompatible</type> ) "
+"<returnvalue>anycompatiblearray</returnvalue>"
+msgstr ""
+"<function>array_replace</function> ( <type>anycompatiblearray</type>, "
+"<type>anycompatible</type>, <type>anyelement</type> ) "
+"<returnvalue>anycompatiblearray</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:403
+msgid ""
+"Replaces each array element equal to the second argument with the third "
+"argument."
+msgstr ""
+"Remplace chaque élément de tableau égal au second argument avec le troisième "
+"argument."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:407
+msgid ""
+"<literal>array_replace(ARRAY[1,2,5,4], 5, 3)</literal> "
+"<returnvalue>{1,2,3,4}</returnvalue>"
+msgstr ""
+"<literal>array_replace(ARRAY[1,2,5,4], 5, 3)</literal> "
+"<returnvalue>{1,2,3,4}</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-array.sgml:415
+msgid "array_reverse"
+msgstr "array_reverse"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:417
+msgid ""
+"<function>array_reverse</function> ( <type>anyarray</type> ) "
+"<returnvalue>anyarray</returnvalue>"
+msgstr ""
+"<function>array_reverse</function> ( <type>anyarray</type> ) "
+"<returnvalue>anyarray</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:421
+msgid "Reverses the first dimension of the array."
+msgstr "Inverse la première dimension du tableau."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:424
+msgid ""
+"<literal>array_reverse(ARRAY[[1,2],[3,4],[5,6]])</literal> "
+"<returnvalue>{{5,6},{3,4},{1,2}}</returnvalue>"
+msgstr ""
+"<literal>array_reverse(ARRAY[[1,2],[3,4],[5,6]])</literal> "
+"<returnvalue>{{5,6},{3,4},{1,2}}</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-array.sgml:432
+msgid "array_sample"
+msgstr "array_sample"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:434
+msgid ""
+"<function>array_sample</function> ( <parameter>array</parameter> "
+"<type>anyarray</type>, <parameter>n</parameter> <type>integer</type> ) "
+"<returnvalue>anyarray</returnvalue>"
+msgstr ""
+"<function>array_sample</function> ( <parameter>array</parameter> "
+"<type>anyarray</type>, <parameter>n</parameter> <type>integer</type> ) "
+"<returnvalue>anyarray</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:438
+msgid ""
+"Returns an array of <parameter>n</parameter> items randomly selected from "
+"<parameter>array</parameter>. <parameter>n</parameter> may not exceed the "
+"length of <parameter>array</parameter>'s first dimension. If "
+"<parameter>array</parameter> is multi-dimensional, an <quote>item</quote> is "
+"a slice having a given first subscript."
+msgstr ""
+"Renvoie un tableau de <parameter>n</parameter> éléments sélectionnés au "
+"hasard dans <parameter>array</parameter>. <parameter>n</parameter> ne peut "
+"pas dépasser la longueur de la première dimension de "
+"<parameter>array</parameter>. Si <parameter>array</parameter> est multi-"
+"dimensionnel, un <quote>item</quote> est une partie ayant un premier indice "
+"indiqué."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:445
+msgid ""
+"<literal>array_sample(ARRAY[1,2,3,4,5,6], 3)</literal> "
+"<returnvalue>{2,6,1}</returnvalue>"
+msgstr ""
+"<literal>array_sample(ARRAY[1,2,3,4,5,6], 3)</literal> "
+"<returnvalue>{2,6,1}</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:449
+msgid ""
+"<literal>array_sample(ARRAY[[1,2],[3,4],[5,6]], 2)</literal> "
+"<returnvalue>{{5,6},{1,2}}</returnvalue>"
+msgstr ""
+"<literal>array_sample(ARRAY[[1,2],[3,4],[5,6]], 2)</literal> "
+"<returnvalue>{{5,6},{1,2}}</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-array.sgml:457
+msgid "array_shuffle"
+msgstr "array_shuffle"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:459
+msgid ""
+"<function>array_shuffle</function> ( <type>anyarray</type> ) "
+"<returnvalue>anyarray</returnvalue>"
+msgstr ""
+"<function>array_shuffle</function> ( <type>anyarray</type> ) "
+"<returnvalue>anyarray</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:463
+msgid "Randomly shuffles the first dimension of the array."
+msgstr "Mélange au hasard la première dimension du tableau."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:466
+msgid ""
+"<literal>array_shuffle(ARRAY[[1,2],[3,4],[5,6]])</literal> "
+"<returnvalue>{{5,6},{1,2},{3,4}}</returnvalue>"
+msgstr ""
+"<literal>array_shuffle(ARRAY[[1,2],[3,4],[5,6]])</literal> "
+"<returnvalue>{{5,6},{1,2},{3,4}}</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-array.sgml:474
+msgid "array_sort"
+msgstr "array_sort"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:476
+msgid ""
+"<function>array_sort</function> ( <parameter>array</parameter> "
+"<type>anyarray</type> <optional>, <parameter>descending</parameter> "
+"<type>boolean</type> <optional>, <parameter>nulls_first</parameter> "
+"<type>boolean</type> </optional></optional> ) "
+"<returnvalue>anyarray</returnvalue>"
+msgstr ""
+"<function>array_sort</function> ( <parameter>array</parameter> "
+"<type>anyarray</type> <optional>, <parameter>descending</parameter> "
+"<type>boolean</type> <optional>, <parameter>nulls_first</parameter> "
+"<type>boolean</type> </optional></optional> ) "
+"<returnvalue>anyarray</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:484
+msgid ""
+"Sorts the first dimension of the array. The sort order is determined by the "
+"default sort ordering of the array's element type; however, if the element "
+"type is collatable, the collation to use can be specified by adding a "
+"<literal>COLLATE</literal> clause to the <parameter>array</parameter> "
+"argument."
+msgstr ""
+"Trie la première dimension du tableau. L'ordre de tri est déterminé par "
+"l'ordre de tri par défaut du type des éléments du tableau&nbsp;; néanmoins si"
+" le type d'éléments est collationnable, la collation à utilier peut être "
+"spécifié en ajoutant une clause <literal>COLLATE</literal> à l'argument "
+"<parameter>array</parameter>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:492
+msgid ""
+"If <parameter>descending</parameter> is true then sort in descending order, "
+"otherwise ascending order. If omitted, the default is ascending order. If "
+"<parameter>nulls_first</parameter> is true then nulls appear before non-null "
+"values, otherwise nulls appear after non-null values. If omitted, "
+"<parameter>nulls_first</parameter> is taken to have the same value as "
+"<parameter>descending</parameter>."
+msgstr ""
+"Si <parameter>descending</parameter> est true, alors trie en ordre "
+"descendant, sinon tri ascendant. Si omis, le tri par défaut est ascendant. Si"
+" <parameter>nulls_first</parameter> est true, alors les NULL apparaissent "
+"avant les valeurs non NULL, sinon les NULL apparaissent après les valeurs non"
+" NULL. Si omis, <parameter>nulls_first</parameter> est considéré comme ayant "
+"la même valeur que <parameter>descending</parameter>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:502
+msgid ""
+"<literal>array_sort(ARRAY[[2,4],[2,1],[6,5]])</literal> "
+"<returnvalue>{{2,1},{2,4},{6,5}}</returnvalue>"
+msgstr ""
+"<literal>array_sort(ARRAY[[2,4],[2,1],[6,5]])</literal> "
+"<returnvalue>{{2,1},{2,4},{6,5}}</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-array.sgml:510
+msgid "array_to_string"
+msgstr "array_to_string"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:512
+msgid ""
+"<function>array_to_string</function> ( <parameter>array</parameter> "
+"<type>anyarray</type>, <parameter>delimiter</parameter> <type>text</type> "
+"<optional>, <parameter>null_string</parameter> <type>text</type> </optional> "
+") <returnvalue>text</returnvalue>"
+msgstr ""
+"<function>array_to_string</function> ( <parameter>array</parameter> "
+"<type>anyarray</type>, <parameter>delimiter</parameter> <type>text</type> "
+"<optional>, <parameter>null_string</parameter> <type>text</type> </optional> "
+") <returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:516
+msgid ""
+"Converts each array element to its text representation, and concatenates "
+"those separated by the <parameter>delimiter</parameter> string. If "
+"<parameter>null_string</parameter> is given and is not "
+"<literal>NULL</literal>, then <literal>NULL</literal> array entries are "
+"represented by that string; otherwise, they are omitted. See also <link "
+"linkend=\"function-string-to-"
+"array\"><function>string_to_array</function></link>."
+msgstr ""
+"Convertit chaque élément de tableau en sa représentation textuelle, et les "
+"concatène en les séparant par la chaîne <parameter>delimiter</parameter>. Si "
+"<parameter>null_string</parameter> est indiqué et ne vaut pas "
+"<literal>NULL</literal>, alors les entrées de tableau <literal>NULL</literal>"
+" sont représentées par cette chaîne&nbsp;; sinon elles sont omises. Voir "
+"aussi <link linkend=\"function-string-to-"
+"array\"><function>string_to_array</function></link>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:525
+msgid ""
+"<literal>array_to_string(ARRAY[1, 2, 3, NULL, 5], ',', '*')</literal> "
+"<returnvalue>1,2,3,*,5</returnvalue>"
+msgstr ""
+"<literal>array_to_string(ARRAY[1, 2, 3, NULL, 5], ',', '*')</literal> "
+"<returnvalue>1,2,3,*,5</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-array.sgml:533
+msgid "array_upper"
+msgstr "array_upper"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:535
+msgid ""
+"<function>array_upper</function> ( <type>anyarray</type>, "
+"<type>integer</type> ) <returnvalue>integer</returnvalue>"
+msgstr ""
+"<function>array_upper</function> ( <type>anyarray</type>, "
+"<type>integer</type> ) <returnvalue>integer</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:539
+msgid "Returns the upper bound of the requested array dimension."
+msgstr "Renvoie la limite haute de la dimension demandée du tableau."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:542
+msgid ""
+"<literal>array_upper(ARRAY[1,8,3,7], 1)</literal> "
+"<returnvalue>4</returnvalue>"
+msgstr ""
+"<literal>array_upper(ARRAY[1,8,3,7], 1)</literal> "
+"<returnvalue>4</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-array.sgml:550
+msgid "cardinality"
+msgstr "cardinality"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:552
+msgid ""
+"<function>cardinality</function> ( <type>anyarray</type> ) "
+"<returnvalue>integer</returnvalue>"
+msgstr ""
+"<function>cardinality</function> ( <type>anyarray</type> ) "
+"<returnvalue>integer</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:556
+msgid ""
+"Returns the total number of elements in the array, or 0 if the array is "
+"empty."
+msgstr ""
+"Renvoie le nombre total d'éléments dans le tableau, ou 0 si le tableau est "
+"vide."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:560
+msgid ""
+"<literal>cardinality(ARRAY[[1,2],[3,4]])</literal> "
+"<returnvalue>4</returnvalue>"
+msgstr ""
+"<literal>cardinality(ARRAY[[1,2],[3,4]])</literal> "
+"<returnvalue>4</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-array.sgml:568
+msgid "trim_array"
+msgstr "trim_array"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:570
+msgid ""
+"<function>trim_array</function> ( <parameter>array</parameter> "
+"<type>anyarray</type>, <parameter>n</parameter> <type>integer</type> ) "
+"<returnvalue>anyarray</returnvalue>"
+msgstr ""
+"<function>trim_array</function> ( <parameter>array</parameter> "
+"<type>anyarray</type>, <parameter>n</parameter> <type>integer</type> ) "
+"<returnvalue>anyarray</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:574
+msgid ""
+"Trims an array by removing the last <parameter>n</parameter> elements. If the"
+" array is multidimensional, only the first dimension is trimmed."
+msgstr ""
+"Coupe un tableau en supprimant les <parameter>n</parameter> derniers "
+"éléments. Si le tableau est multidimensionnel, seule la première dimension "
+"est coupée."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:578
+msgid ""
+"<literal>trim_array(ARRAY[1,2,3,4,5,6], 2)</literal> "
+"<returnvalue>{1,2,3,4}</returnvalue>"
+msgstr ""
+"<literal>trim_array(ARRAY[1,2,3,4,5,6], 2)</literal> "
+"<returnvalue>{1,2,3,4}</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-array.sgml:586
+msgid "unnest"
+msgstr "unnest"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:588
+msgid ""
+"<function>unnest</function> ( <type>anyarray</type> ) <returnvalue>setof "
+"anyelement</returnvalue>"
+msgstr ""
+"<function>unnest</function> ( <type>anyarray</type> ) <returnvalue>setof "
+"anyelement</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:592
+msgid ""
+"Expands an array into a set of rows. The array's elements are read out in "
+"storage order."
+msgstr ""
+"Étend un tableau en un ensemble de lignes. Les éléments du tableau sont lus "
+"dans l'ordre de stockage."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:596
+msgid "<literal>unnest(ARRAY[1,2])</literal> <returnvalue></returnvalue>"
+msgstr "<literal>unnest(ARRAY[1,2])</literal> <returnvalue></returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:604
+msgid ""
+"<literal>unnest(ARRAY[['foo','bar'],['baz','quux']])</literal> "
+"<returnvalue></returnvalue>"
+msgstr ""
+"<literal>unnest(ARRAY[['foo','bar'],['baz','quux']])</literal> "
+"<returnvalue></returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:617
+msgid ""
+"<function>unnest</function> ( <type>anyarray</type>, <type>anyarray</type> "
+"<optional>, ... </optional> ) <returnvalue>setof anyelement, anyelement [, "
+"... ]</returnvalue>"
+msgstr ""
+"<function>unnest</function> ( <type>anyarray</type>, <type>anyarray</type> "
+"<optional>, ... </optional> ) <returnvalue>setof anyelement, anyelement [, "
+"... ]</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-array.sgml:621
+msgid ""
+"Expands multiple arrays (possibly of different data types) into a set of "
+"rows. If the arrays are not all the same length then the shorter ones are "
+"padded with <literal>NULL</literal>s. This form is only allowed in a query's "
+"FROM clause; see <xref linkend=\"queries-tablefunctions\"/>."
+msgstr ""
+"Étend plusieurs tableaux (potentiellement de types de données différents) en "
+"un ensemble de lignes. Si les tableaux ne sont pas de la même longueur, alors"
+" les plus courts sont alignés avec des <literal>NULL</literal>. Cette forme "
+"est seulement autorisée dans la clause FROM d'une requête&nbsp;; voir <xref "
+"linkend=\"queries-tablefunctions\"/>."
+
+#. sect1/para
+#: func/func-array.sgml:643
+msgid ""
+"See also <xref linkend=\"functions-aggregate\"/> about the aggregate function"
+" <function>array_agg</function> for use with arrays."
+msgstr ""
+"Voir aussi <xref linkend=\"functions-aggregate\"/> sur la fonction d'agrégat "
+"<function>array_agg</function> pour une utilisation avec les tableaux."

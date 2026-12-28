@@ -1,0 +1,660 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 53 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/create_cast.sgml:8 ref/create_cast.sgml:12
+msgid "CREATE CAST"
+msgstr "CREATE CAST"
+
+#. refentry/refmeta
+#: ref/create_cast.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/create_cast.sgml:18
+msgid "<refname>CREATE CAST</refname>"
+msgstr "<refname>CREATE CAST</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/create_cast.sgml:19
+msgid "define a new cast"
+msgstr "Définir un transtypage"
+
+#. refentry/refsect1/title
+#: ref/create_cast.sgml:39
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/create_cast.sgml:42
+msgid ""
+"<command>CREATE CAST</command> defines a new cast. A cast specifies how to "
+"perform a conversion between two data types. For example,"
+msgstr ""
+"<command>CREATE CAST</command> définit un transtypage. Un transtypage "
+"spécifie l'opération de conversion entre deux types de données. Par "
+"exemple&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_cast.sgml:48
+msgid ""
+"converts the integer constant 42 to type <type>float8</type> by invoking a "
+"previously specified function, in this case <literal>float8(int4)</literal>. "
+"(If no suitable cast has been defined, the conversion fails.)"
+msgstr ""
+"convertit la constante entière 42 en <type>float8</type> en appelant une "
+"fonction précédemment définie, <literal>float8(int4)</literal> dans le cas "
+"présent (si aucun transtypage convenable n'a été défini, la conversion "
+"échoue)."
+
+#. refentry/refsect1/para
+#: ref/create_cast.sgml:55
+msgid ""
+"Two types can be <firstterm>binary coercible</firstterm>, which means that "
+"the conversion can be performed <quote>for free</quote> without invoking any "
+"function. This requires that corresponding values use the same internal "
+"representation. For instance, the types <type>text</type> and "
+"<type>varchar</type> are binary coercible both ways. Binary coercibility is "
+"not necessarily a symmetric relationship. For example, the cast from "
+"<type>xml</type> to <type>text</type> can be performed for free in the "
+"present implementation, but the reverse direction requires a function that "
+"performs at least a syntax check. (Two types that are binary coercible both "
+"ways are also referred to as binary compatible.)"
+msgstr ""
+"Deux types peuvent être <firstterm>coercibles binairement</firstterm>, ce qui"
+" signifie que le transtypage peut être fait <quote>gratuitement</quote> sans "
+"invoquer aucune fonction. Ceci impose que les valeurs correspondantes aient "
+"la même représentation interne. Par exemple, les types <type>text</type> et "
+"<type>varchar</type> sont coercibles binairement dans les deux sens. La "
+"coercibilité binaire n'est pas forcément une relation symétrique. Par "
+"exemple, le transtypage du type <type>xml</type> au type <type>text</type> "
+"peut être fait gratuitement dans l'implémentation actuelle, mais l'opération "
+"inverse nécessite une fonction qui fasse au moins une validation syntaxique. "
+"(Deux types qui sont coercibles binairement dans les deux sens sont aussi "
+"appelés binairement compatibles.)"
+
+#. refentry/refsect1/para
+#: ref/create_cast.sgml:70
+msgid ""
+"You can define a cast as an <firstterm>I/O conversion cast</firstterm> by "
+"using the <literal>WITH INOUT</literal> syntax. An I/O conversion cast is "
+"performed by invoking the output function of the source data type, and "
+"passing the resulting string to the input function of the target data type. "
+"In many common cases, this feature avoids the need to write a separate cast "
+"function for conversion. An I/O conversion cast acts the same as a regular "
+"function-based cast; only the implementation is different."
+msgstr ""
+"Vous pouvez définir un transtypage comme <firstterm>transtypage "
+"I/O</firstterm> en utilisant la syntaxe <literal>WITH INOUT</literal>. Un "
+"transtype I/O est effectué en appelant la fonction de sortie du type de "
+"données source, et en passant la chaîne résultante à la fonction d'entrée du "
+"type de données cible. Dans la plupart des cas, cette fonctionnalité évite "
+"d'avoir à écrire une fonction de transtypage séparée pour la conversion. Un "
+"transtypage I/O agit de la même façon qu'un transtypage standard basé sur une"
+" fonction. Seule l'implémentation diffère."
+
+#. refentry/refsect1/para
+#: ref/create_cast.sgml:80
+msgid ""
+"By default, a cast can be invoked only by an explicit cast request, that is "
+"an explicit <literal>CAST(<replaceable>x</replaceable> AS "
+"<replaceable>typename</replaceable>)</literal> or "
+"<replaceable>x</replaceable><literal>::</literal><replaceable>typename</replaceable>"
+" construct."
+msgstr ""
+"Un transtypage peut être appelé explicitement. Par exemple&nbsp;: "
+"<literal>CAST(<replaceable>x</replaceable> AS "
+"<replaceable>nomtype</replaceable>)</literal> ou "
+"<replaceable>x</replaceable><literal>::</literal><replaceable>nomtype</replaceable>."
+
+#. refentry/refsect1/para
+#: ref/create_cast.sgml:88
+msgid ""
+"If the cast is marked <literal>AS ASSIGNMENT</literal> then it can be invoked"
+" implicitly when assigning a value to a column of the target data type. For "
+"example, supposing that <literal>foo.f1</literal> is a column of type "
+"<type>text</type>, then:"
+msgstr ""
+"Si le transtypage est marqué <literal>AS ASSIGNMENT</literal> (NDT&nbsp;: à "
+"l'affectation), alors son appel peut être implicite lors de l'affectation "
+"d'une valeur à une colonne du type de donnée cible. Par exemple, en supposant"
+" que <literal>foo.f1</literal> soit une colonne de type "
+"<type>text</type>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_cast.sgml:95
+msgid ""
+"will be allowed if the cast from type <type>integer</type> to type "
+"<type>text</type> is marked <literal>AS ASSIGNMENT</literal>, otherwise not. "
+"(We generally use the term <firstterm>assignment cast</firstterm> to describe"
+" this kind of cast.)"
+msgstr ""
+"est autorisé si la conversion du type <type>integer</type> vers le type "
+"<type>text</type> est indiquée <literal>AS ASSIGNMENT</literal>. Dans le cas "
+"contraire, c'est interdit. Le terme de <firstterm>transtypage "
+"d'affectation</firstterm> est utilisé pour décrire ce type de conversion."
+
+#. refentry/refsect1/para
+#: ref/create_cast.sgml:102
+msgid ""
+"If the cast is marked <literal>AS IMPLICIT</literal> then it can be invoked "
+"implicitly in any context, whether assignment or internally in an expression."
+" (We generally use the term <firstterm>implicit cast</firstterm> to describe "
+"this kind of cast.) For example, consider this query:"
+msgstr ""
+"Si la conversion est marquée <literal>AS IMPLICIT</literal>, alors elle peut "
+"être appelée implicitement dans tout contexte, soit par une affectation soit "
+"en interne dans une expression (nous utilisons généralement le terme "
+"<firstterm>conversion implicite</firstterm> pour décrire ce type de "
+"conversion.) Par exemple, voici une requête&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_cast.sgml:110
+msgid ""
+"The parser initially marks the constants as being of type "
+"<type>integer</type> and <type>numeric</type> respectively. There is no "
+"<type>integer</type> <literal>+</literal> <type>numeric</type> operator in "
+"the system catalogs, but there is a <type>numeric</type> <literal>+</literal>"
+" <type>numeric</type> operator. The query will therefore succeed if a cast "
+"from <type>integer</type> to <type>numeric</type> is available and is marked "
+"<literal>AS IMPLICIT</literal> &mdash; which in fact it is. The parser will "
+"apply the implicit cast and resolve the query as if it had been written"
+msgstr ""
+"L'analyseur marque au début les constantes comme étant de type "
+"<type>integer</type> et <type>numeric</type> respectivement. Il n'existe pas "
+"d'opérateur <type>integer</type> <literal>+</literal> <type>numeric</type> "
+"dans les catalogues systèmes mais il existe un opérateur <type>numeric</type>"
+" <literal>+</literal> <type>numeric</type>. La requête sera un succès si une "
+"conversion de <type>integer</type> vers <type>numeric</type> est disponible "
+"et marquée <literal>AS IMPLICIT</literal> &mdash; ce qui est le cas. "
+"L'analyseur appliquera la conversion implicite et résoudra la requête comme "
+"si elle avait été écrite de cette façon&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_cast.sgml:124
+msgid ""
+"Now, the catalogs also provide a cast from <type>numeric</type> to "
+"<type>integer</type>. If that cast were marked <literal>AS IMPLICIT</literal>"
+" &mdash; which it is not &mdash; then the parser would be faced with choosing"
+" between the above interpretation and the alternative of casting the "
+"<type>numeric</type> constant to <type>integer</type> and applying the "
+"<type>integer</type> <literal>+</literal> <type>integer</type> operator. "
+"Lacking any knowledge of which choice to prefer, it would give up and declare"
+" the query ambiguous. The fact that only one of the two casts is implicit is "
+"the way in which we teach the parser to prefer resolution of a mixed "
+"<type>numeric</type>-and-<type>integer</type> expression as "
+"<type>numeric</type>; there is no built-in knowledge about that."
+msgstr ""
+"Maintenant, les catalogues fournissent aussi une conversion de "
+"<type>numeric</type> vers <type>integer</type>. Si cette conversion était "
+"marquée <literal>AS IMPLICIT</literal> &mdash; mais ce n'est pas le cas "
+"&mdash; alors l'analyseur devra choisir entre l'interprétation ci-dessus et "
+"son alternative (la conversion de la constante <type>numeric</type> en un "
+"<type>integer</type>) et appliquer l'opérateur <type>integer</type> "
+"<literal>+</literal> <type>integer</type>. Comme il n'a aucune information "
+"qui lui permettrait de choisir le meilleur moyen, il abandonne et déclare la "
+"requête comme étant ambigüe. Le fait qu'une seule des conversions est "
+"indiquée comme implicite est le moyen par lequel nous apprenons à l'analyseur"
+" de préférer la première solution (c'est-à-dire de transformer une expression"
+" <type>numeric</type>-and-<type>integer</type> en "
+"<type>numeric</type>)&nbsp;; il n'y a pas d'autre moyen."
+
+#. refentry/refsect1/para
+#: ref/create_cast.sgml:138
+msgid ""
+"It is wise to be conservative about marking casts as implicit. An "
+"overabundance of implicit casting paths can cause "
+"<productname>PostgreSQL</productname> to choose surprising interpretations of"
+" commands, or to be unable to resolve commands at all because there are "
+"multiple possible interpretations. A good rule of thumb is to make a cast "
+"implicitly invokable only for information-preserving transformations between "
+"types in the same general type category. For example, the cast from "
+"<type>int2</type> to <type>int4</type> can reasonably be implicit, but the "
+"cast from <type>float8</type> to <type>int4</type> should probably be "
+"assignment-only. Cross-type-category casts, such as <type>text</type> to "
+"<type>int4</type>, are best made explicit-only."
+msgstr ""
+"Il est conseillé d'être conservateur sur le marquage du caractère implicite "
+"des transtypages. Une surabondance de transtypages implicites peut conduire "
+"<productname>PostgreSQL</productname> à interpréter étrangement des "
+"commandes, voire à se retrouver dans l'incapacité totale de les résoudre "
+"parce que plusieurs interprétations s'avèrent envisageables. Une bonne règle "
+"est de ne réaliser des transtypages implicites que pour les transformations "
+"entre types de la même catégorie générale et qui préservent l'information. "
+"Par exemple, la conversion entre <type>int2</type> et <type>int4</type> peut "
+"être raisonnablement implicite mais celle entre <type>float8</type> et "
+"<type>int4</type> est probablement réservée à l'affectation. Les transtypages"
+" inter-catégories, tels que de <type>text</type> vers <type>int4</type>, sont"
+" préférablement exécutés dans le seul mode explicite."
+
+#. refentry/refsect1/note/para
+#: ref/create_cast.sgml:154
+msgid ""
+"Sometimes it is necessary for usability or standards-compliance reasons to "
+"provide multiple implicit casts among a set of types, resulting in ambiguity "
+"that cannot be avoided as above. The parser has a fallback heuristic based on"
+" <firstterm>type categories</firstterm> and <firstterm>preferred "
+"types</firstterm> that can help to provide desired behavior in such cases. "
+"See <xref linkend=\"sql-createtype\"/> for more information."
+msgstr ""
+"Il est parfois nécessaire, pour des raisons de convivialité ou de respect des"
+" standards, de fournir plusieurs transtypages implicites sur un ensemble de "
+"types de données. Ceux-ci peuvent alors entraîner des ambiguités qui ne "
+"peuvent être évitées, comme ci-dessus. L'analyseur possède pour ces cas une "
+"heuristique de secours s'appuyant sur les <firstterm>catégories de "
+"types</firstterm> et les <firstterm>types préférés</firstterm>, qui peut "
+"aider à fournir le comportement attendu dans ce genre de cas. Voir <xref "
+"linkend=\"sql-createtype\"/> pour plus de détails."
+
+#. refentry/refsect1/para
+#: ref/create_cast.sgml:165
+msgid ""
+"To be able to create a cast, you must own the source or the target data type "
+"and have <literal>USAGE</literal> privilege on the other type. To create a "
+"binary-coercible cast, you must be superuser. (This restriction is made "
+"because an erroneous binary-coercible cast conversion can easily crash the "
+"server.)"
+msgstr ""
+"Pour créer un transtypage, il faut être propriétaire du type source ou "
+"destination et avoir le droit <literal>USAGE</literal> sur l'autre type. Seul"
+" le superutilisateur peut créer un transtypage binairement compatible (une "
+"erreur sur un tel transtypage peut aisément engendrer un arrêt brutal du "
+"serveur)."
+
+#. refentry/refsect1/title
+#: ref/create_cast.sgml:174
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_cast.sgml:178
+msgid "<replaceable>source_type</replaceable>"
+msgstr "<replaceable>type_source</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_cast.sgml:182
+msgid "The name of the source data type of the cast."
+msgstr "Le nom d'un type de données source d'un transtypage."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_cast.sgml:188
+msgid "<replaceable>target_type</replaceable>"
+msgstr "<replaceable>type_cible</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_cast.sgml:192
+msgid "The name of the target data type of the cast."
+msgstr "Le nom du type de donnée cible d'un transtypage."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_cast.sgml:198
+msgid ""
+"<literal><replaceable>function_name</replaceable>[(<replaceable>argument_type</replaceable>"
+" [, ...])]</literal>"
+msgstr ""
+"<literal><replaceable>nom_fonction</replaceable>[(<replaceable>type_argument</replaceable>"
+" [, ...])]</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_cast.sgml:202
+msgid ""
+"The function used to perform the cast. The function name can be schema-"
+"qualified. If it is not, the function will be looked up in the schema search "
+"path. The function's result data type must match the target type of the cast."
+" Its arguments are discussed below. If no argument list is specified, the "
+"function name must be unique in its schema."
+msgstr ""
+"La fonction utilisée pour effectuer la conversion. Le nom de la fonction peut"
+" être qualifié du nom du schéma. Si ce n'est pas le cas, la fonction est "
+"recherchée dans le chemin des schémas. Le type de données résultant de la "
+"fonction doit correspondre au type cible du transtypage. Ses arguments sont "
+"explicités ci-dessous. Si aucune liste d'arguments n'est spécifiée, le nom de"
+" la fonction doit être unique dans son schéma."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_cast.sgml:213
+msgid "<literal>WITHOUT FUNCTION</literal>"
+msgstr "<literal>WITHOUT FUNCTION</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_cast.sgml:217
+msgid ""
+"Indicates that the source type is binary-coercible to the target type, so no "
+"function is required to perform the cast."
+msgstr ""
+"Indication d'une compatibilité binaire entre le type source et le type cible "
+"pour qu'aucune fonction ne soit requise pour effectuer la conversion."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_cast.sgml:224
+msgid "<literal>WITH INOUT</literal>"
+msgstr "<literal>WITH INOUT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_cast.sgml:228
+msgid ""
+"Indicates that the cast is an I/O conversion cast, performed by invoking the "
+"output function of the source data type, and passing the resulting string to "
+"the input function of the target data type."
+msgstr ""
+"Inique que le transtypage est un transtypage I/O, effectué en appelant la "
+"fonction de sortie du type de données source, et en passant la chaîne "
+"résultante à la fonction d'entrée du type de données cible."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_cast.sgml:236
+msgid "<literal>AS ASSIGNMENT</literal>"
+msgstr "<literal>AS ASSIGNMENT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_cast.sgml:240
+msgid ""
+"Indicates that the cast can be invoked implicitly in assignment contexts."
+msgstr ""
+"Lors d'une affectation, l'invocation du transtypage peut être implicite."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_cast.sgml:247
+msgid "<literal>AS IMPLICIT</literal>"
+msgstr "<literal>AS IMPLICIT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_cast.sgml:251
+msgid "Indicates that the cast can be invoked implicitly in any context."
+msgstr "L'invocation du transtypage peut être implicite dans tout contexte."
+
+#. refentry/refsect1/para
+#: ref/create_cast.sgml:258
+msgid ""
+"Cast implementation functions can have one to three arguments. The first "
+"argument type must be identical to or binary-coercible from the cast's source"
+" type. The second argument, if present, must be type <type>integer</type>; it"
+" receives the type modifier associated with the destination type, or "
+"<literal>-1</literal> if there is none. The third argument, if present, must "
+"be type <type>boolean</type>; it receives <literal>true</literal> if the cast"
+" is an explicit cast, <literal>false</literal> otherwise. (Bizarrely, the SQL"
+" standard demands different behaviors for explicit and implicit casts in some"
+" cases. This argument is supplied for functions that must implement such "
+"casts. It is not recommended that you design your own data types so that this"
+" matters.)"
+msgstr ""
+"Les fonctions de transtypage ont un à trois arguments. Le premier argument "
+"est du même type que le type source ou doit être compatible avec ce type. Le "
+"deuxième argument, si fourni, doit être de type <type>integer</type>. Il "
+"stocke le modificateur de type associé au type de destination, ou "
+"<literal>-1</literal> en l'absence de modificateur. Le troisième argument, si"
+" fourni, doit être de type <type>boolean</type>. Il vaut "
+"<literal>true</literal> si la conversion est explicite, "
+"<literal>false</literal> dans le cas contraire. Bizarrement, le standard SQL "
+"appelle des comportements différents pour les transtypages explicites et "
+"implicites dans certains cas. Ce paramètre est fourni pour les fonctions qui "
+"implémentent de tel transtypages. Il n'est pas recommandé de concevoir des "
+"types de données utilisateur entrant dans ce cas de figure."
+
+#. refentry/refsect1/para
+#: ref/create_cast.sgml:273
+msgid ""
+"The return type of a cast function must be identical to or binary-coercible "
+"to the cast's target type."
+msgstr ""
+"Le type de retour d'une fonction de transtypage doit être identique ou "
+"coercible binairement avec le type cible du transtypage."
+
+#. refentry/refsect1/para
+#: ref/create_cast.sgml:278
+msgid ""
+"Ordinarily a cast must have different source and target data types. However, "
+"it is allowed to declare a cast with identical source and target types if it "
+"has a cast implementation function with more than one argument. This is used "
+"to represent type-specific length coercion functions in the system catalogs. "
+"The named function is used to coerce a value of the type to the type modifier"
+" value given by its second argument."
+msgstr ""
+"En général, un transtypage correspond à des types source et destination "
+"différents. Cependant, il est permis de déclarer un transtypage entre types "
+"source et destination identiques si la fonction de transtypage a plus d'un "
+"argument. Cette possibilité est utilisée pour représenter dans le catalogue "
+"système des fonctions de transtypage agissant sur la longueur d'un type. La "
+"fonction nommée est utilisée pour convertir la valeur d'un type à la valeur "
+"du modificateur de type fournie par le second argument."
+
+#. refentry/refsect1/para
+#: ref/create_cast.sgml:288
+msgid ""
+"When a cast has different source and target types and a function that takes "
+"more than one argument, it supports converting from one type to another and "
+"applying a length coercion in a single step. When no such entry is available,"
+" coercion to a type that uses a type modifier involves two cast steps, one to"
+" convert between data types and a second to apply the modifier."
+msgstr ""
+"Quand un transtypage concerne des types source et destination différents et "
+"que la fonction a plus d'un argument, le transtypage et la conversion de "
+"longueur du type destination sont faites en une seule étape. Quand une telle "
+"entrée n'est pas disponible, le transtypage vers un type qui utilise un "
+"modificateur de type implique deux étapes, une pour convertir les types de "
+"données et la seconde pour appliquer le modificateur."
+
+#. refentry/refsect1/para
+#: ref/create_cast.sgml:297
+msgid ""
+"A cast to or from a domain type currently has no effect. Casting to or from a"
+" domain uses the casts associated with its underlying type."
+msgstr ""
+"Le transtypage du ou vers le type d'un domaine n'a actuellement pas d'effet. "
+"Transtyper d'un ou vers un domaine utilise le transtypage associé avec son "
+"type sous-jacent."
+
+#. refentry/refsect1/title
+#: ref/create_cast.sgml:304
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/create_cast.sgml:307
+msgid ""
+"Use <link linkend=\"sql-dropcast\"><command>DROP CAST</command></link> to "
+"remove user-defined casts."
+msgstr ""
+"<link linkend=\"sql-dropcast\"><command>DROP CAST</command></link> est "
+"utilisé pour supprimer les transtypages utilisateur."
+
+#. refentry/refsect1/para
+#: ref/create_cast.sgml:311
+msgid ""
+"Remember that if you want to be able to convert types both ways you need to "
+"declare casts both ways explicitly."
+msgstr ""
+"Pour convertir les types dans les deux sens, il est obligatoire de déclarer "
+"explicitement les deux sens."
+
+#. refentry/refsect1/indexterm/primary
+#: ref/create_cast.sgml:316
+msgid "cast"
+msgstr "cast"
+
+#. refentry/refsect1/indexterm/secondary
+#: ref/create_cast.sgml:317
+msgid "I/O conversion"
+msgstr "conversion I/O"
+
+#. refentry/refsect1/para
+#: ref/create_cast.sgml:321
+msgid ""
+"It is normally not necessary to create casts between user-defined types and "
+"the standard string types (<type>text</type>, <type>varchar</type>, and "
+"<type>char(<replaceable>n</replaceable>)</type>, as well as user-defined "
+"types that are defined to be in the string category). "
+"<productname>PostgreSQL</productname> provides automatic I/O conversion casts"
+" for that. The automatic casts to string types are treated as assignment "
+"casts, while the automatic casts from string types are explicit-only. You can"
+" override this behavior by declaring your own cast to replace an automatic "
+"cast, but usually the only reason to do so is if you want the conversion to "
+"be more easily invokable than the standard assignment-only or explicit-only "
+"setting. Another possible reason is that you want the conversion to behave "
+"differently from the type's I/O function; but that is sufficiently surprising"
+" that you should think twice about whether it's a good idea. (A small number "
+"of the built-in types do indeed have different behaviors for conversions, "
+"mostly because of requirements of the SQL standard.)"
+msgstr ""
+"Il est n'est pas nécessaire habituellement de créer des conversions entre des"
+" types définis par l'utilisateur et des types de chaîne standards "
+"(<type>text</type>, <type>varchar</type> "
+"et<type>char(<replaceable>n</replaceable>)</type>, pas plus que pour des "
+"types définis par l'utilisateur définis comme entrant dans la catégorie des "
+"chaînes). <productname>PostgreSQL</productname> fournit un transtypage I/O "
+"automatique pour cela. Ce transtypage automatique vers des types chaînes est "
+"traité comme des transtypages d'affectation, alors que les transtypages "
+"automatiques à partir de types chaîne sont de type explicite seulement. Vous "
+"pouvez changer ce comportement en déclarant votre propre conversion pour "
+"remplacer une conversion automatique. La seule raison usuelle de le faire est"
+" de vouloir rendre l'appel de la conversion plus simple que le paramétrage "
+"standard (affectation seulement ou explicite seulement). Une autre raison "
+"envisageable est de vouloir que la conversion se comporte différement de la "
+"fonction I/O du type&nbsp;; mais c'est suffisamment déroutant pour que vous y"
+" pensiez à deux fois avant de le faire. (Un petit nombre de types internes "
+"ont en fait des comportements différents pour les conversions, principalement"
+" à cause des besoins du standard SQL.)"
+
+#. refentry/refsect1/para
+#: ref/create_cast.sgml:340
+msgid ""
+"While not required, it is recommended that you continue to follow this old "
+"convention of naming cast implementation functions after the target data "
+"type. Many users are used to being able to cast data types using a function-"
+"style notation, that is "
+"<replaceable>typename</replaceable>(<replaceable>x</replaceable>). This "
+"notation is in fact nothing more nor less than a call of the cast "
+"implementation function; it is not specially treated as a cast. If your "
+"conversion functions are not named to support this convention then you will "
+"have surprised users. Since <productname>PostgreSQL</productname> allows "
+"overloading of the same function name with different argument types, there is"
+" no difficulty in having multiple conversion functions from different types "
+"that all use the target type's name."
+msgstr ""
+"Bien que cela ne soit pas requis, il est recommandé de suivre l'ancienne "
+"convention de nommage des fonctions de transtypage en fonction du type de "
+"données de destination. Beaucoup d'utilisateurs sont habitués à convertir des"
+" types de données à l'aide d'une notation de style fonction, c'est-à-dire "
+"<replaceable>nom_type</replaceable>(<replaceable>x</replaceable>). En fait, "
+"cette notation n'est ni plus ni moins qu'un appel à la fonction "
+"d'implantation du transtypage&nbsp;; sa gestion n'est pas spécifique à un "
+"transtypage. Le non-respect de cette convention peut surprendre certains "
+"utilisateurs. Puisque <productname>PostgreSQL</productname> permet de "
+"surcharger un même nom de fonction avec différents types d'argument, il n'y a"
+" aucune difficulté à avoir plusieurs fonctions de conversion vers des types "
+"différents qui utilisent toutes le même nom de type destination."
+
+#. refentry/refsect1/note/para
+#: ref/create_cast.sgml:356
+msgid ""
+"Actually the preceding paragraph is an oversimplification: there are two "
+"cases in which a function-call construct will be treated as a cast request "
+"without having matched it to an actual function. If a function call "
+"<replaceable>name</replaceable>(<replaceable>x</replaceable>) does not "
+"exactly match any existing function, but <replaceable>name</replaceable> is "
+"the name of a data type and <structname>pg_cast</structname> provides a "
+"binary-coercible cast to this type from the type of "
+"<replaceable>x</replaceable>, then the call will be construed as a binary-"
+"coercible cast. This exception is made so that binary-coercible casts can be "
+"invoked using functional syntax, even though they lack any function. "
+"Likewise, if there is no <structname>pg_cast</structname> entry but the cast "
+"would be to or from a string type, the call will be construed as an I/O "
+"conversion cast. This exception allows I/O conversion casts to be invoked "
+"using functional syntax."
+msgstr ""
+"En fait, le paragraphe précédent est une sursimplification&nbsp;: il existe "
+"deux cas pour lesquels une construction d'appel de fonction sera traitée "
+"comme une demande de conversion sans qu'il y ait correspondance avec une "
+"fonction réelle. Si un appel de fonction "
+"<replaceable>nom</replaceable>(<replaceable>x</replaceable>) ne correspond "
+"pas exactement à une fonction existante, mais que "
+"<replaceable>nom</replaceable> est le nom d'un type de données et que "
+"<structname>pg_cast</structname> fournit une conversion compatible "
+"binairement vers ce type à partir du type <replaceable>x</replaceable>, alors"
+" l'appel sera construit à partir de la conversion compatible binairement. "
+"Cette exception est faite pour que les conversions compatibles binairement "
+"puissent être appelées en utilisant la syntaxe fonctionnelle, même si la "
+"fonction manque. De ce fait, s'il n'y pas d'entrée dans "
+"<structname>pg_cast</structname> mais que la conversion serait à partir de ou"
+" vers un type chaîne, l'appel sera réalisé avec une conversion I/O. Cette "
+"exception autorise l'appel de conversion I/O en utilisant la syntaxe "
+"fonctionnelle."
+
+#. refentry/refsect1/note/para
+#: ref/create_cast.sgml:375
+msgid ""
+"There is also an exception to the exception: I/O conversion casts from "
+"composite types to string types cannot be invoked using functional syntax, "
+"but must be written in explicit cast syntax (either <literal>CAST</literal> "
+"or <literal>::</literal> notation). This exception was added because after "
+"the introduction of automatically-provided I/O conversion casts, it was found"
+" too easy to accidentally invoke such a cast when a function or column "
+"reference was intended."
+msgstr ""
+"Il existe aussi une exception à l'exception&nbsp;: le transtypage I/O "
+"convertissant des types composites en types chaîne de caractères ne peut pas "
+"être appelé en utilisant la syntaxe fonctionnelle, mais doit être écrite avec"
+" la syntaxe de transtypage explicite (soit <literal>CAST</literal> soit "
+"<literal>::</literal>). Cette exception a été ajoutée car, après "
+"l'introduction du transtypage I/O automatique, il était trop facile de "
+"provoquer par erreur une telle conversion alors que l'intention était de "
+"référencer une fonction ou une colonne."
+
+#. refentry/refsect1/title
+#: ref/create_cast.sgml:388
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/create_cast.sgml:391
+msgid ""
+"To create an assignment cast from type <type>bigint</type> to type "
+"<type>int4</type> using the function <literal>int4(bigint)</literal>:"
+msgstr ""
+"Création d'un transtypage d'affectation du type <type>bigint</type> vers le "
+"type <type>int4</type> à l'aide de la fonction "
+"<literal>int4(bigint)</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_cast.sgml:396
+msgid "(This cast is already predefined in the system.)"
+msgstr "(Ce transtypage est déjà prédéfini dans le système.)"
+
+#. refentry/refsect1/title
+#: ref/create_cast.sgml:401
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/create_cast.sgml:404
+msgid ""
+"The <command>CREATE CAST</command> command conforms to the "
+"<acronym>SQL</acronym> standard, except that SQL does not make provisions for"
+" binary-coercible types or extra arguments to implementation functions. "
+"<literal>AS IMPLICIT</literal> is a <productname>PostgreSQL</productname> "
+"extension, too."
+msgstr ""
+"La commande <command>CREATE CAST</command> est conforme à "
+"<acronym>SQL</acronym> à ceci près que SQL ne mentionne pas les types "
+"binairement compatibles et les arguments supplémentaires pour les fonctions "
+"d'implantation. <literal>AS IMPLICIT</literal> est aussi une extension "
+"<productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/title
+#: ref/create_cast.sgml:415
+msgid "See Also"
+msgstr "Voir aussi"

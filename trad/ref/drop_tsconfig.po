@@ -1,0 +1,158 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 21 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/drop_tsconfig.sgml:8 ref/drop_tsconfig.sgml:12
+msgid "DROP TEXT SEARCH CONFIGURATION"
+msgstr "DROP TEXT SEARCH CONFIGURATION"
+
+#. refentry/refmeta
+#: ref/drop_tsconfig.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/drop_tsconfig.sgml:18
+msgid "<refname>DROP TEXT SEARCH CONFIGURATION</refname>"
+msgstr "<refname>DROP TEXT SEARCH CONFIGURATION</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/drop_tsconfig.sgml:19
+msgid "remove a text search configuration"
+msgstr "Supprimer une configuration de recherche plein texte"
+
+#. refentry/refsect1/title
+#: ref/drop_tsconfig.sgml:29
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/drop_tsconfig.sgml:32
+msgid ""
+"<command>DROP TEXT SEARCH CONFIGURATION</command> drops an existing text "
+"search configuration. To execute this command you must be the owner of the "
+"configuration."
+msgstr ""
+"<command>DROP TEXT SEARCH CONFIGURATION</command> supprime une configuration "
+"existante de la recherche plein texte. Pour exécuter cette commande, vous "
+"devez être le propriétaire de la configuration."
+
+#. refentry/refsect1/title
+#: ref/drop_tsconfig.sgml:39
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_tsconfig.sgml:44
+msgid "<literal>IF EXISTS</literal>"
+msgstr "<literal>IF EXISTS</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_tsconfig.sgml:47
+msgid ""
+"Do not throw an error if the text search configuration does not exist. A "
+"notice is issued in this case."
+msgstr ""
+"Ne renvoie pas une erreur si la configuration de recherche plein texte "
+"n'existe pas. Un message de niveau « NOTICE » est enregistré dans ce cas."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_tsconfig.sgml:54
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_tsconfig.sgml:57
+msgid ""
+"The name (optionally schema-qualified) of an existing text search "
+"configuration."
+msgstr ""
+"Le nom de la configuration de recherche plein texte (pouvant être qualifié du"
+" schéma)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_tsconfig.sgml:64
+msgid "<literal>CASCADE</literal>"
+msgstr "<literal>CASCADE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_tsconfig.sgml:67
+msgid ""
+"Automatically drop objects that depend on the text search configuration, and "
+"in turn all objects that depend on those objects (see <xref linkend=\"ddl-"
+"depend\"/>)."
+msgstr ""
+"Supprime automatiquement les objets dépendant de cette configuration de "
+"recherche plein texte, ainsi que tous les objets dépendants de ces objets "
+"(voir <xref linkend=\"ddl-depend\"/>)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_tsconfig.sgml:75
+msgid "<literal>RESTRICT</literal>"
+msgstr "<literal>RESTRICT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_tsconfig.sgml:78
+msgid ""
+"Refuse to drop the text search configuration if any objects depend on it. "
+"This is the default."
+msgstr ""
+"Refuse la suppression de la configuration de recherche plein texte si des "
+"objets en dépendent. C'est la valeur par défaut."
+
+#. refentry/refsect1/title
+#: ref/drop_tsconfig.sgml:87
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/drop_tsconfig.sgml:90
+msgid "Remove the text search configuration <literal>my_english</literal>:"
+msgstr ""
+"Supprimer la configuration de recherche plein texte "
+"<literal>my_english</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/drop_tsconfig.sgml:96
+msgid ""
+"This command will not succeed if there are any existing indexes that "
+"reference the configuration in <function>to_tsvector</function> calls. Add "
+"<literal>CASCADE</literal> to drop such indexes along with the text search "
+"configuration."
+msgstr ""
+"Cette commande échouera s'il existe des index qui référencent la "
+"configuration dans des appels <function>to_tsvector</function>. Ajoutez "
+"<literal>CASCADE</literal> pour supprimer ces index avec la configuration de "
+"recherche plein texte."
+
+#. refentry/refsect1/title
+#: ref/drop_tsconfig.sgml:104
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/drop_tsconfig.sgml:107
+msgid ""
+"There is no <command>DROP TEXT SEARCH CONFIGURATION</command> statement in "
+"the SQL standard."
+msgstr ""
+"Il n'existe pas d'instruction <command>DROP TEXT SEARCH "
+"CONFIGURATION</command> dans le standard SQL."
+
+#. refentry/refsect1/title
+#: ref/drop_tsconfig.sgml:113
+msgid "See Also"
+msgstr "Voir aussi"

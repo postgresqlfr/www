@@ -1,0 +1,162 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 23 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/drop_transform.sgml:8 ref/drop_transform.sgml:12
+msgid "DROP TRANSFORM"
+msgstr "DROP TRANSFORM"
+
+#. refentry/refmeta
+#: ref/drop_transform.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/drop_transform.sgml:18
+msgid "<refname>DROP TRANSFORM</refname>"
+msgstr "<refname>DROP TRANSFORM</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/drop_transform.sgml:19
+msgid "remove a transform"
+msgstr "supprime une transformation"
+
+#. refentry/refsect1/title
+#: ref/drop_transform.sgml:29
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/drop_transform.sgml:32
+msgid ""
+"<command>DROP TRANSFORM</command> removes a previously defined transform."
+msgstr ""
+"<command>DROP TRANSFORM</command> supprime une transformation définie "
+"précédement."
+
+#. refentry/refsect1/para
+#: ref/drop_transform.sgml:36
+msgid ""
+"To be able to drop a transform, you must own the type and the language. These"
+" are the same privileges that are required to create a transform."
+msgstr ""
+"Pour pouvoir supprimer une transformation, vous devez être propriétaire du "
+"type et du langage. Ce sont les mêmes droits nécessaires lors de la création "
+"d'une transformation."
+
+#. refentry/refsect1/title
+#: ref/drop_transform.sgml:42
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_transform.sgml:47
+msgid "<literal>IF EXISTS</literal>"
+msgstr "<literal>IF EXISTS</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_transform.sgml:50
+msgid ""
+"Do not throw an error if the transform does not exist. A notice is issued in "
+"this case."
+msgstr ""
+"Permet de ne pas générer d'erreur si la transformation n'existe pas alors "
+"qu'on tente de la supprimer. Une notification est simplement renvoyée dans ce"
+" cas."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_transform.sgml:57
+msgid "<replaceable>type_name</replaceable>"
+msgstr "<replaceable>nom_type</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_transform.sgml:61
+msgid "The name of the data type of the transform."
+msgstr "Le nom du type de données pour la transformation."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_transform.sgml:67
+msgid "<replaceable>lang_name</replaceable>"
+msgstr "<replaceable>nom_language</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_transform.sgml:71
+msgid "The name of the language of the transform."
+msgstr "Le nom du langage pour la transformation."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_transform.sgml:77
+msgid "<literal>CASCADE</literal>"
+msgstr "<literal>CASCADE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_transform.sgml:80
+msgid ""
+"Automatically drop objects that depend on the transform, and in turn all "
+"objects that depend on those objects (see <xref linkend=\"ddl-depend\"/>)."
+msgstr ""
+"Supprime automatiquement tous les objets dépendants de la transformation, "
+"ainsi que tous les objets dépendants de ces objets (voir <xref linkend=\"ddl-"
+"depend\"/>)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_transform.sgml:88
+msgid "<literal>RESTRICT</literal>"
+msgstr "<literal>RESTRICT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_transform.sgml:91
+msgid ""
+"Refuse to drop the transform if any objects depend on it. This is the "
+"default."
+msgstr ""
+"Si des objets sont dépendants de la transformation, elle ne pourra pas être "
+"supprimée. Ce comportement est celui par défaut."
+
+#. refentry/refsect1/title
+#: ref/drop_transform.sgml:100
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/drop_transform.sgml:103
+msgid ""
+"To drop the transform for type <type>hstore</type> and language "
+"<literal>plpython3u</literal>:"
+msgstr ""
+"Pour supprimer une relation du type <type>hstore</type> et du langage "
+"<literal>plpython3u</literal>&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/drop_transform.sgml:111
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/drop_transform.sgml:114
+msgid ""
+"This form of <command>DROP TRANSFORM</command> is a "
+"<productname>PostgreSQL</productname> extension. See <xref linkend=\"sql-"
+"createtransform\"/> for details."
+msgstr ""
+"Cette forme de <command>DROP TRANSFORM</command> est une extension "
+"<productname>PostgreSQL</productname>. Voir <xref linkend=\"sql-"
+"createtransform\"/> pour plus de détails."
+
+#. refentry/refsect1/title
+#: ref/drop_transform.sgml:121
+msgid "See Also"
+msgstr "Voir aussi"

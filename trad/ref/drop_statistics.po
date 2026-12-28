@@ -1,0 +1,135 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 19 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/drop_statistics.sgml:8 ref/drop_statistics.sgml:12
+msgid "DROP STATISTICS"
+msgstr "DROP STATISTICS"
+
+#. refentry/refmeta
+#: ref/drop_statistics.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/drop_statistics.sgml:18
+msgid "<refname>DROP STATISTICS</refname>"
+msgstr "<refname>DROP STATISTICS</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/drop_statistics.sgml:19
+msgid "remove extended statistics"
+msgstr "supprime une statistique étendue"
+
+#. refentry/refsect1/title
+#: ref/drop_statistics.sgml:29
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/drop_statistics.sgml:32
+msgid ""
+"<command>DROP STATISTICS</command> removes statistics object(s) from the "
+"database. Only the statistics object's owner, the schema owner, or a "
+"superuser can drop a statistics object."
+msgstr ""
+"<command>DROP STATISTICS</command> supprime le ou les objets statistiques "
+"étendues d'une base. Seul le propriétaire de l'objet statistiques, le "
+"propriétaire du schéma ou un superutilisateur pour supprimer un objet "
+"statistique."
+
+#. refentry/refsect1/title
+#: ref/drop_statistics.sgml:40
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_statistics.sgml:44
+msgid "<literal>IF EXISTS</literal>"
+msgstr "<literal>IF EXISTS</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_statistics.sgml:47
+msgid ""
+"Do not throw an error if the statistics object does not exist. A notice is "
+"issued in this case."
+msgstr ""
+"Ne remonte pas d'erreur si l'objet statistiques n'existe pas. Une note est "
+"affichée dans ce cas."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_statistics.sgml:54
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_statistics.sgml:57
+msgid ""
+"The name (optionally schema-qualified) of the statistics object to drop."
+msgstr ""
+"Le nom (éventuellement qualifié du nom du schéma) de l'objet statistiques à "
+"supprimer."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_statistics.sgml:63
+msgid "<literal>CASCADE</literal>"
+msgstr "<literal>CASCADE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_statistics.sgml:64
+msgid "<literal>RESTRICT</literal>"
+msgstr "<literal>RESTRICT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_statistics.sgml:68
+msgid ""
+"These key words do not have any effect, since there are no dependencies on "
+"statistics."
+msgstr ""
+"Ces mots clés n'ont pas d'effet car il n'existe pas de dépendances pour les "
+"statistiques."
+
+#. refentry/refsect1/title
+#: ref/drop_statistics.sgml:78
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/drop_statistics.sgml:81
+msgid ""
+"To destroy two statistics objects in different schemas, without failing if "
+"they don't exist:"
+msgstr ""
+"Pour supprimer deux objets statistiques dans des schémas différents, sans "
+"échouer s'ils n'existent pas :"
+
+#. refentry/refsect1/title
+#: ref/drop_statistics.sgml:92
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/drop_statistics.sgml:95
+msgid ""
+"There is no <command>DROP STATISTICS</command> command in the SQL standard."
+msgstr ""
+"Il n'y a pas de commande <command>DROP STATISTICS</command> dans le standard "
+"SQL."
+
+#. refentry/refsect1/title
+#: ref/drop_statistics.sgml:100
+msgid "See Also"
+msgstr "Voir aussi"

@@ -1,0 +1,1904 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 2 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. sect1/indexterm/secondary
+#: xindex.sgml:8
+msgid "for user-defined data type"
+msgstr ""
+
+#. sect1/sect2/para
+#: xindex.sgml:40
+msgid ""
+"The routines for an index method do not directly know anything about the data"
+" types that the index method will operate on. Instead, an <firstterm>operator"
+" class</firstterm>"
+msgstr ""
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 182 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: xindex.sgml:4
+msgid "Interfacing Extensions to Indexes"
+msgstr "Interfacer des extensions d'index"
+
+#. sect1/indexterm/primary
+#: xindex.sgml:7
+msgid "index"
+msgstr "index"
+
+#. sect1/para
+#: xindex.sgml:12
+msgid ""
+"The procedures described thus far let you define new types, new functions, "
+"and new operators. However, we cannot yet define an index on a column of a "
+"new data type. To do this, we must define an <firstterm>operator "
+"class</firstterm> for the new data type. Later in this section, we will "
+"illustrate this concept in an example: a new operator class for the B-tree "
+"index method that stores and sorts complex numbers in ascending absolute "
+"value order."
+msgstr ""
+"Les procédures décrites jusqu'à maintenant permettent de définir de nouveaux "
+"types, de nouvelles fonctions et de nouveaux opérateurs. Néanmoins, nous ne "
+"pouvons pas encore définir un index sur une colonne d'un nouveau type de "
+"données. Pour cela, nous devons définir une <firstterm>classe "
+"d'opérateurs</firstterm> pour le nouveau type de données. Plus loin dans "
+"cette section, nous illustrerons ce concept avec un exemple&nbsp;: une "
+"nouvelle classe d'opérateur pour la méthode d'indexation B-tree qui "
+"enregistre et trie des nombres complexes dans l'ordre ascendant des valeurs "
+"absolues."
+
+#. sect1/para
+#: xindex.sgml:22
+msgid ""
+"Operator classes can be grouped into <firstterm>operator families</firstterm>"
+" to show the relationships between semantically compatible classes. When only"
+" a single data type is involved, an operator class is sufficient, so we'll "
+"focus on that case first and then return to operator families."
+msgstr ""
+"Les classes d'opérateurs peuvent être groupées en <firstterm>familles "
+"d'opérateur</firstterm> pour afficher les relations entre classes compatibles"
+" sémantiquement. Quand un seul type de données est impliqué, une classe "
+"d'opérateurs est suffisante, donc nous allons nous fixer sur ce cas en "
+"premier puis retourner aux familles d'opérateur."
+
+#. sect1/sect2/title
+#: xindex.sgml:29
+msgid "Index Methods and Operator Classes"
+msgstr "Méthodes d'indexation et classes d'opérateurs"
+
+#. sect1/sect2/para
+#: xindex.sgml:32
+msgid ""
+"Operator classes are associated with an index access method, such as <link "
+"linkend=\"btree\">B-Tree</link> or <link linkend=\"gin\">GIN</link>. Custom "
+"index access method may be defined with <xref linkend=\"sql-create-access-"
+"method\"/>. See <xref linkend=\"indexam\"/> for details."
+msgstr ""
+"Les classes d'opérateurs sont associées à une méthode d'accès d'index, telle "
+"que <link linkend=\"btree\">B-Tree</link> ou <link "
+"linkend=\"gin\">GIN</link>. Les méthodes d'accès personnalisées aux index "
+"peuvent être définies avec <xref linkend=\"sql-create-access-method\"/>. Voir"
+" <xref linkend=\"indexam\"/> pour les détails."
+
+#. sect1/sect2/para/indexterm/primary
+#: xindex.sgml:43
+msgid "operator class"
+msgstr "classe d'opérateurs"
+
+#. sect1/sect2/para
+#: xindex.sgml:44
+msgid ""
+"identifies the set of operations that the index method needs to use to work "
+"with a particular data type. Operator classes are so called because one thing"
+" they specify is the set of <literal>WHERE</literal>-clause operators that "
+"can be used with an index (i.e., can be converted into an index-scan "
+"qualification). An operator class can also specify some <firstterm>support "
+"function</firstterm> that are needed by the internal operations of the index "
+"method, but do not directly correspond to any <literal>WHERE</literal>-clause"
+" operator that can be used with the index."
+msgstr ""
+"Les routines pour une méthode d'indexation n'ont pas à connaître directement "
+"les types de données sur lesquels opère la méthode d'indexation. Au lieu de "
+"cela, une <firstterm>classe d'opérateurs</firstterm> identifie l'ensemble "
+"d'opérations que la méthode d'indexation doit utiliser pour fonctionner avec "
+"un type particulier de données. Les classes d'opérateurs sont ainsi dénommées"
+" parce qu'une de leur tâche est de spécifier l'ensemble des opérateurs de la "
+"clause <literal>WHERE</literal> utilisables avec un index (c'est-à-dire, qui "
+"peuvent être requalifiés en balayage d'index). Une classe d'opérateurs peut "
+"également spécifier des <firstterm>fonctions de support</firstterm>, "
+"nécessaires pour les opérations internes de la méthode d'indexation mais sans"
+" correspondance directe avec un quelconque opérateur de clause "
+"<literal>WHERE</literal> pouvant être utilisé avec l'index."
+
+#. sect1/sect2/para
+#: xindex.sgml:56
+msgid ""
+"It is possible to define multiple operator classes for the same data type and"
+" index method. By doing this, multiple sets of indexing semantics can be "
+"defined for a single data type. For example, a B-tree index requires a sort "
+"ordering to be defined for each data type it works on. It might be useful for"
+" a complex-number data type to have one B-tree operator class that sorts the "
+"data by complex absolute value, another that sorts by real part, and so on. "
+"Typically, one of the operator classes will be deemed most commonly useful "
+"and will be marked as the default operator class for that data type and index"
+" method."
+msgstr ""
+"Il est possible de définir plusieurs classes d'opérateurs pour le même type "
+"de données et la même méthode d'indexation. Ainsi, de multiples ensembles de "
+"sémantiques d'indexation peuvent être définis pour un seul type de données. "
+"Par exemple, un index B-tree exige qu'un tri ordonné soit défini pour chaque "
+"type de données auquel il peut s'appliquer. Il peut être utile pour un type "
+"de donnée de nombre complexe de disposer d'une classe d'opérateur B-tree qui "
+"trie les données selon la valeur absolue complexe, une autre selon la partie "
+"réelle, etc. Typiquement, une des classes d'opérateurs sera considérée comme "
+"plus utile et sera marquée comme l'opérateur par défaut pour ce type de "
+"données et cette méthode d'indexation."
+
+#. sect1/sect2/para
+#: xindex.sgml:70
+msgid ""
+"The same operator class name can be used for several different index methods "
+"(for example, both B-tree and hash index methods have operator classes named "
+"<literal>int4_ops</literal>), but each such class is an independent entity "
+"and must be defined separately."
+msgstr ""
+"Le même nom de classe d'opérateurs peut être utilisé pour plusieurs méthodes "
+"d'indexation différentes (par exemple, les méthodes d'index B-tree et hash "
+"ont toutes les deux des classes d'opérateurs nommées "
+"<literal>int4_ops</literal>) mais chacune de ces classes est une entité "
+"indépendante et doit être définie séparément."
+
+#. sect1/sect2/title
+#: xindex.sgml:79
+msgid "Index Method Strategies"
+msgstr "Stratégies des méthodes d'indexation"
+
+#. sect1/sect2/para
+#: xindex.sgml:82
+msgid ""
+"The operators associated with an operator class are identified by "
+"<quote>strategy numbers</quote>, which serve to identify the semantics of "
+"each operator within the context of its operator class. For example, B-trees "
+"impose a strict ordering on keys, lesser to greater, and so operators like "
+"<quote>less than</quote> and <quote>greater than or equal to</quote> are "
+"interesting with respect to a B-tree. Because "
+"<productname>PostgreSQL</productname> allows the user to define operators, "
+"<productname>PostgreSQL</productname> cannot look at the name of an operator "
+"(e.g., <literal>&lt;</literal> or <literal>&gt;=</literal>) and tell what "
+"kind of comparison it is. Instead, the index method defines a set of "
+"<quote>strategies</quote>, which can be thought of as generalized operators. "
+"Each operator class specifies which actual operator corresponds to each "
+"strategy for a particular data type and interpretation of the index "
+"semantics."
+msgstr ""
+"Les opérateurs associés à une classe d'opérateurs sont identifiés par des "
+"<quote>numéros de stratégie</quote>, servant à identifier la sémantique de "
+"chaque opérateur dans le contexte de sa classe d'opérateurs. Par exemple, les"
+" B-trees imposent un classement strict selon les clés, du plus petit au plus "
+"grand. Ainsi, des opérateurs comme <quote>plus petit que</quote> et "
+"<quote>plus grand que</quote> sont intéressants pour un B-tree. Comme "
+"<productname>PostgreSQL</productname> permet à l'utilisateur de définir des "
+"opérateurs, <productname>PostgreSQL</productname> ne peut pas rechercher le "
+"nom d'un opérateur (par exemple, <literal>&lt;</literal> ou "
+"<literal>&gt;=</literal>) et rapporter de quelle comparaison il s'agit. Au "
+"lieu de cela, la méthode d'indexation définit un ensemble de "
+"<quote>stratégies</quote>, qui peuvent être comprises comme des opérateurs "
+"généralisés. Chaque classe d'opérateurs spécifie l'opérateur effectif "
+"correspondant à chaque stratégie pour un type de donnée particulier et pour "
+"une interprétation de la sémantique d'index."
+
+#. sect1/sect2/para
+#: xindex.sgml:100
+msgid ""
+"The B-tree index method defines five strategies, shown in <xref "
+"linkend=\"xindex-btree-strat-table\"/>."
+msgstr ""
+"La méthode d'indexation B-tree définit cinq stratégies, qui sont exposées "
+"dans le <xref linkend=\"xindex-btree-strat-table\"/>."
+
+#. sect1/sect2/table/title
+#: xindex.sgml:105
+msgid "B-Tree Strategies"
+msgstr "Stratégies B-tree"
+
+#. sect1/sect2/table/tgroup/thead/row/entry
+#: xindex.sgml:109 xindex.sgml:148 xindex.sgml:179 xindex.sgml:250
+#: xindex.sgml:297 xindex.sgml:336
+msgid "Operation"
+msgstr "Opération"
+
+#. sect1/sect2/table/tgroup/thead/row/entry
+#: xindex.sgml:110 xindex.sgml:149 xindex.sgml:180 xindex.sgml:251
+#: xindex.sgml:298 xindex.sgml:337
+msgid "Strategy Number"
+msgstr "Numéro de stratégie"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:115 xindex.sgml:342
+msgid "less than"
+msgstr "plus petit que"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:119 xindex.sgml:346
+msgid "less than or equal"
+msgstr "plus petit ou égal"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:123 xindex.sgml:154 xindex.sgml:315 xindex.sgml:350
+msgid "equal"
+msgstr "égal"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:127 xindex.sgml:354
+msgid "greater than or equal"
+msgstr "plus grand ou égal"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:131 xindex.sgml:358
+msgid "greater than"
+msgstr "plus grand que"
+
+#. sect1/sect2/para
+#: xindex.sgml:139
+msgid ""
+"Hash indexes support only equality comparisons, and so they use only one "
+"strategy, shown in <xref linkend=\"xindex-hash-strat-table\"/>."
+msgstr ""
+"Les index de découpage permettent seulement des comparaisons d'égalité et "
+"utilisent ainsi une seule stratégie exposée dans le <xref linkend=\"xindex-"
+"hash-strat-table\"/>."
+
+#. sect1/sect2/table/title
+#: xindex.sgml:144
+msgid "Hash Strategies"
+msgstr "Stratégies de découpage"
+
+#. sect1/sect2/para
+#: xindex.sgml:162
+msgid ""
+"GiST indexes are more flexible: they do not have a fixed set of strategies at"
+" all. Instead, the <quote>consistency</quote> support routine of each "
+"particular GiST operator class interprets the strategy numbers however it "
+"likes. As an example, several of the built-in GiST index operator classes "
+"index two-dimensional geometric objects, providing the <quote>R-tree</quote> "
+"strategies shown in <xref linkend=\"xindex-rtree-strat-table\"/>. Four of "
+"these are true two-dimensional tests (overlaps, same, contains, contained "
+"by); four of them consider only the X direction; and the other four provide "
+"the same tests in the Y direction."
+msgstr ""
+"Les index GiST sont plus flexibles&nbsp;: ils n'ont pas du tout un ensemble "
+"fixe de stratégies. À la place, la routine de support de "
+"<quote>cohérence</quote> de chaque classe d'opérateurs GiST interprète les "
+"numéros de stratégie comme elle l'entend. Comme exemple, plusieurs des "
+"classes d'opérateurs GiST indexent les objets géométriques à deux dimensions "
+"fournissant les stratégies <quote>R-tree</quote> affichées dans <xref "
+"linkend=\"xindex-rtree-strat-table\"/>. Quatre d'entre elles sont des vrais "
+"tests à deux dimensions (surcharge, identique, contient, contenu par)&nbsp;; "
+"quatre autres considèrent seulement la direction X&nbsp;; et les quatre "
+"dernières fournissent les mêmes tests dans la direction Y."
+
+#. sect1/sect2/table/title
+#: xindex.sgml:175
+msgid "GiST Two-Dimensional <quote>R-tree</quote> Strategies"
+msgstr "Stratégies <quote>R-tree</quote> pour GiST à deux dimensions"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:185 xindex.sgml:256
+msgid "strictly left of"
+msgstr "strictement à gauche de"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:189
+msgid "does not extend to right of"
+msgstr "ne s'étend pas à droite de"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:193
+msgid "overlaps"
+msgstr "surcharge"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:197
+msgid "does not extend to left of"
+msgstr "ne s'étend pas à gauche de"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:201 xindex.sgml:260
+msgid "strictly right of"
+msgstr "strictement à droite de"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:205 xindex.sgml:264
+msgid "same"
+msgstr "identique"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:209 xindex.sgml:307
+msgid "contains"
+msgstr "contient"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:213 xindex.sgml:268
+msgid "contained by"
+msgstr "contenu par"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:217
+msgid "does not extend above"
+msgstr "ne s'étend pas au dessus"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:221 xindex.sgml:272
+msgid "strictly below"
+msgstr "strictement en dessous"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:225 xindex.sgml:276
+msgid "strictly above"
+msgstr "strictement au dessus"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:229
+msgid "does not extend below"
+msgstr "ne s'étend pas en dessous"
+
+#. sect1/sect2/para
+#: xindex.sgml:237
+msgid ""
+"SP-GiST indexes are similar to GiST indexes in flexibility: they don't have a"
+" fixed set of strategies. Instead the support routines of each operator class"
+" interpret the strategy numbers according to the operator class's definition."
+" As an example, the strategy numbers used by the built-in operator classes "
+"for points are shown in <xref linkend=\"xindex-spgist-point-strat-table\"/>."
+msgstr ""
+"Les index SP-GiST sont similaires aux index GiST en flexibilité&nbsp;: ils "
+"n'ont pas un ensemble fixe de stratégie. À la place, les routines de support "
+"de chaque classe d'opérateurs interprètent les numéros de stratégie suivant "
+"la définition de la classe d'opérateurs. Comme exemple, les numéros des "
+"stratégies utilisés par les classes d'opérateurs sur des points sont affichés"
+" dans <xref linkend=\"xindex-spgist-point-strat-table\"/>."
+
+#. sect1/sect2/table/title
+#: xindex.sgml:246
+msgid "SP-GiST Point Strategies"
+msgstr "Stratégies point SP-GiST"
+
+#. sect1/sect2/para
+#: xindex.sgml:284
+msgid ""
+"GIN indexes are similar to GiST and SP-GiST indexes, in that they don't have "
+"a fixed set of strategies either. Instead the support routines of each "
+"operator class interpret the strategy numbers according to the operator "
+"class's definition. As an example, the strategy numbers used by the built-in "
+"operator class for arrays are shown in <xref linkend=\"xindex-gin-array-"
+"strat-table\"/>."
+msgstr ""
+"Les index GIN sont similaires aux index GiST et SP-GiST, dans le fait qu'ils "
+"n'ont pas d'ensemble fixé de stratégies. À la place, les routines support de "
+"chaque opérateur de classe interprètent les numéros de stratégie suivant la "
+"définition de la classe d'opérateurs. Comme exemple, les numéros de stratégie"
+" utilisés par la classe d'opérateurs internes pour les tableaux sont affichés"
+" dans <xref linkend=\"xindex-gin-array-strat-table\"/>."
+
+#. sect1/sect2/table/title
+#: xindex.sgml:293
+msgid "GIN Array Strategies"
+msgstr "Stratégies des tableaux GIN"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:303
+msgid "overlap"
+msgstr "surcharge"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:311
+msgid "is contained by"
+msgstr "est contenu par"
+
+#. sect1/sect2/para
+#: xindex.sgml:323
+msgid ""
+"BRIN indexes are similar to GiST, SP-GiST and GIN indexes in that they don't "
+"have a fixed set of strategies either. Instead the support routines of each "
+"operator class interpret the strategy numbers according to the operator "
+"class's definition. As an example, the strategy numbers used by the built-in "
+"<literal>Minmax</literal> operator classes are shown in <xref "
+"linkend=\"xindex-brin-minmax-strat-table\"/>."
+msgstr ""
+"Les index BRIN sont similaires aux index GiST, SP-GiST et GIN dans le fait "
+"qu'ils n'ont pas un ensemble fixe de stratégies. À la place, les routines de "
+"support de chaque classe d'opérateurs interprètent les numéros de stratégie "
+"suivant la définition de la classe d'opérateurs. Par exemple, les numéros de "
+"stratégie utilisés par les classes d'opérateurs <literal>Minmax</literal> "
+"sont indiqués dans <xref linkend=\"xindex-brin-minmax-strat-table\"/>."
+
+#. sect1/sect2/table/title
+#: xindex.sgml:332
+msgid "BRIN Minmax Strategies"
+msgstr "Stratégies MinMax pour BRIN"
+
+#. sect1/sect2/para
+#: xindex.sgml:366
+msgid ""
+"Notice that all the operators listed above return Boolean values. In "
+"practice, all operators defined as index method search operators must return "
+"type <type>boolean</type>, since they must appear at the top level of a "
+"<literal>WHERE</literal> clause to be used with an index. (Some index access "
+"methods also support <firstterm>ordering operators</firstterm>, which "
+"typically don't return Boolean values; that feature is discussed in <xref "
+"linkend=\"xindex-ordering-ops\"/>.)"
+msgstr ""
+"Notez que tous les opérateurs ci-dessus renvoient des valeurs de type "
+"booléen. Dans la pratique, tous les opérateurs définis comme index method "
+"search operators doivent renvoyer un type <type>boolean</type> puisqu'ils "
+"doivent apparaître au plus haut niveau d'une clause <literal>WHERE</literal> "
+"pour être utilisés avec un index. (Certaines méthodes d'accès aux index "
+"prennent également en charge les <firstterm>opérateurs de tri</firstterm>, "
+"qui ne renvoient généralement pas de valeurs booléennes&nbsp;; cette "
+"fonctionnalité est discutée dans <xref linkend=\"xindex-ordering-ops\"/>.)"
+
+#. sect1/sect2/title
+#: xindex.sgml:377
+msgid "Index Method Support Routines"
+msgstr "Routines d'appui des méthodes d'indexation"
+
+#. sect1/sect2/para
+#: xindex.sgml:380
+msgid ""
+"Strategies aren't usually enough information for the system to figure out how"
+" to use an index. In practice, the index methods require additional support "
+"routines in order to work. For example, the B-tree index method must be able "
+"to compare two keys and determine whether one is greater than, equal to, or "
+"less than the other. Similarly, the hash index method must be able to compute"
+" hash codes for key values. These operations do not correspond to operators "
+"used in qualifications in SQL commands; they are administrative routines used"
+" by the index methods, internally."
+msgstr ""
+"Généralement, les stratégies n'apportent pas assez d'informations au système "
+"pour indiquer comment utiliser un index. Dans la pratique, les méthodes "
+"d'indexation demandent des routines d'appui additionnelles pour fonctionner. "
+"Par exemple, les méthodes d'index B-tree doivent être capables de comparer "
+"deux clés et de déterminer laquelle est supérieure, égale ou inférieure à "
+"l'autre. De la même façon, la méthode d'indexation hash doit être capable de "
+"calculer les codes de hachage pour les valeurs de clés. Ces opérations ne "
+"correspondent pas à des opérateurs utilisés dans les commandes SQL&nbsp;; ce "
+"sont des routines administratives utilisées en interne par des méthodes "
+"d'index."
+
+#. sect1/sect2/para
+#: xindex.sgml:392
+msgid ""
+"Just as with strategies, the operator class identifies which specific "
+"functions should play each of these roles for a given data type and semantic "
+"interpretation. The index method defines the set of functions it needs, and "
+"the operator class identifies the correct functions to use by assigning them "
+"to the <quote>support function numbers</quote> specified by the index method."
+msgstr ""
+"Comme pour les stratégies, la classe d'opérateurs énumère les fonctions "
+"spécifiques et le rôle qu'elles doivent jouer pour un type de donnée donné et"
+" une interprétation sémantique donnée. La méthode d'indexation définit "
+"l'ensemble des fonctions dont elle a besoin et la classe d'opérateurs "
+"identifie les fonctions exactes à utiliser en les assignant aux "
+"<quote>numéros de fonction d'appui</quote> spécifiés par la méthode "
+"d'indexage."
+
+#. sect1/sect2/para
+#: xindex.sgml:401
+msgid ""
+"Additionally, some opclasses allow users to specify parameters which control "
+"their behavior. Each builtin index access method has an optional "
+"<function>options</function> support function, which defines a set of "
+"opclass-specific parameters."
+msgstr ""
+"De plus, certaines classes d'opérateurs autorisent les utilisateurs à "
+"indiquer des paramètres pour contrôler leur comportement. Chaque méthode "
+"native d'accès aux index a une fonction de support optionnelle appelée "
+"<function>options</function>, qui définit un ensemble de paramètres "
+"spécifiques à la classe d'opérateurs."
+
+#. sect1/sect2/para
+#: xindex.sgml:408
+msgid ""
+"B-trees require a comparison support function, and allow four additional "
+"support functions to be supplied at the operator class author's option, as "
+"shown in <xref linkend=\"xindex-btree-support-table\"/>. The requirements for"
+" these support functions are explained further in <xref linkend=\"btree-"
+"support-funcs\"/>."
+msgstr ""
+"Les B-trees requièrent une fonction support de comparaison et permettent "
+"quatre fonctions support supplémentaires à fournir comme option de la classe "
+"d'opérateurs, comme indiqué dans <xref linkend=\"xindex-btree-support-"
+"table\"/>. Les prérequis pour ces fonctions support sont expliqués en détails"
+" dans <xref linkend=\"btree-support-funcs\"/>."
+
+#. sect1/sect2/table/title
+#: xindex.sgml:417
+msgid "B-Tree Support Functions"
+msgstr "Fonctions de support B-Tree"
+
+#. sect1/sect2/table/tgroup/thead/row/entry
+#: xindex.sgml:423 xindex.sgml:488 xindex.sgml:531 xindex.sgml:624
+#: xindex.sgml:681 xindex.sgml:759
+msgid "Function"
+msgstr "Fonction"
+
+#. sect1/sect2/table/tgroup/thead/row/entry
+#: xindex.sgml:424 xindex.sgml:489 xindex.sgml:533 xindex.sgml:626
+#: xindex.sgml:683 xindex.sgml:761
+msgid "Support Number"
+msgstr "Numéro d'appui"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:430
+msgid ""
+"Compare two keys and return an integer less than zero, zero, or greater than "
+"zero, indicating whether the first key is less than, equal to, or greater "
+"than the second"
+msgstr ""
+"Comparer deux clés et renvoyer un entier inférieur à zéro, zéro ou supérieure"
+" à zéro indiquant si la première clé est inférieure, égale ou supérieure à la"
+" deuxième."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:438
+msgid "Return the addresses of C-callable sort support function(s) (optional)"
+msgstr ""
+"Renvoyer les adresses des fonctions de support de tri, appelables en C "
+"(optionnel)"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:445
+msgid ""
+"Compare a test value to a base value plus/minus an offset, and return true or"
+" false according to the comparison result (optional)"
+msgstr ""
+"Comparer une valeur test à une valeur de base plus/moins un décalage, et "
+"renvoyer true ou false suivant le résultat de la comparaison (optionnel)"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:452
+msgid ""
+"Determine if it is safe for indexes that use the operator class to apply the "
+"btree deduplication optimization (optional)"
+msgstr ""
+"Détermine s'il est sûr que les index utilisant la classe d'opérateurs "
+"s'appliquent à l'optimisation de déduplication des Btree (optionnel)"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:459 xindex.sgml:508
+msgid "Define options that are specific to this operator class (optional)"
+msgstr ""
+"Définit des options spécifiques à cette classe d'opérateurs (optionnel)"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:466
+msgid "Return the addresses of C-callable skip support function(s) (optional)"
+msgstr ""
+"Renvoie les adresses des fonctions de support "
+"<foreignphrase>skip</foreignphrase> appelables en C. (optionnel)"
+
+#. sect1/sect2/para
+#: xindex.sgml:476
+msgid ""
+"Hash indexes require one support function, and allow two additional ones to "
+"be supplied at the operator class author's option, as shown in <xref "
+"linkend=\"xindex-hash-support-table\"/>."
+msgstr ""
+"Les index hash requièrent une fonction d'appui, et permettent deux fonctions "
+"supplémentaires à fournir à la classe d'opérateurs, comme indiqué dans <xref "
+"linkend=\"xindex-hash-support-table\"/>."
+
+#. sect1/sect2/table/title
+#: xindex.sgml:482
+msgid "Hash Support Functions"
+msgstr "Fonctions d'appui pour découpage"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:494
+msgid "Compute the 32-bit hash value for a key"
+msgstr "Calculer la valeur de hachage 32 bits pour une clé"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:499
+msgid ""
+"Compute the 64-bit hash value for a key given a 64-bit salt; if the salt is "
+"0, the low 32 bits of the result must match the value that would have been "
+"computed by function 1 (optional)"
+msgstr ""
+"Calcule la valeur de hachage sur 64 bits d'une clé pour un sel de 64 bits "
+"donné&nbsp;; si le sel vaut 0, les 32 bits de poids faible du résultat "
+"doivent correspondre à la valeur qui aurait été calculée par la fonction 1 "
+"(facultative)"
+
+#. sect1/sect2/para
+#: xindex.sgml:518
+msgid ""
+"GiST indexes have twelve support functions, seven of which are optional, as "
+"shown in <xref linkend=\"xindex-gist-support-table\"/>. (For more information"
+" see <xref linkend=\"gist\"/>.)"
+msgstr ""
+"Les index GiST ont douze fonctions d'appui, dont sept facultatives, exposées "
+"dans le <xref linkend=\"xindex-gist-support-table\"/>. (Pour plus "
+"d'informations, voir <xref linkend=\"gist\"/>.)"
+
+#. sect1/sect2/table/title
+#: xindex.sgml:524
+msgid "GiST Support Functions"
+msgstr "Fonctions d'appui pour GiST"
+
+#. sect1/sect2/table/tgroup/thead/row/entry
+#: xindex.sgml:532 xindex.sgml:625 xindex.sgml:682 xindex.sgml:760
+msgid "Description"
+msgstr "Description"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:538 xindex.sgml:707 xindex.sgml:779
+msgid "<function>consistent</function>"
+msgstr "<function>consistent</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:539 xindex.sgml:653
+msgid "determine whether key satisfies the query qualifier"
+msgstr ""
+"détermine si la clé satisfait le qualifiant de la requête (variante "
+"Booléenne) (facultatif si la fonction d'appui 6 est présente)"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:544 xindex.sgml:784
+msgid "<function>union</function>"
+msgstr "<function>union</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:545
+msgid "compute union of a set of keys"
+msgstr "calcule l'union d'un ensemble de clés"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:549
+msgid "<function>compress</function>"
+msgstr "<function>compress</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:550
+msgid ""
+"compute a compressed representation of a key or value to be indexed "
+"(optional)"
+msgstr ""
+"calcule une représentation compressée d'une clé ou d'une valeur à indexer "
+"(optionnelle)"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:555
+msgid "<function>decompress</function>"
+msgstr "<function>decompress</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:556
+msgid "compute a decompressed representation of a compressed key (optional)"
+msgstr ""
+"calcule une représentation décompressée d'une clé compressée (optionnelle)"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:561
+msgid "<function>penalty</function>"
+msgstr "<function>penalty</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:562
+msgid ""
+"compute penalty for inserting new key into subtree with given subtree's key"
+msgstr ""
+"calcule la pénalité pour l'insertion d'une nouvelle clé dans un sous-arbre "
+"avec la clé du sous-arbre indiqué"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:567 xindex.sgml:641
+msgid "<function>picksplit</function>"
+msgstr "<function>picksplit</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:568
+msgid ""
+"determine which entries of a page are to be moved to the new page and compute"
+" the union keys for resulting pages"
+msgstr ""
+"détermine les entrées d'une page qui sont à déplacer vers la nouvelle page et"
+" calcule les clés d'union pour les pages résultantes"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:573
+msgid "<function>same</function>"
+msgstr "<function>same</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:574
+msgid "compare two keys and return true if they are equal"
+msgstr "compare deux clés et renvoie true si elles sont identiques"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:578
+msgid "<function>distance</function>"
+msgstr "<function>distance</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:579
+msgid "determine distance from key to query value (optional)"
+msgstr "détermine la distance de la clé à la valeur de la requête (optionnel)"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:583
+msgid "<function>fetch</function>"
+msgstr "<function>fetch</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:584
+msgid ""
+"compute original representation of a compressed key for index-only scans "
+"(optional)"
+msgstr ""
+"calcule la représentation originale d'une clé compressée pour les parcours "
+"d'index seul (optionnel)"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:589 xindex.sgml:658 xindex.sgml:733 xindex.sgml:791
+msgid "<function>options</function>"
+msgstr "<function>options</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:590 xindex.sgml:659 xindex.sgml:735 xindex.sgml:793
+msgid "define options that are specific to this operator class (optional)"
+msgstr ""
+"Définit des options spécifiques à cette classe d'opérateurs (optionnel)"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:595
+msgid "<function>sortsupport</function>"
+msgstr "<function>sortsupport</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:596
+msgid "provide a sort comparator to be used in fast index builds (optional)"
+msgstr ""
+"fournit un comparateur utilisé pour la construction rapide d'index "
+"(optionnelle)"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:601
+msgid "<function>translate_cmptype</function>"
+msgstr "<function>translate_cmptype</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:602
+msgid ""
+"translate compare types to strategy numbers used by the operator class "
+"(optional)"
+msgstr ""
+"Traduit les types de comparaison en numéros de stratégie utilisés par la "
+"classe d'opérateurs (optionnel)"
+
+#. sect1/sect2/para
+#: xindex.sgml:611
+msgid ""
+"SP-GiST indexes have six support functions, one of which is optional, as "
+"shown in <xref linkend=\"xindex-spgist-support-table\"/>. (For more "
+"information see <xref linkend=\"spgist\"/>.)"
+msgstr ""
+"Les index SP-GiST ont six fonctions d'appui, dont une facultative, comme "
+"indiquées dans <xref linkend=\"xindex-spgist-support-table\"/>. (Pour plus "
+"d'informations, voir <xref linkend=\"spgist\"/>.)"
+
+#. sect1/sect2/table/title
+#: xindex.sgml:617
+msgid "SP-GiST Support Functions"
+msgstr "Fonctions de support SP-GiST"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:631
+msgid "<function>config</function>"
+msgstr "<function>config</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:632
+msgid "provide basic information about the operator class"
+msgstr "fournit des informations basiques sur la classe d'opérateurs"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:636
+msgid "<function>choose</function>"
+msgstr "<function>choose</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:637
+msgid "determine how to insert a new value into an inner tuple"
+msgstr "détermine comment insérer une nouvelle valeur dans une ligne interne"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:642
+msgid "determine how to partition a set of values"
+msgstr "détermine comment partitionner un ensemble de valeurs"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:646
+msgid "<function>inner_consistent</function>"
+msgstr "<function>inner_consistent</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:647
+msgid "determine which sub-partitions need to be searched for a query"
+msgstr "détermine la sous-partition à rechercher pour une requête"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:652
+msgid "<function>leaf_consistent</function>"
+msgstr "<function>leaf_consistent</function>"
+
+#. sect1/sect2/para
+#: xindex.sgml:668
+msgid ""
+"GIN indexes have seven support functions, four of which are optional, as "
+"shown in <xref linkend=\"xindex-gin-support-table\"/>. (For more information "
+"see <xref linkend=\"gin\"/>.)"
+msgstr ""
+"Les index GIN ont sept fonctions d'appui, dont quatre optionnelles, exposées "
+"dans le <xref linkend=\"xindex-gin-support-table\"/>. (Pour plus "
+"d'informations, voir <xref linkend=\"gin\"/>.)"
+
+#. sect1/sect2/table/title
+#: xindex.sgml:674
+msgid "GIN Support Functions"
+msgstr "Fonctions d'appui GIN"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:688
+msgid "<function>compare</function>"
+msgstr "<function>compare</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:690
+msgid ""
+"compare two keys and return an integer less than zero, zero, or greater than "
+"zero, indicating whether the first key is less than, equal to, or greater "
+"than the second"
+msgstr ""
+"Compare deux clés et renvoie un entier plus petit que zéro, zéro ou plus "
+"grand que zéro, indiquant si la première clé est plus petit, égal à ou plus "
+"grand que la seconde."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:697
+msgid "<function>extractValue</function>"
+msgstr "<function>extractValue</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:698
+msgid "extract keys from a value to be indexed"
+msgstr "Extrait les clés à partir d'une condition de requête"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:702
+msgid "<function>extractQuery</function>"
+msgstr "<function>extractQuery</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:703
+msgid "extract keys from a query condition"
+msgstr "Extrait les clés à partir d'une condition de requête"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:709
+msgid ""
+"determine whether value matches query condition (Boolean variant) (optional "
+"if support function 6 is present)"
+msgstr "Détermine la valeur correspondant à la condition de requête"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:715
+msgid "<function>comparePartial</function>"
+msgstr "<function>comparePartial</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:717
+msgid ""
+"compare partial key from query and key from index, and return an integer less"
+" than zero, zero, or greater than zero, indicating whether GIN should ignore "
+"this index entry, treat the entry as a match, or stop the index scan "
+"(optional)"
+msgstr ""
+"compare la clé partielle de la requête et la clé de l'index, et renvoie un "
+"entier négatif, nul ou positif, indiquant si GIN doit ignorer cette entrée "
+"d'index, traiter l'entrée comme une correspondance ou arrêter le parcours "
+"d'index (optionnelle)"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:725
+msgid "<function>triConsistent</function>"
+msgstr "<function>triConsistent</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:727
+msgid ""
+"determine whether value matches query condition (ternary variant) (optional "
+"if support function 4 is present)"
+msgstr ""
+"détermine si la valeur correspond à la condition de la requête (variante "
+"ternaire) (optionnelle si la fonction d'appui 4 est présente)"
+
+#. sect1/sect2/para
+#: xindex.sgml:745
+msgid ""
+"BRIN indexes have five basic support functions, one of which is optional, as "
+"shown in <xref linkend=\"xindex-brin-support-table\"/>. Some versions of the "
+"basic functions require additional support functions to be provided. (For "
+"more information see <xref linkend=\"brin-extensibility\"/>.)"
+msgstr ""
+"Les index BRIN ont cinq fonctions d'appui basiques, dont une optionnelle, "
+"comme indiqué dans <xref linkend=\"xindex-brin-support-table\"/>&nbsp;; ces "
+"versions des fonctions basiques nécessitent des fonctions d'appui "
+"supplémentaires. (Pour plus d'informations, voir <xref linkend=\"brin-"
+"extensibility\"/>.)"
+
+#. sect1/sect2/table/title
+#: xindex.sgml:752
+msgid "BRIN Support Functions"
+msgstr "Fonctions de support BRIN"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:766
+msgid "<function>opcInfo</function>"
+msgstr "<function>opcInfo</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:768
+msgid ""
+"return internal information describing the indexed columns' summary data"
+msgstr ""
+"renvoie des informations internes décrivant les données de résumé des "
+"colonnes indexées"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:774
+msgid "<function>add_value</function>"
+msgstr "<function>add_value</function>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:775
+msgid "add a new value to an existing summary index tuple"
+msgstr "ajoute une nouvelle valeur à un enregistrement d'index existant"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:780
+msgid "determine whether value matches query condition"
+msgstr "détermine si la valeur correspond à une condition de la requête"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xindex.sgml:786
+msgid "compute union of two summary tuples"
+msgstr "calcule l'union de deux enregistrements résumés"
+
+#. sect1/sect2/para
+#: xindex.sgml:803
+msgid ""
+"Unlike search operators, support functions return whichever data type the "
+"particular index method expects; for example in the case of the comparison "
+"function for B-trees, a signed integer. The number and types of the arguments"
+" to each support function are likewise dependent on the index method. For "
+"B-tree and hash the comparison and hashing support functions take the same "
+"input data types as do the operators included in the operator class, but this"
+" is not the case for most GiST, SP-GiST, GIN, and BRIN support functions."
+msgstr ""
+"Contrairement aux opérateurs de recherche, les fonctions d'appui renvoient le"
+" type de donnée, quel qu'il soit, que la méthode d'indexation particulière "
+"attend, par exemple, dans le cas de la fonction de comparaison des B-trees, "
+"un entier signé. Le nombre et le type des arguments pour chaque fonction de "
+"support peuvent dépendre de la méthode d'indexage. Pour les index B-tree et "
+"de hachage, les fonctions de support pour la comparaison et le hachage "
+"prennent les mêmes types de données en entrée que les opérateurs inclus dans "
+"la classe d'opérateurs, mais ce n'est pas le cas pour la plupart des "
+"fonctions de support GiST, SP-GiST, GIN et BRIN."
+
+#. sect1/sect2/title
+#: xindex.sgml:815
+msgid "An Example"
+msgstr "Exemple"
+
+#. sect1/sect2/para
+#: xindex.sgml:818
+msgid ""
+"Now that we have seen the ideas, here is the promised example of creating a "
+"new operator class. (You can find a working copy of this example in "
+"<filename>src/tutorial/complex.c</filename> and "
+"<filename>src/tutorial/complex.sql</filename> in the source distribution.) "
+"The operator class encapsulates operators that sort complex numbers in "
+"absolute value order, so we choose the name "
+"<literal>complex_abs_ops</literal>. First, we need a set of operators. The "
+"procedure for defining operators was discussed in <xref linkend=\"xoper\"/>. "
+"For an operator class on B-trees, the operators we require are:"
+msgstr ""
+"Maintenant que nous avons vu les idées, voici l'exemple promis de création "
+"d'une nouvelle classe d'opérateurs. Cette classe d'opérateurs encapsule les "
+"opérateurs qui trient les nombres complexes selon l'ordre de la valeur "
+"absolue, aussi avons-nous choisi le nom de "
+"<literal>complex_abs_ops</literal>. En premier lieu, nous avons besoin d'un "
+"ensemble d'opérateurs. La procédure pour définir des opérateurs a été "
+"discutée dans la <xref linkend=\"xoper\"/>. Pour une classe d'opérateurs sur "
+"les B-trees, nous avons besoin des opérateurs&nbsp;:"
+
+#. sect1/sect2/para/itemizedlist/listitem/simpara
+#: xindex.sgml:832
+msgid "absolute-value less-than (strategy 1)"
+msgstr "valeur absolue inférieure à (stratégie 1)&nbsp;;"
+
+#. sect1/sect2/para/itemizedlist/listitem/simpara
+#: xindex.sgml:833
+msgid "absolute-value less-than-or-equal (strategy 2)"
+msgstr "valeur absolue inférieure ou égale à (stratégie 2)&nbsp;;"
+
+#. sect1/sect2/para/itemizedlist/listitem/simpara
+#: xindex.sgml:834
+msgid "absolute-value equal (strategy 3)"
+msgstr "valeur absolue égale à (stratégie 3)&nbsp;;"
+
+#. sect1/sect2/para/itemizedlist/listitem/simpara
+#: xindex.sgml:835
+msgid "absolute-value greater-than-or-equal (strategy 4)"
+msgstr "valeur absolue supérieure-ou-égale à (stratégie 4)&nbsp;;"
+
+#. sect1/sect2/para/itemizedlist/listitem/simpara
+#: xindex.sgml:836
+msgid "absolute-value greater-than (strategy 5)"
+msgstr "valeur absolue supérieure à (stratégie 5)&nbsp;;"
+
+#. sect1/sect2/para
+#: xindex.sgml:841
+msgid ""
+"The least error-prone way to define a related set of comparison operators is "
+"to write the B-tree comparison support function first, and then write the "
+"other functions as one-line wrappers around the support function. This "
+"reduces the odds of getting inconsistent results for corner cases. Following "
+"this approach, we first write:"
+msgstr ""
+"Le plus simple moyen de définir un ensemble d'opérateurs de comparaison est "
+"d'écrire en premier la fonction de comparaison B-tree, puis d'écrire les "
+"autres fonctions en tant que wrapper de la fonction de support. Ceci réduit "
+"les risques de résultats incohérents pour les cas spécifiques. En suivant "
+"cette approche, nous devons tout d'abord écrire&nbsp;:"
+
+#. sect1/sect2/para
+#: xindex.sgml:865
+msgid "Now the less-than function looks like:"
+msgstr "Maintenant, la fonction plus-petit-que ressemble à ceci&nbsp;:"
+
+#. sect1/sect2/para
+#: xindex.sgml:881
+msgid ""
+"The other four functions differ only in how they compare the internal "
+"function's result to zero."
+msgstr ""
+"Les quatre autres fonctions diffèrent seulement sur la façon dont elles "
+"comparent le résultat de la fonction interne au zéro."
+
+#. sect1/sect2/para
+#: xindex.sgml:886
+msgid ""
+"Next we declare the functions and the operators based on the functions to "
+"SQL:"
+msgstr ""
+"Maintenant, déclarons en SQL les fonctions et les opérateurs basés sur ces "
+"fonctions&nbsp;:"
+
+#. sect1/sect2/para
+#: xindex.sgml:900
+msgid ""
+"It is important to specify the correct commutator and negator operators, as "
+"well as suitable restriction and join selectivity functions, otherwise the "
+"optimizer will be unable to make effective use of the index."
+msgstr ""
+"Il est important de spécifier les fonctions de sélectivité de restriction et "
+"de jointure, sinon l'optimiseur sera incapable de faire un usage effectif de "
+"l'index."
+
+#. sect1/sect2/para
+#: xindex.sgml:907
+msgid "Other things worth noting are happening here:"
+msgstr "Voici d'autres choses importantes à noter&nbsp;:"
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: xindex.sgml:912
+msgid ""
+"There can only be one operator named, say, <literal>=</literal> and taking "
+"type <type>complex</type> for both operands. In this case we don't have any "
+"other operator <literal>=</literal> for <type>complex</type>, but if we were "
+"building a practical data type we'd probably want <literal>=</literal> to be "
+"the ordinary equality operation for complex numbers (and not the equality of "
+"the absolute values). In that case, we'd need to use some other operator name"
+" for <function>complex_abs_eq</function>."
+msgstr ""
+"Il ne peut y avoir qu'un seul opérateur nommé, disons, <literal>=</literal> "
+"et acceptant un type <type>complex</type> pour ses deux opérandes. Dans le "
+"cas présent, nous n'avons aucun autre opérateur <literal>=</literal> pour "
+"<type>complex</type> mais, si nous construisons un type de donnée "
+"fonctionnel, nous aurions certainement désiré que <literal>=</literal> soit "
+"l'opération ordinaire d'égalité pour les nombres complexes (et non pour "
+"l'égalité de leurs valeurs absolues). Dans ce cas, nous aurions eu besoin "
+"d'utiliser un autre nom d'opérateur pour notre fonction "
+"<function>complex_abs_eq</function>."
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: xindex.sgml:925
+msgid ""
+"Although <productname>PostgreSQL</productname> can cope with functions having"
+" the same SQL name as long as they have different argument data types, C can "
+"only cope with one global function having a given name. So we shouldn't name "
+"the C function something simple like <filename>abs_eq</filename>. Usually "
+"it's a good practice to include the data type name in the C function name, so"
+" as not to conflict with functions for other data types."
+msgstr ""
+"Bien que <productname>PostgreSQL</productname> puisse se débrouiller avec des"
+" fonctions ayant le même nom SQL, tant qu'elles ont en argument des types de "
+"données différents, en C il ne peut exister qu'une fonction globale pour un "
+"nom donné. Aussi ne devons-nous pas donner un nom simple comme "
+"<filename>abs_eq</filename>. Habituellement, inclure le nom du type de "
+"données dans le nom de la fonction C est une bonne habitude pour ne pas "
+"provoquer de conflit avec des fonctions pour d'autres types de donnée."
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: xindex.sgml:937
+msgid ""
+"We could have made the SQL name of the function <filename>abs_eq</filename>, "
+"relying on <productname>PostgreSQL</productname> to distinguish it by "
+"argument data types from any other SQL function of the same name. To keep the"
+" example simple, we make the function have the same names at the C level and "
+"SQL level."
+msgstr ""
+"Nous aurions pu faire de <filename>abs_eq</filename> le nom SQL de la "
+"fonction, en laissant à <productname>PostgreSQL</productname> le soin de la "
+"distinguer de toute autre fonction SQL de même nom par les types de données "
+"en argument. Pour la simplicité de l'exemple, nous donnerons à la fonction le"
+" même nom au niveau de C et au niveau de SQL."
+
+#. sect1/sect2/para
+#: xindex.sgml:949
+msgid ""
+"The next step is the registration of the support routine required by B-trees."
+" The example C code that implements this is in the same file that contains "
+"the operator functions. This is how we declare the function:"
+msgstr ""
+"La prochaine étape est l'enregistrement de la routine d'appui nécessaire pour"
+" les B-trees. Le code exemple C qui implémente ceci est dans le même fichier "
+"qui contient les fonctions d'opérateur. Voici comment déclarer la "
+"fonction&nbsp;:"
+
+#. sect1/sect2/para
+#: xindex.sgml:963
+msgid ""
+"Now that we have the required operators and support routine, we can finally "
+"create the operator class:"
+msgstr ""
+"Maintenant que nous avons les opérateurs requis et la routine d'appui, nous "
+"pouvons enfin créer la classe d'opérateurs."
+
+#. sect1/sect2/para
+#: xindex.sgml:980
+msgid ""
+"And we're done! It should now be possible to create and use B-tree indexes on"
+" <type>complex</type> columns."
+msgstr ""
+"Et c'est fait&nbsp;! Il devrait être possible maintenant de créer et "
+"d'utiliser les index B-tree sur les colonnes <type>complex</type>."
+
+#. sect1/sect2/para
+#: xindex.sgml:985
+msgid "We could have written the operator entries more verbosely, as in:"
+msgstr ""
+"Nous aurions pu écrire les entrées de l'opérateur de façon plus explicite "
+"comme dans&nbsp;:"
+
+#. sect1/sect2/para
+#: xindex.sgml:989
+msgid ""
+"but there is no need to do so when the operators take the same data type we "
+"are defining the operator class for."
+msgstr ""
+"mais il n'y a pas besoin de faire ainsi quand les opérateurs prennent le même"
+" type de donnée que celui pour lequel la classe d'opérateurs a été définie."
+
+#. sect1/sect2/para
+#: xindex.sgml:994
+msgid ""
+"The above example assumes that you want to make this new operator class the "
+"default B-tree operator class for the <type>complex</type> data type. If you "
+"don't, just leave out the word <literal>DEFAULT</literal>."
+msgstr ""
+"Les exemples ci-dessus supposent que vous voulez que cette nouvelle classe "
+"d'opérateur soit la classe d'opérateurs B-tree par défaut pour le type de "
+"donnée <type>complex</type>. Si vous ne voulez pas, supprimez simplement le "
+"mot <literal>DEFAULT</literal>."
+
+#. sect1/sect2/title
+#: xindex.sgml:1001
+msgid "Operator Classes and Operator Families"
+msgstr "Classes et familles d'opérateurs"
+
+#. sect1/sect2/para
+#: xindex.sgml:1004
+msgid ""
+"So far we have implicitly assumed that an operator class deals with only one "
+"data type. While there certainly can be only one data type in a particular "
+"index column, it is often useful to index operations that compare an indexed "
+"column to a value of a different data type. Also, if there is use for a "
+"cross-data-type operator in connection with an operator class, it is often "
+"the case that the other data type has a related operator class of its own. It"
+" is helpful to make the connections between related classes explicit, because"
+" this can aid the planner in optimizing SQL queries (particularly for B-tree "
+"operator classes, since the planner contains a great deal of knowledge about "
+"how to work with them)."
+msgstr ""
+"Jusqu'à maintenant, nous avons supposé implicitement qu'une classe "
+"d'opérateurs s'occupe d'un seul type de données. Bien qu'il ne puisse y avoir"
+" qu'un seul type de données dans une colonne d'index particulière, il est "
+"souvent utile d'indexer les opérations qui comparent une colonne indexée à "
+"une valeur d'un type de données différent. De plus, s'il est intéressant "
+"d'utiliser un opérateur inter-type en connexion avec une classe d'opérateurs,"
+" fréquemment cet autre type de donnée à sa propre classe d'opérateurs. Rendre"
+" explicite les connexions entre classes en relation est d'une grande aide "
+"pour que le planificateur optimise les requêtes SQL (tout particulièrement "
+"pour les classes d'opérateurs B-tree car le planificateur sait bien comme les"
+" utiliser)."
+
+#. sect1/sect2/para
+#: xindex.sgml:1017
+msgid ""
+"To handle these needs, <productname>PostgreSQL</productname> uses the concept"
+" of an <firstterm>operator family</firstterm>"
+msgstr ""
+"Pour gérer ces besoins, <productname>PostgreSQL</productname> utilise le "
+"concept d'une <firstterm>famille d'opérateur</firstterm>"
+
+#. sect1/sect2/para/indexterm/primary
+#: xindex.sgml:1019
+msgid "operator family"
+msgstr "famille d'opérateurs"
+
+#. sect1/sect2/para
+#: xindex.sgml:1019
+msgid ""
+". An operator family contains one or more operator classes, and can also "
+"contain indexable operators and corresponding support functions that belong "
+"to the family as a whole but not to any single class within the family. We "
+"say that such operators and functions are <quote>loose</quote> within the "
+"family, as opposed to being bound into a specific class. Typically each "
+"operator class contains single-data-type operators while cross-data-type "
+"operators are loose in the family."
+msgstr ""
+". Une famille d'opérateur contient une ou plusieurs classes d'opérateurs et "
+"peut aussi contenir des opérateurs indexables et les fonctions de support "
+"correspondantes appartenant à la famille entière mais pas à une classe "
+"particulière de la famille. Nous disons que ces opérateurs et fonctions sont "
+"<quote>lâches</quote> à l'intérieur de la famille, en opposition à être lié à"
+" une classe spécifique. Typiquement, chaque classe d'opérateurs contient des "
+"opérateurs de types de données simples alors que les opérateurs inter-type "
+"sont lâches dans la famille."
+
+#. sect1/sect2/para
+#: xindex.sgml:1030
+msgid ""
+"All the operators and functions in an operator family must have compatible "
+"semantics, where the compatibility requirements are set by the index method. "
+"You might therefore wonder why bother to single out particular subsets of the"
+" family as operator classes; and indeed for many purposes the class divisions"
+" are irrelevant and the family is the only interesting grouping. The reason "
+"for defining operator classes is that they specify how much of the family is "
+"needed to support any particular index. If there is an index using an "
+"operator class, then that operator class cannot be dropped without dropping "
+"the index &mdash; but other parts of the operator family, namely other "
+"operator classes and loose operators, could be dropped. Thus, an operator "
+"class should be specified to contain the minimum set of operators and "
+"functions that are reasonably needed to work with an index on a specific data"
+" type, and then related but non-essential operators can be added as loose "
+"members of the operator family."
+msgstr ""
+"Tous les opérateurs et fonctions d'une famille d'opérateurs doivent avoir une"
+" sémantique compatible où les pré-requis de la compatibilité sont dictés par "
+"la méthode indexage. Du coup, vous pouvez vous demander la raison pour "
+"s'embarrasser de distinguer les sous-ensembles de la famille en tant que "
+"classes d'opérateurs. En fait, dans beaucoup de cas, les divisions en classe "
+"sont inutiles et la famille est le seul groupe intéressant. La raison de la "
+"définition de classes d'opérateurs est qu'ils spécifient à quel point la "
+"famille est nécessaire pour supporter un index particulier. S'il existe un "
+"index utilisant une classe d'opérateurs, alors cette classe d'opérateur ne "
+"peut pas être supprimée sans supprimer l'index &mdash; mais les autres "
+"parties de la famille d'opérateurs, donc les autres classes et les opérateurs"
+" lâches, peuvent être supprimées. Du coup, une classe d'opérateur doit être "
+"indiquée pour contenir l'ensemble minimum d'opérateurs et de fonctions qui "
+"sont raisonnablement nécessaire pour travailler avec un index sur un type de "
+"données spécifique, et ensuite les opérateurs en relation mais peuvent être "
+"ajoutés en tant que membres lâches de la famille d'opérateur."
+
+#. sect1/sect2/para
+#: xindex.sgml:1048
+msgid ""
+"As an example, <productname>PostgreSQL</productname> has a built-in B-tree "
+"operator family <literal>integer_ops</literal>, which includes operator "
+"classes <literal>int8_ops</literal>, <literal>int4_ops</literal>, and "
+"<literal>int2_ops</literal> for indexes on <type>bigint</type> "
+"(<type>int8</type>), <type>integer</type> (<type>int4</type>), and "
+"<type>smallint</type> (<type>int2</type>) columns respectively. The family "
+"also contains cross-data-type comparison operators allowing any two of these "
+"types to be compared, so that an index on one of these types can be searched "
+"using a comparison value of another type. The family could be duplicated by "
+"these definitions:"
+msgstr ""
+"Comme exemple, <productname>PostgreSQL</productname> a une famille "
+"d'opérateur B-tree interne <literal>integer_ops</literal>, qui inclut les "
+"classes d'opérateurs <literal>int8_ops</literal>, <literal>int4_ops</literal>"
+" et <literal>int2_ops</literal> pour les index sur les colonnes "
+"<type>bigint</type> (<type>int8</type>), <type>integer</type> "
+"(<type>int4</type>) et <type>smallint</type> (<type>int2</type>) "
+"respectivement. La famille contient aussi des opérateurs de comparaison "
+"inter-type permettant la comparaison de deux de ces types, pour qu'un index "
+"parmi ces types puisse être parcouru en utilisant une valeur de comparaison "
+"d'un autre type. La famille peut être dupliquée par ces définitions&nbsp;:"
+
+#. sect1/sect2/para
+#: xindex.sgml:1160
+msgid ""
+"Notice that this definition <quote>overloads</quote> the operator strategy "
+"and support function numbers: each number occurs multiple times within the "
+"family. This is allowed so long as each instance of a particular number has "
+"distinct input data types. The instances that have both input types equal to "
+"an operator class's input type are the primary operators and support "
+"functions for that operator class, and in most cases should be declared as "
+"part of the operator class rather than as loose members of the family."
+msgstr ""
+"Notez que cette définition <quote>surcharge</quote> la stratégie de "
+"l'opérateur et les numéros de fonction support&nbsp;: chaque numéro survient "
+"plusieurs fois dans la famille. Ceci est autorisé aussi longtemps que chaque "
+"instance d'un numéro particulier a des types de données distincts en entrée. "
+"Les instances qui ont les deux types en entrée égalent au type en entrée de "
+"la classe d'opérateurs sont les opérateurs primaires et les fonctions de "
+"support pour cette classe d'opérateurs et, dans la plupart des cas, doivent "
+"être déclarées comme membre de la classe d'opérateurs plutôt qu'en tant que "
+"membres lâches de la famille."
+
+#. sect1/sect2/para
+#: xindex.sgml:1171
+msgid ""
+"In a B-tree operator family, all the operators in the family must sort "
+"compatibly, as is specified in detail in <xref linkend=\"btree-behavior\"/>. "
+"For each operator in the family there must be a support function having the "
+"same two input data types as the operator. It is recommended that a family be"
+" complete, i.e., for each combination of data types, all operators are "
+"included. Each operator class should include just the non-cross-type "
+"operators and support function for its data type."
+msgstr ""
+"Dans une famille d'opérateur B-tree, tous les opérateurs de la famille "
+"doivent trier de façon compatible, comme c'est spécifié en détail dans <xref "
+"linkend=\"btree-behavior\"/>. Pour chaque opérateur de la famille, il doit y "
+"avoir une fonction de support pour les deux mêmes types de données en entrée "
+"que celui de l'opérateur. Il est recommandé qu'une famille soit complète, "
+"c'est-à-dire que pour chaque combinaison de types de données, tous les "
+"opérateurs sont inclus. Chaque classe d'opérateurs doit juste inclure les "
+"opérateurs non inter-types et les fonctions de support pour ce type de "
+"données."
+
+#. sect1/sect2/para
+#: xindex.sgml:1182
+msgid ""
+"To build a multiple-data-type hash operator family, compatible hash support "
+"functions must be created for each data type supported by the family. Here "
+"compatibility means that the functions are guaranteed to return the same hash"
+" code for any two values that are considered equal by the family's equality "
+"operators, even when the values are of different types. This is usually "
+"difficult to accomplish when the types have different physical "
+"representations, but it can be done in some cases. Furthermore, casting a "
+"value from one data type represented in the operator family to another data "
+"type also represented in the operator family via an implicit or binary "
+"coercion cast must not change the computed hash value. Notice that there is "
+"only one support function per data type, not one per equality operator. It is"
+" recommended that a family be complete, i.e., provide an equality operator "
+"for each combination of data types. Each operator class should include just "
+"the non-cross-type equality operator and the support function for its data "
+"type."
+msgstr ""
+"Pour construire une famille d'opérateurs de hachage pour plusieurs types de "
+"données, des fonctions de support de hachage compatibles doivent être créées "
+"pour chaque type de données supporté par la famille. Ici, compatibilité "
+"signifie que les fonctions sont garanties de renvoyer le même code de hachage"
+" pour toutes les paires de valeurs qui sont considérées égales par les "
+"opérateurs d'égalité de la famille, même quand les valeurs sont de type "
+"différent. Ceci est habituellement difficile à accomplir quand les types ont "
+"différentes représentations physiques, mais cela peut se faire dans la "
+"plupart des cas. De plus, convertir une valeur à partir d'un type de données "
+"représenté dans la famille d'opérateur vers un autre type de données aussi "
+"représenté dans la famille d'opérateur via une coercion implicite ou binaire "
+"ne doit pas changer la valeur calculée du hachage. Notez qu'il y a seulement "
+"une fonction de support par type de données, pas une par opérateur d'égalité."
+" Il est recommandé qu'une famille soit terminée, c'est-à-dire fournit un "
+"opérateur d'égalité pour chaque combinaison de types de données. Chaque "
+"classe d'opérateurs doit inclure l'opérateur d'égalité non-inter-type et la "
+"fonction de support pour ce type de données."
+
+#. sect1/sect2/para
+#: xindex.sgml:1200
+msgid ""
+"GiST, SP-GiST, and GIN indexes do not have any explicit notion of cross-data-"
+"type operations. The set of operators supported is just whatever the primary "
+"support functions for a given operator class can handle."
+msgstr ""
+"Les index GIN, SP-GiST et GiST n'ont pas de notion explicite d'opérations "
+"inter-types. L'ensemble des opérateurs supportés est simplement ce que les "
+"fonctions de support primaire peuvent supporter pour un opérateur donné."
+
+#. sect1/sect2/para
+#: xindex.sgml:1207
+msgid ""
+"In BRIN, the requirements depends on the framework that provides the operator"
+" classes. For operator classes based on <literal>minmax</literal>, the "
+"behavior required is the same as for B-tree operator families: all the "
+"operators in the family must sort compatibly, and casts must not change the "
+"associated sort ordering."
+msgstr ""
+"Dans BRIN, les pré-requis dépendent de l'ensemble de travail fourni par les "
+"classes d'opérateurs. Pour les classes basées sur <literal>minmax</literal>, "
+"le comportement requis est le même que pour les familles d'opérateur "
+"B-tree&nbsp;: tous les opérateurs d'une famille doivent avoir un tri "
+"compatible, et les conversions ne doivent pas changer l'ordre de tri associé."
+
+#. sect1/sect2/note/para
+#: xindex.sgml:1216
+msgid ""
+"Prior to <productname>PostgreSQL</productname> 8.3, there was no concept of "
+"operator families, and so any cross-data-type operators intended to be used "
+"with an index had to be bound directly into the index's operator class. While"
+" this approach still works, it is deprecated because it makes an index's "
+"dependencies too broad, and because the planner can handle cross-data-type "
+"comparisons more effectively when both data types have operators in the same "
+"operator family."
+msgstr ""
+"Avant <productname>PostgreSQL</productname> 8.3, le concept des familles "
+"d'opérateurs n'existait pas. Donc, tous les opérateurs inter-type dont le but"
+" était d'être utilisés avec un index étaient liés directement à la classe "
+"d'opérateurs de l'index. Bien que cette approche fonctionne toujours, elle "
+"est obsolète car elle rend trop importantes les dépendances de l'index et "
+"parce que le planificateur peut gérer des comparaisons inter-type avec plus "
+"d'efficacité que quand les typdes de données ont des opérateurs dans la même "
+"famille d'opérateur."
+
+#. sect1/sect2/title
+#: xindex.sgml:1228
+msgid "System Dependencies on Operator Classes"
+msgstr "Dépendances du système pour les classes d'opérateurs"
+
+#. sect1/sect2/indexterm/primary
+#: xindex.sgml:1231
+msgid "ordering operator"
+msgstr "Opérateur d'ordonnancement"
+
+#. sect1/sect2/para
+#: xindex.sgml:1235
+msgid ""
+"<productname>PostgreSQL</productname> uses operator classes to infer the "
+"properties of operators in more ways than just whether they can be used with "
+"indexes. Therefore, you might want to create operator classes even if you "
+"have no intention of indexing any columns of your data type."
+msgstr ""
+"<productname>PostgreSQL</productname> utilise les classes d'opérateurs pour "
+"inférer les propriétés des opérateurs de plusieurs autres façons que le seul "
+"usage avec les index. Donc, vous pouvez créer des classes d'opérateur même si"
+" vous n'avez pas l'intention d'indexer une quelconque colonne de votre type "
+"de donnée."
+
+#. sect1/sect2/para
+#: xindex.sgml:1242
+msgid ""
+"In particular, there are SQL features such as <literal>ORDER BY</literal> and"
+" <literal>DISTINCT</literal> that require comparison and sorting of values. "
+"To implement these features on a user-defined data type, "
+"<productname>PostgreSQL</productname> looks for the default B-tree operator "
+"class for the data type. The <quote>equals</quote> member of this operator "
+"class defines the system's notion of equality of values for <literal>GROUP "
+"BY</literal> and <literal>DISTINCT</literal>, and the sort ordering imposed "
+"by the operator class defines the default <literal>ORDER BY</literal> "
+"ordering."
+msgstr ""
+"En particulier, il existe des caractéristiques de SQL telles que "
+"<literal>ORDER BY</literal> et <literal>DISTINCT</literal> qui requièrent la "
+"comparaison et le tri des valeurs. Pour implémenter ces caractéristiques sur "
+"un type de donnée défini par l'utilisateur, "
+"<productname>PostgreSQL</productname> recherche la classe d'opérateurs B-tree"
+" par défaut pour le type de donnée. Le membre <quote>equals</quote> de cette "
+"classe d'opérateurs définit pour le système la notion d'égalité des valeurs "
+"pour <literal>GROUP BY</literal> et <literal>DISTINCT</literal>, et le tri "
+"ordonné imposé par la classe d'opérateurs définit le <literal>ORDER "
+"BY</literal> par défaut."
+
+#. sect1/sect2/para
+#: xindex.sgml:1254
+msgid ""
+"If there is no default B-tree operator class for a data type, the system will"
+" look for a default hash operator class. But since that kind of operator "
+"class only provides equality, it is only able to support grouping not "
+"sorting."
+msgstr ""
+"S'il n'y a pas de classe d'opérateurs B-tree par défaut pour le type de "
+"donnée, le système cherchera une classe d'opérateurs de découpage. Mais "
+"puisque cette classe d'opérateurs ne fournit que l'égalité, il est seulement "
+"capable de supporter le regroupement mais pas le tri."
+
+#. sect1/sect2/para
+#: xindex.sgml:1261
+msgid ""
+"When there is no default operator class for a data type, you will get errors "
+"like <quote>could not identify an ordering operator</quote> if you try to use"
+" these SQL features with the data type."
+msgstr ""
+"Quand il n'y a pas de classe d'opérateurs par défaut pour un type de donnée, "
+"vous obtenez des erreurs telles que <quote>could not identify an ordering "
+"operator</quote> si vous essayez d'utiliser ces caractéristiques SQL avec le "
+"type de donnée."
+
+#. sect1/sect2/note/para
+#: xindex.sgml:1268
+msgid ""
+"In <productname>PostgreSQL</productname> versions before 7.4, sorting and "
+"grouping operations would implicitly use operators named "
+"<literal>=</literal>, <literal>&lt;</literal>, and <literal>&gt;</literal>. "
+"The new behavior of relying on default operator classes avoids having to make"
+" any assumption about the behavior of operators with particular names."
+msgstr ""
+"Dans les versions de <productname>PostgreSQL</productname> antérieures à la "
+"7.4, les opérations de tri et de groupement utilisaient implicitement les "
+"opérateurs nommés <literal>=</literal>, <literal>&lt;</literal> et "
+"<literal>&gt;</literal>. Le nouveau comportement qui repose sur les classes "
+"d'opérateurs par défaut évite d'avoir à faire une quelconque supposition sur "
+"le comportement des opérateurs avec des noms particuliers."
+
+#. sect1/sect2/para
+#: xindex.sgml:1277
+msgid ""
+"Sorting by a non-default B-tree operator class is possible by specifying the "
+"class's less-than operator in a <literal>USING</literal> option, for example"
+msgstr ""
+"Trier par une classe d'opérateurs B-tree qui n'est pas celle par défaut est "
+"possible en précisant l'opérateur inférieur-à de la classe dans une option "
+"<literal>USING</literal>, par exemple"
+
+#. sect1/sect2/para
+#: xindex.sgml:1283
+msgid ""
+"Alternatively, specifying the class's greater-than operator in "
+"<literal>USING</literal> selects a descending-order sort."
+msgstr ""
+"Sinon, préciser l'opérateur supérieur-à de la classe dans un "
+"<literal>USING</literal> sélectionne un tri par ordre décroissant."
+
+#. sect1/sect2/para
+#: xindex.sgml:1288
+msgid ""
+"Comparison of arrays of a user-defined type also relies on the semantics "
+"defined by the type's default B-tree operator class. If there is no default "
+"B-tree operator class, but there is a default hash operator class, then array"
+" equality is supported, but not ordering comparisons."
+msgstr ""
+"La comparaison de tableaux d'un type de données utilisateur repose également "
+"sur la sémantique définie par la classe d'opérateurs B-tree par défaut du "
+"type. S'il n'y a pas de classe d'opérateurs B-tree par défaut, mais qu'il y a"
+" une classe d'opérateurs de type hash, alors l'égalité de tableau est "
+"supportée, mais pas la comparaison pour les tris."
+
+#. sect1/sect2/para
+#: xindex.sgml:1295
+msgid ""
+"Another SQL feature that requires even more data-type-specific knowledge is "
+"the <literal>RANGE</literal> <replaceable>offset</replaceable> "
+"<literal>PRECEDING</literal>/<literal>FOLLOWING</literal> framing option for "
+"window functions (see <xref linkend=\"syntax-window-functions\"/>). For a "
+"query such as"
+msgstr ""
+"Une autre fonctionnalité SQL qui nécessite une connaissance encore plus "
+"spécifique du type de données est l'option <literal>RANGE</literal> "
+"<replaceable>offset</replaceable> "
+"<literal>PRECEDING</literal>/<literal>FOLLOWING</literal> de fenêtre pour les"
+" fonctions de fenêtrage (voir <xref linkend=\"syntax-window-functions\"/>). "
+"Pour une requête telle que"
+
+#. sect1/sect2/para
+#: xindex.sgml:1304
+msgid ""
+"it is not sufficient to know how to order by <literal>x</literal>; the "
+"database must also understand how to <quote>subtract 5</quote> or <quote>add "
+"10</quote> to the current row's value of <literal>x</literal> to identify the"
+" bounds of the current window frame. Comparing the resulting bounds to other "
+"rows' values of <literal>x</literal> is possible using the comparison "
+"operators provided by the B-tree operator class that defines the "
+"<literal>ORDER BY</literal> ordering &mdash; but addition and subtraction "
+"operators are not part of the operator class, so which ones should be used? "
+"Hard-wiring that choice would be undesirable, because different sort orders "
+"(different B-tree operator classes) might need different behavior. Therefore,"
+" a B-tree operator class can specify an <firstterm>in_range</firstterm> "
+"support function that encapsulates the addition and subtraction behaviors "
+"that make sense for its sort order. It can even provide more than one "
+"in_range support function, in case there is more than one data type that "
+"makes sense to use as the offset in <literal>RANGE</literal> clauses. If the "
+"B-tree operator class associated with the window's <literal>ORDER "
+"BY</literal> clause does not have a matching in_range support function, the "
+"<literal>RANGE</literal> <replaceable>offset</replaceable> "
+"<literal>PRECEDING</literal>/<literal>FOLLOWING</literal> option is not "
+"supported."
+msgstr ""
+"il n'est pas suffisant de savoir comment trier par "
+"<literal>x</literal>&nbsp;; la base de données doit également comprendre "
+"comment <quote>soustraire 5</quote> ou <quote>additionner 10</quote> à la "
+"valeur de <literal>x</literal> de la ligne courante pour identifier les "
+"limites de la fenêtre courante. Comparer les limites résultantes aux valeurs "
+"de <literal>x</literal> des autres lignes est possible en utilisant les "
+"opérateurs de comparaison fournis par la classe d'opérateurs B-tree qui "
+"définit le tri de l'<literal>ORDER BY</literal> &mdash; mais les opérateurs "
+"d'addition et de soustraction ne font pas partie de la classe d'opérateurs, "
+"alors lesquels devraient être utilisés&nbsp;? Inscrire en dur ce choix ne "
+"serait pas désirable, car différents ordres de tris (différentes classes "
+"d'opérateurs B-tree) pourraient nécessiter des comportements différents. "
+"Ainsi, une classe d'opérateurs B-tree peut préciser une fonction de support "
+"<firstterm>in_range</firstterm> qui encapsule les comportements d'addition et"
+" de soustraction faisant sens pour son ordre de tri. Elle peut même fournir "
+"plus d'une fonction de support in_range, s'il fait sens d'utiliser plus d'un "
+"type de données comme offset dans la clause <literal>RANGE</literal>. Si la "
+"classe d'opérateurs B-tree associée à la clause <literal>ORDER BY</literal> "
+"de la fenêtre n'a pas de fonction de support in_range correspondante, "
+"l'option <literal>RANGE</literal> <replaceable>offset</replaceable> "
+"<literal>PRECEDING</literal>/<literal>FOLLOWING</literal> n'est pas "
+"supportée."
+
+#. sect1/sect2/para
+#: xindex.sgml:1328
+msgid ""
+"Another important point is that an equality operator that appears in a hash "
+"operator family is a candidate for hash joins, hash aggregation, and related "
+"optimizations. The hash operator family is essential here since it identifies"
+" the hash function(s) to use."
+msgstr ""
+"Un autre point important est qu'un opérateur apparaissant dans une famille "
+"d'opérateur de hachage est un candidat pour les jointures de hachage, les "
+"agrégations de hachage et les optimisations relatives. La famille d'opérateur"
+" de hachage est essentiel ici car elle identifie le(s) fonction(s) de hachage"
+" à utiliser."
+
+#. sect1/sect2/title
+#: xindex.sgml:1336
+msgid "Ordering Operators"
+msgstr "Opérateurs de tri"
+
+#. sect1/sect2/para
+#: xindex.sgml:1339
+msgid ""
+"Some index access methods (currently, only GiST and SP-GiST) support the "
+"concept of <firstterm>ordering operators</firstterm>. What we have been "
+"discussing so far are <firstterm>search operators</firstterm>. A search "
+"operator is one for which the index can be searched to find all rows "
+"satisfying <literal>WHERE</literal> <replaceable>indexed_column</replaceable>"
+" <replaceable>operator</replaceable> <replaceable>constant</replaceable>. "
+"Note that nothing is promised about the order in which the matching rows will"
+" be returned. In contrast, an ordering operator does not restrict the set of "
+"rows that can be returned, but instead determines their order. An ordering "
+"operator is one for which the index can be scanned to return rows in the "
+"order represented by <literal>ORDER BY</literal> "
+"<replaceable>indexed_column</replaceable> <replaceable>operator</replaceable>"
+" <replaceable>constant</replaceable>. The reason for defining ordering "
+"operators that way is that it supports nearest-neighbor searches, if the "
+"operator is one that measures distance. For example, a query like"
+msgstr ""
+"Certaines méthodes d'accès aux index (actuellement seulement GiST et SP-GiST)"
+" supportent le concept d'<firstterm>opérateurs de tri</firstterm>. Nous avons"
+" discuté jusqu'à maintenant d'<firstterm>opérateurs de recherche</firstterm>."
+" Un opérateur de recherche est utilisable pour rechercher dans un index "
+"toutes les lignes satisfaisant le prédicat <literal>WHERE</literal> "
+"<replaceable>colonne_indexée</replaceable> "
+"<replaceable>operateur</replaceable> <replaceable>constante</replaceable>. "
+"Notez que rien n'est promis sur l'ordre dans lequel les lignes "
+"correspondantes seront renvoyées. Au contraire, un opérateur de tri ne "
+"restreint pas l'ensemble de lignes qu'il peut renvoyer mais, à la place, "
+"détermine leur ordre. Un opérateur de tri est utilisé pour que l'index puisse"
+" être parcouru pour renvoyer les lignes dans l'ordre représenté par "
+"<literal>ORDER BY</literal> <replaceable>colonne_indexée</replaceable> "
+"<replaceable>opérateur</replaceable> <replaceable>constante</replaceable>. Le"
+" but de définir des opérateurs de tri de cette façon est de supporter les "
+"recherches du type plus-proche-voisin si l'opérateur sait mesurer les "
+"distances. Par exemple, une requête comme"
+
+#. sect1/sect2/para
+#: xindex.sgml:1363
+msgid ""
+"finds the ten places closest to a given target point. A GiST index on the "
+"location column can do this efficiently because <literal>&lt;-&gt;</literal> "
+"is an ordering operator."
+msgstr ""
+"trouve les dix emplacements les plus proches d'un point cible donné. Un index"
+" GiST sur la colonne location peut faire cela de façon efficace parce que "
+"<literal>&lt;-&gt;</literal> est un opérateur de tri."
+
+#. sect1/sect2/para
+#: xindex.sgml:1369
+msgid ""
+"While search operators have to return Boolean results, ordering operators "
+"usually return some other type, such as float or numeric for distances. This "
+"type is normally not the same as the data type being indexed. To avoid hard-"
+"wiring assumptions about the behavior of different data types, the definition"
+" of an ordering operator is required to name a B-tree operator family that "
+"specifies the sort ordering of the result data type. As was stated in the "
+"previous section, B-tree operator families define "
+"<productname>PostgreSQL</productname>'s notion of ordering, so this is a "
+"natural representation. Since the point <literal>&lt;-&gt;</literal> operator"
+" returns <type>float8</type>, it could be specified in an operator class "
+"creation command like this:"
+msgstr ""
+"Bien que les opérateurs de recherche doivent renvoyer des résultats booléens,"
+" les opérateurs de tri renvoient habituellement d'autres types, tel que des "
+"float ou numeric pour les distances. Ce type n'est habituellement pas le même"
+" que le type de données indexé. Pour éviter les suppositions en dur sur le "
+"comportement des différents types de données, la définition d'un opérateur de"
+" tro doit nommer une famille d'opérateur B-tree qui spécifie l'ordre de tri "
+"du type de données résultant. Comme indiqué dans la section précédente, les "
+"familles d'opérateur B-tree définissent la notion de tri de "
+"<productname>PostgreSQL</productname>, donc c'est une représentation "
+"naturelle. Comme l'opérateur <literal>&lt;-&gt;</literal> renvoie "
+"<type>float8</type>, il peut être indiqué dans la commande de création d'une "
+"classe d'opérateurs&nbsp;:"
+
+#. sect1/sect2/para
+#: xindex.sgml:1384
+msgid ""
+"where <literal>float_ops</literal> is the built-in operator family that "
+"includes operations on <type>float8</type>. This declaration states that the "
+"index is able to return rows in order of increasing values of the "
+"<literal>&lt;-&gt;</literal> operator."
+msgstr ""
+"où <literal>float_ops</literal> est la famille d'opérateur interne qui inclut"
+" les opérations sur <type>float8</type>. Cette déclaration indique que "
+"l'index est capable de renvoyer des lignes dans l'ordre de valeurs de plus en"
+" plus hautes de l'opérateur <literal>&lt;-&gt;</literal>."
+
+#. sect1/sect2/title
+#: xindex.sgml:1392
+msgid "Special Features of Operator Classes"
+msgstr "Caractéristiques spéciales des classes d'opérateurs"
+
+#. sect1/sect2/para
+#: xindex.sgml:1395
+msgid ""
+"There are two special features of operator classes that we have not discussed"
+" yet, mainly because they are not useful with the most commonly used index "
+"methods."
+msgstr ""
+"Il y a deux caractéristiques spéciales des classes d'opérateurs dont nous "
+"n'avons pas encore parlé, essentiellement parce qu'elles ne sont pas utiles "
+"avec les méthodes d'index les plus communément utilisées."
+
+#. sect1/sect2/para
+#: xindex.sgml:1401
+msgid ""
+"Normally, declaring an operator as a member of an operator class (or family) "
+"means that the index method can retrieve exactly the set of rows that satisfy"
+" a <literal>WHERE</literal> condition using the operator. For example:"
+msgstr ""
+"Normalement, déclarer un opérateur comme membre d'une classe ou d'une famille"
+" d'opérateur signifie que la méthode d'indexation peut retrouver exactement "
+"l'ensemble de lignes qui satisfait la condition <literal>WHERE</literal> "
+"utilisant cet opérateur. Par exemple&nbsp;:"
+
+#. sect1/sect2/para
+#: xindex.sgml:1407
+msgid ""
+"can be satisfied exactly by a B-tree index on the integer column. But there "
+"are cases where an index is useful as an inexact guide to the matching rows. "
+"For example, if a GiST index stores only bounding boxes for geometric "
+"objects, then it cannot exactly satisfy a <literal>WHERE</literal> condition "
+"that tests overlap between nonrectangular objects such as polygons. Yet we "
+"could use the index to find objects whose bounding box overlaps the bounding "
+"box of the target object, and then do the exact overlap test only on the "
+"objects found by the index. If this scenario applies, the index is said to be"
+" <quote>lossy</quote> for the operator. Lossy index searches are implemented "
+"by having the index method return a <firstterm>recheck</firstterm> flag when "
+"a row might or might not really satisfy the query condition. The core system "
+"will then test the original query condition on the retrieved row to see "
+"whether it should be returned as a valid match. This approach works if the "
+"index is guaranteed to return all the required rows, plus perhaps some "
+"additional rows, which can be eliminated by performing the original operator "
+"invocation. The index methods that support lossy searches (currently, GiST, "
+"SP-GiST and GIN) allow the support functions of individual operator classes "
+"to set the recheck flag, and so this is essentially an operator-class "
+"feature."
+msgstr ""
+"peut être accompli exactement par un index B-tree sur la colonne entière. "
+"Mais il y a des cas où un index est utile comme un guide inexact vers la "
+"colonne correspondante. Par exemple, si un index GiST enregistre seulement "
+"les rectangles limite des objets géométriques, alors il ne peut pas "
+"exactement satisfaire une condition <literal>WHERE</literal> qui teste le "
+"chevauchement entre des objets non rectangulaires comme des polygones. "
+"Cependant, nous pourrions utiliser l'index pour trouver des objets dont les "
+"rectangles limites chevauchent les limites de l'objet cible. Dans ce cas, "
+"l'index est dit être à perte pour l'opérateur. Les recherches par index à "
+"perte sont implémentées en ayant une méthode d'indexage qui renvoie un "
+"drapeau <firstterm>recheck</firstterm> quand une ligne pourrait ou non "
+"satisfaire la condition de la requête. Le système principal testera ensuite "
+"la condition originale de la requête sur la ligne récupérée pour s'assurer "
+"que la correspondance est réelle. Cette approche fonctionne si l'index "
+"garantit de renvoyer toutes les lignes requises, ainsi que quelques lignes "
+"supplémentaires qui pourront être éliminées par la vérification. Les méthodes"
+" d'indexage qui supportent les recherches à perte (actuellement GiST, SP-GiST"
+" et GIN) permettent aux fonctions de support des classes individuelles "
+"d'opérateurs de lever le drapeau recheck, et donc c'est essentiellement une "
+"fonctionnalité pour les classes d'opérateurs."
+
+#. sect1/sect2/para
+#: xindex.sgml:1430
+msgid ""
+"Consider again the situation where we are storing in the index only the "
+"bounding box of a complex object such as a polygon. In this case there's not "
+"much value in storing the whole polygon in the index entry &mdash; we might "
+"as well store just a simpler object of type <type>box</type>. This situation "
+"is expressed by the <literal>STORAGE</literal> option in <command>CREATE "
+"OPERATOR CLASS</command>: we'd write something like:"
+msgstr ""
+"Considérons à nouveau la situation où nous gardons seulement dans l'index le "
+"rectangle délimitant un objet complexe comme un polygone. Dans ce cas, il "
+"n'est pas très intéressant de conserver le polygone entier dans l'index - "
+"nous pouvons aussi bien conserver uniquement un objet simple du type "
+"<type>box</type>. Cette situation est exprimée par l'option "
+"<literal>STORAGE</literal> dans la commande <command>CREATE OPERATOR "
+"CLASS</command>&nbsp;: nous aurons à écrire quelque chose comme&nbsp;:"
+
+#. sect1/sect2/para
+#: xindex.sgml:1444
+msgid ""
+"At present, only the GiST, SP-GiST, GIN and BRIN index methods support a "
+"<literal>STORAGE</literal> type that's different from the column data type. "
+"The GiST <function>compress</function> and <function>decompress</function> "
+"support routines must deal with data-type conversion when "
+"<literal>STORAGE</literal> is used. SP-GiST likewise requires a "
+"<function>compress</function> support function to convert to the storage "
+"type, when that is different; if an SP-GiST opclass also supports retrieving "
+"data, the reverse conversion must be handled by the "
+"<function>consistent</function> function. In GIN, the "
+"<literal>STORAGE</literal> type identifies the type of the <quote>key</quote>"
+" values, which normally is different from the type of the indexed column "
+"&mdash; for example, an operator class for integer-array columns might have "
+"keys that are just integers. The GIN <function>extractValue</function> and "
+"<function>extractQuery</function> support routines are responsible for "
+"extracting keys from indexed values. BRIN is similar to GIN: the "
+"<literal>STORAGE</literal> type identifies the type of the stored summary "
+"values, and operator classes' support procedures are responsible for "
+"interpreting the summary values correctly."
+msgstr ""
+"Actuellement, seules les méthodes d'indexation GiST, SP-GiST, GIN et BRIN "
+"supportent un type <literal>STORAGE</literal> qui soit différent du type de "
+"donnée de la colonne. Les routines d'appui de GiST pour la compression "
+"(<function>compress</function>) et la décompression "
+"(<function>decompress</function>) doivent s'occuper de la conversion du type "
+"de donnée quand <literal>STORAGE</literal> est utilisé. De la même manière, "
+"SP-GiST nécessite une fonction d'appui <function>compress</function> pour "
+"convertir le type de stockage quand il est différent&nbsp;; si une classe "
+"d'opérateurs SP-GiST supporte aussi la récupération des données, la "
+"conversion inverse doit être gérée par la fonction "
+"<function>consistent</function>. Avec GIN, le type <literal>STORAGE</literal>"
+" identifie le type des valeurs <quote>key</quote>, qui est normalement "
+"différent du type de la colonne indexée &mdash; par exemple, une classe "
+"d'opérateurs pour des colonnes de tableaux d'entiers pourrait avoir des clés "
+"qui sont seulement des entiers. Les routines de support GIN "
+"<function>extractValue</function> et <function>extractQuery</function> sont "
+"responsables de l'extraction des clés à partir des valeurs indexées. BRIN est"
+" similaire à GIN&nbsp;: le type <literal>STORAGE</literal> identifie le type "
+"de valeurs résumées stockées, et les procédures de support des classes "
+"d'opérateurs sont responsables de l'interprétation correcte des valeurs "
+"résumées."

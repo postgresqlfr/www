@@ -1,0 +1,172 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 22 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/execute.sgml:8 ref/execute.sgml:17
+msgid "EXECUTE"
+msgstr "EXECUTE"
+
+#. refentry/indexterm/primary
+#: ref/execute.sgml:12
+msgid "prepared statements"
+msgstr "instructions préparées"
+
+#. refentry/indexterm/secondary
+#: ref/execute.sgml:13
+msgid "executing"
+msgstr "exécution"
+
+#. refentry/refmeta
+#: ref/execute.sgml:18
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/execute.sgml:23
+msgid "<refname>EXECUTE</refname>"
+msgstr "<refname>EXECUTE</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/execute.sgml:24
+msgid "execute a prepared statement"
+msgstr "Exécuter une instruction préparée"
+
+#. refentry/refsect1/title
+#: ref/execute.sgml:34
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/execute.sgml:37
+msgid ""
+"<command>EXECUTE</command> is used to execute a previously prepared "
+"statement. Since prepared statements only exist for the duration of a "
+"session, the prepared statement must have been created by a "
+"<command>PREPARE</command> statement executed earlier in the current session."
+msgstr ""
+"<command>EXECUTE</command> est utilisé pour exécuter une instruction préparée"
+" au préalable. Comme les instructions préparées existent seulement pour la "
+"durée d'une session, l'instruction préparée doit avoir été créée par une "
+"instruction <command>PREPARE</command> exécutée plus tôt dans la session en "
+"cours."
+
+#. refentry/refsect1/para
+#: ref/execute.sgml:45
+msgid ""
+"If the <command>PREPARE</command> statement that created the statement "
+"specified some parameters, a compatible set of parameters must be passed to "
+"the <command>EXECUTE</command> statement, or else an error is raised. Note "
+"that (unlike functions) prepared statements are not overloaded based on the "
+"type or number of their parameters; the name of a prepared statement must be "
+"unique within a database session."
+msgstr ""
+"Si l'instruction <command>PREPARE</command> qui crée l'instruction est "
+"appelée avec des paramètres, un ensemble compatible de paramètres doit être "
+"passé à l'instruction <command>EXECUTE</command>, sinon une erreur est levée."
+" Contrairement aux fonctions, les instructions préparées ne sont pas "
+"surchargées en fonction de leur type ou du nombre de leurs paramètres&nbsp;; "
+"le nom d'une instruction préparée doit être unique au sein d'une session."
+
+#. refentry/refsect1/para
+#: ref/execute.sgml:54
+msgid ""
+"For more information on the creation and usage of prepared statements, see "
+"<xref linkend=\"sql-prepare\"/>."
+msgstr ""
+"Pour plus d'informations sur la création et sur l'utilisation des "
+"instructions préparées, voir <xref linkend=\"sql-prepare\"/>."
+
+#. refentry/refsect1/title
+#: ref/execute.sgml:60
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/execute.sgml:64
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/execute.sgml:67
+msgid "The name of the prepared statement to execute."
+msgstr "Le nom de l'instruction préparée à exécuter."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/execute.sgml:73
+msgid "<replaceable class=\"parameter\">parameter</replaceable>"
+msgstr "<replaceable class=\"parameter\">paramètre</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/execute.sgml:76
+msgid ""
+"The actual value of a parameter to the prepared statement. This must be an "
+"expression yielding a value that is compatible with the data type of this "
+"parameter, as was determined when the prepared statement was created."
+msgstr ""
+"La valeur réelle du paramètre d'une instruction préparée. Ce paramètre doit "
+"être une expression ramenant une valeur dont le type est compatible avec "
+"celui spécifié pour ce paramètre positionnel dans la commande "
+"<command>PREPARE</command> qui a créé l'instruction préparée."
+
+#. refentry/refsect1/title
+#: ref/execute.sgml:87
+msgid "Outputs"
+msgstr "Sorties"
+
+#. refentry/refsect1/para
+#: ref/execute.sgml:89
+msgid ""
+"The command tag returned by <command>EXECUTE</command> is that of the "
+"prepared statement, and not <literal>EXECUTE</literal>."
+msgstr ""
+"La sortie renvoyée par la commande <command>EXECUTE</command> est celle de "
+"l'instruction préparée, et non celle de la commande "
+"<literal>EXECUTE</literal>."
+
+#. refentry/refsect1/title
+#: ref/execute.sgml:95
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/execute.sgml:97
+msgid ""
+"Examples are given in <xref linkend=\"sql-prepare-examples\"/> in the <xref "
+"linkend=\"sql-prepare\"/> documentation."
+msgstr ""
+"Des exemples sont donnés dans la section <xref linkend=\"sql-prepare-"
+"examples\"/> de la documentation de <xref linkend=\"sql-prepare\"/>."
+
+#. refentry/refsect1/title
+#: ref/execute.sgml:103
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/execute.sgml:106
+msgid ""
+"The SQL standard includes an <command>EXECUTE</command> statement, but it is "
+"only for use in embedded SQL. This version of the <command>EXECUTE</command> "
+"statement also uses a somewhat different syntax."
+msgstr ""
+"Le standard SQL inclut une instruction <command>EXECUTE</command> qui n'est "
+"utilisée que dans le SQL embarqué. La syntaxe utilisée par cette version de "
+"l'instruction <command>EXECUTE</command> diffère quelque peu."
+
+#. refentry/refsect1/title
+#: ref/execute.sgml:114
+msgid "See Also"
+msgstr "Voir aussi"

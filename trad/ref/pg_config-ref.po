@@ -1,0 +1,480 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 63 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/pg_config-ref.sgml:8
+msgid "pg_config"
+msgstr "pg_config"
+
+#. refentry/refmeta/refentrytitle
+#: ref/pg_config-ref.sgml:12
+msgid "<application>pg_config</application>"
+msgstr "<application>pg_config</application>"
+
+#. refentry/refmeta
+#: ref/pg_config-ref.sgml:13
+msgid "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+msgstr "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/pg_config-ref.sgml:18
+msgid "<refname>pg_config</refname>"
+msgstr "<refname>pg_config</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/pg_config-ref.sgml:19
+msgid ""
+"retrieve information about the installed version of "
+"<productname>PostgreSQL</productname>"
+msgstr ""
+"récupèrer des informations sur la version installée de "
+"<productname>PostgreSQL</productname>"
+
+#. refentry/refsect1/title
+#: ref/pg_config-ref.sgml:30
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/pg_config-ref.sgml:32
+msgid ""
+"The <application>pg_config</application> utility prints configuration "
+"parameters of the currently installed version of "
+"<productname>PostgreSQL</productname>. It is intended, for example, to be "
+"used by software packages that want to interface to "
+"<productname>PostgreSQL</productname> to facilitate finding the required "
+"header files and libraries."
+msgstr ""
+"L'outil <application>pg_config</application> affiche les paramètres de "
+"configuration de la version installée de "
+"<productname>PostgreSQL</productname>. Il peut, par exemple, d'être utilisé "
+"par des paquets logiciels qui souhaitent s'interfacer avec "
+"<productname>PostgreSQL</productname> pour faciliter la recherche des "
+"fichiers d'entêtes requis et des bibliothèques."
+
+#. refentry/refsect1/title
+#: ref/pg_config-ref.sgml:42
+msgid "Options"
+msgstr "Options"
+
+#. refentry/refsect1/para
+#: ref/pg_config-ref.sgml:45
+msgid ""
+"To use <application>pg_config</application>, supply one or more of the "
+"following options:"
+msgstr ""
+"Pour utiliser <application>pg_config</application>, une ou plusieurs des "
+"options suivantes doivent être fournies&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_config-ref.sgml:49
+msgid "<option>--bindir</option>"
+msgstr "<option>--bindir</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_config-ref.sgml:52
+msgid ""
+"Print the location of user executables. Use this, for example, to find the "
+"<command>psql</command> program. This is normally also the location where the"
+" <filename>pg_config</filename> program resides."
+msgstr ""
+"Afficher l'emplacement des exécutables utilisateur. Par exemple, pour trouver"
+" le programme <command>psql</command>. C'est aussi normalement l'emplacement "
+"du programme <filename>pg_config</filename>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_config-ref.sgml:60
+msgid "<option>--docdir</option>"
+msgstr "<option>--docdir</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_config-ref.sgml:63
+msgid "Print the location of documentation files."
+msgstr "Afficher l'emplacement des fichiers de documentation."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_config-ref.sgml:69
+msgid "<option>--htmldir</option>"
+msgstr "<option>--htmldir</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_config-ref.sgml:72
+msgid "Print the location of HTML documentation files."
+msgstr "Affiche l'emplacement des fichiers de documentation HTML."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_config-ref.sgml:78
+msgid "<option>--includedir</option>"
+msgstr "<option>--includedir</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_config-ref.sgml:81
+msgid "Print the location of C header files of the client interfaces."
+msgstr ""
+"Afficher l'emplacement des fichiers d'entêtes C des interfaces clientes."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_config-ref.sgml:87
+msgid "<option>--pkgincludedir</option>"
+msgstr "<option>--pkgincludedir</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_config-ref.sgml:90
+msgid "Print the location of other C header files."
+msgstr "Afficher l'emplacement des autres fichiers d'entête C."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_config-ref.sgml:96
+msgid "<option>--includedir-server</option>"
+msgstr "<option>--includedir-server</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_config-ref.sgml:99
+msgid "Print the location of C header files for server programming."
+msgstr ""
+"Afficher l'emplacement des fichiers d'entêtes C pour la programmation du "
+"serveur."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_config-ref.sgml:105
+msgid "<option>--libdir</option>"
+msgstr "<option>--libdir</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_config-ref.sgml:108
+msgid "Print the location of object code libraries."
+msgstr "Afficher l'emplacement des bibliothèques."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_config-ref.sgml:114
+msgid "<option>--pkglibdir</option>"
+msgstr "<option>--pkglibdir</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_config-ref.sgml:117
+msgid ""
+"Print the location of dynamically loadable modules, or where the server would"
+" search for them. (Other architecture-dependent data files might also be "
+"installed in this directory.)"
+msgstr ""
+"Afficher l'emplacement des modules chargeables dynamiquement ou celui que le "
+"serveur peut parcourir pour les trouver. (D'autres fichiers de données "
+"dépendant de l'architecture peuvent aussi être installés dans ce répertoire.)"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_config-ref.sgml:126
+msgid "<option>--localedir</option>"
+msgstr "<option>--localedir</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_config-ref.sgml:129
+msgid ""
+"Print the location of locale support files. (This will be an empty string if "
+"locale support was not configured when <productname>PostgreSQL</productname> "
+"was built.)"
+msgstr ""
+"Afficher l'emplacement des fichiers de support de la locale (c'est une chaîne"
+" vide si le support de la locale n'a pas été configuré lors de la "
+"construction de <productname>PostgreSQL</productname>)."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_config-ref.sgml:137
+msgid "<option>--mandir</option>"
+msgstr "<option>--mandir</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_config-ref.sgml:140
+msgid "Print the location of manual pages."
+msgstr "Afficher l'emplacement des pages de manuel."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_config-ref.sgml:146
+msgid "<option>--sharedir</option>"
+msgstr "<option>--sharedir</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_config-ref.sgml:149
+msgid "Print the location of architecture-independent support files."
+msgstr ""
+"Afficher l'emplacement des fichiers de support qui ne dépendent pas de "
+"l'architecture."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_config-ref.sgml:155
+msgid "<option>--sysconfdir</option>"
+msgstr "<option>--sysconfdir</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_config-ref.sgml:158
+msgid "Print the location of system-wide configuration files."
+msgstr "Afficher l'emplacement des fichiers de configuration du système."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_config-ref.sgml:164
+msgid "<option>--pgxs</option>"
+msgstr "<option>--pgxs</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_config-ref.sgml:167
+msgid "Print the location of extension makefiles."
+msgstr "Afficher l'emplacement des fichiers makefile d'extensions."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_config-ref.sgml:173
+msgid "<option>--configure</option>"
+msgstr "<option>--configure</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_config-ref.sgml:176
+msgid ""
+"Print the options that were given to the <filename>configure</filename> "
+"script when <productname>PostgreSQL</productname> was configured for "
+"building. This can be used to reproduce the identical configuration, or to "
+"find out with what options a binary package was built. (Note however that "
+"binary packages often contain vendor-specific custom patches.) See also the "
+"examples below."
+msgstr ""
+"Afficher les options passées au script <filename>configure</filename> lors de"
+" la configuration de <productname>PostgreSQL</productname> en vue de sa "
+"construction. Cela peut être utilisé pour reproduire une configuration "
+"identique ou pour trouver les options avec lesquelles un paquet binaire a été"
+" construit. (Néanmoins, les paquets binaires contiennent souvent des "
+"correctifs personnalisés par le vendeur.) Voir aussi les exemples ci-dessous."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_config-ref.sgml:187
+msgid "<option>--cc</option>"
+msgstr "<option>--cc</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_config-ref.sgml:190
+msgid ""
+"Print the value of the <varname>CC</varname> variable that was used for "
+"building <productname>PostgreSQL</productname>. This shows the C compiler "
+"used."
+msgstr ""
+"Afficher la valeur de la macro <varname>CC</varname> utilisée lors de la "
+"construction de <productname>PostgreSQL</productname>. Cela affiche le "
+"compilateur C utilisé."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_config-ref.sgml:197
+msgid "<option>--cppflags</option>"
+msgstr "<option>--cppflags</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_config-ref.sgml:200
+msgid ""
+"Print the value of the <varname>CPPFLAGS</varname> variable that was used for"
+" building <productname>PostgreSQL</productname>. This shows C compiler "
+"switches needed at preprocessing time (typically, <literal>-I</literal> "
+"switches)."
+msgstr ""
+"Afficher la valeur de la macro <varname>CPPFLAGS</varname> utilisée lors de "
+"la construction de <productname>PostgreSQL</productname>. Cela affiche les "
+"options du compilateur C nécessaires pour l'exécution du préprocesseur "
+"(typiquement, les options <literal>-I</literal>)."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_config-ref.sgml:208
+msgid "<option>--cflags</option>"
+msgstr "<option>--cflags</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_config-ref.sgml:211
+msgid ""
+"Print the value of the <varname>CFLAGS</varname> variable that was used for "
+"building <productname>PostgreSQL</productname>. This shows C compiler "
+"switches."
+msgstr ""
+"Afficher la valeur de la macro <varname>CFLAGS</varname> utilisée lors de la "
+"construction de <productname>PostgreSQL</productname>. Cela affiche les "
+"options du compilateur C."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_config-ref.sgml:218
+msgid "<option>--cflags_sl</option>"
+msgstr "<option>--cflags_sl</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_config-ref.sgml:221
+msgid ""
+"Print the value of the <varname>CFLAGS_SL</varname> variable that was used "
+"for building <productname>PostgreSQL</productname>. This shows extra C "
+"compiler switches used for building shared libraries."
+msgstr ""
+"Afficher la valeur de la macro <varname>CFLAGS_SL</varname> utilisée lors de "
+"la construction de <productname>PostgreSQL</productname>. Cela affiche les "
+"options supplémentaires du compilateur C utilisées pour construire les "
+"bibliothèques partagées."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_config-ref.sgml:229
+msgid "<option>--ldflags</option>"
+msgstr "<option>--ldflags</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_config-ref.sgml:232
+msgid ""
+"Print the value of the <varname>LDFLAGS</varname> variable that was used for "
+"building <productname>PostgreSQL</productname>. This shows linker switches."
+msgstr ""
+"Afficher la valeur de la macro <varname>LDFLAGS</varname> utilisée lors de la"
+" construction de <productname>PostgreSQL</productname>. Cela affiche les "
+"options de l'éditeur de liens."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_config-ref.sgml:239
+msgid "<option>--ldflags_ex</option>"
+msgstr "<option>--ldflags_ex</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_config-ref.sgml:242
+msgid ""
+"Print the value of the <varname>LDFLAGS_EX</varname> variable that was used "
+"for building <productname>PostgreSQL</productname>. This shows linker "
+"switches used for building executables only."
+msgstr ""
+"Afficher la valeur de la variable <varname>LDFLAGS_EX</varname> utilisée lors"
+" de la construction de <productname>PostgreSQL</productname>. Cela affiche "
+"les options de l'éditeur de liens uniquement pour la construction des "
+"exécutables."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_config-ref.sgml:250
+msgid "<option>--ldflags_sl</option>"
+msgstr "<option>--ldflags_sl</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_config-ref.sgml:253
+msgid ""
+"Print the value of the <varname>LDFLAGS_SL</varname> variable that was used "
+"for building <productname>PostgreSQL</productname>. This shows linker "
+"switches used for building shared libraries only."
+msgstr ""
+"Afficher la valeur de la macro <varname>LDFLAGS_SL</varname> utilisée lors de"
+" la construction de <productname>PostgreSQL</productname>. Cela affiche les "
+"options de l'éditeur de liens utilisées pour construire seulement les "
+"bibliothèques partagées."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_config-ref.sgml:261
+msgid "<option>--libs</option>"
+msgstr "<option>--libs</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_config-ref.sgml:264
+msgid ""
+"Print the value of the <varname>LIBS</varname> variable that was used for "
+"building <productname>PostgreSQL</productname>. This normally contains "
+"<literal>-l</literal> switches for external libraries linked into "
+"<productname>PostgreSQL</productname>."
+msgstr ""
+"Afficher la valeur de la macro <varname>LIBS</varname> utilisée lors de la "
+"construction de <productname>PostgreSQL</productname>. Elle contient "
+"habituellement les options <literal>-l</literal> pour les bibliothèques "
+"externes auxquelles <productname>PostgreSQL</productname> est lié."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_config-ref.sgml:272
+msgid "<option>--version</option>"
+msgstr "<option>--version</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_config-ref.sgml:275
+msgid "Print the version of <productname>PostgreSQL</productname>."
+msgstr "Afficher la version de <productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_config-ref.sgml:282
+msgid "<option>--help</option>"
+msgstr "<option>--help</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_config-ref.sgml:285
+msgid ""
+"Show help about <application>pg_config</application> command line arguments, "
+"and exit."
+msgstr ""
+"Affiche de l'aide à propos des arguments en ligne de commande avec "
+"<application>pg_config</application>, puis quitte."
+
+#. refentry/refsect1/para
+#: ref/pg_config-ref.sgml:292
+msgid ""
+"If more than one option is given, the information is printed in that order, "
+"one item per line. If no options are given, all available information is "
+"printed, with labels."
+msgstr ""
+"Si plusieurs options sont données, l'information est affichée dans cet ordre,"
+" un élément par ligne. Si aucune option n'est donnée, toutes les informations"
+" disponibles sont affichées avec des étiquettes."
+
+#. refentry/refsect1/title
+#: ref/pg_config-ref.sgml:300
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/pg_config-ref.sgml:303
+msgid ""
+"The options <option>--docdir</option>, <option>--pkgincludedir</option>, "
+"<option>--localedir</option>, <option>--mandir</option>, "
+"<option>--sharedir</option>, <option>--sysconfdir</option>, "
+"<option>--cc</option>, <option>--cppflags</option>, "
+"<option>--cflags</option>, <option>--cflags_sl</option>, "
+"<option>--ldflags</option>, <option>--ldflags_sl</option>, and "
+"<option>--libs</option> were added in <productname>PostgreSQL</productname> "
+"8.1. The option <option>--htmldir</option> was added in "
+"<productname>PostgreSQL</productname> 8.4. The option "
+"<option>--ldflags_ex</option> was added in "
+"<productname>PostgreSQL</productname> 9.0."
+msgstr ""
+"Les options <option>--docdir</option>, <option>--pkgincludedir</option>, "
+"<option>--localedir</option>, <option>--mandir</option>, "
+"<option>--sharedir</option>, <option>--sysconfdir</option>, "
+"<option>--cc</option>, <option>--cppflags</option>, "
+"<option>--cflags</option>, <option>--cflags_sl</option>, "
+"<option>--ldflags</option>, <option>--ldflags_sl</option> et "
+"<option>--libs</option> sont apparues avec "
+"<productname>PostgreSQL</productname> 8.1. L'option "
+"<option>--htmldir</option> n'est disponible qu'à partir de "
+"<productname>PostgreSQL</productname> 8.4. The option "
+"<option>--ldflags_ex</option> was added in "
+"<productname>PostgreSQL</productname> 9.0."
+
+#. refentry/refsect1/title
+#: ref/pg_config-ref.sgml:317
+msgid "Example"
+msgstr "Exemple"
+
+#. refentry/refsect1/para
+#: ref/pg_config-ref.sgml:320
+msgid ""
+"To reproduce the build configuration of the current PostgreSQL installation, "
+"run the following command:"
+msgstr ""
+"Reproduire la configuration de construction de l'installation actuelle de "
+"PostgreSQL&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/pg_config-ref.sgml:325
+msgid ""
+"The output of <literal>pg_config --configure</literal> contains shell "
+"quotation marks so arguments with spaces are represented correctly. "
+"Therefore, using <literal>eval</literal> is required for proper results."
+msgstr ""
+"La sortie de <literal>pg_config --configure</literal> contient les guillemets"
+" du shell de sorte que les arguments contenant des espaces soient représentés"
+" correctement. Du coup, il est nécessaire d'utiliser <literal>eval</literal> "
+"pour obtenir des résultats corrects."

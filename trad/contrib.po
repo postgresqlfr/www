@@ -1,0 +1,267 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 21 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. appendix/title
+#: contrib.sgml:4
+msgid "Additional Supplied Modules and Extensions"
+msgstr "Modules et extensions supplémentaires fournis"
+
+#. appendix/para
+#: contrib.sgml:7
+msgid ""
+"This appendix and the next one contain information on the optional components"
+" found in the <literal>contrib</literal> directory of the "
+"<productname>PostgreSQL</productname> distribution. These include porting "
+"tools, analysis utilities, and plug-in features that are not part of the core"
+" PostgreSQL system. They are separate mainly because they address a limited "
+"audience or are too experimental to be part of the main source tree. This "
+"does not preclude their usefulness."
+msgstr ""
+"Cette annexe et la suivante contiennent des informations sur les composants "
+"optionnels trouvés dans le répertoire <literal>contrib</literal> de la "
+"distribution <productname>PostgreSQL</productname>. Ce sont des outils de "
+"portage, des outils d'analyse, des fonctionnalités supplémentaires qui ne "
+"font pas partie du système PostgreSQL de base. Ils sont séparés "
+"principalement parce qu'ils s'adressent à une audience limitée ou sont trop "
+"expérimentaux pour faire partie de la distribution de base. Cela ne concerne "
+"en rien leur utilité."
+
+#. appendix/para
+#: contrib.sgml:20
+msgid ""
+"This appendix covers extensions and other server plug-in module libraries "
+"found in <literal>contrib</literal>. <xref linkend=\"contrib-prog\"/> covers "
+"utility programs."
+msgstr ""
+"Cette annexe couvre les extensions et quelques autres bibliothèques du "
+"serveur disponibles dans le répertoire <literal>contrib</literal> du "
+"répertoire des sources.<xref linkend=\"contrib-prog\"/> couvre les programmes"
+" outils."
+
+#. appendix/para
+#: contrib.sgml:27
+msgid ""
+"When building from the source distribution, these optional components are not"
+" built automatically, unless you build the \"world\" target (see <xref "
+"linkend=\"build\"/>). You can build and install all of them by running:"
+msgstr ""
+"Lors de la construction à partir des sources de la distribution, ces "
+"extensions optionnelles ne sont pas construites automatiquement, sauf si vous"
+" utilisez la cible « world » (voir <xref linkend=\"build\"/>). Elles peuvent "
+"être construites et installées en exécutant&nbsp;:"
+
+#. appendix/para
+#: contrib.sgml:36
+msgid ""
+"in the <literal>contrib</literal> directory of a configured source tree; or "
+"to build and install just one selected module, do the same in that module's "
+"subdirectory. Many of the modules have regression tests, which can be "
+"executed by running:"
+msgstr ""
+"dans le répertoire <literal>contrib</literal> d'un répertoire des sources "
+"configuré&nbsp;; ou pour ne construire et installer qu'un seul module "
+"sélectionné, on exécute ces commandes dans le sous-répertoire du module. "
+"Beaucoup de ces modules ont des tests de régression qui peuvent être exécutés"
+" en lançant la commande&nbsp;:"
+
+#. appendix/para
+#: contrib.sgml:44
+msgid "before installation or"
+msgstr "avant l'installation ou"
+
+#. appendix/para
+#: contrib.sgml:48
+msgid "once you have a <productname>PostgreSQL</productname> server running."
+msgstr ""
+"une fois que le serveur <productname>PostgreSQL</productname> est démarré."
+
+#. appendix/para
+#: contrib.sgml:52
+msgid ""
+"If you are using a pre-packaged version of "
+"<productname>PostgreSQL</productname>, these components are typically made "
+"available as a separate subpackage, such as <literal>postgresql-"
+"contrib</literal>."
+msgstr ""
+"Lorsqu'une version packagée de <productname>PostgreSQL</productname> est "
+"utilisée, ces composants sont typiquement disponibles dans un package séparé,"
+" comme par exemple <literal>postgresql-contrib</literal>."
+
+#. appendix/para
+#: contrib.sgml:58
+msgid ""
+"Many components supply new user-defined functions, operators, or types, "
+"packaged as <firstterm>extensions</firstterm>. To make use of one of these "
+"extensions, after you have installed the code you need to register the new "
+"SQL objects in the database system. This is done by executing a <xref "
+"linkend=\"sql-createextension\"/> command. In a fresh database, you can "
+"simply do"
+msgstr ""
+"Beaucoup de ces composants fournissent de nouvelles fonctions, de nouveaux "
+"opérateurs ou types utilisateurs, rassemblés en des "
+"<firstterm>extensions</firstterm>. Pour pouvoir utiliser une de ces "
+"extensions, après avoir installé le code, il faut enregistrer les nouveaux "
+"objets SQL dans la base de données. Cela se fait en exécutant la commande "
+"<xref linkend=\"sql-createextension\"/>. Dans une base de données neuve, vous"
+" pouvez simplement faire&nbsp;:"
+
+#. appendix/para
+#: contrib.sgml:70
+msgid ""
+"This command registers the new SQL objects in the current database only, so "
+"you need to run it in every database in which you want the extension's "
+"facilities to be available. Alternatively, run it in database "
+"<literal>template1</literal> so that the extension will be copied into "
+"subsequently-created databases by default."
+msgstr ""
+"Cette commande enregistre de nouveaux objets SQL dans la base de données "
+"courante, donc vous avez besoin d'exécuter cette commande dans chaque base de"
+" données où vous souhaitez l'utiliser. Autrement, exécutez-la dans la base de"
+" données <literal>template1</literal> pour que l'extension soit copiée dans "
+"les bases de données créées après."
+
+#. appendix/para
+#: contrib.sgml:78
+msgid ""
+"For all extensions, the <command>CREATE EXTENSION</command> command must be "
+"run by a database superuser, unless the extension is considered "
+"<quote>trusted</quote>. Trusted extensions can be run by any user who has "
+"<literal>CREATE</literal> privilege on the current database. Extensions that "
+"are trusted are identified as such in the sections that follow. Generally, "
+"trusted extensions are ones that cannot provide access to outside-the-"
+"database functionality."
+msgstr ""
+"Pour toutes ces extensions, la commande <command>CREATE EXTENSION</command> "
+"doit être exécuté par un superutilisateur, sauf si l'extension est considérée"
+" <quote>trusted</quote> (de confiance). Les extensions de confiance peuvent "
+"être exécutées par un utilisateur qui a l'attribut <literal>CREATE</literal> "
+"sur la base de données courante. Les extensions de confiance sont identifiées"
+" comme tels dans les sections qui suivent. Généralement, les extensions de "
+"confiance sont des modules qui ne peuvent pas fournir d'accès à des "
+"fonctionnalité hors de la base."
+
+#. appendix/para
+#: contrib.sgml:88
+msgid "The following extensions are trusted in a default installation:"
+msgstr ""
+"Les extensions suivantes sont de confiance dans une installation par "
+"défaut&nbsp;:"
+
+#. appendix/para
+#: contrib.sgml:115
+msgid ""
+"Many extensions allow you to install their objects in a schema of your "
+"choice. To do that, add <literal>SCHEMA "
+"<replaceable>schema_name</replaceable></literal> to the <command>CREATE "
+"EXTENSION</command> command. By default, the objects will be placed in your "
+"current creation target schema, which in turn defaults to "
+"<literal>public</literal>."
+msgstr ""
+"Beaucoup d'extensions vous permettent d'installer leurs objets dans le schéma"
+" de votre choix. Pour cela, ajoutez <literal>SCHEMA "
+"<replaceable>nom_schéma</replaceable></literal> à la commande <command>CREATE"
+" EXTENSION</command>. Si aucun schéma n'est spécifié, les objets sont par "
+"défaut créés dans le schéma <literal>public</literal>."
+
+#. appendix/para
+#: contrib.sgml:123
+msgid ""
+"Note, however, that some of these components are not "
+"<quote>extensions</quote> in this sense, but are loaded into the server in "
+"some other way, for instance by way of <xref linkend=\"guc-shared-preload-"
+"libraries\"/>. See the documentation of each component for details."
+msgstr ""
+"Néanmoins, notez que certains de ces composants ne sont pas des "
+"<quote>extensions</quote> dans ce sens, mais sont chargés sur le serveur "
+"d'une autre façon, par le biais de <xref linkend=\"guc-shared-preload-"
+"libraries\"/>. Voir la documentation de chaque composant pour les détails."
+
+#. appendix/title
+#: contrib.sgml:193
+msgid "Additional Supplied Programs"
+msgstr "Programmes supplémentaires fournis"
+
+#. appendix/para
+#: contrib.sgml:196
+msgid ""
+"This appendix and the previous one contain information regarding the modules "
+"that can be found in the <literal>contrib</literal> directory of the "
+"<productname>PostgreSQL</productname> distribution. See <xref "
+"linkend=\"contrib\"/> for more information about the "
+"<literal>contrib</literal> section in general and server extensions and plug-"
+"ins found in <literal>contrib</literal> specifically."
+msgstr ""
+"Cette annexe et la précédente contiennent des informations sur les modules "
+"disponibles dans le répertoire <literal>contrib</literal> de la distribution "
+"<productname>PostgreSQL</productname>. Voir <xref linkend=\"contrib\"/> pour "
+"plus d'informations sur la section <literal>contrib</literal> en général et "
+"sur les extensions et plug-ins serveurs disponibles spécifiquement dans "
+"<literal>contrib</literal>."
+
+#. appendix/para
+#: contrib.sgml:205
+msgid ""
+"This appendix covers utility programs found in <literal>contrib</literal>. "
+"Once installed, either from source or a packaging system, they are found in "
+"the <filename>bin</filename> directory of the "
+"<productname>PostgreSQL</productname> installation and can be used like any "
+"other program."
+msgstr ""
+"Cette annexe couvre les programmes outils disponibles dans "
+"<literal>contrib</literal>. Une fois installés, soit à partir des sources "
+"soit à partir du système de gestion des paquets, ils sont disponibles dans le"
+" répertoire <filename>bin</filename> de l'installation "
+"<productname>PostgreSQL</productname> et peuvent être utilisés comme "
+"n'importe quel autre programme."
+
+#. appendix/sect1/title
+#: contrib.sgml:213
+msgid "Client Applications"
+msgstr "Applications clients"
+
+#. appendix/sect1/para
+#: contrib.sgml:216
+msgid ""
+"This section covers <productname>PostgreSQL</productname> client applications"
+" in <literal>contrib</literal>. They can be run from anywhere, independent of"
+" where the database server resides. See also <xref linkend=\"reference-"
+"client\"/> for information about client applications that are part of the "
+"core <productname>PostgreSQL</productname> distribution."
+msgstr ""
+"Cette section couvre les applications clients "
+"<productname>PostgreSQL</productname> du répertoire "
+"<literal>contrib</literal>. Elles peuvent être exécutées n'importe où, "
+"indépendamment du serveur hôte de la base de données. Voir aussi <xref "
+"linkend=\"reference-client\"/> pour des informations sur les applications "
+"clients qui font partie du cœur de <productname>PostgreSQL</productname>."
+
+#. appendix/sect1/title
+#: contrib.sgml:229
+msgid "Server Applications"
+msgstr "Applications serveurs"
+
+#. appendix/sect1/para
+#: contrib.sgml:232
+msgid ""
+"Some applications run on the <productname>PostgreSQL</productname> server "
+"itself. Currently, no such applications are included in the "
+"<literal>contrib</literal> directory. See also <xref linkend=\"reference-"
+"server\"/> for information about server applications that are part of the "
+"core <productname>PostgreSQL</productname> distribution."
+msgstr ""
+"Certaines applications s'exécutent sur le serveur "
+"<productname>PostgreSQL</productname> lui-même. Actuellement, aucune "
+"application de ce type n'est incluse dans le répertoire "
+"<literal>contrib</literal>. Voir aussi <xref linkend=\"reference-server\"/> "
+"pour des informations sur les applications serveurs qui font partie du cœur "
+"de <productname>PostgreSQL</productname>."

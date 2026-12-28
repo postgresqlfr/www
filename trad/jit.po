@@ -1,0 +1,448 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 37 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. chapter/title
+#: jit.sgml:4
+msgid "Just-in-Time Compilation (<acronym>JIT</acronym>)"
+msgstr "<acronym>JIT</acronym> (compilation à la volée)"
+
+#. chapter/indexterm/primary
+#: jit.sgml:7 jit.sgml:12
+msgid "<acronym>JIT</acronym>"
+msgstr "<acronym>JIT</acronym>"
+
+#. chapter/indexterm/primary
+#: jit.sgml:11
+msgid "Just-In-Time compilation"
+msgstr "Compilation à la volée"
+
+#. chapter/para
+#: jit.sgml:16
+msgid ""
+"This chapter explains what just-in-time compilation is, and how it can be "
+"configured in <productname>PostgreSQL</productname>."
+msgstr ""
+"Ce chapitre décrit ce qu'est le <acronym>JIT</acronym> (compilation à la "
+"volée), et comment le configurer dans <productname>PostgreSQL</productname>."
+
+#. chapter/sect1/title
+#: jit.sgml:21
+msgid "What Is <acronym>JIT</acronym> compilation?"
+msgstr "Qu'est-ce que le <acronym>JIT</acronym> ?"
+
+#. chapter/sect1/para
+#: jit.sgml:24
+msgid ""
+"Just-in-Time (<acronym>JIT</acronym>) compilation is the process of turning "
+"some form of interpreted program evaluation into a native program, and doing "
+"so at run time. For example, instead of using general-purpose code that can "
+"evaluate arbitrary SQL expressions to evaluate a particular SQL predicate "
+"like <literal>WHERE a.col = 3</literal>, it is possible to generate a "
+"function that is specific to that expression and can be natively executed by "
+"the CPU, yielding a speedup."
+msgstr ""
+"La compilation à la volée (ou <acronym>JIT</acronym> pour "
+"<foreignphrase>Just-in-Time Compilation</foreignphrase>) est le processus de "
+"transformation de l'évaluation d'un programme interprété en un programme "
+"natif, et ce pendant l'exécution. Par exemple, au lieu d'utiliser un code "
+"généraliste pouvant évaluer des expressions SQL arbitraires pour évaluer un "
+"prédicat SQL particulier comme <literal>WHERE a.col = 3</literal>, il est "
+"possible de générer une fonction spécifique à cette expression et qui peut "
+"être exécutée nativement par le CPU, apportant une accélération."
+
+#. chapter/sect1/para
+#: jit.sgml:35
+msgid ""
+"<productname>PostgreSQL</productname> has builtin support to perform "
+"<acronym>JIT</acronym> compilation using <ulink "
+"url=\"https://llvm.org/\"><productname>LLVM</productname></ulink> when "
+"<productname>PostgreSQL</productname> is built with <link "
+"linkend=\"configure-with-llvm\"><literal>--with-llvm</literal></link>."
+msgstr ""
+"<productname>PostgreSQL</productname> sait procéder à une compilation "
+"<acronym>JIT</acronym> grâce à <ulink "
+"url=\"https://llvm.org/\"><productname>LLVM</productname></ulink> s'il a été "
+"compilé avec <literal>--with-llvm</literal> (voir <xref linkend=\"configure-"
+"with-llvm\"/>)."
+
+#. chapter/sect1/para
+#: jit.sgml:43
+msgid "See <filename>src/backend/jit/README</filename> for further details."
+msgstr ""
+"Consultez <filename>src/backend/jit/README</filename> pour plus de détails."
+
+#. chapter/sect1/sect2/title
+#: jit.sgml:47
+msgid "<acronym>JIT</acronym> Accelerated Operations"
+msgstr "<acronym>JIT</acronym> Opérations accélérées"
+
+#. chapter/sect1/sect2/para
+#: jit.sgml:49
+msgid ""
+"Currently <productname>PostgreSQL</productname>'s <acronym>JIT</acronym> "
+"implementation has support for accelerating expression evaluation and tuple "
+"deforming. Several other operations could be accelerated in the future."
+msgstr ""
+"Actuellement, l'implémentation <acronym>JIT</acronym> de "
+"<productname>PostgreSQL</productname> supporte l'accélération de l'évaluation"
+" d'expression et du décodage d'enregistrement. Plusieurs autres opérations "
+"pourraient être accélérées dans le futur."
+
+#. chapter/sect1/sect2/para
+#: jit.sgml:55
+msgid ""
+"Expression evaluation is used to evaluate <literal>WHERE</literal> clauses, "
+"target lists, aggregates and projections. It can be accelerated by generating"
+" code specific to each case."
+msgstr ""
+"L'évaluation d'expression est utilisée pour évaluer les clauses "
+"<literal>WHERE</literal>, les listes de colonnes, les agrégats et les "
+"projections. Elle peut être accélérée en générant du code spécifique à chaque"
+" cas."
+
+#. chapter/sect1/sect2/para
+#: jit.sgml:60
+msgid ""
+"Tuple deforming is the process of transforming an on-disk tuple (see <xref "
+"linkend=\"storage-tuple-layout\"/>) into its in-memory representation. It can"
+" be accelerated by creating a function specific to the table layout and the "
+"number of columns to be extracted."
+msgstr ""
+"Le décodage d'enregistrement est le processus de transformation d'un "
+"enregistrement sur disque (voir <xref linkend=\"storage-tuple-layout\"/>) "
+"dans sa représentation en mémoire. Il peut être accéléré en créant une "
+"fonction spécifique au format de la table et au nombre de colonnes extraites."
+
+#. chapter/sect1/sect2/title
+#: jit.sgml:68
+msgid "Inlining"
+msgstr "Inclusion"
+
+#. chapter/sect1/sect2/para
+#: jit.sgml:70
+msgid ""
+"<productname>PostgreSQL</productname> is very extensible and allows new data "
+"types, functions, operators and other database objects to be defined; see "
+"<xref linkend=\"extend\"/>. In fact the built-in objects are implemented "
+"using nearly the same mechanisms. This extensibility implies some overhead, "
+"for example due to function calls (see <xref linkend=\"xfunc\"/>). To reduce "
+"that overhead, <acronym>JIT</acronym> compilation can inline the bodies of "
+"small functions into the expressions using them. That allows a significant "
+"percentage of the overhead to be optimized away."
+msgstr ""
+"<productname>PostgreSQL</productname> est très extensible et permet de "
+"définir de nouveaux types de données, fonctions, opérateurs et autres objets "
+"de base de données&nbsp;; voir <xref linkend=\"extend\"/>. En fait, ceux "
+"intégrés sont implémentés avec à peu près les mêmes mécanismes. Cette "
+"extensibilité a un surcoût, par exemple à cause des appels de fonction (voir "
+"<xref linkend=\"xfunc\"/>). Pour réduire ce surcoût, la compilation "
+"<acronym>JIT</acronym> peut intégrer le corps des petites fonctions dans les "
+"expressions qui les utilisent. Cela permet d'optimiser un pourcentage "
+"significatif du surcoût."
+
+#. chapter/sect1/sect2/title
+#: jit.sgml:82
+msgid "Optimization"
+msgstr "Optimisation"
+
+#. chapter/sect1/sect2/para
+#: jit.sgml:84
+msgid ""
+"<productname>LLVM</productname> has support for optimizing generated code. "
+"Some of the optimizations are cheap enough to be performed whenever "
+"<acronym>JIT</acronym> is used, while others are only beneficial for longer-"
+"running queries. See <ulink "
+"url=\"https://llvm.org/docs/Passes.html#transform-passes\"/> for more details"
+" about optimizations."
+msgstr ""
+"<productname>LLVM</productname> permet d'optimiser le code généré. Certaines "
+"optimisations sont suffisamment peu coûteuses pour être accomplies à chaque "
+"utilisation du <acronym>JIT</acronym>, alors que d'autres n'ont de bénéfice "
+"que pour les requêtes durant plus longtemps. Voir <ulink "
+"url=\"https://llvm.org/docs/passes.html#transform-passes\"> pour plus de "
+"détails sur les optimisations. </ulink>"
+
+#. chapter/sect1/title
+#: jit.sgml:96
+msgid "When to <acronym>JIT</acronym>?"
+msgstr "Quand utiliser le <acronym>JIT</acronym> ?"
+
+#. chapter/sect1/para
+#: jit.sgml:99
+msgid ""
+"<acronym>JIT</acronym> compilation is beneficial primarily for long-running "
+"CPU-bound queries. Frequently these will be analytical queries. For short "
+"queries the added overhead of performing <acronym>JIT</acronym> compilation "
+"will often be higher than the time it can save."
+msgstr ""
+"La compilation <acronym>JIT</acronym> bénéficie surtout aux requêtes de "
+"longue durée et limitées par le processeur. Ce seront souvent des requêtes "
+"analytiques. Pour les requêtes courtes, le surcoût apporté par la compilation"
+" <acronym>JIT</acronym> sera souvent supérieur au temps qu'elle permet de "
+"gagner."
+
+#. chapter/sect1/para
+#: jit.sgml:106
+msgid ""
+"To determine whether <acronym>JIT</acronym> compilation should be used, the "
+"total estimated cost of a query (see <xref linkend=\"planner-stats-"
+"details\"/> and <xref linkend=\"runtime-config-query-constants\"/>) is used. "
+"The estimated cost of the query will be compared with the setting of <xref "
+"linkend=\"guc-jit-above-cost\"/>. If the cost is higher, "
+"<acronym>JIT</acronym> compilation will be performed. Two further decisions "
+"are then needed. Firstly, if the estimated cost is more than the setting of "
+"<xref linkend=\"guc-jit-inline-above-cost\"/>, short functions and operators "
+"used in the query will be inlined. Secondly, if the estimated cost is more "
+"than the setting of <xref linkend=\"guc-jit-optimize-above-cost\"/>, "
+"expensive optimizations are applied to improve the generated code. Each of "
+"these options increases the <acronym>JIT</acronym> compilation overhead, but "
+"can reduce query execution time considerably."
+msgstr ""
+"Pour déterminer si la compilation <acronym>JIT</acronym> doit être utilisée, "
+"le coût total estimé d'une requête (voir <xref linkend=\"planner-stats-"
+"details\"/> et <xref linkend=\"runtime-config-query-constants\"/>) est "
+"utilisé. Le coût estimé de la requête sera comparé à la configuration du "
+"paramètre <xref linkend=\"guc-jit-above-cost\"/>. Si le coût est supérieur, "
+"une compilation <acronym>JIT</acronym> sera opérée. Deux décisions "
+"supplémentaires sont encore nécessaires. Premièrement, si le coût estimé est "
+"plus important que la configuration de <xref linkend=\"guc-jit-inline-above-"
+"cost\"/>, les petites fonctions et opérateurs utilisés dans la requête seront"
+" intégrés. Ensuite, si le coût est plus important que la valeur de <xref "
+"linkend=\"guc-jit-optimize-above-cost\"/>, les optimisations coûteuses sont "
+"appliquées pour améliorer le code généré. Chacune de ses options augmente la "
+"surcharge de la compilation <acronym>JIT</acronym> mais peut réduire "
+"considérablement la durée d'exécution."
+
+#. chapter/sect1/para
+#: jit.sgml:125
+msgid ""
+"These cost-based decisions will be made at plan time, not execution time. "
+"This means that when prepared statements are in use, and a generic plan is "
+"used (see <xref linkend=\"sql-prepare\"/>), the values of the configuration "
+"parameters in effect at prepare time control the decisions, not the settings "
+"at execution time."
+msgstr ""
+"Ces décisions basées sur les coûts seront réalisées au moment de la "
+"planification, pas au moment de l'exécution. Ceci signifie que, quand des "
+"instructions préparées sont utilisées et qu'un plan générique est utilisé "
+"(voir <xref linkend=\"sql-prepare\"/>), les valeurs des paramètres de "
+"configuration en effet au moment de la préparation contrôlent les décisions, "
+"pas les valeurs des paramètres au moment de l'exécution."
+
+#. chapter/sect1/note/para
+#: jit.sgml:134
+msgid ""
+"If <xref linkend=\"guc-jit\"/> is set to <literal>off</literal>, or if no "
+"<acronym>JIT</acronym> implementation is available (for example because the "
+"server was compiled without <literal>--with-llvm</literal>), "
+"<acronym>JIT</acronym> will not be performed, even if it would be beneficial "
+"based on the above criteria. Setting <xref linkend=\"guc-jit\"/> to "
+"<literal>off</literal> has effects at both plan and execution time."
+msgstr ""
+"Si <xref linkend=\"guc-jit\"/> est à <literal>off</literal>, ou si aucune "
+"implémentation du <acronym>JIT</acronym> n'est disponible (par exemple parce "
+"que le serveur a été compilé sans <literal>--with-llvm</literal>), le "
+"<acronym>JIT</acronym> ne sera pas opéré, même s'il est considéré comme "
+"bénéfique selon les critères ci-dessus. Placer <xref linkend=\"guc-jit\"/> à "
+"<literal>off</literal> prend effet au moment de la planification comme de "
+"l'exécution."
+
+#. chapter/sect1/para
+#: jit.sgml:144
+msgid ""
+"<xref linkend=\"sql-explain\"/> can be used to see whether "
+"<acronym>JIT</acronym> is used or not. As an example, here is a query that is"
+" not using <acronym>JIT</acronym>:"
+msgstr ""
+"<xref linkend=\"sql-explain\"/> peut être utilisé pour voir si le "
+"<acronym>JIT</acronym> est utilisé ou pas. Par exemple, voici une requête "
+"n'utilisant pas le <acronym>JIT</acronym>&nbsp;:"
+
+#. chapter/sect1/para
+#: jit.sgml:158
+msgid ""
+"Given the cost of the plan, it is entirely reasonable that no "
+"<acronym>JIT</acronym> was used; the cost of <acronym>JIT</acronym> would "
+"have been bigger than the potential savings. Adjusting the cost limits will "
+"lead to <acronym>JIT</acronym> use:"
+msgstr ""
+"Étant donné le coût de la planification, il est parfaitement raisonnable que "
+"le <acronym>JIT</acronym> ne soit pas utilisé, son coût aurait été supérieur "
+"au temps potentiellement épargné. Ajuster les limites de coût amèneront son "
+"utilisation&nbsp;:"
+
+#. chapter/sect1/para
+#: jit.sgml:179
+msgid ""
+"As visible here, <acronym>JIT</acronym> was used, but inlining and expensive "
+"optimization were not. If <xref linkend=\"guc-jit-inline-above-cost\"/> or "
+"<xref linkend=\"guc-jit-optimize-above-cost\"/> were also lowered, that would"
+" change."
+msgstr ""
+"Comme on le voit ici, le <acronym>JIT</acronym> a été utilisé, mais pas "
+"l'intégration et l'optimisation coûteuse. Si <xref linkend=\"guc-jit-inline-"
+"above-cost\"/> et <xref linkend=\"guc-jit-optimize-above-cost\"/> étaient "
+"abaissés comme <xref linkend=\"guc-jit-above-cost\"/>, cela changerait."
+
+#. chapter/sect1/title
+#: jit.sgml:188
+msgid "Configuration"
+msgstr "Configuration"
+
+#. chapter/sect1/para
+#: jit.sgml:191
+msgid ""
+"The configuration variable <xref linkend=\"guc-jit\"/> determines whether "
+"<acronym>JIT</acronym> compilation is enabled or disabled. If it is enabled, "
+"the configuration variables <xref linkend=\"guc-jit-above-cost\"/>, <xref "
+"linkend=\"guc-jit-inline-above-cost\"/>, and <xref linkend=\"guc-jit-"
+"optimize-above-cost\"/> determine whether <acronym>JIT</acronym> compilation "
+"is performed for a query, and how much effort is spent doing so."
+msgstr ""
+"La variable de configuration <xref linkend=\"guc-jit\"/> détermine si la "
+"compilation <acronym>JIT</acronym> est activée ou désactivée. S'il est "
+"activé, les variables de configuration <xref linkend=\"guc-jit-above-"
+"cost\"/>, <xref linkend=\"guc-jit-inline-above-cost\"/> et <xref "
+"linkend=\"guc-jit-optimize-above-cost\"/> déterminent si la compilation "
+"<acronym>JIT</acronym> est réalisée pour une requête et combien d'effort est "
+"dépensé pour le faire."
+
+#. chapter/sect1/para
+#: jit.sgml:203
+msgid ""
+"<xref linkend=\"guc-jit-provider\"/> determines which <acronym>JIT</acronym> "
+"implementation is used. It is rarely required to be changed. See <xref "
+"linkend=\"jit-pluggable\"/>."
+msgstr ""
+"<xref linkend=\"guc-jit-provider\"/> détermine l'implémentation "
+"<acronym>JIT</acronym> utilisée. Il est rarement requis de le modifier. Voir "
+"<xref linkend=\"jit-pluggable\"/>."
+
+#. chapter/sect1/para
+#: jit.sgml:209
+msgid ""
+"For development and debugging purposes a few additional configuration "
+"parameters exist, as described in <xref linkend=\"runtime-config-"
+"developer\"/>."
+msgstr ""
+"Dans un but de développement et de débogage, quelques paramètres de "
+"configuration supplémentaires existent, comme décrit dans <xref "
+"linkend=\"runtime-config-developer\"/>."
+
+#. chapter/sect1/title
+#: jit.sgml:216
+msgid "Extensibility"
+msgstr "Extensibilité"
+
+#. chapter/sect1/sect2/title
+#: jit.sgml:219
+msgid "Inlining Support for Extensions"
+msgstr "Support de l'intégration pour les extensions"
+
+#. chapter/sect1/sect2/para
+#: jit.sgml:221
+msgid ""
+"<productname>PostgreSQL</productname>'s <acronym>JIT</acronym> implementation"
+" can inline the bodies of functions of types <literal>C</literal> and "
+"<literal>internal</literal>, as well as operators based on such functions. To"
+" do so for functions in extensions, the definitions of those functions need "
+"to be made available. When using <link linkend=\"extend-pgxs\">PGXS</link> to"
+" build an extension against a server that has been compiled with LLVM JIT "
+"support, the relevant files will be built and installed automatically."
+msgstr ""
+"L'implémentation <acronym>JIT</acronym> de "
+"<productname>PostgreSQL</productname> peut intégrer le corps des fonctions de"
+" type <literal>C</literal> et <literal>internal</literal>, ainsi que les "
+"opérateurs basés sur ces fonctions. Voir <xref linkend=\"jit-inlining\"/>. "
+"Pour le faire pour les fonctions au sein des extensions, la définition de ces"
+" fonctions doit être disponible. En utilisant <link linkend=\"extend-"
+"pgxs\">PGXS</link> pour construire une extension pour un serveur compilé avec"
+" le support JIT LLVM, les fichiers nécessaires seront automatiquement "
+"installés."
+
+#. chapter/sect1/sect2/para
+#: jit.sgml:232
+msgid ""
+"The relevant files have to be installed into "
+"<filename>$pkglibdir/bitcode/$extension/</filename> and a summary of them "
+"into <filename>$pkglibdir/bitcode/$extension.index.bc</filename>, where "
+"<literal>$pkglibdir</literal> is the directory returned by <literal>pg_config"
+" --pkglibdir</literal> and <literal>$extension</literal> is the base name of "
+"the extension's shared library."
+msgstr ""
+"Les fichiers adéquats doivent être installés dans "
+"<filename>$pkglibdir/bitcode/$extension/</filename> et un résumé de ceux-ci "
+"dans <filename>$pkglibdir/bitcode/$extension.index.bc</filename>, où "
+"<literal>$pkglibdir</literal> est le répertoire retourné par "
+"<literal>pg_config --pkglibdir</literal> et <literal>$extension</literal> le "
+"nom (<foreignphrase>basename</foreignphrase>) de la librairie partagée de "
+"l'extension."
+
+#. chapter/sect1/sect2/para/note/para
+#: jit.sgml:241
+msgid ""
+"For functions built into <productname>PostgreSQL</productname> itself, the "
+"bitcode is installed into <literal>$pkglibdir/bitcode/postgres</literal>."
+msgstr ""
+"Pour les fonctions construites dans <productname>PostgreSQL</productname> "
+"même, le bitcode est installé dans "
+"<literal>$pkglibdir/bitcode/postgres</literal>."
+
+#. chapter/sect1/sect2/title
+#: jit.sgml:250
+msgid "Pluggable <acronym>JIT</acronym> Providers"
+msgstr "Fournisseur <acronym>JIT</acronym> interchangeable"
+
+#. chapter/sect1/sect2/para
+#: jit.sgml:253
+msgid ""
+"<productname>PostgreSQL</productname> provides a <acronym>JIT</acronym> "
+"implementation based on <productname>LLVM</productname>. The interface to the"
+" <acronym>JIT</acronym> provider is pluggable and the provider can be changed"
+" without recompiling (although currently, the build process only provides "
+"inlining support data for <productname>LLVM</productname>). The active "
+"provider is chosen via the setting <xref linkend=\"guc-jit-provider\"/>."
+msgstr ""
+"<productname>PostgreSQL</productname> fournit une implémentation du "
+"<acronym>JIT</acronym> basée sur <productname>LLVM</productname>. L'interface"
+" au fournisseur du <acronym>JIT</acronym> est ouverte et le fournisseur peut "
+"être changé sans recompiler (bien qu'actuellement, le processus de "
+"construction fournit seulement des données de support pour "
+"<productname>LLVM</productname>). Le fournisseur actif est choisi par le GUC "
+"<xref linkend=\"guc-jit-provider\"/>."
+
+#. chapter/sect1/sect2/sect3/title
+#: jit.sgml:263
+msgid "<acronym>JIT</acronym> Provider Interface"
+msgstr "Interface du fournisseur <acronym>JIT</acronym>"
+
+#. chapter/sect1/sect2/sect3/para
+#: jit.sgml:265
+msgid ""
+"A <acronym>JIT</acronym> provider is loaded by dynamically loading the named "
+"shared library. The normal library search path is used to locate the library."
+" To provide the required <acronym>JIT</acronym> provider callbacks and to "
+"indicate that the library is actually a <acronym>JIT</acronym> provider, it "
+"needs to provide a C function named "
+"<function>_PG_jit_provider_init</function>. This function is passed a struct "
+"that needs to be filled with the callback function pointers for individual "
+"actions:"
+msgstr ""
+"Un fournisseur <acronym>JIT</acronym> est chargé en chargeant dynamiquement "
+"la librairie partagée indiquée. Pour la situer, le chemin de recherche de "
+"librairie habituel est utilisé. Pour fournir les callbacks du fournisseur "
+"<acronym>JIT</acronym> et pour indiquer que la librairie est bien un "
+"fournisseur <acronym>JIT</acronym>, cette dernière doit fournir une fonction "
+"C nommée <function>_PG_jit_provider_init</function>. À cette fonction est "
+"passée une structure qui doit être remplie avec les pointeurs des fonctions "
+"callback pour les différentes actions."

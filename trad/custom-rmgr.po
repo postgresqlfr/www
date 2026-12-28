@@ -1,0 +1,122 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 9 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: custom-rmgr.sgml:4
+msgid "Custom WAL Resource Managers"
+msgstr "Gestionnaires de ressources WAL personnalisées"
+
+#. sect1/para
+#: custom-rmgr.sgml:7
+msgid ""
+"This section explains the interface between the core "
+"<productname>PostgreSQL</productname> system and custom WAL resource "
+"managers, which enable extensions to integrate directly with the <link "
+"linkend=\"wal\"><acronym>WAL</acronym></link>."
+msgstr ""
+"Ce chapitre explique l'interface entre le cœur du système "
+"<productname>PostgreSQL</productname> et les gestionnaires de ressources WAL "
+"personnalisées, qui permettent aux extensions de s'intégrer directement avec "
+"les <link linkend=\"wal\"><acronym>WAL</acronym></link>."
+
+#. sect1/para
+#: custom-rmgr.sgml:13
+msgid ""
+"An extension, especially a <link linkend=\"tableam\">Table Access "
+"Method</link> or <link linkend=\"indexam\">Index Access Method</link>, may "
+"need to use WAL for recovery, replication, and/or <link "
+"linkend=\"logicaldecoding\">Logical Decoding</link>."
+msgstr ""
+"Une extension, en particulier une <link linkend=\"tableam\">méthode d'accès à"
+" une table</link> ou une <link linkend=\"indexam\">méthode d'accès à un "
+"index</link>, peut avoir besoin d'utiliser des WAL pour la restauration, la "
+"réplication et/ou le <link linkend=\"logicaldecoding\">décodage "
+"logique</link>."
+
+#. sect1/para
+#: custom-rmgr.sgml:19
+msgid ""
+"To create a new custom WAL resource manager, first define an "
+"<structname>RmgrData</structname> structure with implementations for the "
+"resource manager methods. Refer to "
+"<filename>src/backend/access/transam/README</filename> and "
+"<filename>src/include/access/xlog_internal.h</filename> in the "
+"<productname>PostgreSQL</productname> source."
+msgstr ""
+"Pour créer un nouveau gestionnaire de ressources WAL personnalisées, "
+"définissez d'abord une structure <structname>RmgrData</structname> avec "
+"l'implémentation des méthodes du gestionnaire de ressources. Reportez-vous à "
+"<filename>src/backend/access/transam/README</filename> et "
+"<filename>src/include/access/xlog_internal.h</filename> dans la source de "
+"<productname>PostgreSQL</productname>."
+
+#. sect1/para
+#: custom-rmgr.sgml:59
+msgid ""
+"The <filename>src/test/modules/test_custom_rmgrs</filename> module contains a"
+" working example, which demonstrates usage of custom WAL resource managers."
+msgstr ""
+"Le module <filename>src/test/modules/test_custom_rmgrs</filename> contient un"
+" exemple fonctionnel démontrant l'utilisation d'un gestionnaire de ressources"
+" pour les journaux de transactions."
+
+#. sect1/para
+#: custom-rmgr.sgml:65
+msgid "Then, register your new resource manager."
+msgstr "Ensuite, enregistrez votre nouveau gestionnaire de ressources."
+
+#. sect1/para
+#: custom-rmgr.sgml:80
+msgid ""
+"<function>RegisterCustomRmgr</function> must be called from the extension "
+"module's <link linkend=\"xfunc-c-dynload\">_PG_init</link> function. While "
+"developing a new extension, use <literal>RM_EXPERIMENTAL_ID</literal> for "
+"<parameter>rmid</parameter>. When you are ready to release the extension to "
+"users, reserve a new resource manager ID at the <ulink "
+"url=\"https://wiki.postgresql.org/wiki/CustomWALResourceManagers\">Custom WAL"
+" Resource Manager</ulink> page."
+msgstr ""
+"<function>RegisterCustomRmgr</function> doit être appelé depuis la fonction "
+"<link linkend=\"xfunc-c-dynload\">_PG_init</link> du module d'extension. Lors"
+" du développement d'une nouvelle extension, utilisez "
+"<literal>RM_EXPERIMENTAL_ID</literal> pour <parameter>rmid</parameter>. "
+"Lorsque vous êtes prêt à publier l'extension pour les utilisateurs, réservez "
+"un nouvel ID de gestionnaire de ressources sur la page <ulink "
+"url=\"https://wiki.postgresql.org/wiki/CustomWALResourceManagers\">Custom WAL"
+" Resource Manager</ulink>."
+
+#. sect1/para
+#: custom-rmgr.sgml:90
+msgid ""
+"Place the extension module implementing the custom resource manager in <xref "
+"linkend=\"guc-shared-preload-libraries\"/> so that it will be loaded early "
+"during <productname>PostgreSQL</productname> startup."
+msgstr ""
+"Mettez le module d'extension implémentant le gestionnaire de ressources "
+"personnalisées dans <xref linkend=\"guc-shared-preload-libraries\"/> afin "
+"qu'il soit chargé assez tôt lors du démarrage de <productname>PostgreSQL "
+"</productname>."
+
+#. sect1/note/para
+#: custom-rmgr.sgml:96
+msgid ""
+"The extension must remain in <varname>shared_preload_libraries</varname> as "
+"long as any custom WAL records may exist in the system. Otherwise "
+"<productname>PostgreSQL</productname> will not be able to apply or decode the"
+" custom WAL records, which may prevent the server from starting."
+msgstr ""
+"L'extension doit rester dans <varname>shared_preload_libraries</varname> tant"
+" que des enregistrements personnalisés de WAL peuvent exister dans le "
+"système. Sinon, <productname>PostgreSQL</productname> ne pourra pas appliquer"
+" ou décoder les enregistrements personnalisés de WAL, ce qui peut empêcher le"
+" serveur de démarrer."

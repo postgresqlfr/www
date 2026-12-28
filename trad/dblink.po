@@ -1,0 +1,1478 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 4 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: dblink.sgml:448
+#, fuzzy
+#| msgid ""
+#| "The SQL query that you wish to execute in the remote database, for example "
+#| "<literal>select * from foo</literal>."
+msgid ""
+"The SQL query that you wish to execute in the remote database, for example "
+"<literal>SELECT * FROM foo</literal>."
+msgstr ""
+"L'instruction SQL à exécuter sur l'hôte distant, par exemple <literal>select "
+"* from foo</literal>."
+
+#. sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: dblink.sgml:669
+#, fuzzy
+#| msgid ""
+#| "The SQL command that you wish to execute in the remote database, for example "
+#| "<literal>insert into foo values(0, 'a', '{\"a0\",\"b0\",\"c0\"}')</literal>."
+msgid ""
+"The SQL command that you wish to execute in the remote database, for example "
+"<literal>INSERT INTO foo VALUES (0, 'a', '{\"a0\",\"b0\",\"c0\"}')</literal>."
+msgstr ""
+"La commande SQL à exécuter sur la base de données distante&nbsp;; par exemple"
+" <literal>INSERT INTO foo VALUES(0, 'a', '{\"a0\",\"b0\",\"c0\"}')</literal>."
+
+#. sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: dblink.sgml:797
+#, fuzzy
+#| msgid ""
+#| "The <command>SELECT</command> statement that you wish to execute in the "
+#| "remote database, for example <literal>select * from pg_class</literal>."
+msgid ""
+"The <command>SELECT</command> statement that you wish to execute in the "
+"remote database, for example <literal>SELECT * FROM pg_class</literal>."
+msgstr ""
+"L'instruction <command>SELECT</command> à exécuter sur l'hôte distant, par "
+"exemple <literal>SELECT * FROM pg_class</literal>."
+
+#. sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: dblink.sgml:1305
+#, fuzzy
+#| msgid ""
+#| "The SQL statement that you wish to execute in the remote database, for "
+#| "example <literal>select * from pg_class</literal>."
+msgid ""
+"The SQL statement that you wish to execute in the remote database, for "
+"example <literal>SELECT * FROM pg_class</literal>."
+msgstr ""
+"L'instruction SQL à exécuter dans la base de données distante, par exemple "
+"<literal>select * from pg_class</literal>."
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 157 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: dblink.sgml:4
+msgid "dblink &mdash; connect to other PostgreSQL databases"
+msgstr "dblink &mdash; se connecter à d'autres bases de données PostgreSQL"
+
+#. sect1/indexterm/primary
+#: dblink.sgml:7 dblink.sgml:382 dblink.sgml:386
+msgid "dblink"
+msgstr "dblink"
+
+#. sect1/para
+#: dblink.sgml:11
+msgid ""
+"<filename>dblink</filename> is a module that supports connections to other "
+"<productname>PostgreSQL</productname> databases from within a database "
+"session."
+msgstr ""
+"<filename>dblink</filename> est un module qui permet de se connecter à "
+"d'autres bases de données <productname>PostgreSQL</productname> depuis une "
+"session de base de données."
+
+#. sect1/para
+#: dblink.sgml:17
+msgid ""
+"<filename>dblink</filename> can report the following wait events under the "
+"wait event type <literal>Extension</literal>."
+msgstr ""
+"<filename>dblink</filename> peut indiquer les attentes d'événements suivants "
+"sous le type <literal>Extension</literal>."
+
+#. sect1/variablelist/varlistentry/term
+#: dblink.sgml:23
+msgid "<literal>DblinkConnect</literal>"
+msgstr "<literal>DblinkConnect</literal>"
+
+#. sect1/variablelist/varlistentry/listitem/para
+#: dblink.sgml:26
+msgid "Waiting to establish a connection to a remote server."
+msgstr "En attente de l'établissement d'une connexion au serveur distant."
+
+#. sect1/variablelist/varlistentry/term
+#: dblink.sgml:32
+msgid "<literal>DblinkGetConnect</literal>"
+msgstr "<literal>DblinkGetConnect</literal>"
+
+#. sect1/variablelist/varlistentry/listitem/para
+#: dblink.sgml:35
+msgid ""
+"Waiting to establish a connection to a remote server when it could not be "
+"found in the list of already-opened connections."
+msgstr ""
+"En attente de l'établissement d'une connexion au serveur distant alors qu'il "
+"n'a pas pu être trouvé dans la liste des connexions déjà ouvertes."
+
+#. sect1/variablelist/varlistentry/term
+#: dblink.sgml:42
+msgid "<literal>DblinkGetResult</literal>"
+msgstr "<literal>DblinkGetResult</literal>"
+
+#. sect1/variablelist/varlistentry/listitem/para
+#: dblink.sgml:45
+msgid "Waiting to receive the results of a query from a remote server."
+msgstr ""
+"En attente de la réception des résultats d'une requête à partir du serveur "
+"distant."
+
+#. sect1/para
+#: dblink.sgml:52
+msgid ""
+"See also <xref linkend=\"postgres-fdw\"/>, which provides roughly the same "
+"functionality using a more modern and standards-compliant infrastructure."
+msgstr ""
+"Voir aussi <xref linkend=\"postgres-fdw\"/>, qui fournit à peu près les mêmes"
+" fonctionnalités en utilisant une infrastructure plus moderne et respectant "
+"les standards."
+
+#. sect1/refentry/indexterm/primary
+#: dblink.sgml:58 dblink.sgml:62
+msgid "dblink_connect"
+msgstr "dblink_connect"
+
+#. sect1/refentry/refnamediv
+#: dblink.sgml:67
+msgid "<refname>dblink_connect</refname>"
+msgstr "<refname>dblink_connect</refname>"
+
+#. sect1/refentry/refnamediv/refpurpose
+#: dblink.sgml:68
+msgid "opens a persistent connection to a remote database"
+msgstr "ouvre une connexion persistante vers une base de données distante."
+
+#. sect1/refentry/refsect1/title
+#: dblink.sgml:79 dblink.sgml:271 dblink.sgml:328 dblink.sgml:404
+#: dblink.sgml:625 dblink.sgml:761 dblink.sgml:885 dblink.sgml:1038
+#: dblink.sgml:1148 dblink.sgml:1193 dblink.sgml:1270 dblink.sgml:1352
+#: dblink.sgml:1416 dblink.sgml:1497 dblink.sgml:1661 dblink.sgml:1731
+#: dblink.sgml:1828 dblink.sgml:1961 dblink.sgml:2080
+msgid "Description"
+msgstr "Description"
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:82
+msgid ""
+"<function>dblink_connect()</function> establishes a connection to a remote "
+"<productname>PostgreSQL</productname> database. The server and database to be"
+" contacted are identified through a standard <application>libpq</application>"
+" connection string. Optionally, a name can be assigned to the connection. "
+"Multiple named connections can be open at once, but only one unnamed "
+"connection is permitted at a time. The connection will persist until closed "
+"or until the database session is ended."
+msgstr ""
+"<function>dblink_connect()</function> établit une connexion à une base de "
+"données <productname>PostgreSQL</productname> distante. Le serveur et la base"
+" de données à contacter sont identifiées par une chaine de connexion standard"
+" de la <application>libpq</application>. Il est possible d'affecter un nom à "
+"la connexion. Plusieurs connexions nommées peuvent être ouvertes en une seule"
+" fois, mais il ne peut y avoir qu'une seule connexion anonyme à la fois. "
+"Toute connexion est maintenue jusqu'à ce qu'elle soit close ou que la session"
+" de base de données soit terminée."
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:92
+msgid ""
+"The connection string may also be the name of an existing foreign server. It "
+"is recommended to use the foreign-data wrapper <literal>dblink_fdw</literal> "
+"when defining the foreign server. See the example below, as well as <xref "
+"linkend=\"sql-createserver\"/> and <xref linkend=\"sql-createusermapping\"/>."
+msgstr ""
+"La chaîne de connexion peut aussi être le nom d'un serveur distant existant. "
+"Il est recommandé d'utiliser le foreign-data wrapper "
+"<literal>dblink_fdw</literal> lors de la définition du serveur distant. Voir "
+"l'exemple ci-dessous ainsi que <xref linkend=\"sql-createserver\"/> et <xref "
+"linkend=\"sql-createusermapping\"/>."
+
+#. sect1/refentry/refsect1/title
+#: dblink.sgml:103 dblink.sgml:338 dblink.sgml:421 dblink.sgml:642
+#: dblink.sgml:771 dblink.sgml:894 dblink.sgml:1047 dblink.sgml:1202
+#: dblink.sgml:1289 dblink.sgml:1360 dblink.sgml:1429 dblink.sgml:1508
+#: dblink.sgml:1675 dblink.sgml:1741 dblink.sgml:1842 dblink.sgml:1972
+#: dblink.sgml:2097
+msgid "Arguments"
+msgstr "Arguments"
+
+#. sect1/refentry/refsect1/variablelist/varlistentry/term
+#: dblink.sgml:107 dblink.sgml:342 dblink.sgml:425 dblink.sgml:646
+#: dblink.sgml:775 dblink.sgml:898 dblink.sgml:1051 dblink.sgml:1206
+#: dblink.sgml:1293 dblink.sgml:1364 dblink.sgml:1433 dblink.sgml:1512
+#: dblink.sgml:1679
+msgid "<parameter>connname</parameter>"
+msgstr "<parameter>connname</parameter>"
+
+#. sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: dblink.sgml:110
+msgid ""
+"The name to use for this connection; if omitted, an unnamed connection is "
+"opened, replacing any existing unnamed connection."
+msgstr ""
+"Le nom à utiliser pour la connexion&nbsp;; en cas d'omission, une connexion "
+"sans nom est ouverte, qui remplace toute autre connexion sans nom."
+
+#. sect1/refentry/refsect1/variablelist/varlistentry/term
+#: dblink.sgml:117 dblink.sgml:435 dblink.sgml:656
+msgid "<parameter>connstr</parameter>"
+msgstr "<parameter>connstr</parameter>"
+
+#. sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: dblink.sgml:119
+msgid ""
+"<application>libpq</application>-style connection info string, for example "
+"<literal>hostaddr=127.0.0.1 port=5432 dbname=mydb user=postgres "
+"password=mypasswd options=-csearch_path=</literal>. For details see <xref "
+"linkend=\"libpq-connstring\"/>. Alternatively, the name of a foreign server."
+msgstr ""
+"Chaîne de connexion au format standard de la "
+"<application>libpq</application>, par exemple <literal>hostaddr=127.0.0.1 "
+"port=5432 dbname=mabase user=postgres password=monmotdepasse "
+"options=-csearch_path=</literal>. Pour les détails, voir <xref "
+"linkend=\"libpq-connstring\"/>. Sinon, il est possible de donner le nom d'un "
+"serveur distant."
+
+#. sect1/refentry/refsect1/title
+#: dblink.sgml:131 dblink.sgml:353 dblink.sgml:469 dblink.sgml:691
+#: dblink.sgml:818 dblink.sgml:942 dblink.sgml:1084 dblink.sgml:1157
+#: dblink.sgml:1217 dblink.sgml:1314 dblink.sgml:1375 dblink.sgml:1444
+#: dblink.sgml:1535 dblink.sgml:1690 dblink.sgml:1760 dblink.sgml:1902
+#: dblink.sgml:2020 dblink.sgml:2157
+msgid "Return Value"
+msgstr "Valeur de retour"
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:134 dblink.sgml:356
+msgid ""
+"Returns status, which is always <literal>OK</literal> (since any error causes"
+" the function to throw an error instead of returning)."
+msgstr ""
+"Renvoie le statut qui est toujours <literal>OK</literal> (puisque toute "
+"erreur amène la fonction à lever une erreur, sans retour)."
+
+#. sect1/refentry/refsect1/title
+#: dblink.sgml:140 dblink.sgml:506 dblink.sgml:826 dblink.sgml:952
+#: dblink.sgml:1092 dblink.sgml:1226 dblink.sgml:1554 dblink.sgml:1908
+#: dblink.sgml:2026 dblink.sgml:2163
+msgid "Notes"
+msgstr "Notes"
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:143
+msgid ""
+"If untrusted users have access to a database that has not adopted a <link "
+"linkend=\"ddl-schemas-patterns\">secure schema usage pattern</link>, begin "
+"each session by removing publicly-writable schemas from "
+"<varname>search_path</varname>. One could, for example, add "
+"<literal>options=-csearch_path=</literal> to <parameter>connstr</parameter>. "
+"This consideration is not specific to <filename>dblink</filename>; it applies"
+" to every interface for executing arbitrary SQL commands."
+msgstr ""
+"Si des utilisateurs non dignes de confiance, ont accès à une base de données "
+"qui n'a pas adopté une <link linkend=\"ddl-schemas-patterns\">méthode "
+"sécurisée d'usage des schémas</link>, commencez chaque session en supprimant "
+"les schémas modifiables par tout le monde du paramètre "
+"<varname>search_path</varname>. Par exemple, un utilisateur pourrait ajouter "
+"<literal>options=-csearch_path=</literal> au <parameter>connstr</parameter>. "
+"Cette considération n'est pas spécifique à <filename>dblink</filename>&nbsp;;"
+" elle s'applique à toute interface permettant d'exécuter des commandes SQL "
+"arbitraires."
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:154
+msgid ""
+"The foreign-data wrapper <filename>dblink_fdw</filename> has an additional "
+"Boolean option <literal>use_scram_passthrough</literal> that controls whether"
+" <filename>dblink</filename> will use the SCRAM pass-through authentication "
+"to connect to the remote database. It can be specified for a foreign server "
+"or a user mapping. A user mapping setting overrides the foreign server "
+"setting. With SCRAM pass-through authentication, <filename>dblink</filename> "
+"uses SCRAM-hashed secrets instead of plain-text user passwords to connect to "
+"the remote server. This avoids storing plain-text user passwords in "
+"PostgreSQL system catalogs. See the documentation of the equivalent <link "
+"linkend=\"postgres-fdw-option-use-scram-"
+"passthrough\"><literal>use_scram_passthrough</literal></link> option of "
+"postgres_fdw for further details and restrictions."
+msgstr ""
+"Le <foreignphrase>foreign-data wrapper</foreignphrase> "
+"<filename>dblink_fdw</filename> a une option booléenne supplémentaire "
+"<literal>use_scram_passthrough</literal> qui contrôle si "
+"<filename>dblink</filename> utilisera l'authentification <foreignphrase>pass-"
+"through</foreignphrase> SCRAM pour se connecter à la base distante. Cela peut"
+" être spécifié pour un serveur distant ou une correspondance d'utilisateur. "
+"La configuration d'une correspondance d'utilisateur surcharge la "
+"configuration d'un serveur distant. Avec cette authentification, "
+"<filename>dblink</filename> utilise des secrets hachés avec SCRAM plutôt que "
+"les mots de passe enregistrés en clair dans les catalogues systèmes de "
+"PostgreSQL. Voir la documentation de l'option équivalente <link "
+"linkend=\"postgres-fdw-option-use-scram-"
+"passthrough\"><literal>use_scram_passthrough</literal></link> de postgres_fdw"
+" pour plus de détails."
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:169
+msgid ""
+"Only superusers may use <function>dblink_connect</function> to create "
+"connections that use neither password authentication, SCRAM pass-through, nor"
+" GSSAPI-authentication. If non-superusers need this capability, use "
+"<function>dblink_connect_u</function> instead."
+msgstr ""
+"Seuls les superutilisateurs peuvent utiliser "
+"<function>dblink_connect</function> pour créer des connexions qui n'utilisent"
+" pas les connexions par mot de passe, ainsi que les connexions par SCRAM ou "
+"GSSAPI. Si des utilisateurs standard ont ce besoin, il faut utiliser la "
+"fonction <function>dblink_connect_u</function> à sa place."
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:177
+msgid ""
+"It is unwise to choose connection names that contain equal signs, as this "
+"opens a risk of confusion with connection info strings in other "
+"<filename>dblink</filename> functions."
+msgstr ""
+"Il est déconseillé de choisir des noms de connexion contenant des signes "
+"d'égalité car ils peuvent introduire des risques de confusion avec les "
+"chaînes de connexion dans les autres fonctions <filename>dblink</filename>."
+
+#. sect1/refentry/refsect1/title
+#: dblink.sgml:184 dblink.sgml:362 dblink.sgml:526 dblink.sgml:699
+#: dblink.sgml:844 dblink.sgml:965 dblink.sgml:1102 dblink.sgml:1163
+#: dblink.sgml:1240 dblink.sgml:1322 dblink.sgml:1385 dblink.sgml:1449
+#: dblink.sgml:1578 dblink.sgml:1699 dblink.sgml:1777 dblink.sgml:1922
+#: dblink.sgml:2040 dblink.sgml:2177
+msgid "Examples"
+msgstr "Exemples"
+
+#. sect1/refentry/indexterm/primary
+#: dblink.sgml:250 dblink.sgml:254
+msgid "dblink_connect_u"
+msgstr "dblink_connect_u"
+
+#. sect1/refentry/refnamediv
+#: dblink.sgml:259
+msgid "<refname>dblink_connect_u</refname>"
+msgstr "<refname>dblink_connect_u</refname>"
+
+#. sect1/refentry/refnamediv/refpurpose
+#: dblink.sgml:260
+msgid "opens a persistent connection to a remote database, insecurely"
+msgstr ""
+"ouvre une connexion distante à une base de données de façon non sécurisée."
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:274
+msgid ""
+"<function>dblink_connect_u()</function> is identical to "
+"<function>dblink_connect()</function>, except that it will allow non-"
+"superusers to connect using any authentication method."
+msgstr ""
+"<function>dblink_connect_u()</function> est identique à "
+"<function>dblink_connect()</function>, à ceci près qu'elle permet à des "
+"utilisateurs non-privilégiés de se connecter par toute méthode "
+"d'authentification."
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:280
+msgid ""
+"If the remote server selects an authentication method that does not involve a"
+" password, then impersonation and subsequent escalation of privileges can "
+"occur, because the session will appear to have originated from the user as "
+"which the local <productname>PostgreSQL</productname> server runs. Also, even"
+" if the remote server does demand a password, it is possible for the password"
+" to be supplied from the server environment, such as a "
+"<filename>~/.pgpass</filename> file belonging to the server's user. This "
+"opens not only a risk of impersonation, but the possibility of exposing a "
+"password to an untrustworthy remote server. Therefore, "
+"<function>dblink_connect_u()</function> is initially installed with all "
+"privileges revoked from <literal>PUBLIC</literal>, making it un-callable "
+"except by superusers. In some situations it may be appropriate to grant "
+"<literal>EXECUTE</literal> permission for "
+"<function>dblink_connect_u()</function> to specific users who are considered "
+"trustworthy, but this should be done with care. It is also recommended that "
+"any <filename>~/.pgpass</filename> file belonging to the server's user "
+"<emphasis>not</emphasis> contain any records specifying a wildcard host name."
+msgstr ""
+"Si le serveur distant sélectionne une méthode d'authentification qui "
+"n'implique pas de mot de passe, une impersonnalisation et une escalade de "
+"droits peut survenir car la session semble émaner de l'utilisateur qui "
+"exécute le serveur <productname>PostgreSQL</productname> local. De plus, même"
+" si le serveur distant réclame un mot de passe, il est possible de fournir le"
+" mot de passe à partir de l'environnement du serveur, par exemple en "
+"utilisant un fichier <filename>~/.pgpass</filename> appartenant à "
+"l'utilisateur du serveur. Cela apporte un risque supplémentaire "
+"d'impersonnification, sans parler de la possibilité d'exposer un mot de passe"
+" sur un serveur distant qui ne mérite pas votre confiance. C'est pourquoi, "
+"<function>dblink_connect_u()</function> est installé initialement sans aucun "
+"droit pour <literal>PUBLIC</literal>, ce qui restreint son utilisation aux "
+"seuls superutilisateurs. Dans certaines cas, le droit "
+"<literal>EXECUTE</literal> sur <function>dblink_connect_u()</function> peut "
+"être accordé à quelque utilisateur spécifique digne de confiance, mais cela "
+"doit se faire avec une extrême prudence. Il est aussi recommandé que tout "
+"fichier <filename>~/.pgpass</filename> appartenant à l'utilisateur du serveur"
+" ne contienne <emphasis>pas</emphasis> de joker dans le nom de l'hôte."
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:300
+msgid "For further details see <function>dblink_connect()</function>."
+msgstr "Pour plus de détails, voir <function>dblink_connect()</function>."
+
+#. sect1/refentry/indexterm/primary
+#: dblink.sgml:307 dblink.sgml:311
+msgid "dblink_disconnect"
+msgstr "dblink_disconnect"
+
+#. sect1/refentry/refnamediv
+#: dblink.sgml:316
+msgid "<refname>dblink_disconnect</refname>"
+msgstr "<refname>dblink_disconnect</refname>"
+
+#. sect1/refentry/refnamediv/refpurpose
+#: dblink.sgml:317
+msgid "closes a persistent connection to a remote database"
+msgstr "ferme une connexion persistante vers une base de données distante."
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:331
+msgid ""
+"<function>dblink_disconnect()</function> closes a connection previously "
+"opened by <function>dblink_connect()</function>. The form with no arguments "
+"closes an unnamed connection."
+msgstr ""
+"<function>dblink_disconnect()</function> ferme une connexion ouverte par "
+"<function>dblink_connect()</function>. La forme sans argument ferme une "
+"connexion non nommée."
+
+#. sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: dblink.sgml:345
+msgid "The name of a named connection to be closed."
+msgstr "Le nom de la connexion à fermer"
+
+#. sect1/refentry/refnamediv
+#: dblink.sgml:391
+msgid "<refname>dblink</refname>"
+msgstr "<refname>dblink</refname>"
+
+#. sect1/refentry/refnamediv/refpurpose
+#: dblink.sgml:392
+msgid "executes a query in a remote database"
+msgstr "exécute une requête sur une base de données distante"
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:407
+msgid ""
+"<function>dblink</function> executes a query (usually a "
+"<command>SELECT</command>, but it can be any SQL statement that returns rows)"
+" in a remote database."
+msgstr ""
+"<function>dblink</function> exécute une requête (habituellement un "
+"<command>SELECT</command>, mais toute instruction SQL qui renvoie des lignes "
+"est valable) sur une base de données distante."
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:412 dblink.sgml:633
+msgid ""
+"When two <type>text</type> arguments are given, the first one is first looked"
+" up as a persistent connection's name; if found, the command is executed on "
+"that connection. If not found, the first argument is treated as a connection "
+"info string as for <function>dblink_connect</function>, and the indicated "
+"connection is made just for the duration of this command."
+msgstr ""
+"Si deux arguments <type>text</type> sont présents, le premier est d'abord "
+"considéré comme nom de connexion persistante&nbsp;; si cette connexion est "
+"trouvée, la commande est exécutée sur cette connexion. Dans le cas contraire,"
+" le premier argument est considéré être une chaîne de connexion comme dans le"
+" cas de <function>dblink_connect</function>, et la connexion indiquée n'est "
+"conservée que pour la durée d'exécution de cette commande."
+
+#. sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: dblink.sgml:428 dblink.sgml:649 dblink.sgml:778 dblink.sgml:901
+#: dblink.sgml:1054
+msgid ""
+"Name of the connection to use; omit this parameter to use the unnamed "
+"connection."
+msgstr ""
+"Le nom de la connexion à utiliser&nbsp;; ce paramètre doit être omis pour "
+"utiliser une connexion sans nom."
+
+#. sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: dblink.sgml:438 dblink.sgml:659
+msgid ""
+"A connection info string, as previously described for "
+"<function>dblink_connect</function>."
+msgstr ""
+"Une chaîne de connexion similaire à celle décrite précédemment pour "
+"<function>dblink_connect</function>."
+
+#. sect1/refentry/refsect1/variablelist/varlistentry/term
+#: dblink.sgml:445 dblink.sgml:666 dblink.sgml:794 dblink.sgml:1302
+msgid "<parameter>sql</parameter>"
+msgstr "<parameter>sql</parameter>"
+
+#. sect1/refentry/refsect1/variablelist/varlistentry/term
+#: dblink.sgml:455 dblink.sgml:677 dblink.sgml:804 dblink.sgml:928
+#: dblink.sgml:1070 dblink.sgml:1521
+msgid "<parameter>fail_on_error</parameter>"
+msgstr "<parameter>fail_on_error</parameter>"
+
+#. sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: dblink.sgml:458 dblink.sgml:931 dblink.sgml:1524
+msgid ""
+"If true (the default when omitted) then an error thrown on the remote side of"
+" the connection causes an error to also be thrown locally. If false, the "
+"remote error is locally reported as a NOTICE, and the function returns no "
+"rows."
+msgstr ""
+"Si true (valeur par défaut en cas d'omission), une erreur distante est "
+"reportée localement comme une erreur. Dans le cas contraire, un message "
+"d'erreur distant est traité localement comme un message de type NOTICE, et la"
+" fonction ne retourne aucune ligne."
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:472
+msgid ""
+"The function returns the row(s) produced by the query. Since "
+"<function>dblink</function> can be used with any query, it is declared to "
+"return <type>record</type>, rather than specifying any particular set of "
+"columns. This means that you must specify the expected set of columns in the "
+"calling query &mdash; otherwise <productname>PostgreSQL</productname> would "
+"not know what to expect. Here is an example:"
+msgstr ""
+"La fonction renvoie les lignes produites par la requête. Comme "
+"<function>dblink</function> peut être utilisée avec toute requête, elle est "
+"déclarée comme renvoyant le type <type>record</type>, plutôt que de préciser "
+"un ensemble particulier de colonnes. Cela signifie que l'ensemble des "
+"colonnes attendues doit être précisé dans la requête appelante &mdash; sinon "
+"<productname>PostgreSQL</productname> ne sait pas quoi attendre. Voici un "
+"exemple&nbsp;:"
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:488
+msgid ""
+"The <quote>alias</quote> part of the <literal>FROM</literal> clause must "
+"specify the column names and types that the function will return. (Specifying"
+" column names in an alias is actually standard SQL syntax, but specifying "
+"column types is a <productname>PostgreSQL</productname> extension.) This "
+"allows the system to understand what <literal>*</literal> should expand to, "
+"and what <structname>proname</structname> in the <literal>WHERE</literal> "
+"clause refers to, in advance of trying to execute the function. At run time, "
+"an error will be thrown if the actual query result from the remote database "
+"does not have the same number of columns shown in the <literal>FROM</literal>"
+" clause. The column names need not match, however, and "
+"<function>dblink</function> does not insist on exact type matches either. It "
+"will succeed so long as the returned data strings are valid input for the "
+"column type declared in the <literal>FROM</literal> clause."
+msgstr ""
+"La partie <quote>alias</quote> de la clause <literal>FROM</literal> doit "
+"spécifier les noms et types des colonnes retournés par la fonction. (La "
+"précision des noms des colonnes dans un alias est une syntaxe du standard SQL"
+" mais la précision des types des colonnes est une extension "
+"<productname>PostgreSQL</productname>.) Cela permet au système de savoir "
+"comment étendre <literal>*</literal>, et à quoi correspond "
+"<structname>proname</structname> dans la clause <literal>WHERE</literal> "
+"avant de tenter l'exécution de la fonction. À l'exécution, une erreur est "
+"renvoyée si le nombre de colonnes du résultat effectif de la requête sur la "
+"base de données distante diffère de celui indiqué dans la clause "
+"<literal>FROM</literal>. Les noms de colonnes n'ont pas besoin de "
+"correspondre et <function>dblink</function> n'impose pas une correspondance "
+"exacte des types. L'opération réussit si les chaînes de données renvoyées "
+"sont valides pour le type déclaré dans la clause <literal>FROM</literal>."
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:509
+msgid ""
+"A convenient way to use <function>dblink</function> with predetermined "
+"queries is to create a view. This allows the column type information to be "
+"buried in the view, instead of having to spell it out in every query. For "
+"example,"
+msgstr ""
+"Il est souvent plus pratique de créer une vue pour utiliser "
+"<function>dblink</function> avec des requêtes prédéterminées. Cela permet de "
+"laisser la vue gérer le type de la colonne plutôt que d'avoir à le saisir "
+"pour chaque requête. Par exemple&nbsp;:"
+
+#. sect1/refentry/indexterm/primary
+#: dblink.sgml:603 dblink.sgml:607
+msgid "dblink_exec"
+msgstr "dblink_exec"
+
+#. sect1/refentry/refnamediv
+#: dblink.sgml:612
+msgid "<refname>dblink_exec</refname>"
+msgstr "<refname>dblink_exec</refname>"
+
+#. sect1/refentry/refnamediv/refpurpose
+#: dblink.sgml:613
+msgid "executes a command in a remote database"
+msgstr "exécute une commande sur une base de données distante"
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:628
+msgid ""
+"<function>dblink_exec</function> executes a command (that is, any SQL "
+"statement that doesn't return rows) in a remote database."
+msgstr ""
+"<function>dblink_exec</function> exécute une commande (c'est-à-dire toute "
+"instruction SQL qui ne renvoie pas de lignes) dans une base de données "
+"distante."
+
+#. sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: dblink.sgml:680 dblink.sgml:807 dblink.sgml:1073
+msgid ""
+"If true (the default when omitted) then an error thrown on the remote side of"
+" the connection causes an error to also be thrown locally. If false, the "
+"remote error is locally reported as a NOTICE, and the function's return value"
+" is set to <literal>ERROR</literal>."
+msgstr ""
+"Si true (valeur par défaut en cas d'omission), une erreur distante est "
+"reportée localement comme une erreur locale. Dans le cas contraire, un "
+"message d'erreur distant est traité localement comme un message de type "
+"NOTICE, et la valeur de retour de la fonction est positionné à "
+"<literal>ERROR</literal>."
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:694
+msgid ""
+"Returns status, either the command's status string or "
+"<literal>ERROR</literal>."
+msgstr ""
+"Renvoie le statut de la commande ou <literal>ERROR</literal> en cas d'échec."
+
+#. sect1/refentry/indexterm/primary
+#: dblink.sgml:740 dblink.sgml:744
+msgid "dblink_open"
+msgstr "dblink_open"
+
+#. sect1/refentry/refnamediv
+#: dblink.sgml:749
+msgid "<refname>dblink_open</refname>"
+msgstr "<refname>dblink_open</refname>"
+
+#. sect1/refentry/refnamediv/refpurpose
+#: dblink.sgml:750
+msgid "opens a cursor in a remote database"
+msgstr "ouvre un curseur sur une base de données distante"
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:764
+msgid ""
+"<function>dblink_open()</function> opens a cursor in a remote database. The "
+"cursor can subsequently be manipulated with "
+"<function>dblink_fetch()</function> and <function>dblink_close()</function>."
+msgstr ""
+"<function>dblink_open()</function> ouvre un curseur sur une base de données "
+"distante. Le curseur peut ensuite être manipulé avec "
+"<function>dblink_fetch()</function> et <function>dblink_close()</function>."
+
+#. sect1/refentry/refsect1/variablelist/varlistentry/term
+#: dblink.sgml:785 dblink.sgml:908 dblink.sgml:1061
+msgid "<parameter>cursorname</parameter>"
+msgstr "<parameter>cursorname</parameter>"
+
+#. sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: dblink.sgml:788
+msgid "The name to assign to this cursor."
+msgstr "Nom à affecter au curseur."
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:821 dblink.sgml:1087
+msgid ""
+"Returns status, either <literal>OK</literal> or <literal>ERROR</literal>."
+msgstr ""
+"Renvoie le statut, soit <literal>OK</literal> soit <literal>ERROR</literal>."
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:829
+msgid ""
+"Since a cursor can only persist within a transaction, "
+"<function>dblink_open</function> starts an explicit transaction block "
+"(<command>BEGIN</command>) on the remote side, if the remote side was not "
+"already within a transaction. This transaction will be closed again when the "
+"matching <function>dblink_close</function> is executed. Note that if you use "
+"<function>dblink_exec</function> to change data between "
+"<function>dblink_open</function> and <function>dblink_close</function>, and "
+"then an error occurs or you use <function>dblink_disconnect</function> before"
+" <function>dblink_close</function>, your change <emphasis>will be "
+"lost</emphasis> because the transaction will be aborted."
+msgstr ""
+"Puisqu'un curseur ne peut persister qu'au sein d'une transaction, "
+"<function>dblink_open</function> lance un bloc de transaction explicite "
+"(<command>BEGIN</command>) côté distant, si le côté distant n'est pas déjà à "
+"l'intérieur d'une transaction. Cette transaction est refermée à l'exécution "
+"de l'instruction <function>dblink_close</function>. Si "
+"<function>dblink_exec</function> est utilisée pour modifier les données entre"
+" <function>dblink_open</function> et <function>dblink_close</function>, et "
+"qu'une erreur survient ou que <function>dblink_disconnect</function> est "
+"utilisé avant <function>dblink_close</function>, les modifications "
+"<emphasis>sont perdues</emphasis> car la transaction est annulée."
+
+#. sect1/refentry/indexterm/primary
+#: dblink.sgml:864 dblink.sgml:868
+msgid "dblink_fetch"
+msgstr "dblink_fetch"
+
+#. sect1/refentry/refnamediv
+#: dblink.sgml:873
+msgid "<refname>dblink_fetch</refname>"
+msgstr "<refname>dblink_fetch</refname>"
+
+#. sect1/refentry/refnamediv/refpurpose
+#: dblink.sgml:874
+msgid "returns rows from an open cursor in a remote database"
+msgstr ""
+"renvoie des lignes à partir d'un curseur ouvert sur une base de données "
+"distante"
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:888
+msgid ""
+"<function>dblink_fetch</function> fetches rows from a cursor previously "
+"established by <function>dblink_open</function>."
+msgstr ""
+"<function>dblink_fetch</function> récupère des lignes à partir d'un curseur "
+"déjà ouvert par <function>dblink_open</function>."
+
+#. sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: dblink.sgml:911
+msgid "The name of the cursor to fetch from."
+msgstr "Le nom du curseur à partir duquel récupérer les lignes."
+
+#. sect1/refentry/refsect1/variablelist/varlistentry/term
+#: dblink.sgml:917
+msgid "<parameter>howmany</parameter>"
+msgstr "<parameter>howmany</parameter>"
+
+#. sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: dblink.sgml:920
+msgid ""
+"The maximum number of rows to retrieve. The next "
+"<parameter>howmany</parameter> rows are fetched, starting at the current "
+"cursor position, moving forward. Once the cursor has reached its end, no more"
+" rows are produced."
+msgstr ""
+"Nombre maximum de lignes à récupérer. Les <parameter>howmany</parameter> "
+"lignes suivantes sont récupérées, en commençant à la position actuelle du "
+"curseur, vers l'avant. Une fois le curseur arrivé à la fin, aucune ligne "
+"supplémentaire n'est renvoyée."
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:945
+msgid ""
+"The function returns the row(s) fetched from the cursor. To use this "
+"function, you will need to specify the expected set of columns, as previously"
+" discussed for <function>dblink</function>."
+msgstr ""
+"La fonction renvoie les lignes récupérées à partir du curseur. Pour utiliser "
+"cette fonction, l'ensemble des colonnes attendues doit être spécifié, comme "
+"décrit précédemment pour <function>dblink</function>."
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:955
+msgid ""
+"On a mismatch between the number of return columns specified in the "
+"<literal>FROM</literal> clause, and the actual number of columns returned by "
+"the remote cursor, an error will be thrown. In this event, the remote cursor "
+"is still advanced by as many rows as it would have been if the error had not "
+"occurred. The same is true for any other error occurring in the local query "
+"after the remote <command>FETCH</command> has been done."
+msgstr ""
+"Si le nombre de colonnes de retour spécifiées dans la clause "
+"<literal>FROM</literal>, et le nombre réel de colonnes renvoyées par le "
+"curseur distant diffèrent, une erreur est remontée. Dans ce cas, le curseur "
+"distant est tout de même avancé du nombre de lignes indiqué, comme si "
+"l'erreur n'avait pas eu lieu. Il en est de même pour toute autre erreur "
+"survenant dans la requête locale après l'exécution du "
+"<command>FETCH</command> distant."
+
+#. sect1/refentry/indexterm/primary
+#: dblink.sgml:1017 dblink.sgml:1021
+msgid "dblink_close"
+msgstr "dblink_close"
+
+#. sect1/refentry/refnamediv
+#: dblink.sgml:1026
+msgid "<refname>dblink_close</refname>"
+msgstr "<refname>dblink_close</refname>"
+
+#. sect1/refentry/refnamediv/refpurpose
+#: dblink.sgml:1027
+msgid "closes a cursor in a remote database"
+msgstr "ferme un curseur sur une base de données distante"
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:1041
+msgid ""
+"<function>dblink_close</function> closes a cursor previously opened with "
+"<function>dblink_open</function>."
+msgstr ""
+"<function>dblink_close</function> ferme un curseur précédemment ouvert avec "
+"<function>dblink_open</function>."
+
+#. sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: dblink.sgml:1064
+msgid "The name of the cursor to close."
+msgstr "Nom du curseur à fermer."
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:1095
+msgid ""
+"If <function>dblink_open</function> started an explicit transaction block, "
+"and this is the last remaining open cursor in this connection, "
+"<function>dblink_close</function> will issue the matching "
+"<command>COMMIT</command>."
+msgstr ""
+"Si <function>dblink_open</function> a ouvert un bloc de transaction "
+"explicite, et que c'est le dernier curseur ouvert restant dans cette "
+"connexion, <function>dblink_close</function> exécute le "
+"<command>COMMIT</command> correspondant."
+
+#. sect1/refentry/indexterm/primary
+#: dblink.sgml:1128 dblink.sgml:1132
+msgid "dblink_get_connections"
+msgstr "dblink_get_connections"
+
+#. sect1/refentry/refnamediv
+#: dblink.sgml:1137
+msgid "<refname>dblink_get_connections</refname>"
+msgstr "<refname>dblink_get_connections</refname>"
+
+#. sect1/refentry/refnamediv/refpurpose
+#: dblink.sgml:1138
+msgid "returns the names of all open named dblink connections"
+msgstr "renvoie les noms de toutes les connexions nommées ouvertes"
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:1151
+msgid ""
+"<function>dblink_get_connections</function> returns an array of the names of "
+"all open named <filename>dblink</filename> connections."
+msgstr ""
+"<function>dblink_get_connections</function> renvoie un tableau contenant le "
+"nom de toutes les connexions nommées ouvertes de <filename>dblink</filename>."
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:1159
+msgid "Returns a text array of connection names, or NULL if none."
+msgstr ""
+"Renvoie un tableau texte des noms des connexions, ou NULL s'il n'y en a pas."
+
+#. sect1/refentry/indexterm/primary
+#: dblink.sgml:1173 dblink.sgml:1177
+msgid "dblink_error_message"
+msgstr "dblink_error_message"
+
+#. sect1/refentry/refnamediv
+#: dblink.sgml:1182
+msgid "<refname>dblink_error_message</refname>"
+msgstr "<refname>dblink_error_message</refname>"
+
+#. sect1/refentry/refnamediv/refpurpose
+#: dblink.sgml:1183
+msgid "gets last error message on the named connection"
+msgstr "récupère le dernier message d'erreur sur la connexion nommée"
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:1196
+msgid ""
+"<function>dblink_error_message</function> fetches the most recent remote "
+"error message for a given connection."
+msgstr ""
+"<function>dblink_error_message</function> récupère le dernier message "
+"d'erreur sur une connexion donnée."
+
+#. sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: dblink.sgml:1209 dblink.sgml:1296 dblink.sgml:1515 dblink.sgml:1682
+msgid "Name of the connection to use."
+msgstr "Nom de la connexion à utiliser."
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:1220
+msgid ""
+"Returns last error message, or <literal>OK</literal> if there has been no "
+"error in this connection."
+msgstr ""
+"Renvoie le dernier message, ou <literal>OK</literal> s'il n'y a pas eu "
+"d'erreur sur cette connexion."
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:1229
+msgid ""
+"When asynchronous queries are initiated by "
+"<function>dblink_send_query</function>, the error message associated with the"
+" connection might not get updated until the server's response message is "
+"consumed. This typically means that <function>dblink_is_busy</function> or "
+"<function>dblink_get_result</function> should be called prior to "
+"<function>dblink_error_message</function>, so that any error generated by the"
+" asynchronous query will be visible."
+msgstr ""
+"Quand des requêtes asynchrones sont initiées par "
+"<function>dblink_send_query</function>, le message d'erreur associé avec la "
+"connexion pourrait ne pas être mis à jour tant que le message de réponse du "
+"serveur n'est pas consommé. Ceci signifie typiquement que "
+"<function>dblink_is_busy</function> ou <function>dblink_get_result</function>"
+" doivent être appelés avant <function>dblink_error_message</function>, pour "
+"que toute erreur générée par la requête asynchrone soit visible."
+
+#. sect1/refentry/indexterm/primary
+#: dblink.sgml:1250 dblink.sgml:1254
+msgid "dblink_send_query"
+msgstr "dblink_send_query"
+
+#. sect1/refentry/refnamediv
+#: dblink.sgml:1259
+msgid "<refname>dblink_send_query</refname>"
+msgstr "<refname>dblink_send_query</refname>"
+
+#. sect1/refentry/refnamediv/refpurpose
+#: dblink.sgml:1260
+msgid "sends an async query to a remote database"
+msgstr "envoie une requête asynchrone à une base de données distante"
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:1273
+msgid ""
+"<function>dblink_send_query</function> sends a query to be executed "
+"asynchronously, that is, without immediately waiting for the result. There "
+"must not be an async query already in progress on the connection."
+msgstr ""
+"<function>dblink_send_query</function> envoie une requête à exécuter de façon"
+" asynchrone, c'est-à-dire sans attendre immédiatement le résultat. Il ne doit"
+" pas déjà exister de requête asynchrone en exécution sur la connexion."
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:1280
+msgid ""
+"After successfully dispatching an async query, completion status can be "
+"checked with <function>dblink_is_busy</function>, and the results are "
+"ultimately collected with <function>dblink_get_result</function>. It is also "
+"possible to attempt to cancel an active async query using "
+"<function>dblink_cancel_query</function>."
+msgstr ""
+"Après l'envoi réussi d'une requête asynchrone, le statut de fin d'exécution "
+"de la requête se vérifie avec <function>dblink_is_busy</function>, et les "
+"résultats sont finalement récupérés avec "
+"<function>dblink_get_result</function>. Il est aussi possible de tenter "
+"l'annulation d'une requête asynchrone active en utilisant "
+"<function>dblink_cancel_query</function>."
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:1317
+msgid "Returns 1 if the query was successfully dispatched, 0 otherwise."
+msgstr "Renvoie 1 si la requête a été envoyée avec succès, 0 sinon."
+
+#. sect1/refentry/indexterm/primary
+#: dblink.sgml:1332 dblink.sgml:1336
+msgid "dblink_is_busy"
+msgstr "dblink_is_busy"
+
+#. sect1/refentry/refnamediv
+#: dblink.sgml:1341
+msgid "<refname>dblink_is_busy</refname>"
+msgstr "<refname>dblink_is_busy</refname>"
+
+#. sect1/refentry/refnamediv/refpurpose
+#: dblink.sgml:1342
+msgid "checks if connection is busy with an async query"
+msgstr ""
+"vérifie si la connexion est occupée par le traitement d'une requête "
+"asynchrone"
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:1355
+msgid ""
+"<function>dblink_is_busy</function> tests whether an async query is in "
+"progress."
+msgstr ""
+"<function>dblink_is_busy</function> teste si une requête asynchrone est en "
+"cours d'exécution."
+
+#. sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: dblink.sgml:1367
+msgid "Name of the connection to check."
+msgstr "Le nom de la connexion à vérifier."
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:1378
+msgid ""
+"Returns 1 if connection is busy, 0 if it is not busy. If this function "
+"returns 0, it is guaranteed that <function>dblink_get_result</function> will "
+"not block."
+msgstr ""
+"Renvoie 1 si la connexion est occupée, 0 dans le cas contraire. Si cette "
+"fonction renvoie 0, il est garanti que l'appel à "
+"<function>dblink_get_result</function> ne bloque pas."
+
+#. sect1/refentry/indexterm/primary
+#: dblink.sgml:1395 dblink.sgml:1399
+msgid "dblink_get_notify"
+msgstr "dblink_get_notify"
+
+#. sect1/refentry/refnamediv
+#: dblink.sgml:1404
+msgid "<refname>dblink_get_notify</refname>"
+msgstr "<refname>dblink_get_notify</refname>"
+
+#. sect1/refentry/refnamediv/refpurpose
+#: dblink.sgml:1405
+msgid "retrieve async notifications on a connection"
+msgstr "récupère les notifications asynchrones sur une connexion"
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:1419
+msgid ""
+"<function>dblink_get_notify</function> retrieves notifications on either the "
+"unnamed connection, or on a named connection if specified. To receive "
+"notifications via dblink, <function>LISTEN</function> must first be issued, "
+"using <function>dblink_exec</function>. For details see <xref linkend=\"sql-"
+"listen\"/> and <xref linkend=\"sql-notify\"/>."
+msgstr ""
+"<function>dblink_get_notify</function> récupère les notifications soit sur "
+"une connexion anonyme (sans nom), soit sur une connexion nommée si le nom est"
+" précisé. Pour recevoir des notifications via dblink, "
+"<function>LISTEN</function> doit d'abord être lancé en utilisant "
+"<function>dblink_exec</function>. Pour les détails, voir <xref linkend=\"sql-"
+"listen\"/> et <xref linkend=\"sql-notify\"/>."
+
+#. sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: dblink.sgml:1436
+msgid "The name of a named connection to get notifications on."
+msgstr "Le nom d'une connexion nommée qui veut récupérer les notifications."
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:1445
+msgid ""
+"Returns <type>setof (notify_name text, be_pid int, extra text)</type>, or an "
+"empty set if none."
+msgstr ""
+"Renvoie <type>setof (notify_name text, be_pid int, extra text)</type> ou un "
+"ensemble vide."
+
+#. sect1/refentry/indexterm/primary
+#: dblink.sgml:1477 dblink.sgml:1481
+msgid "dblink_get_result"
+msgstr "dblink_get_result"
+
+#. sect1/refentry/refnamediv
+#: dblink.sgml:1486
+msgid "<refname>dblink_get_result</refname>"
+msgstr "<refname>dblink_get_result</refname>"
+
+#. sect1/refentry/refnamediv/refpurpose
+#: dblink.sgml:1487
+msgid "gets an async query result"
+msgstr "récupère le résultat d'une requête asynchrone"
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:1500
+msgid ""
+"<function>dblink_get_result</function> collects the results of an "
+"asynchronous query previously sent with "
+"<function>dblink_send_query</function>. If the query is not already "
+"completed, <function>dblink_get_result</function> will wait until it is."
+msgstr ""
+"<function>dblink_get_result</function> récupère le résultat d'une requête "
+"asynchrone précédemment envoyée avec <function>dblink_send_query</function>. "
+"Si la requête n'est pas terminée, <function>dblink_get_result</function> en "
+"attend la fin."
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:1538
+msgid ""
+"For an async query (that is, an SQL statement returning rows), the function "
+"returns the row(s) produced by the query. To use this function, you will need"
+" to specify the expected set of columns, as previously discussed for "
+"<function>dblink</function>."
+msgstr ""
+"Pour une requête asynchrone (c'est-à-dire une instruction SQL renvoyant des "
+"lignes), la fonction renvoie les lignes produites par la requête. Pour "
+"utiliser cette fonction, il faut spécifier l'ensemble des colonnes attendues,"
+" comme indiqué pour <function>dblink</function>."
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:1545
+msgid ""
+"For an async command (that is, an SQL statement not returning rows), the "
+"function returns a single row with a single text column containing the "
+"command's status string. It is still necessary to specify that the result "
+"will have a single text column in the calling <literal>FROM</literal> clause."
+msgstr ""
+"Pour une commande asynchrone (c'est-à-dire une instruction SQL ne renvoyant "
+"aucune ligne), la fonction renvoie une seule ligne avec une colonne texte "
+"contenant la chaîne de statut de la commande. Il est impératif d'indiquer "
+"dans la clause <literal>FROM</literal> appelante que le résultat est "
+"constitué d'une unique colonne texte ."
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:1557
+msgid ""
+"This function <emphasis>must</emphasis> be called if "
+"<function>dblink_send_query</function> returned 1. It must be called once for"
+" each query sent, and one additional time to obtain an empty set result, "
+"before the connection can be used again."
+msgstr ""
+"Cette fonction <emphasis>doit</emphasis> être appelée si "
+"<function>dblink_send_query</function> a renvoyé 1. Elle doit l'être une fois"
+" pour chaque requête envoyée, et une fois de plus pour obtenir un ensemble "
+"vide, avant de pouvoir utiliser à nouveau la connexion."
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:1565
+msgid ""
+"When using <function>dblink_send_query</function> and "
+"<function>dblink_get_result</function>, <application>dblink</application> "
+"fetches the entire remote query result before returning any of it to the "
+"local query processor. If the query returns a large number of rows, this can "
+"result in transient memory bloat in the local session. It may be better to "
+"open such a query as a cursor with <function>dblink_open</function> and then "
+"fetch a manageable number of rows at a time. Alternatively, use plain "
+"<function>dblink()</function>, which avoids memory bloat by spooling large "
+"result sets to disk."
+msgstr ""
+"Lorsqu'on utilise <function>dblink_send_query</function> et "
+"<function>dblink_get_result</function>, <application>dblink</application> "
+"récupère l'intégralité de la requête avant de les renvoyer au système local. "
+"Si la requête renvoie un grand nombre de lignes, cela peut conduire à une "
+"surcharge temporaire de la mémoire dans la session locale. Il peut être "
+"préférable d'ouvrir un curseur avec <function>dblink_open</function> puis de "
+"récupérer un nombre gérable de lignes. Sinon, vous pouvez utiliser un simple "
+"<function>dblink()</function>, qui évite la surcharge de la mémoire en "
+"mettant en attente de gros ensembles de résultats sur disque."
+
+#. sect1/refentry/indexterm/primary
+#: dblink.sgml:1641 dblink.sgml:1645
+msgid "dblink_cancel_query"
+msgstr "dblink_cancel_query"
+
+#. sect1/refentry/refnamediv
+#: dblink.sgml:1650
+msgid "<refname>dblink_cancel_query</refname>"
+msgstr "<refname>dblink_cancel_query</refname>"
+
+#. sect1/refentry/refnamediv/refpurpose
+#: dblink.sgml:1651
+msgid "cancels any active query on the named connection"
+msgstr "annule toute requête en cours d'exécution sur la connexion nommée"
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:1664
+msgid ""
+"<function>dblink_cancel_query</function> attempts to cancel any query that is"
+" in progress on the named connection. Note that this is not certain to "
+"succeed (since, for example, the remote query might already have finished). A"
+" cancel request simply improves the odds that the query will fail soon. You "
+"must still complete the normal query protocol, for example by calling "
+"<function>dblink_get_result</function>."
+msgstr ""
+"<function>dblink_cancel_query</function> tente d'annuler toute requête en "
+"cours d'exécution sur la connexion nommée. La réussite de la fonction n'est "
+"pas assurée (la requête distante pourrait, par exemple, être déjà terminée). "
+"Une demande d'annulation augmente simplement la probabilité que la requête "
+"échoue rapidement. Le protocole de requête normal doit toujours être terminé,"
+" par exemple en appelant <function>dblink_get_result</function>."
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:1693
+msgid ""
+"Returns <literal>OK</literal> if the cancel request has been sent, or the "
+"text of an error message on failure."
+msgstr ""
+"Renvoie <literal>OK</literal> si la demande d'annulation a été envoyée, ou le"
+" texte d'un message d'erreur en cas d'échec."
+
+#. sect1/refentry/indexterm/primary
+#: dblink.sgml:1709 dblink.sgml:1713
+msgid "dblink_get_pkey"
+msgstr "dblink_get_pkey"
+
+#. sect1/refentry/refnamediv
+#: dblink.sgml:1718
+msgid "<refname>dblink_get_pkey</refname>"
+msgstr "<refname>dblink_get_pkey</refname>"
+
+#. sect1/refentry/refnamediv/refpurpose
+#: dblink.sgml:1719
+msgid ""
+"returns the positions and field names of a relation's primary key fields"
+msgstr ""
+"renvoie la position et le nom des champs de clé primaire d'une relation"
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:1734
+msgid ""
+"<function>dblink_get_pkey</function> provides information about the primary "
+"key of a relation in the local database. This is sometimes useful in "
+"generating queries to be sent to remote databases."
+msgstr ""
+"<function>dblink_get_pkey</function> fournit des informations sur la clé "
+"primaire d'une relation de la base de données locale. Il est parfois utile de"
+" produire des requêtes à transmettre à des bases distantes."
+
+#. sect1/refentry/refsect1/variablelist/varlistentry/term
+#: dblink.sgml:1745 dblink.sgml:1846 dblink.sgml:1976 dblink.sgml:2101
+msgid "<parameter>relname</parameter>"
+msgstr "<parameter>relname</parameter>"
+
+#. sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: dblink.sgml:1748 dblink.sgml:1849 dblink.sgml:1979 dblink.sgml:2104
+msgid ""
+"Name of a local relation, for example <literal>foo</literal> or "
+"<literal>myschema.mytab</literal>. Include double quotes if the name is "
+"mixed-case or contains special characters, for example "
+"<literal>\"FooBar\"</literal>; without quotes, the string will be folded to "
+"lower case."
+msgstr ""
+"Le nom d'une relation locale, par exemple <literal>foo</literal> ou "
+"<literal>monschema.matable</literal>. Ajouter des guillemets doubles si le "
+"nom a une casse mixte, ou contient des caractères spéciaux, par exemple "
+"<literal>\"FooBar\"</literal>&nbsp;; sans guillemets, la chaîne est forcée en"
+" minuscule."
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:1763
+msgid ""
+"Returns one row for each primary key field, or no rows if the relation has no"
+" primary key. The result row type is defined as"
+msgstr ""
+"Renvoie une ligne pour chaque champ de clé primaire, ou aucune ligne si la "
+"relation n'a pas de clé primaire. Le type de ligne résultante est défini "
+"ainsi&nbsp;:"
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:1770
+msgid ""
+"The <literal>position</literal> column simply runs from 1 to "
+"<replaceable>N</replaceable>; it is the number of the field within the "
+"primary key, not the number within the table's columns."
+msgstr ""
+"La colonne <literal>position</literal> comme à 1 et va jusqu'à "
+"<replaceable>N</replaceable>&nbsp;; elle correspond au numéro du champ dans "
+"la clé primaire, pas au numéro de colonne dans la liste des colonnes de la "
+"table."
+
+#. sect1/refentry/indexterm/primary
+#: dblink.sgml:1801 dblink.sgml:1805
+msgid "dblink_build_sql_insert"
+msgstr "dblink_build_sql_insert"
+
+#. sect1/refentry/refnamediv
+#: dblink.sgml:1810
+msgid "<refname>dblink_build_sql_insert</refname>"
+msgstr "<refname>dblink_build_sql_insert</refname>"
+
+#. sect1/refentry/refnamediv/refpurpose
+#: dblink.sgml:1812
+msgid ""
+"builds an INSERT statement using a local tuple, replacing the primary key "
+"field values with alternative supplied values"
+msgstr ""
+"construit une instruction d'insertion en utilisant un tuple local, remplaçant"
+" les valeurs des champs de la clé primaire avec les valeurs fournies"
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:1831
+msgid ""
+"<function>dblink_build_sql_insert</function> can be useful in doing selective"
+" replication of a local table to a remote database. It selects a row from the"
+" local table based on primary key, and then builds an SQL "
+"<command>INSERT</command> command that will duplicate that row, but with the "
+"primary key values replaced by the values in the last argument. (To make an "
+"exact copy of the row, just specify the same values for the last two "
+"arguments.)"
+msgstr ""
+"<function>dblink_build_sql_insert</function> peut être utile pour réaliser "
+"une réplication sélective d'une table locale vers une base distante. Elle "
+"sélectionne une ligne de la table locale sur la base de la clé primaire et "
+"construit une commande SQL <command>INSERT</command> qui duplique cette "
+"ligne, mais avec pour valeurs de clé primaire celles du dernier argument. "
+"(Pour réaliser une copie exacte de la ligne, il suffit d'indiquer les mêmes "
+"valeurs pour les deux derniers arguments.)"
+
+#. sect1/refentry/refsect1/variablelist/varlistentry/term
+#: dblink.sgml:1859 dblink.sgml:1989 dblink.sgml:2114
+msgid "<parameter>primary_key_attnums</parameter>"
+msgstr "<parameter>primary_key_attnums</parameter>"
+
+#. sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: dblink.sgml:1862 dblink.sgml:1992 dblink.sgml:2117
+msgid ""
+"Attribute numbers (1-based) of the primary key fields, for example <literal>1"
+" 2</literal>."
+msgstr ""
+"Les numéros des attributs (commençant à 1) des champs de la clé primaire, par"
+" exemple <literal>1 2</literal>."
+
+#. sect1/refentry/refsect1/variablelist/varlistentry/term
+#: dblink.sgml:1869 dblink.sgml:1999 dblink.sgml:2124
+msgid "<parameter>num_primary_key_atts</parameter>"
+msgstr "<parameter>num_primary_key_atts</parameter>"
+
+#. sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: dblink.sgml:1872 dblink.sgml:2002 dblink.sgml:2127
+msgid "The number of primary key fields."
+msgstr "Le nombre de champs de la clé primaire."
+
+#. sect1/refentry/refsect1/variablelist/varlistentry/term
+#: dblink.sgml:1878 dblink.sgml:2133
+msgid "<parameter>src_pk_att_vals_array</parameter>"
+msgstr "<parameter>src_pk_att_vals_array</parameter>"
+
+#. sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: dblink.sgml:1881 dblink.sgml:2136
+msgid ""
+"Values of the primary key fields to be used to look up the local tuple. Each "
+"field is represented in text form. An error is thrown if there is no local "
+"row with these primary key values."
+msgstr ""
+"Les valeurs des champs de la clé primaire à utiliser pour identifier le tuple"
+" local. Chaque champ est représenté dans sa forme textuelle. Une erreur est "
+"renvoyée s'il n'y a pas de lignes locales avec ces valeurs de clé primaire."
+
+#. sect1/refentry/refsect1/variablelist/varlistentry/term
+#: dblink.sgml:1890 dblink.sgml:2008 dblink.sgml:2145
+msgid "<parameter>tgt_pk_att_vals_array</parameter>"
+msgstr "<parameter>tgt_pk_att_vals_array</parameter>"
+
+#. sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: dblink.sgml:1893
+msgid ""
+"Values of the primary key fields to be placed in the resulting "
+"<command>INSERT</command> command. Each field is represented in text form."
+msgstr ""
+"Les valeurs des champs de la clé primaire à placer dans la commande "
+"<command>INSERT</command> résultante. Chaque champ est représenté dans sa "
+"forme textuelle."
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:1904 dblink.sgml:2022 dblink.sgml:2159
+msgid "Returns the requested SQL statement as text."
+msgstr "Renvoie l'instruction SQL demandée en tant que texte."
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:1911 dblink.sgml:2029 dblink.sgml:2166
+msgid ""
+"As of <productname>PostgreSQL</productname> 9.0, the attribute numbers in "
+"<parameter>primary_key_attnums</parameter> are interpreted as logical column "
+"numbers, corresponding to the column's position in <literal>SELECT * FROM "
+"relname</literal>. Previous versions interpreted the numbers as physical "
+"column positions. There is a difference if any column(s) to the left of the "
+"indicated column have been dropped during the lifetime of the table."
+msgstr ""
+"À partir de <productname>PostgreSQL</productname> 9.0, les numéros des "
+"attributs dans <parameter>primary_key_attnums</parameter> sont interprétés "
+"comme des numéros logiques de colonnes correspondant à la position de la "
+"colonne dans <literal>SELECT * FROM relation</literal>. Les versions "
+"précédentes interprétaient les numéros comme des positions physiques de "
+"colonnes. Une différence existe si une des colonnes à gauche de la colonne "
+"indiquée a été supprimé de la table."
+
+#. sect1/refentry/indexterm/primary
+#: dblink.sgml:1936 dblink.sgml:1940
+msgid "dblink_build_sql_delete"
+msgstr "dblink_build_sql_delete"
+
+#. sect1/refentry/refnamediv
+#: dblink.sgml:1945
+msgid "<refname>dblink_build_sql_delete</refname>"
+msgstr "<refname>dblink_build_sql_delete</refname>"
+
+#. sect1/refentry/refnamediv/refpurpose
+#: dblink.sgml:1946
+msgid ""
+"builds a DELETE statement using supplied values for primary key field values"
+msgstr ""
+"construit une instruction de suppression en utilisant les valeurs fournies "
+"pour les champs de la clé primaire"
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:1964
+msgid ""
+"<function>dblink_build_sql_delete</function> can be useful in doing selective"
+" replication of a local table to a remote database. It builds an SQL "
+"<command>DELETE</command> command that will delete the row with the given "
+"primary key values."
+msgstr ""
+"<function>dblink_build_sql_delete</function> peut être utile pour réaliser "
+"une réplication sélective d'une table locale vers une base distante. Elle "
+"construit une commande SQL <command>DELETE</command> qui supprime la ligne "
+"avec les valeurs indiquées de clé primaire."
+
+#. sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: dblink.sgml:2011
+msgid ""
+"Values of the primary key fields to be used in the resulting "
+"<command>DELETE</command> command. Each field is represented in text form."
+msgstr ""
+"Les valeurs de champs de la clé primaire, à utiliser dans la commande "
+"<command>DELETE</command> résultante. Chaque champ est représenté dans sa "
+"forme textuelle."
+
+#. sect1/refentry/indexterm/primary
+#: dblink.sgml:2054 dblink.sgml:2058
+msgid "dblink_build_sql_update"
+msgstr "dblink_build_sql_update"
+
+#. sect1/refentry/refnamediv
+#: dblink.sgml:2063
+msgid "<refname>dblink_build_sql_update</refname>"
+msgstr "<refname>dblink_build_sql_update</refname>"
+
+#. sect1/refentry/refnamediv/refpurpose
+#: dblink.sgml:2064
+msgid ""
+"builds an UPDATE statement using a local tuple, replacing the primary key "
+"field values with alternative supplied values"
+msgstr ""
+"construit une instruction de mise à jour à partir d'un tuple local, en "
+"remplaçant les valeurs des champs de la clé primaire par celles fournies"
+
+#. sect1/refentry/refsect1/para
+#: dblink.sgml:2083
+msgid ""
+"<function>dblink_build_sql_update</function> can be useful in doing selective"
+" replication of a local table to a remote database. It selects a row from the"
+" local table based on primary key, and then builds an SQL "
+"<command>UPDATE</command> command that will duplicate that row, but with the "
+"primary key values replaced by the values in the last argument. (To make an "
+"exact copy of the row, just specify the same values for the last two "
+"arguments.) The <command>UPDATE</command> command always assigns all fields "
+"of the row &mdash; the main difference between this and "
+"<function>dblink_build_sql_insert</function> is that it's assumed that the "
+"target row already exists in the remote table."
+msgstr ""
+"<function>dblink_build_sql_update</function> peut être utile pour réaliser "
+"une réplication sélective d'une table locale vers une base de données "
+"distante. Elle sélectionne une ligne à partir de la table locale en se basant"
+" sur la clé primaire, puis construit une commande SQL "
+"<command>UPDATE</command> qui duplique cette ligne, mais avec pour valeurs de"
+" clé primaire celles du dernier argument. (Pour faire une copie exacte de la "
+"ligne, on indique les mêmes valeurs pour les deux derniers arguments.) La "
+"commande <command>UPDATE</command> affecte toujours tous les champs de la "
+"ligne &mdash; la différence principale entre cette instruction et "
+"<function>dblink_build_sql_insert</function> est l'hypothèse de l'existence "
+"de la ligne cible dans la table distante."
+
+#. sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: dblink.sgml:2148
+msgid ""
+"Values of the primary key fields to be placed in the resulting "
+"<command>UPDATE</command> command. Each field is represented in text form."
+msgstr ""
+"Les valeurs des champs de la clé primaire à placer dans la commande "
+"<command>UPDATE</command> résultante. Chaque champ est représenté dans sa "
+"forme textuelle."

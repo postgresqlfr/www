@@ -2,7 +2,7 @@
 title: "F.50. xml2 -- fonctionnalités de requêtage XPath et XSLT"
 ---
 
-<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 18.6</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">xml2  --  fonctionnalités de requêtage XPath et XSLT</span><div class="supported-versions">Supported Versions: <strong>18</strong> / <a href="../17/xml2.html">17</a> / <a href="../16/xml2.html">16</a> / <a href="../15/xml2.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="uuid-ossp.html" title="F.49. uuid-ossp  --  un générateur d'UUID">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="contrib-prog.html" title="Annexe G. Programmes supplémentaires fournis">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.49. uuid-ossp  --  un générateur d'UUID </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 18.6">Sommaire</a></td><td width="40%" align="right" valign="top"> Annexe G. Programmes supplémentaires fournis</td></tr></table></div></div>
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 18.6</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">xml2  --  fonctionnalités de requêtage XPath et XSLT</span><div class="supported-versions">Supported Versions: <strong>18</strong> / <a href="../17/xml2.html">17</a> / <a href="../16/xml2.html">16</a> / <a href="../15/xml2.html">15</a></div><nav class="pg-nav"><a class="pg-nav-prev" href="uuid-ossp.html" title="F.49. uuid-ossp  --  un générateur d&#x27;UUID"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> F.49. uuid-ossp  --  un générateur d&#x27;UUID</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 18.6"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/18/xml2.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="contrib-prog.html" title="Annexe G. Programmes supplémentaires fournis">Annexe G. Programmes supplémentaires fournis <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav></div>
 
 ## F\.50\. xml2 \-\- fonctionnalités de requêtage XPath et XSLT { id="XML2" }
 
@@ -174,15 +174,20 @@ title: "F.50. xml2 -- fonctionnalités de requêtage XPath et XSLT"
    La fonction doit être utilisée dans une expression <code class="literal">FROM</code>
    avec une clause <code class="literal">AS</code> pour indiquer les colonnes en sortie.
    Par exemple :
-  </p><pre class="programlisting">
+  </p></div>
+
+```sql
 SELECT * FROM
 xpath_table('article_id',
             'article_xml',
             'articles',
             '/article/author|/article/pages|/article/title',
-            'date_entered &gt; ''2003-01-01'' ')
+            'date_entered > ''2003-01-01'' ')
 AS t(article_id integer, author text, page_count integer, title text);
-  </pre><p>
+  
+```
+
+<div class="pgContent"><p>
    La clause <code class="literal">AS</code> définit les noms et types des colonnes de
    la table en sortie. La première est le champ <span class="quote">« <span class="quote">key</span> »</span> et le reste
    correspond à la requête XPath.
@@ -207,15 +212,20 @@ AS t(article_id integer, author text, page_count integer, title text);
    toutes les opérations que vous souhaitez (c'est-à-dire agrégation, jointure,
    tri, etc.)
    Donc nous pouvons aussi avoir :
-  </p><pre class="programlisting">
+  </p></div>
+
+```sql
 SELECT t.title, p.fullname, p.email
 FROM xpath_table('article_id', 'article_xml', 'articles',
                  '/article/title|/article/author/@id',
-                 'xpath_string(article_xml,''/article/@date'') &gt; ''2003-03-20'' ')
+                 'xpath_string(article_xml,''/article/@date'') > ''2003-03-20'' ')
        AS t(article_id integer, title text, author_id integer),
      tblPeopleInfo AS p
 WHERE t.author_id = p.person_id;
-  </pre><p>
+  
+```
+
+<div class="pgContent"><p>
    comme exemple plus compliqué. Bien sûr, vous pouvez placer tout ceci dans
    une vue pour une utilisation plus simple.
   </p></div>
@@ -237,21 +247,23 @@ WHERE t.author_id = p.person_id;
     résultats, le résultat sur une ligne apparaîtra seulement sur la première
     ligne du résultat. La solution à cela est d'utiliser le champ clé pour
     une jointure avec une requête XPath. Comme exemple :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
     CREATE TABLE test (
         id int PRIMARY KEY,
         xml text
     );
 
-    INSERT INTO test VALUES (1, '&lt;doc num="C1"&gt;
-    &lt;line num="L1"&gt;&lt;a&gt;1&lt;/a&gt;&lt;b&gt;2&lt;/b&gt;&lt;c&gt;3&lt;/c&gt;&lt;/line&gt;
-    &lt;line num="L2"&gt;&lt;a&gt;11&lt;/a&gt;&lt;b&gt;22&lt;/b&gt;&lt;c&gt;33&lt;/c&gt;&lt;/line&gt;
-    &lt;/doc&gt;');
+    INSERT INTO test VALUES (1, '<doc num="C1">
+    <line num="L1"><a>1</a><b>2</b><c>3</c></line>
+    <line num="L2"><a>11</a><b>22</b><c>33</c></line>
+    </doc>');
 
-    INSERT INTO test VALUES (2, '&lt;doc num="C2"&gt;
-    &lt;line num="L1"&gt;&lt;a&gt;111&lt;/a&gt;&lt;b&gt;222&lt;/b&gt;&lt;c&gt;333&lt;/c&gt;&lt;/line&gt;
-    &lt;line num="L2"&gt;&lt;a&gt;111&lt;/a&gt;&lt;b&gt;222&lt;/b&gt;&lt;c&gt;333&lt;/c&gt;&lt;/line&gt;
-    &lt;/doc&gt;');
+    INSERT INTO test VALUES (2, '<doc num="C2">
+    <line num="L1"><a>111</a><b>222</b><c>333</c></line>
+    <line num="L2"><a>111</a><b>222</b><c>333</c></line>
+    </doc>');
 
     SELECT * FROM
       xpath_table('id','xml','test',
@@ -264,10 +276,15 @@ WHERE t.author_id = p.person_id;
     ----+---------+----------+------+------+------
       1 | C1      | L1       |    1 |    2 |    3
       1 |         | L2       |   11 |   22 |   33
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
     Pour obtenir <code class="literal">doc_num</code> sur chaque ligne, la solution est
     d'utiliser deux appels à <code class="function">xpath_table</code> et joindre les résultats :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
    SELECT t.*,i.doc_num FROM
      xpath_table('id', 'xml', 'test',
                  '/doc/line/@num|/doc/line/a|/doc/line/b|/doc/line/c',
@@ -283,7 +300,8 @@ WHERE t.author_id = p.person_id;
      1 | L1       |    1 |    2 |    3 | C1
      1 | L2       |   11 |   22 |   33 | C1
    (2 rows)
-   </pre></div>
+   
+```
 
 ### F\.50\.4\. Fonctions XSLT { id="XML2-XSLT" }
 
@@ -315,4 +333,4 @@ WHERE t.author_id = p.person_id;
    Le développement de ce module a été sponsorisé par Torchbox Ltd.
    (www.torchbox.com)
    Il utilise la même licence BSD que PostgreSQL.
-  </p></div>
+  </p><nav class="pg-nav pg-nav-bottom"><a class="pg-nav-prev" href="uuid-ossp.html" title="F.49. uuid-ossp  --  un générateur d&#x27;UUID"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> F.49. uuid-ossp  --  un générateur d&#x27;UUID</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 18.6"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/18/xml2.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="contrib-prog.html" title="Annexe G. Programmes supplémentaires fournis">Annexe G. Programmes supplémentaires fournis <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav><div class="pg-correction"><p class="pg-correction-title">Proposer une correction</p><ul><li><strong>Sur le fond</strong> : si vous voyez quelque chose dans la documentation qui n'est pas correct, qui ne correspond pas à votre expérience de la fonctionnalité concernée ou qui demande à être précisé, utilisez <a href="https://www.postgresql.org/account/comments/new/18/xml2.html">ce formulaire</a> pour signaler un problème de documentation au projet PostgreSQL (en anglais).</li><li><strong>Sur la traduction</strong> : si la traduction française est fausse, maladroite ou incomplète, <a href="https://github.com/postgresqlfr/www/edit/main/trad/xml2.po">modifiez le fichier de traduction</a> sur GitHub.</li></ul></div></div>

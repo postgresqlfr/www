@@ -1,0 +1,293 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 40 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/alter_operator.sgml:8 ref/alter_operator.sgml:12
+msgid "ALTER OPERATOR"
+msgstr "ALTER OPERATOR"
+
+#. refentry/refmeta
+#: ref/alter_operator.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/alter_operator.sgml:18
+msgid "<refname>ALTER OPERATOR</refname>"
+msgstr "<refname>ALTER OPERATOR</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/alter_operator.sgml:19
+msgid "change the definition of an operator"
+msgstr "Modifier la définition d'un opérateur"
+
+#. refentry/refsect1/title
+#: ref/alter_operator.sgml:42
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/alter_operator.sgml:45
+msgid ""
+"<command>ALTER OPERATOR</command> changes the definition of an operator."
+msgstr ""
+"<command>ALTER OPERATOR</command> modifie la définition d'un opérateur."
+
+#. refentry/refsect1/para
+#: ref/alter_operator.sgml:50
+msgid ""
+"You must own the operator to use <command>ALTER OPERATOR</command>. To alter "
+"the owner, you must be able to <literal>SET ROLE</literal> to the new owning "
+"role, and that role must have <literal>CREATE</literal> privilege on the "
+"operator's schema. (These restrictions enforce that altering the owner "
+"doesn't do anything you couldn't do by dropping and recreating the operator. "
+"However, a superuser can alter ownership of any operator anyway.)"
+msgstr ""
+"Seul le propriétaire de l'opérateur peut utiliser <command>ALTER "
+"OPERATOR</command>. Pour modifier le propriétaire, vous devez être capable "
+"d'utiliser <literal>SET ROLE</literal> vers le nouveau rôle propriétaire, et "
+"ce rôle doit avoir le droit <literal>CREATE</literal> sur le schéma de "
+"l'opérateur. Ces restrictions assurent que la modification du propriétaire "
+"produise le même résultat que la suppression et la re-création de "
+"l'opérateur&nbsp;; néanmoins, un superutilisateur peut modifier le "
+"propriétaire de n'importe quel opérateur."
+
+#. refentry/refsect1/title
+#: ref/alter_operator.sgml:61
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_operator.sgml:65
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_operator.sgml:68
+msgid "The name (optionally schema-qualified) of an existing operator."
+msgstr "Le nom de l'opérateur (éventuellement qualifié du nom du schéma)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_operator.sgml:74
+msgid "<replaceable class=\"parameter\">left_type</replaceable>"
+msgstr "<replaceable class=\"parameter\">type_gauche</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_operator.sgml:77
+msgid ""
+"The data type of the operator's left operand; write <literal>NONE</literal> "
+"if the operator has no left operand."
+msgstr ""
+"Le type de données de l'opérande gauche de l'opérateur&nbsp;; "
+"<literal>NONE</literal> si l'opérateur n'a pas d'opérande gauche."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_operator.sgml:84
+msgid "<replaceable class=\"parameter\">right_type</replaceable>"
+msgstr "<replaceable class=\"parameter\">type_droit</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_operator.sgml:87
+msgid "The data type of the operator's right operand."
+msgstr "Le type de données de l'opérande droit de l'opérateur."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_operator.sgml:93
+msgid "<replaceable class=\"parameter\">new_owner</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_propriétaire</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_operator.sgml:96
+msgid "The new owner of the operator."
+msgstr "Le nouveau propriétaire de l'opérateur."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_operator.sgml:102
+msgid "<replaceable class=\"parameter\">new_schema</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_schema</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_operator.sgml:105
+msgid "The new schema for the operator."
+msgstr "Le nouveau schéma de l'opérateur."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_operator.sgml:111
+msgid "<replaceable class=\"parameter\">res_proc</replaceable>"
+msgstr "<replaceable class=\"parameter\">proc_res</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_operator.sgml:114
+msgid ""
+"The restriction selectivity estimator function for this operator; write NONE "
+"to remove existing selectivity estimator."
+msgstr ""
+"La fonction d'estimation de la sélectivité de restriction pour cet "
+"opérateur&nbsp;; écrire NONE pour supprimer cet estimateur."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_operator.sgml:120
+msgid "<replaceable class=\"parameter\">join_proc</replaceable>"
+msgstr "<replaceable class=\"parameter\">join_proc</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_operator.sgml:123
+msgid ""
+"The join selectivity estimator function for this operator; write NONE to "
+"remove existing selectivity estimator."
+msgstr ""
+"La fonction d'estimation de la sélectivité de jointure pour cet "
+"opérateur&nbsp;; écrire NONE pour supprimer cet estimateur."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_operator.sgml:129
+msgid "<replaceable class=\"parameter\">com_op</replaceable>"
+msgstr "<replaceable class=\"parameter\">op_com</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_operator.sgml:132
+msgid ""
+"The commutator of this operator. Can only be changed if the operator does not"
+" have an existing commutator."
+msgstr ""
+"Le commutateur de cet opérateur. Peut seulement être modifié si l'opérateur "
+"n'a pas de commutateur existant."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_operator.sgml:139
+msgid "<replaceable class=\"parameter\">neg_op</replaceable>"
+msgstr "<replaceable class=\"parameter\">op_neg</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_operator.sgml:142
+msgid ""
+"The negator of this operator. Can only be changed if the operator does not "
+"have an existing negator."
+msgstr ""
+"La négation de l'opérateur. Peut seulement être modifié si l'opérateur n'a "
+"pas de naégation existante."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_operator.sgml:149
+msgid "<literal>HASHES</literal>"
+msgstr "<literal>HASHES</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_operator.sgml:152
+msgid ""
+"Indicates this operator can support a hash join. Can only be enabled and not "
+"disabled."
+msgstr ""
+"Précise si cette opérateur peut supporter une jointure par hachage. Peut "
+"seulement être activé, mais pas désactivé."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_operator.sgml:159
+msgid "<literal>MERGES</literal>"
+msgstr "<literal>MERGES</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_operator.sgml:162
+msgid ""
+"Indicates this operator can support a merge join. Can only be enabled and not"
+" disabled."
+msgstr ""
+"Précise si cette opérateur peut supporter une jointure par assemblage. Peut "
+"seulement être activé, mais pas désactivé."
+
+#. refentry/refsect1/title
+#: ref/alter_operator.sgml:172
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/alter_operator.sgml:175
+msgid ""
+"Refer to <xref linkend=\"xoper\"/> and <xref linkend=\"xoper-optimization\"/>"
+" for further information."
+msgstr ""
+"Référez-vous à <xref linkend=\"xoper\"/> et <xref linkend=\"xoper-"
+"optimization\"/> pour plus d'informations."
+
+#. refentry/refsect1/para
+#: ref/alter_operator.sgml:180
+msgid ""
+"Since commutators come in pairs that are commutators of each other, "
+"<literal>ALTER OPERATOR SET COMMUTATOR</literal> will also set the commutator"
+" of the <replaceable class=\"parameter\">com_op</replaceable> to be the "
+"target operator. Likewise, <literal>ALTER OPERATOR SET NEGATOR</literal> will"
+" also set the negator of the <replaceable "
+"class=\"parameter\">neg_op</replaceable> to be the target operator. "
+"Therefore, you must own the commutator or negator operator as well as the "
+"target operator."
+msgstr ""
+"Comme les commutateurs arrivent par paires, chacun étant le commutateur de "
+"l'autre, <literal>ALTER OPERATOR SET COMMUTATOR</literal> va aussi configurer"
+" le commutateur de <replaceable class=\"parameter\">op_com</replaceable> pour"
+" être le commutateur cible. De la même façon, <literal>ALTER OPERATOR SET "
+"NEGATOR</literal> configurera aussi le négatif de <replaceable "
+"class=\"parameter\">op_neg</replaceable> comme opérateur cible. De ce fait, "
+"vous devez être le propriétaire de l'opérateur commutateur ou négateur, ainsi"
+" que de l'opérateur cible."
+
+#. refentry/refsect1/title
+#: ref/alter_operator.sgml:192
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/alter_operator.sgml:195
+msgid ""
+"Change the owner of a custom operator <literal>a @@ b</literal> for type "
+"<type>text</type>:"
+msgstr ""
+"Modifier le propriétaire d'un opérateur personnalisé <literal>a @@ "
+"b</literal> pour le type <type>text</type>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_operator.sgml:202
+msgid ""
+"Change the restriction and join selectivity estimator functions of a custom "
+"operator <literal>a &amp;&amp; b</literal> for type <type>int[]</type>:"
+msgstr ""
+"Modifier les fonctions de sélectivité de restriction et de jointure pour un "
+"opérateur personnalisé <literal>a &amp;&amp; b</literal> pour le type "
+"<type>int[]</type>&nbsp;::"
+
+#. refentry/refsect1/para
+#: ref/alter_operator.sgml:211
+msgid ""
+"Mark the <literal>&amp;&amp;</literal> operator as being its own commutator:"
+msgstr ""
+"Mark the <literal>&amp;&amp;</literal> operator as being its own commutator:"
+
+#. refentry/refsect1/title
+#: ref/alter_operator.sgml:221
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/alter_operator.sgml:224
+msgid ""
+"There is no <command>ALTER OPERATOR</command> statement in the SQL standard."
+msgstr ""
+"Il n'existe pas d'instructions <command>ALTER OPERATOR</command> dans le "
+"standard SQL."
+
+#. refentry/refsect1/title
+#: ref/alter_operator.sgml:230
+msgid "See Also"
+msgstr "Voir aussi"

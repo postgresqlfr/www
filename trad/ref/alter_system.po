@@ -1,0 +1,257 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 1 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. refentry/refsect1/para
+#: ref/alter_system.sgml:145
+msgid "Set the list of preloaded extension modules to be empty:"
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 1 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_system.sgml:83
+#, fuzzy
+#| msgid ""
+#| "New value of the parameter. Values can be specified as string constants, "
+#| "identifiers, numbers, or comma-separated lists of these, as appropriate for "
+#| "the particular parameter. Values that are neither numbers nor valid "
+#| "identifiers must be quoted. <literal>DEFAULT</literal> can be written to "
+#| "specify removing the parameter and its value from "
+#| "<filename>postgresql.auto.conf</filename>."
+msgid ""
+"New value of the parameter. Values can be specified as string constants, "
+"identifiers, numbers, or comma-separated lists of these, as appropriate for "
+"the particular parameter. Values that are neither numbers nor valid "
+"identifiers must be quoted. If the parameter accepts a list of values, "
+"<literal>NULL</literal> can be written to specify an empty list. "
+"<literal>DEFAULT</literal> can be written to specify removing the parameter "
+"and its value from <filename>postgresql.auto.conf</filename>."
+msgstr ""
+"Nouvelle valeur du paramètre. Les valeurs peuvent être spécifiées en tant que"
+" constantes de chaîne, identifiants, nombres ou listes de valeurs séparées "
+"par des virgules, suivant le paramètre. Les valeurs qui ne sont ni des "
+"nombres ni des identifiants valides doivent être placées entre guillemets. "
+"<literal>DEFAULT</literal> peut être utilisé pour supprimer le paramètre et "
+"sa valeur du fichier <filename>postgresql.auto.conf</filename>."
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 23 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/alter_system.sgml:8 ref/alter_system.sgml:12
+msgid "ALTER SYSTEM"
+msgstr "ALTER SYSTEM"
+
+#. refentry/refmeta
+#: ref/alter_system.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/alter_system.sgml:18
+msgid "<refname>ALTER SYSTEM</refname>"
+msgstr "<refname>ALTER SYSTEM</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/alter_system.sgml:19
+msgid "change a server configuration parameter"
+msgstr "Modifier un paramètre de configuration du serveur"
+
+#. refentry/refsect1/title
+#: ref/alter_system.sgml:32
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/alter_system.sgml:35
+msgid ""
+"<command>ALTER SYSTEM</command> is used for changing server configuration "
+"parameters across the entire database cluster. It can be more convenient than"
+" the traditional method of manually editing the "
+"<filename>postgresql.conf</filename> file. <command>ALTER SYSTEM</command> "
+"writes the given parameter setting to the "
+"<filename>postgresql.auto.conf</filename> file, which is read in addition to "
+"<filename>postgresql.conf</filename>. Setting a parameter to "
+"<literal>DEFAULT</literal>, or using the <command>RESET</command> variant, "
+"removes that configuration entry from the "
+"<filename>postgresql.auto.conf</filename> file. Use <literal>RESET "
+"ALL</literal> to remove all such configuration entries."
+msgstr ""
+"<command>ALTER SYSTEM</command> est utilisé pour modifier les paramètres de "
+"configuration du serveur pour l'instance complète. Cette méthode peut être "
+"plus pratique que la méthode traditionnelle revenant à éditer manuellement le"
+" fichier <filename>postgresql.conf</filename>. <command>ALTER "
+"SYSTEM</command> écrit la valeur du paramètre indiqué dans le fichier "
+"<filename>postgresql.auto.conf</filename>, qui est lu en plus du fichier "
+"<filename>postgresql.conf</filename>. Configurer un paramètre à "
+"<literal>DEFAULT</literal>, ou utiliser la variante <command>RESET</command>,"
+" supprime le paramètre du fichier <filename>postgresql.auto.conf</filename>. "
+"Utilisez <literal>RESET ALL</literal> pour supprimer tous les paramètres "
+"configurés dans ce fichier."
+
+#. refentry/refsect1/para
+#: ref/alter_system.sgml:49
+msgid ""
+"Values set with <command>ALTER SYSTEM</command> will be effective after the "
+"next server configuration reload, or after the next server restart in the "
+"case of parameters that can only be changed at server start. A server "
+"configuration reload can be commanded by calling the SQL function "
+"<function>pg_reload_conf()</function>, running <literal>pg_ctl "
+"reload</literal>, or sending a <systemitem>SIGHUP</systemitem> signal to the "
+"main server process."
+msgstr ""
+"Les nouvelles valeurs des paramètres configurés avec <command>ALTER "
+"SYSTEM</command> seront prises en compte après le prochain rechargement de la"
+" configuration ou le prochain redémarrage du serveur dans le cas des "
+"paramètres nécessitant un redémarrage. Un rechargement de la configuration du"
+" serveur peut se faire en appelant la fonction SQL "
+"<function>pg_reload_conf()</function>, en exécutant la commande "
+"<literal>pg_ctl reload</literal> ou en envoyant un signal "
+"<systemitem>SIGHUP</systemitem> au processus principal du serveur."
+
+#. refentry/refsect1/para
+#: ref/alter_system.sgml:58
+msgid ""
+"Only superusers and users granted <literal>ALTER SYSTEM</literal> privilege "
+"on a parameter can change it using <command>ALTER SYSTEM</command>. Also, "
+"since this command acts directly on the file system and cannot be rolled "
+"back, it is not allowed inside a transaction block or function."
+msgstr ""
+"Seuls les superutilisateurs et les utilisateurs disposant du droit "
+"<literal>ALTER SYSTEM</literal> sur un paramètre peuvent le modifier en "
+"utilisant <command>ALTER SYSTEM</command>. De plus, comme cette commande agit"
+" directement sur le système de fichiers et ne peut pas être annulée, elle "
+"n'est pas autorisée dans un bloc de transaction et dans une fonction."
+
+#. refentry/refsect1/title
+#: ref/alter_system.sgml:66
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_system.sgml:70
+msgid "<replaceable class=\"parameter\">configuration_parameter</replaceable>"
+msgstr "<replaceable class=\"parameter\">paramètre_configuration</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_system.sgml:73
+msgid ""
+"Name of a settable configuration parameter. Available parameters are "
+"documented in <xref linkend=\"runtime-config\"/>."
+msgstr ""
+"Nom d'un paramètre configurable. Les paramètres disponibles sont documentés "
+"dans <xref linkend=\"runtime-config\"/>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_system.sgml:80
+msgid "<replaceable class=\"parameter\">value</replaceable>"
+msgstr "<replaceable class=\"parameter\">valeur</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_system.sgml:94
+msgid ""
+"For some list-accepting parameters, quoted values will produce double-quoted "
+"output to preserve whitespace and commas; for others, double-quotes must be "
+"used inside single-quoted strings to get this effect."
+msgstr ""
+"Pour certains des paramètres acceptant des listes, des valeurs entre "
+"guillemets peuvent produire une sortie avec des guillemets doubles pour "
+"conserver espaces blancs et virgules&nbsp;; pour les autres, les guillemets "
+"doubles doivent être utilisés à l'intérieur de chaînes comprises entre des "
+"guillemets simples pour obtenir cet effet."
+
+#. refentry/refsect1/title
+#: ref/alter_system.sgml:105
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/alter_system.sgml:108
+msgid ""
+"This command can't be used to set <xref linkend=\"guc-data-directory\"/>, "
+"<xref linkend=\"guc-allow-alter-system\"/>, nor parameters that are not "
+"allowed in <filename>postgresql.conf</filename> (e.g., <link "
+"linkend=\"runtime-config-preset\">preset options</link>)."
+msgstr ""
+"Cette commande ne peut pas être utilisée pour configurer le paramètre <xref "
+"linkend=\"guc-data-directory\"/>, <xref linkend=\"guc-allow-alter-system\"/>,"
+" ainsi que les paramètres qui ne sont pas autorisés dans le fichier "
+"<filename>postgresql.conf</filename> (donc les <link linkend=\"runtime-"
+"config-preset\">options préconfigurées</link>)."
+
+#. refentry/refsect1/para
+#: ref/alter_system.sgml:115
+msgid ""
+"See <xref linkend=\"config-setting\"/> for other ways to set the parameters."
+msgstr ""
+"Voir <xref linkend=\"config-setting\"/> pour d'autres façons de configurer "
+"les paramètres."
+
+#. refentry/refsect1/para
+#: ref/alter_system.sgml:119
+msgid ""
+"<literal>ALTER SYSTEM</literal> can be disabled by setting <xref "
+"linkend=\"guc-allow-alter-system\"/> to <literal>off</literal>, but this is "
+"not a security mechanism (as explained in detail in the documentation for "
+"this parameter)."
+msgstr ""
+"<literal>ALTER SYSTEM</literal> peut être désactivé en configurant <xref "
+"linkend=\"guc-allow-alter-system\"/> à <literal>off</literal>, mais ceci "
+"n'est pas un mécanisme de sécurité (comme expliqué en détail dans la "
+"documentation de ce paramètre)."
+
+#. refentry/refsect1/title
+#: ref/alter_system.sgml:127
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/alter_system.sgml:130
+msgid "Set the <literal>wal_level</literal>:"
+msgstr "Configurer le paramètre <literal>wal_level</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_system.sgml:137
+msgid ""
+"Undo that, restoring whatever setting was effective in "
+"<filename>postgresql.conf</filename>:"
+msgstr ""
+"Annuler cette configuration et restaurer le paramétrage indiqué dans le "
+"fichier <filename>postgresql.conf</filename>&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/alter_system.sgml:153
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/alter_system.sgml:156
+msgid ""
+"The <command>ALTER SYSTEM</command> statement is a "
+"<productname>PostgreSQL</productname> extension."
+msgstr ""
+"La commande <command>ALTER SYSTEM</command> est une extension "
+"<productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/title
+#: ref/alter_system.sgml:162
+msgid "See Also"
+msgstr "Voir aussi"

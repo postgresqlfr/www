@@ -1,0 +1,432 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 50 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: earthdistance.sgml:4
+msgid "earthdistance &mdash; calculate great-circle distances"
+msgstr "earthdistance &mdash; calculer les distances circulaires"
+
+#. sect1/indexterm/primary
+#: earthdistance.sgml:7
+msgid "earthdistance"
+msgstr "earthdistance"
+
+#. sect1/para
+#: earthdistance.sgml:11
+msgid ""
+"The <filename>earthdistance</filename> module provides two different "
+"approaches to calculating great circle distances on the surface of the Earth."
+" The one described first depends on the <filename>cube</filename> module. The"
+" second one is based on the built-in <type>point</type> data type, using "
+"longitude and latitude for the coordinates."
+msgstr ""
+"Le module <filename>earthdistance</filename> fournit deux approches "
+"différentes pour calculer de grandes distances circulaires à la surface de la"
+" Terre. La première dépend du module <filename>cube</filename>. La seconde "
+"est basée sur le type de données interne <type>point</type> et utilise "
+"longitude et latitude pour les coordonnées."
+
+#. sect1/para
+#: earthdistance.sgml:19
+msgid ""
+"In this module, the Earth is assumed to be perfectly spherical. (If that's "
+"too inaccurate for you, you might want to look at the <application><ulink "
+"url=\"https://postgis.net/\">PostGIS</ulink></application> project.)"
+msgstr ""
+"Dans ce module, la Terre est supposée parfaitement sphérique (si cette "
+"hypothèse n'est pas acceptable, le projet <application><ulink "
+"url=\"https://postgis.net/\">PostGIS</ulink></application> doit être "
+"considéré.)"
+
+#. sect1/para
+#: earthdistance.sgml:26
+msgid ""
+"The <filename>cube</filename> module must be installed before "
+"<filename>earthdistance</filename> can be installed (although you can use the"
+" <literal>CASCADE</literal> option of <command>CREATE EXTENSION</command> to "
+"install both in one command)."
+msgstr ""
+"Le module <filename>cube</filename> doit être installé avant que "
+"<filename>earthdistance</filename> ne puisse l'être (bien que vous pouvez "
+"utiliser la clause <literal>CASCADE</literal> de <command>CREATE "
+"EXTENSION</command> pour installer les deux en une seule commande)."
+
+#. sect1/caution/para
+#: earthdistance.sgml:34
+msgid ""
+"It is strongly recommended that <filename>earthdistance</filename> and "
+"<filename>cube</filename> be installed in the same schema, and that that "
+"schema be one for which CREATE privilege has not been and will not be granted"
+" to any untrusted users. Otherwise there are installation-time security "
+"hazards if <filename>earthdistance</filename>'s schema contains objects "
+"defined by a hostile user. Furthermore, when using "
+"<filename>earthdistance</filename>'s functions after installation, the entire"
+" search path should contain only trusted schemas."
+msgstr ""
+"Il est fortement recommandé que <filename>earthdistance</filename> et "
+"<filename>cube</filename> soient installés dans le même schéma et que ce "
+"schéma n'ait pas de droit CREATE donné à un utilisateur auquel on ne ferait "
+"pas confiance. Sinon, il existe un risque au moment de l'installation pour "
+"que le schéma de <filename>earthdistance</filename> contienne des objets "
+"définis par un utilisateur hostile. De plus, lors de l'utilisation des "
+"fonctions de <filename>earthdistance</filename> après l'installation, le "
+"chemin de recherche entier devrait contenir seulement les schémas de "
+"confiance."
+
+#. sect1/sect2/title
+#: earthdistance.sgml:48
+msgid "Cube-Based Earth Distances"
+msgstr "Distances sur Terre à partir de cubes"
+
+#. sect1/sect2/para
+#: earthdistance.sgml:51
+msgid ""
+"Data is stored in cubes that are points (both corners are the same) using 3 "
+"coordinates representing the x, y, and z distance from the center of the "
+"Earth. A"
+msgstr ""
+"Les données sont stockées dans des cubes qui sont des points (les coins sont "
+"identiques), les trois coordonnées représentant la distance x, y et z au "
+"centre de la Terre. Un"
+
+#. sect1/sect2/para/glossterm
+#: earthdistance.sgml:53
+msgid "domain"
+msgstr "domaine"
+
+#. sect1/sect2/para
+#: earthdistance.sgml:54
+msgid ""
+"<type>earth</type> over type <type>cube</type> is provided, which includes "
+"constraint checks that the value meets these restrictions and is reasonably "
+"close to the actual surface of the Earth."
+msgstr ""
+"<type>earth</type> sur le type <type>cube</type> est fourni. Il inclut des "
+"contraintes de vérification pour que la valeur respecte ces restrictions et "
+"reste raisonnablement proche de la surface réelle de la Terre."
+
+#. sect1/sect2/para
+#: earthdistance.sgml:60
+msgid ""
+"The radius of the Earth is obtained from the <function>earth()</function> "
+"function. It is given in meters. But by changing this one function you can "
+"change the module to use some other units, or to use a different value of the"
+" radius that you feel is more appropriate."
+msgstr ""
+"Le rayon de la Terre, obtenu à partir de la fonction "
+"<function>earth()</function>, est donné en mètres. Il est toutefois possible "
+"de modifier le module pour changer l'unité, ou pour utiliser une autre valeur"
+" de rayon."
+
+#. sect1/sect2/para
+#: earthdistance.sgml:67
+msgid ""
+"This package has applications to astronomical databases as well. Astronomers "
+"will probably want to change <function>earth()</function> to return a radius "
+"of <literal>180/pi()</literal> so that distances are in degrees."
+msgstr ""
+"Ce paquet peut être appliqué aux bases de données d'astronomie. Les "
+"astronomes peuvent modifier <function>earth()</function> pour que le rayon "
+"renvoyé soit <literal>180/pi()</literal>, de sorte que les distances soient "
+"en degrés."
+
+#. sect1/sect2/para
+#: earthdistance.sgml:73
+msgid ""
+"Functions are provided to support input in latitude and longitude (in "
+"degrees), to support output of latitude and longitude, to calculate the great"
+" circle distance between two points and to easily specify a bounding box "
+"usable for index searches."
+msgstr ""
+"Les fonctions acceptent latitude et longitude en entrée et en sortie (en "
+"degrés), calculent la distance circulaire entre deux points et permettent de "
+"préciser facilement une boîte utilisable par les recherches par index."
+
+#. sect1/sect2/para
+#: earthdistance.sgml:80
+msgid ""
+"The provided functions are shown in <xref linkend=\"earthdistance-cube-"
+"functions\"/>."
+msgstr ""
+"Les fonctions fournies sont montrées dans <xref linkend=\"earthdistance-cube-"
+"functions\"/>."
+
+#. sect1/sect2/table/title
+#: earthdistance.sgml:85
+msgid "Cube-Based Earthdistance Functions"
+msgstr "Fonctions earthdistance par cubes"
+
+#. sect1/sect2/table/tgroup/thead/row/entry/para
+#: earthdistance.sgml:90
+msgid "Function"
+msgstr "Fonction"
+
+#. sect1/sect2/table/tgroup/thead/row/entry/para
+#: earthdistance.sgml:93 earthdistance.sgml:231
+msgid "Description"
+msgstr "Description"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: earthdistance.sgml:101
+msgid "earth"
+msgstr "earth"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: earthdistance.sgml:102
+msgid "<function>earth</function> () <returnvalue>float8</returnvalue>"
+msgstr "<function>earth</function> () <returnvalue>float8</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: earthdistance.sgml:106
+msgid "Returns the assumed radius of the Earth."
+msgstr "Renvoie le rayon estimé de la Terre."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: earthdistance.sgml:112
+msgid "sec_to_gc"
+msgstr "sec_to_gc"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: earthdistance.sgml:113
+msgid ""
+"<function>sec_to_gc</function> ( <type>float8</type> ) "
+"<returnvalue>float8</returnvalue>"
+msgstr ""
+"<function>sec_to_gc</function> ( <type>float8</type> ) "
+"<returnvalue>float8</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: earthdistance.sgml:117
+msgid ""
+"Converts the normal straight line (secant) distance between two points on the"
+" surface of the Earth to the great circle distance between them."
+msgstr ""
+"Convertit la distance en ligne droite (sécant) entre deux points à la surface"
+" de la Terre en distance circulaire."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: earthdistance.sgml:125
+msgid "gc_to_sec"
+msgstr "gc_to_sec"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: earthdistance.sgml:126
+msgid ""
+"<function>gc_to_sec</function> ( <type>float8</type> ) "
+"<returnvalue>float8</returnvalue>"
+msgstr ""
+"<function>gc_to_sec</function> ( <type>float8</type> ) "
+"<returnvalue>float8</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: earthdistance.sgml:130
+msgid ""
+"Converts the great circle distance between two points on the surface of the "
+"Earth to the normal straight line (secant) distance between them."
+msgstr ""
+"Convertit la distance circulaire entre deux points à la surface de la Terre "
+"en une distance en ligne droite (sécant)."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: earthdistance.sgml:138
+msgid "ll_to_earth"
+msgstr "ll_to_earth"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: earthdistance.sgml:139
+msgid ""
+"<function>ll_to_earth</function> ( <type>float8</type>, <type>float8</type> )"
+" <returnvalue>earth</returnvalue>"
+msgstr ""
+"<function>ll_to_earth</function> ( <type>float8</type>, <type>float8</type> )"
+" <returnvalue>earth</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: earthdistance.sgml:143
+msgid ""
+"Returns the location of a point on the surface of the Earth given its "
+"latitude (argument 1) and longitude (argument 2) in degrees."
+msgstr ""
+"Renvoie l'emplacement d'un point à la surface de la Terre étant données sa "
+"latitude (argument 1) et sa longitude (argument 2) en degrés."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: earthdistance.sgml:150
+msgid "latitude"
+msgstr "latitude"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: earthdistance.sgml:151
+msgid ""
+"<function>latitude</function> ( <type>earth</type> ) "
+"<returnvalue>float8</returnvalue>"
+msgstr ""
+"<function>latitude</function> ( <type>earth</type> ) "
+"<returnvalue>float8</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: earthdistance.sgml:155
+msgid "Returns the latitude in degrees of a point on the surface of the Earth."
+msgstr "Renvoie la latitude en degrés d'un point à la surface de la Terre."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: earthdistance.sgml:162
+msgid "longitude"
+msgstr "longitude"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: earthdistance.sgml:163
+msgid ""
+"<function>longitude</function> ( <type>earth</type> ) "
+"<returnvalue>float8</returnvalue>"
+msgstr ""
+"<function>longitude</function> ( <type>earth</type> ) "
+"<returnvalue>float8</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: earthdistance.sgml:167
+msgid ""
+"Returns the longitude in degrees of a point on the surface of the Earth."
+msgstr "Renvoie la longitude en degrés d'un point à la surface de la Terre."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: earthdistance.sgml:174
+msgid "earth_distance"
+msgstr "earth_distance"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: earthdistance.sgml:175
+msgid ""
+"<function>earth_distance</function> ( <type>earth</type>, <type>earth</type> "
+") <returnvalue>float8</returnvalue>"
+msgstr ""
+"<function>earth_distance</function> ( <type>earth</type>, <type>earth</type> "
+") <returnvalue>float8</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: earthdistance.sgml:179
+msgid ""
+"Returns the great circle distance between two points on the surface of the "
+"Earth."
+msgstr ""
+"Renvoie la distance circulaire entre deux points à la surface de la Terre."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: earthdistance.sgml:186
+msgid "earth_box"
+msgstr "earth_box"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: earthdistance.sgml:187
+msgid ""
+"<function>earth_box</function> ( <type>earth</type>, <type>float8</type> ) "
+"<returnvalue>cube</returnvalue>"
+msgstr ""
+"<function>earth_box</function> ( <type>earth</type>, <type>float8</type> ) "
+"<returnvalue>cube</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: earthdistance.sgml:191
+msgid ""
+"Returns a box suitable for an indexed search using the <type>cube</type> "
+"<literal>@&gt;</literal> operator for points within a given great circle "
+"distance of a location. Some points in this box are further than the "
+"specified great circle distance from the location, so a second check using "
+"<function>earth_distance</function> should be included in the query."
+msgstr ""
+"Renvoie une boîte autorisant une recherche par index avec l'opérateur "
+"<literal>@&gt;</literal> du type cube pour les points situés au maximum à une"
+" distance circulaire donnée d'un emplacement. Certains points de cette boîte "
+"sont plus éloignés que la distance circulaire indiquée. Une deuxième "
+"vérification utilisant <function>earth_distance</function> doit, donc, être "
+"incluse dans la requête."
+
+#. sect1/sect2/title
+#: earthdistance.sgml:206
+msgid "Point-Based Earth Distances"
+msgstr "Distances sur Terre à partir de points"
+
+#. sect1/sect2/para
+#: earthdistance.sgml:209
+msgid ""
+"The second part of the module relies on representing Earth locations as "
+"values of type <type>point</type>, in which the first component is taken to "
+"represent longitude in degrees, and the second component is taken to "
+"represent latitude in degrees. Points are taken as (longitude, latitude) and "
+"not vice versa because longitude is closer to the intuitive idea of x-axis "
+"and latitude to y-axis."
+msgstr ""
+"La seconde partie du module se fonde sur la représentation des emplacements "
+"sur Terre comme valeurs de type <type>point</type>, pour lesquelles le "
+"premier composant représente la longitude en degrés, et le second la latitude"
+" en degrés. Les points ont la forme (longitude, latitude) et non l'inverse, "
+"car intuitivement, la longitude se compare à l'axe X, la latitude à l'axe Y."
+
+#. sect1/sect2/para
+#: earthdistance.sgml:218
+msgid ""
+"A single operator is provided, shown in <xref linkend=\"earthdistance-point-"
+"operators\"/>."
+msgstr ""
+"Un opérateur unique est fourni, il est indiqué dans <xref "
+"linkend=\"earthdistance-point-operators\"/>."
+
+#. sect1/sect2/table/title
+#: earthdistance.sgml:223
+msgid "Point-Based Earthdistance Operators"
+msgstr "Opérateurs earthdistance par points"
+
+#. sect1/sect2/table/tgroup/thead/row/entry/para
+#: earthdistance.sgml:228
+msgid "Operator"
+msgstr "Opérateur"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: earthdistance.sgml:238
+msgid ""
+"<type>point</type> <literal>&lt;@&gt;</literal> <type>point</type> "
+"<returnvalue>float8</returnvalue>"
+msgstr ""
+"<type>point</type> <literal>&lt;@&gt;</literal> <type>point</type> "
+"<returnvalue>float8</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: earthdistance.sgml:242
+msgid ""
+"Computes the distance in statute miles between two points on the Earth's "
+"surface."
+msgstr "Donne la distance en miles entre deux points à la surface de la Terre."
+
+#. sect1/sect2/para
+#: earthdistance.sgml:251
+msgid ""
+"Note that unlike the <type>cube</type>-based part of the module, units are "
+"hardwired here: changing the <function>earth()</function> function will not "
+"affect the results of this operator."
+msgstr ""
+"Contrairement à la partie fondée sur <type>cube</type>, les unités ne sont "
+"pas modifiables&nbsp;: une modification de la fonction "
+"<function>earth()</function> n'affecte pas les résultats de l'opérateur."
+
+#. sect1/sect2/para
+#: earthdistance.sgml:257
+msgid ""
+"One disadvantage of the longitude/latitude representation is that you need to"
+" be careful about the edge conditions near the poles and near +/- 180 degrees"
+" of longitude. The <type>cube</type>-based representation avoids these "
+"discontinuities."
+msgstr ""
+"La représentation longitude/latitude a pour inconvénient d'obliger à tenir "
+"compte des conditions particulières près des pôles et près des longitudes de "
+"+/- 180 degrés. La représentation par <type>cube</type> évite ces "
+"discontinuités."

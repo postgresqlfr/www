@@ -1,0 +1,418 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 56 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/dropuser.sgml:8
+msgid "dropuser"
+msgstr "dropuser"
+
+#. refentry/refmeta/refentrytitle
+#: ref/dropuser.sgml:12
+msgid "<application>dropuser</application>"
+msgstr "<application>dropuser</application>"
+
+#. refentry/refmeta
+#: ref/dropuser.sgml:13
+msgid "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+msgstr "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/dropuser.sgml:18
+msgid "<refname>dropuser</refname>"
+msgstr "<refname>dropuser</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/dropuser.sgml:19
+msgid "remove a <productname>PostgreSQL</productname> user account"
+msgstr "Supprimer un compte utilisateur <productname>PostgreSQL</productname>"
+
+#. refentry/refsect1/title
+#: ref/dropuser.sgml:33
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/dropuser.sgml:36
+msgid ""
+"<application>dropuser</application> removes an existing "
+"<productname>PostgreSQL</productname> user. Superusers can use this command "
+"to remove any role; otherwise, only non-superuser roles can be removed, and "
+"only by a user who possesses the <literal>CREATEROLE</literal> privilege and "
+"has been granted <literal>ADMIN OPTION</literal> on the target role."
+msgstr ""
+"<application>dropuser</application> supprime un utilisateur. Les "
+"superutilisateurs peuvent utiliser cette commande pour supprimer tout rôle. "
+"Un utilisateur qui cherche à supprimer un rôle peut uniquement supprimer des "
+"rôles non superutilsiateur. L'utilisateur doit être connecté avec un rôle qui"
+" possède l'attribut <literal>CREATEROLE</literal> et doit avoir l'option "
+"<literal>ADMIN OPTION</literal> sur le rôle cible."
+
+#. refentry/refsect1/para
+#: ref/dropuser.sgml:45
+msgid ""
+"<application>dropuser</application> is a wrapper around the "
+"<acronym>SQL</acronym> command <link linkend=\"sql-droprole\"><command>DROP "
+"ROLE</command></link>. There is no effective difference between dropping "
+"users via this utility and via other methods for accessing the server."
+msgstr ""
+"<application>dropuser</application> est un enrobage de la commande "
+"<acronym>SQL</acronym> <link linkend=\"sql-droprole\"><command>DROP "
+"ROLE</command></link>. Il n'y a pas de différence réelle entre la suppression"
+" des utilisateurs à l'aide de cet outil ou à l'aide d'autres méthodes d'accès"
+" au serveur."
+
+#. refentry/refsect1/title
+#: ref/dropuser.sgml:55
+msgid "Options"
+msgstr "Options"
+
+#. refentry/refsect1/para
+#: ref/dropuser.sgml:58
+msgid ""
+"<application>dropuser</application> accepts the following command-line "
+"arguments:"
+msgstr ""
+"<application>dropuser</application> accepte les arguments suivants en ligne "
+"de commande&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/dropuser.sgml:62
+msgid "<replaceable class=\"parameter\">username</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_utilisateur</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/dropuser.sgml:65
+msgid ""
+"Specifies the name of the <productname>PostgreSQL</productname> user to be "
+"removed. You will be prompted for a name if none is specified on the command "
+"line and the <option>-i</option>/<option>--interactive</option> option is "
+"used."
+msgstr ""
+"Le nom de l'utilisateur <productname>PostgreSQL</productname> à supprimer. Un"
+" nom est demandé s'il n'est pas fourni sur la ligne de commande et que "
+"l'option <option>-i</option> / <option>--interactive</option> est utilisé."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/dropuser.sgml:74
+msgid "<option>-e</option>"
+msgstr "<option>-e</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/dropuser.sgml:75
+msgid "<option>--echo</option>"
+msgstr "<option>--echo</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/dropuser.sgml:78
+msgid ""
+"Echo the commands that <application>dropuser</application> generates and "
+"sends to the server."
+msgstr ""
+"Les commandes engendrées et envoyées au serveur par "
+"<application>dropuser</application> sont affichées."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/dropuser.sgml:85
+msgid "<option>-i</option>"
+msgstr "<option>-i</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/dropuser.sgml:86
+msgid "<option>--interactive</option>"
+msgstr "<option>--interactive</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/dropuser.sgml:89
+msgid ""
+"Prompt for confirmation before actually removing the user, and prompt for the"
+" user name if none is specified on the command line."
+msgstr ""
+"Une confirmation est demandée avant la suppression effective de "
+"l'utilisateur. La commande demande aussi le nom de l'utilisateur si aucun nom"
+" n'a été fourni sur la ligne de commande."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/dropuser.sgml:96
+msgid "<option>-V</option>"
+msgstr "<option>-V</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/dropuser.sgml:97
+msgid "<option>--version</option>"
+msgstr "<option>--version</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/dropuser.sgml:100
+msgid "Print the <application>dropuser</application> version and exit."
+msgstr "Affiche la version de <application>dropuser</application> puis quitte."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/dropuser.sgml:106
+msgid "<option>--if-exists</option>"
+msgstr "<option>--if-exists</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/dropuser.sgml:109
+msgid ""
+"Do not throw an error if the user does not exist. A notice is issued in this "
+"case."
+msgstr ""
+"Ne renvoie pas d'erreur si l'utilisateur n'existe pas. Un message "
+"d'avertissement est envoyé dans ce cas."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/dropuser.sgml:117
+msgid "<option>--help</option>"
+msgstr "<option>--help</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/dropuser.sgml:120
+msgid ""
+"Show help about <application>dropuser</application> command line arguments, "
+"and exit."
+msgstr ""
+"Affiche l'aide sur les arguments en ligne de commande de "
+"<application>dropuser</application>, puis quitte"
+
+#. refentry/refsect1/para
+#: ref/dropuser.sgml:130
+msgid ""
+"<application>dropuser</application> also accepts the following command-line "
+"arguments for connection parameters:"
+msgstr ""
+"<application>dropuser</application> accepte aussi les arguments suivants en "
+"ligne de commande pour les paramètres de connexion&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/dropuser.sgml:135
+msgid "<option>-h <replaceable class=\"parameter\">host</replaceable></option>"
+msgstr "<option>-h <replaceable class=\"parameter\">hôte</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/dropuser.sgml:136
+msgid "<option>--host=<replaceable class=\"parameter\">host</replaceable></option>"
+msgstr ""
+"<option>--host=<replaceable class=\"parameter\">hôte</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/dropuser.sgml:139
+msgid ""
+"Specifies the host name of the machine on which the server is running. If the"
+" value begins with a slash, it is used as the directory for the Unix domain "
+"socket."
+msgstr ""
+"Le nom de la machine hôte sur laquelle le serveur fonctionne. Si la valeur "
+"commence par une barre oblique (slash), elle est utilisée comme répertoire du"
+" socket de domaine Unix."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/dropuser.sgml:148
+msgid "<option>-p <replaceable class=\"parameter\">port</replaceable></option>"
+msgstr "<option>-p <replaceable class=\"parameter\">port</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/dropuser.sgml:149
+msgid "<option>--port=<replaceable class=\"parameter\">port</replaceable></option>"
+msgstr ""
+"<option>--port=<replaceable class=\"parameter\">port</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/dropuser.sgml:152
+msgid ""
+"Specifies the TCP port or local Unix domain socket file extension on which "
+"the server is listening for connections."
+msgstr ""
+"Le port TCP ou l'extension du fichier du socket local de domaine Unix sur "
+"lequel le serveur attend les connexions."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/dropuser.sgml:160
+msgid "<option>-U <replaceable class=\"parameter\">username</replaceable></option>"
+msgstr ""
+"<option>-U <replaceable "
+"class=\"parameter\">nom_utilisateur</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/dropuser.sgml:161
+msgid ""
+"<option>--username=<replaceable "
+"class=\"parameter\">username</replaceable></option>"
+msgstr ""
+"<option>--username=<replaceable "
+"class=\"parameter\">nom_utilisateur</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/dropuser.sgml:164
+msgid "User name to connect as (not the user name to drop)."
+msgstr "Le nom de l'utilisateur utilisé pour la connexion."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/dropuser.sgml:170
+msgid "<option>-w</option>"
+msgstr "<option>-w</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/dropuser.sgml:171
+msgid "<option>--no-password</option>"
+msgstr "<option>--no-password</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/dropuser.sgml:174
+msgid ""
+"Never issue a password prompt. If the server requires password authentication"
+" and a password is not available by other means such as a "
+"<filename>.pgpass</filename> file, the connection attempt will fail. This "
+"option can be useful in batch jobs and scripts where no user is present to "
+"enter a password."
+msgstr ""
+"Ne demande jamais un mot de passe. Si le serveur en réclame un pour "
+"l'authentification et qu'un mot de passe n'est pas disponible d'une autre "
+"façon (par exemple avec le fichier <filename>.pgpass</filename>), la "
+"tentative de connexion échouera. Cette option peut être utile pour les "
+"scripts où aucun utilisateur n'est présent pour saisir un mot de passe."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/dropuser.sgml:185
+msgid "<option>-W</option>"
+msgstr "<option>-W</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/dropuser.sgml:186
+msgid "<option>--password</option>"
+msgstr "<option>--password</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/dropuser.sgml:189
+msgid ""
+"Force <application>dropuser</application> to prompt for a password before "
+"connecting to a database."
+msgstr ""
+"Force <application>dropuser</application> à demander un mot de passe avant la"
+" connexion à une base de données."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/dropuser.sgml:194
+msgid ""
+"This option is never essential, since <application>dropuser</application> "
+"will automatically prompt for a password if the server demands password "
+"authentication. However, <application>dropuser</application> will waste a "
+"connection attempt finding out that the server wants a password. In some "
+"cases it is worth typing <option>-W</option> to avoid the extra connection "
+"attempt."
+msgstr ""
+"Cette option n'est jamais obligatoire car <application>dropuser</application>"
+" demandera automatiquement un mot de passe si le serveur exige une "
+"authentification par mot de passe. Néanmoins, "
+"<application>dropuser</application> perdra une tentative de connexion pour "
+"trouver que le serveur veut un mot de passe. Dans certains cas, il est "
+"préférable d'ajouter l'option <option>-W</option> pour éviter la tentative de"
+" connexion."
+
+#. refentry/refsect1/title
+#: ref/dropuser.sgml:210
+msgid "Environment"
+msgstr "Environnement"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/dropuser.sgml:214
+msgid "<envar>PGHOST</envar>"
+msgstr "<envar>PGHOST</envar>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/dropuser.sgml:215
+msgid "<envar>PGPORT</envar>"
+msgstr "<envar>PGPORT</envar>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/dropuser.sgml:216
+msgid "<envar>PGUSER</envar>"
+msgstr "<envar>PGUSER</envar>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/dropuser.sgml:220
+msgid "Default connection parameters"
+msgstr "Paramètres de connexion par défaut."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/dropuser.sgml:226
+msgid "<envar>PG_COLOR</envar>"
+msgstr "<envar>PG_COLOR</envar>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/dropuser.sgml:229
+msgid ""
+"Specifies whether to use color in diagnostic messages. Possible values are "
+"<literal>always</literal>, <literal>auto</literal> and "
+"<literal>never</literal>."
+msgstr ""
+"Spécifie s'il faut utiliser de la couleur dans les messages de diagnostic. "
+"Les valeurs possibles sont <literal>always</literal>, "
+"<literal>auto</literal>, <literal>never</literal>."
+
+#. refentry/refsect1/para
+#: ref/dropuser.sgml:238
+msgid ""
+"This utility, like most other <productname>PostgreSQL</productname> "
+"utilities, also uses the environment variables supported by "
+"<application>libpq</application> (see <xref linkend=\"libpq-envars\"/>)."
+msgstr ""
+"Cet utilitaire, comme la plupart des autres utilitaires "
+"<productname>PostgreSQL</productname>, utilise également les variables "
+"d'environnement supportées par <application>libpq</application> (voir <xref "
+"linkend=\"libpq-envars\"/>)."
+
+#. refentry/refsect1/title
+#: ref/dropuser.sgml:247
+msgid "Diagnostics"
+msgstr "Diagnostics"
+
+#. refentry/refsect1/para
+#: ref/dropuser.sgml:250
+msgid ""
+"In case of difficulty, see <xref linkend=\"sql-droprole\"/> and <xref "
+"linkend=\"app-psql\"/> for discussions of potential problems and error "
+"messages. The database server must be running at the targeted host. Also, any"
+" default connection settings and environment variables used by the "
+"<application>libpq</application> front-end library will apply."
+msgstr ""
+"En cas de difficultés, il peut être utile de consulter <xref linkend=\"sql-"
+"droprole\"/> et <xref linkend=\"app-psql\"/>, sections présentant les "
+"problèmes éventuels et les messages d'erreur."
+
+#. refentry/refsect1/title
+#: ref/dropuser.sgml:263
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/dropuser.sgml:266
+msgid "To remove user <literal>joe</literal> from the default database server:"
+msgstr ""
+"Supprimer l'utilisateur <literal>joe</literal> de la base de données par "
+"défaut&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/dropuser.sgml:274
+msgid ""
+"To remove user <literal>joe</literal> using the server on host "
+"<literal>eden</literal>, port 5000, with verification and a peek at the "
+"underlying command:"
+msgstr ""
+"Supprimer l'utilisateur <literal>joe</literal> sur le serveur hébergé sur "
+"l'hôte <literal>eden</literal>, qui écoute sur le port 5000, avec demande de "
+"confirmation et affichage de la commande sous-jacente&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/dropuser.sgml:287
+msgid "See Also"
+msgstr "Voir aussi"

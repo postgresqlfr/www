@@ -1,0 +1,157 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 23 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: func/func-logical.sgml:2
+msgid "Logical Operators"
+msgstr "Opérateurs logiques"
+
+#. sect1/indexterm/primary
+#: func/func-logical.sgml:5
+msgid "operator"
+msgstr "opérateur"
+
+#. sect1/indexterm/secondary
+#: func/func-logical.sgml:6
+msgid "logical"
+msgstr "logical"
+
+#. sect1/indexterm/primary
+#: func/func-logical.sgml:10
+msgid "Boolean"
+msgstr "boolean"
+
+#. sect1/indexterm/secondary
+#: func/func-logical.sgml:11
+msgid "operators"
+msgstr "opérateurs"
+
+#. sect1/indexterm/see
+#: func/func-logical.sgml:12
+msgid "operators, logical"
+msgstr "opérateurs, logique"
+
+#. sect1/para
+#: func/func-logical.sgml:16
+msgid "The usual logical operators are available:"
+msgstr "Les opérateurs logiques habituels sont disponibles&nbsp;:"
+
+#. sect1/para/indexterm/primary
+#: func/func-logical.sgml:19
+msgid "AND (operator)"
+msgstr "AND (opérateur)"
+
+#. sect1/para/indexterm/primary
+#: func/func-logical.sgml:23
+msgid "OR (operator)"
+msgstr "OR (opérateur)"
+
+#. sect1/para/indexterm/primary
+#: func/func-logical.sgml:27
+msgid "NOT (operator)"
+msgstr "NOT (opérateur)"
+
+#. sect1/para/indexterm/primary
+#: func/func-logical.sgml:31
+msgid "conjunction"
+msgstr "conjunction"
+
+#. sect1/para/indexterm/primary
+#: func/func-logical.sgml:35
+msgid "disjunction"
+msgstr "disjunction"
+
+#. sect1/para/indexterm/primary
+#: func/func-logical.sgml:39
+msgid "negation"
+msgstr "negation"
+
+#. sect1/para
+#: func/func-logical.sgml:48
+msgid ""
+"<acronym>SQL</acronym> uses a three-valued logic system with true, false, and"
+" <literal>null</literal>, which represents <quote>unknown</quote>. Observe "
+"the following truth tables:"
+msgstr ""
+"Le <acronym>SQL</acronym> utilise un système logique en trois valeurs, avec "
+"true, false et <literal>null</literal>, qui représente une valeur "
+"<quote>inconnue</quote>. Voici les tables de vérités&nbsp;:"
+
+#. sect1/para/informaltable/tgroup/thead/row/entry
+#: func/func-logical.sgml:56 func/func-logical.sgml:113
+msgid "<replaceable>a</replaceable>"
+msgstr "<replaceable>a</replaceable>"
+
+#. sect1/para/informaltable/tgroup/thead/row/entry
+#: func/func-logical.sgml:57
+msgid "<replaceable>b</replaceable>"
+msgstr "<replaceable>b</replaceable>"
+
+#. sect1/para/informaltable/tgroup/thead/row/entry
+#: func/func-logical.sgml:58
+msgid "<replaceable>a</replaceable> AND <replaceable>b</replaceable>"
+msgstr "<replaceable>a</replaceable> AND <replaceable>b</replaceable>"
+
+#. sect1/para/informaltable/tgroup/thead/row/entry
+#: func/func-logical.sgml:59
+msgid "<replaceable>a</replaceable> OR <replaceable>b</replaceable>"
+msgstr "<replaceable>a</replaceable> OR <replaceable>b</replaceable>"
+
+#. sect1/para/informaltable/tgroup/tbody/row/entry
+#: func/func-logical.sgml:65 func/func-logical.sgml:66
+#: func/func-logical.sgml:67 func/func-logical.sgml:68
+#: func/func-logical.sgml:72 func/func-logical.sgml:75
+#: func/func-logical.sgml:79 func/func-logical.sgml:82
+#: func/func-logical.sgml:120 func/func-logical.sgml:126
+msgid "TRUE"
+msgstr "TRUE"
+
+#. sect1/para/informaltable/tgroup/tbody/row/entry
+#: func/func-logical.sgml:73 func/func-logical.sgml:74
+#: func/func-logical.sgml:86 func/func-logical.sgml:87
+#: func/func-logical.sgml:88 func/func-logical.sgml:89
+#: func/func-logical.sgml:93 func/func-logical.sgml:95
+#: func/func-logical.sgml:121 func/func-logical.sgml:125
+msgid "FALSE"
+msgstr "FALSE"
+
+#. sect1/para/informaltable/tgroup/tbody/row/entry
+#: func/func-logical.sgml:80 func/func-logical.sgml:81
+#: func/func-logical.sgml:94 func/func-logical.sgml:96
+#: func/func-logical.sgml:100 func/func-logical.sgml:101
+#: func/func-logical.sgml:102 func/func-logical.sgml:103
+#: func/func-logical.sgml:130 func/func-logical.sgml:131
+msgid "NULL"
+msgstr "NULL"
+
+#. sect1/para/informaltable/tgroup/thead/row/entry
+#: func/func-logical.sgml:114
+msgid "NOT <replaceable>a</replaceable>"
+msgstr "NOT <replaceable>a</replaceable>"
+
+#. sect1/para
+#: func/func-logical.sgml:139
+msgid ""
+"The operators <literal>AND</literal> and <literal>OR</literal> are "
+"commutative, that is, you can switch the left and right operands without "
+"affecting the result. (However, it is not guaranteed that the left operand is"
+" evaluated before the right operand. See <xref linkend=\"syntax-express-"
+"eval\"/> for more information about the order of evaluation of "
+"subexpressions.)"
+msgstr ""
+"Les opérateurs <literal>AND</literal> et <literal>OR</literal> sont "
+"commutatifs, c'est-à-dire que vous pouvez intervertir les opérandes gauche et"
+" droit sans changer le résultat. (Néanmoins, il n'est pas garanti que "
+"l'opérande gauche est évaluée avant l'opérande droit. Voir <xref "
+"linkend=\"syntax-express-eval\"/> pour plus d'informations sur l'ordre "
+"d'évaluation des sous-expressions.)"

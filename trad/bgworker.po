@@ -1,0 +1,650 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 9 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. chapter/para/variablelist/varlistentry/term
+#: bgworker.sgml:112
+msgid "<literal>BGWORKER_INTERRUPTIBLE</literal>"
+msgstr ""
+
+#. chapter/para/variablelist/varlistentry/listitem/para/indexterm/primary
+#: bgworker.sgml:115
+msgid "BGWORKER_INTERRUPTIBLE"
+msgstr ""
+
+#. chapter/para/variablelist/varlistentry/listitem/para
+#: bgworker.sgml:116
+msgid ""
+"Requests termination of the background worker when its connected database is "
+"dropped, renamed, moved to a different tablespace, or used as a template for "
+"<command>CREATE DATABASE</command>. Specifically, a termination signal is "
+"sent when any of these commands affect the worker's database:"
+msgstr ""
+
+#. chapter/para/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para
+#: bgworker.sgml:121
+msgid "<command>DROP DATABASE</command>"
+msgstr ""
+
+#. chapter/para/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para
+#: bgworker.sgml:122
+msgid "<command>ALTER DATABASE RENAME TO</command>"
+msgstr ""
+
+#. chapter/para/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para
+#: bgworker.sgml:124
+msgid "<command>ALTER DATABASE SET TABLESPACE</command>"
+msgstr ""
+
+#. chapter/para/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para
+#: bgworker.sgml:126
+msgid "<command>CREATE DATABASE</command>"
+msgstr ""
+
+#. chapter/para/variablelist/varlistentry/listitem/para
+#: bgworker.sgml:128
+msgid ""
+"The worker is then restarted or unregistered as after any other exit, "
+"depending on its exit code and <structfield>bgw_restart_time</structfield>. "
+"Requires both <literal>BGWORKER_SHMEM_ACCESS</literal> and "
+"<literal>BGWORKER_BACKEND_DATABASE_CONNECTION</literal>."
+msgstr ""
+
+#. chapter/para
+#: bgworker.sgml:248
+msgid ""
+"The default signal handlers merely set interrupt flags that are processed "
+"later by <function>CHECK_FOR_INTERRUPTS()</function>. "
+"<function>CHECK_FOR_INTERRUPTS()</function> should be called in any long-"
+"running loop to ensure that the background worker doesn't prevent the system "
+"from shutting down in a timely fashion."
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 1 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. chapter/para
+#: bgworker.sgml:237
+#, fuzzy
+#| msgid ""
+#| "Signals are initially blocked when control reaches the background worker's "
+#| "main function, and must be unblocked by it; this is to allow the process to "
+#| "customize its signal handlers, if necessary. Signals can be unblocked in the "
+#| "new process by calling <function>BackgroundWorkerUnblockSignals</function> "
+#| "and blocked by calling <function>BackgroundWorkerBlockSignals</function>."
+msgid ""
+"A well-behaved background worker must react promptly to standard signals that"
+" the postmaster uses to control its child processes. Signals are initially "
+"blocked when control reaches the background worker's main function, and must "
+"be unblocked by it; this is to allow the process to customize its signal "
+"handlers, if necessary. Signals can be unblocked in the new process by "
+"calling <function>BackgroundWorkerUnblockSignals</function> and blocked by "
+"calling <function>BackgroundWorkerBlockSignals</function>."
+msgstr ""
+"Les signaux sont initialement bloqués jusqu'à ce que le contrôle atteigne la "
+"fonction principale du background worker, et doivent être débloqués par "
+"elle&nbsp;; cela permet une personnalisation des gestionnaires de signaux du "
+"processus, si nécessaire. Les signaux peuvent être débloqués dans le nouveau "
+"processus en appellant <function>BackgroundWorkerUnblockSignals</function> et"
+" bloqués en appelant <function>BackgroundWorkerBlockSignals</function>."
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 30 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. chapter/title
+#: bgworker.sgml:4
+msgid "Background Worker Processes"
+msgstr "Processus en tâche de fond (background worker)"
+
+#. chapter/indexterm/primary
+#: bgworker.sgml:7
+msgid "Background workers"
+msgstr "Background workers"
+
+#. chapter/para
+#: bgworker.sgml:11
+msgid ""
+"PostgreSQL can be extended to run user-supplied code in separate processes. "
+"Such processes are started, stopped and monitored by "
+"<command>postgres</command>, which permits them to have a lifetime closely "
+"linked to the server's status. These processes are attached to "
+"<productname>PostgreSQL</productname>'s shared memory area and have the "
+"option to connect to databases internally; they can also run multiple "
+"transactions serially, just like a regular client-connected server process. "
+"Also, by linking to <application>libpq</application> they can connect to the "
+"server and behave like a regular client application."
+msgstr ""
+"PostgreSQL peut être étendu pour lancer du code utilisateur dans des "
+"processus séparés. Ces processus sont démarrés, arrêtés et supervisés par "
+"<command>postgres</command>, ce qui leur permet d'avoir un cycle de vie "
+"étroitement lié au statut du serveur. Ces processus sont attachés à la zone "
+"de mémoire partagée de <productname>PostgreSQL</productname> et ont l'option "
+"de se connecter aux bases de manière interne&nbsp;; ils peuvent également "
+"exécuter de multiples transactions séquentiellement, comme n'importe quel "
+"processus client standard connecté au serveur. De plus, en se liant avec la "
+"bibliothèque <application>libpq</application>, ils peuvent se connecter au "
+"serveur et se comporter comme une application cliente standard."
+
+#. chapter/warning/para
+#: bgworker.sgml:23
+msgid ""
+"There are considerable robustness and security risks in using background "
+"worker processes because, being written in the <literal>C</literal> language,"
+" they have unrestricted access to data. Administrators wishing to enable "
+"modules that include background worker processes should exercise extreme "
+"caution. Only carefully audited modules should be permitted to run background"
+" worker processes."
+msgstr ""
+"Il y a de considérables risques de robustesse et sécurité lorsque l'on "
+"utilise des processus background worker. En effet, ceux-ci étant écrits en "
+"langage <literal>C</literal>, ils ont un accès total aux données. Les "
+"administrateurs désirant activer des modules incluant des processus "
+"background worker devraient prendre énormément de précautions. Seuls les "
+"modules soigneusement testés devraient être autorisés à lancer des processus "
+"background worker."
+
+#. chapter/para
+#: bgworker.sgml:33
+msgid ""
+"Background workers can be initialized at the time that "
+"<productname>PostgreSQL</productname> is started by including the module name"
+" in <varname>shared_preload_libraries</varname>. A module wishing to run a "
+"background worker can register it by calling "
+"<function>RegisterBackgroundWorker(<type>BackgroundWorker</type> "
+"*<parameter>worker</parameter>)</function> from its "
+"<function>_PG_init()</function> function. Background workers can also be "
+"started after the system is up and running by calling "
+"<function>RegisterDynamicBackgroundWorker(<type>BackgroundWorker</type> "
+"*<parameter>worker</parameter>, <type>BackgroundWorkerHandle</type> "
+"**<parameter>handle</parameter>)</function>. Unlike "
+"<function>RegisterBackgroundWorker</function>, which can only be called from "
+"within the postmaster process, "
+"<function>RegisterDynamicBackgroundWorker</function> must be called from a "
+"regular backend or another background worker."
+msgstr ""
+"Les processus en tâche de fond peuvent être initialisés au moment où "
+"<productname>PostgreSQL</productname> est démarré en incluant le nom du "
+"module dans <varname>shared_preload_libraries</varname>. Un module qui "
+"souhaite fonctionner comme un processus en tâche de fond peut s'enregistrer "
+"en appelant <function>RegisterBackgroundWorker(<type>BackgroundWorker</type> "
+"<parameter>*worker</parameter>)</function> dans son "
+"<function>_PG_init()</function>. Les processus en tâche de fond peuvent "
+"également être démarrés après que le système ait démarré et soit en "
+"fonctionnement en appelant la fonction "
+"<function>RegisterDynamicBackgroundWorker( <type>BackgroundWorker</type> "
+"<parameter>*worker</parameter>, <type>BackgroundWorkerHandle</type> "
+"<parameter>**handle</parameter>)</function>. À la différence de "
+"<function>RegisterBackgroundWorker</function>, qui ne peut être appelée que "
+"depuis le processus "
+"postmaster,<function>RegisterDynamicBackgroundWorker</function> doit être "
+"appelée depuis un processus client standard ou un processus en tâche de fond."
+
+#. chapter/para
+#: bgworker.sgml:52
+msgid ""
+"The structure <structname>BackgroundWorker</structname> is defined thus:"
+msgstr ""
+"La structure <structname>BackgroundWorker</structname> est définie "
+"ainsi&nbsp;:"
+
+#. chapter/para
+#: bgworker.sgml:72
+msgid ""
+"<structfield>bgw_name</structfield> and <structfield>bgw_type</structfield> "
+"are strings to be used in log messages, process listings and similar "
+"contexts. <structfield>bgw_type</structfield> should be the same for all "
+"background workers of the same type, so that it is possible to group such "
+"workers in a process listing, for example. "
+"<structfield>bgw_name</structfield> on the other hand can contain additional "
+"information about the specific process. (Typically, the string for "
+"<structfield>bgw_name</structfield> will contain the type somehow, but that "
+"is not strictly required.)"
+msgstr ""
+"<structfield>bgw_name</structfield> et <structfield>bgw_type</structfield> "
+"sont des chaînes de caractères à utiliser dans les messages de trace, liste "
+"de processus et autres listes similaires. <structfield>bgw_type</structfield>"
+" devrait être identique pour tous les processus en tâche de fond du même type"
+" pour qu'il soit possible de grouper ces processus avec une liste des "
+"processus par exemple. Par contre, <structfield>bgw_name</structfield> peut "
+"contenir des informations supplémentaires sur ce processus spécifique. "
+"(Typiquement, la chaîne de <structfield>bgw_name</structfield> contiendra le "
+"type en quelque sort, mais ce n'est pas requis strictement.)"
+
+#. chapter/para
+#: bgworker.sgml:83
+msgid ""
+"<structfield>bgw_flags</structfield> is a bitwise-or'd bit mask indicating "
+"the capabilities that the module wants. Possible values are:"
+msgstr ""
+"<structfield>bgw_flags</structfield> est un masque de bit OR indiquant les "
+"capacités que veut le module. Les valeurs possibles sont"
+
+#. chapter/para/variablelist/varlistentry/term
+#: bgworker.sgml:88
+msgid "<literal>BGWORKER_SHMEM_ACCESS</literal>"
+msgstr "<literal>BGWORKER_SHMEM_ACCESS</literal>"
+
+#. chapter/para/variablelist/varlistentry/listitem/para/indexterm/primary
+#: bgworker.sgml:91
+msgid "BGWORKER_SHMEM_ACCESS"
+msgstr "BGWORKER_SHMEM_ACCESS"
+
+#. chapter/para/variablelist/varlistentry/listitem/para
+#: bgworker.sgml:92
+msgid "Requests shared memory access. This flag is required."
+msgstr "Réclame un accès à la mémoire partagée. C'est requis."
+
+#. chapter/para/variablelist/varlistentry/term
+#: bgworker.sgml:98
+msgid "<literal>BGWORKER_BACKEND_DATABASE_CONNECTION</literal>"
+msgstr "<literal>BGWORKER_BACKEND_DATABASE_CONNECTION</literal>"
+
+#. chapter/para/variablelist/varlistentry/listitem/para/indexterm/primary
+#: bgworker.sgml:101
+msgid "BGWORKER_BACKEND_&zwsp;DATABASE_CONNECTION"
+msgstr "BGWORKER_BACKEND_DATABASE_CONNECTION"
+
+#. chapter/para/variablelist/varlistentry/listitem/para
+#: bgworker.sgml:102
+msgid ""
+"Requests the ability to establish a database connection through which it can "
+"later run transactions and queries. A background worker using "
+"<literal>BGWORKER_BACKEND_DATABASE_CONNECTION</literal> to connect to a "
+"database must also attach shared memory using "
+"<literal>BGWORKER_SHMEM_ACCESS</literal>, or worker start-up will fail."
+msgstr ""
+"Réclame la capacité à établir une connexion à une base à partir de laquelle "
+"il peut ensuite exécuter des transactions et des requêtes. Un processus en "
+"tâche de fond utilisant "
+"<literal>BGWORKER_BACKEND_DATABASE_CONNECTION</literal> pour se connecter à "
+"une base doit aussi s'attacher à la mémoire partagée en utilisant "
+"<literal>BGWORKER_SHMEM_ACCESS</literal>. Dans le cas contraire, son "
+"démarrage échouera."
+
+#. chapter/para
+#: bgworker.sgml:141
+msgid ""
+"<structfield>bgw_start_time</structfield> is the server state during which "
+"<command>postgres</command> should start the process; it can be one of "
+"<literal>BgWorkerStart_PostmasterStart</literal> (start as soon as "
+"<command>postgres</command> itself has finished its own initialization; "
+"processes requesting this are not eligible for database connections), "
+"<literal>BgWorkerStart_ConsistentState</literal> (start as soon as a "
+"consistent state has been reached in a hot standby, allowing processes to "
+"connect to databases and run read-only queries), and "
+"<literal>BgWorkerStart_RecoveryFinished</literal> (start as soon as the "
+"system has entered normal read-write state). Note the last two values are "
+"equivalent in a server that's not a hot standby. Note that this setting only "
+"indicates when the processes are to be started; they do not stop when a "
+"different state is reached."
+msgstr ""
+"<structfield>bgw_start_time</structfield> spécifie l'état du serveur dans "
+"lequel <command>postgres</command> devrait démarrer le processus&nbsp;; les "
+"valeurs possibles sont <literal>BgWorkerStart_PostmasterStart</literal> "
+"(démarrer dès que <command>postgres</command> lui-même a fini sa propre "
+"initialisation&nbsp;; les processus réclamant celà ne sont pas éligibles à "
+"une connexion à la base de données), "
+"<literal>BgWorkerStart_ConsistentState</literal> (démarrer dès qu'un état "
+"cohérent a été atteint sur un serveur esclave en lecture seule, permettant "
+"aux processus de se connecter aux bases et d'exécuter des requêtes en lecture"
+" seule), et <literal>BgWorkerStart_RecoveryFinished</literal> (démarrer dès "
+"que le système est entré dans un état de lecture-écriture normal). Notez que "
+"les deux dernières valeurs sont équivalentes sur un serveur qui n'est pas un "
+"esclave en lecture seule. Notez également que ces valeurs indiquent "
+"uniquement quand les processus doivent être démarrés&nbsp;; ils ne s'arrêtent"
+" pas quand un état différent est atteint."
+
+#. chapter/para
+#: bgworker.sgml:157
+msgid ""
+"<structfield>bgw_restart_time</structfield> is the interval, in seconds, that"
+" <command>postgres</command> should wait before restarting the process in the"
+" event that it crashes. It can be any positive value, or "
+"<literal>BGW_NEVER_RESTART</literal>, indicating not to restart the process "
+"in case of a crash."
+msgstr ""
+"<structfield>bgw_restart_time</structfield> est un intervalle, en secondes, "
+"que <command>postgres</command> doit attendre avant de redémarrer un "
+"processus, si celui-ci a subi un arrêt brutal. Cet intervalle peut être une "
+"valeur positive ou <literal>BGW_NEVER_RESTART</literal>, indiquant de ne pas "
+"redémarrer le processus suite à un arrêt brutal."
+
+#. chapter/para
+#: bgworker.sgml:165
+msgid ""
+"<structfield>bgw_library_name</structfield> is the name of a library in which"
+" the initial entry point for the background worker should be sought. The "
+"named library will be dynamically loaded by the worker process and "
+"<structfield>bgw_function_name</structfield> will be used to identify the "
+"function to be called. If calling a function in the core code, this must be "
+"set to <literal>\"postgres\"</literal>."
+msgstr ""
+"<structfield>bgw_library_name</structfield> est le nom d'une bibliothèque "
+"dans laquelle le point d'entrée initial pour le processus en tâche de fond "
+"devrait être recherché. La bibliothèque nommée sera chargée dynamiquement par"
+" le processus en tâche de fond et "
+"<structfield>bgw_function_name</structfield> sera utiliser pour identifier la"
+" fonction à appeler. S'il appelle une fonction du code du moteur, il faudrait"
+" plutôt le configurer à <literal>\"postgres\"</literal>."
+
+#. chapter/para
+#: bgworker.sgml:174
+msgid ""
+"<structfield>bgw_function_name</structfield> is the name of the function to "
+"use as the initial entry point for the new background worker. If this "
+"function is in a dynamically loaded library, it must be marked "
+"<literal>PGDLLEXPORT</literal> (and not <literal>static</literal>)."
+msgstr ""
+"<structfield>bgw_function_name</structfield> est le nom de la fonction à "
+"utiliser comme point d'entrée vers le nouveau background worker. Si cette "
+"fonction est dans une bibliothèque chargée dynamiquement, elle doit être "
+"marquée <literal>PGDLLEXPORT</literal> (et non pas "
+"<literal>static</literal>)."
+
+#. chapter/para
+#: bgworker.sgml:181
+msgid ""
+"<structfield>bgw_main_arg</structfield> is the <type>Datum</type> argument to"
+" the background worker main function. This main function should take a single"
+" argument of type <type>Datum</type> and return <type>void</type>. "
+"<structfield>bgw_main_arg</structfield> will be passed as the argument. In "
+"addition, the global variable <literal>MyBgworkerEntry</literal> points to a "
+"copy of the <structname>BackgroundWorker</structname> structure passed at "
+"registration time; the worker may find it helpful to examine this structure."
+msgstr ""
+"<structfield>bgw_main_arg</structfield> est l'argument <type>Datum</type> de "
+"la fonction principale du processus. Cette fonction principale devrait "
+"prendre un seul argument de type <type>Datum</type> et renvoyer "
+"<type>void</type>. <structfield>bgw_main_arg</structfield> sera passé comme "
+"argument. De plus, la variable globale <literal>MyBgworkerEntry</literal> "
+"pointe vers une copie de la structure "
+"<structname>BackgroundWorker</structname> passé au moment de "
+"l'enregistrement&nbsp;; le processus pourrait trouver utile d'examiner cette "
+"structure."
+
+#. chapter/para
+#: bgworker.sgml:192
+msgid ""
+"On Windows (and anywhere else where <literal>EXEC_BACKEND</literal> is "
+"defined) or in dynamic background workers it is not safe to pass a "
+"<type>Datum</type> by reference, only by value. If an argument is required, "
+"it is safest to pass an int32 or other small value and use that as an index "
+"into an array allocated in shared memory. If a value like a "
+"<type>cstring</type> or <type>text</type> is passed then the pointer won't be"
+" valid from the new background worker process."
+msgstr ""
+"Sur Windows (et partout où <literal>EXEC_BACKEND</literal> est défini) ou "
+"dans des processus en tâche de fond dynamiques, il n'est pas sûr de passer un"
+" <type>Datum</type> par référence, il faut le passer par valeur. Si un "
+"argument est requis, il est plus sûr de passer un int32 ou toute autre petite"
+" valeur et l'utiliser comme un index d'un tableau alloué en mémoire partagée."
+" Si une valeur comme un <type>cstring</type> ou un <type>text</type> est "
+"passée, alors le pointeur ne sera pas valide à partir du nouveau processus en"
+" tâche de fond."
+
+#. chapter/para
+#: bgworker.sgml:202
+msgid ""
+"<structfield>bgw_extra</structfield> can contain extra data to be passed to "
+"the background worker. Unlike <structfield>bgw_main_arg</structfield>, this "
+"data is not passed as an argument to the worker's main function, but it can "
+"be accessed via <literal>MyBgworkerEntry</literal>, as discussed above."
+msgstr ""
+"<structfield>bgw_extra</structfield> peut contenir des données "
+"supplémentaires à fournir au background worker. Contrairement à "
+"<structfield>bgw_main_arg</structfield>, cette donnée n'est pas fourni comme "
+"argument de la fonction principale du processus. Elle est accessible via la "
+"variable <literal>MyBgworkerEntry</literal>, comme discuté ci-dessus."
+
+#. chapter/para
+#: bgworker.sgml:209
+msgid ""
+"<structfield>bgw_notify_pid</structfield> is the PID of a PostgreSQL backend "
+"process to which the postmaster should send <literal>SIGUSR1</literal> when "
+"the process is started or exits. It should be 0 for workers registered at "
+"postmaster startup time, or when the backend registering the worker does not "
+"wish to wait for the worker to start up. Otherwise, it should be initialized "
+"to <literal>MyProcPid</literal>."
+msgstr ""
+"<structfield>bgw_notify_pid</structfield> est le PID d'un processus client "
+"PostgreSQL auquel le postmaster devrait envoyer un signal "
+"<literal>SIGUSR1</literal> quand le processus est démarré ou quitte. Il "
+"devrait valoir 0 pour les processus en tâche de fond enregistrés lors du "
+"démarrage du postmaster, ou quand le processus client enregistrant le "
+"processus en tâche de fond ne souhaite pas attendre que le processus en tâche"
+" de fond ne démarre. Sinon, il devrait être initialisé à "
+"<literal>MyProcPid</literal>."
+
+#. chapter/para
+#: bgworker.sgml:217
+msgid ""
+"Once running, the process can connect to a database by calling "
+"<function>BackgroundWorkerInitializeConnection(<parameter>char "
+"*dbname</parameter>, <parameter>char *username</parameter>, <parameter>uint32"
+" flags</parameter>)</function> or "
+"<function>BackgroundWorkerInitializeConnectionByOid(<parameter>Oid "
+"dboid</parameter>, <parameter>Oid useroid</parameter>, <parameter>uint32 "
+"flags</parameter>)</function>. This allows the process to run transactions "
+"and queries using the <literal>SPI</literal> interface. If "
+"<varname>dbname</varname> is NULL or <varname>dboid</varname> is "
+"<literal>InvalidOid</literal>, the session is not connected to any particular"
+" database, but shared catalogs can be accessed. If "
+"<varname>username</varname> is NULL or <varname>useroid</varname> is "
+"<literal>InvalidOid</literal>, the process will run as the superuser created "
+"during <command>initdb</command>. If "
+"<literal>BGWORKER_BYPASS_ALLOWCONN</literal> is specified as "
+"<varname>flags</varname> it is possible to bypass the restriction to connect "
+"to databases not allowing user connections. If "
+"<literal>BGWORKER_BYPASS_ROLELOGINCHECK</literal> is specified as "
+"<varname>flags</varname> it is possible to bypass the login check for the "
+"role used to connect to databases. A background worker can only call one of "
+"these two functions, and only once. It is not possible to switch databases."
+msgstr ""
+"Une fois démarré, le processus peut se connecter à une base en appelant "
+"<function>BackgroundWorkerInitializeConnection(<parameter>char "
+"*dbname</parameter>, <parameter>char *username</parameter>, <parameter>uint32"
+" flags</parameter>)</function> ou "
+"<function>BackgroundWorkerInitializeConnectionByOid(<parameter>Oid "
+"dboid</parameter>, <parameter>Oid useroid</parameter>, <parameter>uint32 "
+"flags</parameter>)</function>. Cela autorise le processus à exécuter des "
+"transactions et des requêtes en utilisant l'interface <literal>SPI</literal>."
+" Si <varname>dbname</varname> vaut NULL ou que <varname>dboid</varname> vaut "
+"<literal>InvalidOid</literal>, la session n'est pas connectée à une base en "
+"particulier, mais les catalogues partagés peuvent être accédés. Si "
+"<varname>username</varname> vaut NULL ou que <varname>useroid</varname> vaut "
+"<literal>InvalidOid</literal>, le processus sera démarré avec le "
+"superutilisateur créé durant <command>initdb</command>. Si "
+"<literal>BGWORKER_BYPASS_ALLOWCONN</literal> est indiqué pour le paramètre "
+"<varname>flags</varname>, il est possible de contourner la restriction de se "
+"connecter aux bases de données ne permettant pas une connexions des "
+"utilisateurs. Si <literal>BGWORKER_BYPASS_ROLELOGINCHECK</literal> est "
+"indiqué pour le paramètre <varname>flags</varname>, il est possible de "
+"contourner la vérification du compte pour le rôle utilisé pour se connecter "
+"aux bases. Un background worker ne peut être appelé que par une de ces deux "
+"fonctions, et seulement une fois. Il n'est pas possible de changer de base de"
+" données."
+
+#. chapter/para
+#: bgworker.sgml:256
+msgid ""
+"If <structfield>bgw_restart_time</structfield> for a background worker is "
+"configured as <literal>BGW_NEVER_RESTART</literal>, or if it exits with an "
+"exit code of 0 or is terminated by "
+"<function>TerminateBackgroundWorker</function>, it will be automatically "
+"unregistered by the postmaster on exit. Otherwise, it will be restarted after"
+" the time period configured via <structfield>bgw_restart_time</structfield>, "
+"or immediately if the postmaster reinitializes the cluster due to a backend "
+"failure. Backends which need to suspend execution only temporarily should use"
+" an interruptible sleep rather than exiting; this can be achieved by calling "
+"<function>WaitLatch()</function>. Make sure the "
+"<literal>WL_POSTMASTER_DEATH</literal> flag is set when calling that "
+"function, and verify the return code for a prompt exit in the emergency case "
+"that <command>postgres</command> itself has terminated."
+msgstr ""
+"Si <structfield>bgw_restart_time</structfield> est configuré à "
+"<literal>BGW_NEVER_RESTART</literal> pour un processus en tâche de fond ou "
+"s'il quitte avec un code de sortie 0, ou encore s'il est terminé par "
+"<function>TerminateBackgroundWorker</function>, il sera automatiquement "
+"désenregistré par le postmaster lors de sa sortie. Sinon, il sera redémarré "
+"après que la période de temps configurée via "
+"<structfield>bgw_restart_time</structfield>, ou immédiatement si le "
+"postmaster réinitialise l'instance à cause d'une défaillance d'un processus "
+"client. Les processus en tâche de fond qui nécessitent de suspendre leur "
+"exécution seulement temporairement devraient utiliser un sommeil "
+"interruptible plutôt que de quitter. Vérifiez que le drapeau "
+"<literal>WL_POSTMASTER_DEATH</literal> est positionné lors de l'appel à cette"
+" fonction, et vérifiez le code retour pour une sortie rapide dans le cas "
+"d'urgence où <command>postgres</command> lui-même se termine."
+
+#. chapter/para
+#: bgworker.sgml:272
+msgid ""
+"When a background worker is registered using the "
+"<function>RegisterDynamicBackgroundWorker</function> function, it is possible"
+" for the backend performing the registration to obtain information regarding "
+"the status of the worker. Backends wishing to do this should pass the address"
+" of a <type>BackgroundWorkerHandle *</type> as the second argument to "
+"<function>RegisterDynamicBackgroundWorker</function>. If the worker is "
+"successfully registered, this pointer will be initialized with an opaque "
+"handle that can subsequently be passed to "
+"<function>GetBackgroundWorkerPid(<parameter>BackgroundWorkerHandle "
+"*</parameter>, <parameter>pid_t *</parameter>)</function> or "
+"<function>TerminateBackgroundWorker(<parameter>BackgroundWorkerHandle "
+"*</parameter>)</function>. <function>GetBackgroundWorkerPid</function> can be"
+" used to poll the status of the worker: a return value of "
+"<literal>BGWH_NOT_YET_STARTED</literal> indicates that the worker has not yet"
+" been started by the postmaster; <literal>BGWH_STOPPED</literal> indicates "
+"that it has been started but is no longer running; and "
+"<literal>BGWH_STARTED</literal> indicates that it is currently running. In "
+"this last case, the PID will also be returned via the second argument. "
+"<function>TerminateBackgroundWorker</function> causes the postmaster to send "
+"<literal>SIGTERM</literal> to the worker if it is running, and to unregister "
+"it as soon as it is not."
+msgstr ""
+"Quand un processus en tâche de fond est enregistré en utilisant la fonction "
+"<function>RegisterDynamicBackgroundWorker</function>, le processus client "
+"effectuant cet enregistrement peut obtenir des informations concernant le "
+"statut du processus en tâche de fond. Les processus clients souhaitant faire "
+"cela devraient fournir l'adresse d'un <type>BackgroundWorkerHandle *</type> "
+"comme second argument pour "
+"<function>RegisterDynamicBackgroundWorker</function>. Si l'enregistrement du "
+"processus en tâche de fond est réussi, ce pointeur sera initialisé avec un "
+"handle opaque qui peut alors être fourni à "
+"<function>GetBackgroundWorkerPid(<parameter>BackgroundWorkerHandle "
+"*</parameter>, <parameter>pid_t *</parameter>)</function> ou "
+"<function>TerminateBackgroundWorker(<parameter>BackgroundWorkerHandle "
+"*</parameter>)</function>. <function>GetBackgroundWorkerPid</function> peut "
+"être utilisé pour interroger le statut du processus en tâche de fond&nbsp;: "
+"une valeur de retour valant <literal>BGWH_NOT_YET_STARTED</literal> indique "
+"que le processus en tâche de fond n'a pas encore été démarré par le "
+"postmaster; <literal>BGWH_STOPPED</literal> indique qu'il a été démarré mais "
+"n'est plus en fonctionnement; et <literal>BGWH_STARTED</literal> indique "
+"qu'il est actuellement en fonctionnement. Dans le dernier cas, le PID sera "
+"également renvoyé via le deuxième argument. "
+"<function>TerminateBackgroundWorker</function> demande postmaster d'envoyer "
+"un signal <literal>SIGTERM</literal> au processus en tâche de fond s'il est "
+"en train de fonctionner, et de le désenregistrer dès qu'il ne sera plus en "
+"fonctionnement."
+
+#. chapter/para
+#: bgworker.sgml:295
+msgid ""
+"In some cases, a process which registers a background worker may wish to wait"
+" for the worker to start up. This can be accomplished by initializing "
+"<structfield>bgw_notify_pid</structfield> to <literal>MyProcPid</literal> and"
+" then passing the <type>BackgroundWorkerHandle *</type> obtained at "
+"registration time to "
+"<function>WaitForBackgroundWorkerStartup(<parameter>BackgroundWorkerHandle "
+"*handle</parameter>, <parameter>pid_t *</parameter>)</function> function. "
+"This function will block until the postmaster has attempted to start the "
+"background worker, or until the postmaster dies. If the background worker is "
+"running, the return value will be <literal>BGWH_STARTED</literal>, and the "
+"PID will be written to the provided address. Otherwise, the return value will"
+" be <literal>BGWH_STOPPED</literal> or "
+"<literal>BGWH_POSTMASTER_DIED</literal>."
+msgstr ""
+"Dans certains cas, un processus qui enregistre un processus en tâche de fond "
+"peut souhaiter attendre le démarrage du processus en tâche de fond. Ceci peut"
+" être fait en initialisant <structfield>bgw_notify_pid</structfield> à "
+"<literal>MyProcPid</literal> et en fournissant ensuite le "
+"<type>BackgroundWorkerHandle *</type> obtenu au moment de l'enregistrement à "
+"la fonction "
+"<function>WaitForBackgroundWorkerStartup(<parameter>BackgroundWorkerHandle "
+"*handle</parameter>, <parameter>pid_t *</parameter>)</function>. Cette "
+"fonctionne bloquera jusqu'à ce que le postmaster ait tenté de démarrer le "
+"processus en tâche de fond, ou jusqu'à l'arrêt du postmaster. Si le processus"
+" en tâche de fond est en fonctionnement, la valeur retournée sera "
+"<literal>BGWH_STARTED</literal>, et le PID sera écrit à l'adresse fournie. "
+"Sinon, la valeur de retour sera <literal>BGWH_STOPPED</literal> ou "
+"<literal>BGWH_POSTMASTER_DIED</literal>."
+
+#. chapter/para
+#: bgworker.sgml:311
+msgid ""
+"A process can also wait for a background worker to shut down, by using the "
+"<function>WaitForBackgroundWorkerShutdown(<parameter>BackgroundWorkerHandle "
+"*handle</parameter>)</function> function and passing the "
+"<type>BackgroundWorkerHandle *</type> obtained at registration. This function"
+" will block until the background worker exits, or postmaster dies. When the "
+"background worker exits, the return value is <literal>BGWH_STOPPED</literal>,"
+" if postmaster dies it will return <literal>BGWH_POSTMASTER_DIED</literal>."
+msgstr ""
+"Un processus peut aussi attendre l'arrêt d'un autre processus en tâche de "
+"fond, en utilisant la fonction "
+"<function>WaitForBackgroundWorkerShutdown(<parameter>BackgroundWorkerHandle "
+"*handle</parameter>)</function> et en passant le <type>BackgroundWorkerHandle"
+" *</type> obtenu à l'enregistrement. Cette fonction bloquera l'exécution "
+"jusqu'à l'arrêt de l'autre processus ou jusqu'à la mort de postmaster. Quand "
+"le processus en tâche de fond quitte, la valeur de retour est "
+"<literal>BGWH_STOPPED</literal>. Si postmaster meurt, il renverra "
+"<literal>BGWH_POSTMASTER_DIED</literal>."
+
+#. chapter/para
+#: bgworker.sgml:322
+msgid ""
+"Background workers can send asynchronous notification messages, either by "
+"using the <command>NOTIFY</command> command via <acronym>SPI</acronym>, or "
+"directly via <function>Async_Notify()</function>. Such notifications will be "
+"sent at transaction commit. Background workers should not register to receive"
+" asynchronous notifications with the <command>LISTEN</command> command, as "
+"there is no infrastructure for a worker to consume such notifications."
+msgstr ""
+"Les processus en tâche de fond peuvent envoyer des messages de notificatio "
+"asynchrones, soit en utilisant la commande <command>NOTIFY</command> via "
+"<acronym>SPI</acronym>, soit directement avec <function>Async_Notify "
+"()</function>. De telles notifications seront envoyées au moment du commit. "
+"Les processus en tâche de fond ne doivent pas s'enregistrer pour recevoir des"
+" notifications asynchrones avec la commande <command>LISTEN</command>, car il"
+" n'existe pas d'infrastructure pour qu'un tel processus puisse consommer ce "
+"type de notifications."
+
+#. chapter/para
+#: bgworker.sgml:332
+msgid ""
+"The <filename>src/test/modules/worker_spi</filename> module contains a "
+"working example, which demonstrates some useful techniques."
+msgstr ""
+"Le module contrib <filename>src/test/modules/worker_spi</filename> contient "
+"un exemple fonctionnel, qui démontre quelques techniques utiles."
+
+#. chapter/para
+#: bgworker.sgml:338
+msgid ""
+"The maximum number of registered background workers is limited by <xref "
+"linkend=\"guc-max-worker-processes\"/>."
+msgstr ""
+"Le nombre maximum de processus en tâche de fond enregistré est limité par "
+"<xref linkend=\"guc-max-worker-processes\"/>."

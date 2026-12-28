@@ -1,0 +1,352 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 41 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/pgarchivecleanup.sgml:8
+msgid "pg_archivecleanup"
+msgstr "pg_archivecleanup"
+
+#. refentry/refmeta/refentrytitle
+#: ref/pgarchivecleanup.sgml:12
+msgid "<application>pg_archivecleanup</application>"
+msgstr "<application>pg_archivecleanup</application>"
+
+#. refentry/refmeta
+#: ref/pgarchivecleanup.sgml:13
+msgid "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+msgstr "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/pgarchivecleanup.sgml:18
+msgid "<refname>pg_archivecleanup</refname>"
+msgstr "<refname>pg_archivecleanup</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/pgarchivecleanup.sgml:19
+msgid "clean up <productname>PostgreSQL</productname> WAL archive files"
+msgstr ""
+"nettoie les archives des journaux de transactions "
+"<productname>PostgreSQL</productname>"
+
+#. refentry/refsect1/title
+#: ref/pgarchivecleanup.sgml:32
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/pgarchivecleanup.sgml:35
+msgid ""
+"<application>pg_archivecleanup</application> is designed to be used as an "
+"<literal>archive_cleanup_command</literal> to clean up WAL file archives when"
+" running as a standby server (see <xref linkend=\"warm-standby\"/>). "
+"<application>pg_archivecleanup</application> can also be used as a standalone"
+" program to clean WAL file archives."
+msgstr ""
+"<application>pg_archivecleanup</application> est conçu pour être utilisé avec"
+" le paramètre <literal>archive_cleanup_command</literal> pour nettoyer les "
+"archives de journaux de transactions quand un serveur standby est utilisé "
+"(voir <xref linkend=\"warm-standby\"/>). "
+"<application>pg_archivecleanup</application> peut aussi être utilisé en tant "
+"que programme autonome pour nettoyer les archives des journaux de "
+"transactions."
+
+#. refentry/refsect1/para
+#: ref/pgarchivecleanup.sgml:43
+msgid ""
+"To configure a standby server to use "
+"<application>pg_archivecleanup</application>, put this into its "
+"<filename>postgresql.conf</filename> configuration file:"
+msgstr ""
+"Pour configurer un serveur standby à utiliser "
+"<application>pg_archivecleanup</application>, placez ceci dans le fichier de "
+"configuration <filename>postgresql.conf</filename>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/pgarchivecleanup.sgml:49
+msgid ""
+"where <replaceable>archivelocation</replaceable> is the directory from which "
+"WAL segment files should be removed."
+msgstr ""
+"où <replaceable>emplacementarchive</replaceable> est le répertoire où se "
+"trouvent les fichiers à nettoyer."
+
+#. refentry/refsect1/para
+#: ref/pgarchivecleanup.sgml:53
+msgid ""
+"When used within <xref linkend=\"guc-archive-cleanup-command\"/>, all WAL "
+"files logically preceding the value of the <literal>%r</literal> argument "
+"will be removed from <replaceable>archivelocation</replaceable>. This "
+"minimizes the number of files that need to be retained, while preserving "
+"crash-restart capability. Use of this parameter is appropriate if the "
+"<replaceable>archivelocation</replaceable> is a transient staging area for "
+"this particular standby server, but <emphasis>not</emphasis> when the "
+"<replaceable>archivelocation</replaceable> is intended as a long-term WAL "
+"archive area, or when multiple standby servers are recovering from the same "
+"archive location."
+msgstr ""
+"Lorsqu'il est utilisé dans <xref linkend=\"guc-archive-cleanup-command\"/>, "
+"tous les fichiers WAL précédant logiquement la valeur de l'argument "
+"<literal>%r</literal> seront supprimés de "
+"<replaceable>emplacementarchive</replaceable>. Ceci minimise le nombre de "
+"fichiers à conserver tout en préservant la possibilité de redémarrer après un"
+" crash. L'utilisation de ce paramètre est approprié si "
+"<replaceable>emplacementarchive</replaceable> est une aire temporaire pour ce"
+" serveur standby particulier. Cela n'est <emphasis>pas</emphasis> le cas "
+"quand <replaceable>emplacementarchive</replaceable> est conçu comme une aire "
+"d'archivage sur le long terme ou si plusieurs serveurs standby récupèrent les"
+" journaux à partir de ce même emplacement."
+
+#. refentry/refsect1/para
+#: ref/pgarchivecleanup.sgml:64
+msgid ""
+"When used as a standalone program all WAL files logically preceding the "
+"<replaceable>oldestkeptwalfile</replaceable> will be removed from "
+"<replaceable>archivelocation</replaceable>. In this mode, if you specify a "
+"<filename>.partial</filename> or <filename>.backup</filename> file name, then"
+" only the file prefix will be used as the "
+"<replaceable>oldestkeptwalfile</replaceable>. This treatment of "
+"<filename>.backup</filename> file name allows you to remove all WAL files "
+"archived prior to a specific base backup without error. For example, the "
+"following example will remove all files older than WAL file name "
+"<filename>000000010000003700000010</filename>:"
+msgstr ""
+"Lorsqu'il est utilisé en tant que programme autonome, tous les fichiers WAL "
+"qui précèdent logiquement <replaceable>fichierwalaconserver</replaceable> "
+"seront supprimés de <replaceable>emplacementarchive</replaceable>. Dans ce "
+"mode, si vous donnez un nom de fichier <filename>.partial</filename> ou "
+"<filename>.backup</filename>, alors seul le préfixe du fichier sera utilisé "
+"comme <replaceable>fichierwalaconserver</replaceable>. Ce traitement d'un nom"
+" de fichier <filename>.backup</filename> vous permet de supprimer tous les "
+"fichiers WAL archivés avant une sauvegarde de base spécifique, sans erreur. "
+"L'exemple suivant supprime tous les fichiers plus anciens que le nom "
+"<filename>000000010000003700000010</filename>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/pgarchivecleanup.sgml:82
+msgid ""
+"<application>pg_archivecleanup</application> assumes that "
+"<replaceable>archivelocation</replaceable> is a directory readable and "
+"writable by the server-owning user."
+msgstr ""
+"<application>pg_archivecleanup</application> suppose que "
+"<replaceable>emplacementarchive</replaceable> est un répertoire accessible en"
+" lecture et écriture par l'utilisateur qui exécute le serveur."
+
+#. refentry/refsect1/title
+#: ref/pgarchivecleanup.sgml:89
+msgid "Options"
+msgstr "Options"
+
+#. refentry/refsect1/para
+#: ref/pgarchivecleanup.sgml:92
+msgid ""
+"<application>pg_archivecleanup</application> accepts the following command-"
+"line arguments:"
+msgstr ""
+"<application>pg_archivecleanup</application> accepte les arguments suivant en"
+" ligne de commande&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgarchivecleanup.sgml:97
+msgid "<option>-b</option>"
+msgstr "<option>-b</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgarchivecleanup.sgml:98
+msgid "<option>--clean-backup-history</option>"
+msgstr "<option>--clean-backup-history</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgarchivecleanup.sgml:101
+msgid ""
+"Remove backup history files as well. See <xref linkend=\"backup-base-"
+"backup\"/> for details about backup history files."
+msgstr ""
+"Supprime aussi les fichiers d'historique de sauvegarde. Voir <xref "
+"linkend=\"backup-base-backup\"/> pour les détails sur les fichiers "
+"d'historique de sauvegarde."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgarchivecleanup.sgml:109
+msgid "<option>-d</option>"
+msgstr "<option>-d</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgarchivecleanup.sgml:110
+msgid "<option>--debug</option>"
+msgstr "<option>--debug</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgarchivecleanup.sgml:113
+msgid "Print lots of debug logging output on <filename>stderr</filename>."
+msgstr "Affiche beaucoup de messages de debug sur <filename>stderr</filename>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgarchivecleanup.sgml:119
+msgid "<option>-n</option>"
+msgstr "<option>-n</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgarchivecleanup.sgml:120
+msgid "<option>--dry-run</option>"
+msgstr "<option>--dry-run</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgarchivecleanup.sgml:123
+msgid ""
+"Print the names of the files that would have been removed on "
+"<filename>stdout</filename> (performs a dry run)."
+msgstr ""
+"Affiche le nom des fichiers qui auraient été supprimés sur le sortie standard"
+" (<filename>stdout</filename>) (permet un test)."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgarchivecleanup.sgml:129
+msgid "<option>-V</option>"
+msgstr "<option>-V</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgarchivecleanup.sgml:130
+msgid "<option>--version</option>"
+msgstr "<option>--version</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgarchivecleanup.sgml:133
+msgid ""
+"Print the <application>pg_archivecleanup</application> version and exit."
+msgstr ""
+"Affiche la version de <application>pg_archivecleanup</application>, puis "
+"quitte."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgarchivecleanup.sgml:139
+msgid ""
+"<option>-x <replaceable class=\"parameter\">extension</replaceable></option>"
+msgstr ""
+"<option>-x <replaceable class=\"parameter\">extension</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgarchivecleanup.sgml:140
+msgid ""
+"<option>--strip-extension=<replaceable "
+"class=\"parameter\">extension</replaceable></option>"
+msgstr ""
+"<option>--strip-extension=<replaceable "
+"class=\"parameter\">extension</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgarchivecleanup.sgml:143
+msgid ""
+"Provide an extension that will be stripped from all file names before "
+"deciding if they should be deleted. This is typically useful for cleaning up "
+"archives that have been compressed during storage, and therefore have had an "
+"extension added by the compression program. For example: <literal>-x "
+".gz</literal>."
+msgstr ""
+"Fournit une extension qui sera supprimé de tous les noms de fichiers avant de"
+" décider s'ils doivent être supprimés. Ceci est utile pour nettoyer des "
+"archives qui ont été compressés lors du stockage et, de ce fait, ont une "
+"extension ajoutée par le programme de compression. Par exemple <literal>-x "
+".gz</literal>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgarchivecleanup.sgml:156
+msgid "<option>--help</option>"
+msgstr "<option>--help</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgarchivecleanup.sgml:159
+msgid ""
+"Show help about <application>pg_archivecleanup</application> command line "
+"arguments, and exit."
+msgstr ""
+"Affiche l'aide sur les arguments en ligne de commande de "
+"<application>pg_archivecleanup</application>, puis quitte."
+
+#. refentry/refsect1/title
+#: ref/pgarchivecleanup.sgml:169
+msgid "Environment"
+msgstr "Environnement"
+
+#. refentry/refsect1/para
+#: ref/pgarchivecleanup.sgml:172
+msgid ""
+"The environment variable <envar>PG_COLOR</envar> specifies whether to use "
+"color in diagnostic messages. Possible values are <literal>always</literal>, "
+"<literal>auto</literal> and <literal>never</literal>."
+msgstr ""
+"La variable d'environnement <envar>PG_COLOR</envar> indique s'il faut "
+"utiliser la couleur dans les messages de diagnostic. Les valeurs possibles "
+"sont <literal>always</literal>, <literal>auto</literal> et "
+"<literal>never</literal>."
+
+#. refentry/refsect1/title
+#: ref/pgarchivecleanup.sgml:180
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/pgarchivecleanup.sgml:183
+msgid ""
+"<application>pg_archivecleanup</application> is designed to work with "
+"<productname>PostgreSQL</productname> 8.0 and later when used as a standalone"
+" utility, or with <productname>PostgreSQL</productname> 9.0 and later when "
+"used as an archive cleanup command."
+msgstr ""
+"<application>pg_archivecleanup</application> est conçu pour fonctionner avec "
+"<productname>PostgreSQL</productname> 8.0 et les versions ultérieures "
+"lorsqu'il est utilisé comme outil autonome, ou avec "
+"<productname>PostgreSQL</productname> et ultérieures quand il est utilisé "
+"comme commande de nettoyage des archives."
+
+#. refentry/refsect1/para
+#: ref/pgarchivecleanup.sgml:190
+msgid ""
+"<application>pg_archivecleanup</application> is written in C and has an easy-"
+"to-modify source code, with specifically designated sections to modify for "
+"your own needs"
+msgstr ""
+"<application>pg_archivecleanup</application> est écrit en C et dispose d'un "
+"code facile à modifier, avec des sections désignées de telle façon qu'elles "
+"puissent être modifiées pour vos propres besoins."
+
+#. refentry/refsect1/title
+#: ref/pgarchivecleanup.sgml:197
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/pgarchivecleanup.sgml:199
+msgid "On Linux or Unix systems, you might use:"
+msgstr "Sur des systèmes Linux ou Unix, vous pourriez utiliser&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/pgarchivecleanup.sgml:203
+msgid ""
+"where the archive directory is physically located on the standby server, so "
+"that the <varname>archive_command</varname> is accessing it across NFS, but "
+"the files are local to the standby. This will:"
+msgstr ""
+"où le répertoire d'archivage est situé physiquement sur le serveur standby, "
+"pour que le paramètre <varname>archive_command</varname> y accède via NFS "
+"mais que les fichiers soient locaux au standby. Cette commande va&nbsp;:"
+
+#. refentry/refsect1/itemizedlist/listitem/para
+#: ref/pgarchivecleanup.sgml:211
+msgid "produce debugging output in <filename>cleanup.log</filename>"
+msgstr "produire une sortie de débuggage <filename>cleanup.log</filename>"
+
+#. refentry/refsect1/itemizedlist/listitem/para
+#: ref/pgarchivecleanup.sgml:216
+msgid "remove no-longer-needed files from the archive directory"
+msgstr "supprimer les fichiers inutiles du répertoire d'archivage"

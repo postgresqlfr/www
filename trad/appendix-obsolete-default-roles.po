@@ -1,0 +1,41 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 3 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: appendix-obsolete-default-roles.sgml:7
+msgid "Default Roles Renamed to Predefined Roles"
+msgstr "Les rôles par défaut sont renommés en rôles prédéfinis"
+
+#. sect1/indexterm/primary
+#: appendix-obsolete-default-roles.sgml:10
+msgid "default-roles"
+msgstr "default-roles"
+
+#. sect1/para
+#: appendix-obsolete-default-roles.sgml:14
+msgid ""
+"PostgreSQL 13 and below used the term <quote>Default Roles</quote>. However, "
+"as these roles are not able to actually be changed and are installed as part "
+"of the system at initialization time, the more appropriate term to use is "
+"<quote>Predefined Roles</quote>. See <xref linkend=\"predefined-roles\"/> for"
+" current documentation regarding Predefined Roles, and <link "
+"linkend=\"release-prior\">the release notes for PostgreSQL 14</link> for "
+"details on this change."
+msgstr ""
+"PostgreSQL 13 et les versions précédentes utilisent le terme <quote>rôle par "
+"défaut</quote>. Cependant, comme ces rôles ne peuvent pas être changés et "
+"sont installés comme faisant partie du système à l'initialisation, le terme "
+"le plus approprié à utiliser est <quote>rôles prédéfinis</quote>. Voir <xref "
+"linkend=\"predefined-roles\"/> pour la documentation actuelle à propos des "
+"rôles prédéfinis, et les <link linkend=\"release-prior\">notes de version "
+"pour PostgreSQL 14</link> pour plus de détails sur ce changement."

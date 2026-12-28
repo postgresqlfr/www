@@ -1,0 +1,391 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 44 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: fuzzystrmatch.sgml:4
+msgid "fuzzystrmatch &mdash; determine string similarities and distance"
+msgstr ""
+"fuzzystrmatch &mdash; déterminer les similarités et les distances sur des "
+"chaînes de caractères"
+
+#. sect1/indexterm/primary
+#: fuzzystrmatch.sgml:7
+msgid "fuzzystrmatch"
+msgstr "fuzzystrmatch"
+
+#. sect1/para
+#: fuzzystrmatch.sgml:11
+msgid ""
+"The <filename>fuzzystrmatch</filename> module provides several functions to "
+"determine similarities and distance between strings."
+msgstr ""
+"Le module <filename>fuzzystrmatch</filename> fournit diverses fonctions qui "
+"permettent de déterminer les similarités et la distance entre des chaînes."
+
+#. sect1/caution/para
+#: fuzzystrmatch.sgml:17
+msgid ""
+"At present, the <function>soundex</function>, <function>metaphone</function>,"
+" <function>dmetaphone</function>, and <function>dmetaphone_alt</function> "
+"functions do not work well with multibyte encodings (such as UTF-8). Use "
+"<function>daitch_mokotoff</function> or <function>levenshtein</function> with"
+" such data."
+msgstr ""
+"À présent, les fonctions <function>soundex</function>, "
+"<function>metaphone</function>, <function>dmetaphone</function> et "
+"<function>dmetaphone_alt</function> ne fonctionnent pas correctement avec les"
+" encodages multi-octets (comme l'UTF-8). Utilisez "
+"<function>daitch_mokotoff</function> ou <function>levenshtein</function> avec"
+" de telles données."
+
+#. sect1/para
+#: fuzzystrmatch.sgml:26
+msgid ""
+"This module is considered <quote>trusted</quote>, that is, it can be "
+"installed by non-superusers who have <literal>CREATE</literal> privilege on "
+"the current database."
+msgstr ""
+"Ce module est considéré comme <quote>trusted</quote>, ce qui signifie qu'il "
+"peut être installé par des utilisateurs simples (sans attribut "
+"<literal>SUPERUSER</literal>) et qui ont l'attribut <literal>CREATE</literal>"
+" sur la base de données courante."
+
+#. sect1/sect2/title
+#: fuzzystrmatch.sgml:32
+msgid "Soundex"
+msgstr "Soundex"
+
+#. sect1/sect2/para
+#: fuzzystrmatch.sgml:35
+msgid ""
+"The Soundex system is a method of matching similar-sounding names by "
+"converting them to the same code. It was initially used by the United States "
+"Census in 1880, 1900, and 1910. Note that Soundex is not very useful for non-"
+"English names."
+msgstr ""
+"Le système Soundex est une méthode qui permet d'associer des noms (ou des "
+"mots) dont la prononciation est proche en les convertissant dans le même "
+"code. Elle a été utilisée à l'origine par le «&nbsp;United States "
+"Census&nbsp;» en 1880, 1900 et 1910. Soundex n'est pas très utile pour les "
+"noms qui ne sont pas anglais."
+
+#. sect1/sect2/para
+#: fuzzystrmatch.sgml:42
+msgid ""
+"The <filename>fuzzystrmatch</filename> module provides two functions for "
+"working with Soundex codes:"
+msgstr ""
+"Le module <filename>fuzzystrmatch</filename> fournit deux fonctions pour "
+"travailler avec des codes Soundex&nbsp;:"
+
+#. sect1/sect2/indexterm/primary
+#: fuzzystrmatch.sgml:47
+msgid "soundex"
+msgstr "soundex"
+
+#. sect1/sect2/indexterm/primary
+#: fuzzystrmatch.sgml:51
+msgid "difference"
+msgstr "difference"
+
+#. sect1/sect2/para
+#: fuzzystrmatch.sgml:60
+msgid ""
+"The <function>soundex</function> function converts a string to its Soundex "
+"code. The <function>difference</function> function converts two strings to "
+"their Soundex codes and then reports the number of matching code positions. "
+"Since Soundex codes have four characters, the result ranges from zero to "
+"four, with zero being no match and four being an exact match. (Thus, the "
+"function is misnamed &mdash; <function>similarity</function> would have been "
+"a better name.)"
+msgstr ""
+"La fonction <function>soundex</function> convertit une chaîne en son code "
+"Soundex. La fonction <function>difference</function> convertit deux chaînes "
+"en leurs codes Soundex, puis rapporte le nombre de positions de code "
+"correspondant. Comme les codes Soundex ont quatre caractères, le résultat va "
+"de zéro à quatre. Zéro correspond à aucune correspondance, quatre à une "
+"correspondance exacte. (Du coup, la fonction est mal nommée &mdash; "
+"<function>similarity</function> aurait été un meilleur nom.)"
+
+#. sect1/sect2/para
+#: fuzzystrmatch.sgml:70
+msgid "Here are some usage examples:"
+msgstr "Voici quelques exemples d'utilisation&nbsp;:"
+
+#. sect1/sect2/title
+#: fuzzystrmatch.sgml:94
+msgid "Daitch-Mokotoff Soundex"
+msgstr "Daitch-Mokotoff Soundex"
+
+#. sect1/sect2/para
+#: fuzzystrmatch.sgml:97
+msgid ""
+"Like the original Soundex system, Daitch-Mokotoff Soundex matches similar-"
+"sounding names by converting them to the same code. However, Daitch-Mokotoff "
+"Soundex is significantly more useful for non-English names than the original "
+"system. Major improvements over the original system include:"
+msgstr ""
+"Tout comme le système original Soundex, Daitch-Mokotoff Soundex fait "
+"correspondre des noms se ressemblant en les convertissant vers le même code. "
+"Néanmoins, Daitch-Mokotoff Soundex est significativement plus utile pour les "
+"noms non-anglais que le système original. Les améliorations majeures sur le "
+"système original incluent&nbsp;:"
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: fuzzystrmatch.sgml:106
+msgid "The code is based on the first six meaningful letters rather than four."
+msgstr ""
+"Le code est basé sur les six premières lettres significatives plutôt que sur "
+"quatre."
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: fuzzystrmatch.sgml:111
+msgid ""
+"A letter or combination of letters maps into ten possible codes rather than "
+"seven."
+msgstr ""
+"Une lettre ou une combinaison de lettres correspond à dix codes possibles "
+"plutôt que sept."
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: fuzzystrmatch.sgml:117
+msgid ""
+"Where two consecutive letters have a single sound, they are coded as a single"
+" number."
+msgstr ""
+"Quand deux lettres consécutives ont un seul son, elles sont codées avec un "
+"seul numéro."
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: fuzzystrmatch.sgml:123
+msgid ""
+"When a letter or combination of letters may have different sounds, multiple "
+"codes are emitted to cover all possibilities."
+msgstr ""
+"Quand une lettre ou une combinaison de lettres peut avoir différents sons, "
+"plusieurs codes sont émis pour couvrir toutes les possibilités."
+
+#. sect1/sect2/indexterm/primary
+#: fuzzystrmatch.sgml:131
+msgid "daitch_mokotoff"
+msgstr "daitch_mokotoff"
+
+#. sect1/sect2/para
+#: fuzzystrmatch.sgml:135
+msgid ""
+"This function generates the Daitch-Mokotoff soundex codes for its input:"
+msgstr ""
+"Cette fonction génère les codes Daitch-Mokotoff soundex d'après son "
+"argument&nbsp;:"
+
+#. sect1/sect2/para
+#: fuzzystrmatch.sgml:143
+msgid ""
+"The result may contain one or more codes depending on how many plausible "
+"pronunciations there are, so it is represented as an array."
+msgstr ""
+"Le résultat peut contenir un ou plusieurs codes suivant les prononciations "
+"plausibles, donc il est représenté sous la forme d'un tableau."
+
+#. sect1/sect2/para
+#: fuzzystrmatch.sgml:148
+msgid ""
+"Since a Daitch-Mokotoff soundex code consists of only 6 digits, "
+"<parameter>source</parameter> should be preferably a single word or name."
+msgstr ""
+"Comme un code Daitch-Mokotoff soundex consiste en seulement six chiffres, "
+"<parameter>source</parameter> devrait être de préférence un simple mot ou "
+"nom."
+
+#. sect1/sect2/para
+#: fuzzystrmatch.sgml:153
+msgid "Here are some examples:"
+msgstr "Voici quelques exemples&nbsp;:"
+
+#. sect1/sect2/para
+#: fuzzystrmatch.sgml:179
+msgid ""
+"For matching of single names, returned text arrays can be matched directly "
+"using the <literal>&amp;&amp;</literal> operator: any overlap can be "
+"considered a match. A GIN index may be used for efficiency, see <xref "
+"linkend=\"gin\"/> and this example:"
+msgstr ""
+"Pour une correspondance entre des noms simples, les tableaux de texte "
+"renvoyés peuvent être comparés directement en utilisant l'opérateur "
+"<literal>&amp;&amp;</literal>&nbsp;: toute surcharge peut être considérée "
+"comme une correspondance. Un index GIN pourrait être utilisé pour plus de "
+"performances, voir <xref linkend=\"gin\"/> et cet exemple&nbsp;:"
+
+#. sect1/sect2/para
+#: fuzzystrmatch.sgml:202
+msgid ""
+"For indexing and matching of any number of names in any order, Full Text "
+"Search features can be used. See <xref linkend=\"textsearch\"/> and this "
+"example:"
+msgstr ""
+"Pour l'indexation et la correspondance de tout nombre de noms quelque soit "
+"l'ordre, les fonctionnalités de la recherche plein texte peuvent être "
+"utilisées. Voir <xref linkend=\"textsearch\"/> et cet exemple&nbsp;:"
+
+#. sect1/sect2/para
+#: fuzzystrmatch.sgml:239
+msgid ""
+"If it is desired to avoid recalculation of soundex codes during index "
+"rechecks, an index on a separate column can be used instead of an index on an"
+" expression. A stored generated column can be used for this; see <xref "
+"linkend=\"ddl-generated-columns\"/>."
+msgstr ""
+"S'il est souhaité d'éviter de recalculer les codes soundex pendant une "
+"revérification d'index, un index sur une colonne séparée peut être utilisé à "
+"la place d'un index sur une expression. Une colonne stockée automatiquement "
+"générée peut être utilisée pour cela&nbsp;; voir <xref linkend=\"ddl-"
+"generated-columns\"/>."
+
+#. sect1/sect2/title
+#: fuzzystrmatch.sgml:247
+msgid "Levenshtein"
+msgstr "Levenshtein"
+
+#. sect1/sect2/para
+#: fuzzystrmatch.sgml:250
+msgid "This function calculates the Levenshtein distance between two strings:"
+msgstr ""
+"Cette fonction calcule la distance de Levenshtein entre deux chaînes&nbsp;:"
+
+#. sect1/sect2/indexterm/primary
+#: fuzzystrmatch.sgml:254
+msgid "levenshtein"
+msgstr "levenshtein"
+
+#. sect1/sect2/indexterm/primary
+#: fuzzystrmatch.sgml:258
+msgid "levenshtein_less_equal"
+msgstr "levenshtein_less_equal"
+
+#. sect1/sect2/para
+#: fuzzystrmatch.sgml:269
+msgid ""
+"Both <literal>source</literal> and <literal>target</literal> can be any non-"
+"null string, with a maximum of 255 characters. The cost parameters specify "
+"how much to charge for a character insertion, deletion, or substitution, "
+"respectively. You can omit the cost parameters, as in the second version of "
+"the function; in that case they all default to 1."
+msgstr ""
+"La <literal>source</literal> et la cible (<literal>target</literal>) sont des"
+" chaînes quelconques non NULL de 255 caractères. Les paramètres de coût "
+"indiquent respectivement le coût d'une insertion, suppression ou substitution"
+" d'un paramètre. Vous pouvez omettre les paramètres de coût, comme dans la "
+"deuxième version. Dans ce cas, elles ont 1 comme valeur par défaut."
+
+#. sect1/sect2/para
+#: fuzzystrmatch.sgml:277
+msgid ""
+"<function>levenshtein_less_equal</function> is an accelerated version of the "
+"Levenshtein function for use when only small distances are of interest. If "
+"the actual distance is less than or equal to <literal>max_d</literal>, then "
+"<function>levenshtein_less_equal</function> returns the correct distance; "
+"otherwise it returns some value greater than <literal>max_d</literal>. If "
+"<literal>max_d</literal> is negative then the behavior is the same as "
+"<function>levenshtein</function>."
+msgstr ""
+"<function>levenshtein_less_equal</function> est une version accélérée de la "
+"fonction Levenshtein à utiliser que lorsque de petites distances sont "
+"intéressantes. Si la distance réelle est inférieure ou égale à "
+"<literal>max_d</literal>, alors <function>levenshtein_less_equal</function> "
+"renvoie la bonne distance&nbsp;; sinon elle renvoie une valeur supérieure à "
+"<literal>max_d</literal>. Si <literal>max_d</literal> est négatif, alors le "
+"comportement est identique à <function>levenshtein</function>."
+
+#. sect1/sect2/para
+#: fuzzystrmatch.sgml:287
+msgid "Examples:"
+msgstr "Exemples&nbsp;:"
+
+#. sect1/sect2/title
+#: fuzzystrmatch.sgml:318
+msgid "Metaphone"
+msgstr "Metaphone"
+
+#. sect1/sect2/para
+#: fuzzystrmatch.sgml:321
+msgid ""
+"Metaphone, like Soundex, is based on the idea of constructing a "
+"representative code for an input string. Two strings are then deemed similar "
+"if they have the same codes."
+msgstr ""
+"Metaphone, comme Soundex, construit un code représentatif de la chaîne en "
+"entrée. Deux chaînes sont considérées similaires si elles ont le même code."
+
+#. sect1/sect2/para
+#: fuzzystrmatch.sgml:327
+msgid "This function calculates the metaphone code of an input string:"
+msgstr "Cette fonction calcule le code metaphone d'une chaîne en entrée&nbsp;:"
+
+#. sect1/sect2/indexterm/primary
+#: fuzzystrmatch.sgml:331
+msgid "metaphone"
+msgstr "metaphone"
+
+#. sect1/sect2/para
+#: fuzzystrmatch.sgml:339
+msgid ""
+"<literal>source</literal> has to be a non-null string with a maximum of 255 "
+"characters. <literal>max_output_length</literal> sets the maximum length of "
+"the output metaphone code; if longer, the output is truncated to this length."
+msgstr ""
+"<literal>source</literal> doit être une chaîne non NULL de 255 caractères au "
+"maximum. <literal>max_output_length</literal> fixe la longueur maximale du "
+"code metaphone résultant&nbsp;; s'il est plus long, la sortie est tronquée à "
+"cette taille."
+
+#. sect1/sect2/para
+#: fuzzystrmatch.sgml:346 fuzzystrmatch.sgml:387
+msgid "Example:"
+msgstr "Exemple&nbsp;:"
+
+#. sect1/sect2/title
+#: fuzzystrmatch.sgml:359
+msgid "Double Metaphone"
+msgstr "Double Metaphone"
+
+#. sect1/sect2/para
+#: fuzzystrmatch.sgml:362
+msgid ""
+"The Double Metaphone system computes two <quote>sounds like</quote> strings "
+"for a given input string &mdash; a <quote>primary</quote> and an "
+"<quote>alternate</quote>. In most cases they are the same, but for non-"
+"English names especially they can be a bit different, depending on "
+"pronunciation. These functions compute the primary and alternate codes:"
+msgstr ""
+"Le système <quote>Double Metaphone</quote> calcule deux chaînes <quote>qui se"
+" ressemblent</quote> pour une chaîne en entrée &mdash; une "
+"<quote>primaire</quote> et une <quote>alternative</quote>. Dans la plupart "
+"des cas, elles sont identiques mais, tout spécialement pour les noms autres "
+"qu'anglais, elles peuvent être légèrement différentes, selon la "
+"prononciation. Ces fonctions calculent le code primaire et le code "
+"alternatif&nbsp;:"
+
+#. sect1/sect2/indexterm/primary
+#: fuzzystrmatch.sgml:370
+msgid "dmetaphone"
+msgstr "dmetaphone"
+
+#. sect1/sect2/indexterm/primary
+#: fuzzystrmatch.sgml:374
+msgid "dmetaphone_alt"
+msgstr "dmetaphone_alt"
+
+#. sect1/sect2/para
+#: fuzzystrmatch.sgml:383
+msgid "There is no length limit on the input strings."
+msgstr "Il n'y a pas de limite de longueur sur les chaînes en entrée."

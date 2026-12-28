@@ -1,0 +1,1802 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 1 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:838
+#, fuzzy
+#| msgid ""
+#| "<literal>select * from unnest('cat:3 fat:2,4 rat:5A'::tsvector)</literal> "
+#| "<returnvalue></returnvalue>"
+msgid ""
+"<literal>SELECT * FROM unnest('cat:3 fat:2,4 rat:5A'::tsvector)</literal> "
+"<returnvalue></returnvalue>"
+msgstr ""
+"<literal>select * from unnest('cat:3 fat:2,4 rat:5A'::tsvector)</literal> "
+"<returnvalue></returnvalue>"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 184 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: func/func-textsearch.sgml:2
+msgid "Text Search Functions and Operators"
+msgstr "Fonctions et opérateurs de recherche plein texte"
+
+#. sect1/indexterm/primary
+#: func/func-textsearch.sgml:5
+msgid "full text search"
+msgstr "recherche plein texte"
+
+#. sect1/indexterm/secondary
+#: func/func-textsearch.sgml:6 func/func-textsearch.sgml:11
+msgid "functions and operators"
+msgstr "fonctions et opérateurs"
+
+#. sect1/indexterm/primary
+#: func/func-textsearch.sgml:10
+msgid "text search"
+msgstr "recherche textuelle"
+
+#. sect1/para
+#: func/func-textsearch.sgml:15
+msgid ""
+"<xref linkend=\"textsearch-operators-table\"/>, <xref linkend=\"textsearch-"
+"functions-table\"/> and <xref linkend=\"textsearch-functions-debug-table\"/> "
+"summarize the functions and operators that are provided for full text "
+"searching. See <xref linkend=\"textsearch\"/> for a detailed explanation of "
+"<productname>PostgreSQL</productname>'s text search facility."
+msgstr ""
+"<xref linkend=\"textsearch-operators-table\"/>, <xref linkend=\"textsearch-"
+"functions-table\"/> et <xref linkend=\"textsearch-functions-debug-table\"/> "
+"résument les fonctions et opérateurs fournis par la recherche plein texte. "
+"Voir <xref linkend=\"textsearch\"/> pour une explication détaillée de la "
+"fonctionnalité de recherche de texte de "
+"<productname>PostgreSQL</productname>."
+
+#. sect1/table/title
+#: func/func-textsearch.sgml:25
+msgid "Text Search Operators"
+msgstr "Opérateurs de recherche plein texte"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-textsearch.sgml:30
+msgid "Operator"
+msgstr "Opérateur"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-textsearch.sgml:33 func/func-textsearch.sgml:209
+#: func/func-textsearch.sgml:879
+msgid "Description"
+msgstr "Description"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-textsearch.sgml:36 func/func-textsearch.sgml:212
+#: func/func-textsearch.sgml:882
+msgid "Example(s)"
+msgstr "Exemple(s)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:44
+msgid ""
+"<type>tsvector</type> <literal>@@</literal> <type>tsquery</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>tsvector</type> <literal>@@</literal> <type>tsquery</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:48
+msgid ""
+"<type>tsquery</type> <literal>@@</literal> <type>tsvector</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>tsquery</type> <literal>@@</literal> <type>tsvector</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:52
+msgid ""
+"Does <type>tsvector</type> match <type>tsquery</type>? (The arguments can be "
+"given in either order.)"
+msgstr ""
+"Est-ce que le <type>tsvector</type> correspond au <type>tsquery</type>&nbsp;?"
+" (Les arguments peuvent être donnés dans n'importe quel ordre.)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:56
+msgid ""
+"<literal>to_tsvector('fat cats ate rats') @@ to_tsquery('cat &amp; "
+"rat')</literal> <returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>to_tsvector('fat cats ate rats') @@ to_tsquery('cat &amp; "
+"rat')</literal> <returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:63
+msgid ""
+"<type>text</type> <literal>@@</literal> <type>tsquery</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>text</type> <literal>@@</literal> <type>tsquery</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:67
+msgid ""
+"Does text string, after implicit invocation of "
+"<function>to_tsvector()</function>, match <type>tsquery</type>?"
+msgstr ""
+"Est-ce que la chaîne de texte, après appel implicite à "
+"<function>to_tsvector()</function>, correspond au <type>tsquery</type>&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:71
+msgid ""
+"<literal>'fat cats ate rats' @@ to_tsquery('cat &amp; rat')</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>'fat cats ate rats' @@ to_tsquery('cat &amp; rat')</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:78
+msgid ""
+"<type>tsvector</type> <literal>||</literal> <type>tsvector</type> "
+"<returnvalue>tsvector</returnvalue>"
+msgstr ""
+"<type>tsvector</type> <literal>||</literal> <type>tsvector</type> "
+"<returnvalue>tsvector</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:82
+msgid ""
+"Concatenates two <type>tsvector</type>s. If both inputs contain lexeme "
+"positions, the second input's positions are adjusted accordingly."
+msgstr ""
+"Concatène deux <type>tsvector</type>. Si les deux entrées contiennent des "
+"positions de lexème, les positions de la deuxième entrée sont ajustées."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:87
+msgid ""
+"<literal>'a:1 b:2'::tsvector || 'c:1 d:2 b:3'::tsvector</literal> "
+"<returnvalue>'a':1 'b':2,5 'c':3 'd':4</returnvalue>"
+msgstr ""
+"<literal>'a:1 b:2'::tsvector || 'c:1 d:2 b:3'::tsvector</literal> "
+"<returnvalue>'a':1 'b':2,5 'c':3 'd':4</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:94
+msgid ""
+"<type>tsquery</type> <literal>&amp;&amp;</literal> <type>tsquery</type> "
+"<returnvalue>tsquery</returnvalue>"
+msgstr ""
+"<type>tsquery</type> <literal>&amp;&amp;</literal> <type>tsquery</type> "
+"<returnvalue>tsquery</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:98
+msgid ""
+"ANDs two <type>tsquery</type>s together, producing a query that matches "
+"documents that match both input queries."
+msgstr ""
+"Calcule un AND des deux <type>tsquery</type>, produisant une requête qui "
+"établit une correspondance avec les documents correspondant aux deux "
+"requêtes."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:102
+msgid ""
+"<literal>'fat | rat'::tsquery &amp;&amp; 'cat'::tsquery</literal> "
+"<returnvalue>( 'fat' | 'rat' ) &amp; 'cat'</returnvalue>"
+msgstr ""
+"<literal>'fat | rat'::tsquery &amp;&amp; 'cat'::tsquery</literal> "
+"<returnvalue>( 'fat' | 'rat' ) &amp; 'cat'</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:109
+msgid ""
+"<type>tsquery</type> <literal>||</literal> <type>tsquery</type> "
+"<returnvalue>tsquery</returnvalue>"
+msgstr ""
+"<type>tsquery</type> <literal>||</literal> <type>tsquery</type> "
+"<returnvalue>tsquery</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:113
+msgid ""
+"ORs two <type>tsquery</type>s together, producing a query that matches "
+"documents that match either input query."
+msgstr ""
+"Calcule un OR des deux <type>tsquery</type>, produisant une requête qui "
+"établit une correspondance avec les documents correspondant à au moins une "
+"des deux requêtes."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:117
+msgid ""
+"<literal>'fat | rat'::tsquery || 'cat'::tsquery</literal> <returnvalue>'fat' "
+"| 'rat' | 'cat'</returnvalue>"
+msgstr ""
+"<literal>'fat | rat'::tsquery || 'cat'::tsquery</literal> <returnvalue>'fat' "
+"| 'rat' | 'cat'</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:124
+msgid ""
+"<literal>!!</literal> <type>tsquery</type> <returnvalue>tsquery</returnvalue>"
+msgstr ""
+"<literal>!!</literal> <type>tsquery</type> <returnvalue>tsquery</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:128
+msgid ""
+"Negates a <type>tsquery</type>, producing a query that matches documents that"
+" do not match the input query."
+msgstr ""
+"Inverse la <type>tsquery</type>, produisant une requête qui établit une "
+"correspondance avec les documents qui ne correspondent pas à la requête en "
+"entrée."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:132
+msgid "<literal>!! 'cat'::tsquery</literal> <returnvalue>!'cat'</returnvalue>"
+msgstr "<literal>!! 'cat'::tsquery</literal> <returnvalue>!'cat'</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:139
+msgid ""
+"<type>tsquery</type> <literal>&lt;-&gt;</literal> <type>tsquery</type> "
+"<returnvalue>tsquery</returnvalue>"
+msgstr ""
+"<type>tsquery</type> <literal>&lt;-&gt;</literal> <type>tsquery</type> "
+"<returnvalue>tsquery</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:143
+msgid ""
+"Constructs a phrase query, which matches if the two input queries match at "
+"successive lexemes."
+msgstr ""
+"Construit une requête de phrase, qui établit une correspondance si les deux "
+"requêtes en entrée correspondent aux lexèmes successifs."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:147
+msgid ""
+"<literal>to_tsquery('fat') &lt;-&gt; to_tsquery('rat')</literal> "
+"<returnvalue>'fat' &lt;-&gt; 'rat'</returnvalue>"
+msgstr ""
+"<literal>to_tsquery('fat') &lt;-&gt; to_tsquery('rat')</literal> "
+"<returnvalue>'fat' &lt;-&gt; 'rat'</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:154
+msgid ""
+"<type>tsquery</type> <literal>@&gt;</literal> <type>tsquery</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>tsquery</type> <literal>@&gt;</literal> <type>tsquery</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:158
+msgid ""
+"Does first <type>tsquery</type> contain the second? (This considers only "
+"whether all the lexemes appearing in one query appear in the other, ignoring "
+"the combining operators.)"
+msgstr ""
+"Est-ce que le premier <type>tsquery</type> contient le second&nbsp;? (Ceci "
+"considère seulement si tous les lexèmes apparaissant dans une requêtes "
+"apparaissent dans l'autre, ignorant les opérateurs combinés.)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:163
+msgid ""
+"<literal>'cat'::tsquery @&gt; 'cat &amp; rat'::tsquery</literal> "
+"<returnvalue>f</returnvalue>"
+msgstr ""
+"<literal>'cat'::tsquery @&gt; 'cat &amp; rat'::tsquery</literal> "
+"<returnvalue>f</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:170
+msgid ""
+"<type>tsquery</type> <literal>&lt;@</literal> <type>tsquery</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>tsquery</type> <literal>&lt;@</literal> <type>tsquery</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:174
+msgid ""
+"Is first <type>tsquery</type> contained in the second? (This considers only "
+"whether all the lexemes appearing in one query appear in the other, ignoring "
+"the combining operators.)"
+msgstr ""
+"Est-ce que le premier <type>tsquery</type> est contenu dans le second&nbsp;? "
+"(Ceci considère seulement si tous les lexèmes apparaissant dans une requête "
+"apparaissent aussi dans l'autre, ignorant les opérateurs combinés.)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:179
+msgid ""
+"<literal>'cat'::tsquery &lt;@ 'cat &amp; rat'::tsquery</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>'cat'::tsquery &lt;@ 'cat &amp; rat'::tsquery</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:183
+msgid ""
+"<literal>'cat'::tsquery &lt;@ '!cat &amp; rat'::tsquery</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>'cat'::tsquery &lt;@ '!cat &amp; rat'::tsquery</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/para
+#: func/func-textsearch.sgml:192
+msgid ""
+"In addition to these specialized operators, the usual comparison operators "
+"shown in <xref linkend=\"functions-comparison-op-table\"/> are available for "
+"types <type>tsvector</type> and <type>tsquery</type>. These are not very "
+"useful for text searching but allow, for example, unique indexes to be built "
+"on columns of these types."
+msgstr ""
+"En plus de ces opérateurs spécialisés, les opérateurs de comparaison "
+"habituels indiqués dans <xref linkend=\"functions-comparison-op-table\"/> "
+"sont disponibles pour les types <type>tsvector</type> et "
+"<type>tsquery</type>. Ils ne sont pas très utiles pour la recherche de texte "
+"mais permettent, par exemple, de construire des index d'unicité sur des "
+"colonnes de ce type."
+
+#. sect1/table/title
+#: func/func-textsearch.sgml:201
+msgid "Text Search Functions"
+msgstr "Fonctions de recherche plein texte"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-textsearch.sgml:206 func/func-textsearch.sgml:876
+msgid "Function"
+msgstr "Fonction"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-textsearch.sgml:221
+msgid "array_to_tsvector"
+msgstr "array_to_tsvector"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:223
+msgid ""
+"<function>array_to_tsvector</function> ( <type>text[]</type> ) "
+"<returnvalue>tsvector</returnvalue>"
+msgstr ""
+"<function>array_to_tsvector</function> ( <type>text[]</type> ) "
+"<returnvalue>tsvector</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:227
+msgid ""
+"Converts an array of text strings to a <type>tsvector</type>. The given "
+"strings are used as lexemes as-is, without further processing. Array elements"
+" must not be empty strings or <literal>NULL</literal>."
+msgstr ""
+"Convertit un tableau de chaînes de texte vers un <type>tsvector</type>. Les "
+"chaînes données sont utilisées comme lexemes, sans autre traitement. Les "
+"éléments du tableau ne doivent pas être des chaînes vides ou or "
+"<literal>NULL</literal>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:233
+msgid ""
+"<literal>array_to_tsvector('{fat,cat,rat}'::text[])</literal> "
+"<returnvalue>'cat' 'fat' 'rat'</returnvalue>"
+msgstr ""
+"<literal>array_to_tsvector('{fat,cat,rat}'::text[])</literal> "
+"<returnvalue>'cat' 'fat' 'rat'</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-textsearch.sgml:241
+msgid "get_current_ts_config"
+msgstr "get_current_ts_config"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:243
+msgid ""
+"<function>get_current_ts_config</function> ( ) "
+"<returnvalue>regconfig</returnvalue>"
+msgstr ""
+"<function>get_current_ts_config</function> ( ) "
+"<returnvalue>regconfig</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:247
+msgid ""
+"Returns the OID of the current default text search configuration (as set by "
+"<xref linkend=\"guc-default-text-search-config\"/>)."
+msgstr ""
+"Renvoie l'OID de la configuration actuelle de recherche plein texte (comme "
+"elle est configurée par <xref linkend=\"guc-default-text-search-config\"/>)."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:251
+msgid ""
+"<literal>get_current_ts_config()</literal> <returnvalue>english</returnvalue>"
+msgstr ""
+"<literal>get_current_ts_config()</literal> <returnvalue>english</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-textsearch.sgml:259
+msgid "length"
+msgstr "longueur"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:261
+msgid ""
+"<function>length</function> ( <type>tsvector</type> ) "
+"<returnvalue>integer</returnvalue>"
+msgstr ""
+"<function>length</function> ( <type>tsvector</type> ) "
+"<returnvalue>integer</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:265
+msgid "Returns the number of lexemes in the <type>tsvector</type>."
+msgstr "Renvoie le nombre de lexèmes dans le <type>tsvector</type>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:268
+msgid ""
+"<literal>length('fat:2,4 cat:3 rat:5A'::tsvector)</literal> "
+"<returnvalue>3</returnvalue>"
+msgstr ""
+"<literal>length('fat:2,4 cat:3 rat:5A'::tsvector)</literal> "
+"<returnvalue>3</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-textsearch.sgml:276
+msgid "numnode"
+msgstr "numnode"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:278
+msgid ""
+"<function>numnode</function> ( <type>tsquery</type> ) "
+"<returnvalue>integer</returnvalue>"
+msgstr ""
+"<function>numnode</function> ( <type>tsquery</type> ) "
+"<returnvalue>integer</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:282
+msgid ""
+"Returns the number of lexemes plus operators in the <type>tsquery</type>."
+msgstr ""
+"Renvoie le nombre de lexèmes plus les opérateurs dans le "
+"<type>tsquery</type>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:286
+msgid ""
+"<literal>numnode('(fat &amp; rat) | cat'::tsquery)</literal> "
+"<returnvalue>5</returnvalue>"
+msgstr ""
+"<literal>numnode('(fat &amp; rat) | cat'::tsquery)</literal> "
+"<returnvalue>5</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-textsearch.sgml:294
+msgid "plainto_tsquery"
+msgstr "plainto_tsquery"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:296
+msgid ""
+"<function>plainto_tsquery</function> ( <optional> "
+"<parameter>config</parameter> <type>regconfig</type>, </optional> "
+"<parameter>query</parameter> <type>text</type> ) "
+"<returnvalue>tsquery</returnvalue>"
+msgstr ""
+"<function>plainto_tsquery</function> ( <optional> "
+"<parameter>config</parameter> <type>regconfig</type>, </optional> "
+"<parameter>query</parameter> <type>text</type> ) "
+"<returnvalue>tsquery</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:302
+msgid ""
+"Converts text to a <type>tsquery</type>, normalizing words according to the "
+"specified or default configuration. Any punctuation in the string is ignored "
+"(it does not determine query operators). The resulting query matches "
+"documents containing all non-stopwords in the text."
+msgstr ""
+"Convertit le texte en un <type>tsquery</type>, normalisant les mots suivant "
+"la configuration spécifiée ou par défaut. Toute ponctuation dans la chaîne "
+"est ignorée (elle ne détermine pas les opérateurs de la requête). La requête "
+"résultante correspond aux documents contenant tous les mots du texte qui ne "
+"sont pas des mots à ignorer."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:308
+msgid ""
+"<literal>plainto_tsquery('english', 'The Fat Rats')</literal> "
+"<returnvalue>'fat' &amp; 'rat'</returnvalue>"
+msgstr ""
+"<literal>plainto_tsquery('english', 'The Fat Rats')</literal> "
+"<returnvalue>'fat' &amp; 'rat'</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-textsearch.sgml:316
+msgid "phraseto_tsquery"
+msgstr "phraseto_tsquery"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:318
+msgid ""
+"<function>phraseto_tsquery</function> ( <optional> "
+"<parameter>config</parameter> <type>regconfig</type>, </optional> "
+"<parameter>query</parameter> <type>text</type> ) "
+"<returnvalue>tsquery</returnvalue>"
+msgstr ""
+"<function>phraseto_tsquery</function> ( <optional> "
+"<parameter>config</parameter> <type>regconfig</type>, </optional> "
+"<parameter>query</parameter> <type>text</type> ) "
+"<returnvalue>tsquery</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:324
+msgid ""
+"Converts text to a <type>tsquery</type>, normalizing words according to the "
+"specified or default configuration. Any punctuation in the string is ignored "
+"(it does not determine query operators). The resulting query matches phrases "
+"containing all non-stopwords in the text."
+msgstr ""
+"Convertit du texte en <type>tsquery</type>, normalisant les mots suivant la "
+"configuration spécifiée ou par défaut. Toute ponctuation dans la chaîne est "
+"ignorée (elle ne détermine pas les opérateurs de requête). La requête "
+"résultante correspond aux phrases contenant tous les mots du texte qui ne "
+"sont pas des mots à ignorer."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:330
+msgid ""
+"<literal>phraseto_tsquery('english', 'The Fat Rats')</literal> "
+"<returnvalue>'fat' &lt;-&gt; 'rat'</returnvalue>"
+msgstr ""
+"<literal>phraseto_tsquery('english', 'The Fat Rats')</literal> "
+"<returnvalue>'fat' &lt;-&gt; 'rat'</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:334
+msgid ""
+"<literal>phraseto_tsquery('english', 'The Cat and Rats')</literal> "
+"<returnvalue>'cat' &lt;2&gt; 'rat'</returnvalue>"
+msgstr ""
+"<literal>phraseto_tsquery('english', 'The Cat and Rats')</literal> "
+"<returnvalue>'cat' &lt;2&gt; 'rat'</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-textsearch.sgml:342
+msgid "websearch_to_tsquery"
+msgstr "websearch_to_tsquery"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:344
+msgid ""
+"<function>websearch_to_tsquery</function> ( <optional> "
+"<parameter>config</parameter> <type>regconfig</type>, </optional> "
+"<parameter>query</parameter> <type>text</type> ) "
+"<returnvalue>tsquery</returnvalue>"
+msgstr ""
+"<function>websearch_to_tsquery</function> ( <optional> "
+"<parameter>config</parameter> <type>regconfig</type>, </optional> "
+"<parameter>query</parameter> <type>text</type> ) "
+"<returnvalue>tsquery</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:350
+msgid ""
+"Converts text to a <type>tsquery</type>, normalizing words according to the "
+"specified or default configuration. Quoted word sequences are converted to "
+"phrase tests. The word <quote>or</quote> is understood as producing an OR "
+"operator, and a dash produces a NOT operator; other punctuation is ignored. "
+"This approximates the behavior of some common web search tools."
+msgstr ""
+"Convertit du texte en un <type>tsquery</type>, normalisant des mots suivant "
+"la configuration spécifiée ou par défaut. Les séquences de mots entre "
+"guillemets sont converties pour phraser des tests. Le mot <quote>or</quote> "
+"est compris comme produisant un opérateur OR, et un tiret produit un "
+"opérateur NOT&nbsp;; les autres ponctuations sont ignorées. Ceci ressemble au"
+" comportement des outils de recherche web."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:358
+msgid ""
+"<literal>websearch_to_tsquery('english', '\"fat rat\" or cat dog')</literal> "
+"<returnvalue>'fat' &lt;-&gt; 'rat' | 'cat' &amp; 'dog'</returnvalue>"
+msgstr ""
+"<literal>websearch_to_tsquery('english', '\"fat rat\" or cat dog')</literal> "
+"<returnvalue>'fat' &lt;-&gt; 'rat' | 'cat' &amp; 'dog'</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-textsearch.sgml:366
+msgid "querytree"
+msgstr "querytree"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:368
+msgid ""
+"<function>querytree</function> ( <type>tsquery</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>querytree</function> ( <type>tsquery</type> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:372
+msgid ""
+"Produces a representation of the indexable portion of a <type>tsquery</type>."
+" A result that is empty or just <literal>T</literal> indicates a non-"
+"indexable query."
+msgstr ""
+"Produit une représentation de portion indexable d'un <type>tsquery</type>. Un"
+" résultat qui est vide ou juste <literal>T</literal> indique une requête non "
+"indexable."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:377
+msgid ""
+"<literal>querytree('foo &amp; ! bar'::tsquery)</literal> "
+"<returnvalue>'foo'</returnvalue>"
+msgstr ""
+"<literal>querytree('foo &amp; ! bar'::tsquery)</literal> "
+"<returnvalue>'foo'</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-textsearch.sgml:385 func/func-textsearch.sgml:403
+msgid "setweight"
+msgstr "setweight"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:387
+msgid ""
+"<function>setweight</function> ( <parameter>vector</parameter> "
+"<type>tsvector</type>, <parameter>weight</parameter> <type>\"char\"</type> ) "
+"<returnvalue>tsvector</returnvalue>"
+msgstr ""
+"<function>setweight</function> ( <parameter>vector</parameter> "
+"<type>tsvector</type>, <parameter>weight</parameter> <type>\"char\"</type> ) "
+"<returnvalue>tsvector</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:391
+msgid ""
+"Assigns the specified <parameter>weight</parameter> to each element of the "
+"<parameter>vector</parameter>."
+msgstr ""
+"Assigne un poids (<parameter>weight</parameter>) spécifié pour chaque élément"
+" d'un <parameter>vector</parameter>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:395
+msgid ""
+"<literal>setweight('fat:2,4 cat:3 rat:5B'::tsvector, 'A')</literal> "
+"<returnvalue>'cat':3A 'fat':2A,4A 'rat':5A</returnvalue>"
+msgstr ""
+"<literal>setweight('fat:2,4 cat:3 rat:5B'::tsvector, 'A')</literal> "
+"<returnvalue>'cat':3A 'fat':2A,4A 'rat':5A</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/secondary
+#: func/func-textsearch.sgml:404
+msgid "setweight for specific lexeme(s)"
+msgstr "setweight for specific lexeme(s)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:406
+msgid ""
+"<function>setweight</function> ( <parameter>vector</parameter> "
+"<type>tsvector</type>, <parameter>weight</parameter> <type>\"char\"</type>, "
+"<parameter>lexemes</parameter> <type>text[]</type> ) "
+"<returnvalue>tsvector</returnvalue>"
+msgstr ""
+"<function>setweight</function> ( <parameter>vector</parameter> "
+"<type>tsvector</type>, <parameter>weight</parameter> <type>\"char\"</type>, "
+"<parameter>lexemes</parameter> <type>text[]</type> ) "
+"<returnvalue>tsvector</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:410
+msgid ""
+"Assigns the specified <parameter>weight</parameter> to elements of the "
+"<parameter>vector</parameter> that are listed in "
+"<parameter>lexemes</parameter>. The strings in <parameter>lexemes</parameter>"
+" are taken as lexemes as-is, without further processing. Strings that do not "
+"match any lexeme in <parameter>vector</parameter> are ignored."
+msgstr ""
+"Assigne le poids (<parameter>weight</parameter>) spécifié aux éléments des "
+"<parameter>vector</parameter> qui sont listés dans les "
+"<parameter>lexemes</parameter>. Les chaînes dans "
+"<parameter>lexemes</parameter> sont prises ainsi, sans autre traitement. Les "
+"chaînes qui ne correspondent à aucun lexeme dans "
+"<parameter>vector</parameter> sont ignorées."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:418
+msgid ""
+"<literal>setweight('fat:2,4 cat:3 rat:5,6B'::tsvector, 'A', "
+"'{cat,rat}')</literal> <returnvalue>'cat':3A 'fat':2,4 "
+"'rat':5A,6A</returnvalue>"
+msgstr ""
+"<literal>setweight('fat:2,4 cat:3 rat:5,6B'::tsvector, 'A', "
+"'{cat,rat}')</literal> <returnvalue>'cat':3A 'fat':2,4 "
+"'rat':5A,6A</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-textsearch.sgml:426
+msgid "strip"
+msgstr "strip"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:428
+msgid ""
+"<function>strip</function> ( <type>tsvector</type> ) "
+"<returnvalue>tsvector</returnvalue>"
+msgstr ""
+"<function>strip</function> ( <type>tsvector</type> ) "
+"<returnvalue>tsvector</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:432
+msgid "Removes positions and weights from the <type>tsvector</type>."
+msgstr ""
+"Supprime les positions et les poids à partir d'un <type>tsvector</type>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:435
+msgid ""
+"<literal>strip('fat:2,4 cat:3 rat:5A'::tsvector)</literal> <returnvalue>'cat'"
+" 'fat' 'rat'</returnvalue>"
+msgstr ""
+"<literal>strip('fat:2,4 cat:3 rat:5A'::tsvector)</literal> <returnvalue>'cat'"
+" 'fat' 'rat'</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-textsearch.sgml:443
+msgid "to_tsquery"
+msgstr "to_tsquery"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:445
+msgid ""
+"<function>to_tsquery</function> ( <optional> <parameter>config</parameter> "
+"<type>regconfig</type>, </optional> <parameter>query</parameter> "
+"<type>text</type> ) <returnvalue>tsquery</returnvalue>"
+msgstr ""
+"<function>to_tsquery</function> ( <optional> <parameter>config</parameter> "
+"<type>regconfig</type>, </optional> <parameter>query</parameter> "
+"<type>text</type> ) <returnvalue>tsquery</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:451
+msgid ""
+"Converts text to a <type>tsquery</type>, normalizing words according to the "
+"specified or default configuration. The words must be combined by valid "
+"<type>tsquery</type> operators."
+msgstr ""
+"Convertit le texte en <type>tsquery</type>, normalisant les mots suivant la "
+"configuration spécifiée ou par défaut. Les mots doivent être combinés par des"
+" opérateurs <type>tsquery</type> valides."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:456
+msgid ""
+"<literal>to_tsquery('english', 'The &amp; Fat &amp; Rats')</literal> "
+"<returnvalue>'fat' &amp; 'rat'</returnvalue>"
+msgstr ""
+"<literal>to_tsquery('english', 'The &amp; Fat &amp; Rats')</literal> "
+"<returnvalue>'fat' &amp; 'rat'</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-textsearch.sgml:464
+msgid "to_tsvector"
+msgstr "to_tsvector"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:466
+msgid ""
+"<function>to_tsvector</function> ( <optional> <parameter>config</parameter> "
+"<type>regconfig</type>, </optional> <parameter>document</parameter> "
+"<type>text</type> ) <returnvalue>tsvector</returnvalue>"
+msgstr ""
+"<function>to_tsvector</function> ( <optional> <parameter>config</parameter> "
+"<type>regconfig</type>, </optional> <parameter>document</parameter> "
+"<type>text</type> ) <returnvalue>tsvector</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:472
+msgid ""
+"Converts text to a <type>tsvector</type>, normalizing words according to the "
+"specified or default configuration. Position information is included in the "
+"result."
+msgstr ""
+"Convertit du texte en un <type>tsvector</type>, normalisant les mots suivant "
+"la configuration spécifiée ou par défaut. L'information de position est "
+"inclus dans le résultat."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:477
+msgid ""
+"<literal>to_tsvector('english', 'The Fat Rats')</literal> "
+"<returnvalue>'fat':2 'rat':3</returnvalue>"
+msgstr ""
+"<literal>to_tsvector('english', 'The Fat Rats')</literal> "
+"<returnvalue>'fat':2 'rat':3</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:484
+msgid ""
+"<function>to_tsvector</function> ( <optional> <parameter>config</parameter> "
+"<type>regconfig</type>, </optional> <parameter>document</parameter> "
+"<type>json</type> ) <returnvalue>tsvector</returnvalue>"
+msgstr ""
+"<function>to_tsvector</function> ( <optional> <parameter>config</parameter> "
+"<type>regconfig</type>, </optional> <parameter>document</parameter> "
+"<type>json</type> ) <returnvalue>tsvector</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:490
+msgid ""
+"<function>to_tsvector</function> ( <optional> <parameter>config</parameter> "
+"<type>regconfig</type>, </optional> <parameter>document</parameter> "
+"<type>jsonb</type> ) <returnvalue>tsvector</returnvalue>"
+msgstr ""
+"<function>to_tsvector</function> ( <optional> <parameter>config</parameter> "
+"<type>regconfig</type>, </optional> <parameter>document</parameter> "
+"<type>jsonb</type> ) <returnvalue>tsvector</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:496
+msgid ""
+"Converts each string value in the JSON document to a <type>tsvector</type>, "
+"normalizing words according to the specified or default configuration. The "
+"results are then concatenated in document order to produce the output. "
+"Position information is generated as though one stopword exists between each "
+"pair of string values. (Beware that <quote>document order</quote> of the "
+"fields of a JSON object is implementation-dependent when the input is "
+"<type>jsonb</type>; observe the difference in the examples.)"
+msgstr ""
+"Convertit chaque valeur chaîne du document JSON en un <type>tsvector</type>, "
+"normalisant les mots suivant la configuration spécifiée ou par défaut. Les "
+"résultats sont ensuite concaténées dans l'ordre du document pour produire la "
+"sortie. L'information de position est générée comme si un mot d'arrêt existe "
+"chaque paire de valeurs chaînes. (Attention que l'<quote>ordre du "
+"document</quote> des champs d'un objet JSON est dépendant de l'implémentation"
+" quand l'entrée est de type <type>jsonb</type>&nbsp;; observez la difference "
+"dans les exemples.)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:506
+msgid ""
+"<literal>to_tsvector('english', '{\"aa\": \"The Fat Rats\", \"b\": "
+"\"dog\"}'::json)</literal> <returnvalue>'dog':5 'fat':2 'rat':3</returnvalue>"
+msgstr ""
+"<literal>to_tsvector('english', '{\"aa\": \"The Fat Rats\", \"b\": "
+"\"dog\"}'::json)</literal> <returnvalue>'dog':5 'fat':2 'rat':3</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:510
+msgid ""
+"<literal>to_tsvector('english', '{\"aa\": \"The Fat Rats\", \"b\": "
+"\"dog\"}'::jsonb)</literal> <returnvalue>'dog':1 'fat':4 "
+"'rat':5</returnvalue>"
+msgstr ""
+"<literal>to_tsvector('english', '{\"aa\": \"The Fat Rats\", \"b\": "
+"\"dog\"}'::jsonb)</literal> <returnvalue>'dog':1 'fat':4 "
+"'rat':5</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-textsearch.sgml:518
+msgid "json_to_tsvector"
+msgstr "json_to_tsvector"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:520
+msgid ""
+"<function>json_to_tsvector</function> ( <optional> "
+"<parameter>config</parameter> <type>regconfig</type>, </optional> "
+"<parameter>document</parameter> <type>json</type>, "
+"<parameter>filter</parameter> <type>jsonb</type> ) "
+"<returnvalue>tsvector</returnvalue>"
+msgstr ""
+"<function>json_to_tsvector</function> ( <optional> "
+"<parameter>config</parameter> <type>regconfig</type>, </optional> "
+"<parameter>document</parameter> <type>json</type>, "
+"<parameter>filter</parameter> <type>jsonb</type> ) "
+"<returnvalue>tsvector</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-textsearch.sgml:528
+msgid "jsonb_to_tsvector"
+msgstr "jsonb_to_tsvector"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:530
+msgid ""
+"<function>jsonb_to_tsvector</function> ( <optional> "
+"<parameter>config</parameter> <type>regconfig</type>, </optional> "
+"<parameter>document</parameter> <type>jsonb</type>, "
+"<parameter>filter</parameter> <type>jsonb</type> ) "
+"<returnvalue>tsvector</returnvalue>"
+msgstr ""
+"<function>jsonb_to_tsvector</function> ( <optional> "
+"<parameter>config</parameter> <type>regconfig</type>, </optional> "
+"<parameter>document</parameter> <type>jsonb</type>, "
+"<parameter>filter</parameter> <type>jsonb</type> ) "
+"<returnvalue>tsvector</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:537
+msgid ""
+"Selects each item in the JSON document that is requested by the "
+"<parameter>filter</parameter> and converts each one to a "
+"<type>tsvector</type>, normalizing words according to the specified or "
+"default configuration. The results are then concatenated in document order to"
+" produce the output. Position information is generated as though one stopword"
+" exists between each pair of selected items. (Beware that <quote>document "
+"order</quote> of the fields of a JSON object is implementation-dependent when"
+" the input is <type>jsonb</type>.) The <parameter>filter</parameter> must be "
+"a <type>jsonb</type> array containing zero or more of these keywords: "
+"<literal>\"string\"</literal> (to include all string values), "
+"<literal>\"numeric\"</literal> (to include all numeric values), "
+"<literal>\"boolean\"</literal> (to include all boolean values), "
+"<literal>\"key\"</literal> (to include all keys), or "
+"<literal>\"all\"</literal> (to include all the above). As a special case, the"
+" <parameter>filter</parameter> can also be a simple JSON value that is one of"
+" these keywords."
+msgstr ""
+"Sélectionne chaque élément du document JSON qui est réclamé par le "
+"<parameter>filter</parameter> et convertit chacun en un "
+"<type>tsvector</type>, normalisant les mots suivant la configuration "
+"spécifiée ou par défaut. Les résultats sont ensuite concaténées dans l'ordre "
+"du document pour produire la sortie. L'information de position est générée "
+"comme si un mot d'arrêt existe entre chaque paire d'éléments sélectionnés. "
+"(Attention que l'<quote>ordre du document</quote> des champs d'un objet JSON "
+"est dépendant de l'implémentation quand l'entrée est de type "
+"<type>jsonb</type>.) Le <parameter>filter</parameter> doit être un tableau "
+"<type>jsonb</type> contenant zéro ou plusieurs de ces mots-clés&nbsp;: "
+"<literal>\"string\"</literal> (pour inclure toutes les valeurs chaînes), "
+"<literal>\"numeric\"</literal> (pour inclure toutes les valeurs numériques), "
+"<literal>\"boolean\"</literal> (pour inclure toutes les valeurs booléennes), "
+"<literal>\"key\"</literal> (pour inclure toutes les clés) ou "
+"<literal>\"all\"</literal> (pour tous ces mots-clés). Comme exception, "
+"<parameter>filter</parameter> peut aussi être une simple valeur JSON qui est "
+"un de ces mots-clés."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:557
+msgid ""
+"<literal>json_to_tsvector('english', '{\"a\": \"The Fat Rats\", \"b\": "
+"123}'::json, '[\"string\", \"numeric\"]')</literal> <returnvalue>'123':5 "
+"'fat':2 'rat':3</returnvalue>"
+msgstr ""
+"<literal>json_to_tsvector('english', '{\"a\": \"The Fat Rats\", \"b\": "
+"123}'::json, '[\"string\", \"numeric\"]')</literal> <returnvalue>'123':5 "
+"'fat':2 'rat':3</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:561
+msgid ""
+"<literal>json_to_tsvector('english', '{\"cat\": \"The Fat Rats\", \"dog\": "
+"123}'::json, '\"all\"')</literal> <returnvalue>'123':9 'cat':1 'dog':7 "
+"'fat':4 'rat':5</returnvalue>"
+msgstr ""
+"<literal>json_to_tsvector('english', '{\"cat\": \"The Fat Rats\", \"dog\": "
+"123}'::json, '\"all\"')</literal> <returnvalue>'123':9 'cat':1 'dog':7 "
+"'fat':4 'rat':5</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-textsearch.sgml:569
+msgid "ts_delete"
+msgstr "ts_delete"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:571
+msgid ""
+"<function>ts_delete</function> ( <parameter>vector</parameter> "
+"<type>tsvector</type>, <parameter>lexeme</parameter> <type>text</type> ) "
+"<returnvalue>tsvector</returnvalue>"
+msgstr ""
+"<function>ts_delete</function> ( <parameter>vector</parameter> "
+"<type>tsvector</type>, <parameter>lexeme</parameter> <type>text</type> ) "
+"<returnvalue>tsvector</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:575
+msgid ""
+"Removes any occurrence of the given <parameter>lexeme</parameter> from the "
+"<parameter>vector</parameter>. The <parameter>lexeme</parameter> string is "
+"treated as a lexeme as-is, without further processing."
+msgstr ""
+"Supprime toute occurrence du <parameter>lexeme</parameter> donné à partir de "
+"<parameter>vector</parameter>. La chaîne dans <parameter>lexeme</parameter> "
+"est prise ainsi, sans autre traitement."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:581
+msgid ""
+"<literal>ts_delete('fat:2,4 cat:3 rat:5A'::tsvector, 'fat')</literal> "
+"<returnvalue>'cat':3 'rat':5A</returnvalue>"
+msgstr ""
+"<literal>ts_delete('fat:2,4 cat:3 rat:5A'::tsvector, 'fat')</literal> "
+"<returnvalue>'cat':3 'rat':5A</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:588
+msgid ""
+"<function>ts_delete</function> ( <parameter>vector</parameter> "
+"<type>tsvector</type>, <parameter>lexemes</parameter> <type>text[]</type> ) "
+"<returnvalue>tsvector</returnvalue>"
+msgstr ""
+"<function>ts_delete</function> ( <parameter>vector</parameter> "
+"<type>tsvector</type>, <parameter>lexemes</parameter> <type>text[]</type> ) "
+"<returnvalue>tsvector</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:592
+msgid ""
+"Removes any occurrences of the lexemes in <parameter>lexemes</parameter> from"
+" the <parameter>vector</parameter>. The strings in "
+"<parameter>lexemes</parameter> are taken as lexemes as-is, without further "
+"processing. Strings that do not match any lexeme in "
+"<parameter>vector</parameter> are ignored."
+msgstr ""
+"Supprime toute occurrence des lexèmes dans <parameter>lexemes</parameter> à "
+"partir de <parameter>vector</parameter>. Les chaînes dans "
+"<parameter>lexemes</parameter> sont prises ainsi, sans autre traitement. Les "
+"chaînes qui ne correspondent à aucun lexeme dans "
+"<parameter>vector</parameter> sont ignorées."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:600
+msgid ""
+"<literal>ts_delete('fat:2,4 cat:3 rat:5A'::tsvector, "
+"ARRAY['fat','rat'])</literal> <returnvalue>'cat':3</returnvalue>"
+msgstr ""
+"<literal>ts_delete('fat:2,4 cat:3 rat:5A'::tsvector, "
+"ARRAY['fat','rat'])</literal> <returnvalue>'cat':3</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-textsearch.sgml:608
+msgid "ts_filter"
+msgstr "ts_filter"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:610
+msgid ""
+"<function>ts_filter</function> ( <parameter>vector</parameter> "
+"<type>tsvector</type>, <parameter>weights</parameter> <type>\"char\"[]</type>"
+" ) <returnvalue>tsvector</returnvalue>"
+msgstr ""
+"<function>ts_filter</function> ( <parameter>vector</parameter> "
+"<type>tsvector</type>, <parameter>weights</parameter> <type>\"char\"[]</type>"
+" ) <returnvalue>tsvector</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:614
+msgid ""
+"Selects only elements with the given <parameter>weights</parameter> from the "
+"<parameter>vector</parameter>."
+msgstr ""
+"Sélectionne seulement les éléments avec le <parameter>weights</parameter> "
+"donné à partir de <parameter>vector</parameter>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:618
+msgid ""
+"<literal>ts_filter('fat:2,4 cat:3b,7c rat:5A'::tsvector, '{a,b}')</literal> "
+"<returnvalue>'cat':3B 'rat':5A</returnvalue>"
+msgstr ""
+"<literal>ts_filter('fat:2,4 cat:3b,7c rat:5A'::tsvector, '{a,b}')</literal> "
+"<returnvalue>'cat':3B 'rat':5A</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-textsearch.sgml:626
+msgid "ts_headline"
+msgstr "ts_headline"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:628
+msgid ""
+"<function>ts_headline</function> ( <optional> <parameter>config</parameter> "
+"<type>regconfig</type>, </optional> <parameter>document</parameter> "
+"<type>text</type>, <parameter>query</parameter> <type>tsquery</type> "
+"<optional>, <parameter>options</parameter> <type>text</type> </optional> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>ts_headline</function> ( <optional> <parameter>config</parameter> "
+"<type>regconfig</type>, </optional> <parameter>document</parameter> "
+"<type>text</type>, <parameter>query</parameter> <type>tsquery</type> "
+"<optional>, <parameter>options</parameter> <type>text</type> </optional> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:636
+msgid ""
+"Displays, in an abbreviated form, the match(es) for the "
+"<parameter>query</parameter> in the <parameter>document</parameter>, which "
+"must be raw text not a <type>tsvector</type>. Words in the document are "
+"normalized according to the specified or default configuration before "
+"matching to the query. Use of this function is discussed in <xref "
+"linkend=\"textsearch-headline\"/>, which also describes the available "
+"<parameter>options</parameter>."
+msgstr ""
+"Affiche, dans sa forme abréviée, les correspondances de la "
+"<parameter>query</parameter> dans le <parameter>document</parameter>, qui "
+"doit être un texte brut, et non pas un <type>tsvector</type>. Les mots dans "
+"le document sont normalisés suivant la configuration spécifiée ou par défaut "
+"avant d'établir les correspondances avec la requête. L'utilisation de cette "
+"fonction est discutée dans <xref linkend=\"textsearch-headline\"/>, quid "
+"écrit aussi les <parameter>options</parameter> disponibles."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:646
+msgid ""
+"<literal>ts_headline('The fat cat ate the rat.', 'cat')</literal> "
+"<returnvalue>The fat &lt;b&gt;cat&lt;/b&gt; ate the rat.</returnvalue>"
+msgstr ""
+"<literal>ts_headline('The fat cat ate the rat.', 'cat')</literal> "
+"<returnvalue>The fat &lt;b&gt;cat&lt;/b&gt; ate the rat.</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:653
+msgid ""
+"<function>ts_headline</function> ( <optional> <parameter>config</parameter> "
+"<type>regconfig</type>, </optional> <parameter>document</parameter> "
+"<type>json</type>, <parameter>query</parameter> <type>tsquery</type> "
+"<optional>, <parameter>options</parameter> <type>text</type> </optional> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>ts_headline</function> ( <optional> <parameter>config</parameter> "
+"<type>regconfig</type>, </optional> <parameter>document</parameter> "
+"<type>json</type>, <parameter>query</parameter> <type>tsquery</type> "
+"<optional>, <parameter>options</parameter> <type>text</type> </optional> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:661
+msgid ""
+"<function>ts_headline</function> ( <optional> <parameter>config</parameter> "
+"<type>regconfig</type>, </optional> <parameter>document</parameter> "
+"<type>jsonb</type>, <parameter>query</parameter> <type>tsquery</type> "
+"<optional>, <parameter>options</parameter> <type>text</type> </optional> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>ts_headline</function> ( <optional> <parameter>config</parameter> "
+"<type>regconfig</type>, </optional> <parameter>document</parameter> "
+"<type>jsonb</type>, <parameter>query</parameter> <type>tsquery</type> "
+"<optional>, <parameter>options</parameter> <type>text</type> </optional> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:669
+msgid ""
+"Displays, in an abbreviated form, match(es) for the "
+"<parameter>query</parameter> that occur in string values within the JSON "
+"<parameter>document</parameter>. See <xref linkend=\"textsearch-headline\"/> "
+"for more details."
+msgstr ""
+"Affiche, dans une forme abréviée, les correspondances pour la "
+"<parameter>query</parameter> qui surviennent dans les valeurs de type chaîne "
+"dans le <parameter>document</parameter> JSON. Voir <xref "
+"linkend=\"textsearch-headline\"/> pour plus de détails."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:675
+msgid ""
+"<literal>ts_headline('{\"cat\":\"raining cats and dogs\"}'::jsonb, "
+"'cat')</literal> <returnvalue>{\"cat\": \"raining &lt;b&gt;cats&lt;/b&gt; and"
+" dogs\"}</returnvalue>"
+msgstr ""
+"<literal>ts_headline('{\"cat\":\"raining cats and dogs\"}'::jsonb, "
+"'cat')</literal> <returnvalue>{\"cat\": \"raining &lt;b&gt;cats&lt;/b&gt; and"
+" dogs\"}</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-textsearch.sgml:683
+msgid "ts_rank"
+msgstr "ts_rank"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:685
+msgid ""
+"<function>ts_rank</function> ( <optional> <parameter>weights</parameter> "
+"<type>real[]</type>, </optional> <parameter>vector</parameter> "
+"<type>tsvector</type>, <parameter>query</parameter> <type>tsquery</type> "
+"<optional>, <parameter>normalization</parameter> <type>integer</type> "
+"</optional> ) <returnvalue>real</returnvalue>"
+msgstr ""
+"<function>ts_rank</function> ( <optional> <parameter>weights</parameter> "
+"<type>real[]</type>, </optional> <parameter>vector</parameter> "
+"<type>tsvector</type>, <parameter>query</parameter> <type>tsquery</type> "
+"<optional>, <parameter>normalization</parameter> <type>integer</type> "
+"</optional> ) <returnvalue>real</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:693
+msgid ""
+"Computes a score showing how well the <parameter>vector</parameter> matches "
+"the <parameter>query</parameter>. See <xref linkend=\"textsearch-ranking\"/> "
+"for details."
+msgstr ""
+"Calcule un score indiquant le niveau de correspondance du "
+"<parameter>vector</parameter> avec la <parameter>query</parameter>. Voir "
+"<xref linkend=\"textsearch-ranking\"/> pour plus de détails."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:699
+msgid ""
+"<literal>ts_rank(to_tsvector('raining cats and dogs'), 'cat')</literal> "
+"<returnvalue>0.06079271</returnvalue>"
+msgstr ""
+"<literal>ts_rank(to_tsvector('raining cats and dogs'), 'cat')</literal> "
+"<returnvalue>0.06079271</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-textsearch.sgml:707
+msgid "ts_rank_cd"
+msgstr "ts_rank_cd"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:709
+msgid ""
+"<function>ts_rank_cd</function> ( <optional> <parameter>weights</parameter> "
+"<type>real[]</type>, </optional> <parameter>vector</parameter> "
+"<type>tsvector</type>, <parameter>query</parameter> <type>tsquery</type> "
+"<optional>, <parameter>normalization</parameter> <type>integer</type> "
+"</optional> ) <returnvalue>real</returnvalue>"
+msgstr ""
+"<function>ts_rank_cd</function> ( <optional> <parameter>weights</parameter> "
+"<type>real[]</type>, </optional> <parameter>vector</parameter> "
+"<type>tsvector</type>, <parameter>query</parameter> <type>tsquery</type> "
+"<optional>, <parameter>normalization</parameter> <type>integer</type> "
+"</optional> ) <returnvalue>real</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:717
+msgid ""
+"Computes a score showing how well the <parameter>vector</parameter> matches "
+"the <parameter>query</parameter>, using a cover density algorithm. See <xref "
+"linkend=\"textsearch-ranking\"/> for details."
+msgstr ""
+"Calcule un score indiquant le niveau de correspondance du "
+"<parameter>vector</parameter> avec la <parameter>query</parameter>, en "
+"utilisant un algorithme de densité de couverture. Voir <xref "
+"linkend=\"textsearch-ranking\"/> pour les détails."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:723
+msgid ""
+"<literal>ts_rank_cd(to_tsvector('raining cats and dogs'), 'cat')</literal> "
+"<returnvalue>0.1</returnvalue>"
+msgstr ""
+"<literal>ts_rank_cd(to_tsvector('raining cats and dogs'), 'cat')</literal> "
+"<returnvalue>0.1</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-textsearch.sgml:731
+msgid "ts_rewrite"
+msgstr "ts_rewrite"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:733
+msgid ""
+"<function>ts_rewrite</function> ( <parameter>query</parameter> "
+"<type>tsquery</type>, <parameter>target</parameter> <type>tsquery</type>, "
+"<parameter>substitute</parameter> <type>tsquery</type> ) "
+"<returnvalue>tsquery</returnvalue>"
+msgstr ""
+"<function>ts_rewrite</function> ( <parameter>query</parameter> "
+"<type>tsquery</type>, <parameter>target</parameter> <type>tsquery</type>, "
+"<parameter>substitute</parameter> <type>tsquery</type> ) "
+"<returnvalue>tsquery</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:739
+msgid ""
+"Replaces occurrences of <parameter>target</parameter> with "
+"<parameter>substitute</parameter> within the <parameter>query</parameter>. "
+"See <xref linkend=\"textsearch-query-rewriting\"/> for details."
+msgstr ""
+"Remplace les occurrences de <parameter>target</parameter> avec "
+"<parameter>substitute</parameter> dans <parameter>query</parameter>. Voir "
+"<xref linkend=\"textsearch-query-rewriting\"/> pour les détails."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:745
+msgid ""
+"<literal>ts_rewrite('a &amp; b'::tsquery, 'a'::tsquery, "
+"'foo|bar'::tsquery)</literal> <returnvalue>'b' &amp; ( 'foo' | 'bar' "
+")</returnvalue>"
+msgstr ""
+"<literal>ts_rewrite('a &amp; b'::tsquery, 'a'::tsquery, "
+"'foo|bar'::tsquery)</literal> <returnvalue>'b' &amp; ( 'foo' | 'bar' "
+")</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:752
+msgid ""
+"<function>ts_rewrite</function> ( <parameter>query</parameter> "
+"<type>tsquery</type>, <parameter>select</parameter> <type>text</type> ) "
+"<returnvalue>tsquery</returnvalue>"
+msgstr ""
+"<function>ts_rewrite</function> ( <parameter>query</parameter> "
+"<type>tsquery</type>, <parameter>select</parameter> <type>text</type> ) "
+"<returnvalue>tsquery</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:757
+msgid ""
+"Replaces portions of the <parameter>query</parameter> according to target(s) "
+"and substitute(s) obtained by executing a <command>SELECT</command> command. "
+"See <xref linkend=\"textsearch-query-rewriting\"/> for details."
+msgstr ""
+"Remplace les portions de la <parameter>query</parameter> suivant les cibles "
+"et substituts obtenus en exécutant une commande <command>SELECT</command>. "
+"Voir <xref linkend=\"textsearch-query-rewriting\"/> pour les détails."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:763
+msgid ""
+"<literal>SELECT ts_rewrite('a &amp; b'::tsquery, 'SELECT t,s FROM "
+"aliases')</literal> <returnvalue>'b' &amp; ( 'foo' | 'bar' )</returnvalue>"
+msgstr ""
+"<literal>SELECT ts_rewrite('a &amp; b'::tsquery, 'SELECT t,s FROM "
+"aliases')</literal> <returnvalue>'b' &amp; ( 'foo' | 'bar' )</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-textsearch.sgml:771
+msgid "tsquery_phrase"
+msgstr "tsquery_phrase"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:773
+msgid ""
+"<function>tsquery_phrase</function> ( <parameter>query1</parameter> "
+"<type>tsquery</type>, <parameter>query2</parameter> <type>tsquery</type> ) "
+"<returnvalue>tsquery</returnvalue>"
+msgstr ""
+"<function>tsquery_phrase</function> ( <parameter>query1</parameter> "
+"<type>tsquery</type>, <parameter>query2</parameter> <type>tsquery</type> ) "
+"<returnvalue>tsquery</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:777
+msgid ""
+"Constructs a phrase query that searches for matches of "
+"<parameter>query1</parameter> and <parameter>query2</parameter> at successive"
+" lexemes (same as <literal>&lt;-&gt;</literal> operator)."
+msgstr ""
+"Construit une requête de phrases pour rechercher les correspondances de "
+"<parameter>query1</parameter> et <parameter>query2</parameter> sur des "
+"lexèmes successifs (identique à l'opérateur <literal>&lt;-&gt;</literal>)."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:783
+msgid ""
+"<literal>tsquery_phrase(to_tsquery('fat'), to_tsquery('cat'))</literal> "
+"<returnvalue>'fat' &lt;-&gt; 'cat'</returnvalue>"
+msgstr ""
+"<literal>tsquery_phrase(to_tsquery('fat'), to_tsquery('cat'))</literal> "
+"<returnvalue>'fat' &lt;-&gt; 'cat'</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:790
+msgid ""
+"<function>tsquery_phrase</function> ( <parameter>query1</parameter> "
+"<type>tsquery</type>, <parameter>query2</parameter> <type>tsquery</type>, "
+"<parameter>distance</parameter> <type>integer</type> ) "
+"<returnvalue>tsquery</returnvalue>"
+msgstr ""
+"<function>tsquery_phrase</function> ( <parameter>query1</parameter> "
+"<type>tsquery</type>, <parameter>query2</parameter> <type>tsquery</type>, "
+"<parameter>distance</parameter> <type>integer</type> ) "
+"<returnvalue>tsquery</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:794
+msgid ""
+"Constructs a phrase query that searches for matches of "
+"<parameter>query1</parameter> and <parameter>query2</parameter> that occur "
+"exactly <parameter>distance</parameter> lexemes apart."
+msgstr ""
+"Construit une requête de phrases pour rechercher les correspondances de "
+"<parameter>query1</parameter> et <parameter>query2</parameter> qui "
+"surviennent exactement entre <parameter>distance</parameter> lexèmes."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:800
+msgid ""
+"<literal>tsquery_phrase(to_tsquery('fat'), to_tsquery('cat'), 10)</literal> "
+"<returnvalue>'fat' &lt;10&gt; 'cat'</returnvalue>"
+msgstr ""
+"<literal>tsquery_phrase(to_tsquery('fat'), to_tsquery('cat'), 10)</literal> "
+"<returnvalue>'fat' &lt;10&gt; 'cat'</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-textsearch.sgml:808
+msgid "tsvector_to_array"
+msgstr "tsvector_to_array"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:810
+msgid ""
+"<function>tsvector_to_array</function> ( <type>tsvector</type> ) "
+"<returnvalue>text[]</returnvalue>"
+msgstr ""
+"<function>tsvector_to_array</function> ( <type>tsvector</type> ) "
+"<returnvalue>text[]</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:814
+msgid "Converts a <type>tsvector</type> to an array of lexemes."
+msgstr "Convertit un <type>tsvector</type> en un tableau de lexèmes."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:817
+msgid ""
+"<literal>tsvector_to_array('fat:2,4 cat:3 rat:5A'::tsvector)</literal> "
+"<returnvalue>{cat,fat,rat}</returnvalue>"
+msgstr ""
+"<literal>tsvector_to_array('fat:2,4 cat:3 rat:5A'::tsvector)</literal> "
+"<returnvalue>{cat,fat,rat}</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-textsearch.sgml:825
+msgid "unnest"
+msgstr "unnest"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/secondary
+#: func/func-textsearch.sgml:826
+msgid "for tsvector"
+msgstr "for tsvector"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:828
+msgid ""
+"<function>unnest</function> ( <type>tsvector</type> ) <returnvalue>setof "
+"record</returnvalue> ( <parameter>lexeme</parameter> <type>text</type>, "
+"<parameter>positions</parameter> <type>smallint[]</type>, "
+"<parameter>weights</parameter> <type>text</type> )"
+msgstr ""
+"<function>unnest</function> ( <type>tsvector</type> ) <returnvalue>setof "
+"record</returnvalue> ( <parameter>lexeme</parameter> <type>text</type>, "
+"<parameter>positions</parameter> <type>smallint[]</type>, "
+"<parameter>weights</parameter> <type>text</type> )"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:835
+msgid "Expands a <type>tsvector</type> into a set of rows, one per lexeme."
+msgstr ""
+"Étend un <type>tsvector</type> en un ensemble de lignes, une par lexème."
+
+#. sect1/note/para
+#: func/func-textsearch.sgml:855
+msgid ""
+"All the text search functions that accept an optional <type>regconfig</type> "
+"argument will use the configuration specified by <xref linkend=\"guc-default-"
+"text-search-config\"/> when that argument is omitted."
+msgstr ""
+"Toutes les fonctions de recherche plein texte qui acceptent un argument "
+"<type>regconfig</type> optionnel utiliseront la configuration indiquée par "
+"<xref linkend=\"guc-default-text-search-config\"/> quand cet argument est "
+"omis."
+
+#. sect1/para
+#: func/func-textsearch.sgml:863
+msgid ""
+"The functions in <xref linkend=\"textsearch-functions-debug-table\"/> are "
+"listed separately because they are not usually used in everyday text "
+"searching operations. They are primarily helpful for development and "
+"debugging of new text search configurations."
+msgstr ""
+"Les fonctions de <xref linkend=\"textsearch-functions-debug-table\"/> sont "
+"listées séparément parce qu'elles ne sont habituellement pas utilisées dans "
+"les opérations standard de recherche de texte. Elles sont principalement "
+"utiles pour le développement et le débogage des nouvelles configurations de "
+"recherche plein texte."
+
+#. sect1/table/title
+#: func/func-textsearch.sgml:871
+msgid "Text Search Debugging Functions"
+msgstr "Fonctions de débogage de recherche plein texte"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-textsearch.sgml:891
+msgid "ts_debug"
+msgstr "ts_debug"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:893
+msgid ""
+"<function>ts_debug</function> ( <optional> <parameter>config</parameter> "
+"<type>regconfig</type>, </optional> <parameter>document</parameter> "
+"<type>text</type> ) <returnvalue>setof record</returnvalue> ( "
+"<parameter>alias</parameter> <type>text</type>, "
+"<parameter>description</parameter> <type>text</type>, "
+"<parameter>token</parameter> <type>text</type>, "
+"<parameter>dictionaries</parameter> <type>regdictionary[]</type>, "
+"<parameter>dictionary</parameter> <type>regdictionary</type>, "
+"<parameter>lexemes</parameter> <type>text[]</type> )"
+msgstr ""
+"<function>ts_debug</function> ( <optional> <parameter>config</parameter> "
+"<type>regconfig</type>, </optional> <parameter>document</parameter> "
+"<type>text</type> ) <returnvalue>setof record</returnvalue> ( "
+"<parameter>alias</parameter> <type>text</type>, "
+"<parameter>description</parameter> <type>text</type>, "
+"<parameter>token</parameter> <type>text</type>, "
+"<parameter>dictionaries</parameter> <type>regdictionary[]</type>, "
+"<parameter>dictionary</parameter> <type>regdictionary</type>, "
+"<parameter>lexemes</parameter> <type>text[]</type> )"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:905
+msgid ""
+"Extracts and normalizes tokens from the <parameter>document</parameter> "
+"according to the specified or default text search configuration, and returns "
+"information about how each token was processed. See <xref "
+"linkend=\"textsearch-configuration-testing\"/> for details."
+msgstr ""
+"Extrait et normalise les jetons d'un <parameter>document</parameter> suivant "
+"la configuration de recherche plein texte spécifié ou par défaut, et renvoie "
+"l'information sur la façon dont chaque jeton a été traité. Voir <xref "
+"linkend=\"textsearch-configuration-testing\"/> pour plus de détails."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:912
+msgid ""
+"<literal>ts_debug('english', 'The Brightest supernovaes')</literal> "
+"<returnvalue>(asciiword,\"Word, all "
+"ASCII\",The,{english_stem},english_stem,{}) ...</returnvalue>"
+msgstr ""
+"<literal>ts_debug('english', 'The Brightest supernovaes')</literal> "
+"<returnvalue>(asciiword,\"Word, all "
+"ASCII\",The,{english_stem},english_stem,{}) ...</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-textsearch.sgml:920
+msgid "ts_lexize"
+msgstr "ts_lexize"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:922
+msgid ""
+"<function>ts_lexize</function> ( <parameter>dict</parameter> "
+"<type>regdictionary</type>, <parameter>token</parameter> <type>text</type> ) "
+"<returnvalue>text[]</returnvalue>"
+msgstr ""
+"<function>ts_lexize</function> ( <parameter>dict</parameter> "
+"<type>regdictionary</type>, <parameter>token</parameter> <type>text</type> ) "
+"<returnvalue>text[]</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:926
+msgid ""
+"Returns an array of replacement lexemes if the input token is known to the "
+"dictionary, or an empty array if the token is known to the dictionary but it "
+"is a stop word, or NULL if it is not a known word. See <xref "
+"linkend=\"textsearch-dictionary-testing\"/> for details."
+msgstr ""
+"Renvoie un tableau de lexèmes de remplacement si le jeton en entrée est connu"
+" par le dictionnaire ou un tableau suivant si le jeton est connu du "
+"dictionnaire mais est un mot vide, ou NULL si ce n'est pas un mot connu. Voir"
+" <xref linkend=\"textsearch-dictionary-testing\"/> pour les détails."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:932
+msgid ""
+"<literal>ts_lexize('english_stem', 'stars')</literal> "
+"<returnvalue>{star}</returnvalue>"
+msgstr ""
+"<literal>ts_lexize('english_stem', 'stars')</literal> "
+"<returnvalue>{star}</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-textsearch.sgml:940
+msgid "ts_parse"
+msgstr "ts_parse"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:942
+msgid ""
+"<function>ts_parse</function> ( <parameter>parser_name</parameter> "
+"<type>text</type>, <parameter>txt</parameter> <type>text</type> ) "
+"<returnvalue>setof record</returnvalue> ( <parameter>tokid</parameter> "
+"<type>integer</type>, <parameter>token</parameter> <type>text</type> )"
+msgstr ""
+"<function>ts_parse</function> ( <parameter>parser_name</parameter> "
+"<type>text</type>, <parameter>document</parameter> <type>text</type> ) "
+"<returnvalue>setof record</returnvalue> ( <parameter>tokid</parameter> "
+"<type>integer</type>, <parameter>token</parameter> <type>text</type> )"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:949
+msgid ""
+"Extracts tokens from the document <parameter>txt</parameter> using the named "
+"parser. See <xref linkend=\"textsearch-parser-testing\"/> for details."
+msgstr ""
+"Extrait les jetons du <parameter>document</parameter> en utilisant "
+"l'analyseur nommé. Voir <xref linkend=\"textsearch-parser-testing\"/> pour "
+"les détails."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:954
+msgid ""
+"<literal>ts_parse('default', 'foo - bar')</literal> <returnvalue>(1,foo) "
+"...</returnvalue>"
+msgstr ""
+"<literal>ts_parse('default', 'foo - bar')</literal> <returnvalue>(1,foo) "
+"...</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:961
+msgid ""
+"<function>ts_parse</function> ( <parameter>parser_oid</parameter> "
+"<type>oid</type>, <parameter>txt</parameter> <type>text</type> ) "
+"<returnvalue>setof record</returnvalue> ( <parameter>tokid</parameter> "
+"<type>integer</type>, <parameter>token</parameter> <type>text</type> )"
+msgstr ""
+"<function>ts_parse</function> ( <parameter>parser_oid</parameter> "
+"<type>oid</type>, <parameter>document</parameter> <type>text</type> ) "
+"<returnvalue>setof record</returnvalue> ( <parameter>tokid</parameter> "
+"<type>integer</type>, <parameter>token</parameter> <type>text</type> )"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:968
+msgid ""
+"Extracts tokens from the document <parameter>txt</parameter> using a parser "
+"specified by OID. See <xref linkend=\"textsearch-parser-testing\"/> for "
+"details."
+msgstr ""
+"Extrait les jetons du <parameter>document</parameter> en utilisant un "
+"analyseur spécifié par OID. Voir <xref linkend=\"textsearch-parser-"
+"testing\"/> pour les détails."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:973
+msgid ""
+"<literal>ts_parse(3722, 'foo - bar')</literal> <returnvalue>(1,foo) "
+"...</returnvalue>"
+msgstr ""
+"<literal>ts_parse(3722, 'foo - bar')</literal> <returnvalue>(1,foo) "
+"...</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-textsearch.sgml:981
+msgid "ts_token_type"
+msgstr "ts_token_type"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:983
+msgid ""
+"<function>ts_token_type</function> ( <parameter>parser_name</parameter> "
+"<type>text</type> ) <returnvalue>setof record</returnvalue> ( "
+"<parameter>tokid</parameter> <type>integer</type>, "
+"<parameter>alias</parameter> <type>text</type>, "
+"<parameter>description</parameter> <type>text</type> )"
+msgstr ""
+"<function>ts_token_type</function> ( <parameter>parser_name</parameter> "
+"<type>text</type> ) <returnvalue>setof record</returnvalue> ( "
+"<parameter>tokid</parameter> <type>integer</type>, "
+"<parameter>alias</parameter> <type>text</type>, "
+"<parameter>description</parameter> <type>text</type> )"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:990
+msgid ""
+"Returns a table that describes each type of token the named parser can "
+"recognize. See <xref linkend=\"textsearch-parser-testing\"/> for details."
+msgstr ""
+"Renvoie une table qui décrit chaque type de jeton que l'analyseur nommé peut "
+"reconnaître. Voir <xref linkend=\"textsearch-parser-testing\"/> pour les "
+"détails."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:995
+msgid ""
+"<literal>ts_token_type('default')</literal> <returnvalue>(1,asciiword,\"Word,"
+" all ASCII\") ...</returnvalue>"
+msgstr ""
+"<literal>ts_token_type('default')</literal> <returnvalue>(1,asciiword,\"Word,"
+" all ASCII\") ...</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:1002
+msgid ""
+"<function>ts_token_type</function> ( <parameter>parser_oid</parameter> "
+"<type>oid</type> ) <returnvalue>setof record</returnvalue> ( "
+"<parameter>tokid</parameter> <type>integer</type>, "
+"<parameter>alias</parameter> <type>text</type>, "
+"<parameter>description</parameter> <type>text</type> )"
+msgstr ""
+"<function>ts_token_type</function> ( <parameter>parser_oid</parameter> "
+"<type>oid</type> ) <returnvalue>setof record</returnvalue> ( "
+"<parameter>tokid</parameter> <type>integer</type>, "
+"<parameter>alias</parameter> <type>text</type>, "
+"<parameter>description</parameter> <type>text</type> )"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:1009
+msgid ""
+"Returns a table that describes each type of token a parser specified by OID "
+"can recognize. See <xref linkend=\"textsearch-parser-testing\"/> for details."
+msgstr ""
+"Renvoie une table qui décrit chaque type de jeton qu'un analyseur spécifié "
+"par OID peut reconnaître. Voir <xref linkend=\"textsearch-parser-testing\"/> "
+"pour les détails."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:1014
+msgid ""
+"<literal>ts_token_type(3722)</literal> <returnvalue>(1,asciiword,\"Word, all "
+"ASCII\") ...</returnvalue>"
+msgstr ""
+"<literal>ts_token_type(3722)</literal> <returnvalue>(1,asciiword,\"Word, all "
+"ASCII\") ...</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-textsearch.sgml:1022
+msgid "ts_stat"
+msgstr "ts_stat"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:1024
+msgid ""
+"<function>ts_stat</function> ( <parameter>query</parameter> <type>text</type>"
+" <optional>, <parameter>weights</parameter> <type>text</type> </optional> ) "
+"<returnvalue>setof record</returnvalue> ( <parameter>word</parameter> "
+"<type>text</type>, <parameter>ndoc</parameter> <type>integer</type>, "
+"<parameter>nentry</parameter> <type>integer</type> )"
+msgstr ""
+"<function>ts_stat</function> ( <parameter>sqlquery</parameter> "
+"<type>text</type> <optional>, <parameter>weights</parameter> "
+"<type>text</type> </optional> ) <returnvalue>setof record</returnvalue> ( "
+"<parameter>word</parameter> <type>text</type>, <parameter>ndoc</parameter> "
+"<type>integer</type>, <parameter>nentry</parameter> <type>integer</type> )"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:1032
+msgid ""
+"Executes the <parameter>query</parameter>, which must return a single "
+"<type>tsvector</type> column, and returns statistics about each distinct "
+"lexeme contained in the data. See <xref linkend=\"textsearch-statistics\"/> "
+"for details."
+msgstr ""
+"Exécute la <parameter>sqlquery</parameter>, qui doit renvoyer une seule "
+"colonne <type>tsvector</type>, et renvoyer des statistiques sur chaque lexème"
+" distinct contenu dans la donnée. Voir <xref linkend=\"textsearch-"
+"statistics\"/> pour les détails."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-textsearch.sgml:1038
+msgid ""
+"<literal>ts_stat('SELECT vector FROM apod')</literal> "
+"<returnvalue>(foo,10,15) ...</returnvalue>"
+msgstr ""
+"<literal>ts_stat('SELECT vector FROM apod')</literal> "
+"<returnvalue>(foo,10,15) ...</returnvalue>"

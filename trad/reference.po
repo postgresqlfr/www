@@ -1,0 +1,120 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 10 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. part/title
+#: reference.sgml:4
+msgid "Reference"
+msgstr "Référence"
+
+#. part/partintro/para
+#: reference.sgml:8
+msgid ""
+"The entries in this Reference are meant to provide in reasonable length an "
+"authoritative, complete, and formal summary about their respective subjects. "
+"More information about the use of <productname>PostgreSQL</productname>, in "
+"narrative, tutorial, or example form, can be found in other parts of this "
+"book. See the cross-references listed on each reference page."
+msgstr ""
+"Les points abordés dans ce référentiel ont pour objectif de fournir, de "
+"manière concise, un résumé précis, complet, formel et faisant autorité sur "
+"leurs sujets respectifs. Des informations complémentaires sur l'utilisation "
+"de <productname>PostgreSQL</productname> sont présentées, dans d'autres "
+"parties de cet ouvrage, sous la forme de descriptions, de tutoriels ou "
+"d'exemples. On pourra se reporter à la liste de références croisées "
+"disponible sur chaque page de référence."
+
+#. part/partintro/para
+#: reference.sgml:17
+msgid ""
+"The reference entries are also available as traditional <quote>man</quote> "
+"pages."
+msgstr ""
+"Les entrées du référentiel sont également disponibles sous la forme de pages "
+"<quote>man</quote> traditionnelles."
+
+#. part/reference/title
+#: reference.sgml:23
+msgid "SQL Commands"
+msgstr "Commandes SQL"
+
+#. part/reference/partintro/para
+#: reference.sgml:27
+msgid ""
+"This part contains reference information for the <acronym>SQL</acronym> "
+"commands supported by <productname>PostgreSQL</productname>. By "
+"<quote>SQL</quote> the language in general is meant; information about the "
+"standards conformance and compatibility of each command can be found on the "
+"respective reference page."
+msgstr ""
+"Cette partie regroupe les informations de référence concernant les commandes "
+"<acronym>SQL</acronym> reconnues par <productname>PostgreSQL</productname>. "
+"Généralement, on désigne par <quote>SQL</quote> le langage&nbsp;; toute "
+"information sur la structure et la compatibilité standard de chaque commande "
+"peut être trouvée sur les pages référencées."
+
+#. part/reference/title
+#: reference.sgml:225
+msgid "PostgreSQL Client Applications"
+msgstr "Applications client de PostgreSQL"
+
+#. part/reference/partintro/para
+#: reference.sgml:229
+msgid ""
+"This part contains reference information for "
+"<productname>PostgreSQL</productname> client applications and utilities. Not "
+"all of these commands are of general utility; some might require special "
+"privileges. The common feature of these applications is that they can be run "
+"on any host, independent of where the database server resides."
+msgstr ""
+"Cette partie contient les informations de référence concernant les "
+"applications client et les outils de <productname>PostgreSQL</productname>. "
+"Ces commandes ne sont pas toutes destinées à l'ensemble des utilisateurs. "
+"Certaines nécessitent des privilèges spécifiques. La caractéristique commune "
+"à toutes ces applications est leur fonctionnement sur toute machine, "
+"indépendamment du serveur sur lequel se trouve le serveur de base de données."
+
+#. part/reference/partintro/para
+#: reference.sgml:238
+msgid ""
+"When specified on the command line, user and database names have their case "
+"preserved &mdash; the presence of spaces or special characters might require "
+"quoting. Table names and other identifiers do not have their case preserved, "
+"except where documented, and might require quoting."
+msgstr ""
+"Lorsqu'ils sont spécifiés en ligne de commande, la casse du nom d'utilisateur"
+" et du nom de la base est respectée &mdash; si un nom contient un espace ou "
+"des caractères spéciaux alors il faut l'encadrer par des guillemets. La casse"
+" des noms des tables et des autres identifiants n'est pas conservée, sauf "
+"indication contraire dans la documentation. Pour conserver cette casse il "
+"faut utiliser des guillemets."
+
+#. part/reference/title
+#: reference.sgml:271
+msgid "PostgreSQL Server Applications"
+msgstr "Applications relatives au serveur PostgreSQL"
+
+#. part/reference/partintro/para
+#: reference.sgml:275
+msgid ""
+"This part contains reference information for "
+"<productname>PostgreSQL</productname> server applications and support "
+"utilities. These commands can only be run usefully on the host where the "
+"database server resides. Other utility programs are listed in <xref "
+"linkend=\"reference-client\"/>."
+msgstr ""
+"Cette partie contient des informations de référence concernant les "
+"applications et les outils relatifs au serveur "
+"<productname>PostgreSQL</productname>. Ces commandes n'ont d'utilité que si "
+"elles sont lancées sur la machine sur laquelle le serveur fonctionne. "
+"D'autres programmes utilitaires sont listés dans la <xref "
+"linkend=\"reference-client\"/>."

@@ -1,0 +1,183 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 21 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/create_user_mapping.sgml:8 ref/create_user_mapping.sgml:12
+msgid "CREATE USER MAPPING"
+msgstr "CREATE USER MAPPING"
+
+#. refentry/refmeta
+#: ref/create_user_mapping.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/create_user_mapping.sgml:18
+msgid "<refname>CREATE USER MAPPING</refname>"
+msgstr "<refname>CREATE USER MAPPING</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/create_user_mapping.sgml:19
+msgid "define a new mapping of a user to a foreign server"
+msgstr ""
+"Définir une nouvelle correspondance d'utilisateur (<foreignphrase>user "
+"mapping</foreignphrase>) pour un serveur distant"
+
+#. refentry/refsect1/title
+#: ref/create_user_mapping.sgml:31
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/create_user_mapping.sgml:34
+msgid ""
+"<command>CREATE USER MAPPING</command> defines a mapping of a user to a "
+"foreign server. A user mapping typically encapsulates connection information "
+"that a foreign-data wrapper uses together with the information encapsulated "
+"by a foreign server to access an external data resource."
+msgstr ""
+"<command>CREATE USER MAPPING</command> définit une nouvelle correspondance "
+"d'utilisateur (<foreignphrase>user mapping</foreignphrase>) pour un serveur "
+"distant. Une correspondance d'utilisateur englobe typiquement les "
+"informations de connexion qu'un wrapper de données distantes utilise avec "
+"l'information d'un serveur distant pour accéder à des ressources externes de "
+"données."
+
+#. refentry/refsect1/para
+#: ref/create_user_mapping.sgml:42
+msgid ""
+"The owner of a foreign server can create user mappings for that server for "
+"any user. Also, a user can create a user mapping for their own user name if "
+"<literal>USAGE</literal> privilege on the server has been granted to the "
+"user."
+msgstr ""
+"Le propriétaire d'un serveur distant peut créer des correspondances "
+"d'utilisateur pour ce serveur pour n'importe quel utilisateur. Par ailleurs, "
+"un utilisateur peut créer une correspondance d'utilisateur pour son propre "
+"nom d'utilisateur si le droit <literal>USAGE</literal> a été donné sur le "
+"serveur à son utilisateur."
+
+#. refentry/refsect1/title
+#: ref/create_user_mapping.sgml:50
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_user_mapping.sgml:54
+msgid "<literal>IF NOT EXISTS</literal>"
+msgstr "<literal>IF NOT EXISTS</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_user_mapping.sgml:57
+msgid ""
+"Do not throw an error if a mapping of the given user to the given foreign "
+"server already exists. A notice is issued in this case. Note that there is no"
+" guarantee that the existing user mapping is anything like the one that would"
+" have been created."
+msgstr ""
+"Ne remonte pas d'erreur si une correspondance pour l'utilisateur donné pour "
+"le serveur distant donné existe déjà. Une note est affichée dans ce cas. "
+"Veuillez noter qu'il n'y a aucune garantie que la correspondante "
+"d'utilisateur existante ait quoi que ce soit à voir avec celle qui aurait été"
+" créée."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_user_mapping.sgml:66
+msgid "<replaceable class=\"parameter\">user_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_utilisateur</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_user_mapping.sgml:69
+msgid ""
+"The name of an existing user that is mapped to foreign server. "
+"<literal>CURRENT_ROLE</literal>, <literal>CURRENT_USER</literal>, and "
+"<literal>USER</literal> match the name of the current user. When "
+"<literal>PUBLIC</literal> is specified, a so-called public mapping is created"
+" that is used when no user-specific mapping is applicable."
+msgstr ""
+"Le nom d'un utilisateur existant qui est mis en correspondance sur un serveur"
+" distant. <literal>CURRENT_ROLE</literal>, <literal>CURRENT_USER</literal> et"
+" <literal>USER</literal> correspondent au nom de l'utilisateur courant. Quand"
+" <literal>PUBLIC</literal> est ajoutée, une correspondance appelée publique "
+"est créée pour être utilisée quand aucune correspondance d'utilisateur "
+"spécifique n'est applicable."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_user_mapping.sgml:79
+msgid "<replaceable class=\"parameter\">server_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_serveur</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_user_mapping.sgml:82
+msgid ""
+"The name of an existing server for which the user mapping is to be created."
+msgstr ""
+"Le nom d'un serveur existant pour lequel la correspondance d'utilisateur sera"
+" créée."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_user_mapping.sgml:89
+msgid ""
+"<literal>OPTIONS ( <replaceable class=\"parameter\">option</replaceable> "
+"'<replaceable class=\"parameter\">value</replaceable>' [, ... ] )</literal>"
+msgstr ""
+"<literal>OPTIONS ( <replaceable class=\"parameter\">option</replaceable> "
+"'<replaceable class=\"parameter\">valeur</replaceable>' [, ... ] )</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_user_mapping.sgml:92
+msgid ""
+"This clause specifies the options of the user mapping. The options typically "
+"define the actual user name and password of the mapping. Option names must be"
+" unique. The allowed option names and values are specific to the server's "
+"foreign-data wrapper."
+msgstr ""
+"Cette clause définit les options pour la correspondance d'utilisateurs. Les "
+"options définissent typiquement le nom et le mot de passe réels de la "
+"correspondance. Les nom d'options doivent être uniques. Les noms et valeurs "
+"d'options autorisés sont propres au wrapper de données étrangère du serveur."
+
+#. refentry/refsect1/title
+#: ref/create_user_mapping.sgml:103
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/create_user_mapping.sgml:106
+msgid ""
+"Create a user mapping for user <literal>bob</literal>, server "
+"<literal>foo</literal>:"
+msgstr ""
+"Créer une correspondance d'utilisateur pour l'utilisateur "
+"<literal>bob</literal>, sur le serveur <literal>truc</literal>&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/create_user_mapping.sgml:114
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/create_user_mapping.sgml:117
+msgid ""
+"<command>CREATE USER MAPPING</command> conforms to ISO/IEC 9075-9 (SQL/MED)."
+msgstr ""
+"<command>CREATE USER MAPPING</command> est conforme à la norme ISO/IEC 9075-9"
+" (SQL/MED)."
+
+#. refentry/refsect1/title
+#: ref/create_user_mapping.sgml:122
+msgid "See Also"
+msgstr "Voir aussi"

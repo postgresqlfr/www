@@ -1,0 +1,706 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 75 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. chapter/title
+#: event-trigger.sgml:4
+msgid "Event Triggers"
+msgstr "Triggers sur événement"
+
+#. chapter/indexterm/primary
+#: event-trigger.sgml:7 event-trigger.sgml:210
+msgid "event trigger"
+msgstr "trigger sur événement"
+
+#. chapter/para
+#: event-trigger.sgml:11
+msgid ""
+"To supplement the trigger mechanism discussed in <xref "
+"linkend=\"triggers\"/>, <productname>PostgreSQL</productname> also provides "
+"event triggers. Unlike regular triggers, which are attached to a single table"
+" and capture only DML events, event triggers are global to a particular "
+"database and are capable of capturing DDL events."
+msgstr ""
+"Afin d'améliorer le mécanisme des triggers expliqué dans <xref "
+"linkend=\"triggers\"/>, <productname>PostgreSQL</productname> fournit "
+"également des triggers sur événement. À la différence des triggers normaux, "
+"qui sont attachés à une seule table et ne capturent que des événements DML, "
+"les triggers sur événements sont globaux sur une base en particulier et sont "
+"capables de capturer tous les événements DDL."
+
+#. chapter/para
+#: event-trigger.sgml:19
+msgid ""
+"Like regular triggers, event triggers can be written in any procedural "
+"language that includes event trigger support, or in C, but not in plain SQL."
+msgstr ""
+"Comme les triggers normaux, les triggers sur événement peuvent être écrits "
+"dans n'importe quel langage procédural qui inclut le support des triggers sur"
+" événement, ou en C, mais pas en pur SQL."
+
+#. chapter/sect1/title
+#: event-trigger.sgml:25
+msgid "Overview of Event Trigger Behavior"
+msgstr "Aperçu du fonctionnement des triggers sur événement"
+
+#. chapter/sect1/para
+#: event-trigger.sgml:28
+msgid ""
+"An event trigger fires whenever the event with which it is associated occurs "
+"in the database in which it is defined. Currently, the supported events are "
+"<literal>login</literal>, <literal>ddl_command_start</literal>, "
+"<literal>ddl_command_end</literal>, <literal>table_rewrite</literal> and "
+"<literal>sql_drop</literal>. Support for additional events may be added in "
+"future releases."
+msgstr ""
+"Un trigger sur événement se déclenche chaque fois que l'événement qui lui est"
+" associé se déclenche sur la base qui lui est définie. Pour le moment, les "
+"événements supportés sont <literal>login</literal>, "
+"<literal>ddl_command_start</literal>, <literal>ddl_command_end</literal>, "
+"<literal>table_rewrite</literal> et <literal>sql_drop</literal>. Le support "
+"pour des événements additionnels pourrait être ajouté dans des versions "
+"ultérieures."
+
+#. chapter/sect1/sect2/title
+#: event-trigger.sgml:40
+msgid "login"
+msgstr "login"
+
+#. chapter/sect1/sect2/para
+#: event-trigger.sgml:43
+msgid ""
+"The <literal>login</literal> event occurs when an authenticated user logs "
+"into the system. Any bug in a trigger procedure for this event may prevent "
+"successful login to the system. Such bugs may be worked around by setting "
+"<xref linkend=\"guc-event-triggers\"/> to <literal>false</literal> either in "
+"a connection string or configuration file. Alternatively, you can restart the"
+" system in single-user mode (as event triggers are disabled in this mode). "
+"See the <xref linkend=\"app-postgres\"/> reference page for details about "
+"using single-user mode. The <literal>login</literal> event will also fire on "
+"standby servers. To prevent servers from becoming inaccessible, such triggers"
+" must avoid writing anything to the database when running on a standby. Also,"
+" it's recommended to avoid long-running queries in <literal>login</literal> "
+"event triggers. Note that, for instance, canceling a connection in "
+"<application>psql</application> will not cancel the in-progress "
+"<literal>login</literal> trigger."
+msgstr ""
+"L'événement <literal>login</literal> survient quand un utilisateur "
+"authentifié se connecte au système. Tout bug dans la procédure du trigger "
+"pour cet événement pourrait empêcher une connexion réussie au système. De "
+"tels bugs peuvent être contournés en configurant <xref linkend=\"guc-event-"
+"triggers\"/> à <literal>false</literal>, soit dans une chaîne de connexion "
+"soit dans un fichier de configuration. Vous pouvez aussi redémarrer le "
+"système en mode simple-utilisateur (les triggers sur événement sont "
+"désactivés dans ce cas). Voir la page de référence de <xref linkend=\"app-"
+"postgres\"/> pour des détails sur l'utilisation du mode simple-utilisateur. "
+"L'événement <literal>login</literal> se déclenchera aussi sur les serveurs "
+"secondaires. Pour empêcher les serveurs de devenir inaccessibles, de tels "
+"triggers doivent éviter d'écrire quoi que ce soit dans la base s'ils sont "
+"exécutés sur un serveur secondaire. De plus, il est recommandé d'éviter les "
+"requêtes longues à exécuter dans des triggers sur événement "
+"<literal>login</literal>. Notez que, par exemple, annuler une connexion dans "
+"<application>psql</application> n'annulera pas le trigger "
+"<literal>login</literal> en cours d'exécution."
+
+#. chapter/sect1/sect2/para
+#: event-trigger.sgml:61
+msgid ""
+"For an example on how to use the <literal>login</literal> event trigger, see "
+"<xref linkend=\"event-trigger-database-login-example\"/>."
+msgstr ""
+"Pour un exemple sur la façon d'utiliser le trigger d'événement "
+"<literal>login</literal>, voir <xref linkend=\"event-trigger-database-login-"
+"example\"/>."
+
+#. chapter/sect1/sect2/title
+#: event-trigger.sgml:67
+msgid "ddl_command_start"
+msgstr "ddl_command_start"
+
+#. chapter/sect1/sect2/para
+#: event-trigger.sgml:70
+msgid ""
+"The <literal>ddl_command_start</literal> event occurs just before the "
+"execution of a DDL command. DDL commands in this context are:"
+msgstr ""
+"L'événement <literal>ddl_command_start</literal> se déclenche juste avant "
+"l'exécution d'une commande DDL. Les commandes DDL dans ce contexte "
+"sont&nbsp;:"
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: event-trigger.sgml:73
+msgid "<literal>CREATE</literal>"
+msgstr "<literal>CREATE</literal>"
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: event-trigger.sgml:74
+msgid "<literal>ALTER</literal>"
+msgstr "<literal>ALTER</literal>"
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: event-trigger.sgml:75
+msgid "<literal>DROP</literal>"
+msgstr "<literal>DROP</literal>"
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: event-trigger.sgml:76
+msgid "<literal>COMMENT</literal>"
+msgstr "<literal>COMMENT</literal>"
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: event-trigger.sgml:77
+msgid "<literal>GRANT</literal>"
+msgstr "<literal>GRANT</literal>"
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: event-trigger.sgml:78
+msgid "<literal>IMPORT FOREIGN SCHEMA</literal>"
+msgstr "<literal>IMPORT FOREIGN SCHEMA</literal>"
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: event-trigger.sgml:79
+msgid "<literal>REINDEX</literal>"
+msgstr "<literal>REINDEX</literal>"
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: event-trigger.sgml:80
+msgid "<literal>REFRESH MATERIALIZED VIEW</literal>"
+msgstr "<literal>REFRESH MATERIALIZED VIEW</literal>"
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: event-trigger.sgml:81
+msgid "<literal>REVOKE</literal>"
+msgstr "<literal>REVOKE</literal>"
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: event-trigger.sgml:82
+msgid "<literal>SECURITY LABEL</literal>"
+msgstr "<literal>SECURITY LABEL</literal>"
+
+#. chapter/sect1/sect2/para
+#: event-trigger.sgml:84
+msgid ""
+"<literal>ddl_command_start</literal> also occurs just before the execution of"
+" a <literal>SELECT INTO</literal> command, since this is equivalent to "
+"<literal>CREATE TABLE AS</literal>."
+msgstr ""
+"<literal>ddl_command_start</literal> se produit également juste avant "
+"l'exécution d'une commande <literal>SELECT INTO</literal>, car cela est "
+"équivalent à <literal>CREATE TABLE AS</literal>."
+
+#. chapter/sect1/sect2/para
+#: event-trigger.sgml:90
+msgid ""
+"As an exception, this event does not occur for DDL commands targeting shared "
+"objects:"
+msgstr ""
+"À titre d'exception, cet événement ne se produit pas pour les commandes DDL "
+"ciblant des objets partagés&nbsp;:"
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: event-trigger.sgml:93
+msgid "databases"
+msgstr "bases de données"
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: event-trigger.sgml:94
+msgid "roles (role definitions and role memberships)"
+msgstr "rôles (définitions de rôles et appartenances aux rôles)"
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: event-trigger.sgml:95
+msgid "tablespaces"
+msgstr "tablespaces"
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: event-trigger.sgml:96
+msgid "parameter privileges"
+msgstr "droits sur les paramètres"
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: event-trigger.sgml:97
+msgid "<command>ALTER SYSTEM</command>"
+msgstr "<command>ALTER SYSTEM</command>"
+
+#. chapter/sect1/sect2/para
+#: event-trigger.sgml:99
+msgid ""
+"This event also does not occur for commands targeting event triggers "
+"themselves."
+msgstr ""
+"Cet événement ne se produit pas non plus pour les commandes ciblant les "
+"triggers d'événement eux-mêmes."
+
+#. chapter/sect1/sect2/para
+#: event-trigger.sgml:104
+msgid ""
+"No check whether the affected object exists or doesn't exist is performed "
+"before the event trigger fires."
+msgstr ""
+"Aucune vérification de l'existence ou de l'inexistence de l'objet affecté "
+"n'est effectuée avant le déclenchement du trigger d'événement."
+
+#. chapter/sect1/sect2/title
+#: event-trigger.sgml:110
+msgid "ddl_command_end"
+msgstr "ddl_command_end"
+
+#. chapter/sect1/sect2/para
+#: event-trigger.sgml:113
+msgid ""
+"The <literal>ddl_command_end</literal> event occurs just after the execution "
+"of the same set of commands as <literal>ddl_command_start</literal>. To "
+"obtain more details on the <acronym>DDL</acronym> operations that took place,"
+" use the set-returning function "
+"<literal>pg_event_trigger_ddl_commands()</literal> from the "
+"<literal>ddl_command_end</literal> event trigger code (see <xref "
+"linkend=\"functions-event-triggers\"/>). Note that the trigger fires after "
+"the actions have taken place (but before the transaction commits), and thus "
+"the system catalogs can be read as already changed."
+msgstr ""
+"L'événement <literal>ddl_command_end</literal> se déclenche juste après "
+"l'exécution de ces même ensembles de commandes que "
+"<literal>ddl_command_start</literal>. Pour obtenir plus de détails sur les "
+"opérations <acronym>DDL</acronym> qui interviennent, utilisez la fonction "
+"renvoyant un ensemble de lignes "
+"<literal>pg_event_trigger_ddl_commands()</literal> à partir du code du "
+"trigger répondant à l'événement <literal>ddl_command_end</literal> (voir "
+"<xref linkend=\"functions-event-triggers\"/>). Notez que le trigger est "
+"exécuté après les actions qui sont intervenues (mais avant les validations de"
+" transactions), aussi les catalogues systèmes qui peuvent être lus ont déjà "
+"été modifiés."
+
+#. chapter/sect1/sect2/title
+#: event-trigger.sgml:126
+msgid "sql_drop"
+msgstr "sql_drop"
+
+#. chapter/sect1/sect2/para
+#: event-trigger.sgml:129
+msgid ""
+"The <literal>sql_drop</literal> event occurs just before the "
+"<literal>ddl_command_end</literal> event trigger for any operation that drops"
+" database objects. Note that besides the obvious <literal>DROP</literal> "
+"commands, some <literal>ALTER</literal> commands can also trigger an "
+"<literal>sql_drop</literal> event."
+msgstr ""
+"L'événement <literal>sql_drop</literal> se déclenche juste avant le trigger "
+"sur événement <literal>ddl_command_end</literal> pour toute opération qui "
+"supprime des objets de la base. Notez qu'outre les commandes "
+"<literal>DROP</literal> évidentes, certaines commandes "
+"<literal>ALTER</literal> peuvent également déclencher un événement "
+"<literal>sql_drop</literal>."
+
+#. chapter/sect1/sect2/para
+#: event-trigger.sgml:137
+msgid ""
+"To list the objects that have been dropped, use the set-returning function "
+"<literal>pg_event_trigger_dropped_objects()</literal> from the "
+"<literal>sql_drop</literal> event trigger code (see <xref "
+"linkend=\"functions-event-triggers\"/>). Note that the trigger is executed "
+"after the objects have been deleted from the system catalogs, so it's not "
+"possible to look them up anymore."
+msgstr ""
+"Pour lister les objets qui ont été supprimés, utilisez la fonction retournant"
+" des ensembles d'objets <literal>pg_event_trigger_dropped_objects()</literal>"
+" depuis le code du trigger sur événement <literal>sql_drop</literal> (voir "
+"<xref linkend=\"functions-event-triggers\"/>). Notez que le trigger est "
+"exécuté après que les objets aient été supprimés du catalogue système, il "
+"n'est donc plus possible de les examiner."
+
+#. chapter/sect1/sect2/title
+#: event-trigger.sgml:147
+msgid "table_rewrite"
+msgstr "table_rewrite"
+
+#. chapter/sect1/sect2/para
+#: event-trigger.sgml:150
+msgid ""
+"The <literal>table_rewrite</literal> event occurs just before a table is "
+"rewritten by some actions of the commands <literal>ALTER TABLE</literal> and "
+"<literal>ALTER TYPE</literal>. While other control statements are available "
+"to rewrite a table, like <literal>CLUSTER</literal> and "
+"<literal>VACUUM</literal>, the <literal>table_rewrite</literal> event is not "
+"triggered by them. To find the OID of the table that was rewritten, use the "
+"function <literal>pg_event_trigger_table_rewrite_oid()</literal>, to discover"
+" the reason(s) for the rewrite, use the function "
+"<literal>pg_event_trigger_table_rewrite_reason()</literal> (see <xref "
+"linkend=\"functions-event-triggers\"/>)."
+msgstr ""
+"L'événement <literal>table_rewrite</literal> se déclenche juste avant qu'une "
+"table soit modifiée par certaines actions des commandes <literal>ALTER "
+"TABLE</literal> et <literal>ALTER TYPE</literal>. Il existe d'autres "
+"commandes qui permettent de modifier une table, tel que "
+"<literal>CLUSTER</literal> et <literal>VACUUM</literal>, mais l'événement "
+"<literal>table_rewrite</literal> n'est pas déclenché pour eux. Pour trouver "
+"l'OID de la table qui a été réécrite, utilisez la fonction "
+"<literal>pg_event_trigger_table_rewrite_oid()</literal>, to discover the "
+"reason(s) for the rewrite, use the function "
+"<literal>pg_event_trigger_table_rewrite_reason()</literal> (see <xref "
+"linkend=\"functions-event-triggers\"/>)."
+
+#. chapter/sect1/sect2/title
+#: event-trigger.sgml:165
+msgid "Event Triggers in Aborted Transactions"
+msgstr "Triggers d'événements dans les transactions annulées"
+
+#. chapter/sect1/sect2/para
+#: event-trigger.sgml:168
+msgid ""
+"Event triggers (like other functions) cannot be executed in an aborted "
+"transaction. Thus, if a DDL command fails with an error, any associated "
+"<literal>ddl_command_end</literal> triggers will not be executed. Conversely,"
+" if a <literal>ddl_command_start</literal> trigger fails with an error, no "
+"further event triggers will fire, and no attempt will be made to execute the "
+"command itself. Similarly, if a <literal>ddl_command_end</literal> trigger "
+"fails with an error, the effects of the DDL statement will be rolled back, "
+"just as they would be in any other case where the containing transaction "
+"aborts."
+msgstr ""
+"Les triggers sur événement (comme les autres fonctions) ne peuvent être "
+"exécutés dans une transaction annulée. Ainsi, si une commande DDL échoue avec"
+" une erreur, tout trigger <literal>ddl_command_end</literal> associé ne sera "
+"pas exécuté. Inversement, si un trigger <literal>ddl_command_start</literal> "
+"échoue avec une erreur, aucun autre trigger sur événement ne se déclenchera, "
+"et aucune tentative ne sera faite pour exécuter la commande elle-même. De la "
+"même façon, si une commande <literal>ddl_command_end</literal> échoue avec "
+"une erreur, les effets de la commande DDL seront annulés, comme elles "
+"l'auraient été dans n'importe quel autre cas où la transaction qui la "
+"contient est annulée."
+
+#. chapter/sect1/sect2/title
+#: event-trigger.sgml:181
+msgid "Creating Event Triggers"
+msgstr "Création de triggers d'événements"
+
+#. chapter/sect1/sect2/para
+#: event-trigger.sgml:184
+msgid ""
+"Event triggers are created using the command <xref linkend=\"sql-"
+"createeventtrigger\"/>. In order to create an event trigger, you must first "
+"create a function with the special return type "
+"<literal>event_trigger</literal>. This function need not (and may not) return"
+" a value; the return type serves merely as a signal that the function is to "
+"be invoked as an event trigger."
+msgstr ""
+"Les triggers sur événement sont créés en utilisant la commande <xref "
+"linkend=\"sql-createeventtrigger\"/>. Afin de créer un trigger sur événement,"
+" vous devez d'abord créer une fonction avec le type de retour spécial "
+"<literal>event_trigger</literal>. Cette fonction n'a pas besoin (et ne "
+"devrait pas) retourner de valeur&nbsp;; le type de retour sert uniquement "
+"comme signal pour que la fonction soit appelée comme un trigger sur "
+"événement."
+
+#. chapter/sect1/sect2/para
+#: event-trigger.sgml:192
+msgid ""
+"If more than one event trigger is defined for a particular event, they will "
+"fire in alphabetical order by trigger name."
+msgstr ""
+"Si plus d'un trigger sur événement est défini pour un événement particulier, "
+"ils seront déclenchés par ordre alphabétique de leur nom."
+
+#. chapter/sect1/sect2/para
+#: event-trigger.sgml:197
+msgid ""
+"A trigger definition can also specify a <literal>WHEN</literal> condition so "
+"that, for example, a <literal>ddl_command_start</literal> trigger can be "
+"fired only for particular commands which the user wishes to intercept. A "
+"common use of such triggers is to restrict the range of DDL operations which "
+"users may perform."
+msgstr ""
+"Une définition de trigger peut également spécifier une condition "
+"<literal>WHEN</literal> pour que, par exemple, un trigger "
+"<literal>ddl_command_start</literal> ne soit déclenché que pour des commandes"
+" particulières que l'utilisateur souhaite intercepter. Une utilisation "
+"typique de tels triggers serait de restreindre la portée des opérations DDL "
+"que les utilisateurs peuvent exécuter."
+
+#. chapter/sect1/title
+#: event-trigger.sgml:207
+msgid "Writing Event Trigger Functions in C"
+msgstr "Écrire des fonctions trigger sur événement en C"
+
+#. chapter/sect1/indexterm/secondary
+#: event-trigger.sgml:211
+msgid "in C"
+msgstr "en C"
+
+#. chapter/sect1/para
+#: event-trigger.sgml:215
+msgid ""
+"This section describes the low-level details of the interface to an event "
+"trigger function. This information is only needed when writing event trigger "
+"functions in C. If you are using a higher-level language then these details "
+"are handled for you. In most cases you should consider using a procedural "
+"language before writing your event triggers in C. The documentation of each "
+"procedural language explains how to write an event trigger in that language."
+msgstr ""
+"Cette section décrit les détails bas niveau de l'interface pour une fonction "
+"trigger sur événement bas niveau. Ces informations sont seulement nécessaires"
+" si vous écrivez des fonctions triggers sur événement en C. Si vous utilisez "
+"un langage de plus haut niveau, ces détails sont gérés pour vous. Dans la "
+"plupart des cas, vous devriez songer sérieusement à utiliser un langage "
+"procédural avant d'écrire vos triggers sur événement en C. La documentation "
+"de chaque langage procédurale explique comment écrire un trigger sur "
+"événement dans ce langage."
+
+#. chapter/sect1/para
+#: event-trigger.sgml:225
+msgid ""
+"Event trigger functions must use the <quote>version 1</quote> function "
+"manager interface."
+msgstr ""
+"Les fonctions de trigger sur événement doivent utiliser l'interface du "
+"gestionnaire de fonctions <quote>version 1</quote>."
+
+#. chapter/sect1/para
+#: event-trigger.sgml:230
+msgid ""
+"When a function is called by the event trigger manager, it is not passed any "
+"normal arguments, but it is passed a <quote>context</quote> pointer pointing "
+"to a <structname>EventTriggerData</structname> structure. C functions can "
+"check whether they were called from the event trigger manager or not by "
+"executing the macro:"
+msgstr ""
+"Quand une fonction est appelée par le gestionnaire de triggers sur événement,"
+" elle ne reçoit aucun argument normal mais un pointeur <quote>context</quote>"
+" lui est fourni. Il pointe vers une structure de type "
+"<structname>EventTriggerData</structname>. Les fonctions C peuvent vérifier "
+"si elles ont été appelées par le gestionnaire de triggers sur événement en "
+"exécutant la macro&nbsp;:"
+
+#. chapter/sect1/para
+#: event-trigger.sgml:238
+msgid "which expands to:"
+msgstr "qui vaut en fait&nbsp;:"
+
+#. chapter/sect1/para
+#: event-trigger.sgml:242
+msgid ""
+"If this returns true, then it is safe to cast "
+"<literal>fcinfo-&gt;context</literal> to type <literal>EventTriggerData "
+"*</literal> and make use of the pointed-to "
+"<structname>EventTriggerData</structname> structure. The function must "
+"<emphasis>not</emphasis> alter the <structname>EventTriggerData</structname> "
+"structure or any of the data it points to."
+msgstr ""
+"Si cela renvoie la valeur true, alors il est possible de convertir "
+"<literal>fcinfo-&gt;context</literal> vers le type <literal>EventTriggerData "
+"*</literal> et d'utiliser la structure pointée "
+"<structname>EventTriggerData</structname>. La fonction ne doit "
+"<emphasis>pas</emphasis> modifier la structure "
+"<structname>EventTriggerData</structname> ou toute donnée qu'elle fournit."
+
+#. chapter/sect1/para
+#: event-trigger.sgml:251
+msgid ""
+"<structname>struct EventTriggerData</structname> is defined in "
+"<filename>commands/event_trigger.h</filename>:"
+msgstr ""
+"<structname>struct EventTriggerData</structname> est défini dans "
+"<filename>commands/event_trigger.h</filename>&nbsp;:"
+
+#. chapter/sect1/para
+#: event-trigger.sgml:264
+msgid "where the members are defined as follows:"
+msgstr "dont les membres sont définis ainsi&nbsp;:"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: event-trigger.sgml:268
+msgid "<structfield>type</structfield>"
+msgstr "<structfield>type</structfield>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: event-trigger.sgml:271
+msgid "Always <literal>T_EventTriggerData</literal>."
+msgstr "Always <literal>T_EventTriggerData</literal>."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: event-trigger.sgml:277
+msgid "<structfield>event</structfield>"
+msgstr "<structfield>event</structfield>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: event-trigger.sgml:280
+msgid ""
+"Describes the event for which the function is called, one of "
+"<literal>\"login\"</literal>, <literal>\"ddl_command_start\"</literal>, "
+"<literal>\"ddl_command_end\"</literal>, <literal>\"sql_drop\"</literal>, "
+"<literal>\"table_rewrite\"</literal>. See <xref linkend=\"event-trigger-"
+"definition\"/> for the meaning of these events."
+msgstr ""
+"Décrit l'événement pour lequel la fonction a été appelée. Ce sera soit "
+"<literal>login</literal>, <literal>\"ddl_command_start\"</literal>, soit "
+"<literal>\"ddl_command_end\"</literal>, soit <literal>\"sql_drop\"</literal>,"
+" soit <literal>\"table_rewrite\"</literal>. Voir <xref linkend=\"event-"
+"trigger-definition\"/> pour la signification de ces événements."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: event-trigger.sgml:291
+msgid "<structfield>parsetree</structfield>"
+msgstr "<structfield>parsetree</structfield>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: event-trigger.sgml:294
+msgid ""
+"A pointer to the parse tree of the command. Check the PostgreSQL source code "
+"for details. The parse tree structure is subject to change without notice."
+msgstr ""
+"Un pointeur vers l'arbre d'analyse de la commande. Vérifiez le code source de"
+" PostgreSQL pour les détails. La structure de l'arbre d'analyse est sujet à "
+"modification sans notification."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: event-trigger.sgml:302
+msgid "<structfield>tag</structfield>"
+msgstr "<structfield>tag</structfield>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: event-trigger.sgml:305
+msgid ""
+"The command tag associated with the event for which the event trigger is run,"
+" for example <literal>\"CREATE FUNCTION\"</literal>."
+msgstr ""
+"La balise de la commande associée avec l'événement pour lequel le trigger sur"
+" événement est exécuté, par exemple <literal>\"CREATE FUNCTION\"</literal>."
+
+#. chapter/sect1/para
+#: event-trigger.sgml:314
+msgid ""
+"An event trigger function must return a <symbol>NULL</symbol> pointer "
+"(<emphasis>not</emphasis> an SQL null value, that is, do not set "
+"<parameter>isNull</parameter> true)."
+msgstr ""
+"Une fonction trigger sur événement doit renvoyer un pointeur "
+"<symbol>NULL</symbol> (et <emphasis>pas</emphasis> une valeur SQL NULL, "
+"autrement dit ne pas configurer <parameter>isNull</parameter> à true)."
+
+#. chapter/sect1/title
+#: event-trigger.sgml:321
+msgid "A Complete Event Trigger Example"
+msgstr "Un exemple complet de trigger sur événement"
+
+#. chapter/sect1/para
+#: event-trigger.sgml:324
+msgid ""
+"Here is a very simple example of an event trigger function written in C. "
+"(Examples of triggers written in procedural languages can be found in the "
+"documentation of the procedural languages.)"
+msgstr ""
+"Voici un exemple très simple d'une fonction trigger sur événement écrite en "
+"C. (Les exemples de triggers écrits en langage procédural peuvent être "
+"trouvés dans la documentation de ces langages procédurals.)"
+
+#. chapter/sect1/para
+#: event-trigger.sgml:330
+msgid ""
+"The function <function>noddl</function> raises an exception each time it is "
+"called. The event trigger definition associated the function with the "
+"<literal>ddl_command_start</literal> event. The effect is that all DDL "
+"commands (with the exceptions mentioned in <xref linkend=\"event-trigger-"
+"definition\"/>) are prevented from running."
+msgstr ""
+"La fonction <function>noddl</function> lève une exception à chaque fois "
+"qu'elle est appelée. La définition du trigger événement associe la fonction à"
+" l'événement <literal>ddl_command_start</literal>. L'effet est qu'aucune "
+"commande DDL (à l'exception de celles mentionnées dans <xref linkend=\"event-"
+"trigger-definition\"/>) ne peut être exécutée."
+
+#. chapter/sect1/para
+#: event-trigger.sgml:338
+msgid "This is the source code of the trigger function:"
+msgstr "Voici le code source de la fonction trigger&nbsp;:"
+
+#. chapter/sect1/para
+#: event-trigger.sgml:370
+msgid ""
+"After you have compiled the source code (see <xref linkend=\"dfunc\"/>), "
+"declare the function and the triggers:"
+msgstr ""
+"Après avoir compilé le code source (voir <xref linkend=\"dfunc\"/>), déclarez"
+" la fonction et les triggers&nbsp;:"
+
+#. chapter/sect1/para
+#: event-trigger.sgml:382
+msgid "Now you can test the operation of the trigger:"
+msgstr "Maintenant vous pouvez tester le bon fonctionnement du trigger&nbsp;:"
+
+#. chapter/sect1/para
+#: event-trigger.sgml:397
+msgid ""
+"In this situation, in order to be able to run some DDL commands when you need"
+" to do so, you have to either drop the event trigger or disable it. It can be"
+" convenient to disable the trigger for only the duration of a transaction:"
+msgstr ""
+"Dans ce cas, pour pouvoir activier l'exécution de certaines commandes DDL, "
+"vous pouvez soit supprimer le trigger sur événement soit le désactiver. Il "
+"est généralement plus simple de désactiver le trigger pendant la durée de la "
+"transaction&nbsp;:"
+
+#. chapter/sect1/para
+#: event-trigger.sgml:408
+msgid ""
+"(Recall that DDL commands on event triggers themselves are not affected by "
+"event triggers.)"
+msgstr ""
+"(Pour rappel, les commandes DDL sur les triggers sur événement ne sont pas "
+"affectées par les triggers sur événement.)"
+
+#. chapter/sect1/title
+#: event-trigger.sgml:414
+msgid "A Table Rewrite Event Trigger Example"
+msgstr "Un exemple de trigger sur événement de table modifiée"
+
+#. chapter/sect1/para
+#: event-trigger.sgml:417
+msgid ""
+"Thanks to the <literal>table_rewrite</literal> event, it is possible to "
+"implement a table rewriting policy only allowing the rewrite in maintenance "
+"windows."
+msgstr ""
+"Grâce à l'événement <literal>table_rewrite</literal>, il est possible "
+"d'écrire une fonction qui autorise les modifications d'une table seulement "
+"pendant les heures de maintenance."
+
+#. chapter/sect1/para
+#: event-trigger.sgml:422
+msgid "Here's an example implementing such a policy."
+msgstr "Ci-dessous un exemple d'implémentation d'une telle règle."
+
+#. chapter/sect1/title
+#: event-trigger.sgml:468
+msgid "A Database Login Event Trigger Example"
+msgstr "Exemple de trigger sur événement de connexion"
+
+#. chapter/sect1/para
+#: event-trigger.sgml:471
+msgid ""
+"The event trigger on the <literal>login</literal> event can be useful for "
+"logging user logins, for verifying the connection and assigning roles "
+"according to current circumstances, or for session data initialization. It is"
+" very important that any event trigger using the <literal>login</literal> "
+"event checks whether or not the database is in recovery before performing any"
+" writes. Writing to a standby server will make it inaccessible."
+msgstr ""
+"Le trigger sur événement <literal>login</literal> peut être utile pour tracer"
+" les connexions d'utilisateur, pour vérifier la connexion et les rôles "
+"affectés d'après les circonstances actuelles, ou pour une initialisation des "
+"données de la session. Il est très important que tout trigger sur événement "
+"utilisant l'événement <literal>login</literal> vérifie si la base est en mode"
+" restauration avant de réaliser des écritures. Écrire sur un serveur "
+"secondaire rendra impossible toute connexion."
+
+#. chapter/sect1/para
+#: event-trigger.sgml:481
+msgid "The following example demonstrates these options."
+msgstr "L'exemple suivant montre ces options."

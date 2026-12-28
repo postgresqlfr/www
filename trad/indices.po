@@ -1,0 +1,2664 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 1 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. chapter/sect1/para/orderedlist/listitem/para
+#: indices.sgml:1181
+msgid ""
+"The query must reference only columns stored in the index. For example, given"
+" an index on columns <structfield>x</structfield> and "
+"<structfield>y</structfield> of a table that also has a column "
+"<structfield>z</structfield>, these queries could use index-only scans:"
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 5 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. chapter/sect1/para
+#: indices.sgml:593
+#, fuzzy
+#| msgid ""
+#| "By default, B-tree indexes store their entries in ascending order with nulls "
+#| "last (table TID is treated as a tiebreaker column among otherwise equal "
+#| "entries). This means that a forward scan of an index on column "
+#| "<literal>x</literal> produces output satisfying <literal>ORDER BY x</literal>"
+#| " (or more verbosely, <literal>ORDER BY x ASC NULLS LAST</literal>). The index"
+#| " can also be scanned backward, producing output satisfying <literal>ORDER BY "
+#| "x DESC</literal> (or more verbosely, <literal>ORDER BY x DESC NULLS "
+#| "FIRST</literal>, since <literal>NULLS FIRST</literal> is the default for "
+#| "<literal>ORDER BY DESC</literal>)."
+msgid ""
+"By default, B-tree indexes store their entries in ascending order with nulls "
+"last (table TID is treated as a tiebreaker column among otherwise equal "
+"entries). This means that a forward scan of an index on column "
+"<structfield>x</structfield> produces output satisfying <literal>ORDER BY "
+"x</literal> (or more verbosely, <literal>ORDER BY x ASC NULLS "
+"LAST</literal>). The index can also be scanned backward, producing output "
+"satisfying <literal>ORDER BY x DESC</literal> (or more verbosely, "
+"<literal>ORDER BY x DESC NULLS FIRST</literal>, since <literal>NULLS "
+"FIRST</literal> is the default for <literal>ORDER BY DESC</literal>)."
+msgstr ""
+"Par défaut, les index B-tree stockent leurs entrées dans l'ordre ascendant, "
+"valeurs NULL en dernier (le TID de la table est traité comme une colonne de "
+"départage pour les entrées qui, sans quoi, seraient identiques). Cela "
+"signifie que le parcours avant d'un index sur une colonne "
+"<literal>x</literal> produit une sortie satisfaisant <literal>ORDER BY "
+"x</literal> (ou en plus verbeux <literal>ORDER BY x ASC NULLS "
+"LAST</literal>). L'index peut aussi être parcouru en arrière, produisant "
+"ainsi une sortie satisfaisant un <literal>ORDER BY x DESC</literal> (ou en "
+"plus verbeux <literal>ORDER BY x DESC NULLS FIRST</literal>, car "
+"<literal>NULLS FIRST</literal> est la valeur par défaut pour un "
+"<literal>ORDER BY DESC</literal>)."
+
+#. chapter/sect1/para
+#: indices.sgml:695
+#, fuzzy
+#| msgid ""
+#| "In all but the simplest applications, there are various combinations of "
+#| "indexes that might be useful, and the database developer must make trade-offs"
+#| " to decide which indexes to provide. Sometimes multicolumn indexes are best, "
+#| "but sometimes it's better to create separate indexes and rely on the index-"
+#| "combination feature. For example, if your workload includes a mix of queries "
+#| "that sometimes involve only column <literal>x</literal>, sometimes only "
+#| "column <literal>y</literal>, and sometimes both columns, you might choose to "
+#| "create two separate indexes on <literal>x</literal> and <literal>y</literal>,"
+#| " relying on index combination to process the queries that use both columns. "
+#| "You could also create a multicolumn index on <literal>(x, y)</literal>. This "
+#| "index would typically be more efficient than index combination for queries "
+#| "involving both columns, but as discussed in <xref linkend=\"indexes-"
+#| "multicolumn\"/>, it would be less useful for queries involving only "
+#| "<literal>y</literal>. Just how useful will depend on how effective the B-tree"
+#| " index skip scan optimization is; if <literal>x</literal> has no more than "
+#| "several hundred distinct values, skip scan will make searches for specific "
+#| "<literal>y</literal> values execute reasonably efficiently. A combination of "
+#| "a multicolumn index on <literal>(x, y)</literal> and a separate index on "
+#| "<literal>y</literal> might also serve reasonably well. For queries involving "
+#| "only <literal>x</literal>, the multicolumn index could be used, though it "
+#| "would be larger and hence slower than an index on <literal>x</literal> alone."
+#| " The last alternative is to create all three indexes, but this is probably "
+#| "only reasonable if the table is searched much more often than it is updated "
+#| "and all three types of query are common. If one of the types of query is much"
+#| " less common than the others, you'd probably settle for creating just the two"
+#| " indexes that best match the common types."
+msgid ""
+"In all but the simplest applications, there are various combinations of "
+"indexes that might be useful, and the database developer must make trade-offs"
+" to decide which indexes to provide. Sometimes multicolumn indexes are best, "
+"but sometimes it's better to create separate indexes and rely on the index-"
+"combination feature. For example, if your workload includes a mix of queries "
+"that sometimes involve only column <structfield>x</structfield>, sometimes "
+"only column <structfield>y</structfield>, and sometimes both columns, you "
+"might choose to create two separate indexes on <structfield>x</structfield> "
+"and <structfield>y</structfield>, relying on index combination to process the"
+" queries that use both columns. You could also create a multicolumn index on "
+"<literal>(x, y)</literal>. This index would typically be more efficient than "
+"index combination for queries involving both columns, but as discussed in "
+"<xref linkend=\"indexes-multicolumn\"/>, it would be less useful for queries "
+"involving only <literal>y</literal>. Just how useful will depend on how "
+"effective the B-tree index skip scan optimization is; if "
+"<structfield>x</structfield> has no more than several hundred distinct "
+"values, skip scan will make searches for specific "
+"<structfield>y</structfield> values execute reasonably efficiently. A "
+"combination of a multicolumn index on <literal>(x, y)</literal> and a "
+"separate index on <structfield>y</structfield> might also serve reasonably "
+"well. For queries involving only <structfield>x</structfield>, the "
+"multicolumn index could be used, though it would be larger and hence slower "
+"than an index on <structfield>x</structfield> alone. The last alternative is "
+"to create all three indexes, but this is probably only reasonable if the "
+"table is searched much more often than it is updated and all three types of "
+"query are common. If one of the types of query is much less common than the "
+"others, you'd probably settle for creating just the two indexes that best "
+"match the common types."
+msgstr ""
+"Par exemple, si la charge inclut un mélange de requêtes qui impliquent "
+"parfois uniquement la colonne <literal>x</literal>, parfois uniquement la "
+"colonne <literal>y</literal> et quelques fois les deux colonnes, on peut "
+"choisir deux index séparés sur <literal>x</literal> et <literal>y</literal> "
+"et s'appuyer sur la combinaison d'index pour traiter les requêtes qui "
+"utilisent les deux colonnes. On peut aussi créer un index multicolonne sur "
+"<literal>(x, y)</literal>. Cet index est typiquement plus efficace que la "
+"combinaison d'index pour les requêtes impliquant les deux colonnes, mais, "
+"comme discuté dans la <xref linkend=\"indexes-multicolumn\"/>, cela serait "
+"moins utile pour les requêtes impliquant seulement <literal>y</literal>. À "
+"quel point cela sera utile dépend de l'efficacité du l'optimisation "
+"<foreignphrase>skip scan</foreignphrase> sur l'index B-tree&nbsp;; si "
+"<literal>x</literal> n'a pas plus de quelques centaines de valeurs "
+"distinctes, l'optimisation fera les recherches pour les valeurs "
+"<literal>y</literal> de manière efficace. Une combinaison d'un index multi-"
+"colonnes sur <literal>(x, y)</literal> et un index séparé sur "
+"<literal>y</literal> pourrait servir correctement. Pour les requêtes qui "
+"n'impliquent que <literal>x</literal>, l'index multicolonne peut être "
+"utilisé, bien qu'il soit plus large et donc plus lent qu'un index sur "
+"<literal>x</literal> seul. La dernière alternative consiste à créer les trois"
+" index, mais cette solution n'est raisonnable que si la table est lue bien "
+"plus fréquemment qu'elle n'est mise à jour et que les trois types de requêtes"
+" sont communs. Si un des types de requêtes est bien moins courant que les "
+"autres, il est préférable de ne créer que les deux index qui correspondent le"
+" mieux aux types communs."
+
+#. chapter/sect1/para
+#: indices.sgml:1272
+#, fuzzy
+#| msgid ""
+#| "the uniqueness condition applies to just column <literal>x</literal>, not to "
+#| "the combination of <literal>x</literal> and <literal>y</literal>. (An "
+#| "<literal>INCLUDE</literal> clause can also be written in "
+#| "<literal>UNIQUE</literal> and <literal>PRIMARY KEY</literal> constraints, "
+#| "providing alternative syntax for setting up an index like this.)"
+msgid ""
+"the uniqueness condition applies to just column <structfield>x</structfield>,"
+" not to the combination of <structfield>x</structfield> and "
+"<structfield>y</structfield>. (An <literal>INCLUDE</literal> clause can also "
+"be written in <literal>UNIQUE</literal> and <literal>PRIMARY KEY</literal> "
+"constraints, providing alternative syntax for setting up an index like this.)"
+msgstr ""
+"la condition d'unicité s'applique uniquement à la colonne "
+"<literal>x</literal>, et non pas à la combinaison <literal>x</literal> et "
+"<literal>y</literal>. (Une clause <literal>INCLUDE</literal> peut aussi être "
+"écrite dans les contraintes <literal>UNIQUE</literal> et <literal>PRIMARY "
+"KEY</literal>, fournissant une syntaxe alternative pour configurer ce type "
+"d'index.)"
+
+#. chapter/sect1/para
+#: indices.sgml:1303
+#, fuzzy
+#| msgid ""
+#| "even though they had no intention of ever using <literal>y</literal> as part "
+#| "of a <literal>WHERE</literal> clause. This works fine as long as the extra "
+#| "columns are trailing columns; making them be leading columns is unwise for "
+#| "the reasons explained in <xref linkend=\"indexes-multicolumn\"/>. However, "
+#| "this method doesn't support the case where you want the index to enforce "
+#| "uniqueness on the key column(s)."
+msgid ""
+"even though they had no intention of ever using <structfield>y</structfield> "
+"as part of a <literal>WHERE</literal> clause. This works fine as long as the "
+"extra columns are trailing columns; making them be leading columns is unwise "
+"for the reasons explained in <xref linkend=\"indexes-multicolumn\"/>. "
+"However, this method doesn't support the case where you want the index to "
+"enforce uniqueness on the key column(s)."
+msgstr ""
+"même s'ils n'avaient jamais l'intention d'utiliser <literal>y</literal> comme"
+" partie de la clause <literal>WHERE</literal>. Ceci fonctionne bien tant que "
+"les colonnes supplémentaires sont les dernières colonnes&nbsp;; il est "
+"déconseillé de les ajouter comme premières colonnes pour les raisons "
+"expliquées dans <xref linkend=\"indexes-multicolumn\"/>. Néanmoins, cette "
+"méthode ne supporte pas le cas où vous voulez que l'index assure l'unicité "
+"des colonnes clés."
+
+#. chapter/sect1/para
+#: indices.sgml:1333
+#, fuzzy
+#| msgid ""
+#| "as an index-only scan; and this is very attractive if <literal>f()</literal> "
+#| "is an expensive-to-compute function. However, "
+#| "<productname>PostgreSQL</productname>'s planner is currently not very smart "
+#| "about such cases. It considers a query to be potentially executable by index-"
+#| "only scan only when all <emphasis>columns</emphasis> needed by the query are "
+#| "available from the index. In this example, <literal>x</literal> is not needed"
+#| " except in the context <literal>f(x)</literal>, but the planner does not "
+#| "notice that and concludes that an index-only scan is not possible. If an "
+#| "index-only scan seems sufficiently worthwhile, this can be worked around by "
+#| "adding <literal>x</literal> as an included column, for example"
+msgid ""
+"as an index-only scan; and this is very attractive if <literal>f()</literal> "
+"is an expensive-to-compute function. However, "
+"<productname>PostgreSQL</productname>'s planner is currently not very smart "
+"about such cases. It considers a query to be potentially executable by index-"
+"only scan only when all <emphasis>columns</emphasis> needed by the query are "
+"available from the index. In this example, <literal>x</literal> is not needed"
+" except in the context <literal>f(x)</literal>, but the planner does not "
+"notice that and concludes that an index-only scan is not possible. If an "
+"index-only scan seems sufficiently worthwhile, this can be worked around by "
+"adding <structfield>x</structfield> as an included column, for example"
+msgstr ""
+"pour un parcours d'index seul&nbsp;; et c'est très intéressant si "
+"<literal>f()</literal> est une fonction coûteuse à l'exécution. Néanmoins, "
+"l'optimiseur de <productname>PostgreSQL</productname> n'est pas très "
+"intelligent actuellement avec de tels cas. Il considère qu'une requête est "
+"réalisable avec un parcours d'index seul uniquement quand toutes les "
+"<emphasis>colonnes</emphasis> nécessaires pour la requête sont disponibles à "
+"partir de l'index. Dans cet exemple, <literal>x</literal> n'est pas "
+"nécessaire, sauf dans le contexte <literal>f(x)</literal>, mais le "
+"planificateur ne le remarque pas et conclut qu'un parcours d'index seul n'est"
+" pas possible. Si un parcours d'index seul semble suffisamment intéressant, "
+"ceci peut être contourné en ajoutant <literal>x</literal> comme colonne "
+"incluse, par exemple"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 179 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. chapter/title
+#: indices.sgml:4
+msgid "Indexes"
+msgstr "Index"
+
+#. chapter/indexterm/primary
+#: indices.sgml:7 indices.sgml:172 indices.sgml:177 indices.sgml:224
+#: indices.sgml:229 indices.sgml:250 indices.sgml:255 indices.sgml:299
+#: indices.sgml:304 indices.sgml:339 indices.sgml:344 indices.sgml:382
+#: indices.sgml:387 indices.sgml:420 indices.sgml:562 indices.sgml:646
+#: indices.sgml:732 indices.sgml:776 indices.sgml:845 indices.sgml:1125
+#: indices.sgml:1132 indices.sgml:1561
+msgid "index"
+msgstr "index"
+
+#. chapter/para
+#: indices.sgml:11
+msgid ""
+"Indexes are a common way to enhance database performance. An index allows the"
+" database server to find and retrieve specific rows much faster than it could"
+" do without an index. But indexes also add overhead to the database system as"
+" a whole, so they should be used sensibly."
+msgstr ""
+"L'utilisation d'index est une façon habituelle d'améliorer les performances "
+"d'une base de données. Un index permet au serveur de bases de données de "
+"retrouver une ligne spécifique bien plus rapidement. Mais les index ajoutent "
+"aussi une surcharge au système de base de données dans son ensemble, si bien "
+"qu'ils doivent être utilisés avec discernement."
+
+#. chapter/sect1/title
+#: indices.sgml:20
+msgid "Introduction"
+msgstr "Introduction"
+
+#. chapter/sect1/para
+#: indices.sgml:23
+msgid "Suppose we have a table similar to this:"
+msgstr "Soit une table définie ainsi&nbsp;:"
+
+#. chapter/sect1/para
+#: indices.sgml:30
+msgid "and the application issues many queries of the form:"
+msgstr "et une application qui utilise beaucoup de requêtes de la forme&nbsp;:"
+
+#. chapter/sect1/para
+#: indices.sgml:34
+msgid ""
+"With no advance preparation, the system would have to scan the entire "
+"<structname>test1</structname> table, row by row, to find all matching "
+"entries. If there are many rows in <structname>test1</structname> and only a "
+"few rows (perhaps zero or one) that would be returned by such a query, this "
+"is clearly an inefficient method. But if the system has been instructed to "
+"maintain an index on the <structfield>id</structfield> column, it can use a "
+"more efficient method for locating matching rows. For instance, it might only"
+" have to walk a few levels deep into a search tree."
+msgstr ""
+"Sans préparation, le système doit lire la table "
+"<structname>test1</structname> dans son intégralité, ligne par ligne, pour "
+"trouver toutes les lignes qui correspondent. S'il y a beaucoup de lignes dans"
+" <structname>test1</structname>, et que seules quelques lignes correspondent "
+"à la requête (peut-être même zéro ou une seule), alors, clairement, la "
+"méthode n'est pas efficace. Mais si le système doit maintenir un index sur la"
+" colonne <structfield>id</structfield>, alors il peut utiliser une manière "
+"beaucoup plus efficace pour trouver les lignes recherchées. Il se peut qu'il "
+"n'ait ainsi qu'à parcourir quelques niveaux d'un arbre de recherche."
+
+#. chapter/sect1/para
+#: indices.sgml:46
+msgid ""
+"A similar approach is used in most non-fiction books: terms and concepts that"
+" are frequently looked up by readers are collected in an alphabetic index at "
+"the end of the book. The interested reader can scan the index relatively "
+"quickly and flip to the appropriate page(s), rather than having to read the "
+"entire book to find the material of interest. Just as it is the task of the "
+"author to anticipate the items that readers are likely to look up, it is the "
+"task of the database programmer to foresee which indexes will be useful."
+msgstr ""
+"Une approche similaire est utilisée dans la plupart des livres autres que "
+"ceux de fiction&nbsp;: les termes et concepts fréquemment recherchés par les "
+"lecteurs sont listés par ordre alphabétique à la fin du livre. Le lecteur qui"
+" recherche un mot particulier peut facilement parcourir l'index, puis aller "
+"directement à la page (ou aux pages) indiquée(s). De la même façon que "
+"l'auteur doit anticiper les sujets que les lecteurs risquent de rechercher, "
+"il est de la responsabilité du programmeur de prévoir les index qui sont "
+"utiles."
+
+#. chapter/sect1/para
+#: indices.sgml:58
+msgid ""
+"The following command can be used to create an index on the "
+"<structfield>id</structfield> column, as discussed:"
+msgstr ""
+"La commande suivante peut être utilisée pour créer un index sur la colonne "
+"<structfield>id</structfield>&nbsp;:"
+
+#. chapter/sect1/para
+#: indices.sgml:63
+msgid ""
+"The name <structname>test1_id_index</structname> can be chosen freely, but "
+"you should pick something that enables you to remember later what the index "
+"was for."
+msgstr ""
+"Le nom <structname>test1_id_index</structname> peut être choisi librement, "
+"mais il est conseillé de choisir un nom qui rappelle le but de l'index."
+
+#. chapter/sect1/para
+#: indices.sgml:69
+msgid ""
+"To remove an index, use the <command>DROP INDEX</command> command. Indexes "
+"can be added to and removed from tables at any time."
+msgstr ""
+"Pour supprimer l'index, on utilise la commande <command>DROP INDEX</command>."
+" Les index peuvent être ajoutés et retirés des tables à tout moment."
+
+#. chapter/sect1/para
+#: indices.sgml:74
+msgid ""
+"Once an index is created, no further intervention is required: the system "
+"will update the index when the table is modified, and it will use the index "
+"in queries when it thinks doing so would be more efficient than a sequential "
+"table scan. But you might have to run the <command>ANALYZE</command> command "
+"regularly to update statistics to allow the query planner to make educated "
+"decisions. See <xref linkend=\"performance-tips\"/> for information about how"
+" to find out whether an index is used and when and why the planner might "
+"choose <emphasis>not</emphasis> to use an index."
+msgstr ""
+"Une fois un index créé, aucune intervention supplémentaire n'est "
+"nécessaire&nbsp;: le système met à jour l'index lorsque la table est modifiée"
+" et utilise l'index dans les requêtes lorsqu'il pense que c'est plus efficace"
+" qu'une lecture complète de la table. Il faut néanmoins lancer la commande "
+"<command>ANALYZE</command> régulièrement pour permettre à l'optimiseur de "
+"requêtes de prendre les bonnes décisions. Voir le <xref "
+"linkend=\"performance-tips\"/> pour comprendre quand et pourquoi l'optimiseur"
+" décide d'utiliser ou de ne <emphasis>pas</emphasis> utiliser un index."
+
+#. chapter/sect1/para
+#: indices.sgml:86
+msgid ""
+"Indexes can also benefit <command>UPDATE</command> and "
+"<command>DELETE</command> commands with search conditions. Indexes can "
+"moreover be used in join searches. Thus, an index defined on a column that is"
+" part of a join condition can also significantly speed up queries with joins."
+msgstr ""
+"Les index peuvent aussi bénéficier aux commandes <command>UPDATE</command> et"
+" <command>DELETE</command> à conditions de recherche. De plus, les index "
+"peuvent être utilisés dans les jointures. Ainsi, un index défini sur une "
+"colonne qui fait partie d'une condition de jointure peut aussi accélérer "
+"significativement les requêtes avec jointures."
+
+#. chapter/sect1/para
+#: indices.sgml:94
+msgid ""
+"In general, <productname>PostgreSQL</productname> indexes can be used to "
+"optimize queries that contain one or more <literal>WHERE</literal> or "
+"<literal>JOIN</literal> clauses of the form"
+msgstr ""
+"En général, les index <productname>PostgreSQL</productname> peuvent être "
+"utilisées pour optimiser les requêtes qui contiennent une ou plusieurs "
+"clauses <literal>WHERE</literal> ou <literal>JOIN</literal> de la forme"
+
+#. chapter/sect1/para
+#: indices.sgml:102
+msgid ""
+"Here, the <replaceable>indexed-column</replaceable> is whatever column or "
+"expression the index has been defined on. The <replaceable>indexable-"
+"operator</replaceable> is an operator that is a member of the index's "
+"<firstterm>operator class</firstterm> for the indexed column. (More details "
+"about that appear below.) And the <replaceable>comparison-value</replaceable>"
+" can be any expression that is not volatile and does not reference the "
+"index's table."
+msgstr ""
+"Ici, la <replaceable>colonne-indexee</replaceable> est n'importe quel colonne"
+" ou expression de la définition de l'index. L'<replaceable>operateur-"
+"indexable</replaceable> est un opérateur qui est un membre de la "
+"<firstterm>classe d'opérateurs</firstterm> de l'index pour la colonne "
+"indexée. (Plus de détails là-dessus ci-dessous.) et la <replaceable>valeur-"
+"comparaison</replaceable> peut être toute expression qui n'est pas volatile "
+"et ne fait pas référence à la table de l'index."
+
+#. chapter/sect1/para
+#: indices.sgml:113
+msgid ""
+"In some cases the query planner can extract an indexable clause of this form "
+"from another SQL construct. A simple example is that if the original clause "
+"was"
+msgstr ""
+"Dans certains cas, l'optimiseur de requêtes peut extraire une clause "
+"indexable de cette forme à partir d'une autre construction SQL. Un exemple "
+"simple qui, si la clause originale est"
+
+#. chapter/sect1/para
+#: indices.sgml:121
+msgid ""
+"then it can be flipped around into indexable form if the original "
+"<replaceable>operator</replaceable> has a commutator operator that is a "
+"member of the index's operator class."
+msgstr ""
+"alors elle peut être inversée dans une forme indexable si "
+"l'<replaceable>operateur</replaceable> original a un opérateur de commutation"
+" qui est un membre de la classe d'opérateurs de l'index."
+
+#. chapter/sect1/para
+#: indices.sgml:127
+msgid ""
+"Creating an index on a large table can take a long time. By default, "
+"<productname>PostgreSQL</productname> allows reads (<command>SELECT</command>"
+" statements) to occur on the table in parallel with index creation, but "
+"writes (<command>INSERT</command>, <command>UPDATE</command>, "
+"<command>DELETE</command>) are blocked until the index build is finished. In "
+"production environments this is often unacceptable. It is possible to allow "
+"writes to occur in parallel with index creation, but there are several "
+"caveats to be aware of &mdash; for more information see <xref linkend=\"sql-"
+"createindex-concurrently\"/>."
+msgstr ""
+"Créer un index sur une grosse table peut prendre beaucoup de temps. Par "
+"défaut, <productname>PostgreSQL</productname> autorise la lecture "
+"(<command>SELECT</command>) sur la table pendant la création d'un index sur "
+"celle-ci, mais interdit les écritures (<command>INSERT</command>, "
+"<command>UPDATE</command>, <command>DELETE</command>). Elles sont bloquées "
+"jusqu'à la fin de la construction de l'index. Dans des environnements de "
+"production, c'est souvent inacceptable. Il est possible d'autoriser les "
+"écritures en parallèle de la création d'un index, mais quelques précautions "
+"sont à prendre. Pour plus d'informations, voir <xref linkend=\"sql-"
+"createindex-concurrently\"/>."
+
+#. chapter/sect1/para
+#: indices.sgml:138
+msgid ""
+"After an index is created, the system has to keep it synchronized with the "
+"table. This adds overhead to data manipulation operations. Indexes can also "
+"prevent the creation of <link linkend=\"storage-hot\">heap-only "
+"tuples</link>. Therefore indexes that are seldom or never used in queries "
+"should be removed."
+msgstr ""
+"Après la création d'un index, le système doit le maintenir synchronisé avec "
+"la table. Cela rend plus lourdes les opérations de manipulation de données. "
+"Les index peuvent aussi empêcher la création de <link linkend=\"storage-"
+"hot\">heap-only tuples</link>. C'est pourquoi les index qui sont peu, voire "
+"jamais, utilisés doivent être supprimés."
+
+#. chapter/sect1/title
+#: indices.sgml:149
+msgid "Index Types"
+msgstr "Types d'index"
+
+#. chapter/sect1/para
+#: indices.sgml:152
+msgid ""
+"<productname>PostgreSQL</productname> provides several index types: B-tree, "
+"Hash, GiST, SP-GiST, GIN, BRIN, and the extension <link "
+"linkend=\"bloom\">bloom</link>. Each index type uses a different algorithm "
+"that is best suited to different types of indexable clauses. By default, the "
+"<link linkend=\"sql-createindex\"><command>CREATE INDEX</command></link> "
+"command creates B-tree indexes, which fit the most common situations. The "
+"other index types are selected by writing the keyword "
+"<literal>USING</literal> followed by the index type name. For example, to "
+"create a Hash index:"
+msgstr ""
+"<productname>PostgreSQL</productname> propose plusieurs types d'index&nbsp;: "
+"B-tree, Hash, GiST, SP-GiST, GIN, BRIN et l'extension <link "
+"linkend=\"bloom\">bloom</link>. Chaque type d'index utilise un algorithme "
+"différent qui convient à un type particulier de clauses indexables. Par "
+"défaut, la commande <link linkend=\"sql-createindex\"><command>CREATE "
+"INDEX</command></link> crée un index B-tree, ce qui convient dans la plupart "
+"des situations. Les autres types d'index sont sélectionnés en écrivant le mot"
+" clé <literal>USING</literal> suivi du nom du type d'index. Par exemple, pour"
+" créer un index hash&nbsp;:"
+
+#. chapter/sect1/sect2/title
+#: indices.sgml:169 indices.sgml:173 indices.sgml:176
+msgid "B-Tree"
+msgstr "B-Tree"
+
+#. chapter/sect1/sect2/para
+#: indices.sgml:181
+msgid ""
+"B-trees can handle equality and range queries on data that can be sorted into"
+" some ordering. In particular, the <productname>PostgreSQL</productname> "
+"query planner will consider using a B-tree index whenever an indexed column "
+"is involved in a comparison using one of these operators:"
+msgstr ""
+"Les index B-tree savent traiter les requêtes d'égalité et par tranches sur "
+"des données qu'il est possible de trier. En particulier, l'optimiseur de "
+"requêtes de <productname>PostgreSQL</productname> considère l'utilisation "
+"d'un index B-tree lorsqu'une colonne indexée est utilisée dans une "
+"comparaison qui utilise un de ces opérateurs&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: indices.sgml:191
+msgid ""
+"Constructs equivalent to combinations of these operators, such as "
+"<literal>BETWEEN</literal> and <literal>IN</literal>, can also be implemented"
+" with a B-tree index search. Also, an <literal>IS NULL</literal> or "
+"<literal>IS NOT NULL</literal> condition on an index column can be used with "
+"a B-tree index."
+msgstr ""
+"Les constructions équivalentes à des combinaisons de ces opérateurs, comme "
+"<literal>BETWEEN</literal> et <literal>IN</literal>, peuvent aussi être "
+"implémentées avec une recherche par index B-tree. Une condition <literal>IS "
+"NULL</literal> ou <literal>IS NOT NULL</literal> sur une colonne indexée peut"
+" aussi être utilisée avec un index B-tree."
+
+#. chapter/sect1/sect2/para
+#: indices.sgml:198
+msgid ""
+"The optimizer can also use a B-tree index for queries involving the pattern "
+"matching operators <literal>LIKE</literal> and <literal>~</literal> "
+"<emphasis>if</emphasis> the pattern is a constant and is anchored to the "
+"beginning of the string &mdash; for example, <literal>col LIKE "
+"'foo%'</literal> or <literal>col ~ '^foo'</literal>, but not <literal>col "
+"LIKE '%bar'</literal>. However, if your database does not use the C locale "
+"you will need to create the index with a special operator class to support "
+"indexing of pattern-matching queries; see <xref linkend=\"indexes-opclass\"/>"
+" below. It is also possible to use B-tree indexes for "
+"<literal>ILIKE</literal> and <literal>~*</literal>, but only if the pattern "
+"starts with non-alphabetic characters, i.e., characters that are not affected"
+" by upper/lower case conversion."
+msgstr ""
+"L'optimiseur peut aussi utiliser un index B-tree pour des requêtes qui "
+"utilisent les opérateurs de recherche de motif <literal>LIKE</literal> et "
+"<literal>~</literal> <emphasis>si</emphasis> le motif est une constante et se"
+" trouve au début de la chaîne à rechercher &mdash; par exemple, <literal>col "
+"LIKE 'foo%'</literal> ou <literal>col ~ '^foo'</literal>, mais pas "
+"<literal>col LIKE '%bar'</literal>. Toutefois, si la base de données "
+"n'utilise pas la locale C, il est nécessaire de créer l'index avec une classe"
+" d'opérateurs spéciale pour supporter l'indexation à correspondance de "
+"modèles. Voir la <xref linkend=\"indexes-opclass\"/> ci-dessous. Il est aussi"
+" possible d'utiliser des index B-tree pour <literal>ILIKE</literal> et "
+"<literal>~*</literal>, mais seulement si le modèle débute par des caractères "
+"non alphabétiques, c'est-à-dire des caractères non affectés par les "
+"conversions majuscules/minuscules."
+
+#. chapter/sect1/sect2/para
+#: indices.sgml:214
+msgid ""
+"B-tree indexes can also be used to retrieve data in sorted order. This is not"
+" always faster than a simple scan and sort, but it is often helpful."
+msgstr ""
+"Les index B-tree peuvent aussi être utilisés pour récupérer des données "
+"triées. Ce n'est pas toujours aussi rapide qu'un simple parcours séquentiel "
+"suivi d'un tri, mais c'est souvent utile."
+
+#. chapter/sect1/sect2/title
+#: indices.sgml:221
+msgid "Hash"
+msgstr "Hash"
+
+#. chapter/sect1/sect2/indexterm/secondary
+#: indices.sgml:225 indices.sgml:228
+msgid "hash"
+msgstr "hash"
+
+#. chapter/sect1/sect2/para
+#: indices.sgml:233
+msgid ""
+"Hash indexes store a 32-bit hash code derived from the value of the indexed "
+"column. Hence, such indexes can only handle simple equality comparisons. The "
+"query planner will consider using a hash index whenever an indexed column is "
+"involved in a comparison using the equal operator:"
+msgstr ""
+"Les index Hash enregistrent un code de hachage sur 32 bits dérivé de la "
+"valeur d'une colonne indexée. De ce fait, de tels index peuvent seulement "
+"gérer des comparaisons simples d'égalité. Le planificateur de requêtes "
+"considère l'utilisation d'un index hash quand une colonne indexée est "
+"impliquée dans une comparaison avec l'opérateur d'égalité&nbsp;:"
+
+#. chapter/sect1/sect2/title
+#: indices.sgml:247 indices.sgml:251 indices.sgml:254
+msgid "GiST"
+msgstr "GiST"
+
+#. chapter/sect1/sect2/para
+#: indices.sgml:259
+msgid ""
+"GiST indexes are not a single kind of index, but rather an infrastructure "
+"within which many different indexing strategies can be implemented. "
+"Accordingly, the particular operators with which a GiST index can be used "
+"vary depending on the indexing strategy (the <firstterm>operator "
+"class</firstterm>). As an example, the standard distribution of "
+"<productname>PostgreSQL</productname> includes GiST operator classes for "
+"several two-dimensional geometric data types, which support indexed queries "
+"using these operators:"
+msgstr ""
+"Les index GiST ne constituent pas un unique type d'index, mais plutôt une "
+"infrastructure à l'intérieur de laquelle plusieurs stratégies d'indexage "
+"peuvent être implémentées. De cette façon, les opérateurs particuliers avec "
+"lesquels un index GiST peut être utilisé varient en fonction de la stratégie "
+"d'indexage (la <firstterm>classe d'opérateur</firstterm>). Par exemple, la "
+"distribution standard de <productname>PostgreSQL</productname> inclut des "
+"classes d'opérateurs GiST pour plusieurs types de données géométriques à deux"
+" dimensions, qui supportent des requêtes indexées utilisant ces "
+"opérateurs&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: indices.sgml:272
+msgid ""
+"(See <xref linkend=\"functions-geometry\"/> for the meaning of these "
+"operators.) The GiST operator classes included in the standard distribution "
+"are documented in <xref linkend=\"gist-builtin-opclasses-table\"/>. Many "
+"other GiST operator classes are available in the <literal>contrib</literal> "
+"collection or as separate projects. For more information see <xref "
+"linkend=\"gist\"/>."
+msgstr ""
+"Voir la <xref linkend=\"functions-geometry\"/> pour connaître la "
+"signification de ces opérateurs. Les classes d'opérateurs GiST incluses dans "
+"la distribution standard sont documentées dans <xref linkend=\"gist-builtin-"
+"opclasses-table\"/>. Beaucoup de classes d'opérateurs GiST sont disponibles "
+"dans l'ensemble des <literal>contrib</literal> ou comme projet séparé. Pour "
+"plus d'informations, voir <xref linkend=\"gist\"/>."
+
+#. chapter/sect1/sect2/para
+#: indices.sgml:282
+msgid ""
+"GiST indexes are also capable of optimizing <quote>nearest-neighbor</quote> "
+"searches, such as"
+msgstr ""
+"Les index GiST sont aussi capables d'optimiser des recherches du type "
+"<quote>voisin-le-plus-proche</quote> (<foreignphrase>nearest-"
+"neighbor</foreignphrase>), comme&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: indices.sgml:288
+msgid ""
+"which finds the ten places closest to a given target point. The ability to do"
+" this is again dependent on the particular operator class being used. In "
+"<xref linkend=\"gist-builtin-opclasses-table\"/>, operators that can be used "
+"in this way are listed in the column <quote>Ordering Operators</quote>."
+msgstr ""
+"qui trouve les dix places les plus proches d'une cible donnée. Cette "
+"fonctionnalité dépend de nouveau de la classe d'opérateurs utilisée. Dans "
+"<xref linkend=\"gist-builtin-opclasses-table\"/>, les opérateurs pouvant être"
+" utilisés de cette façon sont listés dans la colonne <quote>Opérateurs de "
+"tri</quote>."
+
+#. chapter/sect1/sect2/title
+#: indices.sgml:296 indices.sgml:300 indices.sgml:303
+msgid "SP-GiST"
+msgstr "SP-GiST"
+
+#. chapter/sect1/sect2/para
+#: indices.sgml:308
+msgid ""
+"SP-GiST indexes, like GiST indexes, offer an infrastructure that supports "
+"various kinds of searches. SP-GiST permits implementation of a wide range of "
+"different non-balanced disk-based data structures, such as quadtrees, k-d "
+"trees, and radix trees (tries). As an example, the standard distribution of "
+"<productname>PostgreSQL</productname> includes SP-GiST operator classes for "
+"two-dimensional points, which support indexed queries using these operators:"
+msgstr ""
+"Les index SP-GiST, tout comme les index GiST, offrent une infrastructure qui "
+"supporte différents types de recherches. SP-GiST permet l'implémentation "
+"d'une grande étendue de structures de données non balancées, stockées sur "
+"disque comme les <foreignphrase>quadtrees</foreignphrase>, les arbres k-d, et"
+" les arbres <foreignphrase>radix</foreignphrase>. "
+"<productname>PostgreSQL</productname> inclut les classes d'opérateurs SP-GiST"
+" pour les points à deux dimensions, qui supportent les requêtes indexées en "
+"utilisant les opérateurs suivants&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: indices.sgml:320
+msgid ""
+"(See <xref linkend=\"functions-geometry\"/> for the meaning of these "
+"operators.) The SP-GiST operator classes included in the standard "
+"distribution are documented in <xref linkend=\"spgist-builtin-opclasses-"
+"table\"/>. For more information see <xref linkend=\"spgist\"/>."
+msgstr ""
+"(Voir <xref linkend=\"functions-geometry\"/> pour la signification de ces "
+"opérateurs.) Les classes d'opérateurs SP-GiST incluses dans la distribution "
+"standard sont documentées dans <xref linkend=\"spgist-builtin-opclasses-"
+"table\"/>. Pour plus d'informations, voir <xref linkend=\"spgist\"/>."
+
+#. chapter/sect1/sect2/para
+#: indices.sgml:328
+msgid ""
+"Like GiST, SP-GiST supports <quote>nearest-neighbor</quote> searches. For SP-"
+"GiST operator classes that support distance ordering, the corresponding "
+"operator is listed in the <quote>Ordering Operators</quote> column in <xref "
+"linkend=\"spgist-builtin-opclasses-table\"/>."
+msgstr ""
+"Comme GiST, SP-GiST supporte les recherches de type <quote>voisin-le-plus-"
+"proche</quote>. Pour les classes d'opérateurs SP-GiST qui supportent le tri "
+"par distance, l'opérateur correspondant est spécifié dans la colonne "
+"<quote>Opérateurs d'ordre</quote> dans <xref linkend=\"spgist-builtin-"
+"opclasses-table\"/>."
+
+#. chapter/sect1/sect2/title
+#: indices.sgml:336 indices.sgml:340 indices.sgml:343
+msgid "GIN"
+msgstr "GIN"
+
+#. chapter/sect1/sect2/para
+#: indices.sgml:348
+msgid ""
+"GIN indexes are <quote>inverted indexes</quote> which are appropriate for "
+"data values that contain multiple component values, such as arrays. An "
+"inverted index contains a separate entry for each component value, and can "
+"efficiently handle queries that test for the presence of specific component "
+"values."
+msgstr ""
+"Les index GIN sont des <quote>index inversés</quote> qui sont appropriés "
+"quand les valeurs à index contiennent plusieurs valeurs composantes, comme "
+"les tableaux. Un index inversé contient une entrée séparée pour chaque valeur"
+" composante, et peut gérer efficacement les requêtes testant la présence de "
+"valeurs composantes spécifiques."
+
+#. chapter/sect1/sect2/para
+#: indices.sgml:356
+msgid ""
+"Like GiST and SP-GiST, GIN can support many different user-defined indexing "
+"strategies, and the particular operators with which a GIN index can be used "
+"vary depending on the indexing strategy. As an example, the standard "
+"distribution of <productname>PostgreSQL</productname> includes a GIN operator"
+" class for arrays, which supports indexed queries using these operators:"
+msgstr ""
+"Comme GiST et SP-GiST, GIN supporte différentes stratégies d'indexation "
+"utilisateur. Les opérateurs particuliers avec lesquels un index GIN peut être"
+" utilisé varient selon la stratégie d'indexation. Par exemple, la "
+"distribution standard de <productname>PostgreSQL</productname> inclut une "
+"classe d'opérateurs GIN pour des tableaux à une dimension qui supportent les "
+"requêtes indexées utilisant ces opérateurs&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: indices.sgml:368
+msgid ""
+"(See <xref linkend=\"functions-array\"/> for the meaning of these operators.)"
+" The GIN operator classes included in the standard distribution are "
+"documented in <xref linkend=\"gin-builtin-opclasses-table\"/>. Many other GIN"
+" operator classes are available in the <literal>contrib</literal> collection "
+"or as separate projects. For more information see <xref linkend=\"gin\"/>."
+msgstr ""
+"Voir <xref linkend=\"functions-array\"/> pour la signification de ces "
+"opérateurs. Les classes d'opérateurs GIN incluses dans la distribution "
+"standard sont documentées dans <xref linkend=\"gin-builtin-opclasses-"
+"table\"/>. Beaucoup d'autres classes d'opérateurs GIN sont disponibles dans "
+"les modules <literal>contrib</literal> ou dans des projets séparés. Pour plus"
+" d'informations, voir <xref linkend=\"gin\"/>."
+
+#. chapter/sect1/sect2/title
+#: indices.sgml:379 indices.sgml:383 indices.sgml:386
+msgid "BRIN"
+msgstr "BRIN"
+
+#. chapter/sect1/sect2/para
+#: indices.sgml:391
+msgid ""
+"BRIN indexes (a shorthand for Block Range INdexes) store summaries about the "
+"values stored in consecutive physical block ranges of a table. Thus, they are"
+" most effective for columns whose values are well-correlated with the "
+"physical order of the table rows. Like GiST, SP-GiST and GIN, BRIN can "
+"support many different indexing strategies, and the particular operators with"
+" which a BRIN index can be used vary depending on the indexing strategy. For "
+"data types that have a linear sort order, the indexed data corresponds to the"
+" minimum and maximum values of the values in the column for each block range."
+" This supports indexed queries using these operators:"
+msgstr ""
+"Les index BRIN (raccourci pour <foreignphrase>Block Range "
+"INdexes</foreignphrase>) stockent des résumés sur les valeurs enregistrées "
+"dans des blocs physiques successifs de la table. De ce fait, ils sont plus "
+"efficaces pour les colonnes dont les valeurs sont corrélées avec l'ordre "
+"physique des lignes dans la table. Comme GiST, SP-GiST et GIN, BRIN supporte "
+"plusieurs stratégies d'indexation, et les opérateurs compatibles avec un "
+"index BRIN varient suivant la stratégie d'indexation. Pour les types de "
+"données qui ont un ordre de tri linéaire, la donnée indexée correspond aux "
+"valeurs minimale et maximale des valeurs de la colonne pour chaque ensemble "
+"de blocs. Cela supporte les requêtes indexées utilisant ces opérateurs&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: indices.sgml:408
+msgid ""
+"The BRIN operator classes included in the standard distribution are "
+"documented in <xref linkend=\"brin-builtin-opclasses-table\"/>. For more "
+"information see <xref linkend=\"brin\"/>."
+msgstr ""
+"Les classes d'opérateurs BRIN incluses dans la distribution standard sont "
+"documentées dans <xref linkend=\"brin-builtin-opclasses-table\"/>. Pour plus "
+"d'informations, voir <xref linkend=\"brin\"/>."
+
+#. chapter/sect1/title
+#: indices.sgml:417
+msgid "Multicolumn Indexes"
+msgstr "Index multicolonnes"
+
+#. chapter/sect1/indexterm/secondary
+#: indices.sgml:421
+msgid "multicolumn"
+msgstr "multicolonne"
+
+#. chapter/sect1/para
+#: indices.sgml:425
+msgid ""
+"An index can be defined on more than one column of a table. For example, if "
+"you have a table of this form:"
+msgstr ""
+"Un index peut porter sur plusieurs colonnes d'une table. Soit, par exemple, "
+"une table de la forme&nbsp;:"
+
+#. chapter/sect1/para
+#: indices.sgml:434
+msgid ""
+"(say, you keep your <filename class=\"directory\">/dev</filename> directory "
+"in a database...) and you frequently issue queries like:"
+msgstr ""
+"(cas d'un utilisateur gardant son répertoire <filename "
+"class=\"directory\">/dev</filename> dans une base de données...) et que des "
+"requêtes comme&nbsp;:"
+
+#. chapter/sect1/para
+#: indices.sgml:439
+msgid ""
+"then it might be appropriate to define an index on the columns "
+"<structfield>major</structfield> and <structfield>minor</structfield> "
+"together, e.g.:"
+msgstr ""
+"sont fréquemment exécutées. Il peut alors être souhaitable de définir un "
+"index qui porte sur les deux colonnes <structfield>majeur</structfield> et "
+"<structfield>mineur</structfield>. Ainsi&nbsp;:"
+
+#. chapter/sect1/para
+#: indices.sgml:448
+msgid ""
+"Currently, only the B-tree, GiST, GIN, and BRIN index types support multiple-"
+"key-column indexes. Whether there can be multiple key columns is independent "
+"of whether <literal>INCLUDE</literal> columns can be added to the index. "
+"Indexes can have up to 32 columns, including <literal>INCLUDE</literal> "
+"columns. (This limit can be altered when building "
+"<productname>PostgreSQL</productname>; see the file "
+"<filename>pg_config_manual.h</filename>.)"
+msgstr ""
+"Actuellement, seuls les types d'index B-tree, GiST, GIN et BRIN supportent "
+"les index multicolonnes. Qu'il puisse y avoir plusieurs colonnes clés est "
+"indépendant de si les colonnes <literal>INCLUDE</literal> peuvent être "
+"ajoutées à l'index. Les index peuvent avoir jusqu'à 32 colonnes en incluant "
+"les colonnes <literal>INCLUDE</literal>. Cette limite peut être modifiée à la"
+" compilation de <productname>PostgreSQL</productname>. Voir le fichier "
+"<filename>pg_config_manual.h</filename>."
+
+#. chapter/sect1/para
+#: indices.sgml:458
+msgid ""
+"A multicolumn B-tree index can be used with query conditions that involve any"
+" subset of the index's columns, but the index is most efficient when there "
+"are constraints on the leading (leftmost) columns. The exact rule is that "
+"equality constraints on leading columns, plus any inequality constraints on "
+"the first column that does not have an equality constraint, will always be "
+"used to limit the portion of the index that is scanned. Constraints on "
+"columns to the right of these columns are checked in the index, so they'll "
+"always save visits to the table proper, but they do not necessarily reduce "
+"the portion of the index that has to be scanned. If a B-tree index scan can "
+"apply the skip scan optimization effectively, it will apply every column "
+"constraint when navigating through the index via repeated index searches. "
+"This can reduce the portion of the index that has to be read, even though one"
+" or more columns (prior to the least significant index column from the query "
+"predicate) lacks a conventional equality constraint. Skip scan works by "
+"generating a dynamic equality constraint internally, that matches every "
+"possible value in an index column (though only given a column that lacks an "
+"equality constraint that comes from the query predicate, and only when the "
+"generated constraint can be used in conjunction with a later column "
+"constraint from the query predicate)."
+msgstr ""
+"Un index B-tree multicolonne peut être utilisé avec des conditions de "
+"requêtes impliquant un sous-ensemble quelconque de colonnes de l'index. "
+"L'index est toutefois plus efficace lorsqu'il y a des contraintes sur les "
+"premières colonnes (celles de gauche). La règle exacte est la suivante&nbsp;:"
+" les contraintes d'égalité sur les premières colonnes, et toute contrainte "
+"d'inégalité sur la première colonne qui ne possède pas de contrainte "
+"d'égalité est utilisée pour limiter la partie parcourue de l'index. Les "
+"contraintes sur les colonnes à droite de ces colonnes sont vérifiées dans "
+"l'index donc elles éviteront toujours à perdre du temps à visiter la table, "
+"mais elles ne réduiront pas nécessairement la partie de l'index qui doit être"
+" visitée. Si un parcours d'index B-tree peut appliquer l'optimisation "
+"<foreignphrase>skip scan</foreignphrase> de manière efficace, il appliquera "
+"toutes les contraintes de colonne lors de la navigation au travers de l'index"
+" via des recherches répétées d'index. Ceci peut réduire la partie à lire de "
+"l'index, même si une ou plusieurs colonnes (avant la colonne d'index la moins"
+" significative pour le prédicat de la requête) manque une contrainte "
+"d'égalité standard. L'optimisation <foreignphrase>skip scan</foreignphrase> "
+"fonctionne en générant une contrainte interne d'égalité dynamique, qui "
+"correspond à toutes les valeurs possibles dans une colonne d'index "
+"(uniquement pour une colonne à qui il manque une contrainte d'égalité venant "
+"du prédicat de la requête, et seulement quand la contrainte générée peut être"
+" utilisée avec une constrainte de colonne ultérieure du prédicat de requête)."
+
+#. chapter/sect1/para
+#: indices.sgml:481
+msgid ""
+"For example, given an index on <literal>(x, y)</literal>, and a query "
+"condition <literal>WHERE y = 7700</literal>, a B-tree index scan might be "
+"able to apply the skip scan optimization. This generally happens when the "
+"query planner expects that repeated <literal>WHERE x = N AND y = "
+"7700</literal> searches for every possible value of <literal>N</literal> (or "
+"for every <literal>x</literal> value that is actually stored in the index) is"
+" the fastest possible approach, given the available indexes on the table. "
+"This approach is generally only taken when there are so few distinct "
+"<literal>x</literal> values that the planner expects the scan to skip over "
+"most of the index (because most of its leaf pages cannot possibly contain "
+"relevant tuples). If there are many distinct <literal>x</literal> values, "
+"then the entire index will have to be scanned, so in most cases the planner "
+"will prefer a sequential table scan over using the index."
+msgstr ""
+"Par exemple, étant donné un index sur <literal>(x, y)</literal>, et une "
+"condition de requête <literal>WHERE y = 7700</literal>, un parcours d'index "
+"B-tree pourrait être capable d'appliquer l'optimisation <foreignphrase>skip "
+"scan</foreignphrase>. Ceci survient généralement quand l'optimiseur de "
+"requête s'attend à ce que des recherches répétées de <literal>WHERE x = N AND"
+" y = 7700</literal> pour chaque valeur possible de <literal>N</literal> (ou "
+"pour chaque valeur de <literal>x</literal> qui est réellement enregistrée "
+"dans l'index) soient l'approche la plus rapides, étant donné les index "
+"disponibles sur la table. Cette approche est généralement réalisée uniquement"
+" s'il y a peu de valeurs <literal>x</literal> au point que l'optimiseur "
+"s'attend à ce que le parcours ignore une majeure partie de l'index (parce que"
+" la plupart des blocs feuilles ne peut pas contenir les lignes "
+"intéressantes). S'il existe plus de valeurs <literal>x</literal> distinctes, "
+"alors l'index complet devra être parcouru, donc dans la plupart des cas, "
+"l'optimiseur préférera un parcours séquentiel de la table, plutôt que "
+"d'utiliser l'index."
+
+#. chapter/sect1/para
+#: indices.sgml:497
+msgid ""
+"The skip scan optimization can also be applied selectively, during B-tree "
+"scans that have at least some useful constraints from the query predicate. "
+"For example, given an index on <literal>(a, b, c)</literal> and a query "
+"condition <literal>WHERE a = 5 AND b &gt;= 42 AND c &lt; 77</literal>, the "
+"index might have to be scanned from the first entry with <literal>a</literal>"
+" = 5 and <literal>b</literal> = 42 up through the last entry with "
+"<literal>a</literal> = 5. Index entries with <literal>c</literal> &gt;= 77 "
+"will never need to be filtered at the table level, but it may or may not be "
+"profitable to skip over them within the index. When skipping takes place, the"
+" scan starts a new index search to reposition itself from the end of the "
+"current <literal>a</literal> = 5 and <literal>b</literal> = N grouping (i.e. "
+"from the position in the index where the first tuple <literal>a = 5 AND b = N"
+" AND c &gt;= 77</literal> appears), to the start of the next such grouping "
+"(i.e. the position in the index where the first tuple <literal>a = 5 AND b = "
+"N + 1</literal> appears)."
+msgstr ""
+"L'optimisation <foreignphrase>skip scan</foreignphrase> peut aussi êre "
+"appliquée de façon sélective, lors des parcours de B-tree qui ont au moins "
+"quelques contraintes utiles provenant du prédicat de la requête."
+
+#. chapter/sect1/para
+#: indices.sgml:516
+msgid ""
+"A multicolumn GiST index can be used with query conditions that involve any "
+"subset of the index's columns. Conditions on additional columns restrict the "
+"entries returned by the index, but the condition on the first column is the "
+"most important one for determining how much of the index needs to be scanned."
+" A GiST index will be relatively ineffective if its first column has only a "
+"few distinct values, even if there are many distinct values in additional "
+"columns."
+msgstr ""
+"Par exemple, avec un index sur <literal>(a, b, c)</literal> et une condition "
+"de requête <literal>WHERE a = 5 AND b &gt;= 42 AND c &lt; 77</literal>, "
+"l'index pourraît être parcouru de la première entrée avec "
+"<literal>a</literal> = 5 et <literal>b</literal> = 42 jusqu'à la dernière "
+"entrée avec <literal>a</literal> = 5. Les entrées d'index avec "
+"<literal>c</literal> &gt;= 77 n'auront jamais besoin d'être filtrées au "
+"niveau de latable, mais il pourrait être profitable de les ignorer dans "
+"l'index. Lorsque l'optimisation <foreignphrase>skip scan</foreignphrase> est "
+"utilisée, le parcours commence une nouvelle recherche dans l'index à la fin "
+"du groupe <literal>a</literal> = 5 et <literal>b</literal> = N (c'est-à-dire "
+"de la position dans l'index où la première ligne <literal>a = 5 AND b = N AND"
+" c &gt;= 77</literal> apparaît), jusqu'au début du prochain groupe identique "
+"(c'est-à-dire la position dans l'index où la première ligne <literal>a = 5 "
+"AND b = N + 1</literal> apparaît)."
+
+#. chapter/sect1/para
+#: indices.sgml:526
+msgid ""
+"A multicolumn GIN index can be used with query conditions that involve any "
+"subset of the index's columns. Unlike B-tree or GiST, index search "
+"effectiveness is the same regardless of which index column(s) the query "
+"conditions use."
+msgstr ""
+"Un index GiST multicolonne peut être utilisé avec des conditions de requête "
+"qui impliquent un sous-ensemble quelconque de colonnes de l'index. Les "
+"conditions sur des colonnes supplémentaires restreignent les entrées "
+"renvoyées par l'index, mais la condition sur la première colonne est la plus "
+"importante pour déterminer la part de l'index parcourue. Un index GiST est "
+"relativement inefficace si sa première colonne n'a que quelques valeurs "
+"distinctes, même s'il y a beaucoup de valeurs distinctes dans les colonnes "
+"supplémentaires."
+
+#. chapter/sect1/para
+#: indices.sgml:533
+msgid ""
+"A multicolumn BRIN index can be used with query conditions that involve any "
+"subset of the index's columns. Like GIN and unlike B-tree or GiST, index "
+"search effectiveness is the same regardless of which index column(s) the "
+"query conditions use. The only reason to have multiple BRIN indexes instead "
+"of one multicolumn BRIN index on a single table is to have a different "
+"<literal>pages_per_range</literal> storage parameter."
+msgstr ""
+"Un index multicolonne GIN peut être utilisé avec des conditions de requête "
+"qui impliquent tout sous-ensemble des colonnes de l'index. Contrairement à "
+"B-tree ou GiST, la qualité de la recherche dans l'index est identique quelles"
+" que soient les colonnes de l'index que la requête utilise."
+
+#. chapter/sect1/para
+#: indices.sgml:542
+msgid ""
+"Of course, each column must be used with operators appropriate to the index "
+"type; clauses that involve other operators will not be considered."
+msgstr ""
+"Un index BRIN multicolonne peut être utilisé avec des conditions dans la "
+"requête qui impliquent tout sous-ensemble de colonnes dans l'index. Comme GIN"
+" et contrairement à B-tree ou GiST, l'efficacité de la recherche par l'index "
+"est la même quelles que soient les colonnes utilisées dans les conditions de "
+"la requête. La seule raison d'avoir plusieurs index BRIN au lieu d'un index "
+"BRIN multicolonne sur une table est d'avoir un paramétrage de stockage "
+"<literal>pages_per_range</literal> différent."
+
+#. chapter/sect1/para
+#: indices.sgml:547
+msgid ""
+"Multicolumn indexes should be used sparingly. In most situations, an index on"
+" a single column is sufficient and saves space and time. Indexes with more "
+"than three columns are unlikely to be helpful unless the usage of the table "
+"is extremely stylized. See also <xref linkend=\"indexes-bitmap-scans\"/> and "
+"<xref linkend=\"indexes-index-only-scans\"/> for some discussion of the "
+"merits of different index configurations."
+msgstr ""
+"Chaque colonne doit évidemment être utilisée avec des opérateurs appropriés "
+"au type de l'index&nbsp;; les clauses qui impliquent d'autres opérateurs ne "
+"sont pas prises en compte."
+
+#. chapter/sect1/title
+#: indices.sgml:559
+msgid "Indexes and <literal>ORDER BY</literal>"
+msgstr "Index et <literal>ORDER BY</literal>"
+
+#. chapter/sect1/indexterm/secondary
+#: indices.sgml:563
+msgid "and <literal>ORDER BY</literal>"
+msgstr "et <literal>ORDER BY</literal>"
+
+#. chapter/sect1/para
+#: indices.sgml:567
+msgid ""
+"In addition to simply finding the rows to be returned by a query, an index "
+"may be able to deliver them in a specific sorted order. This allows a query's"
+" <literal>ORDER BY</literal> specification to be honored without a separate "
+"sorting step. Of the index types currently supported by "
+"<productname>PostgreSQL</productname>, only B-tree can produce sorted output "
+"&mdash; the other index types return matching rows in an unspecified, "
+"implementation-dependent order."
+msgstr ""
+"Au-delà du simple fait de trouver les lignes à renvoyer à une requête, un "
+"index peut les renvoyer dans un ordre spécifique. Cela permet de résoudre une"
+" clause <literal>ORDER BY</literal> sans étape de tri séparée. De tous les "
+"types d'index actuellement supportés par "
+"<productname>PostgreSQL</productname>, seuls les B-tree peuvent produire une "
+"sortie triée &mdash; les autres types d'index renvoient les lignes "
+"correspondantes dans un ordre imprécis, dépendant de l'implantation."
+
+#. chapter/sect1/para
+#: indices.sgml:577
+msgid ""
+"The planner will consider satisfying an <literal>ORDER BY</literal> "
+"specification either by scanning an available index that matches the "
+"specification, or by scanning the table in physical order and doing an "
+"explicit sort. For a query that requires scanning a large fraction of the "
+"table, an explicit sort is likely to be faster than using an index because it"
+" requires less disk I/O due to following a sequential access pattern. Indexes"
+" are more useful when only a few rows need be fetched. An important special "
+"case is <literal>ORDER BY</literal> in combination with "
+"<literal>LIMIT</literal> <replaceable>n</replaceable>: an explicit sort will "
+"have to process all the data to identify the first "
+"<replaceable>n</replaceable> rows, but if there is an index matching the "
+"<literal>ORDER BY</literal>, the first <replaceable>n</replaceable> rows can "
+"be retrieved directly, without scanning the remainder at all."
+msgstr ""
+"Le planificateur répond à une clause <literal>ORDER BY</literal> soit en "
+"parcourant un index disponible qui correspond à la clause, soit en parcourant"
+" la table dans l'ordre physique et en réalisant un tri explicite. Pour une "
+"requête qui nécessite de parcourir une fraction importante de la table, le "
+"tri explicite est probablement plus rapide que le parcours d'un index, car il"
+" nécessite moins d'entrées/sorties disque, du fait de son accès séquentiel. "
+"Les index sont plus utiles lorsqu'il s'agit de ne récupérer que quelques "
+"lignes. <literal>ORDER BY</literal> combiné à <literal>LIMIT</literal> "
+"<replaceable>n</replaceable> est un cas spécial très important&nbsp;: un tri "
+"explicite doit traiter toutes les données pour identifier les "
+"<replaceable>n</replaceable> premières lignes, mais s'il y a un index qui "
+"correspond à l'<literal>ORDER BY</literal>, alors les "
+"<replaceable>n</replaceable> premières lignes peuvent être récupérées "
+"directement sans qu'il soit nécessaire de parcourir les autres."
+
+#. chapter/sect1/para
+#: indices.sgml:605
+msgid ""
+"You can adjust the ordering of a B-tree index by including the options "
+"<literal>ASC</literal>, <literal>DESC</literal>, <literal>NULLS "
+"FIRST</literal>, and/or <literal>NULLS LAST</literal> when creating the "
+"index; for example:"
+msgstr ""
+"L'ordre d'un index B-tree peut être défini à la création par l'inclusion des "
+"options <literal>ASC</literal>, <literal>DESC</literal>, <literal>NULLS "
+"FIRST</literal>, et/ou <literal>NULLS LAST</literal> lors de la création de "
+"l'index&nbsp;; par exemple&nbsp;:"
+
+#. chapter/sect1/para
+#: indices.sgml:612
+msgid ""
+"An index stored in ascending order with nulls first can satisfy either "
+"<literal>ORDER BY x ASC NULLS FIRST</literal> or <literal>ORDER BY x DESC "
+"NULLS LAST</literal> depending on which direction it is scanned in."
+msgstr ""
+"Un index stocké en ordre ascendant avec les valeurs NULL en premier peut "
+"satisfaire soit <literal>ORDER BY x ASC NULLS FIRST</literal>, soit "
+"<literal>ORDER BY x DESC NULLS LAST</literal> selon la direction du parcours."
+
+#. chapter/sect1/para
+#: indices.sgml:619
+msgid ""
+"You might wonder why bother providing all four options, when two options "
+"together with the possibility of backward scan would cover all the variants "
+"of <literal>ORDER BY</literal>. In single-column indexes the options are "
+"indeed redundant, but in multicolumn indexes they can be useful. Consider a "
+"two-column index on <literal>(x, y)</literal>: this can satisfy "
+"<literal>ORDER BY x, y</literal> if we scan forward, or <literal>ORDER BY x "
+"DESC, y DESC</literal> if we scan backward. But it might be that the "
+"application frequently needs to use <literal>ORDER BY x ASC, y "
+"DESC</literal>. There is no way to get that ordering from a plain index, but "
+"it is possible if the index is defined as <literal>(x ASC, y DESC)</literal> "
+"or <literal>(x DESC, y ASC)</literal>."
+msgstr ""
+"On peut s'interroger sur l'intérêt de proposer quatre options, alors que deux"
+" options associées à la possibilité d'un parcours inverse semblent suffire à "
+"couvrir toutes les variantes d'<literal>ORDER BY</literal>. Dans les index "
+"monocolonnes, les options sont en effet redondantes, mais pour un index à "
+"plusieurs colonnes, elles sont utiles. Si l'on considère un index à deux "
+"colonnes <literal>(x, y)</literal>, il peut satisfaire une clause "
+"<literal>ORDER BY x, y</literal> sur un parcours avant, ou <literal>ORDER BY "
+"x DESC, y DESC</literal> sur un parcours inverse. Mais il se peut que "
+"l'application utilise fréquemment <literal>ORDER BY x ASC, y DESC</literal>. "
+"Il n'y a pas moyen d'obtenir cet ordre à partir d'un index plus simple, mais "
+"c'est possible si l'index est défini comme <literal>(x ASC, y DESC)</literal>"
+" or <literal>(x DESC, y ASC)</literal>."
+
+#. chapter/sect1/para
+#: indices.sgml:633
+msgid ""
+"Obviously, indexes with non-default sort orderings are a fairly specialized "
+"feature, but sometimes they can produce tremendous speedups for certain "
+"queries. Whether it's worth maintaining such an index depends on how often "
+"you use queries that require a special sort ordering."
+msgstr ""
+"Les index d'ordre différent de celui par défaut sont visiblement une "
+"fonctionnalité très spécialisée, mais ils peuvent parfois être à l'origine "
+"d'accélérations spectaculaires des performances sur certaines requêtes. "
+"L'intérêt de maintenir un tel index dépend de la fréquence des requêtes qui "
+"nécessitent un tri particulier."
+
+#. chapter/sect1/title
+#: indices.sgml:643
+msgid "Combining Multiple Indexes"
+msgstr "Combiner des index multiples"
+
+#. chapter/sect1/indexterm/secondary
+#: indices.sgml:647
+msgid "combining multiple indexes"
+msgstr "combiner des index multiples"
+
+#. chapter/sect1/indexterm/primary
+#: indices.sgml:651
+msgid "bitmap scan"
+msgstr "parcours de bitmap"
+
+#. chapter/sect1/para
+#: indices.sgml:655
+msgid ""
+"A single index scan can only use query clauses that use the index's columns "
+"with operators of its operator class and are joined with "
+"<literal>AND</literal>. For example, given an index on <literal>(a, "
+"b)</literal> a query condition like <literal>WHERE a = 5 AND b = 6</literal> "
+"could use the index, but a query like <literal>WHERE a = 5 OR b = 6</literal>"
+" could not directly use the index."
+msgstr ""
+"Heureusement, <productname>PostgreSQL</productname> peut combiner plusieurs "
+"index (y compris plusieurs utilisations du même index) pour gérer les cas qui"
+" ne peuvent pas être résolus par des parcours d'index simples. Le système "
+"peut former des conditions <literal>AND</literal> et <literal>OR</literal> "
+"sur plusieurs parcours d'index. Par exemple, une requête comme <literal>WHERE"
+" x = 42 OR x = 47 OR x = 53 OR x = 99</literal> peut être divisée en quatre "
+"parcours distincts d'un index sur <literal>x</literal>, chaque parcours "
+"utilisant une des clauses de la requête. Les résultats de ces parcours sont "
+"alors assemblés par OR pour produire le résultat. Autre exemple, s'il existe "
+"des index séparés sur <literal>x</literal> et <literal>y</literal>, une "
+"résolution possible d'une requête comme <literal>WHERE x = 5 AND y = "
+"6</literal> consiste à utiliser chaque index avec la clause de la requête "
+"appropriée et d'assembler les différents résultats avec un AND pour "
+"identifier les lignes résultantes."
+
+#. chapter/sect1/para
+#: indices.sgml:664
+msgid ""
+"Fortunately, <productname>PostgreSQL</productname> has the ability to combine"
+" multiple indexes (including multiple uses of the same index) to handle cases"
+" that cannot be implemented by single index scans. The system can form "
+"<literal>AND</literal> and <literal>OR</literal> conditions across several "
+"index scans. For example, a query like <literal>WHERE x = 42 OR x = 47 OR x ="
+" 53 OR x = 99</literal> could be broken down into four separate scans of an "
+"index on <literal>x</literal>, each scan using one of the query clauses. The "
+"results of these scans are then ORed together to produce the result. Another "
+"example is that if we have separate indexes on <literal>x</literal> and "
+"<literal>y</literal>, one possible implementation of a query like "
+"<literal>WHERE x = 5 AND y = 6</literal> is to use each index with the "
+"appropriate query clause and then AND together the index results to identify "
+"the result rows."
+msgstr ""
+"Pour combiner plusieurs index, le système parcourt chaque index nécessaire et"
+" prépare un <firstterm>bitmap</firstterm> en mémoire qui donne l'emplacement "
+"des lignes de table qui correspondent aux conditions de l'index. Les bitmaps "
+"sont ensuite assemblés avec des opérateurs AND ou OR selon les besoins de la "
+"requête. Enfin, les lignes réelles de la table sont visitées et renvoyées. "
+"Elles sont visitées dans l'ordre physique parce c'est ainsi que le bitmap est"
+" créé&nbsp;; cela signifie que l'ordre des index originaux est perdu et que, "
+"du coup, une étape de tri séparée est nécessaire si la requête comprend une "
+"clause <literal>ORDER BY</literal>. Pour cette raison, et parce que chaque "
+"parcours d'index supplémentaire ajoute un temps additionnel, le planificateur"
+" choisit quelques fois d'utiliser un parcours d'index simple même si des "
+"index supplémentaires sont disponibles et peuvent être utilisés."
+
+#. chapter/sect1/para
+#: indices.sgml:680
+msgid ""
+"To combine multiple indexes, the system scans each needed index and prepares "
+"a <firstterm>bitmap</firstterm> in memory giving the locations of table rows "
+"that are reported as matching that index's conditions. The bitmaps are then "
+"ANDed and ORed together as needed by the query. Finally, the actual table "
+"rows are visited and returned. The table rows are visited in physical order, "
+"because that is how the bitmap is laid out; this means that any ordering of "
+"the original indexes is lost, and so a separate sort step will be needed if "
+"the query has an <literal>ORDER BY</literal> clause. For this reason, and "
+"because each additional index scan adds extra time, the planner will "
+"sometimes choose to use a simple index scan even though additional indexes "
+"are available that could have been used as well."
+msgstr ""
+"Le nombre de combinaisons d'index possibles croît parallèlement à la "
+"complexité des applications. Il est alors de la responsabilité du développeur"
+" de la base de décider des index à fournir. Il est quelques fois préférable "
+"de créer des index multicolonnes, mais il est parfois préférable de créer des"
+" index séparés et de s'appuyer sur la fonctionnalité de combinaison des "
+"index."
+
+#. chapter/sect1/title
+#: indices.sgml:729
+msgid "Unique Indexes"
+msgstr "Index d'unicité"
+
+#. chapter/sect1/indexterm/secondary
+#: indices.sgml:733
+msgid "unique"
+msgstr "unicité"
+
+#. chapter/sect1/para
+#: indices.sgml:737
+msgid ""
+"Indexes can also be used to enforce uniqueness of a column's value, or the "
+"uniqueness of the combined values of more than one column."
+msgstr ""
+"Les index peuvent aussi être utilisés pour garantir l'unicité des valeurs "
+"d'une colonne, ou l'unicité des valeurs combinées de plusieurs colonnes."
+
+#. chapter/sect1/para
+#: indices.sgml:742
+msgid "Currently, only B-tree indexes can be declared unique."
+msgstr "À ce jour, seuls les index B-tree peuvent être déclarés uniques."
+
+#. chapter/sect1/para
+#: indices.sgml:746
+msgid ""
+"When an index is declared unique, multiple table rows with equal indexed "
+"values are not allowed. By default, null values in a unique column are not "
+"considered equal, allowing multiple nulls in the column. The <literal>NULLS "
+"NOT DISTINCT</literal> option modifies this and causes the index to treat "
+"nulls as equal. A multicolumn unique index will only reject cases where all "
+"indexed columns are equal in multiple rows."
+msgstr ""
+"Lorsqu'un index est déclaré unique, il ne peut exister plusieurs lignes d'une"
+" table qui possèdent la même valeur indexée. Par défaut, les valeurs NULL "
+"dans une colonne d'unicité ne sont pas considérées comme égales, permettant "
+"ainsi plusieurs valeurs NULL dans la colonne. L'option <literal>NULLS NOT "
+"DISTINCT</literal> modifie ceci et fait que l'index traite les valeurs NULL "
+"comme identiques. Un index d'unicité multicolonne ne rejette que les cas où "
+"toutes les colonnes indexées sont égales sur plusieurs lignes."
+
+#. chapter/sect1/para
+#: indices.sgml:755
+msgid ""
+"<productname>PostgreSQL</productname> automatically creates a unique index "
+"when a unique constraint or primary key is defined for a table. The index "
+"covers the columns that make up the primary key or unique constraint (a "
+"multicolumn index, if appropriate), and is the mechanism that enforces the "
+"constraint."
+msgstr ""
+"<productname>PostgreSQL</productname> crée automatiquement un index d'unicité"
+" à la déclaration d'une contrainte d'unicité ou d'une clé primaire sur une "
+"table. L'index porte sur les colonnes qui composent la clé primaire ou la "
+"contrainte d'unicité (au besoin, il s'agit d'un index multicolonne). C'est "
+"cet index qui assure le mécanisme de vérification de la contrainte."
+
+#. chapter/sect1/note/para
+#: indices.sgml:764
+msgid ""
+"There's no need to manually create indexes on unique columns; doing so would "
+"just duplicate the automatically-created index."
+msgstr ""
+"Il n'est pas nécessaire de créer manuellement un index sur les colonnes "
+"uniques. Cela duplique l'index créé automatiquement."
+
+#. chapter/sect1/title
+#: indices.sgml:773
+msgid "Indexes on Expressions"
+msgstr "Index d'expressions"
+
+#. chapter/sect1/indexterm/secondary
+#: indices.sgml:777
+msgid "on expressions"
+msgstr "sur expressions"
+
+#. chapter/sect1/para
+#: indices.sgml:781
+msgid ""
+"An index column need not be just a column of the underlying table, but can be"
+" a function or scalar expression computed from one or more columns of the "
+"table. This feature is useful to obtain fast access to tables based on the "
+"results of computations."
+msgstr ""
+"Une colonne d'index ne correspond pas nécessairement exactement à une colonne"
+" de la table associée, mais peut être une fonction ou une expression scalaire"
+" calculée à partir d'une ou plusieurs colonnes de la table. Cette "
+"fonctionnalité est utile pour obtenir un accès rapide aux tables en utilisant"
+" les résultats de calculs."
+
+#. chapter/sect1/para
+#: indices.sgml:788
+msgid ""
+"For example, a common way to do case-insensitive comparisons is to use the "
+"<function>lower</function> function:"
+msgstr ""
+"Par exemple, une façon classique de faire des comparaisons indépendantes de "
+"la casse est d'utiliser la fonction <function>lower</function>&nbsp;:"
+
+#. chapter/sect1/para
+#: indices.sgml:793
+msgid ""
+"This query can use an index if one has been defined on the result of the "
+"<literal>lower(col1)</literal> function:"
+msgstr ""
+"Si un index a été défini sur le résultat de <literal>lower(col1)</literal>, "
+"cette requête peut l'utiliser. Un tel index est créé avec la commande&nbsp;:"
+
+#. chapter/sect1/para
+#: indices.sgml:802
+msgid ""
+"If we were to declare this index <literal>UNIQUE</literal>, it would prevent "
+"creation of rows whose <literal>col1</literal> values differ only in case, as"
+" well as rows whose <literal>col1</literal> values are actually identical. "
+"Thus, indexes on expressions can be used to enforce constraints that are not "
+"definable as simple unique constraints."
+msgstr ""
+"Si l'index est déclaré <literal>UNIQUE</literal>, il empêche la création de "
+"lignes dont les valeurs de la colonne <literal>col1</literal> ne diffèrent "
+"que par la casse, ainsi que celle de lignes dont les valeurs de la colonne "
+"<literal>col1</literal> sont identiques. Ainsi, les index d'expressions "
+"peuvent être utilisés pour appliquer des contraintes qui ne peuvent être "
+"définies avec une simple contrainte d'unicité."
+
+#. chapter/sect1/para
+#: indices.sgml:810
+msgid "As another example, if one often does queries like:"
+msgstr "Autre exemple. Lorsque des requêtes comme &nbsp;:"
+
+#. chapter/sect1/para
+#: indices.sgml:814
+msgid "then it might be worth creating an index like this:"
+msgstr ""
+"sont fréquentes, alors il peut être utile de créer un index comme&nbsp;:"
+
+#. chapter/sect1/para
+#: indices.sgml:821
+msgid ""
+"The syntax of the <command>CREATE INDEX</command> command normally requires "
+"writing parentheses around index expressions, as shown in the second example."
+" The parentheses can be omitted when the expression is just a function call, "
+"as in the first example."
+msgstr ""
+"La syntaxe de la commande <command>CREATE INDEX</command> nécessite "
+"normalement de mettre des parenthèses autour de l'expression indexée, comme "
+"dans l'exemple précédent. Les parenthèses peuvent être omises quand "
+"l'expression est un simple appel de fonction, comme dans le premier exemple."
+
+#. chapter/sect1/para
+#: indices.sgml:828
+msgid ""
+"Index expressions are relatively expensive to maintain, because the derived "
+"expression(s) must be computed for each row insertion and <link "
+"linkend=\"storage-hot\">non-HOT update</link>. However, the index expressions"
+" are <emphasis>not</emphasis> recomputed during an indexed search, since they"
+" are already stored in the index. In both examples above, the system sees the"
+" query as just <literal>WHERE indexedcolumn = 'constant'</literal> and so the"
+" speed of the search is equivalent to any other simple index query. Thus, "
+"indexes on expressions are useful when retrieval speed is more important than"
+" insertion and update speed."
+msgstr ""
+"Les expressions d'index sont relativement coûteuses à calculer, car "
+"l'expression doit être recalculée à chaque insertion ou <link "
+"linkend=\"storage-hot\">mise à jour non-HOT</link> de ligne. Néanmoins, les "
+"expressions d'index ne sont <emphasis>pas</emphasis> recalculées lors d'une "
+"recherche par index, car elles sont déjà stockées dans l'index. Dans les deux"
+" exemples ci-dessus, le système voit la requête comme un <literal>WHERE "
+"colonne_indexée = 'constante'</literal>. De ce fait, la recherche est aussi "
+"rapide que toute autre requête d'index. Ainsi, les index d'expressions sont "
+"utiles lorsque la rapidité de recherche est plus importante que la rapidité "
+"d'insertion et de mise à jour."
+
+#. chapter/sect1/title
+#: indices.sgml:842
+msgid "Partial Indexes"
+msgstr "Index partiels"
+
+#. chapter/sect1/indexterm/secondary
+#: indices.sgml:846
+msgid "partial"
+msgstr "partiel"
+
+#. chapter/sect1/para
+#: indices.sgml:850
+msgid ""
+"A <firstterm>partial index</firstterm> is an index built over a subset of a "
+"table; the subset is defined by a conditional expression (called the "
+"<firstterm>predicate</firstterm> of the partial index). The index contains "
+"entries only for those table rows that satisfy the predicate. Partial indexes"
+" are a specialized feature, but there are several situations in which they "
+"are useful."
+msgstr ""
+"Un <firstterm>index partiel</firstterm> est un index construit sur un sous-"
+"ensemble d'une table&nbsp;; le sous-ensemble est défini par une expression "
+"conditionnelle (appelée <firstterm>prédicat</firstterm> de l'index partiel). "
+"L'index ne contient des entrées que pour les lignes de la table qui satisfont"
+" au prédicat. Les index partiels sont une fonctionnalité spécialisée, mais "
+"ils trouvent leur utilité dans de nombreuses situations."
+
+#. chapter/sect1/para
+#: indices.sgml:859
+msgid ""
+"One major reason for using a partial index is to avoid indexing common "
+"values. Since a query searching for a common value (one that accounts for "
+"more than a few percent of all the table rows) will not use the index anyway,"
+" there is no point in keeping those rows in the index at all. This reduces "
+"the size of the index, which will speed up those queries that do use the "
+"index. It will also speed up many table update operations because the index "
+"does not need to be updated in all cases. <xref linkend=\"indexes-partial-"
+"ex1\"/> shows a possible application of this idea."
+msgstr ""
+"Une raison majeure à l'utilisation d'index partiels est d'éviter d'indexer "
+"les valeurs courantes. Puisqu'une requête qui recherche une valeur courante "
+"(qui correspond à plus de quelques pour cents de toutes les lignes) "
+"n'utilise, de toute façon, pas cet index, il ne sert à rien de garder ces "
+"lignes dans l'index. Cela réduit la taille de l'index, ce qui accélérera les "
+"requêtes qui l'utilisent. Cela accélère aussi nombre d'opérations de mise à "
+"jour de la table, car l'index n'a pas à être mis à jour à chaque fois. "
+"L'<xref linkend=\"indexes-partial-ex1\"/> montre une application possible de "
+"cette idée."
+
+#. chapter/sect1/example/title
+#: indices.sgml:871
+msgid "Setting up a Partial Index to Exclude Common Values"
+msgstr "Mettre en place un index partiel pour exclure des valeurs courantes"
+
+#. chapter/sect1/example/para
+#: indices.sgml:874
+msgid ""
+"Suppose you are storing web server access logs in a database. Most accesses "
+"originate from the IP address range of your organization but some are from "
+"elsewhere (say, employees on dial-up connections). If your searches by IP are"
+" primarily for outside accesses, you probably do not need to index the IP "
+"range that corresponds to your organization's subnet."
+msgstr ""
+"Soit l'enregistrement d'un journal d'accès à un serveur web dans une base de "
+"données. La plupart des accès proviennent de classes d'adresses IP internes à"
+" l'organisation, mais certaines proviennent de l'extérieur (des employés "
+"connectés par modem, par exemple). Si les recherches par adresses IP "
+"concernent essentiellement les accès extérieurs, il est inutile d'indexer les"
+" classes d'adresses IP qui correspondent au sous-réseau de l'organisation."
+
+#. chapter/sect1/example/para
+#: indices.sgml:883
+msgid "Assume a table like this:"
+msgstr "Si la table ressemble à&nbsp;:"
+
+#. chapter/sect1/example/para
+#: indices.sgml:894
+msgid ""
+"To create a partial index that suits our example, use a command such as this:"
+msgstr ""
+"Pour créer un index partiel qui corresponde à l'exemple, il faut utiliser une"
+" commande comme celle-ci&nbsp;:"
+
+#. chapter/sect1/example/para
+#: indices.sgml:904
+msgid "A typical query that can use this index would be:"
+msgstr "Une requête typique qui peut utiliser cet index est&nbsp;:"
+
+#. chapter/sect1/example/para
+#: indices.sgml:910
+msgid ""
+"Here the query's IP address is covered by the partial index. The following "
+"query cannot use the partial index, as it uses an IP address that is excluded"
+" from the index:"
+msgstr ""
+"Ici l'adresse IP de la requête est couverte par un index partiel. La requête "
+"suivante ne peut pas utiliser l'index partiel, puisqu'elle utilise une "
+"adresse IP qui est exclue de l'index&nbsp;:"
+
+#. chapter/sect1/example/para
+#: indices.sgml:921
+msgid ""
+"Observe that this kind of partial index requires that the common values be "
+"predetermined, so such partial indexes are best used for data distributions "
+"that do not change. Such indexes can be recreated occasionally to adjust for "
+"new data distributions, but this adds maintenance effort."
+msgstr ""
+"Ce type d'index partiel nécessite que les valeurs courantes soient "
+"prédéterminées, de façon à ce que ce type d'index soit mieux utilisé avec une"
+" distribution des données qui ne change pas. Les index peuvent être recréés "
+"occasionnellement pour s'adapter aux nouvelles distributions de données, mais"
+" cela ajoute de la maintenance."
+
+#. chapter/sect1/para
+#: indices.sgml:930
+msgid ""
+"Another possible use for a partial index is to exclude values from the index "
+"that the typical query workload is not interested in; this is shown in <xref "
+"linkend=\"indexes-partial-ex2\"/>. This results in the same advantages as "
+"listed above, but it prevents the <quote>uninteresting</quote> values from "
+"being accessed via that index, even if an index scan might be profitable in "
+"that case. Obviously, setting up partial indexes for this kind of scenario "
+"will require a lot of care and experimentation."
+msgstr ""
+"Une autre utilisation possible d'index partiel revient à exclure des valeurs "
+"de l'index qui ne correspondent pas aux requêtes courantes&nbsp;; ceci est "
+"montré dans l'<xref linkend=\"indexes-partial-ex2\"/>. Cette méthode donne "
+"les mêmes avantages que la précédente, mais empêche l'accès par l'index aux "
+"valeurs <quote>sans intérêt</quote>. Évidemment, mettre en place des index "
+"partiels pour ce genre de scénarios nécessite beaucoup de soin et "
+"d'expérimentation."
+
+#. chapter/sect1/example/title
+#: indices.sgml:942
+msgid "Setting up a Partial Index to Exclude Uninteresting Values"
+msgstr ""
+"Mettre en place un index partiel pour exclure les valeurs inintéressantes"
+
+#. chapter/sect1/example/para
+#: indices.sgml:945
+msgid ""
+"If you have a table that contains both billed and unbilled orders, where the "
+"unbilled orders take up a small fraction of the total table and yet those are"
+" the most-accessed rows, you can improve performance by creating an index on "
+"just the unbilled rows. The command to create the index would look like this:"
+msgstr ""
+"Soit une table qui contient des commandes facturées et des commandes non "
+"facturées, avec les commandes non facturées qui ne prennent qu'une petite "
+"fraction de l'espace dans la table, et qui sont les plus accédées. Il est "
+"possible d'améliorer les performances en créant un index limité aux lignes "
+"non facturées. La commande pour créer l'index ressemble à&nbsp;:"
+
+#. chapter/sect1/example/para
+#: indices.sgml:957
+msgid "A possible query to use this index would be:"
+msgstr "La requête suivante utilise cet index&nbsp;:"
+
+#. chapter/sect1/example/para
+#: indices.sgml:961
+msgid ""
+"However, the index can also be used in queries that do not involve "
+"<structfield>order_nr</structfield> at all, e.g.:"
+msgstr ""
+"Néanmoins, l'index peut aussi être utilisé dans des requêtes qui n'utilisent "
+"pas <structfield>no_commande</structfield>, comme&nbsp;:"
+
+#. chapter/sect1/example/para
+#: indices.sgml:966
+msgid ""
+"This is not as efficient as a partial index on the "
+"<structfield>amount</structfield> column would be, since the system has to "
+"scan the entire index. Yet, if there are relatively few unbilled orders, "
+"using this partial index just to find the unbilled orders could be a win."
+msgstr ""
+"Ceci n'est pas aussi efficace qu'un index partiel sur la colonne "
+"<structfield>montant</structfield>, car le système doit lire l'index en "
+"entier. Néanmoins, s'il y a assez peu de commandes non facturées, "
+"l'utilisation de cet index partiel pour trouver les commandes non facturées "
+"peut être plus efficace."
+
+#. chapter/sect1/example/para
+#: indices.sgml:974
+msgid "Note that this query cannot use this index:"
+msgstr "La requête suivante ne peut pas utiliser cet index&nbsp;:"
+
+#. chapter/sect1/example/para
+#: indices.sgml:978
+msgid "The order 3501 might be among the billed or unbilled orders."
+msgstr ""
+"La commande 3501 peut faire partie des commandes facturées ou non facturées."
+
+#. chapter/sect1/para
+#: indices.sgml:984
+msgid ""
+"<xref linkend=\"indexes-partial-ex2\"/> also illustrates that the indexed "
+"column and the column used in the predicate do not need to match. "
+"<productname>PostgreSQL</productname> supports partial indexes with arbitrary"
+" predicates, so long as only columns of the table being indexed are involved."
+" However, keep in mind that the predicate must match the conditions used in "
+"the queries that are supposed to benefit from the index. To be precise, a "
+"partial index can be used in a query only if the system can recognize that "
+"the <literal>WHERE</literal> condition of the query mathematically implies "
+"the predicate of the index. <productname>PostgreSQL</productname> does not "
+"have a sophisticated theorem prover that can recognize mathematically "
+"equivalent expressions that are written in different forms. (Not only is such"
+" a general theorem prover extremely difficult to create, it would probably be"
+" too slow to be of any real use.) The system can recognize simple inequality "
+"implications, for example <quote>x &lt; 1</quote> implies <quote>x &lt; "
+"2</quote>; otherwise the predicate condition must exactly match part of the "
+"query's <literal>WHERE</literal> condition or the index will not be "
+"recognized as usable. Matching takes place at query planning time, not at run"
+" time. As a result, parameterized query clauses do not work with a partial "
+"index. For example a prepared query with a parameter might specify <quote>x "
+"&lt; ?</quote> which will never imply <quote>x &lt; 2</quote> for all "
+"possible values of the parameter."
+msgstr ""
+"L'<xref linkend=\"indexes-partial-ex2\"/> illustre aussi le fait que la "
+"colonne indexée et la colonne utilisée dans le prédicat ne sont pas "
+"nécessairement les mêmes. <productname>PostgreSQL</productname> supporte tous"
+" les prédicats sur les index partiels, tant que ceux-ci ne portent que sur "
+"des champs de la table indexée. Néanmoins, il faut se rappeler que le "
+"prédicat doit correspondre aux conditions utilisées dans les requêtes qui "
+"sont supposées profiter de l'index. Pour être précis, un index partiel ne "
+"peut être utilisé pour une requête que si le système peut reconnaître que la "
+"clause <literal>WHERE</literal> de la requête implique mathématiquement le "
+"prédicat de l'index. <productname>PostgreSQL</productname> n'a pas de méthode"
+" sophistiquée de démonstration de théorème pour reconnaître que des "
+"expressions apparemment différentes sont mathématiquement équivalentes. (Non "
+"seulement une telle méthode générale de démonstration serait extrêmement "
+"complexe à créer, mais, en plus, elle serait probablement trop lente pour "
+"être d'une quelconque utilité). Le système peut reconnaître des implications "
+"d'inégalités simples, par exemple <quote>x &lt; 1</quote> implique <quote>x "
+"&lt; 2</quote>&nbsp;; dans les autres cas, la condition du prédicat doit "
+"correspondre exactement à une partie de la clause <literal>WHERE</literal> de"
+" la requête, sans quoi l'index ne peut pas être considéré comme utilisable. "
+"La correspondance prend place lors de l'exécution de la planification de la "
+"requête, pas lors de l'exécution. À ce titre, les clauses de requêtes à "
+"paramètres ne fonctionnent pas avec un index partiel. Par exemple, une "
+"requête préparée avec un paramètre peut indiquer <quote>x &lt; ?</quote> qui "
+"n'implique jamais <quote>x &lt; 2</quote> pour toutes les valeurs possibles "
+"du paramètre."
+
+#. chapter/sect1/para
+#: indices.sgml:1012
+msgid ""
+"A third possible use for partial indexes does not require the index to be "
+"used in queries at all. The idea here is to create a unique index over a "
+"subset of a table, as in <xref linkend=\"indexes-partial-ex3\"/>. This "
+"enforces uniqueness among the rows that satisfy the index predicate, without "
+"constraining those that do not."
+msgstr ""
+"Un troisième usage possible des index partiels ne nécessite pas que l'index "
+"soit utilisé dans des requêtes. L'idée ici est de créer un index d'unicité "
+"sur un sous-ensemble de la table, comme dans l'<xref linkend=\"indexes-"
+"partial-ex3\"/>. Cela permet de mettre en place une unicité parmi le sous-"
+"ensemble des lignes de la table qui satisfont au prédicat, sans contraindre "
+"les lignes qui n'y satisfont pas."
+
+#. chapter/sect1/example/title
+#: indices.sgml:1021
+msgid "Setting up a Partial Unique Index"
+msgstr "Mettre en place un index d'unicité partielle"
+
+#. chapter/sect1/example/para
+#: indices.sgml:1024
+msgid ""
+"Suppose that we have a table describing test outcomes. We wish to ensure that"
+" there is only one <quote>successful</quote> entry for a given subject and "
+"target combination, but there might be any number of "
+"<quote>unsuccessful</quote> entries. Here is one way to do it:"
+msgstr ""
+"Soit une table qui décrit des résultats de tests. On souhaite s'assurer qu'il"
+" n'y a qu'une seule entrée <quote>succès</quote> (succes) pour chaque "
+"combinaison de sujet et de résultat, alors qu'il peut y avoir un nombre "
+"quelconque d'entrées <quote>echec</quote>. Une façon de procéder&nbsp;:"
+
+#. chapter/sect1/example/para
+#: indices.sgml:1039
+msgid ""
+"This is a particularly efficient approach when there are few successful tests"
+" and many unsuccessful ones. It is also possible to allow only one null in a "
+"column by creating a unique partial index with an <literal>IS NULL</literal> "
+"restriction."
+msgstr ""
+"C'est une méthode très efficace quand il y a peu de tests réussis et beaucoup"
+" de tests en échec. Il est aussi possible de permettre une seule valeur NULL "
+"dans une colonne en créant un index partiel unique avec une restriction "
+"<literal>IS NULL</literal>."
+
+#. chapter/sect1/para
+#: indices.sgml:1048
+msgid ""
+"Finally, a partial index can also be used to override the system's query plan"
+" choices. Also, data sets with peculiar distributions might cause the system "
+"to use an index when it really should not. In that case the index can be set "
+"up so that it is not available for the offending query. Normally, "
+"<productname>PostgreSQL</productname> makes reasonable choices about index "
+"usage (e.g., it avoids them when retrieving common values, so the earlier "
+"example really only saves index size, it is not required to avoid index "
+"usage), and grossly incorrect plan choices are cause for a bug report."
+msgstr ""
+"Enfin, un index partiel peut aussi être utilisé pour surcharger les choix de "
+"plan d'exécution de requêtes du système. De plus, des jeux de données à "
+"distribution particulière peuvent inciter le système à utiliser un index "
+"alors qu'il ne le devrait pas. Dans ce cas, on peut mettre en place l'index "
+"de telle façon qu'il ne soit pas utilisé pour la requête qui pose problème. "
+"Normalement, <productname>PostgreSQL</productname> fait des choix d'usage "
+"d'index raisonnables. Par exemple, il les évite pour rechercher les valeurs "
+"communes, si bien que l'exemple précédent n'économise que la taille de "
+"l'index, il n'est pas nécessaire pour éviter l'utilisation de l'index. En "
+"fait, les choix de plan d'exécution incorrects doivent être traités comme des"
+" bogues, et être transmis à l'équipe de développement."
+
+#. chapter/sect1/para
+#: indices.sgml:1061
+msgid ""
+"Keep in mind that setting up a partial index indicates that you know at least"
+" as much as the query planner knows, in particular you know when an index "
+"might be profitable. Forming this knowledge requires experience and "
+"understanding of how indexes in <productname>PostgreSQL</productname> work. "
+"In most cases, the advantage of a partial index over a regular index will be "
+"minimal. There are cases where they are quite counterproductive, as in <xref "
+"linkend=\"indexes-partial-ex4\"/>."
+msgstr ""
+"Mettre en place un index partiel indique une connaissance au moins aussi "
+"étendue que celle de l'analyseur de requêtes, en particulier, savoir quand un"
+" index peut être profitable. Une telle connaissance nécessite de l'expérience"
+" et une bonne compréhension du fonctionnement des index de "
+"<productname>PostgreSQL</productname>. Dans la plupart des cas, les index "
+"partiels ne représentent pas un gros gain par rapport aux index classiques. "
+"Dans certains cas, ils sont même contre-productifs, comme dans <xref "
+"linkend=\"indexes-partial-ex4\"/>."
+
+#. chapter/sect1/example/title
+#: indices.sgml:1072
+msgid "Do Not Use Partial Indexes as a Substitute for Partitioning"
+msgstr "Ne pas utiliser les index partiels comme substitut au partitionnement"
+
+#. chapter/sect1/example/para
+#: indices.sgml:1075
+msgid ""
+"You might be tempted to create a large set of non-overlapping partial "
+"indexes, for example"
+msgstr ""
+"Vous pourriez être tenté de créer un gros ensemble d'index partiels qui ne se"
+" recouvrent pas, par exemple&nbsp;:"
+
+#. chapter/sect1/example/para
+#: indices.sgml:1086
+msgid ""
+"This is a bad idea! Almost certainly, you'll be better off with a single non-"
+"partial index, declared like"
+msgstr ""
+"C'est une mauvaise idée&nbsp;! Pratiquement à coup sûr, vous seriez mieux "
+"avec un seul index complet, déclaré ainsi&nbsp;:"
+
+#. chapter/sect1/example/para
+#: indices.sgml:1093
+msgid ""
+"(Put the category column first, for the reasons described in <xref "
+"linkend=\"indexes-multicolumn\"/>.) While a search in this larger index might"
+" have to descend through a couple more tree levels than a search in a smaller"
+" index, that's almost certainly going to be cheaper than the planner effort "
+"needed to select the appropriate one of the partial indexes. The core of the "
+"problem is that the system does not understand the relationship among the "
+"partial indexes, and will laboriously test each one to see if it's applicable"
+" to the current query."
+msgstr ""
+"(Placez la colonne category en premier, pour les raisons décrites dans <xref "
+"linkend=\"indexes-multicolumn\"/>.) Bien qu'une recherche dans cet index plus"
+" gros pourrait avoir à descendre quelques niveaux de plus dans l'arbre que ce"
+" que ferait une recherche dans un index plus petit, cela sera certainement "
+"moins cher que ce que va coûter l'effort du planificateur pour sélectionner "
+"le bon index parmi tous les index. Le cœur du problème est que le système ne "
+"comprend pas la relation entre les index partiels et va laborieusement tester"
+" chaque index pour vois s'il est applicable à la requête courante."
+
+#. chapter/sect1/example/para
+#: indices.sgml:1105
+msgid ""
+"If your table is large enough that a single index really is a bad idea, you "
+"should look into using partitioning instead (see <xref linkend=\"ddl-"
+"partitioning\"/>). With that mechanism, the system does understand that the "
+"tables and indexes are non-overlapping, so far better performance is "
+"possible."
+msgstr ""
+"Si votre table est suffisamment volumineuse pour qu'un index seul soit "
+"réellement une mauvaise idée, vous devriez plutôt regarder du côté du "
+"partitionnement (voir <xref linkend=\"ddl-partitioning\"/>). Avec ce "
+"mécanisme, le système comprend que les tables et les index ne se croisent "
+"pas, et donc de meilleures performances sont possibles."
+
+#. chapter/sect1/para
+#: indices.sgml:1114
+msgid ""
+"More information about partial indexes can be found in <xref "
+"linkend=\"ston89b\"/>, <xref linkend=\"olson93\"/>, and <xref "
+"linkend=\"seshadri95\"/>."
+msgstr ""
+"Plus d'informations sur les index partiels sont disponibles dans <xref "
+"linkend=\"ston89b\"/>, <xref linkend=\"olson93\"/> et <xref "
+"linkend=\"seshadri95\"/>."
+
+#. chapter/sect1/title
+#: indices.sgml:1122
+msgid "Index-Only Scans and Covering Indexes"
+msgstr "Parcours d'index seul et index couvrants"
+
+#. chapter/sect1/indexterm/secondary
+#: indices.sgml:1126
+msgid "index-only scans"
+msgstr "parcours d'index seul"
+
+#. chapter/sect1/indexterm/primary
+#: indices.sgml:1129
+msgid "index-only scan"
+msgstr "parcours d'index seul"
+
+#. chapter/sect1/indexterm/secondary
+#: indices.sgml:1133
+msgid "covering"
+msgstr "couvrant"
+
+#. chapter/sect1/indexterm/primary
+#: indices.sgml:1136
+msgid "covering index"
+msgstr "index couvrant"
+
+#. chapter/sect1/para
+#: indices.sgml:1140
+msgid ""
+"All indexes in <productname>PostgreSQL</productname> are "
+"<firstterm>secondary</firstterm> indexes, meaning that each index is stored "
+"separately from the table's main data area (which is called the table's "
+"<firstterm>heap</firstterm> in <productname>PostgreSQL</productname> "
+"terminology). This means that in an ordinary index scan, each row retrieval "
+"requires fetching data from both the index and the heap. Furthermore, while "
+"the index entries that match a given indexable <literal>WHERE</literal> "
+"condition are usually close together in the index, the table rows they "
+"reference might be anywhere in the heap. The heap-access portion of an index "
+"scan thus involves a lot of random access into the heap, which can be slow, "
+"particularly on traditional rotating media. (As described in <xref "
+"linkend=\"indexes-bitmap-scans\"/>, bitmap scans try to alleviate this cost "
+"by doing the heap accesses in sorted order, but that only goes so far.)"
+msgstr ""
+"Tous les index dans <productname>PostgreSQL</productname> sont des index "
+"<firstterm>secondaires</firstterm>, ceci signifiant que chaque index est "
+"stocké séparément des données de la table (ce qui est appelé le "
+"<firstterm>heap</firstterm> dans la terminologie "
+"<productname>PostgreSQL</productname>). Ceci signifie que, dans un parcours "
+"d'index habituel, chaque récupération de ligne nécessite de récupérer les "
+"données de l'index et du heap. De plus, bien que les entrées d'un index "
+"correspondant à une condition <literal>WHERE</literal> indexable soient "
+"habituellement proches dans l'index, les lignes de la table qu'elles "
+"référencent peuvent se trouver n'importe où dans le heap. La portion accédée "
+"du heap pendant un parcours d'index implique donc beaucoup d'accès aléatoires"
+" au heap, ce qui peut être lent, tout particulièrement sur les disques "
+"magnétiques traditionnels. (Comme décrit dans <xref linkend=\"indexes-bitmap-"
+"scans\"/>, les parcours de bitmap essaient de diminuer ce coût en réalisant "
+"les accès au heap de façon ordonnée, mais cette méthode a ses limites.)"
+
+#. chapter/sect1/para
+#: indices.sgml:1158
+msgid ""
+"To solve this performance problem, <productname>PostgreSQL</productname> "
+"supports <firstterm>index-only scans</firstterm>, which can answer queries "
+"from an index alone without any heap access. The basic idea is to return "
+"values directly out of each index entry instead of consulting the associated "
+"heap entry. There are two fundamental restrictions on when this method can be"
+" used:"
+msgstr ""
+"Pour résoudre ce problème de performances, "
+"<productname>PostgreSQL</productname> supporte les <firstterm>parcours "
+"d'index seul</firstterm>, qui peuvent répondre aux requêtes à partir d'un "
+"index seul sans aucun accès au heap. L'idée de base est de renvoyer les "
+"valeurs directement à partir de chaque entrée dans l'index au lieu de "
+"consulter l'entrée associée dans le heap. Il existe deux restrictions "
+"fondamentales pour l'utilisation de cette méthode&nbsp;:"
+
+#. chapter/sect1/para/orderedlist/listitem/para
+#: indices.sgml:1168
+msgid ""
+"The index type must support index-only scans. B-tree indexes always do. GiST "
+"and SP-GiST indexes support index-only scans for some operator classes but "
+"not others. Other index types have no support. The underlying requirement is "
+"that the index must physically store, or else be able to reconstruct, the "
+"original data value for each index entry. As a counterexample, GIN indexes "
+"cannot support index-only scans because each index entry typically holds only"
+" part of the original data value."
+msgstr ""
+"Le type d'index doit supporter les parcours d'index seul. Les index B-tree "
+"peuvent toujours le faire. Les index GiST et SP-GiST supportent les parcours "
+"d'index seuls uniquement pour certaines classes d'opérateurs, mais pas pour "
+"les autres. D'autres types d'index n'ont aucun support. Le prérequis sous-"
+"jacent est que l'index doit enregistrer physiquement, ou être capable de "
+"reconstruire, les données originales pour chaque entrée d'index. En contre-"
+"exemple, les index GIN ne supportent pas les parcours d'index seul, car "
+"chaque entrée d'index contient typiquement seulement une partie de la valeur "
+"originale."
+
+#. chapter/sect1/para/orderedlist/listitem/para
+#: indices.sgml:1189
+msgid "but these queries could not:"
+msgstr "alors que ces requêtes ne le peuvent pas&nbsp;:"
+
+#. chapter/sect1/para/orderedlist/listitem/para
+#: indices.sgml:1194
+msgid ""
+"(Expression indexes and partial indexes complicate this rule, as discussed "
+"below.)"
+msgstr ""
+"(Les index fonctionnels et les index partiels compliquent cette règle, comme "
+"expliquée ci-dessous.)"
+
+#. chapter/sect1/para
+#: indices.sgml:1202
+msgid ""
+"If these two fundamental requirements are met, then all the data values "
+"required by the query are available from the index, so an index-only scan is "
+"physically possible. But there is an additional requirement for any table "
+"scan in <productname>PostgreSQL</productname>: it must verify that each "
+"retrieved row be <quote>visible</quote> to the query's MVCC snapshot, as "
+"discussed in <xref linkend=\"mvcc\"/>. Visibility information is not stored "
+"in index entries, only in heap entries; so at first glance it would seem that"
+" every row retrieval would require a heap access anyway. And this is indeed "
+"the case, if the table row has been modified recently. However, for seldom-"
+"changing data there is a way around this problem. "
+"<productname>PostgreSQL</productname> tracks, for each page in a table's "
+"heap, whether all rows stored in that page are old enough to be visible to "
+"all current and future transactions. This information is stored in a bit in "
+"the table's <firstterm>visibility map</firstterm>. An index-only scan, after "
+"finding a candidate index entry, checks the visibility map bit for the "
+"corresponding heap page. If it's set, the row is known visible and so the "
+"data can be returned with no further work. If it's not set, the heap entry "
+"must be visited to find out whether it's visible, so no performance advantage"
+" is gained over a standard index scan. Even in the successful case, this "
+"approach trades visibility map accesses for heap accesses; but since the "
+"visibility map is four orders of magnitude smaller than the heap it "
+"describes, far less physical I/O is needed to access it. In most situations "
+"the visibility map remains cached in memory all the time."
+msgstr ""
+"Si ces deux prérequis fondamentaux sont rencontrés, alors toutes les valeurs "
+"requises par la requête sont disponibles dans l'index, donc un parcours "
+"d'index seul est physiquement possible. Mais il existe un prérequis "
+"supplémentaire pour tout parcours de table dans "
+"<productname>PostgreSQL</productname>&nbsp;: il doit vérifier que chaque "
+"ligne récupérée est <quote>visible</quote> dans le cadre du snapshot MVCC de "
+"la requête, comme indiqué dans <xref linkend=\"mvcc\"/>. Les informations de "
+"visibilité ne sont pas enregistrées dans les entrées de l'index, uniquement "
+"dans les entrées de la table. Donc a priori, cela voudrait dire que chaque "
+"récupération de ligne nécessite un accès au heap de la table. Et c'est bien "
+"le cas si la ligne de la table a été modifiée récemment. Néanmoins, pour les "
+"données changeant peu, il y a toujours un moyen de contourner ce problème. "
+"<productname>PostgreSQL</productname> trace pour chaque page dans le heap de "
+"la table, si toutes les lignes enregistrées dans cette page sont suffisamment"
+" anciennes pour être visibles par toutes les transactions en cours et "
+"futures. Cette information est enregistrée dans un bit de la <firstterm>carte"
+" de visibilité</firstterm> de la table. Un parcours d'index seul, pour "
+"trouver une entrée d'index candidate, vérifie le bit de la carte de "
+"visibilité pour la page correspondante du heap. Si ce bit est vrai, la ligne "
+"est connue comme étant visible et donc la donnée peut être renvoyée sans plus"
+" de tests. Dans le cas contraire, l'entrée heap doit être visitée pour "
+"trouver si elle est visible, donc aucune amélioration des performances n'est "
+"obtenue par rapport à un parcours d'index standard. Même dans le cas d'une "
+"réussite, cette approche remplace des accès au heap par des accès à la carte "
+"de visibilité. Comme la carte de visibilité est quatre fois plus petite que "
+"le heap qu'elle décrit, moins d'accès IO sont nécessaires pour accéder à "
+"l'information. Dans la plupart des cas, la carte de visibilité reste en "
+"mémoire tout le temps."
+
+#. chapter/sect1/para
+#: indices.sgml:1229
+msgid ""
+"In short, while an index-only scan is possible given the two fundamental "
+"requirements, it will be a win only if a significant fraction of the table's "
+"heap pages have their all-visible map bits set. But tables in which a large "
+"fraction of the rows are unchanging are common enough to make this type of "
+"scan very useful in practice."
+msgstr ""
+"En bref, quand un parcours d'index seul est possible d'après les deux "
+"prérequis fondamentaux, son utilisation ne sera réellement intéressante que "
+"si une faction significative des blocs du heap de la table ont leur bit all-"
+"visible configuré. Mais les tables dont une large fraction des lignes ne "
+"changent pas sont habituellement suffisantes pour que ce type de parcours se "
+"révèle très utile en pratique."
+
+#. chapter/sect1/para/indexterm/primary
+#: indices.sgml:1238
+msgid "<literal>INCLUDE</literal>"
+msgstr "<literal>INCLUDE</literal>"
+
+#. chapter/sect1/para/indexterm/secondary
+#: indices.sgml:1239
+msgid "in index definitions"
+msgstr "dans la définition des index"
+
+#. chapter/sect1/para
+#: indices.sgml:1241
+msgid ""
+"To make effective use of the index-only scan feature, you might choose to "
+"create a <firstterm>covering index</firstterm>, which is an index "
+"specifically designed to include the columns needed by a particular type of "
+"query that you run frequently. Since queries typically need to retrieve more "
+"columns than just the ones they search on, "
+"<productname>PostgreSQL</productname> allows you to create an index in which "
+"some columns are just <quote>payload</quote> and are not part of the search "
+"key. This is done by adding an <literal>INCLUDE</literal> clause listing the "
+"extra columns. For example, if you commonly run queries like"
+msgstr ""
+"Pour une utilisation efficace de la fonctionnalité du parcours d'index seul, "
+"vous pourriez choisir de créer un <firstterm>index couvrant</firstterm>, qui "
+"est un index conçu spécifiquement pour inclure les colonnes nécessaires pour "
+"un type particulier de requêtes que vous exécutez fréquemment. Comme les "
+"requêtes ont typiquement besoin de récupérer plus de colonnes que de colonnes"
+" incluses dans la recherche, <productname>PostgreSQL</productname> vous "
+"permet de créer un index pour lequel certaines colonnes ne sont qu'une "
+"<quote>charge</quote> et ne peuvent pas faire partie de la recherche. Ceci se"
+" fait en ajoutant la clause <literal>INCLUDE</literal> avec la liste des "
+"colonnes supplémentaires. Par exemple, si vous exécutez fréquemment des "
+"requêtes comme&nbsp;:"
+
+#. chapter/sect1/para
+#: indices.sgml:1254
+msgid ""
+"the traditional approach to speeding up such queries would be to create an "
+"index on <literal>x</literal> only. However, an index defined as"
+msgstr ""
+"l'approche habituelle pour accélérer de telles requêtes est de créer un index"
+" uniquement sur <literal>x</literal>. Néanmoins, un index défini comme"
+
+#. chapter/sect1/para
+#: indices.sgml:1259
+msgid ""
+"could handle these queries as index-only scans, because <literal>y</literal> "
+"can be obtained from the index without visiting the heap."
+msgstr ""
+"peut gérer ces requêtes sous la forme de parcours d'index seul, car les "
+"valeurs de <literal>y</literal> peuvent être obtenues de l'index sans visiter"
+" la table."
+
+#. chapter/sect1/para
+#: indices.sgml:1265
+msgid ""
+"Because column <structfield>y</structfield> is not part of the index's search"
+" key, it does not have to be of a data type that the index can handle; it's "
+"merely stored in the index and is not interpreted by the index machinery. "
+"Also, if the index is a unique index, that is"
+msgstr ""
+"Comme la colonne <structfield>y</structfield> ne fait pas partie des clés de "
+"recherche de l'index, elle n'a pas besoin d'être d'un type de donnée que "
+"l'index peut gérer&nbsp;; la valeur est simplement enregistrée dans l'index "
+"et n'est pas interprétée par la machinerie de l'index. De plus, si l'index "
+"est un index unique, autrement dit"
+
+#. chapter/sect1/para
+#: indices.sgml:1281
+msgid ""
+"It's wise to be conservative about adding non-key payload columns to an "
+"index, especially wide columns. If an index tuple exceeds the maximum size "
+"allowed for the index type, data insertion will fail. In any case, non-key "
+"columns duplicate data from the index's table and bloat the size of the "
+"index, thus potentially slowing searches. And remember that there is little "
+"point in including payload columns in an index unless the table changes "
+"slowly enough that an index-only scan is likely to not need to access the "
+"heap. If the heap tuple must be visited anyway, it costs nothing more to get "
+"the column's value from there. Other restrictions are that expressions are "
+"not currently supported as included columns, and that only B-tree, GiST and "
+"SP-GiST indexes currently support included columns."
+msgstr ""
+"Il est conseillé d'être conservateur sur l'ajout de colonnes non-clés dans un"
+" index, tout spécialement les colonnes volumineuses. Si un enregistrement "
+"d'index dépasse la taille maximale autorisée pour ce type d'index, "
+"l'insertion de données échouera. Dans tous les cas, les colonnes non-clés "
+"dupliquent les données de la table et augmentent la taille de l'index, ce qui"
+" peut ralentir les recherches. Et rappelez-vous qu'il y a peu d'intérêt "
+"d'inclure des colonnes non-clés dans un index, sauf si la table change très "
+"doucement pour qu'un parcours d'index seul n'ait pas besoin d'accéder à la "
+"table. Si la ligne de la table doit être visitée, cela ne coûte rien de "
+"récupérer la valeur de la colonne dans la table. Les autres restrictions sont"
+" que les expressions ne sont actuellement pas supportées dans les colonnes "
+"incluses, et que seuls les index B-tree, GiST et SP-GiST supportent "
+"actuellement les colonnes incluses."
+
+#. chapter/sect1/para
+#: indices.sgml:1296
+msgid ""
+"Before <productname>PostgreSQL</productname> had the "
+"<literal>INCLUDE</literal> feature, people sometimes made covering indexes by"
+" writing the payload columns as ordinary index columns, that is writing"
+msgstr ""
+"Avant que <productname>PostgreSQL</productname> ne dispose de la "
+"fonctionnalité <literal>INCLUDE</literal>, les utilisateurs créaient parfois "
+"des index couvrants en ajoutant les colonnes non-clés comme des colonnes "
+"d'index habituels, par exemple"
+
+#. chapter/sect1/para
+#: indices.sgml:1312
+msgid ""
+"<firstterm>Suffix truncation</firstterm> always removes non-key columns from "
+"upper B-Tree levels. As payload columns, they are never used to guide index "
+"scans. The truncation process also removes one or more trailing key column(s)"
+" when the remaining prefix of key column(s) happens to be sufficient to "
+"describe tuples on the lowest B-Tree level. In practice, covering indexes "
+"without an <literal>INCLUDE</literal> clause often avoid storing columns that"
+" are effectively payload in the upper levels. However, explicitly defining "
+"payload columns as non-key columns <emphasis>reliably</emphasis> keeps the "
+"tuples in upper levels small."
+msgstr ""
+"La <firstterm>troncature de suffixe</firstterm> supprime toujours les "
+"colonnes non-clé des niveaux supérieurs du B-Tree. En tant que colonnes de "
+"charge utile, elles ne sont jamais utilisées pour guider des parcours "
+"d'index. Le processus de troncature supprime également une ou plusieurs "
+"colonne(s) clé quand le reste du préfixe de colonnes(s) se montre suffisant "
+"pour décrire les tuples du plus bas niveau de B-Tree. Dans la pratique, les "
+"index couvrants sans clause <literal>INCLUDE</literal> évitent souvent de "
+"stocker les colonnes qui sont de la charge utile effective dans les niveaux "
+"supérieurs. Cependant, définir explicitement les colonnes de charge utile "
+"comme colonnes non-clé permet de conserver des tuples de petite taille dans "
+"les niveaux supérieurs <emphasis>de manière fiable</emphasis>."
+
+#. chapter/sect1/para
+#: indices.sgml:1326
+msgid ""
+"In principle, index-only scans can be used with expression indexes. For "
+"example, given an index on <literal>f(x)</literal> where <literal>x</literal>"
+" is a table column, it should be possible to execute"
+msgstr ""
+"En principe, les parcours d'index seul peuvent être utilisés avec des index "
+"fonctionnels. Par exemple, avec un index sur <literal>f(x)</literal> où "
+"<literal>x</literal> est une colonne de table, il est possible de l'utiliser "
+"avec la requête suivante&nbsp;:"
+
+#. chapter/sect1/para
+#: indices.sgml:1347
+msgid ""
+"An additional caveat, if the goal is to avoid recalculating "
+"<literal>f(x)</literal>, is that the planner won't necessarily match uses of "
+"<literal>f(x)</literal> that aren't in indexable <literal>WHERE</literal> "
+"clauses to the index column. It will usually get this right in simple queries"
+" such as shown above, but not in queries that involve joins. These "
+"deficiencies may be remedied in future versions of "
+"<productname>PostgreSQL</productname>."
+msgstr ""
+"Si le but est d'éviter de recalculer <literal>f(x)</literal>, une autre "
+"astuce est que l'optimiseur ne fera pas forcément une correspondance entre "
+"les utilisations de <literal>f(x)</literal> qui ne sont pas dans les clauses "
+"<literal>WHERE</literal> indexables et la colonne de l'index. Généralement, "
+"le test sera efficace pour les requêtes simples comme indiquées ci-dessus, "
+"mais pas pour les requêtes qui impliquent des jointures. Ces déficiences "
+"pourraient être corrigées dans les versions futures de "
+"<productname>PostgreSQL</productname>."
+
+#. chapter/sect1/para
+#: indices.sgml:1357
+msgid ""
+"Partial indexes also have interesting interactions with index-only scans. "
+"Consider the partial index shown in <xref linkend=\"indexes-partial-ex3\"/>:"
+msgstr ""
+"Les index partiels ont aussi des interactions intéressantes avec les parcours"
+" d'index seul. Considérez l'index partiel indiqué dans <xref "
+"linkend=\"indexes-partial-ex3\"/>&nbsp;:"
+
+#. chapter/sect1/para
+#: indices.sgml:1363
+msgid ""
+"In principle, we could do an index-only scan on this index to satisfy a query"
+" like"
+msgstr ""
+"En principe, nous pouvons faire un parcours d'index seul sur cet index pour "
+"satisfaire une requête du type&nbsp;:"
+
+#. chapter/sect1/para
+#: indices.sgml:1368
+msgid ""
+"But there's a problem: the <literal>WHERE</literal> clause refers to "
+"<literal>success</literal> which is not available as a result column of the "
+"index. Nonetheless, an index-only scan is possible because the plan does not "
+"need to recheck that part of the <literal>WHERE</literal> clause at run time:"
+" all entries found in the index necessarily have <literal>success = "
+"true</literal> so this need not be explicitly checked in the plan. "
+"<productname>PostgreSQL</productname> versions 9.6 and later will recognize "
+"such cases and allow index-only scans to be generated, but older versions "
+"will not."
+msgstr ""
+"Mais il reste un problème&nbsp;: la clause <literal>WHERE</literal> fait "
+"référence à <literal>success</literal> qui n'est pas disponible comme colonne"
+" de résultat de l'index. Néanmoins, un parcours d'index seul est possible "
+"parce que le plan n'a pas besoin de vérifier de nouveau cette partie de la "
+"clause <literal>WHERE</literal> à l'exécution&nbsp;: toutes les entrées "
+"trouvées dans l'index ont obligatoirement <literal>success = true</literal>, "
+"donc il n'est pas nécessaire de le vérifier explicitement dans le plan. Les "
+"versions 9.6 et ultérieures de <productname>PostgreSQL</productname> "
+"reconnaîtront de tels cas et permettront aux parcours d'index seul d'être "
+"générés, mais les anciennes versions ne le pourront pas."
+
+#. chapter/sect1/title
+#: indices.sgml:1382
+msgid "Operator Classes and Operator Families"
+msgstr "Classes et familles d'opérateurs"
+
+#. chapter/sect1/indexterm/primary
+#: indices.sgml:1385
+msgid "operator class"
+msgstr "classe d'opérateurs"
+
+#. chapter/sect1/indexterm/primary
+#: indices.sgml:1389
+msgid "operator family"
+msgstr "famille d'opérateurs"
+
+#. chapter/sect1/para
+#: indices.sgml:1393
+msgid ""
+"An index definition can specify an <firstterm>operator class</firstterm> for "
+"each column of an index."
+msgstr ""
+"Une définition d'index peut indiquer une <firstterm>classe "
+"d'opérateurs</firstterm> pour chaque colonne de l'index."
+
+#. chapter/sect1/para
+#: indices.sgml:1398
+msgid ""
+"The operator class identifies the operators to be used by the index for that "
+"column. For example, a B-tree index on the type <type>int4</type> would use "
+"the <literal>int4_ops</literal> class; this operator class includes "
+"comparison functions for values of type <type>int4</type>. In practice the "
+"default operator class for the column's data type is usually sufficient. The "
+"main reason for having operator classes is that for some data types, there "
+"could be more than one meaningful index behavior. For example, we might want "
+"to sort a complex-number data type either by absolute value or by real part. "
+"We could do this by defining two operator classes for the data type and then "
+"selecting the proper class when making an index. The operator class "
+"determines the basic sort ordering (which can then be modified by adding sort"
+" options <literal>COLLATE</literal>, "
+"<literal>ASC</literal>/<literal>DESC</literal> and/or <literal>NULLS "
+"FIRST</literal>/<literal>NULLS LAST</literal>)."
+msgstr ""
+"La classe d'opérateurs identifie les opérateurs que l'index doit utiliser sur"
+" cette colonne. Par exemple, un index B-tree sur une colonne de type "
+"<type>int4</type> utilise la classe <literal>int4_ops</literal>. Cette classe"
+" d'opérateurs comprend des fonctions de comparaison pour les valeurs de type "
+"<type>int4</type>. En pratique, la classe d'opérateurs par défaut pour le "
+"type de données de la colonne est généralement suffisante. Les classes "
+"d'opérateurs sont utiles pour certains types de données, pour lesquels il "
+"peut y avoir plus d'un comportement utile de l'index. Par exemple, une donnée"
+" de type nombre complexe peut être classée par sa valeur absolue, ou par sa "
+"partie entière. Cela peut s'obtenir en définissant deux classes d'opérateurs "
+"pour ce type de données et en sélectionnant la bonne classe à la création de "
+"l'index. La classe d'opérateurs détermine l'ordre de tri basique (qui peut "
+"ensuite être modifié en ajoutant des options de tri comme "
+"<literal>COLLATE</literal>, <literal>ASC</literal>/<literal>DESC</literal> "
+"et/ou <literal>NULLS FIRST</literal>/<literal>NULLS LAST</literal>)."
+
+#. chapter/sect1/para
+#: indices.sgml:1416
+msgid "There are also some built-in operator classes besides the default ones:"
+msgstr ""
+"Il y a quelques classes d'opérateurs en plus des classes par défaut&nbsp;:"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: indices.sgml:1421
+msgid ""
+"The operator classes <literal>text_pattern_ops</literal>, "
+"<literal>varchar_pattern_ops</literal>, and "
+"<literal>bpchar_pattern_ops</literal> support B-tree indexes on the types "
+"<type>text</type>, <type>varchar</type>, and <type>char</type> respectively. "
+"The difference from the default operator classes is that the values are "
+"compared strictly character by character rather than according to the locale-"
+"specific collation rules. This makes these operator classes suitable for use "
+"by queries involving pattern matching expressions (<literal>LIKE</literal> or"
+" POSIX regular expressions) when the database does not use the standard "
+"<quote>C</quote> locale. As an example, you might index a "
+"<type>varchar</type> column like this:"
+msgstr ""
+"Les classes d'opérateurs <literal>text_pattern_ops</literal>, "
+"<literal>varchar_pattern_ops</literal> et "
+"<literal>bpchar_pattern_ops</literal> supportent les index B-tree sur les "
+"types <type>text</type>, <type>varchar</type> et <type>char</type>, "
+"respectivement. À la différence des classes d'opérateurs par défaut, les "
+"valeurs sont comparées strictement caractère par caractère plutôt que suivant"
+" les règles de tri spécifiques à la localisation. Cela rend ces index "
+"utilisables pour des requêtes qui effectuent des recherches sur des motifs "
+"(<literal>LIKE</literal> ou des expressions régulières POSIX) quand la base "
+"de données n'utilise pas la locale standard <quote>C</quote>. Par exemple, on"
+" peut indexer une colonne <type>varchar</type> comme ceci&nbsp;:"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: indices.sgml:1437
+msgid ""
+"Note that you should also create an index with the default operator class if "
+"you want queries involving ordinary <literal>&lt;</literal>, "
+"<literal>&lt;=</literal>, <literal>&gt;</literal>, or "
+"<literal>&gt;=</literal> comparisons to use an index. Such queries cannot use"
+" the <literal><replaceable>xxx</replaceable>_pattern_ops</literal> operator "
+"classes. (Ordinary equality comparisons can use these operator classes, "
+"however.) It is possible to create multiple indexes on the same column with "
+"different operator classes. If you do use the C locale, you do not need the "
+"<literal><replaceable>xxx</replaceable>_pattern_ops</literal> operator "
+"classes, because an index with the default operator class is usable for "
+"pattern-matching queries in the C locale."
+msgstr ""
+"Il faut créer un index avec la classe d'opérateurs par défaut pour que les "
+"requêtes qui utilisent une comparaison <literal>&lt;</literal>, "
+"<literal>&lt;=</literal>, <literal>&gt;</literal> ou <literal>&gt;=</literal>"
+" ordinaire utilisent un index. De telles requêtes ne peuvent pas utiliser les"
+" classes d'opérateurs "
+"<literal><replaceable>xxx</replaceable>_pattern_ops</literal>. Néanmoins, des"
+" comparaisons d'égalité ordinaires peuvent utiliser ces classes d'opérateurs."
+" Il est possible de créer plusieurs index sur la même colonne avec "
+"différentes classes d'opérateurs. Si la locale C est utilisée, les classes "
+"d'opérateurs <literal><replaceable>xxx</replaceable>_pattern_ops</literal> ne"
+" sont pas nécessaires, car un index avec une classe d'opérateurs par défaut "
+"est utilisable pour les requêtes de correspondance de modèles dans la locale "
+"C."
+
+#. chapter/sect1/para
+#: indices.sgml:1455
+msgid "The following query shows all defined operator classes:"
+msgstr ""
+"Les requêtes suivantes montrent les classes d'opérateurs prédéfinies&nbsp;:"
+
+#. chapter/sect1/para
+#: indices.sgml:1469
+msgid ""
+"An operator class is actually just a subset of a larger structure called an "
+"<firstterm>operator family</firstterm>. In cases where several data types "
+"have similar behaviors, it is frequently useful to define cross-data-type "
+"operators and allow these to work with indexes. To do this, the operator "
+"classes for each of the types must be grouped into the same operator family. "
+"The cross-type operators are members of the family, but are not associated "
+"with any single class within the family."
+msgstr ""
+"Une classe d'opérateurs n'est qu'un sous-ensemble d'une structure plus large "
+"appelée <firstterm>famille d'opérateurs</firstterm>. Dans les cas où "
+"plusieurs types de données ont des comportements similaires, il est "
+"fréquemment utile de définir des opérateurs identiques pour plusieurs types "
+"de données et d'autoriser leur utilisation avec des index. Pour cela, les "
+"classes d'opérateurs de chacun de ces types doivent être groupés dans la même"
+" famille d'opérateurs. Les opérateurs intertypes sont membres de la famille, "
+"mais ne sont pas associés avec une seule classe de la famille."
+
+#. chapter/sect1/para
+#: indices.sgml:1479
+msgid ""
+"This expanded version of the previous query shows the operator family each "
+"operator class belongs to:"
+msgstr ""
+"Cette version étendue de la requête précédente montre la famille d'opérateurs"
+" à laquelle appartient chaque classe d'opérateurs&nbsp;:"
+
+#. chapter/sect1/para
+#: indices.sgml:1495
+msgid ""
+"This query shows all defined operator families and all the operators included"
+" in each family:"
+msgstr ""
+"Cette requête affiche toutes les familles d'opérateurs définies et tous les "
+"opérateurs inclus dans chaque famille&nbsp;:"
+
+#. chapter/sect1/tip/para
+#: indices.sgml:1510
+msgid ""
+"<xref linkend=\"app-psql\"/> has commands <command>\\dAc</command>, "
+"<command>\\dAf</command>, and <command>\\dAo</command>, which provide "
+"slightly more sophisticated versions of these queries."
+msgstr ""
+"<xref linkend=\"app-psql\"/> dispose des méta-commandes "
+"<command>\\dAc</command>, <command>\\dAf</command> et "
+"<command>\\dAo</command>, qui fournissent des versions un peu plus "
+"sophistiquées de ces requêtes."
+
+#. chapter/sect1/title
+#: indices.sgml:1520
+msgid "Indexes and Collations"
+msgstr "Index et collationnements"
+
+#. chapter/sect1/para
+#: indices.sgml:1523
+msgid ""
+"An index can support only one collation per index column. If multiple "
+"collations are of interest, multiple indexes may be needed."
+msgstr ""
+"Un index peut supporter seulement un collationnement par colonne d'index. Si "
+"plusieurs collationnements ont un intérêt, plusieurs index pourraient être "
+"nécessaires."
+
+#. chapter/sect1/para
+#: indices.sgml:1528
+msgid "Consider these statements:"
+msgstr "Regardez ces requêtes&nbsp;:"
+
+#. chapter/sect1/para
+#: indices.sgml:1537
+msgid ""
+"The index automatically uses the collation of the underlying column. So a "
+"query of the form"
+msgstr ""
+"L'index utilise automatiquement le collationnement de la colonne sous-"
+"jacente. Donc une requête de la forme"
+
+#. chapter/sect1/para
+#: indices.sgml:1542
+msgid ""
+"could use the index, because the comparison will by default use the collation"
+" of the column. However, this index cannot accelerate queries that involve "
+"some other collation. So if queries of the form, say,"
+msgstr ""
+"peut utiliser l'index, car la comparaison utilisera par défaut le "
+"collationnement de la colonne. Néanmoins, cet index ne peut pas accélérer les"
+" requêtes qui impliquent d'autres collationnements. Donc, pour des requêtes "
+"de cette forme"
+
+#. chapter/sect1/para
+#: indices.sgml:1548
+msgid ""
+"are also of interest, an additional index could be created that supports the "
+"<literal>\"y\"</literal> collation, like this:"
+msgstr ""
+"un index supplémentaire, supportant le collationnement "
+"<literal>\"y\"</literal> peut être ajouté ainsi&nbsp;:"
+
+#. chapter/sect1/title
+#: indices.sgml:1558
+msgid "Examining Index Usage"
+msgstr "Examiner l'utilisation des index"
+
+#. chapter/sect1/indexterm/secondary
+#: indices.sgml:1562
+msgid "examining usage"
+msgstr "examiner l'utilisation"
+
+#. chapter/sect1/para
+#: indices.sgml:1566
+msgid ""
+"Although indexes in <productname>PostgreSQL</productname> do not need "
+"maintenance or tuning, it is still important to check which indexes are "
+"actually used by the real-life query workload. Examining index usage for an "
+"individual query is done with the <xref linkend=\"sql-explain\"/> command; "
+"its application for this purpose is illustrated in <xref linkend=\"using-"
+"explain\"/>. It is also possible to gather overall statistics about index "
+"usage in a running server, as described in <xref linkend=\"monitoring-"
+"stats\"/>."
+msgstr ""
+"Bien que les index de <productname>PostgreSQL</productname> n'aient pas "
+"besoin de maintenance ou d'optimisation, il est important de s'assurer que "
+"les index sont effectivement utilisés sur un système en production. On "
+"vérifie l'utilisation d'un index pour une requête particulière avec la "
+"commande <xref linkend=\"sql-explain\"/>. Son utilisation dans notre cas est "
+"expliquée dans la <xref linkend=\"using-explain\"/>. Il est aussi possible de"
+" rassembler des statistiques globales sur l'utilisation des index sur un "
+"serveur en cours de fonctionnement, comme décrit dans la <xref "
+"linkend=\"monitoring-stats\"/>."
+
+#. chapter/sect1/para
+#: indices.sgml:1578
+msgid ""
+"It is difficult to formulate a general procedure for determining which "
+"indexes to create. There are a number of typical cases that have been shown "
+"in the examples throughout the previous sections. A good deal of "
+"experimentation is often necessary. The rest of this section gives some tips "
+"for that:"
+msgstr ""
+"Il est difficile de donner une procédure générale pour déterminer les index à"
+" créer. Plusieurs cas typiques ont été cités dans les exemples précédents. "
+"Une bonne dose d'expérimentation est souvent nécessaire dans de nombreux cas."
+" Le reste de cette section donne quelques pistes."
+
+#. chapter/sect1/itemizedlist/listitem/para
+#: indices.sgml:1588
+msgid ""
+"Always run <xref linkend=\"sql-analyze\"/> first. This command collects "
+"statistics about the distribution of the values in the table. This "
+"information is required to estimate the number of rows returned by a query, "
+"which is needed by the planner to assign realistic costs to each possible "
+"query plan. In absence of any real statistics, some default values are "
+"assumed, which are almost certain to be inaccurate. Examining an "
+"application's index usage without having run <command>ANALYZE</command> is "
+"therefore a lost cause. See <xref linkend=\"vacuum-for-statistics\"/> and "
+"<xref linkend=\"autovacuum\"/> for more information."
+msgstr ""
+"La première chose à faire est de lancer <xref linkend=\"sql-analyze\"/>. "
+"Cette commande collecte les informations sur la distribution des valeurs dans"
+" la table. Cette information est nécessaire pour estimer le nombre de lignes "
+"retournées par une requête. L'optimiseur de requêtes en a besoin pour donner "
+"des coûts réalistes aux différents plans de requêtes possibles. En l'absence "
+"de statistiques réelles, le système utilise quelques valeurs par défaut, qui "
+"ont toutes les chances d'être inadaptées. Examiner l'utilisation des index "
+"par une application sans avoir lancé <command>ANALYZE</command> au préalable "
+"est, de ce fait, peine perdue. Voir <xref linkend=\"vacuum-for-statistics\" "
+"/> et <xref linkend=\"autovacuum\" /> pour plus d'informations."
+
+#. chapter/sect1/itemizedlist/listitem/para
+#: indices.sgml:1605
+msgid ""
+"Use real data for experimentation. Using test data for setting up indexes "
+"will tell you what indexes you need for the test data, but that is all."
+msgstr ""
+"Utiliser des données réelles pour l'expérimentation. Utiliser des données de "
+"test pour mettre en place des index permet de trouver les index utiles pour "
+"les données de test, mais c'est tout."
+
+#. chapter/sect1/itemizedlist/listitem/para
+#: indices.sgml:1611
+msgid ""
+"It is especially fatal to use very small test data sets. While selecting 1000"
+" out of 100000 rows could be a candidate for an index, selecting 1 out of 100"
+" rows will hardly be, because the 100 rows probably fit within a single disk "
+"page, and there is no plan that can beat sequentially fetching 1 disk page."
+msgstr ""
+"Il est particulièrement néfaste d'utiliser des jeux de données très réduits. "
+"Alors qu'une requête sélectionnant 1000 lignes parmi 100000 peut utiliser un "
+"index, il est peu probable qu'une requête sélectionnant 1 ligne dans une "
+"table de 100 le fasse, parce que les 100 lignes tiennent probablement dans "
+"une seule page sur le disque, et qu'il n'y a aucun plan d'exécution qui "
+"puisse aller plus vite que la lecture d'une seule page."
+
+#. chapter/sect1/itemizedlist/listitem/para
+#: indices.sgml:1619
+msgid ""
+"Also be careful when making up test data, which is often unavoidable when the"
+" application is not yet in production. Values that are very similar, "
+"completely random, or inserted in sorted order will skew the statistics away "
+"from the distribution that real data would have."
+msgstr ""
+"Être vigilant en créant des données de test. C'est souvent inévitable quand "
+"l'application n'est pas encore en production. Des valeurs très similaires, "
+"complètement aléatoires, ou insérées déjà triées peuvent modifier la "
+"distribution des données et fausser les statistiques."
+
+#. chapter/sect1/itemizedlist/listitem/para
+#: indices.sgml:1629
+msgid ""
+"When indexes are not used, it can be useful for testing to force their use. "
+"There are run-time parameters that can turn off various plan types (see <xref"
+" linkend=\"runtime-config-query-enable\"/>). For instance, turning off "
+"sequential scans (<varname>enable_seqscan</varname>) and nested-loop joins "
+"(<varname>enable_nestloop</varname>), which are the most basic plans, will "
+"force the system to use a different plan. If the system still chooses a "
+"sequential scan or nested-loop join then there is probably a more fundamental"
+" reason why the index is not being used; for example, the query condition "
+"does not match the index. (What kind of query can use what kind of index is "
+"explained in the previous sections.)"
+msgstr ""
+"Quand les index ne sont pas utilisés, il peut être utile pour les tests de "
+"forcer leur utilisation. Certains paramètres d'exécution du serveur peuvent "
+"interdire certains types de plans (voir la <xref linkend=\"runtime-config-"
+"query-enable\"/>). Par exemple, en interdisant les lectures séquentielles de "
+"tables <varname>enable_seqscan</varname>) et les jointures à boucles "
+"imbriquées (<varname>enable_nestloop</varname>), qui sont les deux plans les "
+"plus basiques, on force le système à utiliser un plan différent. Si le "
+"système continue néanmoins à choisir une lecture séquentielle ou une jointure"
+" à boucles imbriquées, alors il y a probablement une raison plus fondamentale"
+" qui empêche l'utilisation de l'index&nbsp;; la condition peut, par exemple, "
+"ne pas correspondre à l'index. (Les sections précédentes expliquent quelles "
+"sortes de requêtes peuvent utiliser quelles sortes d'index.)"
+
+#. chapter/sect1/itemizedlist/listitem/para
+#: indices.sgml:1646
+msgid ""
+"If forcing index usage does use the index, then there are two possibilities: "
+"Either the system is right and using the index is indeed not appropriate, or "
+"the cost estimates of the query plans are not reflecting reality. So you "
+"should time your query with and without indexes. The <command>EXPLAIN "
+"ANALYZE</command> command can be useful here."
+msgstr ""
+"Si l'index est effectivement utilisé en forçant son utilisation, alors il y a"
+" deux possibilités&nbsp;: soit le système a raison et l'utilisation de "
+"l'index est effectivement inappropriée, soit les coûts estimés des plans de "
+"requêtes ne reflètent pas la réalité. Il faut alors comparer la durée de la "
+"requête avec et sans index. La commande <command>EXPLAIN ANALYZE</command> "
+"peut être utile pour cela."
+
+#. chapter/sect1/itemizedlist/listitem/para
+#: indices.sgml:1657
+msgid ""
+"If it turns out that the cost estimates are wrong, there are, again, two "
+"possibilities. The total cost is computed from the per-row costs of each plan"
+" node times the selectivity estimate of the plan node. The costs estimated "
+"for the plan nodes can be adjusted via run-time parameters (described in "
+"<xref linkend=\"runtime-config-query-constants\"/>). An inaccurate "
+"selectivity estimate is due to insufficient statistics. It might be possible "
+"to improve this by tuning the statistics-gathering parameters (see <xref "
+"linkend=\"sql-altertable\"/>)."
+msgstr ""
+"S'il apparaît que les estimations de coûts sont fausses, il y a de nouveau "
+"deux possibilités. Le coût total est calculé à partir du coût par ligne de "
+"chaque nœud du plan, multiplié par l'estimation de sélectivité du nœud de "
+"plan. Le coût estimé des nœuds de plan peut être ajusté avec des paramètres "
+"d'exécution (décrits dans la <xref linkend=\"runtime-config-query-"
+"constants\"/>). Une estimation de sélectivité inadaptée est due à des "
+"statistiques insuffisantes. Il peut être possible de les améliorer en "
+"optimisant les paramètres de collecte de statistiques. Voir <xref "
+"linkend=\"sql-altertable\"/>."
+
+#. chapter/sect1/itemizedlist/listitem/para
+#: indices.sgml:1670
+msgid ""
+"If you do not succeed in adjusting the costs to be more appropriate, then you"
+" might have to resort to forcing index usage explicitly. You might also want "
+"to contact the <productname>PostgreSQL</productname> developers to examine "
+"the issue."
+msgstr ""
+"Si les coûts ne peuvent pas être ajustés à une meilleure représentation de la"
+" réalité, alors il faut peut-être forcer l'utilisation de l'index "
+"explicitement. Il peut aussi s'avérer utile de contacter les développeurs de "
+"<productname>PostgreSQL</productname> afin qu'ils examinent le problème."

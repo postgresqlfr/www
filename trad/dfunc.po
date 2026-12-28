@@ -1,0 +1,289 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 1 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. sect2/variablelist/varlistentry/listitem/para
+#: dfunc.sgml:159
+msgid ""
+"The compiler flag to create <acronym>PIC</acronym> is <option>-fPIC</option> "
+"with <application>GCC</application>. To link shared libraries, the compiler "
+"option is <option>-shared</option> with <application>GCC</application>."
+msgstr ""
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 29 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect2/title
+#: dfunc.sgml:4
+msgid "Compiling and Linking Dynamically-Loaded Functions"
+msgstr "Compiler et lier des fonctions chargées dynamiquement"
+
+#. sect2/para
+#: dfunc.sgml:7
+msgid ""
+"Before you are able to use your <productname>PostgreSQL</productname> "
+"extension functions written in C, they must be compiled and linked in a "
+"special way to produce a file that can be dynamically loaded by the server. "
+"To be precise, a <firstterm>shared library</firstterm> needs to be created."
+msgstr ""
+"Avant de pouvoir être utilisées dans <productname>PostgreSQL</productname>, "
+"les fonctions d'extension écrites en C doivent être compilées et liées d'une "
+"certaine façon, ceci afin de produire un fichier dynamiquement chargeable par"
+" le serveur. Pour être plus précis, une <firstterm>bibliothèque "
+"partagée</firstterm> doit être créée."
+
+#. sect2/para/indexterm/primary
+#: dfunc.sgml:12 dfunc.sgml:61 dfunc.sgml:82 dfunc.sgml:101 dfunc.sgml:117
+#: dfunc.sgml:137 dfunc.sgml:155
+msgid "shared library"
+msgstr "bibliothèque partagée"
+
+#. sect2/para
+#: dfunc.sgml:17
+msgid ""
+"For information beyond what is contained in this section you should read the "
+"documentation of your operating system, in particular the manual pages for "
+"the C compiler, <command>cc</command>, and the link editor, "
+"<command>ld</command>. In addition, the <productname>PostgreSQL</productname>"
+" source code contains several working examples in the "
+"<filename>contrib</filename> directory. If you rely on these examples you "
+"will make your modules dependent on the availability of the "
+"<productname>PostgreSQL</productname> source code, however."
+msgstr ""
+"Pour obtenir plus d'informations que celles contenues dans cette section, il "
+"faut se référer à la documentation du système d'exploitation, en particulier "
+"les pages traitant du compilateur C, de <command>cc</command> et de l'éditeur"
+" de lien, <command>ld</command>. Par ailleurs, le code source de "
+"<productname>PostgreSQL</productname> contient de nombreux exemples "
+"fonctionnels dans le répertoire <filename>contrib</filename>. Néanmoins, ces "
+"exemples entraînent la création de modules qui dépendent de la disponibilité "
+"du code source de <productname>PostgreSQL</productname>."
+
+#. sect2/para
+#: dfunc.sgml:29
+msgid ""
+"Creating shared libraries is generally analogous to linking executables: "
+"first the source files are compiled into object files, then the object files "
+"are linked together. The object files need to be created as "
+"<firstterm>position-independent code</firstterm> (<acronym>PIC</acronym>),"
+msgstr ""
+"La création de bibliothèques partagées est un processus analogue à celui "
+"utilisé pour lier des exécutables&nbsp;: les fichiers sources sont d'abord "
+"compilés en fichiers objets puis sont liés ensemble. Les fichiers objets "
+"doivent être compilés sous la forme de <firstterm>code indépendant de sa "
+"position</firstterm> (<acronym>PIC</acronym>, acronyme de "
+"<foreignphrase>position-independent code</foreignphrase>)"
+
+#. sect2/para/indexterm/primary
+#: dfunc.sgml:33
+msgid "PIC"
+msgstr "PIC"
+
+#. sect2/para
+#: dfunc.sgml:33
+msgid ""
+"which conceptually means that they can be placed at an arbitrary location in "
+"memory when they are loaded by the executable. (Object files intended for "
+"executables are usually not compiled that way.) The command to link a shared "
+"library contains special flags to distinguish it from linking an executable "
+"(at least in theory &mdash; on some systems the practice is much uglier)."
+msgstr ""
+". Conceptuellement, cela signifie qu'ils peuvent être placés dans une "
+"position arbitraire de la mémoire lorsqu'ils sont chargés par l'exécutable. "
+"(Les fichiers objets destinés aux exécutables ne sont généralement pas "
+"compilés de cette manière.) La commande qui permet de lier des bibliothèques "
+"partagées nécessite des options spéciales qui la distinguent de celle "
+"permettant de lier un exécutable. En théorie, tout du moins. La réalité est, "
+"sur certains systèmes, beaucoup plus complexe."
+
+#. sect2/para
+#: dfunc.sgml:43
+msgid ""
+"In the following examples we assume that your source code is in a file "
+"<filename>foo.c</filename> and we will create a shared library "
+"<filename>foo.so</filename>. The intermediate object file will be called "
+"<filename>foo.o</filename> unless otherwise noted. A shared library can "
+"contain more than one object file, but we only use one here."
+msgstr ""
+"Les exemples suivants considèrent que le code source est un fichier "
+"<filename>foo.c</filename> et qu'une bibliothèque partagée "
+"<filename>foo.so</filename> doit être créée. Sans précision, le fichier objet"
+" intermédiaire est appelé <filename>foo.o</filename>. Une bibliothèque "
+"partagée peut contenir plusieurs fichiers objet. Cela dit, un seul est "
+"utilisé ici."
+
+#. sect2/variablelist/varlistentry/term
+#: dfunc.sgml:60
+msgid "<systemitem class=\"osname\">FreeBSD</systemitem>"
+msgstr "<systemitem class=\"osname\">FreeBSD</systemitem>"
+
+#. sect2/variablelist/varlistentry/term/indexterm/primary
+#: dfunc.sgml:61
+msgid "FreeBSD"
+msgstr "FreeBSD"
+
+#. sect2/variablelist/varlistentry/listitem/para
+#: dfunc.sgml:65
+msgid ""
+"The compiler flag to create <acronym>PIC</acronym> is <option>-fPIC</option>."
+" To create shared libraries the compiler flag is <option>-shared</option>."
+msgstr ""
+"L'option du compilateur pour créer des <acronym>PIC</acronym> est "
+"<option>-fPIC</option>. L'option de l'éditeur de liens pour créer des "
+"bibliothèques partagées est <option>-shared</option>."
+
+#. sect2/variablelist/varlistentry/listitem/para
+#: dfunc.sgml:72
+msgid ""
+"This is applicable as of version 13.0 of <systemitem "
+"class=\"osname\">FreeBSD</systemitem>, older versions used the "
+"<filename>gcc</filename> compiler."
+msgstr ""
+"Ceci est applicable depuis la version 13.0 de <systemitem "
+"class=\"osname\">FreeBSD</systemitem>, les versions plus anciennes utilisent "
+"le compilateur <filename>gcc</filename>."
+
+#. sect2/variablelist/varlistentry/term
+#: dfunc.sgml:81
+msgid "<systemitem class=\"osname\">Linux</systemitem>"
+msgstr "<systemitem class=\"osname\">Linux</systemitem>"
+
+#. sect2/variablelist/varlistentry/term/indexterm/primary
+#: dfunc.sgml:82
+msgid "Linux"
+msgstr "Linux"
+
+#. sect2/variablelist/varlistentry/listitem/para
+#: dfunc.sgml:86
+msgid ""
+"The compiler flag to create <acronym>PIC</acronym> is <option>-fPIC</option>."
+" The compiler flag to create a shared library is <option>-shared</option>. A "
+"complete example looks like this:"
+msgstr ""
+"L'option du compilateur pour créer des <acronym>PIC</acronym> est "
+"<option>-fPIC</option>. L'option de compilation pour créer des bibliothèques "
+"partagées est <option>-shared</option>. Un exemple complet ressemble à&nbsp;:"
+
+#. sect2/variablelist/varlistentry/term
+#: dfunc.sgml:100
+msgid "<systemitem class=\"osname\">macOS</systemitem>"
+msgstr "<systemitem class=\"osname\">macOS</systemitem>"
+
+#. sect2/variablelist/varlistentry/term/indexterm/primary
+#: dfunc.sgml:101
+msgid "macOS"
+msgstr "macOS"
+
+#. sect2/variablelist/varlistentry/listitem/para
+#: dfunc.sgml:105
+msgid "Here is an example. It assumes the developer tools are installed."
+msgstr ""
+"L'exemple suivant suppose que les outils de développement sont installés."
+
+#. sect2/variablelist/varlistentry/term
+#: dfunc.sgml:116
+msgid "<systemitem class=\"osname\">NetBSD</systemitem>"
+msgstr "<systemitem class=\"osname\">NetBSD</systemitem>"
+
+#. sect2/variablelist/varlistentry/term/indexterm/primary
+#: dfunc.sgml:117
+msgid "NetBSD"
+msgstr "NetBSD"
+
+#. sect2/variablelist/varlistentry/listitem/para
+#: dfunc.sgml:121
+msgid ""
+"The compiler flag to create <acronym>PIC</acronym> is <option>-fPIC</option>."
+" For <acronym>ELF</acronym> systems, the compiler with the flag "
+"<option>-shared</option> is used to link shared libraries. On the older non-"
+"ELF systems, <literal>ld -Bshareable</literal> is used."
+msgstr ""
+"L'option du compilateur pour créer des <acronym>PIC</acronym> est "
+"<option>-fPIC</option>. Pour les systèmes <acronym>ELF</acronym>, l'option de"
+" compilation pour lier les bibliothèques partagées est "
+"<option>-shared</option>. Sur les systèmes plus anciens et non-ELF, on "
+"utilise <literal>ld -Bshareable</literal>."
+
+#. sect2/variablelist/varlistentry/term
+#: dfunc.sgml:136
+msgid "<systemitem class=\"osname\">OpenBSD</systemitem>"
+msgstr "<systemitem class=\"osname\">OpenBSD</systemitem>"
+
+#. sect2/variablelist/varlistentry/term/indexterm/primary
+#: dfunc.sgml:137
+msgid "OpenBSD"
+msgstr "OpenBSD"
+
+#. sect2/variablelist/varlistentry/listitem/para
+#: dfunc.sgml:141
+msgid ""
+"The compiler flag to create <acronym>PIC</acronym> is <option>-fPIC</option>."
+" <literal>ld -Bshareable</literal> is used to link shared libraries."
+msgstr ""
+"L'option du compilateur pour créer des <acronym>PIC</acronym> est "
+"<option>-fPIC</option>. Les bibliothèques partagées peuvent être créées avec "
+"<literal>ld -Bshareable</literal>."
+
+#. sect2/variablelist/varlistentry/term
+#: dfunc.sgml:154
+msgid "<systemitem class=\"osname\">Solaris</systemitem>"
+msgstr "<systemitem class=\"osname\">Solaris</systemitem>"
+
+#. sect2/variablelist/varlistentry/term/indexterm/primary
+#: dfunc.sgml:155
+msgid "Solaris"
+msgstr "Solaris"
+
+#. sect2/tip/para
+#: dfunc.sgml:175
+msgid ""
+"If this is too complicated for you, you should consider using <ulink "
+"url=\"https://www.gnu.org/software/libtool/\"> <productname>GNU "
+"Libtool</productname></ulink>, which hides the platform differences behind a "
+"uniform interface."
+msgstr ""
+"Si cela s'avère trop compliqué, <ulink "
+"url=\"https://www.gnu.org/software/libtool/\"><productname>GNU "
+"Libtool</productname></ulink> peut être utilisé. Cet outil permet de "
+"s'affranchir des différences entre les nombreux systèmes au travers d'une "
+"interface uniformisée."
+
+#. sect2/para
+#: dfunc.sgml:183
+msgid ""
+"The resulting shared library file can then be loaded into "
+"<productname>PostgreSQL</productname>. When specifying the file name to the "
+"<command>CREATE FUNCTION</command> command, one must give it the name of the "
+"shared library file, not the intermediate object file. Note that the system's"
+" standard shared-library extension (usually <literal>.so</literal> or "
+"<literal>.sl</literal>) can be omitted from the <command>CREATE "
+"FUNCTION</command> command, and normally should be omitted for best "
+"portability."
+msgstr ""
+"La bibliothèque partagée résultante peut être chargée dans "
+"<productname>PostgreSQL</productname>. Lorsque l'on précise le nom du fichier"
+" dans la commande <command>CREATE FUNCTION</command>, il faut indiquer le nom"
+" de la bibliothèque partagée et non celui du fichier objet intermédiaire. "
+"L'extension standard pour les bibliothèques partagées (en général "
+"<literal>.so</literal> ou <literal>.sl</literal>) peut être omise dans la "
+"commande <command>CREATE FUNCTION</command>, et doit l'être pour une "
+"meilleure portabilité."
+
+#. sect2/para
+#: dfunc.sgml:194
+msgid ""
+"Refer back to <xref linkend=\"xfunc-c-dynload\"/> about where the server "
+"expects to find the shared library files."
+msgstr ""
+"La <xref linkend=\"xfunc-c-dynload\"/> indique l'endroit où le serveur "
+"s'attend à trouver les fichiers de bibliothèques partagées."

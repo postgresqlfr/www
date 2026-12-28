@@ -1,0 +1,311 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 32 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: bloom.sgml:4
+msgid "bloom &mdash; bloom filter index access method"
+msgstr "bloom &mdash; méthode d'accès aux index pour des filtres bloom"
+
+#. sect1/indexterm/primary
+#: bloom.sgml:7
+msgid "bloom"
+msgstr "bloom"
+
+#. sect1/para
+#: bloom.sgml:11
+msgid ""
+"<literal>bloom</literal> provides an index access method based on <ulink "
+"url=\"https://en.wikipedia.org/wiki/Bloom_filter\">Bloom filters</ulink>."
+msgstr ""
+"<literal>bloom</literal> fournit une méthode d'accès aux index basée sur les "
+"<ulink url=\"https://en.wikipedia.org/wiki/Bloom_filter\">filtres "
+"Bloom</ulink>."
+
+#. sect1/para
+#: bloom.sgml:16
+msgid ""
+"A Bloom filter is a space-efficient data structure that is used to test "
+"whether an element is a member of a set. In the case of an index access "
+"method, it allows fast exclusion of non-matching tuples via signatures whose "
+"size is determined at index creation."
+msgstr ""
+"Un filtre Bloom est une structure de données efficace en termes d'espace "
+"disque, utilisée pour tester si un élément fait partie d'un ensemble. Dans le"
+" cas d'une méthode d'accès aux index, il permet une exclusion rapide des "
+"lignes ne correspondant pas à la recherche via des signatures dont la taille "
+"est déterminée lors de la création de l'index."
+
+#. sect1/para
+#: bloom.sgml:23
+msgid ""
+"A signature is a lossy representation of the indexed attribute(s), and as "
+"such is prone to reporting false positives; that is, it may be reported that "
+"an element is in the set, when it is not. So index search results must always"
+" be rechecked using the actual attribute values from the heap entry. Larger "
+"signatures reduce the odds of a false positive and thus reduce the number of "
+"useless heap visits, but of course also make the index larger and hence "
+"slower to scan."
+msgstr ""
+"Une signature est une représentation avec perte des attributs indexés et, de "
+"ce fait, est susceptible de renvoyer des faux positifs&nbsp;; c'est-à-dire "
+"qu'il peut indiquer à tort qu'un élément fait partie d'un ensemble. De ce "
+"fait, les résultats d'une recherche doivent toujours être vérifiés en "
+"utilisant les valeurs réelles des attributs de la ligne dans la table. Des "
+"signatures plus larges réduisent les risques de faux positifs et réduisent "
+"donc le nombre de visites inutiles à la table. Bien sûr, l'index est plus "
+"volumineux et donc plus lent à parcourir."
+
+#. sect1/para
+#: bloom.sgml:33
+msgid ""
+"This type of index is most useful when a table has many attributes and "
+"queries test arbitrary combinations of them. A traditional btree index is "
+"faster than a bloom index, but it can require many btree indexes to support "
+"all possible queries where one needs only a single bloom index. Note however "
+"that bloom indexes only support equality queries, whereas btree indexes can "
+"also perform inequality and range searches."
+msgstr ""
+"Ce type d'index est principalement utile quand une table a de nombreux "
+"attributs et que les requêtes en testent des combinaisons arbitraires. Un "
+"index B-tree traditionnel est plus rapide qu'un index bloom mais il en faut "
+"généralement plusieurs pour supporter toutes les requêtes que gèrerait un "
+"seul index bloom. Notez que les index bloom ne supportent que les recherches "
+"par égalité, là où les index B-tree peuvent aussi réaliser des recherches "
+"d'inégalité et d'intervalles."
+
+#. sect1/sect2/title
+#: bloom.sgml:42
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. sect1/sect2/para
+#: bloom.sgml:45
+msgid ""
+"A <literal>bloom</literal> index accepts the following parameters in its "
+"<literal>WITH</literal> clause:"
+msgstr ""
+"Un index <literal>bloom</literal> accepte les paramètres suivants dans sa "
+"clause <literal>WITH</literal>&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: bloom.sgml:51
+msgid "<literal>length</literal>"
+msgstr "<literal>length</literal>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: bloom.sgml:54
+msgid ""
+"Length of each signature (index entry) in bits. It is rounded up to the "
+"nearest multiple of <literal>16</literal>. The default is "
+"<literal>80</literal> bits and the maximum is <literal>4096</literal>."
+msgstr ""
+"Longueur de chaque signature (enregistrement dans l'index) en bits, arrondi "
+"au multiple de <literal>16</literal> le plus proche. La valeur par défaut est"
+" de <literal>80</literal> et le maximum est <literal>4096</literal>."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: bloom.sgml:63
+msgid "<literal>col1 &mdash; col32</literal>"
+msgstr "<literal>col1 &mdash; col32</literal>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: bloom.sgml:66
+msgid ""
+"Number of bits generated for each index column. Each parameter's name refers "
+"to the number of the index column that it controls. The default is "
+"<literal>2</literal> bits and the maximum is <literal>4095</literal>. "
+"Parameters for index columns not actually used are ignored."
+msgstr ""
+"Nombre de bits générés pour chaque colonne d'index. Le nom de chaque "
+"paramètre fait référence au numéro de la colonne d'index qu'il contrôle. La "
+"valeur par défaut est <literal>2</literal> bits et le maximum "
+"<literal>4095</literal>. Les paramètres pour les colonnes d'index non "
+"utilisées sont ignorés."
+
+#. sect1/sect2/title
+#: bloom.sgml:77
+msgid "Examples"
+msgstr "Exemples"
+
+#. sect1/sect2/para
+#: bloom.sgml:80
+msgid "This is an example of creating a bloom index:"
+msgstr "Voici un exemple de création d'un index bloom&nbsp;:"
+
+#. sect1/sect2/para
+#: bloom.sgml:89
+msgid ""
+"The index is created with a signature length of 80 bits, with attributes i1 "
+"and i2 mapped to 2 bits, and attribute i3 mapped to 4 bits. We could have "
+"omitted the <literal>length</literal>, <literal>col1</literal>, and "
+"<literal>col2</literal> specifications since those have the default values."
+msgstr ""
+"L'index est créé avec une longueur de signature de 80 bits, avec les "
+"attributs i1 et i2 correspondant à 2 bits, et l'attribut i3 à 4 bits. Nous "
+"pourrions avoir omis les informations <literal>length</literal>, "
+"<literal>col1</literal>, et <literal>col2</literal> car elles ont les valeurs"
+" par défaut."
+
+#. sect1/sect2/para
+#: bloom.sgml:96
+msgid ""
+"Here is a more complete example of bloom index definition and usage, as well "
+"as a comparison with equivalent btree indexes. The bloom index is "
+"considerably smaller than the btree index, and can perform better."
+msgstr ""
+"Voici un exemple plus complet de définition et d'utilisation d'un index "
+"bloom, ainsi qu'une comparaison avec les index B-tree équivalents. L'index "
+"bloom est considérablement plus petit que l'index B-tree et offre de "
+"meilleures performances."
+
+#. sect1/sect2/para
+#: bloom.sgml:116
+msgid "A sequential scan over this large table takes a long time:"
+msgstr ""
+"Un parcours séquentiel sur cette grande table prend beaucoup de temps&nbsp;:"
+
+#. sect1/sect2/para
+#: bloom.sgml:132
+msgid ""
+"Even with the btree index defined the result will still be a sequential scan:"
+msgstr ""
+"Même avec l'index B-tree défini, le résultat sera toujours un parcours "
+"séquentiel&nbsp;:"
+
+#. sect1/sect2/para
+#: bloom.sgml:156
+msgid ""
+"Having the bloom index defined on the table is better than btree in handling "
+"this type of search:"
+msgstr ""
+"Avoir un index bloom défini sur la table est préférable à un B-tree pour "
+"gérer ce type de recherche&nbsp;:"
+
+#. sect1/sect2/para
+#: bloom.sgml:185
+msgid ""
+"Now, the main problem with the btree search is that btree is inefficient when"
+" the search conditions do not constrain the leading index column(s). A better"
+" strategy for btree is to create a separate index on each column. Then the "
+"planner will choose something like this:"
+msgstr ""
+"Le problème principal avec la recherche B-tree est que B-tree est inefficace "
+"quand les critères de recherche ne portent pas sur la ou les premières "
+"colonne(s) de l'index. Une meilleure stratégie avec les B-tree est de créer "
+"un index séparé pour chaque colonne. À ce moment-là, l'optimiseur pourra "
+"choisir quelque chose comme&nbsp;:"
+
+#. sect1/sect2/para
+#: bloom.sgml:222
+msgid ""
+"Although this query runs much faster than with either of the single indexes, "
+"we pay a penalty in index size. Each of the single-column btree indexes "
+"occupies 88.5 MB, so the total space needed is 531 MB, over three times the "
+"space used by the bloom index."
+msgstr ""
+"Bien que cette requête soit bien plus rapide qu'avec n’importe lequel des "
+"index à une colonne, nous payons une pénalité en taille d'index. Chacun des "
+"index btree mono-colonne occupe 88,5 Mo, soit un espace total de plus de 531 "
+"Mo, autrement dit trois fois la place utilisée par l'index bloom."
+
+#. sect1/sect2/title
+#: bloom.sgml:230
+msgid "Operator Class Interface"
+msgstr "Interface de la classe d'opérateurs"
+
+#. sect1/sect2/para
+#: bloom.sgml:233
+msgid ""
+"An operator class for bloom indexes requires only a hash function for the "
+"indexed data type and an equality operator for searching. This example shows "
+"the operator class definition for the <type>text</type> data type:"
+msgstr ""
+"Une classe d'opérateurs pour les index bloom ne requiert qu'une fonction de "
+"hachage pour le type de données indexé et un opérateur d'égalité pour la "
+"recherche. Cet exemple définit la classe d'opérateurs pour le type de données"
+" <type>text</type>&nbsp;:"
+
+#. sect1/sect2/title
+#: bloom.sgml:247
+msgid "Limitations"
+msgstr "Limitations"
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: bloom.sgml:252
+msgid ""
+"Only operator classes for <type>int4</type> and <type>text</type> are "
+"included with the module."
+msgstr ""
+"Seules les classes d'opérateurs pour <type>int4</type> et <type>text</type> "
+"sont incluses avec le module."
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: bloom.sgml:259
+msgid ""
+"Only the <literal>=</literal> operator is supported for search. But it is "
+"possible to add support for arrays with union and intersection operations in "
+"the future."
+msgstr ""
+"Seul l'opérateur <literal>=</literal> est supporté pour la recherche. Mais il"
+" est possible d'ajouter le support des tableaux avec les opérations union et "
+"intersection dans le futur."
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: bloom.sgml:267
+msgid ""
+"<literal>bloom</literal> access method doesn't support "
+"<literal>UNIQUE</literal> indexes."
+msgstr ""
+"La méthode d'accès <literal>bloom</literal> ne permet pas d'avoir des index "
+"<literal>UNIQUE</literal>."
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: bloom.sgml:274
+msgid ""
+"<literal>bloom</literal> access method doesn't support searching for "
+"<literal>NULL</literal> values."
+msgstr ""
+"La méthode d'accès <literal>bloom</literal> ne permet pas de rechercher des "
+"valeurs <literal>NULL</literal>."
+
+#. sect1/sect2/title
+#: bloom.sgml:283
+msgid "Authors"
+msgstr "Auteurs"
+
+#. sect1/sect2/para
+#: bloom.sgml:286
+msgid ""
+"Teodor Sigaev <email>teodor@postgrespro.ru</email>, Postgres Professional, "
+"Moscow, Russia"
+msgstr ""
+"Teodor Sigaev <email>teodor@postgrespro.ru</email>, Postgres Professional, "
+"Moscou, Russie"
+
+#. sect1/sect2/para
+#: bloom.sgml:291
+msgid ""
+"Alexander Korotkov <email>a.korotkov@postgrespro.ru</email>, Postgres "
+"Professional, Moscow, Russia"
+msgstr ""
+"Alexander Korotkov <email>a.korotkov@postgrespro.ru</email>, Postgres "
+"Professional, Moscou, Russie"
+
+#. sect1/sect2/para
+#: bloom.sgml:296
+msgid ""
+"Oleg Bartunov <email>obartunov@postgrespro.ru</email>, Postgres Professional,"
+" Moscow, Russia"
+msgstr ""
+"Oleg Bartunov <email>obartunov@postgrespro.ru</email>, Postgres Professional,"
+" Moscou, Russie"

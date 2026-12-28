@@ -1,0 +1,826 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 1 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_foreign_table.sgml:361
+#, fuzzy
+#| msgid ""
+#| "Currently, <literal>CHECK</literal> expressions cannot contain subqueries nor"
+#| " refer to variables other than columns of the current row. The system column "
+#| "<literal>tableoid</literal> may be referenced, but not any other system "
+#| "column."
+msgid ""
+"Currently, <literal>CHECK</literal> expressions cannot contain subqueries nor"
+" refer to variables other than columns of the current row. The system column "
+"<structfield>tableoid</structfield> may be referenced, but not any other "
+"system column."
+msgstr ""
+"Actuellement, les expressions <literal>CHECK</literal> ne peuvent pas "
+"contenir de sous-requêtes. Elles ne peuvent pas non plus faire référence à "
+"des variables autres que les colonnes de la ligne courante. La colonne "
+"système <literal>tableoid</literal> peut être référencée, mais aucune autre "
+"colonne système ne peut l'être."
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 77 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/create_foreign_table.sgml:8 ref/create_foreign_table.sgml:12
+msgid "CREATE FOREIGN TABLE"
+msgstr "CREATE FOREIGN TABLE"
+
+#. refentry/refmeta
+#: ref/create_foreign_table.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/create_foreign_table.sgml:18
+msgid "<refname>CREATE FOREIGN TABLE</refname>"
+msgstr "<refname>CREATE FOREIGN TABLE</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/create_foreign_table.sgml:19
+msgid "define a new foreign table"
+msgstr "crée une nouvelle table distante"
+
+#. refentry/refsect1/title
+#: ref/create_foreign_table.sgml:75
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/create_foreign_table.sgml:78
+msgid ""
+"<command>CREATE FOREIGN TABLE</command> creates a new foreign table in the "
+"current database. The table will be owned by the user issuing the command."
+msgstr ""
+"La commande <command>CREATE FOREIGN TABLE</command> crée une nouvelle table "
+"distante dans la base de données courante. La table distante appartient à "
+"l'utilisateur qui exécute cette commande."
+
+#. refentry/refsect1/para
+#: ref/create_foreign_table.sgml:84
+msgid ""
+"If a schema name is given (for example, <literal>CREATE FOREIGN TABLE "
+"myschema.mytable ...</literal>) then the table is created in the specified "
+"schema. Otherwise it is created in the current schema. The name of the "
+"foreign table must be distinct from the name of any other relation (table, "
+"sequence, index, view, materialized view, or foreign table) in the same "
+"schema."
+msgstr ""
+"Si un nom de schema est spécifié (par exemple, <literal>CREATE FOREIGN TABLE "
+"monschema.matable ...</literal>), alors la table sera créée dans le schéma "
+"spécifié. Dans les autres cas, elle sera créée dans le schéma courant. Le nom"
+" de la table distante doit être différent du nom des autres relations "
+"(tables, séquences, index, vues, vues matérialisées ou tables distantes) du "
+"même schéma."
+
+#. refentry/refsect1/para
+#: ref/create_foreign_table.sgml:93
+msgid ""
+"<command>CREATE FOREIGN TABLE</command> also automatically creates a data "
+"type that represents the composite type corresponding to one row of the "
+"foreign table. Therefore, foreign tables cannot have the same name as any "
+"existing data type in the same schema."
+msgstr ""
+"La commande <command>CREATE FOREIGN TABLE</command> crée aussi "
+"automatiquement un type de donnée qui représente le type composite "
+"correspondant à une ligne de la table distante. En conséquence, une table "
+"distante ne peut pas avoir le même nom qu'un type de donnée existant dans le "
+"même schéma."
+
+#. refentry/refsect1/para
+#: ref/create_foreign_table.sgml:100
+msgid ""
+"If <literal>PARTITION OF</literal> clause is specified then the table is "
+"created as a partition of <literal>parent_table</literal> with specified "
+"bounds."
+msgstr ""
+"Si la clause <literal>PARTITION OF</literal> est spécifiée alors la table est"
+" crée comme une partition de <literal>table_parente</literal> avec les "
+"limites spécifiées."
+
+#. refentry/refsect1/para
+#: ref/create_foreign_table.sgml:106
+msgid ""
+"To be able to create a foreign table, you must have <literal>USAGE</literal> "
+"privilege on the foreign server, as well as <literal>USAGE</literal> "
+"privilege on all column types used in the table."
+msgstr ""
+"Pour pouvoir créer une table distante, vous devez avoir le droit "
+"<literal>USAGE</literal> sur le serveur distant, ainsi que le droit "
+"<literal>USAGE</literal> sur tous les types de colonne utilisés dans la "
+"table."
+
+#. refentry/refsect1/title
+#: ref/create_foreign_table.sgml:113
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_foreign_table.sgml:118
+msgid "<literal>IF NOT EXISTS</literal>"
+msgstr "<literal>IF NOT EXISTS</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_foreign_table.sgml:121
+msgid ""
+"Do not throw an error if a relation with the same name already exists. A "
+"notice is issued in this case. Note that there is no guarantee that the "
+"existing relation is anything like the one that would have been created."
+msgstr ""
+"Permet de ne pas retourner d'erreur si une table distante de même nom existe "
+"déjà. Une simple notice est alors rapportée. À noter que la table distante "
+"existante n'a potentiellement aucun lien avec la table distante qui aurait pu"
+" être créée."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_foreign_table.sgml:130
+msgid "<replaceable class=\"parameter\">table_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_table</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_foreign_table.sgml:133
+msgid "The name (optionally schema-qualified) of the table to be created."
+msgstr ""
+"Le nom de la table distante à créer. Il est aussi possible de spécifier le "
+"schéma qui contient cette table."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_foreign_table.sgml:139
+msgid "<replaceable class=\"parameter\">column_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_colonne</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_foreign_table.sgml:142
+msgid "The name of a column to be created in the new table."
+msgstr "Le nom de la colonne à créer dans cette nouvelle table distante."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_foreign_table.sgml:148
+msgid "<replaceable class=\"parameter\">data_type</replaceable>"
+msgstr "<replaceable class=\"parameter\">type_données</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_foreign_table.sgml:151
+msgid ""
+"The data type of the column. This can include array specifiers. For more "
+"information on the data types supported by "
+"<productname>PostgreSQL</productname>, refer to <xref linkend=\"datatype\"/>."
+msgstr ""
+"le type de donnée de la colonne. cela peut inclure des spécificateurs de "
+"tableaux. pour plus d'information sur les types de données supportés par "
+"<productname>postgresql</productname>, se référer à <xref "
+"linkend=\"datatype\"/>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_foreign_table.sgml:160
+msgid "<literal>COLLATE <replaceable>collation</replaceable></literal>"
+msgstr "<literal>COLLATE <replaceable>collation</replaceable></literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_foreign_table.sgml:163
+msgid ""
+"The <literal>COLLATE</literal> clause assigns a collation to the column "
+"(which must be of a collatable data type). If not specified, the column data "
+"type's default collation is used."
+msgstr ""
+"La clause <literal>COLLATE</literal> affecte un collationnement à la colonne "
+"(qui doit être d'un type de données acceptant le collationnement). Si ce "
+"n'est pas spécifié, le collationnement par défaut du type de données de la "
+"colonne est utilisé."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_foreign_table.sgml:171
+msgid ""
+"<literal>INHERITS ( <replaceable>parent_table</replaceable> [, ... ] "
+")</literal>"
+msgstr ""
+"<literal>INHERITS ( <replaceable>table_parent</replaceable> [, ... ] "
+")</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_foreign_table.sgml:174
+msgid ""
+"The optional <literal>INHERITS</literal> clause specifies a list of tables "
+"from which the new foreign table automatically inherits all columns. Parent "
+"tables can be plain tables or foreign tables. See the similar form of <link "
+"linkend=\"sql-createtable\"><command>CREATE TABLE</command></link> for more "
+"details."
+msgstr ""
+"La clause optionnelle <literal>INHERITS</literal> indique une liste de tables"
+" à partir desquelles la nouvelle table distante hérite automatiquement de "
+"toutes les colonnes. Les tables parents sont des tables simples ou des tables"
+" distantes. Voir la forme similaire de <link linkend=\"sql-"
+"createtable\"><command>CREATE TABLE</command></link> pour plus de détails. "
+"Notez que ceci n'est pas accepté pour créer la table distante en tant que "
+"partition de la table parent s'il existe des index <literal>UNIQUE</literal> "
+"sur la table parent. (Voir aussi <link linkend=\"sql-"
+"altertable\"><command>ALTER TABLE ATTACH PARTITION</command></link>.)"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_foreign_table.sgml:184
+msgid ""
+"<literal>PARTITION OF <replaceable>parent_table</replaceable> { FOR VALUES "
+"<replaceable class=\"parameter\">partition_bound_spec</replaceable> | DEFAULT"
+" }</literal>"
+msgstr ""
+"<literal>PARTITION OF <replaceable>table_parent</replaceable> { FOR VALUES "
+"<replaceable class=\"parameter\">spec_limites_partition</replaceable> | "
+"DEFAULT }</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_foreign_table.sgml:187
+msgid ""
+"This form can be used to create the foreign table as partition of the given "
+"parent table with specified partition bound values. See the similar form of "
+"<link linkend=\"sql-createtable\"><command>CREATE TABLE</command></link> for "
+"more details. Note that it is currently not allowed to create the foreign "
+"table as a partition of the parent table if there are "
+"<literal>UNIQUE</literal> indexes on the parent table. (See also <link "
+"linkend=\"sql-altertable\"><command>ALTER TABLE ATTACH "
+"PARTITION</command></link>.)"
+msgstr ""
+"Cette syntaxe peut être utilisée pour créer la table distante en tant que "
+"partition de la table parent indiquée avec les valeurs limites de la "
+"partition. Voir la syntaxe similaire de <link linkend=\"sql-"
+"createtable\"><command>CREATE TABLE</command></link> pour plus de détails."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_foreign_table.sgml:200
+msgid ""
+"<literal>LIKE <replaceable>source_table</replaceable> [ "
+"<replaceable>like_option</replaceable> ... ]</literal>"
+msgstr ""
+"<literal>LIKE <replaceable>table_source</replaceable> [ "
+"<replaceable>option_like</replaceable> ... ]</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_foreign_table.sgml:203
+msgid ""
+"The <literal>LIKE</literal> clause specifies a table from which the new table"
+" automatically copies all column names, their data types, and their not-null "
+"constraints."
+msgstr ""
+"La clause <literal>LIKE</literal> spécifie une table à partir de laquelle la "
+"nouvelle table copie automatiquement tous les noms de colonne, leurs types de"
+" données et leurs contraintes NOT NULL."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_foreign_table.sgml:208
+msgid ""
+"Unlike <literal>INHERITS</literal>, the new table and original table are "
+"completely decoupled after creation is complete. Changes to the original "
+"table will not be applied to the new table, and it is not possible to include"
+" data of the new table in scans of the original table."
+msgstr ""
+"Contrairement à <literal>INHERITS</literal>, la nouvelle table et la table "
+"originale sont complètement découplées à la fin de la création. Les "
+"changements sur la table originale ne seront pas appliquées à la nouvelle "
+"table, et il n'est pas possible d'inclure des données de la nouvelle table "
+"dans des parcours de la table originale."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_foreign_table.sgml:215
+msgid ""
+"Also unlike <literal>INHERITS</literal>, columns and constraints copied by "
+"<literal>LIKE</literal> are not merged with similarly named columns and "
+"constraints. If the same name is specified explicitly or in another "
+"<literal>LIKE</literal> clause, an error is signaled."
+msgstr ""
+"De plus, contrairement à <literal>INHERITS</literal>, les colonnes et "
+"contraintes copiées par <literal>LIKE</literal> ne sont pas fusionnées avec "
+"les colonnes et contraintes de nom similaire. Si le même nom est précisé "
+"explicitement ou dans une autre clause <literal>LIKE</literal>, une erreur "
+"est signalée."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_foreign_table.sgml:222
+msgid ""
+"The optional <replaceable>like_option</replaceable> clauses specify which "
+"additional properties of the original table to copy. Specifying "
+"<literal>INCLUDING</literal> copies the property, specifying "
+"<literal>EXCLUDING</literal> omits the property. <literal>EXCLUDING</literal>"
+" is the default. If multiple specifications are made for the same kind of "
+"object, the last one is used. The available options are:"
+msgstr ""
+"Les clauses optionnelles <replaceable>option_like</replaceable> indiquent les"
+" propriétés supplémentaires de la table originale copiée. Indiquer "
+"<literal>INCLUDING</literal> copie la propriété, indiquer "
+"<literal>EXCLUDING</literal> ignore la propriété. "
+"<literal>EXCLUDING</literal> est la valeur par défaut. Si plusieurs "
+"indications sont faites pour le même type d'objet, la dernière est utilisée. "
+"Les options disponibles sont&nbsp;:"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/create_foreign_table.sgml:232
+msgid "<literal>INCLUDING COMMENTS</literal>"
+msgstr "<literal>INCLUDING COMMENTS</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_foreign_table.sgml:235
+msgid ""
+"Comments for the copied columns, constraints, and extended statistics will be"
+" copied. The default behavior is to exclude comments, resulting in the "
+"corresponding objects in the new table having no comments."
+msgstr ""
+"Les commentaires des colonnes, contraintes et statistiques étendues seront "
+"copiés. Le comportement par défaut est d'exclure les commentaires. De ce "
+"fait, les objets concernés n'ont pas de commentaires."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/create_foreign_table.sgml:244
+msgid "<literal>INCLUDING CONSTRAINTS</literal>"
+msgstr "<literal>INCLUDING CONSTRAINTS</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_foreign_table.sgml:247
+msgid ""
+"<literal>CHECK</literal> constraints will be copied. No distinction is made "
+"between column constraints and table constraints. Not-null constraints are "
+"always copied to the new table."
+msgstr ""
+"Les contraintes <literal>CHECK</literal> seront copiées. Aucune distinction "
+"n'est faite entre les contraintes de colonne et les contraintes de table. Les"
+" contraintes NOT NULL sont toujours copiées dans la nouvelle table."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/create_foreign_table.sgml:255
+msgid "<literal>INCLUDING DEFAULTS</literal>"
+msgstr "<literal>INCLUDING DEFAULTS</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_foreign_table.sgml:258
+msgid ""
+"Default expressions for the copied column definitions will be copied. "
+"Otherwise, default expressions are not copied, resulting in the copied "
+"columns in the new table having null defaults. Note that copying defaults "
+"that call database-modification functions, such as "
+"<function>nextval</function>, may create a functional linkage between the "
+"original and new tables."
+msgstr ""
+"Les expressions par défaut pour les définitions des colonnes seront copiées. "
+"Sinon, les expressions par défaut ne sont pas copiés, ce qui se solderait par"
+" des colonnes copiées avec une valeur NULL par défaut. Notez que copier les "
+"valeurs par défaut qui appellent des fonctions de modification de la base, "
+"comme <function>nextval</function>, pourrait créer un lien fonctionnel entre "
+"la table origine et la nouvelle table."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/create_foreign_table.sgml:269
+msgid "<literal>INCLUDING GENERATED</literal>"
+msgstr "<literal>INCLUDING GENERATED</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_foreign_table.sgml:272
+msgid ""
+"Any generation expressions of copied column definitions will be copied. By "
+"default, new columns will be regular base columns."
+msgstr ""
+"Toute expression générée d'une colonne copiée sera copiée. Par défaut, les "
+"nouvelles colonnes seront des colonnes standards."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/create_foreign_table.sgml:279
+msgid "<literal>INCLUDING STATISTICS</literal>"
+msgstr "<literal>INCLUDING STATISTICS</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_foreign_table.sgml:282
+msgid "Extended statistics are copied to the new table."
+msgstr "Les statistiques étendues sont copiées dans la nouvelle table."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/create_foreign_table.sgml:288
+msgid "<literal>INCLUDING ALL</literal>"
+msgstr "<literal>INCLUDING ALL</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_foreign_table.sgml:291
+msgid ""
+"<literal>INCLUDING ALL</literal> is an abbreviated form selecting all the "
+"available individual options. (It could be useful to write individual "
+"<literal>EXCLUDING</literal> clauses after <literal>INCLUDING ALL</literal> "
+"to select all but some specific options.)"
+msgstr ""
+"<literal>INCLUDING ALL</literal> est une forme raccourcie correspondant à la "
+"sélection de toutes les options individuelles. (il pourrait être utile "
+"d'écrire les clauses <literal>EXCLUDING</literal> individuelles après "
+"<literal>INCLUDING ALL</literal> pour sélectionner toutes les options sauf "
+"quelques-unes.)"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_foreign_table.sgml:305
+msgid ""
+"<literal>CONSTRAINT <replaceable "
+"class=\"parameter\">constraint_name</replaceable></literal>"
+msgstr ""
+"<literal>CONSTRAINT <replaceable "
+"class=\"parameter\">nom_contrainte</replaceable></literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_foreign_table.sgml:308
+msgid ""
+"An optional name for a column or table constraint. If the constraint is "
+"violated, the constraint name is present in error messages, so constraint "
+"names like <literal>col must be positive</literal> can be used to communicate"
+" helpful constraint information to client applications. (Double-quotes are "
+"needed to specify constraint names that contain spaces.) If a constraint name"
+" is not specified, the system generates a name."
+msgstr ""
+"Un nom optionnel pour une contrainte de colonne ou de table. Si la contrainte"
+" est violée, le nom de la contrainte est présent dans les messages d'erreur, "
+"donc des noms de contrainte comme <literal>col doit être positif</literal> "
+"peuvent être utilisés pour communiquer des informations intéressantes sur les"
+" contraintes aux applications clientes. (Les guillemets doubles sont "
+"nécessaires pour indiquer les noms de contraintes qui contiennent des "
+"espaces.) Si un nom de contrainte n'est pas indiqué, le système en génère un."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_foreign_table.sgml:319
+msgid "<literal>NOT NULL</literal> [ NO INHERIT ]"
+msgstr "<literal>NOT NULL</literal> [ NO INHERIT ]"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_foreign_table.sgml:322
+msgid "The column is not allowed to contain null values."
+msgstr "Interdit des valeurs NULL dans la colonne."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_foreign_table.sgml:326 ref/create_foreign_table.sgml:368
+msgid ""
+"A constraint marked with <literal>NO INHERIT</literal> will not propagate to "
+"child tables."
+msgstr ""
+"Une contrainte marquée avec <literal>NO INHERIT</literal> ne se propagera pas"
+" aux tables filles."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_foreign_table.sgml:333
+msgid "<literal>NULL</literal>"
+msgstr "<literal>NULL</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_foreign_table.sgml:336
+msgid "The column is allowed to contain null values. This is the default."
+msgstr ""
+"Les valeurs NULL sont autorisées pour la colonne. il s'agit du comportement "
+"par défaut."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_foreign_table.sgml:340
+msgid ""
+"This clause is only provided for compatibility with non-standard SQL "
+"databases. Its use is discouraged in new applications."
+msgstr ""
+"Cette clause n'est fournie que pour des raisons de compatibilité avec les "
+"bases de données SQL non standard. Son utilisation n'est pas encouragée dans "
+"les nouvelles applications."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_foreign_table.sgml:348
+msgid ""
+"<literal>CHECK ( <replaceable class=\"parameter\">expression</replaceable> ) "
+"[ NO INHERIT ] </literal>"
+msgstr ""
+"<literal>CHECK ( <replaceable class=\"parameter\">expression</replaceable> ) "
+"[ NO INHERIT ] </literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_foreign_table.sgml:351
+msgid ""
+"The <literal>CHECK</literal> clause specifies an expression producing a "
+"Boolean result which each row in the foreign table is expected to satisfy; "
+"that is, the expression should produce TRUE or UNKNOWN, never FALSE, for all "
+"rows in the foreign table. A check constraint specified as a column "
+"constraint should reference that column's value only, while an expression "
+"appearing in a table constraint can reference multiple columns."
+msgstr ""
+"La clause <literal>CHECK</literal> précise une expression produisant un "
+"résultat booléen que chaque ligne de la table distante est attendu "
+"satisfaire. Autrement dit, l'expression doit renvoyer TRUE ou UNKNOWN, jamais"
+" FALSE, pour toutes les lignes de la table distante. Une contrainte de "
+"vérification spécifiée comme contrainte de colonne doit seulement référencer "
+"la valeur de la colonne alors qu'une expression apparaissant dans une "
+"contrainte de table peut référencer plusieurs colonnes."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_foreign_table.sgml:375
+msgid "<literal>DEFAULT <replaceable>default_expr</replaceable></literal>"
+msgstr "<literal>DEFAULT <replaceable>expr_defaut</replaceable></literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_foreign_table.sgml:379
+msgid ""
+"The <literal>DEFAULT</literal> clause assigns a default data value for the "
+"column whose column definition it appears within. The value is any variable-"
+"free expression (subqueries and cross-references to other columns in the "
+"current table are not allowed). The data type of the default expression must "
+"match the data type of the column."
+msgstr ""
+"La clause <literal>default</literal> affecte une valeur par défaut pour la "
+"colonne dont il est l'objet. la valeur est toute expression sans variable "
+"(les sous-requêtes et les références croisées à d'autres colonnes de la même "
+"table ne sont pas autorisées). le type de données de l'expression doit "
+"correspondre au type de données de la colonne."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_foreign_table.sgml:388
+msgid ""
+"The default expression will be used in any insert operation that does not "
+"specify a value for the column. If there is no default for a column, then the"
+" default is null."
+msgstr ""
+"L'expression par défaut sera utilisée dans toute opération d'insertion qui "
+"n'indique pas de valeur pour la colonne. s'il n'y a pas de valeur par défaut "
+"pour une colonne, la valeur par défaut implicite est null."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_foreign_table.sgml:396
+msgid ""
+"<literal>GENERATED ALWAYS AS ( <replaceable>generation_expr</replaceable> ) ["
+" STORED | VIRTUAL ]</literal>"
+msgstr ""
+"<literal>GENERATED ALWAYS AS ( <replaceable>generation_expr</replaceable> ) ["
+" STORED | VIRTUAL ]</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term/indexterm/primary
+#: ref/create_foreign_table.sgml:396
+msgid "generated column"
+msgstr "colonne générée"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_foreign_table.sgml:399
+msgid ""
+"This clause creates the column as a <firstterm>generated column</firstterm>. "
+"The column cannot be written to, and when read the result of the specified "
+"expression will be returned."
+msgstr ""
+"Cette clause crée la colonne en tant que <firstterm>colonne "
+"générée</firstterm>. La colonne ne peut pas faire l'objet d'une écriture, et "
+"quand elle est lue, c'est le résultat de l'expression spécifiée qui est "
+"renvoyé."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_foreign_table.sgml:405
+msgid ""
+"When <literal>VIRTUAL</literal> is specified, the column will be computed "
+"when it is read. (The foreign-data wrapper will see it as a null value in new"
+" rows and may choose to store it as a null value or ignore it altogether.) "
+"When <literal>STORED</literal> is specified, the column will be computed on "
+"write. (The computed value will be presented to the foreign-data wrapper for "
+"storage and must be returned on reading.) <literal>VIRTUAL</literal> is the "
+"default."
+msgstr ""
+"Quand <literal>VIRTUAL</literal> est indiqué, la colonne sera calculée quand "
+"elle sera lue. (Le wrapper de données distantes la verra comme une valeur "
+"NULL dans les nouvelles lignes, et pourrait l'enregistrer comme une valeur "
+"NULL ou l'ignorer.) Quand <literal>STORED</literal> est indiqué, la colonne "
+"sera calculée lors de son écriture. (La valeur calculée sera présentée au "
+"wrapper de données distante pour enregistrement et devra être renvoyée à la "
+"lecture.) <literal>VIRTUAL</literal> est la valeur par défaut."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_foreign_table.sgml:415
+msgid ""
+"The generation expression can refer to other columns in the table, but not "
+"other generated columns. Any functions and operators used must be immutable. "
+"References to other tables are not allowed."
+msgstr ""
+"L'expression de génération peut se référer à d'autres colonnes de la table, "
+"mais pas à d'autres colonnes générées. Toutes les fonctions et opérateurs "
+"qu'elle utilise doivent être immuables. Les références à d'autres tables ne "
+"sont pas autorisées."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_foreign_table.sgml:423
+msgid "<replaceable class=\"parameter\">server_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_serveur</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_foreign_table.sgml:426
+msgid ""
+"The name of an existing foreign server to use for the foreign table. For "
+"details on defining a server, see <xref linkend=\"sql-createserver\"/>."
+msgstr ""
+"Le nom d'un serveur distant existant à utiliser pour la table distante. Pour "
+"les détails sur la définition d'un serveur, voir <xref linkend=\"sql-"
+"createserver\"/>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_foreign_table.sgml:434
+msgid ""
+"<literal>OPTIONS ( <replaceable class=\"parameter\">option</replaceable> "
+"'<replaceable class=\"parameter\">value</replaceable>' [, ...] )</literal>"
+msgstr ""
+"<literal>OPTIONS ( <replaceable class=\"parameter\">option</replaceable> "
+"'<replaceable class=\"parameter\">valeur</replaceable>' [, ...] )</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_foreign_table.sgml:437
+msgid ""
+"Options to be associated with the new foreign table or one of its columns. "
+"The allowed option names and values are specific to each foreign data wrapper"
+" and are validated using the foreign-data wrapper's validator function. "
+"Duplicate option names are not allowed (although it's OK for a table option "
+"and a column option to have the same name)."
+msgstr ""
+"Options qui peuvent être associés à la nouvelle table distante ou à une de "
+"ses colonnes. Les noms des options autorisées et leurs valeurs sont "
+"spécifiques à chaque wrapper de données distantes et sont validées en "
+"utilisant la fonction de validation du wrapper de données distantes. "
+"L'utilisation répétée de la même option n'est pas autorisée (bien qu'il soit "
+"possible qu'une option de table et de colonne ait le même nom)."
+
+#. refentry/refsect1/title
+#: ref/create_foreign_table.sgml:452
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/create_foreign_table.sgml:455
+msgid ""
+"Constraints on foreign tables (such as <literal>CHECK</literal> or "
+"<literal>NOT NULL</literal> clauses) are not enforced by the core "
+"<productname>PostgreSQL</productname> system, and most foreign data wrappers "
+"do not attempt to enforce them either; that is, the constraint is simply "
+"assumed to hold true. There would be little point in such enforcement since "
+"it would only apply to rows inserted or updated via the foreign table, and "
+"not to rows modified by other means, such as directly on the remote server. "
+"Instead, a constraint attached to a foreign table should represent a "
+"constraint that is being enforced by the remote server."
+msgstr ""
+"Les contraintes sur les tables distantes (comme les clauses "
+"<literal>CHECK</literal> ou <literal>NOT NULL</literal>) ne sont pas "
+"vérifiées par le système <productname>PostgreSQL</productname>, et la plupart"
+" des wrappers de données distantes ne cherchent pas non plus à les vérifier. "
+"La contrainte est supposée être vraie. Il y aurait peu de raisons de la "
+"vérifier car elles ne s'appliqueraient qu'aux lignes insérées ou mises à jour"
+" via la table distante, et pas aux lignes modifiées d'une autre façon, comme "
+"directement sur le serveur distant. À la place, une contrainte attachée à une"
+" table distante doit représenter une contrainte vérifiée par le serveur "
+"distant."
+
+#. refentry/refsect1/para
+#: ref/create_foreign_table.sgml:468
+msgid ""
+"Some special-purpose foreign data wrappers might be the only access mechanism"
+" for the data they access, and in that case it might be appropriate for the "
+"foreign data wrapper itself to perform constraint enforcement. But you should"
+" not assume that a wrapper does that unless its documentation says so."
+msgstr ""
+"Certains wrappers de données distantes, dont le but est très spécifique, "
+"pourraient être le seul mécanisme d'accès aux données accédées. Dans ce cas, "
+"il pourrait être approprié au wrapper de données distantes de s'assurer de la"
+" vérification de la contrainte. Mais vous ne devez pas supposer qu'un wrapper"
+" le fait, sauf si sa documentation le précise."
+
+#. refentry/refsect1/para
+#: ref/create_foreign_table.sgml:476
+msgid ""
+"Although <productname>PostgreSQL</productname> does not attempt to enforce "
+"constraints on foreign tables, it does assume that they are correct for "
+"purposes of query optimization. If there are rows visible in the foreign "
+"table that do not satisfy a declared constraint, queries on the table might "
+"produce errors or incorrect answers. It is the user's responsibility to "
+"ensure that the constraint definition matches reality."
+msgstr ""
+"Bien que <productname>PostgreSQL</productname> ne tente pas de vérifier les "
+"contraintes sur les tables distantes, il suppose qu'elles sont vérifiées et "
+"les utilise pour optimiser les requêtes. S'il y a des lignes visibles dans la"
+" table distante qui ne satisfont pas une contrainte déclarée, les requêtes "
+"sur la table pourraient produire des erreurs ou des réponses incorrectes. "
+"C'est de la responsabilité de l'utilisateur de s'assurer que la définition de"
+" la contrainte correspond à la réalité."
+
+#. refentry/refsect1/caution/para
+#: ref/create_foreign_table.sgml:487
+msgid ""
+"When a foreign table is used as a partition of a partitioned table, there is "
+"an implicit constraint that its contents must satisfy the partitioning rule. "
+"Again, it is the user's responsibility to ensure that that is true, which is "
+"best done by installing a matching constraint on the remote server."
+msgstr ""
+"Quand une table distante est utilisée comme partition d'une table "
+"partitionnée, il existe une contrainte implicite que son contenu doit "
+"satisfaire la règle de partitionnement. Là aussi, c'est de la responsabilité "
+"de l'utilisateur que de s'assurer que cela est vrai, ce qui se fait en "
+"installer une contrainte correspondante sur le serveur distant."
+
+#. refentry/refsect1/para
+#: ref/create_foreign_table.sgml:496
+msgid ""
+"Within a partitioned table containing foreign-table partitions, an "
+"<command>UPDATE</command> that changes the partition key value can cause a "
+"row to be moved from a local partition to a foreign-table partition, provided"
+" the foreign data wrapper supports tuple routing. However, it is not "
+"currently possible to move a row from a foreign-table partition to another "
+"partition. An <command>UPDATE</command> that would require doing that will "
+"fail due to the partitioning constraint, assuming that that is properly "
+"enforced by the remote server."
+msgstr ""
+"Dans une table partitionnée contenant des tables distantes comme partitions, "
+"une requête <command>UPDATE</command> pouvant modifier la valeur de la clé de"
+" partitionnement peut causer le déplacement de la ligne d'une partition "
+"locale à une partition distante, à condition que le <foreignphrase>Foreign "
+"Data Wrapper</foreignphrase> réalise le routage de la ligne. Néanmoins, il "
+"n'est actuellement pas possible de déplacer une ligne d'une partition "
+"distante vers une autre partition. Une requête <command>UPDATE</command> qui "
+"devra le faire échouera à cause de la contrainte de partitionnement, en "
+"supposant que c'est correctement assurée par le serveur distant."
+
+#. refentry/refsect1/para
+#: ref/create_foreign_table.sgml:508
+msgid ""
+"Similar considerations apply to generated columns. Stored generated columns "
+"are computed on insert or update on the local "
+"<productname>PostgreSQL</productname> server and handed to the foreign-data "
+"wrapper for writing out to the foreign data store, but it is not enforced "
+"that a query of the foreign table returns values for stored generated columns"
+" that are consistent with the generation expression. Again, this might result"
+" in incorrect query results."
+msgstr ""
+"Des considérations similaires s'appliquent aux colonnes générées. Les "
+"colonnes générées stockées sont calculées au moment de l'insertion et des "
+"mises à jour sur le serveur <productname>PostgreSQL</productname> local, et "
+"passés au wrapper de données distantes pour les écrire dans le stockage "
+"distant, mais il n'est pas garanti qu'une requête sur la table distante "
+"renvoie des valeurs pour les colonnes générées en cohérence avec l'expression"
+" de génération. A nouveau, cela peut engendrer des résultats de requête "
+"incorrects."
+
+#. refentry/refsect1/title
+#: ref/create_foreign_table.sgml:519
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/create_foreign_table.sgml:522
+msgid ""
+"Create foreign table <structname>films</structname>, which will be accessed "
+"through the server <structname>film_server</structname>:"
+msgstr ""
+"Créer une table distante <structname>films</structname> qui sera parcourue "
+"via le serveur <structname>serveur_film</structname> :"
+
+#. refentry/refsect1/para
+#: ref/create_foreign_table.sgml:538
+msgid ""
+"Create foreign table <structname>measurement_y2016m07</structname>, which "
+"will be accessed through the server <structname>server_07</structname>, as a "
+"partition of the range partitioned table "
+"<structname>measurement</structname>:"
+msgstr ""
+"Créer une table distante <structname>measurement_y2016m07</structname>, qui "
+"sera accédée au travers du serveur <structname>server_07</structname>, comme "
+"une partition de la table partitionnée par intervalles "
+"<structname>measurement</structname> :"
+
+#. refentry/refsect1/title
+#: ref/create_foreign_table.sgml:551
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/create_foreign_table.sgml:554
+msgid ""
+"The <command>CREATE FOREIGN TABLE</command> command largely conforms to the "
+"<acronym>SQL</acronym> standard; however, much as with <link linkend=\"sql-"
+"createtable\"><command>CREATE TABLE</command></link>, <literal>NULL</literal>"
+" constraints and zero-column foreign tables are permitted. The ability to "
+"specify column default values is also a <productname>PostgreSQL</productname>"
+" extension. Table inheritance, in the form defined by "
+"<productname>PostgreSQL</productname>, is nonstandard. The "
+"<literal>LIKE</literal> clause, as supported in this command, is nonstandard."
+msgstr ""
+"La commande <command>CREATE FOREIGN TABLE</command> est conforme au standard "
+"<acronym>SQL</acronym>. Toutefois, tout comme la commande <link "
+"linkend=\"sql-createtable\"><command>CREATE TABLE</command></link>, l'usage "
+"de la contrainte <literal>NULL</literal> et des tables distantes sans "
+"colonnes sont autorisés. La possibilité de spécifier des valeurs par défaut "
+"pour les colonnes est aussi une extension de "
+"<productname>PostgreSQL</productname>. L'héritage de table, dans la forme "
+"définie par <productname>PostgreSQL</productname>, n'est pas standard. La "
+"clause <literal>LIKE</literal> de cette command n'est pas standard."
+
+#. refentry/refsect1/title
+#: ref/create_foreign_table.sgml:568
+msgid "See Also"
+msgstr "Voir aussi"

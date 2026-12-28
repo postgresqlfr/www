@@ -1,0 +1,1243 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 23 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:84
+msgid ""
+"A foreign server to use for the connection. The server's foreign data wrapper"
+" must have a <replaceable>connection_function</replaceable> registered, and a"
+" user mapping for the subscription owner on the server must exist. "
+"Additionally, the subscription owner must have <literal>USAGE</literal> "
+"privileges on <replaceable>server_name</replaceable>."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:185
+msgid ""
+"Name of the publisher's replication slot to use. The default is to use the "
+"name of the subscription for the slot name. The name cannot be "
+"<literal>pg_conflict_detection</literal> as it is reserved for the conflict "
+"detection."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:283
+msgid ""
+"See <xref linkend=\"sequence-definition-mismatches\"/> for recommendations on"
+" how to handle any warnings about sequence definition differences between the"
+" publisher and the subscriber, which might occur when <literal>copy_data = "
+"true</literal>."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:401
+msgid ""
+"The implementation of two-phase commit requires that replication has "
+"successfully finished the initial table synchronization phase. So even when "
+"<literal>two_phase</literal> is enabled for a subscription, the internal two-"
+"phase state remains temporarily <quote>pending</quote> until the "
+"initialization phase completes. See column "
+"<structfield>subtwophasestate</structfield> of <link linkend=\"catalog-pg-"
+"subscription\"><structname>pg_subscription</structname></link> to know the "
+"actual two-phase state."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:491
+msgid ""
+"Specifies whether the information (e.g., dead tuples, commit timestamps, and "
+"origins) required for conflict detection on the subscriber is retained. The "
+"default is <literal>false</literal>. If set to <literal>true</literal>, the "
+"detection of <xref linkend=\"conflict-update-deleted\"/> is enabled, and a "
+"physical replication slot named "
+"<quote><literal>pg_conflict_detection</literal></quote> is created on the "
+"subscriber to prevent the information for detecting conflicts from being "
+"removed. This parameter has no effect for sequences."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:503
+msgid ""
+"Note that the information useful for conflict detection is retained only "
+"after the creation of the slot. You can verify the existence of this slot by "
+"querying <link linkend=\"view-pg-replication-"
+"slots\">pg_replication_slots</link>. And even if multiple subscriptions on "
+"one node enable this option, only one replication slot will be created. Also,"
+" <varname>wal_level</varname> must be set to <literal>replica</literal> or "
+"higher to allow the replication slot to be used."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/caution/para
+#: ref/create_subscription.sgml:514
+msgid ""
+"Note that the information for conflict detection cannot be purged if the "
+"subscription is disabled; thus, the information will accumulate until the "
+"subscription is enabled. To prevent excessive accumulation, it is recommended"
+" to disable <literal>retain_dead_tuples</literal> if the subscription will be"
+" inactive for an extended period. The same applies while the subscription is "
+"enabled but its apply worker is not running, for example because the worker "
+"repeatedly fails to apply a change. The oldest information being retained can"
+" be seen as the <structfield>xmin</structfield> of the "
+"<quote><literal>pg_conflict_detection</literal></quote> slot in <link "
+"linkend=\"view-pg-replication-slots\">pg_replication_slots</link>."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/caution/para
+#: ref/create_subscription.sgml:528
+msgid ""
+"Additionally when enabling <literal>retain_dead_tuples</literal> for conflict"
+" detection in logical replication, it is important to design the replication "
+"topology to balance data retention requirements with overall system "
+"performance. This option provides minimal performance overhead when applied "
+"appropriately. The following scenarios illustrate effective usage patterns "
+"when enabling this option."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/caution/para
+#: ref/create_subscription.sgml:537
+msgid ""
+"a. Large Tables with Bidirectional Writes: For large tables subject to "
+"concurrent writes on both publisher and subscriber nodes, publishers can "
+"define row filters when creating publications to segment data. This allows "
+"multiple subscriptions to replicate exclusive subsets of the table in "
+"parallel, optimizing the throughput."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/caution/para
+#: ref/create_subscription.sgml:546
+msgid ""
+"b. Write-Enabled Subscribers: If a subscriber node is expected to perform "
+"write operations, replication can be structured using multiple publications "
+"and subscriptions. By distributing tables across these publications, the "
+"workload is spread among several apply workers, improving concurrency and "
+"reducing contention."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/caution/para
+#: ref/create_subscription.sgml:554
+msgid ""
+"c. Read-Only Subscribers: In configurations involving single or multiple "
+"publisher nodes performing concurrent write operations, read-only subscriber "
+"nodes may replicate changes without seeing a performance impact if it does "
+"index scan. However, if the subscriber is impacted due to replication lag or "
+"scan performance (say due to sequential scans), it needs to follow one of the"
+" two previous strategies to distribute the workload on the subscriber."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:566
+msgid "This option cannot be enabled if the publisher is a physical standby."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:570
+msgid ""
+"Enabling this option ensures retention of information useful for conflict "
+"detection solely for changes occurring locally on the publisher. For the "
+"changes originating from different origins, reliable conflict detection "
+"cannot be guaranteed."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:577
+msgid ""
+"Detection of <xref linkend=\"conflict-update-deleted\"/> also requires <link "
+"linkend=\"guc-track-commit-"
+"timestamp\"><varname>track_commit_timestamp</varname></link> to be enabled on"
+" the subscriber, and a warning is issued if "
+"<literal>retain_dead_tuples</literal> is enabled while it is not. If "
+"<varname>track_commit_timestamp</varname> is disabled afterwards, the "
+"information for conflict detection continues to be retained, but the conflict"
+" is reported as <xref linkend=\"conflict-update-missing\"/> instead, so the "
+"retention no longer serves its purpose."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/create_subscription.sgml:590
+msgid "<literal>max_retention_duration</literal> (<type>integer</type>)"
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:593
+msgid ""
+"Maximum duration in milliseconds for which this subscription's apply worker "
+"is allowed to retain the information useful for conflict detection when "
+"<literal>retain_dead_tuples</literal> is enabled. The default value is "
+"<literal>0</literal>, indicating that the information is retained until it is"
+" no longer needed for detection purposes."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:600
+msgid ""
+"The information useful for conflict detection is no longer retained if all "
+"apply workers associated with the subscriptions, where "
+"<literal>retain_dead_tuples</literal> is enabled, confirm that the retention "
+"duration has exceeded the <literal>max_retention_duration</literal> set "
+"within the corresponding subscription. The retention will automatically "
+"resume when at least one apply worker confirms that the retention duration is"
+" within the specified limit, or when a new subscription is created with "
+"<literal>retain_dead_tuples = true</literal>. Alternatively, retention can be"
+" manually resumed by re-enabling <literal>retain_dead_tuples</literal>."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:612
+msgid ""
+"Note that overall retention will not stop if other subscriptions that have a "
+"value greater than 0 for this parameter have not exceeded it, or if they set "
+"this option to 0."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:617
+msgid ""
+"This option is effective only when <literal>retain_dead_tuples</literal> is "
+"enabled and the apply worker associated with the subscription is active."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/caution/para
+#: ref/create_subscription.sgml:623
+msgid ""
+"Note that the retention duration is not evaluated while the subscription is "
+"disabled or its apply worker is not running. Thus, the information retained "
+"for conflict detection will continue to accumulate regardless of this setting"
+" until the subscription is enabled or its apply worker resumes. To prevent "
+"excessive accumulation, consider disabling "
+"<literal>retain_dead_tuples</literal> if the subscription will be inactive "
+"for an extended period."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/warning/para
+#: ref/create_subscription.sgml:635
+msgid ""
+"Note that setting a non-zero value for this option could lead to information "
+"for conflict detection being removed prematurely, potentially resulting in "
+"incorrect conflict detection."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/create_subscription.sgml:644
+msgid "<literal>wal_receiver_timeout</literal> (<type>text</type>)"
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:647
+msgid ""
+"The value of this parameter overrides the <xref linkend=\"guc-wal-receiver-"
+"timeout\"/> setting within this subscription's apply worker processes. The "
+"default value is <literal>-1</literal>, which means it does not override the "
+"global setting, i.e., the value from the server configuration, command line, "
+"role or database settings will be used instead."
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 9 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_subscription.sgml:81
+#, fuzzy
+#| msgid ""
+#| "<literal>CONNECTION '<replaceable "
+#| "class=\"parameter\">conninfo</replaceable>'</literal>"
+msgid ""
+"<literal>SERVER <replaceable "
+"class=\"parameter\">server_name</replaceable></literal>"
+msgstr ""
+"<literal>CONNECTION '<replaceable "
+"class=\"parameter\">information_connexion</replaceable>'</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:143
+#, fuzzy
+#| msgid ""
+#| "Since no connection is made when this option is <literal>false</literal>, no "
+#| "tables are subscribed. To initiate replication, you must manually create the "
+#| "replication slot, enable the failover if required, enable the subscription, "
+#| "and refresh the subscription. See <xref linkend=\"logical-replication-"
+#| "subscription-examples-deferred-slot\"/> for examples."
+msgid ""
+"Since no connection is made when this option is <literal>false</literal>, no "
+"tables and sequences are subscribed. To initiate replication, you must "
+"manually create the replication slot, enable the failover if required, enable"
+" the subscription, and refresh the subscription. See <xref linkend=\"logical-"
+"replication-subscription-examples-deferred-slot\"/> for examples."
+msgstr ""
+"Comme aucune connexion n'a lieu quand cette option vaut "
+"<literal>false</literal>, aucune table n'est souscrite. Pour initier une "
+"réplication, vous devez créer manuellement le slot de réplication, activer le"
+" failover si nécessaire, activer la souscription, et rafraichir la "
+"souscription. Voir <xref linkend=\"logical-replication-subscription-examples-"
+"deferred-slot\"/> pour des exemples."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:231
+#, fuzzy
+#| msgid ""
+#| "Specifies whether the subscription will request the publisher to send the "
+#| "data in binary format (as opposed to text). The default is "
+#| "<literal>false</literal>. Any initial table synchronization copy (see "
+#| "<literal>copy_data</literal>) also uses the same format. Binary format can be"
+#| " faster than the text format, but it is less portable across machine "
+#| "architectures and <productname>PostgreSQL</productname> versions. Binary "
+#| "format is very data type specific; for example, it will not allow copying "
+#| "from a <type>smallint</type> column to an <type>integer</type> column, even "
+#| "though that would work fine in text format. Even when this option is enabled,"
+#| " only data types having binary send and receive functions will be transferred"
+#| " in binary. Note that the initial synchronization requires all data types to "
+#| "have binary send and receive functions, otherwise the synchronization will "
+#| "fail (see <xref linkend=\"sql-createtype\"/> for more about send/receive "
+#| "functions)."
+msgid ""
+"Specifies whether the subscription will request the publisher to send the "
+"data in binary format (as opposed to text). The default is "
+"<literal>false</literal>. Any initial table synchronization copy (see "
+"<literal>copy_data</literal>) also uses the same format. Binary format can be"
+" faster than the text format, but it is less portable across machine "
+"architectures and <productname>PostgreSQL</productname> versions. Binary "
+"format is very data type specific; for example, it will not allow copying "
+"from a <type>smallint</type> column to an <type>integer</type> column, even "
+"though that would work fine in text format. Even when this option is enabled,"
+" only data types having binary send and receive functions will be transferred"
+" in binary. Note that the initial synchronization requires all data types to "
+"have binary send and receive functions, otherwise the synchronization will "
+"fail (see <xref linkend=\"sql-createtype\"/> for more about send/receive "
+"functions). This parameter has no effect for sequences."
+msgstr ""
+"Indique si la souscription réclamera au publieur d'envoyer les données au "
+"format binaire (en opposition à texte). La valeur par défaut est "
+"<literal>false</literal>. Toute copie pour la synchronisation initiale de "
+"table (voir <literal>copy_data</literal>) utilise aussi le même format. Le "
+"format binaire peut être plus rapide que le format texte, mais il est moins "
+"portable entre différentes architectures machines et différentes versions de "
+"<productname>PostgreSQL</productname>. Le format binaire est très spécifique "
+"au type de données&nbsp;; par exemple, il n'autorisera pas la copie d'une "
+"colonne <type>smallint</type> vers une colonne <type>integer</type>, même si "
+"cela fonctionne bien dans le format texte. Même quand cette option est "
+"activée, seules les types de données ayant les fonctions d'envoi et de "
+"réception binaires transféreront en binaire. Notez que la synchronisation "
+"initiale requiert que tous les types de données aient les fonctions d'envoi "
+"et de réception en binaire. Sinon, la synchronisation échouera (voir <xref "
+"linkend=\"sql-createtype\"/> pour plus d'informations les fonctions d'envoi "
+"et de réception)."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:295
+#, fuzzy
+#| msgid ""
+#| "Specifies whether to enable streaming of in-progress transactions for this "
+#| "subscription. The default value is <literal>parallel</literal>, meaning "
+#| "incoming changes are directly applied via one of the parallel apply workers, "
+#| "if available. If no parallel apply worker is free to handle streaming "
+#| "transactions then the changes are written to temporary files and applied "
+#| "after the transaction is committed. Note that if an error happens in a "
+#| "parallel apply worker, the finish LSN of the remote transaction might not be "
+#| "reported in the server log."
+msgid ""
+"Specifies whether to enable streaming of in-progress transactions for this "
+"subscription. The default value is <literal>parallel</literal>, meaning "
+"incoming changes are directly applied via one of the parallel apply workers, "
+"if available. If no parallel apply worker is free to handle streaming "
+"transactions then the changes are written to temporary files and applied "
+"after the transaction is committed. Note that if an error happens in a "
+"parallel apply worker, the finish LSN of the remote transaction might not be "
+"reported in the server log. This parameter has no effect for sequences."
+msgstr ""
+"Spécifie l'activation du flux de transactions en cours pour cette "
+"souscription. La valeur par défaut est <literal>parallel</literal>, "
+"signifiant que les nouveaux changements sont directement appliqués via un des"
+" <foreignphrase>apply workers</foreignphrase> parallélisés, s'ils sont "
+"disponibles. Si aucun n'est libre pour gérer les transactions en flux, alors "
+"les modifications sont écrites dans des fichiers temporaires et appliquées "
+"une fois la transaction validée. Notez que si une erreur survient dans un "
+"<foreignphrase>apply worker</foreignphrase>, le LSN de fin de la transaction "
+"distante pourrait en pas être inscrite dans les traces du serveur."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:331
+#, fuzzy
+#| msgid ""
+#| "The value of this parameter overrides the <xref linkend=\"guc-synchronous-"
+#| "commit\"/> setting within this subscription's apply worker processes. The "
+#| "default value is <literal>off</literal>."
+msgid ""
+"The value of this parameter overrides the <xref linkend=\"guc-synchronous-"
+"commit\"/> setting within this subscription's apply worker processes. The "
+"default value is <literal>off</literal>. This parameter has no effect for "
+"sequences."
+msgstr ""
+"La valeur de ce paramètre surcharge le paramètre <xref linkend=\"guc-"
+"synchronous-commit\"/> pour les processus workers d'application de cette "
+"souscription. La valeur par défaut est <literal>off</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:364
+#, fuzzy
+#| msgid ""
+#| "Specifies whether two-phase commit is enabled for this subscription. The "
+#| "default is <literal>false</literal>."
+msgid ""
+"Specifies whether two-phase commit is enabled for this subscription. The "
+"default is <literal>false</literal>. This parameter has no effect for "
+"sequences."
+msgstr ""
+"Spécifie si la validation en deux phases est activée pour cette souscription."
+" La valeur par défaut est <literal>false</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:444
+#, fuzzy
+#| msgid ""
+#| "If true, all replication actions are performed as the subscription owner. If "
+#| "false, replication workers will perform actions on each table as the owner of"
+#| " that table. The latter configuration is generally much more secure; for "
+#| "details, see <xref linkend=\"logical-replication-security\" />. The default "
+#| "is <literal>false</literal>."
+msgid ""
+"If true, all replication actions are performed as the subscription owner. If "
+"false, replication workers will perform actions on each table or sequence as "
+"the owner of that relation. The latter configuration is generally much more "
+"secure; for details, see <xref linkend=\"logical-replication-security\" />. "
+"The default is <literal>false</literal>."
+msgstr ""
+"Si true, toutes les actions de réplication sont réalisées en tant que le "
+"propriétaire de la souscription. Si false, les workers de réplication "
+"réalisent les actions sur chaque table en tant que propriétaire de la table. "
+"Cette dernière configuration est généralement plus sécurisée, voir <xref "
+"linkend=\"logical-replication-security\" />. La valeur par défaut est "
+"<literal>false</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:458
+#, fuzzy
+#| msgid ""
+#| "Specifies whether the subscription will request the publisher to only send "
+#| "changes that don't have an origin or send changes regardless of origin. "
+#| "Setting <literal>origin</literal> to <literal>none</literal> means that the "
+#| "subscription will request the publisher to only send changes that don't have "
+#| "an origin. Setting <literal>origin</literal> to <literal>any</literal> means "
+#| "that the publisher sends changes regardless of their origin. The default is "
+#| "<literal>any</literal>."
+msgid ""
+"Specifies whether the subscription will request the publisher to only send "
+"changes that don't have an origin or send changes regardless of origin. "
+"Setting <literal>origin</literal> to <literal>none</literal> means that the "
+"subscription will request the publisher to only send changes that don't have "
+"an origin. Setting <literal>origin</literal> to <literal>any</literal> means "
+"that the publisher sends changes regardless of their origin. The default is "
+"<literal>any</literal>. This parameter has no effect for sequences."
+msgstr ""
+"Indique si la souscription réclamera au publieur d'envoyer seulement les "
+"modifications qui n'ont pas d'origine ou d'envoyer les changements quelque "
+"soit l'origine. Configurer <literal>origin</literal> à "
+"<literal>none</literal> signifie que la souscription demandera au publieur "
+"d'envoyer uniquement les changements qui n'ont pas d'origine. Configurer "
+"<literal>origin</literal> à <literal>any</literal> signifie que le publieur "
+"envoie les changements quelque soit leur origine. La valeur par défaut est "
+"<literal>any</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/create_subscription.sgml:488
+#, fuzzy
+#| msgid "<literal>enabled</literal> (<type>boolean</type>)"
+msgid "<literal>retain_dead_tuples</literal> (<type>boolean</type>)"
+msgstr "<literal>enabled</literal> (<type>boolean</type>)"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 72 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/create_subscription.sgml:8 ref/create_subscription.sgml:12
+msgid "CREATE SUBSCRIPTION"
+msgstr "CREATE SUBSCRIPTION"
+
+#. refentry/refmeta
+#: ref/create_subscription.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/create_subscription.sgml:18
+msgid "<refname>CREATE SUBSCRIPTION</refname>"
+msgstr "<refname>CREATE SUBSCRIPTION</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/create_subscription.sgml:19
+msgid "define a new subscription"
+msgstr "définir une nouvelle souscription"
+
+#. refentry/refsect1/title
+#: ref/create_subscription.sgml:32
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/create_subscription.sgml:35
+msgid ""
+"<command>CREATE SUBSCRIPTION</command> adds a new logical-replication "
+"subscription. The user that creates a subscription becomes the owner of the "
+"subscription. The subscription name must be distinct from the name of any "
+"existing subscription in the current database."
+msgstr ""
+"<command>CREATE SUBSCRIPTION</command> ajoute une nouvelle souscription de "
+"réplication logique. L'utilisateur qui crée une souscription devient le "
+"propriétaire de la souscription. Le nom de la souscription doit être "
+"différent du nom de toutes les autres souscriptions existantes dans la base."
+
+#. refentry/refsect1/para
+#: ref/create_subscription.sgml:42
+msgid ""
+"A subscription represents a replication connection to the publisher. Hence, "
+"in addition to adding definitions in the local catalogs, this command "
+"normally creates a replication slot on the publisher."
+msgstr ""
+"Une souscription représente une connexion de réplication vers un serveur "
+"publiant des données. De ce fait, en plus d'ajouter les définitions dans les "
+"catalogues locaux, cette commande crée normalement un slot de réplication sur"
+" le publieur."
+
+#. refentry/refsect1/para
+#: ref/create_subscription.sgml:48
+msgid ""
+"A logical replication worker will be started to replicate data for the new "
+"subscription at the commit of the transaction where this command is run, "
+"unless the subscription is initially disabled."
+msgstr ""
+"Un worker de réplication logique sera démarré pour répliquer les données pour"
+" la nouvelle souscription à la validation de la transaction dans laquelle "
+"cette commande est lancée, sauf si la souscription est désactivée à sa "
+"création."
+
+#. refentry/refsect1/para
+#: ref/create_subscription.sgml:54
+msgid ""
+"To be able to create a subscription, you must have the privileges of the "
+"<literal>pg_create_subscription</literal> role, as well as "
+"<literal>CREATE</literal> privileges on the current database."
+msgstr ""
+"Pour créer une souscription, vous devez avoir les droits du rôle "
+"<literal>pg_create_subscription</literal>, ainsi que le droit "
+"<literal>CREATE</literal> sur la base de données où vous êtes connecté."
+
+#. refentry/refsect1/para
+#: ref/create_subscription.sgml:60
+msgid ""
+"Additional information about subscriptions and logical replication as a whole"
+" is available at <xref linkend=\"logical-replication-subscription\"/> and "
+"<xref linkend=\"logical-replication\"/>."
+msgstr ""
+"Des informations supplémentaires sur la souscription et la réplication "
+"logique dans son ensemble sont également disponibles sur <xref "
+"linkend=\"logical-replication-subscription\"/> et <xref linkend=\"logical-"
+"replication\"/>."
+
+#. refentry/refsect1/title
+#: ref/create_subscription.sgml:68
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_subscription.sgml:72
+msgid "<replaceable class=\"parameter\">subscription_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_souscription</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:75
+msgid "The name of the new subscription."
+msgstr "Le nom de la nouvelle souscription."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_subscription.sgml:95
+msgid ""
+"<literal>CONNECTION '<replaceable "
+"class=\"parameter\">conninfo</replaceable>'</literal>"
+msgstr ""
+"<literal>CONNECTION '<replaceable "
+"class=\"parameter\">conninfo</replaceable>'</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:98
+msgid ""
+"The <application>libpq</application> connection string defining how to "
+"connect to the publisher database. For details see <xref linkend=\"libpq-"
+"connstring\"/>."
+msgstr ""
+"La chaîne de connexion <application>libpq</application> définissant la façon "
+"de se connecter à la base publieur. Pour plus de détails voir <xref "
+"linkend=\"libpq-connstring\"/>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_subscription.sgml:106
+msgid ""
+"<literal>PUBLICATION <replaceable "
+"class=\"parameter\">publication_name</replaceable> [, ...]</literal>"
+msgstr ""
+"<literal>PUBLICATION <replaceable "
+"class=\"parameter\">publication_name</replaceable> [, ...]</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:109
+msgid "Names of the publications on the publisher to subscribe to."
+msgstr ""
+"Nom des publications sur le serveur publiant les données auxquelles "
+"souscrire."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_subscription.sgml:115
+msgid ""
+"<literal>WITH ( <replaceable "
+"class=\"parameter\">subscription_parameter</replaceable> [= <replaceable "
+"class=\"parameter\">value</replaceable>] [, ... ] )</literal>"
+msgstr ""
+"<literal>WITH ( <replaceable "
+"class=\"parameter\">param_souscription</replaceable> [= <replaceable "
+"class=\"parameter\">valeur</replaceable>] [, ... ] )</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:118
+msgid "This clause specifies optional parameters for a subscription."
+msgstr ""
+"Cette clause indique les paramètres optionnelles pour une souscription."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:122
+msgid ""
+"The following parameters control what happens during subscription creation:"
+msgstr ""
+"Les paramètres suivants contrôlent ce qui arrive lors de la création de la "
+"souscription&nbsp;:"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/create_subscription.sgml:127
+msgid "<literal>connect</literal> (<type>boolean</type>)"
+msgstr "<literal>connect</literal> (<type>boolean</type>)"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:130
+msgid ""
+"Specifies whether the <command>CREATE SUBSCRIPTION</command> command should "
+"connect to the publisher at all. The default is <literal>true</literal>. "
+"Setting this to <literal>false</literal> will force the values of "
+"<literal>create_slot</literal>, <literal>enabled</literal> and "
+"<literal>copy_data</literal> to <literal>false</literal>. (You cannot combine"
+" setting <literal>connect</literal> to <literal>false</literal> with setting "
+"<literal>create_slot</literal>, <literal>enabled</literal>, or "
+"<literal>copy_data</literal> to <literal>true</literal>.)"
+msgstr ""
+"Indique si la commande <command>CREATE SUBSCRIPTION</command> doit se "
+"connecter au publieur. La valeur par défaut est <literal>true</literal>. "
+"Configuré à <literal>false</literal>, cela forcera les valeurs de "
+"<literal>create_slot</literal>, <literal>enabled</literal> et "
+"<literal>copy_data</literal> à <literal>false</literal>. (Vous ne pouvez pas "
+"combiner <literal>connect</literal> à <literal>false</literal> avec "
+"<literal>create_slot</literal>, <literal>enabled</literal> et/ou "
+"<literal>copy_data</literal> à <literal>true</literal>.)"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/create_subscription.sgml:155
+msgid "<literal>create_slot</literal> (<type>boolean</type>)"
+msgstr "<literal>create_slot</literal> (<type>boolean</type>)"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:158
+msgid ""
+"Specifies whether the command should create the replication slot on the "
+"publisher. The default is <literal>true</literal>."
+msgstr ""
+"Spécifie si la commande devrait créer le slot de réplication sur le serveur "
+"publiant les données. La valeur par défaut est <literal>true</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:162
+msgid ""
+"If set to <literal>false</literal>, you are responsible for creating the "
+"publisher's slot in some other way. See <xref linkend=\"logical-replication-"
+"subscription-examples-deferred-slot\"/> for examples."
+msgstr ""
+"Si configuré à <literal>false</literal>, vous êtes responsable de la création"
+" du slot du publieur. Voir <xref linkend=\"logical-replication-subscription-"
+"examples-deferred-slot\"/> pour des exemples."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/create_subscription.sgml:171
+msgid "<literal>enabled</literal> (<type>boolean</type>)"
+msgstr "<literal>enabled</literal> (<type>boolean</type>)"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:174
+msgid ""
+"Specifies whether the subscription should be actively replicating or whether "
+"it should just be set up but not started yet. The default is "
+"<literal>true</literal>."
+msgstr ""
+"Spécifie si la souscription devrait répliquer activement, ou si elle devrait "
+"uniquement configurée mais pas démarrée. La valeur par défaut est "
+"<literal>true</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/create_subscription.sgml:182
+msgid "<literal>slot_name</literal> (<type>string</type>)"
+msgstr "<literal>slot_name</literal> (<type>string</type>)"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:192
+msgid ""
+"Setting <literal>slot_name</literal> to <literal>NONE</literal> means there "
+"will be no replication slot associated with the subscription. Such "
+"subscriptions must also have both <literal>enabled</literal> and "
+"<literal>create_slot</literal> set to <literal>false</literal>. Use this when"
+" you will be creating the replication slot later manually. See <xref "
+"linkend=\"logical-replication-subscription-examples-deferred-slot\"/> for "
+"examples."
+msgstr ""
+"Configurer <literal>slot_name</literal> à <literal>NONE</literal> signifie "
+"qu'il n'y aura pas de slot de réplication associé avec la souscription. De "
+"telles souscriptions doivent aussi avoir à la fois <literal>enabled</literal>"
+" et <literal>create_slot</literal> configurés à <literal>false</literal>. "
+"Utilisez-le quand vous créerez le slot de réplication manuellement après "
+"coup. Voir <xref linkend=\"logical-replication-subscription-examples-"
+"deferred-slot\"/> pour des exemples."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:203
+msgid ""
+"When setting <literal>slot_name</literal> to a valid name and "
+"<literal>create_slot</literal> to <literal>false</literal>, the "
+"<literal>failover</literal> property value of the named slot may differ from "
+"the counterpart <literal>failover</literal> parameter specified in the "
+"subscription. Always ensure the slot property <literal>failover</literal> "
+"matches the counterpart parameter of the subscription and vice versa. "
+"Otherwise, the slot on the publisher may behave differently from what these "
+"subscription options say: for example, the slot on the publisher could either"
+" be synced to the standbys even when the subscription's "
+"<literal>failover</literal> option is disabled or could be disabled for sync "
+"even when the subscription's <literal>failover</literal> option is enabled."
+msgstr ""
+"Lors de l'initialisation de <literal>slot_name</literal> à un nom valide et "
+"de <literal>create_slot</literal> à <literal>false</literal>, la valeur de la"
+" propriété <literal>failover</literal> d'un slot nommé pourrait différent du "
+"paramètre <literal>failover</literal> indiqué dans la souscription. Assurez-"
+"vous toujours que la propriété <literal>failover</literal> du slot "
+"corresponde au paramètre de la souscription et vice versa. Sinon, le slot du "
+"publieur pourrait se comporter différemment de ce que les options de la "
+"souscription indiquent&nbsp;: par exemple, le slot du publieur pourrait être "
+"synchronisé vers les secondaires même si l'option <literal>failover</literal>"
+" de la souscription est désactivé ou pourrait être désactivé pour la "
+"synchronisation même si l'option <literal>failover</literal> de la "
+"souscription est activé."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:222
+msgid ""
+"The following parameters control the subscription's replication behavior "
+"after it has been created:"
+msgstr ""
+"Les paramètres suivants contrôlent le comportement de la réplication pour la "
+"souscription après sa création&nbsp;:"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/create_subscription.sgml:228
+msgid "<literal>binary</literal> (<type>boolean</type>)"
+msgstr "<literal>binary</literal> (<type>boolean</type>)"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:249
+msgid ""
+"When doing cross-version replication, it could be that the publisher has a "
+"binary send function for some data type, but the subscriber lacks a binary "
+"receive function for that type. In such a case, data transfer will fail, and "
+"the <literal>binary</literal> option cannot be used."
+msgstr ""
+"Lors d'une réplication entre versions différentes, le publieur pourrait avoir"
+" une fonction d'envoi binaire pour certains types de données mais que le "
+"souscripteur n'ait pas de fonction de réception binaire pour ce type. Dans ce"
+" cas, le transfert de données échouera et l'option <literal>binary</literal> "
+"ne pourra pas être utilisée."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:257
+msgid ""
+"If the publisher is a <productname>PostgreSQL</productname> version before "
+"16, then any initial table synchronization will use text format even if "
+"<literal>binary = true</literal>."
+msgstr ""
+"Si le publieur est sur une version de <productname>PostgreSQL</productname> "
+"antérieure à la 16, alors toute synchronisation initale de table utilisera le"
+" format texte, même si <literal>binary = true</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/create_subscription.sgml:265
+msgid "<literal>copy_data</literal> (<type>boolean</type>)"
+msgstr "<literal>copy_data</literal> (<type>boolean</type>)"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:268
+msgid ""
+"Specifies whether to copy pre-existing data in the publications that are "
+"being subscribed to when the replication starts. The default is "
+"<literal>true</literal>."
+msgstr ""
+"Indique de copier les données pré-existantes dans la publication en cours de "
+"souscription quand la réplication démarre. La valeur par défaut est "
+"<literal>true</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:273
+msgid ""
+"If the publications contain <literal>WHERE</literal> clauses, it will affect "
+"what data is copied. Refer to the <xref linkend=\"sql-createsubscription-"
+"notes\" /> for details."
+msgstr ""
+"Si les publications contiennent des clauses <literal>WHERE</literal>, elles "
+"affecteront les données copiées. Référez-vous à <xref linkend=\"sql-"
+"createsubscription-notes\" /> pour les détails."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:278 ref/create_subscription.sgml:468
+msgid ""
+"See <xref linkend=\"sql-createsubscription-notes\"/> for details of how "
+"<literal>copy_data = true</literal> can interact with the "
+"<literal>origin</literal> parameter."
+msgstr ""
+"Voir <xref linkend=\"sql-createsubscription-notes\"/> pour des détails sur "
+"comment <literal>copy_data = true</literal> peut interagir avec le paramètre "
+"<literal>origin</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/create_subscription.sgml:292
+msgid "<literal>streaming</literal> (<type>enum</type>)"
+msgstr "<literal>streaming</literal> (<type>enum</type>)"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/caution/para
+#: ref/create_subscription.sgml:308
+msgid ""
+"There is a risk of deadlock when the schemas of the publisher and subscriber "
+"differ, although such cases are rare. The apply worker is equipped to retry "
+"these transactions automatically."
+msgstr ""
+"Il existe un risque de <foreignphrase>deadlock</foreignphrase> quand les "
+"schémas du publieur et de l'abonné diffèrent, bien que ce type de cas soit "
+"rare. Le processus <foreignphrase>apply worker</foreignphrase> va tenter de "
+"nouveau ces transactions automatiquement."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:315
+msgid ""
+"If set to <literal>on</literal>, the incoming changes are written to "
+"temporary files and then applied only after the transaction is committed on "
+"the publisher and received by the subscriber."
+msgstr ""
+"Si configuré à <literal>on</literal>, les modifications arrivant sont écrites"
+" dans des fichiers temporaires, puis appliquées seulement après la validation"
+" de la transaction sur le publieur et la réception par l'abonné."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:321
+msgid ""
+"If set to <literal>off</literal>, all transactions are fully decoded on the "
+"publisher and only then sent to the subscriber as a whole."
+msgstr ""
+"Si configuré à <literal>off</literal>, toutes les transactions sont "
+"entièrement décodées sur le publieur, puis seulement envoyées à l'abonné en "
+"un morceau."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/create_subscription.sgml:328
+msgid "<literal>synchronous_commit</literal> (<type>enum</type>)"
+msgstr "<literal>synchronous_commit</literal> (<type>enum</type>)"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:339
+msgid ""
+"It is safe to use <literal>off</literal> for logical replication: If the "
+"subscriber loses transactions because of missing synchronization, the data "
+"will be sent again from the publisher."
+msgstr ""
+"Il est sans danger d'utiliser <literal>off</literal> pour la réplication "
+"logique&nbsp;: si le souscripteur perd des transactions à cause d'une "
+"synchronisation manquée, les données seront renvoyées par le serveur publiant"
+" les données."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:345
+msgid ""
+"A different setting might be appropriate when doing synchronous logical "
+"replication. The logical replication workers report the positions of writes "
+"and flushes to the publisher, and when using synchronous replication, the "
+"publisher will wait for the actual flush. This means that setting "
+"<literal>synchronous_commit</literal> for the subscriber to "
+"<literal>off</literal> when the subscription is used for synchronous "
+"replication might increase the latency for <command>COMMIT</command> on the "
+"publisher. In this scenario, it can be advantageous to set "
+"<literal>synchronous_commit</literal> to <literal>local</literal> or higher."
+msgstr ""
+"Un paramétrage différent peut être appropriée si l'on utilise une réplication"
+" logique synchrone. Les workers de réplication logique rapportent les "
+"positions d'écriture et de synchronisation au serveur publiant les données, "
+"et, en réplication synchrone, ce dernier attendra que la synchronisation ait "
+"lieu. Cela veut dire que laisser <literal>synchronous_commit</literal> à "
+"<literal>off</literal> sur une souscription en réplication synchrone peut "
+"augmenter la latence des <command>COMMIT</command> sur le serveur publiant "
+"les données. Dans ce scénario, il peut être avantageux de positionner "
+"<literal>synchronous_commit</literal> à <literal>local</literal> ou au-"
+"dessus."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/create_subscription.sgml:361
+msgid "<literal>two_phase</literal> (<type>boolean</type>)"
+msgstr "<literal>two_phase</literal> (<type>boolean</type>)"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:370
+msgid ""
+"When two-phase commit is enabled, prepared transactions are sent to the "
+"subscriber at the time of <command>PREPARE TRANSACTION</command>, and are "
+"processed as two-phase transactions on the subscriber too. Otherwise, "
+"prepared transactions are sent to the subscriber only when committed, and are"
+" then processed immediately by the subscriber."
+msgstr ""
+"Quand la validation en deux phases est activée, les transactions préparées "
+"sont envoyés au souscripteur au moment du <command>PREPARE "
+"TRANSACTION</command>, et sont traitées comme des transactions en deux "
+"phases, y compris sur le souscripteur. Sinon, les requêtes préparées sont "
+"envoyés au souscripteur uniquement quand elles sont validées, et elles sont "
+"traitées immédiatement après par le souscripteur."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:379
+msgid ""
+"A prepared transaction applied on the subscriber keeps its locks until the "
+"apply worker processes the corresponding <command>COMMIT PREPARED</command> "
+"or <command>ROLLBACK PREPARED</command>. If another session requests a "
+"conflicting lock on a table modified by such a transaction (for example, with"
+" <command>LOCK</command>, <command>TRUNCATE</command>, or <command>ALTER "
+"TABLE</command>), it has to wait, and later conflicting lock requests on that"
+" table, including the apply worker's own next change to it, queue behind it. "
+"The apply worker then cannot reach the <command>COMMIT PREPARED</command> or "
+"<command>ROLLBACK PREPARED</command>. This situation is not detected as a "
+"deadlock, so replication can remain stalled indefinitely. To resolve this, "
+"cancel the waiting session. Alternatively, disable the subscription, manually"
+" roll back the prepared transaction on the subscriber, disable and then re-"
+"enable <literal>two_phase</literal> (see <link linkend=\"sql-"
+"altersubscription-params-set\"><literal>ALTER SUBSCRIPTION ... "
+"SET</literal></link>), and re-enable the subscription. The transaction is "
+"replicated again when it is committed on the publisher."
+msgstr ""
+"L'implémentation de la validation en deux phases requiert que la réplication "
+"ait terminée avec succès la synchronisation initiale des tables. Donc même si"
+" <literal>two_phase</literal> est activé pour une souscription, l'état "
+"interne de la validation en deux phases reste en attente temporaire jusqu'à "
+"ce que la phase d'initialisation se termine. Voir la colonne "
+"<structfield>subtwophasestate</structfield> de <link linkend=\"catalog-pg-"
+"subscription\"><structname>pg_subscription</structname></link> pour connaître"
+" l'état actuel de two-phase."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/create_subscription.sgml:415
+msgid "<literal>disable_on_error</literal> (<type>boolean</type>)"
+msgstr "<literal>disable_on_error</literal> (<type>boolean</type>)"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:418
+msgid ""
+"Specifies whether the subscription should be automatically disabled if any "
+"errors are detected by subscription workers during data replication from the "
+"publisher. The default is <literal>false</literal>."
+msgstr ""
+"Spécifie si la souscription doit être désactivée automatiquement si des "
+"erreurs sont détectées par les workers de la souscription lors de la "
+"réplication des données du publieur. La valeur par défaut est "
+"<literal>false</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/create_subscription.sgml:427
+msgid "<literal>password_required</literal> (<type>boolean</type>)"
+msgstr "<literal>password_required</literal> (<type>boolean</type>)"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:430
+msgid ""
+"If set to <literal>true</literal>, connections to the publisher made as a "
+"result of this subscription must use password authentication and the password"
+" must be specified as a part of the connection string. This setting is "
+"ignored when the subscription is owned by a superuser. The default is "
+"<literal>true</literal>. Only superusers can set this value to "
+"<literal>false</literal>."
+msgstr ""
+"Si configuré à <literal>true</literal>, les connexions au publieur faite "
+"comme résultat de l'abonnement doivent utiliser l'authentification par mot de"
+" passe et le mot de passe doit être indiqué dans la chaîne de connexion. Ce "
+"paramètre est ignoré quant l'abonnement est la propriété d'un "
+"superutilisateur. La valeur par défaut est <literal>true</literal>. Seuls les"
+" superutilisateurs peuvent configurer cette valeur à "
+"<literal>false</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/create_subscription.sgml:441
+msgid "<literal>run_as_owner</literal> (<type>boolean</type>)"
+msgstr "<literal>run_as_owner</literal> (<type>boolean</type>)"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/create_subscription.sgml:455
+msgid "<literal>origin</literal> (<type>string</type>)"
+msgstr "<literal>origin</literal> (<type>string</type>)"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/create_subscription.sgml:476
+msgid "<literal>failover</literal> (<type>boolean</type>)"
+msgstr "<literal>failover</literal> (<type>boolean</type>)"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_subscription.sgml:479
+msgid ""
+"Specifies whether the replication slots associated with the subscription are "
+"enabled to be synced to the standbys so that logical replication can be "
+"resumed from the new primary after failover. The default is "
+"<literal>false</literal>."
+msgstr ""
+"Indique si les slots de réplication associés avec la souscription sont "
+"activés pour être synchronisés avec les serveurs secondaires pour que la "
+"réplication logique puisse être relancée à partir du nouveau primaire après "
+"une bascule. La valeur par défaut est <literal>false</literal>."
+
+#. refentry/refsect1/para
+#: ref/create_subscription.sgml:662
+msgid ""
+"When specifying a parameter of type <type>boolean</type>, the "
+"<literal>=</literal> <replaceable class=\"parameter\">value</replaceable> "
+"part can be omitted, which is equivalent to specifying "
+"<literal>TRUE</literal>."
+msgstr ""
+"Lors de l'utilisation d'un paramètre de type <type>boolean</type>, la partie "
+"<literal>=</literal> <replaceable class=\"parameter\">valeur</replaceable> "
+"peut être omise, ce qui est équivalent à indiquer <literal>TRUE</literal>."
+
+#. refentry/refsect1/title
+#: ref/create_subscription.sgml:670
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/create_subscription.sgml:673
+msgid ""
+"See <xref linkend=\"logical-replication-security\"/> for details on how to "
+"configure access control between the subscription and the publication "
+"instance."
+msgstr ""
+"Voir <xref linkend=\"logical-replication-security\"/> pour plus de détail sur"
+" comment configurer le contrôle d'accès entre la souscription et l'instance "
+"de publication."
+
+#. refentry/refsect1/para
+#: ref/create_subscription.sgml:679
+msgid ""
+"When creating a replication slot (the default behavior), <command>CREATE "
+"SUBSCRIPTION</command> cannot be executed inside a transaction block."
+msgstr ""
+"Lors de la création d'un slot de réplication (comportement par défaut), "
+"<command>CREATE SUBSCRIPTION</command> ne peut pas être exécuté à l'intérieur"
+" d'un bloc de transaction."
+
+#. refentry/refsect1/para
+#: ref/create_subscription.sgml:684
+msgid ""
+"Creating a subscription that connects to the same database cluster (for "
+"example, to replicate between databases in the same cluster or to replicate "
+"within the same database) will only succeed if the replication slot is not "
+"created as part of the same command. Otherwise, the <command>CREATE "
+"SUBSCRIPTION</command> call will hang. To make this work, create the "
+"replication slot separately (using the function "
+"<function>pg_create_logical_replication_slot</function> with the plugin name "
+"<literal>pgoutput</literal>) and create the subscription using the parameter "
+"<literal>create_slot = false</literal>. See <xref linkend=\"logical-"
+"replication-subscription-examples-deferred-slot\"/> for examples. This is an "
+"implementation restriction that might be lifted in a future release."
+msgstr ""
+"Créer une souscription qui connecte la même instance (par exemple, pour "
+"répliquer entre des bases de données de la même instance ou pour répliquer "
+"dans la même base de données) réussira seulement si le slot de réplication "
+"n'est pas créé dans la même commande. Sinon, l'appel à <command>CREATE "
+"SUBSCRIPTION</command> va pauser. Pour le faire fonctionner, créer le slot de"
+" réplication séparément (en utilisant la fonction "
+"<function>pg_create_logical_replication_slot</function> avec le nom de plugin"
+" <literal>pgoutput</literal>) et créer la souscription en utilisant le "
+"paramètre <literal>create_slot = false</literal>. Voir <xref "
+"linkend=\"logical-replication-subscription-examples-deferred-slot\"/> pour "
+"des exemples. C'est une restriction d'implémentation qui pourrait être "
+"supprimé dans une prochaine version."
+
+#. refentry/refsect1/para
+#: ref/create_subscription.sgml:699
+msgid ""
+"If any table in the publication has a <literal>WHERE</literal> clause, rows "
+"for which the <replaceable class=\"parameter\">expression</replaceable> "
+"evaluates to <literal>false</literal> or <literal>NULL</literal> will not be "
+"published. If the subscription has several publications in which the same "
+"table has been published with different <literal>WHERE</literal> clauses, a "
+"row will be published if any of the expressions (referring to that publish "
+"operation) are satisfied. In the case of different <literal>WHERE</literal> "
+"clauses, if one of the publications has no <literal>WHERE</literal> clause "
+"(referring to that publish operation) or the publication is declared as <link"
+" linkend=\"sql-createpublication-params-for-all-tables\"><literal>FOR ALL "
+"TABLES</literal></link> or <link linkend=\"sql-createpublication-params-for-"
+"tables-in-schema\"><literal>FOR TABLES IN SCHEMA</literal></link>, rows are "
+"always published regardless of the definition of the other expressions. If "
+"the subscriber is a <productname>PostgreSQL</productname> version before 15, "
+"then any row filtering is ignored during the initial data synchronization "
+"phase. For this case, the user might want to consider deleting any initially "
+"copied data that would be incompatible with subsequent filtering. Because "
+"initial data synchronization does not take into account the publication <link"
+" linkend=\"sql-createpublication-params-with-"
+"publish\"><literal>publish</literal></link> parameter when copying existing "
+"table data, some rows may be copied that would not be replicated using DML. "
+"See <xref linkend=\"logical-replication-subscription-examples\"/> for "
+"examples."
+msgstr ""
+"Si une table dans la publication a une clause <literal>WHERE</literal>, les "
+"lignes pour lesquelles l'<replaceable "
+"class=\"parameter\">expression</replaceable> s'évalue à "
+"<literal>false</literal> ou <literal>NULL</literal> ne seront pas publiées. "
+"Si la souscription a plusieurs publications dans lesquelles la même table a "
+"été publiée avec des clauses <literal>WHERE</literal> différentes, une ligne "
+"sera publiée si une des expressions (référant à cette opération de "
+"publication) sera publiée si une des expressions (référant à cette opération "
+"de publication) sont satisfaites. Dans le cas où différentes clauses "
+"<literal>WHERE</literal>, si une des publications n'a pas de clause "
+"<literal>WHERE</literal> (référant à cette opération de publication) ou si la"
+" publication est déclarée <link linkend=\"sql-createpublication-params-for-"
+"all-tables\"><literal>FOR ALL TABLES</literal></link> ou <link linkend=\"sql-"
+"createpublication-params-for-tables-in-schema\"><literal>FOR TABLES IN "
+"SCHEMA</literal></link>, les lignes sont toujours publiées quelque soit la "
+"définition des autres expressions. Si le souscripteur est une version "
+"<productname>PostgreSQL</productname> avant la 15, puis toute ligne filtrante"
+" est ignorée lors de la phase de synchronisation initiale des données. Pour "
+"ce cas, l'utilisateur pourrait vouloir considérer la suppression des données "
+"copiées initialement qui serait incompatible avec un filtrage précédent. "
+"Comme la synchronisation des données ne prend pas en compte le paramètre de "
+"publication <link linkend=\"sql-createpublication-params-with-"
+"publish\"><literal>publish</literal></link> lors de la copie des tables "
+"existantes, certaines lignes pourraient être copiées sans être répliquées en "
+"utilisant DML. Voir <xref linkend=\"logical-replication-subscription-"
+"examples\"/> pour des exemples."
+
+#. refentry/refsect1/para
+#: ref/create_subscription.sgml:725
+msgid ""
+"Subscriptions having several publications in which the same table has been "
+"published with different column lists are not supported."
+msgstr ""
+"Les souscriptions ayant plusieurs publications pour lesquels la même table a "
+"été publiée avec des listes de colonnes différentes ne sont pas supportées."
+
+#. refentry/refsect1/para
+#: ref/create_subscription.sgml:730
+msgid ""
+"We allow non-existent publications to be specified so that users can add "
+"those later. This means <link linkend=\"catalog-pg-"
+"subscription\"><structname>pg_subscription</structname></link> can have non-"
+"existent publications."
+msgstr ""
+"Nous autorisons que des publications inexistantes soient indiquées pour que "
+"les utilisateurs puissent les ajouter après coup. Ceci signifie que <link "
+"linkend=\"catalog-pg-"
+"subscription\"><structname>pg_subscription</structname></link> peut avoir des"
+" publications inexistantes."
+
+#. refentry/refsect1/para
+#: ref/create_subscription.sgml:737
+msgid ""
+"When using a subscription parameter combination of <literal>copy_data = "
+"true</literal> and <literal>origin = NONE</literal>, the initial sync table "
+"data is copied directly from the publisher, meaning that knowledge of the "
+"true origin of that data is not possible. If the publisher also has "
+"subscriptions then the copied table data might have originated from further "
+"upstream. This scenario is detected and a WARNING is logged to the user, but "
+"the warning is only an indication of a potential problem; it is the user's "
+"responsibility to make the necessary checks to ensure the copied data origins"
+" are really as wanted or not."
+msgstr ""
+"Lors de l'utilisation de la combinaison de paramètres de souscription "
+"<literal>copy_data = true</literal> et <literal>origin = NONE</literal>, les "
+"données de table de la synchronisation initiale sont copiées directement à "
+"partir du publieur, ce qui signifie que la connaissance de la vraie origine "
+"de cette donnée n'est pas possible. Si le publieur a aussi des souscriptions,"
+" alors les données de table copiées pourraient avoir pour origine un flux "
+"plus lointain. Ce scénario est détecté et un message d'avertissement est "
+"tracée pour l'utilisateur, mais cet avertissement est seulement une "
+"indication d'un problème potentiel&nbsp;; c'est de la responsabilité de "
+"l'utilisateur de faire les vérifications nécessaires pour s'assurer que "
+"l'origine des données copiées sont bien celles souhaitées."
+
+#. refentry/refsect1/para
+#: ref/create_subscription.sgml:749
+msgid ""
+"To find which tables might potentially include non-local origins (due to "
+"other subscriptions created on the publisher) try this SQL query:"
+msgstr ""
+"Pour trouver les tables incluant potentiellement des origines non locales (à "
+"cause d'autres souscriptions créées sur le publieur), essayez cette requête "
+"SQL&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/create_subscription.sgml:768
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/create_subscription.sgml:771
+msgid ""
+"Create a subscription to a remote server that replicates tables in the "
+"publications <literal>mypublication</literal> and "
+"<literal>insert_only</literal> and starts replicating immediately on commit:"
+msgstr ""
+"Créer une souscription à un serveur distant qui réplique les tables dans la "
+"publication <literal>mypublication</literal> et "
+"<literal>insert_only</literal> et démarre la réplication immédiatement après "
+"le commit :"
+
+#. refentry/refsect1/para
+#: ref/create_subscription.sgml:783
+msgid ""
+"Create a subscription to a remote server that replicates tables in the "
+"<literal>insert_only</literal> publication and does not start replicating "
+"until enabled at a later time."
+msgstr ""
+"Crée une souscription vers un serveur distant qui réplique les tables dans la"
+" publication <literal>insert_only</literal> et ne commence pas la réplication"
+" jusqu'à ce qu'elle soit activée plus tard."
+
+#. refentry/refsect1/title
+#: ref/create_subscription.sgml:795
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/create_subscription.sgml:798
+msgid ""
+"<command>CREATE SUBSCRIPTION</command> is a "
+"<productname>PostgreSQL</productname> extension."
+msgstr ""
+"<command>CREATE SUBSCRIPTION</command> est une extension "
+"<productname>PostgreSQL</productname> au standard SQL."
+
+#. refentry/refsect1/title
+#: ref/create_subscription.sgml:804
+msgid "See Also"
+msgstr "Voir aussi"

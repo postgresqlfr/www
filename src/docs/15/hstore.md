@@ -2,7 +2,7 @@
 title: "F.18. hstore"
 ---
 
-<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 15.19</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules supplémentaires fournis</a></span> » <span class="breadcrumb-node">hstore</span><div class="supported-versions">Supported Versions: <a href="../18/hstore.html">18</a> / <a href="../17/hstore.html">17</a> / <a href="../16/hstore.html">16</a> / <strong>15</strong></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="fuzzystrmatch.html" title="F.17. fuzzystrmatch">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="intagg.html" title="F.19. intagg">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.17. fuzzystrmatch </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 15.19">Sommaire</a></td><td width="40%" align="right" valign="top"> F.19. intagg</td></tr></table></div></div>
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 15.19</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules supplémentaires fournis</a></span> » <span class="breadcrumb-node">hstore</span><div class="supported-versions">Supported Versions: <a href="../18/hstore.html">18</a> / <a href="../17/hstore.html">17</a> / <a href="../16/hstore.html">16</a> / <strong>15</strong></div><nav class="pg-nav"><a class="pg-nav-prev" href="fuzzystrmatch.html" title="F.17. fuzzystrmatch"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> F.17. fuzzystrmatch</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 15.19"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="contrib.html" title="Annexe F. Modules supplémentaires fournis"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/15/hstore.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="intagg.html" title="F.19. intagg">F.19. intagg <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav></div>
 
 ## F\.18\. hstore { id="HSTORE" }
 
@@ -46,12 +46,17 @@ title: "F.18. hstore"
    <code class="type">hstore</code> et il n'y a pas de garantie sur celle qui sera
    conservée :
 
-   </p><pre class="programlisting">
-SELECT 'a=&gt;1,a=&gt;2'::hstore;
+   </p></div>
+
+```sql
+SELECT 'a=>1,a=>2'::hstore;
   hstore
 ----------
- "a"=&gt;"1"
-   </pre><p>
+ "a"=>"1"
+   
+```
+
+<div class="pgContent"><p>
   </p><p>
    Une valeur, mais pas une clé, peut être un <code class="literal">NULL</code> SQL. Par
    exemple :
@@ -535,9 +540,11 @@ SELECT 'a=&gt;1,a=&gt;2'::hstore;
    <code class="type">text</code> peut être indiqué ; il est interprété comme la clé,
    et la valeur correspondante est récupérée ou stockée. Par exemple,
 
-</p><pre class="programlisting">
+</p></div>
+
+```sql
 CREATE TABLE mytable (h hstore);
-INSERT INTO mytable VALUES ('a=&gt;b, c=&gt;d');
+INSERT INTO mytable VALUES ('a=>b, c=>d');
 SELECT h['a'] FROM mytable;
  h
 ---
@@ -548,9 +555,11 @@ UPDATE mytable SET h['c'] = 'new';
 SELECT h FROM mytable;
           h
 ----------------------
- "a"=&gt;"b", "c"=&gt;"new"
+ "a"=>"b", "c"=>"new"
 (1 row)
-</pre><p>
+```
+
+<div class="pgContent"><p>
 
    Une lecture par indice renvoie <code class="literal">NULL</code> si l'indice est
    <code class="literal">NULL</code> ou si la clé n'existe pas dans ce
@@ -567,11 +576,16 @@ SELECT h FROM mytable;
    <code class="type">hstore</code> est supporté par les index GiST et GIN pour les
    opérateurs <code class="literal">@&gt;</code>, <code class="literal">?</code>,
    <code class="literal">?&amp;</code> et <code class="literal">?|</code>. Par exemple :
-  </p><pre class="programlisting">
+  </p></div>
+
+```sql
 CREATE INDEX hidx ON testhstore USING GIST (h);
 
 CREATE INDEX hidx ON testhstore USING GIN (h);
-  </pre><p>
+  
+```
+
+<div class="pgContent"><p>
    La classe d'opérateurs GiST <code class="literal">gist_hstore_ops</code>
    opère une approximation d'un ensemble de clés/valeurs avec une signature bitmap.
    Son paramètre optionnel entier, <code class="literal">siglen</code>,
@@ -584,9 +598,14 @@ CREATE INDEX hidx ON testhstore USING GIN (h);
   </p><p>
    Exemple de création d'un tel index avec une longueur de signature
    de 32 octets :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 CREATE INDEX hidx ON testhstore USING GIST (h gist_hstore_ops(siglen=32));
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p><p>
    <code class="type">hstore</code> supporte aussi les index <code class="type">btree</code> ou
    <code class="type">hash</code> pour l'opérateur <code class="literal">=</code>. Cela permet aux
@@ -596,67 +615,103 @@ CREATE INDEX hidx ON testhstore USING GIST (h gist_hstore_ops(siglen=32));
    pour les valeurs <code class="type">hstore</code> n'est pas particulièrement utile mais
    ces index peuvent servir à des recherches d'équivalence. Créez des
    index de comparaisons <code class="literal">=</code> de la façon suivante :
-  </p><pre class="programlisting">
+  </p></div>
+
+```sql
 CREATE INDEX hidx ON testhstore USING BTREE (h);
 
 CREATE INDEX hidx ON testhstore USING HASH (h);
-  </pre></div>
+  
+```
 
 ### F\.18\.4\. Exemples { id="id-1.11.7.28.8" }
 
 <div class="pgContent"><p>
    Ajouter une clé, ou mettre à jour une clé existante avec une nouvelle
    valeur :
-   </p><pre class="programlisting">
-UPDATE tab SET h['c'] = '3';</pre><p>
+   </p></div>
+
+```sql
+UPDATE tab SET h['c'] = '3';
+```
+
+<div class="pgContent"><p>
    Voici une autre façon de faire la même chose :
-   </p><pre class="programlisting">
-UPDATE tab SET h = h || hstore('c', '3');</pre><p>
+   </p></div>
+
+```sql
+UPDATE tab SET h = h || hstore('c', '3');
+```
+
+<div class="pgContent"><p>
    Si plusieurs clés doivent être ajoutées ou modifiées en une seule
    opération, l'approche par concaténation est plus efficace que par
    indice :
-   </p><pre class="programlisting">
-UPDATE tab SET h = h || hstore(array['q', 'w'], array['11', '12']);</pre><p>
+   </p></div>
+
+```sql
+UPDATE tab SET h = h || hstore(array['q', 'w'], array['11', '12']);
+```
+
+<div class="pgContent"><p>
   </p><p>
    Supprimer une clé :
-  </p><pre class="programlisting">
+  </p></div>
+
+```sql
 UPDATE tab SET h = delete(h, 'k1');
-  </pre><p>
+  
+```
+
+<div class="pgContent"><p>
    Convertir un enregistrement (<code class="type">record</code>) en un <code class="type">hstore</code> :
-  </p><pre class="programlisting">
+  </p></div>
+
+```sql
 CREATE TABLE test (col1 integer, col2 text, col3 text);
 INSERT INTO test VALUES (123, 'foo', 'bar');
 
 SELECT hstore(t) FROM test AS t;
                    hstore
 ---------------------------------------------
- "col1"=&gt;"123", "col2"=&gt;"foo", "col3"=&gt;"bar"
+ "col1"=>"123", "col2"=>"foo", "col3"=>"bar"
 (1 row)
-  </pre><p>
+  
+```
+
+<div class="pgContent"><p>
    Convertir un type <code class="type">hstore</code> en un type <code class="type">record</code>
    prédéfini :
-  </p><pre class="programlisting">
+  </p></div>
+
+```sql
 CREATE TABLE test (col1 integer, col2 text, col3 text);
 
 SELECT * FROM populate_record(null::test,
-                              '"col1"=&gt;"456", "col2"=&gt;"zzz"');
+                              '"col1"=>"456", "col2"=>"zzz"');
  col1 | col2 | col3
 ------+------+------
   456 | zzz  |
 (1 row)
-  </pre><p>
+  
+```
+
+<div class="pgContent"><p>
    Modifier un enregistrement existant en utilisant les valeurs provenant
    d'un <code class="type">hstore</code> :
-  </p><pre class="programlisting">
+  </p></div>
+
+```sql
 CREATE TABLE test (col1 integer, col2 text, col3 text);
 INSERT INTO test VALUES (123, 'foo', 'bar');
 
-SELECT (r).* FROM (SELECT t #= '"col3"=&gt;"baz"' AS r FROM test t) s;
+SELECT (r).* FROM (SELECT t #= '"col3"=>"baz"' AS r FROM test t) s;
  col1 | col2 | col3
 ------+------+------
   123 | foo  | baz
 (1 row)
-  </pre></div>
+  
+```
 
 ### F\.18\.5\. Statistiques { id="id-1.11.7.28.9" }
 
@@ -667,15 +722,27 @@ SELECT (r).* FROM (SELECT t #= '"col3"=&gt;"baz"' AS r FROM test t) s;
    techniques pour vérifier les clés et obtenir des statistiques.
   </p><p>
    Exemple simple :
-  </p><pre class="programlisting">
-SELECT * FROM each('aaa=&gt;bq, b=&gt;NULL, ""=&gt;1');
-  </pre><p>
+  </p></div>
+
+```sql
+SELECT * FROM each('aaa=>bq, b=>NULL, ""=>1');
+  
+```
+
+<div class="pgContent"><p>
    En utilisant une table :
-  </p><pre class="programlisting">
+  </p></div>
+
+```sql
 CREATE TABLE stat AS SELECT (each(h)).key, (each(h)).value FROM testhstore;
-  </pre><p>
+  
+```
+
+<div class="pgContent"><p>
    Statistiques en ligne :
-  </p><pre class="programlisting">
+  </p></div>
+
+```sql
 SELECT key, count(*) FROM
   (SELECT (each(h)).key FROM testhstore) AS stat
   GROUP BY key
@@ -692,7 +759,8 @@ SELECT key, count(*) FROM
  title     |   190
  org       |   189
 ...................
-  </pre></div>
+  
+```
 
 ### F\.18\.6\. Compatibilité { id="id-1.11.7.28.10" }
 
@@ -709,13 +777,23 @@ SELECT key, count(*) FROM
    modifiées par le nouveau code. Il est possible de forcer une mise à jour de
    toutes les valeurs d'une colonne de la table en réalisant la requête
    <code class="literal">UPDATE</code> suivante :
-  </p><pre class="programlisting">
+  </p></div>
+
+```sql
 UPDATE nom_table SET col_hstore = col_hstore || '';
-  </pre><p>
+  
+```
+
+<div class="pgContent"><p>
    Une autre façon de le faire :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 ALTER TABLE nom_table ALTER col_hstore TYPE col_hstore USING hstorecol || '';
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
    La méthode <code class="command">ALTER TABLE</code> requiert un verrou de type
    <code class="literal">ACCESS EXCLUSIVE</code> sur
    la table, mais n'a pas pour résultat un gonflement de la table à cause
@@ -755,4 +833,4 @@ ALTER TABLE nom_table ALTER col_hstore TYPE col_hstore USING hstorecol || '';
   </p><p>
    Améliorations supplémentaires par Andrew Gierth <code class="email">&lt;<a class="email" href="mailto:andrew@tao11.riddles.org.uk">andrew@tao11.riddles.org.uk</a>&gt;</code>,
    Royaume Uni
-  </p></div>
+  </p><nav class="pg-nav pg-nav-bottom"><a class="pg-nav-prev" href="fuzzystrmatch.html" title="F.17. fuzzystrmatch"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> F.17. fuzzystrmatch</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 15.19"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="contrib.html" title="Annexe F. Modules supplémentaires fournis"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/15/hstore.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="intagg.html" title="F.19. intagg">F.19. intagg <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav><div class="pg-correction"><p class="pg-correction-title">Proposer une correction</p><ul><li><strong>Sur le fond</strong> : si vous voyez quelque chose dans la documentation qui n'est pas correct, qui ne correspond pas à votre expérience de la fonctionnalité concernée ou qui demande à être précisé, utilisez <a href="https://www.postgresql.org/account/comments/new/15/hstore.html">ce formulaire</a> pour signaler un problème de documentation au projet PostgreSQL (en anglais).</li><li><strong>Sur la traduction</strong> : si la traduction française est fausse, maladroite ou incomplète, <a href="https://github.com/postgresqlfr/www/edit/main/trad/hstore.po">modifiez le fichier de traduction</a> sur GitHub.</li></ul></div></div>

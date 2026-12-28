@@ -1,0 +1,169 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 22 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/create_tsconfig.sgml:8 ref/create_tsconfig.sgml:12
+msgid "CREATE TEXT SEARCH CONFIGURATION"
+msgstr "CREATE TEXT SEARCH CONFIGURATION"
+
+#. refentry/refmeta
+#: ref/create_tsconfig.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/create_tsconfig.sgml:18
+msgid "<refname>CREATE TEXT SEARCH CONFIGURATION</refname>"
+msgstr "<refname>CREATE TEXT SEARCH CONFIGURATION</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/create_tsconfig.sgml:19
+msgid "define a new text search configuration"
+msgstr "définir une nouvelle configuration de recherche plein texte"
+
+#. refentry/refsect1/title
+#: ref/create_tsconfig.sgml:32
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/create_tsconfig.sgml:35
+msgid ""
+"<command>CREATE TEXT SEARCH CONFIGURATION</command> creates a new text search"
+" configuration. A text search configuration specifies a text search parser "
+"that can divide a string into tokens, plus dictionaries that can be used to "
+"determine which tokens are of interest for searching."
+msgstr ""
+"<command>CREATE TEXT SEARCH CONFIGURATION</command> crée une nouvelle "
+"configuration de recherche plein texte. Une configuration indique l'analyseur"
+" qui peut diviser une chaîne en jetons, ainsi que les dictionnaires pouvant "
+"être utilisés pour déterminer les jetons intéressants à rechercher."
+
+#. refentry/refsect1/para
+#: ref/create_tsconfig.sgml:42
+msgid ""
+"If only the parser is specified, then the new text search configuration "
+"initially has no mappings from token types to dictionaries, and therefore "
+"will ignore all words. Subsequent <command>ALTER TEXT SEARCH "
+"CONFIGURATION</command> commands must be used to create mappings to make the "
+"configuration useful. Alternatively, an existing text search configuration "
+"can be copied."
+msgstr ""
+"Si seul l'analyseur est indiqué, la nouvelle configuration de recherche plein"
+" texte n'a initialement aucune relation entre les types de jeton et les "
+"dictionnaires et, du coup, ignorera tous les mots. De nouveaux appels aux "
+"commandes <command>ALTER TEXT SEARCH CONFIGURATION</command> doivent être "
+"utilisés pour créer les correspondances et rendre la configuration réellement"
+" utile. Autrement, une configuration de recherche plein texte peut être "
+"copiée."
+
+#. refentry/refsect1/para
+#: ref/create_tsconfig.sgml:51
+msgid ""
+"If a schema name is given then the text search configuration is created in "
+"the specified schema. Otherwise it is created in the current schema."
+msgstr ""
+"Si un nom de schéma est précisé, alors le modèle de recherche plein texte est"
+" créé dans le schéma indiqué. Sinon il est créé dans le schéma en cours."
+
+#. refentry/refsect1/para
+#: ref/create_tsconfig.sgml:56
+msgid "The user who defines a text search configuration becomes its owner."
+msgstr ""
+"L'utilisateur qui définit une configuration de recherche plein texte en "
+"devient son propriétaire."
+
+#. refentry/refsect1/para
+#: ref/create_tsconfig.sgml:60
+msgid "Refer to <xref linkend=\"textsearch\"/> for further information."
+msgstr "Voir <xref linkend=\"textsearch\"/> pour plus d'informations."
+
+#. refentry/refsect1/title
+#: ref/create_tsconfig.sgml:65
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_tsconfig.sgml:69
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_tsconfig.sgml:72
+msgid ""
+"The name of the text search configuration to be created. The name can be "
+"schema-qualified."
+msgstr ""
+"Le nom de la configuration de recherche plein texte (pouvant être qualifié du"
+" schéma)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_tsconfig.sgml:79
+msgid "<replaceable class=\"parameter\">parser_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">parser_name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_tsconfig.sgml:82
+msgid "The name of the text search parser to use for this configuration."
+msgstr ""
+"Le nom de l'analyseur de recherche plein texte à utiliser pour cette "
+"configuration."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_tsconfig.sgml:88
+msgid "<replaceable class=\"parameter\">source_config</replaceable>"
+msgstr "<replaceable class=\"parameter\">source_config</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_tsconfig.sgml:91
+msgid "The name of an existing text search configuration to copy."
+msgstr ""
+"Le nom d'une configuration existante de recherche plein texte à copier."
+
+#. refentry/refsect1/title
+#: ref/create_tsconfig.sgml:99
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/create_tsconfig.sgml:102
+msgid ""
+"The <literal>PARSER</literal> and <literal>COPY</literal> options are "
+"mutually exclusive, because when an existing configuration is copied, its "
+"parser selection is copied too."
+msgstr ""
+"Les options <literal>PARSER</literal> et <literal>COPY</literal> sont "
+"mutuellement exclusives car, quand une configuration existante est copiée, sa"
+" sélection de son analyseur est aussi copiée."
+
+#. refentry/refsect1/title
+#: ref/create_tsconfig.sgml:110
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/create_tsconfig.sgml:113
+msgid ""
+"There is no <command>CREATE TEXT SEARCH CONFIGURATION</command> statement in "
+"the SQL standard."
+msgstr ""
+"Il n'existe pas d'instruction <command>CREATE TEXT SEARCH "
+"CONFIGURATION</command> dans le standard SQL."
+
+#. refentry/refsect1/title
+#: ref/create_tsconfig.sgml:119
+msgid "See Also"
+msgstr "Voir aussi"

@@ -2,7 +2,7 @@
 title: "4.1. Structure lexicale"
 ---
 
-<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 15.19</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="sql-syntax.html">Syntaxe SQL</a></span> » <span class="breadcrumb-node">Structure lexicale</span><div class="supported-versions">Supported Versions: <a href="../18/sql-syntax-lexical.html">18</a> / <a href="../17/sql-syntax-lexical.html">17</a> / <a href="../16/sql-syntax-lexical.html">16</a> / <strong>15</strong></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-syntax.html" title="Chapitre 4. Syntaxe SQL">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-syntax.html" title="Chapitre 4. Syntaxe SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-expressions.html" title="4.2. Expressions de valeurs">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 4. Syntaxe SQL </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 15.19">Sommaire</a></td><td width="40%" align="right" valign="top"> 4.2. Expressions de valeurs</td></tr></table></div></div>
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 15.19</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="sql-syntax.html">Syntaxe SQL</a></span> » <span class="breadcrumb-node">Structure lexicale</span><div class="supported-versions">Supported Versions: <a href="../18/sql-syntax-lexical.html">18</a> / <a href="../17/sql-syntax-lexical.html">17</a> / <a href="../16/sql-syntax-lexical.html">16</a> / <strong>15</strong></div><nav class="pg-nav"><a class="pg-nav-prev" href="sql-syntax.html" title="Chapitre 4. Syntaxe SQL"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> Chapitre 4. Syntaxe SQL</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 15.19"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="sql-syntax.html" title="Chapitre 4. Syntaxe SQL"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/15/sql-syntax-lexical.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="sql-expressions.html" title="4.2. Expressions de valeurs">4.2. Expressions de valeurs <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav></div>
 
 ## 4\.1\. Structure lexicale { id="SQL-SYNTAX-LEXICAL" }
 
@@ -23,9 +23,15 @@ title: "4.1. Structure lexicale"
   </p><p>
    Par exemple, ce qui suit est (syntaxiquement) valide pour une entrée
    SQL :
-   </p><pre class="programlisting">SELECT * FROM MA_TABLE;
+   </p></div>
+
+```sql
+SELECT * FROM MA_TABLE;
 UPDATE MA_TABLE SET A = 5;
-INSERT INTO MA_TABLE VALUES (3, 'salut ici');</pre><p>
+INSERT INTO MA_TABLE VALUES (3, 'salut ici');
+```
+
+<div class="pgContent"><p>
     C'est une séquence de trois commandes, une par ligne (bien que cela ne soit
     pas requis , plusieurs commandes peuvent se trouver sur une même ligne
     et une commande peut se répartir sur plusieurs lignes).
@@ -87,12 +93,30 @@ INSERT INTO MA_TABLE VALUES (3, 'salut ici');</pre><p>
     <a id="id-1.5.3.5.8.8.1" class="indexterm"></a>
     Les mots-clés et les identificateurs sans guillemets doubles sont
     insensibles à la casse. Du coup :
-</p><pre class="programlisting">UPDATE MA_TABLE SET A = 5;</pre><p>
+</p></div>
+
+```sql
+UPDATE MA_TABLE SET A = 5;
+```
+
+<div class="pgContent"><p>
     peut aussi s'écrire de cette façon :
-</p><pre class="programlisting">uPDaTE ma_TabLE SeT a = 5;</pre><p>
+</p></div>
+
+```sql
+uPDaTE ma_TabLE SeT a = 5;
+```
+
+<div class="pgContent"><p>
     Une convention couramment utilisée revient à écrire les mots-clés en
     majuscule et les noms en minuscule, c'est-à-dire :
-</p><pre class="programlisting">UPDATE ma_table SET a = 5;</pre><p>
+</p></div>
+
+```sql
+UPDATE ma_table SET a = 5;
+```
+
+<div class="pgContent"><p>
    </p><p>
     <a id="id-1.5.3.5.8.9.1" class="indexterm"></a>
     Voici un deuxième type d'identificateur : l'<em class="firstterm">identificateur
@@ -106,7 +130,13 @@ INSERT INTO MA_TABLE VALUES (3, 'salut ici');</pre><p>
     coup, pourrait provoquer une erreur d'analyse lorsqu'il est utilisé alors
     qu'un nom de table ou de colonne est attendu. L'exemple peut être écrit avec
     des identificateurs entre guillemets comme ceci :
-</p><pre class="programlisting">UPDATE "ma_table" SET "a" = 5;</pre><p>
+</p></div>
+
+```sql
+UPDATE "ma_table" SET "a" = 5;
+```
+
+<div class="pgContent"><p>
    </p><p>
     Les identificateurs entre guillemets peuvent contenir tout caractère autre
     que celui de code 0. (Pour inclure un guillemet double, écrivez deux
@@ -208,12 +238,30 @@ U&amp;"d!0061t!+000061" UESCAPE '!'
      au moins une nouvelle ligne</em></span> sont concaténées et traitées
     réellement comme si la chaîne avait été écrite dans une constante. Par
     exemple :
-    </p><pre class="programlisting">SELECT 'foo'
-'bar';</pre><p>
+    </p></div>
+
+```sql
+SELECT 'foo'
+'bar';
+```
+
+<div class="pgContent"><p>
      est équivalent à :
-</p><pre class="programlisting">SELECT 'foobar';</pre><p>
+</p></div>
+
+```sql
+SELECT 'foobar';
+```
+
+<div class="pgContent"><p>
      mais :
-</p><pre class="programlisting">SELECT 'foo'      'bar';</pre><p>
+</p></div>
+
+```sql
+SELECT 'foo'      'bar';
+```
+
+<div class="pgContent"><p>
      n'a pas une syntaxe valide (ce comportement légèrement bizarre est spécifié
      par le standard <acronym class="acronym">SQL</acronym> ;
      <span class="productname">PostgreSQL</span> suit le standard).
@@ -620,12 +668,24 @@ CAST ( '<em class="replaceable"><code>chaîne</code></em>' AS <em class="replace
 <div class="pgContent"><a id="id-1.5.3.5.12.2" class="indexterm"></a><p>
     Un commentaire est une séquence de caractères commençant avec deux tirets
     et s'étendant jusqu'à la fin de la ligne, par exemple :
-</p><pre class="programlisting">-- Ceci est un commentaire standard en SQL</pre><p>
+</p></div>
+
+```sql
+-- Ceci est un commentaire standard en SQL
+```
+
+<div class="pgContent"><p>
    </p><p>
     Autrement, les blocs de commentaires style C peuvent être utilisés :
-</p><pre class="programlisting">/* commentaires multilignes
+</p></div>
+
+```sql
+/* commentaires multilignes
  * et imbriqués: /* bloc de commentaire imbriqué */
- */</pre><p>
+ */
+```
+
+<div class="pgContent"><p>
     où le commentaire commence avec <code class="literal">/*</code> et s'étend jusqu'à
     l'occurrence de <code class="literal">*/</code>. Ces blocs de commentaires
     s'imbriquent, comme spécifié dans le standard SQL, mais pas comme dans le
@@ -659,7 +719,13 @@ CAST ( '<em class="replaceable"><code>chaîne</code></em>' AS <em class="replace
    </p><p>
     Lorsqu'un nom d'opérateur qualifié par un schéma est utilisé dans la syntaxe
     <code class="literal">OPERATOR</code>, comme dans :
-</p><pre class="programlisting">SELECT 3 OPERATOR(pg_catalog.+) 4;</pre><p>
+</p></div>
+
+```sql
+SELECT 3 OPERATOR(pg_catalog.+) 4;
+```
+
+<div class="pgContent"><p>
     la construction <code class="literal">OPERATOR</code> est prise pour avoir la
     précédence par défaut affichée dans le <a class="xref" href="sql-syntax-lexical.html#SQL-PRECEDENCE-TABLE" title="Tableau 4.2. Précédence des opérateurs (du plus haut vers le plus bas)">Tableau 4.2</a>
     pour les opérateurs <span class="quote">« <span class="quote">autres</span> »</span>. Ceci est vrai, quel que soit le nom
@@ -683,4 +749,4 @@ CAST ( '<em class="replaceable"><code>chaîne</code></em>' AS <em class="replace
      corriger le problème. Néanmoins, il existe des cas particuliers où une
      requête pourrait voir son comportement changé sans qu'une erreur
      d'analyse soit renvoyée.
-    </p></div></div>
+    </p></div><nav class="pg-nav pg-nav-bottom"><a class="pg-nav-prev" href="sql-syntax.html" title="Chapitre 4. Syntaxe SQL"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> Chapitre 4. Syntaxe SQL</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 15.19"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="sql-syntax.html" title="Chapitre 4. Syntaxe SQL"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/15/sql-syntax-lexical.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="sql-expressions.html" title="4.2. Expressions de valeurs">4.2. Expressions de valeurs <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav><div class="pg-correction"><p class="pg-correction-title">Proposer une correction</p><ul><li><strong>Sur le fond</strong> : si vous voyez quelque chose dans la documentation qui n'est pas correct, qui ne correspond pas à votre expérience de la fonctionnalité concernée ou qui demande à être précisé, utilisez <a href="https://www.postgresql.org/account/comments/new/15/sql-syntax-lexical.html">ce formulaire</a> pour signaler un problème de documentation au projet PostgreSQL (en anglais).</li><li><strong>Sur la traduction</strong> : si la traduction française est fausse, maladroite ou incomplète, <a href="https://github.com/postgresqlfr/www/edit/main/trad/syntax.po">modifiez le fichier de traduction</a> sur GitHub.</li></ul></div></div>

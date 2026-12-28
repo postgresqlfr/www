@@ -1,0 +1,174 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 22 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/alter_tablespace.sgml:8 ref/alter_tablespace.sgml:12
+msgid "ALTER TABLESPACE"
+msgstr "ALTER TABLESPACE"
+
+#. refentry/refmeta
+#: ref/alter_tablespace.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/alter_tablespace.sgml:18
+msgid "<refname>ALTER TABLESPACE</refname>"
+msgstr "<refname>ALTER TABLESPACE</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/alter_tablespace.sgml:19
+msgid "change the definition of a tablespace"
+msgstr "Modifier la définition d'un tablespace"
+
+#. refentry/refsect1/title
+#: ref/alter_tablespace.sgml:32
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/alter_tablespace.sgml:35
+msgid ""
+"<command>ALTER TABLESPACE</command> can be used to change the definition of a"
+" tablespace."
+msgstr ""
+"<command>ALTER TABLESPACE</command> modifie la définition d'un tablespace."
+
+#. refentry/refsect1/para
+#: ref/alter_tablespace.sgml:40
+msgid ""
+"You must own the tablespace to change the definition of a tablespace. To "
+"alter the owner, you must also be able to <literal>SET ROLE</literal> to the "
+"new owning role. (Note that superusers have these privileges automatically.)"
+msgstr ""
+"Seul le propriétaire du tablespace peut changer la définition d'un "
+"tablespace. Pour modifier le propriétaire, vous devez être capable d'utiliser"
+" <literal>SET ROLE</literal> vers le nouveau rôle propriétaire (les "
+"superutilisateurs ont automatiquement tous ces droits)."
+
+#. refentry/refsect1/title
+#: ref/alter_tablespace.sgml:49
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_tablespace.sgml:53
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_tablespace.sgml:56
+msgid "The name of an existing tablespace."
+msgstr "Le nom du tablespace."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_tablespace.sgml:62
+msgid "<replaceable class=\"parameter\">new_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_nom</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_tablespace.sgml:65
+msgid ""
+"The new name of the tablespace. The new name cannot begin with "
+"<literal>pg_</literal>, as such names are reserved for system tablespaces."
+msgstr ""
+"Le nouveau nom du tablespace. Le nouveau nom ne peut pas débuter par "
+"<literal>pg_</literal> car ces noms sont réservés aux tablespaces système."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_tablespace.sgml:73
+msgid "<replaceable class=\"parameter\">new_owner</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_propriétaire</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_tablespace.sgml:76
+msgid "The new owner of the tablespace."
+msgstr "Le nouveau propriétaire du tablespace."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_tablespace.sgml:82
+msgid "<replaceable class=\"parameter\">tablespace_option</replaceable>"
+msgstr "<replaceable class=\"parameter\">option_tablespace</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_tablespace.sgml:85
+msgid ""
+"A tablespace parameter to be set or reset. Currently, the only available "
+"parameters are <varname>seq_page_cost</varname>, "
+"<varname>random_page_cost</varname>, "
+"<varname>effective_io_concurrency</varname> and "
+"<varname>maintenance_io_concurrency</varname>. Setting these values for a "
+"particular tablespace will override the planner's usual estimate of the cost "
+"of reading pages from tables in that tablespace, and how many concurrent I/Os"
+" are issued, as established by the configuration parameters of the same name "
+"(see <xref linkend=\"guc-seq-page-cost\"/>, <xref linkend=\"guc-random-page-"
+"cost\"/>, <xref linkend=\"guc-effective-io-concurrency\"/>, <xref "
+"linkend=\"guc-maintenance-io-concurrency\"/>). This may be useful if one "
+"tablespace is located on a disk which is faster or slower than the remainder "
+"of the I/O subsystem."
+msgstr ""
+"Un paramètre du tablespace à configurer ou réinitialiser. Actuellement, les "
+"seuls paramètres disponibles sont <varname>seq_page_cost</varname> "
+"<varname>random_page_cost</varname>, "
+"<varname>effective_io_concurrency</varname> et "
+"<varname>maintenance_io_concurrency</varname>. Configurer une valeur pour un "
+"tablespace particulier surchargera l'estimation habituelle du planificateur "
+"pour le coût de lecture de pages pour les tables du tablespace, et le nombre "
+"d'I/O en parallèle, comme indiqué par les paramètres de configuration du même"
+" nom (voir <xref linkend=\"guc-seq-page-cost\"/>, <xref linkend=\"guc-random-"
+"page-cost\"/>, <xref linkend=\"guc-effective-io-concurrency\"/>, <xref "
+"linkend=\"guc-maintenance-io-concurrency\"/>). Ceci peut être utile si un "
+"tablespace se trouve sur un disque qui est plus rapide ou plus lent du reste "
+"du système d'entrées/sorties."
+
+#. refentry/refsect1/title
+#: ref/alter_tablespace.sgml:107
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/alter_tablespace.sgml:110
+msgid ""
+"Rename tablespace <literal>index_space</literal> to "
+"<literal>fast_raid</literal>:"
+msgstr ""
+"Renommer le tablespace <literal>espace_index</literal> en "
+"<literal>raid_rapide</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_tablespace.sgml:117
+msgid "Change the owner of tablespace <literal>index_space</literal>:"
+msgstr ""
+"Modifier le propriétaire du tablespace <literal>espace_index</literal>&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/alter_tablespace.sgml:124
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/alter_tablespace.sgml:127
+msgid ""
+"There is no <command>ALTER TABLESPACE</command> statement in the SQL "
+"standard."
+msgstr ""
+"Il n'existe pas d'instruction <command>ALTER TABLESPACE</command> dans le "
+"standard SQL."
+
+#. refentry/refsect1/title
+#: ref/alter_tablespace.sgml:133
+msgid "See Also"
+msgstr "Voir aussi"

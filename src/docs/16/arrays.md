@@ -2,7 +2,7 @@
 title: "8.15. Tableaux"
 ---
 
-<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="datatype.html">Types de données</a></span> » <span class="breadcrumb-node">Tableaux</span><div class="supported-versions">Supported Versions: <a href="../18/arrays.html">18</a> / <a href="../17/arrays.html">17</a> / <strong>16</strong> / <a href="../15/arrays.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="datatype-json.html" title="8.14. Types JSON">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="datatype.html" title="Chapitre 8. Types de données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="rowtypes.html" title="8.16. Types composites">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">8.14. Types <acronym class="acronym">JSON</acronym> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 8.16. Types composites</td></tr></table></div></div>
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="datatype.html">Types de données</a></span> » <span class="breadcrumb-node">Tableaux</span><div class="supported-versions">Supported Versions: <a href="../18/arrays.html">18</a> / <a href="../17/arrays.html">17</a> / <strong>16</strong> / <a href="../15/arrays.html">15</a></div><nav class="pg-nav"><a class="pg-nav-prev" href="datatype-json.html" title="8.14. Types JSON"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> 8.14. Types JSON</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 16.15"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="datatype.html" title="Chapitre 8. Types de données"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/16/arrays.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="rowtypes.html" title="8.16. Types composites">8.16. Types composites <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav></div>
 
 ## 8\.15\. Tableaux { id="ARRAYS" }
 
@@ -18,11 +18,17 @@ title: "8.15. Tableaux"
 <div class="pgContent"><a id="id-1.5.7.23.4.2" class="indexterm"></a><p>
    La création de la table suivante permet d'illustrer l'utilisation des types
    tableaux :
-   </p><pre class="programlisting">CREATE TABLE sal_emp (
+   </p></div>
+
+```sql
+CREATE TABLE sal_emp (
     nom              text,
     paye_par_semaine integer[],
     planning         text[][]
-);</pre><p>
+);
+```
+
+<div class="pgContent"><p>
   Comme indiqué ci-dessus, un type de données tableau est nommé en ajoutant des
   crochets (<code class="literal">[]</code>) au type de données des éléments du tableau. La
   commande ci-dessus crée une table nommée <code class="structname">sal_emp</code>
@@ -36,9 +42,15 @@ title: "8.15. Tableaux"
   La syntaxe de <code class="command">CREATE TABLE</code> permet de préciser la taille
   exacte des tableaux, par exemple :
 
-</p><pre class="programlisting">CREATE TABLE tictactoe (
+</p></div>
+
+```sql
+CREATE TABLE tictactoe (
     carres   integer[3][3]
-);</pre><p>
+);
+```
+
+<div class="pgContent"><p>
 
   Néanmoins, l'implantation actuelle ignore toute limite fournie pour la taille
   du tableau, c'est-à-dire que le comportement est identique à celui des
@@ -102,7 +114,10 @@ title: "8.15. Tableaux"
   </p><p>
   Quelques instructions <code class="command">INSERT</code> :
 
-</p><pre class="programlisting">INSERT INTO sal_emp
+</p></div>
+
+```sql
+INSERT INTO sal_emp
     VALUES ('Bill',
     '{10000, 10000, 10000, 10000}',
     '{{"rendez-vous", "repas"}, {"entrainement", "présentation"}}');
@@ -110,31 +125,48 @@ title: "8.15. Tableaux"
 INSERT INTO sal_emp
     VALUES ('Carol',
     '{20000, 25000, 25000, 25000}',
-    '{{"petit-déjeuner", "consultation"}, {"rendez-vous", "repas"}}');</pre><p>
+    '{{"petit-déjeuner", "consultation"}, {"rendez-vous", "repas"}}');
+```
+
+<div class="pgContent"><p>
  </p><p>
   Le résultat des deux insertions précédentes ressemble à :
-</p><pre class="programlisting">SELECT * FROM sal_emp;
+</p></div>
+
+```sql
+SELECT * FROM sal_emp;
  nom   |      paye_par_semaine     |      planning
 -------+---------------------------+--------------------
 Bill   | {10000,10000,10000,10000} | {{rendez-vous,repas},{entrainement,présentation}}
 Carol  | {20000,25000,25000,25000} | {{petit-déjeuner,consultation},{rendez-vous,repas}}
-(2 rows)</pre><p>
+(2 rows)
+```
+
+<div class="pgContent"><p>
  </p><p>
   Les tableaux multidimensionnels doivent avoir des échelles correspondantes
   pour chaque dimension. Une différence cause la levée d'une erreur. Par
   exemple :
 
-</p><pre class="programlisting">
+</p></div>
+
+```sql
 INSERT INTO sal_emp
     VALUES ('Bill',
     '{10000, 10000, 10000, 10000}',
     '{{"rendez-vous", "repas"}, {"rendez-vous"}}');
 ERROR:  multidimensional arrays must have array expressions with matching dimensions
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p><p>
    La syntaxe du constructeur <code class="literal">ARRAY</code> peut aussi être
    utilisée :
-   </p><pre class="programlisting">INSERT INTO sal_emp
+   </p></div>
+
+```sql
+INSERT INTO sal_emp
     VALUES ('Bill',
     ARRAY[10000, 10000, 10000, 10000],
     ARRAY[['rendez-vous', 'repas'], ['entrainement','présentation']]);
@@ -142,7 +174,10 @@ ERROR:  multidimensional arrays must have array expressions with matching dimens
 INSERT INTO sal_emp
     VALUES ('Carol',
     ARRAY[20000, 25000, 25000, 25000],
-    ARRAY[['petit-déjeuner', 'consultation'], ['rendez-vous', 'repas']]);</pre><p>
+    ARRAY[['petit-déjeuner', 'consultation'], ['rendez-vous', 'repas']]);
+```
+
+<div class="pgContent"><p>
  </p><p>
   Les éléments du tableau sont des constantes SQL ordinaires ou
   des expressions ; par exemple, les chaînes de caractères littérales sont
@@ -159,12 +194,18 @@ INSERT INTO sal_emp
   Cette requête retrouve le nom des employés dont la paye a
   changé au cours de la deuxième semaine :
 
-</p><pre class="programlisting">SELECT nom FROM sal_emp WHERE paye_par_semaine[1] &lt;&gt; paye_par_semaine[2];
+</p></div>
+
+```sql
+SELECT nom FROM sal_emp WHERE paye_par_semaine[1] <> paye_par_semaine[2];
 
  nom
 -------
  Carol
-(1 row)</pre><p>
+(1 row)
+```
+
+<div class="pgContent"><p>
 
   Les indices du tableau sont écrits entre crochets. Par défaut,
   <span class="productname">PostgreSQL</span> utilise la convention des indices
@@ -175,13 +216,19 @@ INSERT INTO sal_emp
   Récupérer la paye de la troisième semaine de tous les
   employés :
 
-</p><pre class="programlisting">SELECT paye_par_semaine[3] FROM sal_emp;
+</p></div>
+
+```sql
+SELECT paye_par_semaine[3] FROM sal_emp;
 
  paye_par_semaine
 ------------------
           10000
           25000
-(2 rows)</pre><p>
+(2 rows)
+```
+
+<div class="pgContent"><p>
  </p><p>
   Il est également possible d'accéder à des parties rectangulaires arbitraires ou à des
   sous-tableaux. Une partie de tableau est indiquée par l'écriture
@@ -190,12 +237,18 @@ INSERT INTO sal_emp
   le premier élément du planning de Bill pour les deux premiers jours de la
   semaine :
 
-</p><pre class="programlisting">SELECT planning[1:2][1:1] FROM sal_emp WHERE nom = 'Bill';
+</p></div>
+
+```sql
+SELECT planning[1:2][1:1] FROM sal_emp WHERE nom = 'Bill';
 
       planning
 --------------------
  {{rendez-vous},{entrainement}}
-(1 row)</pre><p>
+(1 row)
+```
+
+<div class="pgContent"><p>
 
   Si l'une des dimensions est écrite comme une partie, c'est-à-dire si elle contient
   le caractère deux-points, alors toutes les dimensions sont traitées comme
@@ -204,12 +257,18 @@ INSERT INTO sal_emp
   au nombre indiqué. Par exemple, <code class="literal">[2]</code> est traitée comme
   <code class="literal">[1:2]</code>, comme le montre cet exemple :
 
-</p><pre class="programlisting">SELECT planning[1:2][2] FROM sal_emp WHERE nom = 'Bill';
+</p></div>
+
+```sql
+SELECT planning[1:2][2] FROM sal_emp WHERE nom = 'Bill';
 
          planning
 ---------------------------
  {{rendez-vous,repas},{entrainement,présentation}}
-(1 row)</pre><p>
+(1 row)
+```
+
+<div class="pgContent"><p>
 
   Pour éviter toute confusion avec le cas sans indice, il est préférable d'utiliser
   la syntaxe avec indice pour toutes les dimensions, c'est-à-dire
@@ -220,7 +279,9 @@ INSERT INTO sal_emp
   est remplacée par la limite basse ou haute des dimensions du tableau.
   Par exemple :
 
-</p><pre class="programlisting">
+</p></div>
+
+```sql
 SELECT planning[:2][2:] FROM sal_emp WHERE nom = 'Bill';
 
         planning
@@ -234,7 +295,10 @@ SELECT planning[:][1:1] FROM sal_emp WHERE nom = 'Bill';
 ------------------------
  {{meeting},{training}}
 (1 row)
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p><p>
    Une expression indicée de tableau retourne NULL si le tableau ou une
    des expressions est NULL. De plus, NULL est renvoyé si un indice se trouve en
@@ -259,12 +323,18 @@ SELECT planning[:][1:1] FROM sal_emp WHERE nom = 'Bill';
    Les dimensions actuelles de toute valeur de type tableau sont disponibles avec la
    fonction <code class="function">array_dims</code> :
 
-   </p><pre class="programlisting">SELECT array_dims(planning) FROM sal_emp WHERE nom = 'Carol';
+   </p></div>
+
+```sql
+SELECT array_dims(planning) FROM sal_emp WHERE nom = 'Carol';
 
  array_dims
 ------------
  [1:2][1:2]
-(1 row)</pre><p>
+(1 row)
+```
+
+<div class="pgContent"><p>
 
   <code class="function">array_dims</code> donne un résultat de type <code class="type">text</code>,
   ce qui est pratique à lire, mais peut s'avérer plus difficile à interpréter
@@ -274,37 +344,53 @@ SELECT planning[:][1:1] FROM sal_emp WHERE nom = 'Bill';
   renvoient respectivement la limite haute et la limite basse du tableau
   précisé :
 
-</p><pre class="programlisting">SELECT array_upper(planning, 1) FROM sal_emp WHERE nom = 'Carol';
+</p></div>
+
+```sql
+SELECT array_upper(planning, 1) FROM sal_emp WHERE nom = 'Carol';
 
  array_upper
 -------------
            2
-(1 row)</pre><p>
+(1 row)
+```
+
+<div class="pgContent"><p>
 
  <code class="function">array_length</code> renverra la longueur de la dimension indiquée
  pour le tableau :
 
-</p><pre class="programlisting">
+</p></div>
+
+```sql
 SELECT array_length(planning, 1) FROM sal_emp WHERE nom = 'Carol';
 
  array_length
 --------------
             2
 (1 row)
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
 
    <code class="function">cardinality</code> renvoie le nombre total d'éléments d'un tableau
    sur toutes ses dimensions. Autrement dit, c'est le nombre de lignes que renverrait
    un appel à la fonction <code class="function">unnest</code> :
 
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 SELECT cardinality(planning) FROM sal_emp WHERE nom = 'Carol';
 
  cardinality
 -------------
            4
 (1 row)
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p></div>
 
 ### 8\.15\.4\. Modification de tableaux { id="ARRAYS-MODIFYING" }
@@ -312,23 +398,47 @@ SELECT cardinality(planning) FROM sal_emp WHERE nom = 'Carol';
 <div class="pgContent"><a id="id-1.5.7.23.7.2" class="indexterm"></a><p>
    La valeur d'un tableau peut être complètement remplacée :
 
-   </p><pre class="programlisting">UPDATE sal_emp SET paye_par_semaine = '{25000,25000,27000,27000}'
-    WHERE nom = 'Carol';</pre><p>
+   </p></div>
+
+```sql
+UPDATE sal_emp SET paye_par_semaine = '{25000,25000,27000,27000}'
+    WHERE nom = 'Carol';
+```
+
+<div class="pgContent"><p>
 
   ou en utilisant la syntaxe de l'expression <code class="literal">ARRAY</code> :
 
-</p><pre class="programlisting">UPDATE sal_emp SET paye_par_semaine = ARRAY[25000,25000,27000,27000]
-    WHERE nom = 'Carol';</pre><p>
+</p></div>
+
+```sql
+UPDATE sal_emp SET paye_par_semaine = ARRAY[25000,25000,27000,27000]
+    WHERE nom = 'Carol';
+```
+
+<div class="pgContent"><p>
 
   On peut aussi mettre à jour un seul élément d'un tableau :
 
-</p><pre class="programlisting">UPDATE sal_emp SET paye_par_semaine[4] = 15000
-    WHERE nom = 'Bill';</pre><p>
+</p></div>
+
+```sql
+UPDATE sal_emp SET paye_par_semaine[4] = 15000
+    WHERE nom = 'Bill';
+```
+
+<div class="pgContent"><p>
 
   ou faire une mise à jour par tranche :
 
-</p><pre class="programlisting">UPDATE sal_emp SET paye_par_semaine[1:2] = '{27000,27000}'
-    WHERE nom = 'Carol';</pre><p>
+</p></div>
+
+```sql
+UPDATE sal_emp SET paye_par_semaine[1:2] = '{27000,27000}'
+    WHERE nom = 'Carol';
+```
+
+<div class="pgContent"><p>
 
   Les syntaxes des indices avec la <em class="replaceable"><code>limite basse</code></em>
   et/ou la limite <em class="replaceable"><code>upper-bound</code></em> omise peuvent aussi
@@ -353,7 +463,10 @@ SELECT cardinality(planning) FROM sal_emp WHERE nom = 'Carol';
   Les valeurs de nouveaux tableaux peuvent aussi être construites en utilisant
   l'opérateur de concaténation,
   <code class="literal">||</code> :
-</p><pre class="programlisting">SELECT ARRAY[1,2] || ARRAY[3,4];
+</p></div>
+
+```sql
+SELECT ARRAY[1,2] || ARRAY[3,4];
    ?column?
 ---------------
  {1,2,3,4}
@@ -363,7 +476,10 @@ SELECT ARRAY[5,6] || ARRAY[[1,2],[3,4]];
       ?column?
 ---------------------
  {{5,6},{1,2},{3,4}}
-(1 row)</pre><p>
+(1 row)
+```
+
+<div class="pgContent"><p>
 </p><p>
   L'opérateur de concaténation autorise un élément à être placé au début ou à
   la fin d'un tableau à une dimension. Il accepte aussi deux tableaux à
@@ -373,7 +489,10 @@ SELECT ARRAY[5,6] || ARRAY[[1,2],[3,4]];
   Quand un élément seul est poussé soit au début soit à la fin d'un tableau à
   une dimension, le résultat est un tableau avec le même indice bas que l'opérande
   du tableau. Par exemple :
-</p><pre class="programlisting">SELECT array_dims(1 || '[0:1]={2,3}'::int[]);
+</p></div>
+
+```sql
+SELECT array_dims(1 || '[0:1]={2,3}'::int[]);
  array_dims
 ------------
  [0:2]
@@ -383,13 +502,19 @@ SELECT array_dims(ARRAY[1,2] || 3);
  array_dims
 ------------
  [1:3]
-(1 row)</pre><p>
+(1 row)
+```
+
+<div class="pgContent"><p>
  </p><p>
   Lorsque deux tableaux ayant un même nombre de dimensions sont concaténés, le
   résultat conserve la limite inférieure de l'opérande gauche. Le résultat est
   un tableau comprenant chaque élément de l'opérande gauche suivi de chaque
   élément de l'opérande droit. Par exemple :
-</p><pre class="programlisting">SELECT array_dims(ARRAY[1,2] || ARRAY[3,4,5]);
+</p></div>
+
+```sql
+SELECT array_dims(ARRAY[1,2] || ARRAY[3,4,5]);
  array_dims
 ------------
  [1:5]
@@ -399,18 +524,27 @@ SELECT array_dims(ARRAY[[1,2],[3,4]] || ARRAY[[5,6],[7,8],[9,0]]);
  array_dims
 ------------
  [1:5][1:2]
-(1 row)</pre><p>
+(1 row)
+```
+
+<div class="pgContent"><p>
  </p><p>
   Lorsqu'un tableau à <em class="replaceable"><code>N</code></em> dimensions est placé au début ou à la
   fin d'un tableau à <em class="replaceable"><code>N+1</code></em> dimensions, le résultat est analogue au
   cas ci-dessus. Chaque sous-tableau de dimension <em class="replaceable"><code>N</code></em> est en
   quelque sorte un élément de la dimension externe d'un tableau à
   <em class="replaceable"><code>N+1</code></em> dimensions. Par exemple :
-</p><pre class="programlisting">SELECT array_dims(ARRAY[1,2] || ARRAY[[3,4],[5,6]]);
+</p></div>
+
+```sql
+SELECT array_dims(ARRAY[1,2] || ARRAY[[3,4],[5,6]]);
  array_dims
 ------------
  [1:3][1:2]
-(1 row)</pre><p>
+(1 row)
+```
+
+<div class="pgContent"><p>
  </p><p>
   Un tableau peut aussi être construit en utilisant les fonctions
   <code class="function">array_prepend</code>, <code class="function">array_append</code>
@@ -418,7 +552,10 @@ SELECT array_dims(ARRAY[[1,2],[3,4]] || ARRAY[[5,6],[7,8],[9,0]]);
   tableaux à une dimension alors que <code class="function">array_cat</code> supporte les
   tableaux multidimensionnels. Quelques exemples :
 
-</p><pre class="programlisting">SELECT array_prepend(1, ARRAY[2,3]);
+</p></div>
+
+```sql
+SELECT array_prepend(1, ARRAY[2,3]);
  array_prepend
 ---------------
  {1,2,3}
@@ -445,7 +582,10 @@ SELECT array_cat(ARRAY[[1,2],[3,4]], ARRAY[5,6]);
 SELECT array_cat(ARRAY[5,6], ARRAY[[1,2],[3,4]]);
       array_cat
 ---------------------
- {{5,6},{1,2},{3,4}}</pre><p>
+ {{5,6},{1,2},{3,4}}
+```
+
+<div class="pgContent"><p>
  </p><p>
   Dans les cas simples, l'opération de concaténation discutée ci-dessus est
   préférée à l'utilisation directe de ces fonctions. Néanmoins, comme
@@ -453,7 +593,9 @@ SELECT array_cat(ARRAY[5,6], ARRAY[[1,2],[3,4]]);
   certaines utilisations peuvent bénéficier de l'utilisation d'une fonction
   pour éviter toute ambiguïté. Par exemple :
 
-</p><pre class="programlisting">
+</p></div>
+
+```sql
 SELECT ARRAY[1, 2] || '{3, 4}';  -- le littéral non typé est pris pour un tableau
  ?column?
 -----------
@@ -472,7 +614,10 @@ SELECT array_append(ARRAY[1, 2], NULL);    -- ceci peut être voulu
  array_append
 --------------
  {1,2,NULL}
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
 
    Dans l'exemple ci-dessus, l'analyseur voit un tableau d'entiers d'un côté de
    l'opérateur de concaténation et une constante de type indéterminé de
@@ -493,34 +638,57 @@ SELECT array_append(ARRAY[1, 2], NULL);    -- ceci peut être voulu
    dans le tableau. Ceci peut se faire à la main lorsque la taille du
    tableau est connue. Par exemple :
 
-   </p><pre class="programlisting">SELECT * FROM sal_emp WHERE paye_par_semaine[1] = 10000 OR
+   </p></div>
+
+```sql
+SELECT * FROM sal_emp WHERE paye_par_semaine[1] = 10000 OR
                             paye_par_semaine[2] = 10000 OR
                             paye_par_semaine[3] = 10000 OR
-                            paye_par_semaine[4] = 10000;</pre><p>
+                            paye_par_semaine[4] = 10000;
+```
+
+<div class="pgContent"><p>
 
   Ceci devient toutefois rapidement fastidieux pour les gros tableaux et n'est
   pas très utile si la taille du tableau n'est pas connue. Une autre méthode
   est décrite dans la <a class="xref" href="functions-comparisons.html" title="9.24. Comparaisons de ligne et de tableau">Section 9.24</a>. La requête ci-dessus
   est remplaçable par :
 
-</p><pre class="programlisting">SELECT * FROM sal_emp WHERE 10000 = ANY (paye_par_semaine);</pre><p>
+</p></div>
+
+```sql
+SELECT * FROM sal_emp WHERE 10000 = ANY (paye_par_semaine);
+```
+
+<div class="pgContent"><p>
 
   De la même façon, on trouve les lignes où le tableau n'a que des valeurs
   égales à 10000 avec :
 
-</p><pre class="programlisting">SELECT * FROM sal_emp WHERE 10000 = ALL (paye_par_semaine);</pre><p>
+</p></div>
+
+```sql
+SELECT * FROM sal_emp WHERE 10000 = ALL (paye_par_semaine);
+```
+
+<div class="pgContent"><p>
 
  </p><p>
   Sinon, la fonction <code class="function">generate_subscripts</code> peut être utilisée.
   Par exemple :
 
-</p><pre class="programlisting">
+</p></div>
+
+```sql
 SELECT * FROM
    (SELECT paye_par_semaine,
            generate_subscripts(paye_par_semaine, 1) AS s
       FROM sal_emp) AS foo
  WHERE paye_par_semaine[s] = 10000;
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
 
    Cette fonction est décrite dans <a class="xref" href="functions-srf.html#FUNCTIONS-SRF-SUBSCRIPTS" title="Tableau 9.66. Fonctions générant des indices">Tableau 9.66</a>.
   </p><p>
@@ -528,9 +696,14 @@ SELECT * FROM
    <code class="literal">&amp;&amp;</code>, qui vérifie si l'opérande gauche a des éléments
    communs avec l'opérande droit. Par exemple :
 
-   </p><pre class="programlisting">
-SELECT * FROM sal_emp WHERE paye_par_semaine &amp;&amp; ARRAY[10000];
-   </pre><p>
+   </p></div>
+
+```sql
+SELECT * FROM sal_emp WHERE paye_par_semaine && ARRAY[10000];
+   
+```
+
+<div class="pgContent"><p>
 
    Les opérateurs sur les tableaux sont décrits plus en profondeur dans
    <a class="xref" href="functions-array.html" title="9.19. Fonctions et opérateurs tableau">Section 9.19</a>. Leurs performances peuvent profiter d'un
@@ -542,7 +715,10 @@ SELECT * FROM sal_emp WHERE paye_par_semaine &amp;&amp; ARRAY[10000];
    La seconde renvoie un tableau avec les indices de toutes les occurrences de la valeur
    dans le tableau. Par exemple :
 
-   </p><pre class="programlisting">SELECT array_position(ARRAY['sun','mon','tue','wed','thu','fri','sat'], 'mon');
+   </p></div>
+
+```sql
+SELECT array_position(ARRAY['sun','mon','tue','wed','thu','fri','sat'], 'mon');
  array_position
 ----------------
               2
@@ -552,7 +728,10 @@ SELECT array_positions(ARRAY[1, 4, 3, 1, 3, 4, 2, 1], 1);
  array_positions
 -----------------
  {1,4,8}
-(1 row)</pre><p>
+(1 row)
+```
+
+<div class="pgContent"><p>
   </p><div class="tip"><h3 class="title">Astuce</h3><p>
     Les tableaux ne sont pas des ensembles ; rechercher des éléments
     spécifiques dans un tableau peut être un signe d'une mauvaise conception de
@@ -600,7 +779,9 @@ SELECT array_positions(ARRAY[1, 4, 3, 1, 3, 4, 2, 1], 1);
    les deux.
    L'affichage des dimensions du tableau est suivi par un signe d'égalité
    (<code class="literal">=</code>). Par exemple :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 SELECT f1[1][-2][3] AS e1, f1[1][-1][5] AS e2
  FROM (SELECT '[1:1][-2:-1][3:5]={{{1,2,3},{4,5,6}}}'::int[] AS f1) AS ss;
 
@@ -608,7 +789,10 @@ SELECT f1[1][-2][3] AS e1, f1[1][-1][5] AS e2
 ----+----
   1 |  6
 (1 row)
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
    La routine de sortie du tableau inclut les dimensions explicites dans
    le résultat uniquement lorsqu'au moins une limite basse est différente
    de 1.
@@ -647,4 +831,4 @@ SELECT f1[1][-2][3] AS e1, f1[1][-1][5] AS e2
     que la syntaxe de tableau littéral lors de l'écriture des valeurs du tableau
     en commandes SQL. Avec <code class="literal">ARRAY</code>, les valeurs de l'élément individuel
     sont écrites comme elles le seraient si elles ne faisaient pas partie d'un tableau.
-   </p></div></div>
+   </p></div><nav class="pg-nav pg-nav-bottom"><a class="pg-nav-prev" href="datatype-json.html" title="8.14. Types JSON"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> 8.14. Types JSON</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 16.15"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="datatype.html" title="Chapitre 8. Types de données"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/16/arrays.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="rowtypes.html" title="8.16. Types composites">8.16. Types composites <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav><div class="pg-correction"><p class="pg-correction-title">Proposer une correction</p><ul><li><strong>Sur le fond</strong> : si vous voyez quelque chose dans la documentation qui n'est pas correct, qui ne correspond pas à votre expérience de la fonctionnalité concernée ou qui demande à être précisé, utilisez <a href="https://www.postgresql.org/account/comments/new/16/arrays.html">ce formulaire</a> pour signaler un problème de documentation au projet PostgreSQL (en anglais).</li><li><strong>Sur la traduction</strong> : si la traduction française est fausse, maladroite ou incomplète, <a href="https://github.com/postgresqlfr/www/edit/main/trad/array.po">modifiez le fichier de traduction</a> sur GitHub.</li></ul></div></div>

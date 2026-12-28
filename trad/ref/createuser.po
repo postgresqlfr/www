@@ -1,0 +1,882 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 1 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/createuser.sgml:360
+msgid ""
+"Show help about <application>createuser</application> command line arguments,"
+" and exit."
+msgstr ""
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 116 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/createuser.sgml:8
+msgid "createuser"
+msgstr "createuser"
+
+#. refentry/refmeta/refentrytitle
+#: ref/createuser.sgml:12
+msgid "<application>createuser</application>"
+msgstr "<application>createuser</application>"
+
+#. refentry/refmeta
+#: ref/createuser.sgml:13
+msgid "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+msgstr "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/createuser.sgml:18
+msgid "<refname>createuser</refname>"
+msgstr "<refname>createuser</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/createuser.sgml:19
+msgid "define a new <productname>PostgreSQL</productname> user account"
+msgstr ""
+"Définir un nouveau compte utilisateur <productname>PostgreSQL</productname>"
+
+#. refentry/refsect1/title
+#: ref/createuser.sgml:33
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/createuser.sgml:35
+msgid ""
+"<application>createuser</application> creates a new "
+"<productname>PostgreSQL</productname> user (or more precisely, a role). Only "
+"superusers and users with <literal>CREATEROLE</literal> privilege can create "
+"new users, so <application>createuser</application> must be invoked by "
+"someone who can connect as a superuser or a user with "
+"<literal>CREATEROLE</literal> privilege."
+msgstr ""
+"<application>createuser</application> crée un nouvel utilisateur "
+"<productname>PostgreSQL</productname> (ou, plus précisément, un rôle). Seuls "
+"les superutilisateurs et les utilisateurs disposant du droit "
+"<literal>CREATEROLE</literal> peuvent créer de nouveaux utilisateurs. "
+"<application>createuser</application> ne peut de ce fait être invoqué que par"
+" un utilisateur pouvant se connecter en superutilisateur ou en utilisateur "
+"ayant le droit <literal>CREATEROLE</literal>."
+
+#. refentry/refsect1/para
+#: ref/createuser.sgml:44
+msgid ""
+"If you wish to create a role with the <literal>SUPERUSER</literal>, "
+"<literal>REPLICATION</literal>, or <literal>BYPASSRLS</literal> privilege, "
+"you must connect as a superuser, not merely with "
+"<literal>CREATEROLE</literal> privilege. Being a superuser implies the "
+"ability to bypass all access permission checks within the database, so "
+"superuser access should not be granted lightly. <literal>CREATEROLE</literal>"
+" also conveys <link linkend=\"role-creation\">very extensive "
+"privileges</link>."
+msgstr ""
+"Pour créer un rôle disposant de l'attribut <literal>SUPERUSER</literal>, "
+"<literal>REPLICATION</literal> ou <literal>BYPASSRLS</literal>, il est "
+"impératif de se connecter en superutilisateur&nbsp;; la connexion avec un "
+"rôle ne disposant que du droit <literal>CREATEROLE</literal> n'est pas "
+"suffisante. Être superutilisateur implique la capacité d'outrepasser toutes "
+"les vérifications de droits d'accès à la base de données&nbsp;; l'attribut "
+"<literal>SUPERUSER</literal> ne doit pas être accordé à la légère. "
+"<literal>CREATEROLE</literal> donne aussi accès à des <link linkend=\"role-"
+"creation\">droits très étendus</link>."
+
+#. refentry/refsect1/para
+#: ref/createuser.sgml:55
+msgid ""
+"<application>createuser</application> is a wrapper around the "
+"<acronym>SQL</acronym> command <link linkend=\"sql-"
+"createrole\"><command>CREATE ROLE</command></link>. There is no effective "
+"difference between creating users via this utility and via other methods for "
+"accessing the server."
+msgstr ""
+"<application>createuser</application> est un enrobage de la commande "
+"<acronym>SQL</acronym> <link linkend=\"sql-createrole\"><command>CREATE "
+"ROLE</command></link>. Il n'y a pas de différence réelle entre la création "
+"d'utilisateurs par cet outil ou au travers d'autres méthodes d'accès au "
+"serveur."
+
+#. refentry/refsect1/title
+#: ref/createuser.sgml:65
+msgid "Options"
+msgstr "Options"
+
+#. refentry/refsect1/para
+#: ref/createuser.sgml:68
+msgid ""
+"<application>createuser</application> accepts the following command-line "
+"arguments:"
+msgstr ""
+"<application>createuser</application> accepte les arguments suivant en ligne "
+"de commande&nbsp;"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:72
+msgid "<replaceable class=\"parameter\">username</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_utilisateur</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/createuser.sgml:75
+msgid ""
+"Specifies the name of the <productname>PostgreSQL</productname> user to be "
+"created. This name must be different from all existing roles in this "
+"<productname>PostgreSQL</productname> installation."
+msgstr ""
+"Le nom de l'utilisateur à créer. Ce nom doit être différent de tout rôle de "
+"l'instance courante de <productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:84
+msgid "<option>-a <replaceable class=\"parameter\">role</replaceable></option>"
+msgstr "<option>-a <replaceable class=\"parameter\">role</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:85
+msgid ""
+"<option>--with-admin=<replaceable "
+"class=\"parameter\">role</replaceable></option>"
+msgstr ""
+"<option>--with-admin=<replaceable "
+"class=\"parameter\">role</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/createuser.sgml:88
+msgid ""
+"Specifies an existing role that will be automatically added as a member of "
+"the new role with admin option, giving it the right to grant membership in "
+"the new role to others. Multiple existing roles can be specified by writing "
+"multiple <option>-a</option> switches."
+msgstr ""
+"Précise un rôle existant qui sera automatiquement ajouté comme membre du "
+"nouveau rôle avec l'option d'administration, lui donnant le droit de faire en"
+" sorte que d'autres rôles soient membres du nouveau rôle. Plusieurs rôles "
+"existants peuvent être indiqués en écrivant plusieurs options "
+"<option>-a</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:97
+msgid "<option>-c <replaceable class=\"parameter\">number</replaceable></option>"
+msgstr "<option>-c <replaceable class=\"parameter\">numéro</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:98
+msgid ""
+"<option>--connection-limit=<replaceable "
+"class=\"parameter\">number</replaceable></option>"
+msgstr ""
+"<option>--connection-limit=<replaceable "
+"class=\"parameter\">numéro</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/createuser.sgml:101
+msgid ""
+"Set a maximum number of connections for the new user. The default is to set "
+"no limit."
+msgstr ""
+"Configure le nombre maximum de connexions simultanées pour le nouvel "
+"utilisateur. Par défaut, il n'y a pas de limite."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:108
+msgid "<option>-d</option>"
+msgstr "<option>-d</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:109
+msgid "<option>--createdb</option>"
+msgstr "<option>--createdb</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/createuser.sgml:112
+msgid "The new user will be allowed to create databases."
+msgstr "Le nouvel utilisateur est autorisé à créer des bases de données."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:118
+msgid "<option>-D</option>"
+msgstr "<option>-D</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:119
+msgid "<option>--no-createdb</option>"
+msgstr "<option>--no-createdb</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/createuser.sgml:122
+msgid ""
+"The new user will not be allowed to create databases. This is the default."
+msgstr ""
+"Le nouvel utilisateur n'est pas autorisé à créer des bases de données. Cela "
+"correspond au comportement par défaut."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:129
+msgid "<option>-e</option>"
+msgstr "<option>-e</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:130
+msgid "<option>--echo</option>"
+msgstr "<option>--echo</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/createuser.sgml:133
+msgid ""
+"Echo the commands that <application>createuser</application> generates and "
+"sends to the server."
+msgstr ""
+"Les commandes engendrées par <application>createuser</application> et "
+"envoyées au serveur sont affichées."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:140
+msgid "<option>-E</option>"
+msgstr "<option>-E</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:141
+msgid "<option>--encrypted</option>"
+msgstr "<option>--encrypted</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/createuser.sgml:144
+msgid "This option is obsolete but still accepted for backward compatibility."
+msgstr ""
+"Cette option est obsolète mais est toujours acceptée pour raison de "
+"compatibilité descendante."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:151
+msgid "<option>-g <replaceable class=\"parameter\">role</replaceable></option>"
+msgstr "<option>-g <replaceable class=\"parameter\">role</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:152
+msgid ""
+"<option>--member-of=<replaceable "
+"class=\"parameter\">role</replaceable></option>"
+msgstr ""
+"<option>--member-of=<replaceable "
+"class=\"parameter\">role</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:153
+msgid ""
+"<option>--role=<replaceable class=\"parameter\">role</replaceable></option> "
+"(deprecated)"
+msgstr ""
+"<option>--role=<replaceable class=\"parameter\">role</replaceable></option> "
+"(obsolète)"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/createuser.sgml:156
+msgid ""
+"Specifies the new role should be automatically added as a member of the "
+"specified existing role. Multiple existing roles can be specified by writing "
+"multiple <option>-g</option> switches."
+msgstr ""
+"Indique que le nouveau rôle doit être automatiquement ajouté comme membre du "
+"rôle existant indiqué. Plusieurs rôles existants peuvent être cités en "
+"utilisant plusieurs fois l'option <option>-g</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:164
+msgid "<option>-i</option>"
+msgstr "<option>-i</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:165
+msgid "<option>--inherit</option>"
+msgstr "<option>--inherit</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/createuser.sgml:168
+msgid ""
+"The new role will automatically inherit privileges of roles it is a member "
+"of. This is the default."
+msgstr ""
+"Le nouveau rôle hérite automatiquement des droits des rôles dont il est "
+"membre. Comportement par défaut."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:176
+msgid "<option>-I</option>"
+msgstr "<option>-I</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:177
+msgid "<option>--no-inherit</option>"
+msgstr "<option>--no-inherit</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/createuser.sgml:180
+msgid ""
+"The new role will not automatically inherit privileges of roles it is a "
+"member of."
+msgstr ""
+"Le nouveau rôle n'hérite pas automatiquement des droits des rôles dont il est"
+" membre."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:187
+msgid "<option>--interactive</option>"
+msgstr "<option>--interactive</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/createuser.sgml:190
+msgid ""
+"Prompt for the user name if none is specified on the command line, and also "
+"prompt for whichever of the options <option>-d</option>/<option>-D</option>, "
+"<option>-r</option>/<option>-R</option>, "
+"<option>-s</option>/<option>-S</option> is not specified on the command line."
+" (This was the default behavior up to PostgreSQL 9.1.)"
+msgstr ""
+"Demande le nom de l'utilisateur si aucun n'a été fourni sur la ligne de "
+"commande, et demande aussi les attributs équivalents aux options "
+"<option>-d</option>/<option>-D</option>, "
+"<option>-r</option>/<option>-R</option>, "
+"<option>-s</option>/<option>-S</option> si les options en ligne de commande "
+"n'ont pas été explicitement indiquées. (Cela correspond au comportement par "
+"défaut de PostgreSQL 9.1.)"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:201
+msgid "<option>-l</option>"
+msgstr "<option>-l</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:202
+msgid "<option>--login</option>"
+msgstr "<option>--login</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/createuser.sgml:205
+msgid ""
+"The new user will be allowed to log in (that is, the user name can be used as"
+" the initial session user identifier). This is the default."
+msgstr ""
+"Le nouvel utilisateur est autorisé à se connecter (son nom peut être utilisé "
+"comme identifiant initial de session). Comportement par défaut."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:213
+msgid "<option>-L</option>"
+msgstr "<option>-L</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:214
+msgid "<option>--no-login</option>"
+msgstr "<option>--no-login</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/createuser.sgml:217
+msgid ""
+"The new user will not be allowed to log in. (A role without login privilege "
+"is still useful as a means of managing database permissions.)"
+msgstr ""
+"Le nouvel utilisateur n'est pas autorisé à se connecter. (Un rôle sans droit "
+"de connexion est toujours utile pour gérer les droits de la base de données.)"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:225
+msgid "<option>-m <replaceable class=\"parameter\">role</replaceable></option>"
+msgstr "<option>-m <replaceable class=\"parameter\">role</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:226
+msgid ""
+"<option>--with-member=<replaceable "
+"class=\"parameter\">role</replaceable></option>"
+msgstr ""
+"<option>--with-member=<replaceable "
+"class=\"parameter\">role</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/createuser.sgml:229
+msgid ""
+"Specifies an existing role that will be automatically added as a member of "
+"the new role. Multiple existing roles can be specified by writing multiple "
+"<option>-m</option> switches."
+msgstr ""
+"Indique un rôle existant qui sera automatiquement ajouté comme membre du "
+"nouveau rôle. Plusieurs rôles existants peuvent être indiqués en utilisant "
+"plusieurs fois l'option <option>-m</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:237
+msgid "<option>-P</option>"
+msgstr "<option>-P</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:238
+msgid "<option>--pwprompt</option>"
+msgstr "<option>--pwprompt</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/createuser.sgml:241
+msgid ""
+"If given, <application>createuser</application> will issue a prompt for the "
+"password of the new user. This is not necessary if you do not plan on using "
+"password authentication."
+msgstr ""
+"L'utilisation de cette option impose à <application>createuser</application> "
+"d'afficher une invite pour la saisie du mot de passe du nouvel utilisateur. "
+"Cela n'a pas d'utilité si l'authentification par mot de passe n'est pas "
+"envisagée."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:249
+msgid "<option>-r</option>"
+msgstr "<option>-r</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:250
+msgid "<option>--createrole</option>"
+msgstr "<option>--createrole</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/createuser.sgml:253
+msgid ""
+"The new user will be allowed to create, alter, drop, comment on, change the "
+"security label for other roles; that is, this user will have "
+"<literal>CREATEROLE</literal> privilege. See <xref linkend=\"role-"
+"creation\"/> for more details about what capabilities are conferred by this "
+"privilege."
+msgstr ""
+"Le nouvel utilisateur sera autorisé à créer, modifier, supprimer, ajouter un "
+"commentaire, modifier le label de sécurité pour d'autres rôles. Autrement "
+"dit, cet utilisateur aura l'attribut <literal>CREATEROLE</literal>. Voir "
+"<xref linkend=\"role-creation\"/> pour plus de détails sur les possibilités "
+"offertes par ce droit."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:263
+msgid "<option>-R</option>"
+msgstr "<option>-R</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:264
+msgid "<option>--no-createrole</option>"
+msgstr "<option>--no-createrole</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/createuser.sgml:267
+msgid ""
+"The new user will not be allowed to create new roles. This is the default."
+msgstr ""
+"Le nouvel utilisateur n'est pas autorisé à créer de nouveaux rôles. Cela "
+"correspond au comportement par défaut."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:274
+msgid "<option>-s</option>"
+msgstr "<option>-s</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:275
+msgid "<option>--superuser</option>"
+msgstr "<option>--superuser</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/createuser.sgml:278
+msgid "The new user will be a superuser."
+msgstr "Le nouvel utilisateur a les privilèges superutilisateur."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:284
+msgid "<option>-S</option>"
+msgstr "<option>-S</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:285
+msgid "<option>--no-superuser</option>"
+msgstr "<option>--no-superuser</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/createuser.sgml:288
+msgid "The new user will not be a superuser. This is the default."
+msgstr ""
+"Le nouvel utilisateur n'a pas les privilèges superutilisateur. Cela "
+"correspond au comportement par défaut."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:294
+msgid ""
+"<option>-v <replaceable class=\"parameter\">timestamp</replaceable></option>"
+msgstr ""
+"<option>-v <replaceable class=\"parameter\">timestamp</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:295
+msgid ""
+"<option>--valid-until=<replaceable "
+"class=\"parameter\">timestamp</replaceable></option>"
+msgstr ""
+"<option>--valid-until=<replaceable "
+"class=\"parameter\">timestamp</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/createuser.sgml:298
+msgid ""
+"Set a date and time after which the role's password is no longer valid. The "
+"default is to set no password expiry date."
+msgstr ""
+"Configure une date et heure après lesquels le mot de passe du rôle n'est plus"
+" valide. Par défaut, il n'y a pas de date d'expiration du mot de passe."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:305
+msgid "<option>-V</option>"
+msgstr "<option>-V</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:306
+msgid "<option>--version</option>"
+msgstr "<option>--version</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/createuser.sgml:309
+msgid "Print the <application>createuser</application> version and exit."
+msgstr ""
+"Affiche la version de <application>createuser</application>, puis quitte."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:315
+msgid "<option>--bypassrls</option>"
+msgstr "<option>--bypassrls</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/createuser.sgml:318
+msgid "The new user will bypass every row-level security (RLS) policy."
+msgstr ""
+"Le nouvel utilisateur va contourner toutes les politiques de sécurité au "
+"niveau ligne (RLS)."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:324
+msgid "<option>--no-bypassrls</option>"
+msgstr "<option>--no-bypassrls</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/createuser.sgml:327
+msgid ""
+"The new user will not bypass row-level security (RLS) policies. This is the "
+"default."
+msgstr ""
+"Le nouvel utilisateur ne va pas contourner toutes les politiques de sécurité "
+"au niveau ligne (RLS)."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:334
+msgid "<option>--replication</option>"
+msgstr "<option>--replication</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/createuser.sgml:337
+msgid ""
+"The new user will have the <literal>REPLICATION</literal> privilege, which is"
+" described more fully in the documentation for <xref linkend=\"sql-"
+"createrole\"/>."
+msgstr ""
+"Le nouvel utilisateur a l'attribut <literal>REPLICATION</literal>, décrit "
+"plus en détails dans la documentation pour <xref linkend=\"sql-"
+"createrole\"/>. Ceci est la valeur par défaut."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:345
+msgid "<option>--no-replication</option>"
+msgstr "<option>--no-replication</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/createuser.sgml:348
+msgid ""
+"The new user will not have the <literal>REPLICATION</literal> privilege, "
+"which is described more fully in the documentation for <xref linkend=\"sql-"
+"createrole\"/>. This is the default."
+msgstr ""
+"Le nouvel utilisateur n'a pas l'attribut <literal>REPLICATION</literal>, "
+"décrit plus en détails dans la documentation pour <xref linkend=\"sql-"
+"createrole\"/>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:357
+msgid "<option>--help</option>"
+msgstr "<option>--help</option>"
+
+#. refentry/refsect1/para
+#: ref/createuser.sgml:370
+msgid ""
+"<application>createuser</application> also accepts the following command-line"
+" arguments for connection parameters:"
+msgstr ""
+"<application>createuser</application> accepte aussi les arguments suivant en "
+"ligne de commande pour les paramètres de connexion&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:375
+msgid "<option>-h <replaceable class=\"parameter\">host</replaceable></option>"
+msgstr "<option>-h <replaceable class=\"parameter\">hôte</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:376
+msgid "<option>--host=<replaceable class=\"parameter\">host</replaceable></option>"
+msgstr ""
+"<option>--host=<replaceable class=\"parameter\">hôte</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/createuser.sgml:379
+msgid ""
+"Specifies the host name of the machine on which the server is running. If the"
+" value begins with a slash, it is used as the directory for the Unix domain "
+"socket."
+msgstr ""
+"Le nom de la machine hôte sur laquelle le serveur fonctionne. Si la valeur "
+"commence par une barre oblique (slash), elle est utilisée comme répertoire du"
+" socket de domaine Unix."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:388
+msgid "<option>-p <replaceable class=\"parameter\">port</replaceable></option>"
+msgstr "<option>-p <replaceable class=\"parameter\">port</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:389
+msgid "<option>--port=<replaceable class=\"parameter\">port</replaceable></option>"
+msgstr ""
+"<option>--port=<replaceable class=\"parameter\">port</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/createuser.sgml:392
+msgid ""
+"Specifies the TCP port or local Unix domain socket file extension on which "
+"the server is listening for connections."
+msgstr ""
+"Le port TCP ou l'extension du fichier du socket local de domaine Unix sur "
+"lequel le serveur attend les connexions."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:400
+msgid "<option>-U <replaceable class=\"parameter\">username</replaceable></option>"
+msgstr ""
+"<option>-U <replaceable "
+"class=\"parameter\">nom_utilisateur</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:401
+msgid ""
+"<option>--username=<replaceable "
+"class=\"parameter\">username</replaceable></option>"
+msgstr ""
+"<option>--username=<replaceable "
+"class=\"parameter\">nom_utilisateur</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/createuser.sgml:404
+msgid "User name to connect as (not the user name to create)."
+msgstr "Nom de l'utilisateur utilisé pour la connexion (pas celui à créer)."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:410
+msgid "<option>-w</option>"
+msgstr "<option>-w</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:411
+msgid "<option>--no-password</option>"
+msgstr "<option>--no-password</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/createuser.sgml:414
+msgid ""
+"Never issue a password prompt. If the server requires password authentication"
+" and a password is not available by other means such as a "
+"<filename>.pgpass</filename> file, the connection attempt will fail. This "
+"option can be useful in batch jobs and scripts where no user is present to "
+"enter a password."
+msgstr ""
+"Ne demande jamais un mot de passe. Si le serveur en réclame un pour "
+"l'authentification et qu'un mot de passe n'est pas disponible d'une autre "
+"façon (par exemple avec le fichier <filename>.pgpass</filename>), la "
+"tentative de connexion échouera. Cette option peut être utile pour les "
+"scripts où aucun utilisateur n'est présent pour saisir un mot de passe."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:425
+msgid "<option>-W</option>"
+msgstr "<option>-W</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/createuser.sgml:426
+msgid "<option>--password</option>"
+msgstr "<option>--password</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/createuser.sgml:429
+msgid ""
+"Force <application>createuser</application> to prompt for a password (for "
+"connecting to the server, not for the password of the new user)."
+msgstr ""
+"Force <application>createuser</application> à demander un mot de passe (pour "
+"la connexion au serveur, pas pour le mot de passe du nouvel utilisateur)."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/createuser.sgml:435
+msgid ""
+"This option is never essential, since <application>createuser</application> "
+"will automatically prompt for a password if the server demands password "
+"authentication. However, <application>createuser</application> will waste a "
+"connection attempt finding out that the server wants a password. In some "
+"cases it is worth typing <option>-W</option> to avoid the extra connection "
+"attempt."
+msgstr ""
+"Cette option n'est jamais obligatoire car "
+"<application>createuser</application> demandera automatiquement un mot de "
+"passe si le serveur exige une authentification par mot de passe. Néanmoins, "
+"<application>createuser</application> perdra une tentative de connexion pour "
+"trouver que le serveur veut un mot de passe. Dans certains cas, il est "
+"préférable d'ajouter l'option <option>-W</option> pour éviter la tentative de"
+" connexion."
+
+#. refentry/refsect1/title
+#: ref/createuser.sgml:451
+msgid "Environment"
+msgstr "Environnement"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/createuser.sgml:455
+msgid "<envar>PGHOST</envar>"
+msgstr "<envar>PGHOST</envar>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/createuser.sgml:456
+msgid "<envar>PGPORT</envar>"
+msgstr "<envar>PGPORT</envar>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/createuser.sgml:457
+msgid "<envar>PGUSER</envar>"
+msgstr "<envar>PGUSER</envar>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/createuser.sgml:461
+msgid "Default connection parameters"
+msgstr "Paramètres de connexion par défaut."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/createuser.sgml:467
+msgid "<envar>PG_COLOR</envar>"
+msgstr "<envar>PG_COLOR</envar>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/createuser.sgml:470
+msgid ""
+"Specifies whether to use color in diagnostic messages. Possible values are "
+"<literal>always</literal>, <literal>auto</literal> and "
+"<literal>never</literal>."
+msgstr ""
+"Spécifie s'il faut utiliser de la couleur dans les messages de diagnostic. "
+"Les valeurs possibles sont <literal>always</literal>, "
+"<literal>auto</literal>, <literal>never</literal>."
+
+#. refentry/refsect1/para
+#: ref/createuser.sgml:479
+msgid ""
+"This utility, like most other <productname>PostgreSQL</productname> "
+"utilities, also uses the environment variables supported by "
+"<application>libpq</application> (see <xref linkend=\"libpq-envars\"/>)."
+msgstr ""
+"Cet utilitaire, comme la plupart des autres utilitaires "
+"<productname>PostgreSQL</productname>, utilise également les variables "
+"d'environnement supportées par <application>libpq</application> (voir <xref "
+"linkend=\"libpq-envars\"/>)."
+
+#. refentry/refsect1/title
+#: ref/createuser.sgml:488
+msgid "Diagnostics"
+msgstr "Diagnostics"
+
+#. refentry/refsect1/para
+#: ref/createuser.sgml:491
+msgid ""
+"In case of difficulty, see <xref linkend=\"sql-createrole\"/> and <xref "
+"linkend=\"app-psql\"/> for discussions of potential problems and error "
+"messages. The database server must be running at the targeted host. Also, any"
+" default connection settings and environment variables used by the "
+"<application>libpq</application> front-end library will apply."
+msgstr ""
+"En cas de problèmes, on peut consulter <xref linkend=\"sql-createrole\"/> et "
+"<xref linkend=\"app-psql\"/> qui fournissent des informations sur les "
+"problèmes potentiels et les messages d'erreur. Le serveur de la base de "
+"données doit être en cours d'exécution sur l'hôte cible. De plus, tout "
+"paramétrage de connexion par défaut et toute variable d'environnement "
+"utilisée par le client de la bibliothèque <application>libpq</application> "
+"s'applique."
+
+#. refentry/refsect1/title
+#: ref/createuser.sgml:504
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/createuser.sgml:507
+msgid "To create a user <literal>joe</literal> on the default database server:"
+msgstr ""
+"Créer un utilisateur <literal>joe</literal> sur le serveur de bases de "
+"données par défaut&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/createuser.sgml:515
+msgid ""
+"To create a user <literal>joe</literal> on the default database server with "
+"prompting for some additional attributes:"
+msgstr ""
+"Pour créer un utilisateur <literal>joe</literal> sur le serveur de base de "
+"données avec le mode interactif&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/createuser.sgml:526
+msgid ""
+"To create the same user <literal>joe</literal> using the server on host "
+"<literal>eden</literal>, port 5000, with attributes explicitly specified, "
+"taking a look at the underlying command:"
+msgstr ""
+"Créer le même utilisateur, <literal>joe</literal>, sur le serveur "
+"<literal>eden</literal>, port 5000, sans interaction, avec affichage de la "
+"commande sous-jacente&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/createuser.sgml:536
+msgid ""
+"To create the user <literal>joe</literal> as a superuser, and assign a "
+"password immediately:"
+msgstr ""
+"Créer l'utilisateur <literal>joe</literal>, superutilisateur, et lui affecter"
+" immédiatement un mot de passe&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/createuser.sgml:544
+msgid ""
+"In the above example, the new password isn't actually echoed when typed, but "
+"we show what was typed for clarity. As you see, the password is encrypted "
+"before it is sent to the client."
+msgstr ""
+"Dans l'exemple ci-dessus, le nouveau mot de passe n'est pas affiché lorsqu'il"
+" est saisi. Il ne l'est ici que pour plus de clareté. Comme vous le voyez, le"
+" mot de passe est chiffré avant d'être envoyé au client."
+
+#. refentry/refsect1/title
+#: ref/createuser.sgml:552
+msgid "See Also"
+msgstr "Voir aussi"

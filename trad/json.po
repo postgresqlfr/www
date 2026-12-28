@@ -1,0 +1,1487 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 1 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: json.sgml:884
+msgid ""
+"A named variable. Its value can be set by the parameter "
+"<parameter>vars</parameter> of several JSON processing functions (see <xref "
+"linkend=\"functions-json-processing-table\"/>), or by using the SQL/JSON "
+"<literal>PASSING</literal> clause as described in <xref linkend=\"sqljson-"
+"query-functions\"/>."
+msgstr ""
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 124 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: json.sgml:4
+msgid "<acronym>JSON</acronym> Types"
+msgstr "Types <acronym>JSON</acronym>"
+
+#. sect1/indexterm/primary
+#: json.sgml:7
+msgid "JSON"
+msgstr "JSON"
+
+#. sect1/indexterm/primary
+#: json.sgml:11
+msgid "JSONB"
+msgstr "JSONB"
+
+#. sect1/para
+#: json.sgml:15
+msgid ""
+"JSON data types are for storing JSON (JavaScript Object Notation) data, as "
+"specified in <ulink url=\"https://datatracker.ietf.org/doc/html/rfc7159\">RFC"
+" 7159</ulink>. Such data can also be stored as <type>text</type>, but the "
+"JSON data types have the advantage of enforcing that each stored value is "
+"valid according to the JSON rules. There are also assorted JSON-specific "
+"functions and operators available for data stored in these data types; see "
+"<xref linkend=\"functions-json\"/>."
+msgstr ""
+"Les types de données JSON sont faits pour stocker des données JSON "
+"(JavaScript Object Notation), comme spécifié dans la <ulink "
+"url=\"https://datatracker.ietf.org/doc/html/rfc7159\">RFC 7159</ulink>. De "
+"telles données peuvent également être stockées comme <type>text </type>, mais"
+" les types de données JSON ont l'avantage d'assurer que chaque valeur stockée"
+" est valide d'après les règles JSON. Il y a également des fonctions et "
+"opérateurs spécifiques à JSON associés disponibles pour les données stockées "
+"dans ces types de données. Voir <xref linkend=\"functions-json\"/>."
+
+#. sect1/para
+#: json.sgml:25
+msgid ""
+"<productname>PostgreSQL</productname> offers two types for storing JSON data:"
+" <type>json</type> and <type>jsonb</type>. To implement efficient query "
+"mechanisms for these data types, <productname>PostgreSQL</productname> also "
+"provides the <type>jsonpath</type> data type described in <xref "
+"linkend=\"datatype-jsonpath\"/>."
+msgstr ""
+"<productname>PostgreSQL</productname> propose deux types de données pour "
+"stocker des données JSON : <type>json</type> et <type>jsonb</type>. Pour "
+"implémenter des mécanismes de requêtage efficaces pour ces types de données, "
+"<productname>PostgreSQL</productname> propose aussi le type "
+"<type>jsonpath</type> décrit dans <xref linkend=\"datatype-jsonpath\"/>."
+
+#. sect1/para
+#: json.sgml:33
+msgid ""
+"The <type>json</type> and <type>jsonb</type> data types accept "
+"<emphasis>almost</emphasis> identical sets of values as input. The major "
+"practical difference is one of efficiency. The <type>json</type> data type "
+"stores an exact copy of the input text, which processing functions must "
+"reparse on each execution; while <type>jsonb</type> data is stored in a "
+"decomposed binary format that makes it slightly slower to input due to added "
+"conversion overhead, but significantly faster to process, since no reparsing "
+"is needed. <type>jsonb</type> also supports indexing, which can be a "
+"significant advantage."
+msgstr ""
+"Les types de données <type>json</type> et <type>jsonb</type> acceptent "
+"<emphasis>quasiment</emphasis> des ensembles de valeurs identiques en entrée."
+" La différence majeure réside dans l'efficacité. Le type de données "
+"<type>json</type> stocke une copie exacte du texte en entrée, que chaque "
+"fonction doit analyser à chaque exécution, alors que le type de données "
+"<type>jsonb</type> est stocké dans un format binaire décomposé qui rend "
+"l'insertion légèrement plus lente du fait du surcoût de la conversion, mais "
+"est significativement plus rapide pour traiter les données, puisqu'aucune "
+"analyse n'est nécessaire. <type>jsonb</type> gère également l'indexation, ce "
+"qui peut être un avantage significatif."
+
+#. sect1/para
+#: json.sgml:46
+msgid ""
+"Because the <type>json</type> type stores an exact copy of the input text, it"
+" will preserve semantically-insignificant white space between tokens, as well"
+" as the order of keys within JSON objects. Also, if a JSON object within the "
+"value contains the same key more than once, all the key/value pairs are kept."
+" (The processing functions consider the last value as the operative one.) By "
+"contrast, <type>jsonb</type> does not preserve white space, does not preserve"
+" the order of object keys, and does not keep duplicate object keys. If "
+"duplicate keys are specified in the input, only the last value is kept."
+msgstr ""
+"Puisque le type <type>json</type> stocke une copie exacte du texte en entrée,"
+" il conservera les espaces sémantiquement non significatifs entre les jetons,"
+" ainsi que l'ordre des clés au sein de l'objet JSON. De plus, si un objet "
+"JSON contient dans sa valeur la même clé plus d'une fois, toutes les paires "
+"clé/valeur sont conservées (les fonctions de traitement considèrent la "
+"dernière valeur comme celle significative). À l'inverse, <type>jsonb</type> "
+"ne conserve ni les espaces non significatifs, ni l'ordre des clés d'objet, ni"
+" ne conserve les clés d'objet dupliquées. Si des clés dupliquées sont "
+"présentées en entrée, seule la dernière valeur est conservée."
+
+#. sect1/para
+#: json.sgml:58
+msgid ""
+"In general, most applications should prefer to store JSON data as "
+"<type>jsonb</type>, unless there are quite specialized needs, such as legacy "
+"assumptions about ordering of object keys."
+msgstr ""
+"En général, la plupart des applications devraient préférer stocker les "
+"données JSON avec <type>jsonb</type>, à moins qu'il y ait des besoins "
+"spécifiques, comme la supposition légitime de l'ordre des clés d'objet."
+
+#. sect1/para
+#: json.sgml:64
+msgid ""
+"<acronym>RFC</acronym> 7159 specifies that JSON strings should be encoded in "
+"UTF8. It is therefore not possible for the JSON types to conform rigidly to "
+"the JSON specification unless the database encoding is UTF8. Attempts to "
+"directly include characters that cannot be represented in the database "
+"encoding will fail; conversely, characters that can be represented in the "
+"database encoding but not in UTF8 will be allowed."
+msgstr ""
+"La <acronym>RFC</acronym> 7159 spécifie que les chaînes JSON devraient être "
+"encodées en UTF8. Il n'est donc pas possible pour les types JSON de se "
+"conformer de manière rigoureuse à la spécification JSON, à moins que "
+"l'encodage de la base de données soit UTF8. Tenter d'inclure directement des "
+"caractères qui ne peuvent pas être représentés dans l'encodage de la base de "
+"données échouera&nbsp;; inversement, des caractères qui peuvent être "
+"représentés dans l'encodage de la base de données, mais pas en UTF8, seront "
+"autorisés."
+
+#. sect1/para
+#: json.sgml:74
+msgid ""
+"<acronym>RFC</acronym> 7159 permits JSON strings to contain Unicode escape "
+"sequences denoted by <literal>\\u<replaceable>XXXX</replaceable></literal>. "
+"In the input function for the <type>json</type> type, Unicode escapes are "
+"allowed regardless of the database encoding, and are checked only for "
+"syntactic correctness (that is, that four hex digits follow "
+"<literal>\\u</literal>). However, the input function for <type>jsonb</type> "
+"is stricter: it disallows Unicode escapes for characters that cannot be "
+"represented in the database encoding. The <type>jsonb</type> type also "
+"rejects <literal>\\u0000</literal> (because that cannot be represented in "
+"<productname>PostgreSQL</productname>'s <type>text</type> type), and it "
+"insists that any use of Unicode surrogate pairs to designate characters "
+"outside the Unicode Basic Multilingual Plane be correct. Valid Unicode "
+"escapes are converted to the equivalent single character for storage; this "
+"includes folding surrogate pairs into a single character."
+msgstr ""
+"La <acronym>RFC</acronym> 7159 autorise les chaînes JSON à contenir des "
+"séquences Unicode échappées, indiquées avec "
+"<literal>\\u<replaceable>XXXX</replaceable></literal>. Dans la fonction "
+"d'entrée pour le type <type>json</type>, les échappements Unicode sont "
+"autorisés quel que soit l'encodage de la base de données, et sont vérifiés "
+"uniquement pour l'exactitude de la syntaxe (qui est quatre chiffres "
+"hexadécimaux précédés d'un <literal>\\u</literal>). Toutefois, la fonction "
+"d'entrée pour <type>jsonb</type> est plus stricte&nbsp;: elle interdit les "
+"échappements Unicode qui ne peuvent pas être représentés dans l'encodage de "
+"la base. Le type <type>jsonb</type> rejette aussi <literal>\\u0000</literal> "
+"(parce qu'il ne peut pas être représenté avec le type <type>text</type> de "
+"<productname>PostgreSQL</productname>), et il insiste pour que chaque "
+"utilisation de paires de substitution Unicode désignant des caractères en "
+"dehors du <foreignphrase>Unicode Basic Multilingual Plane</foreignphrase> "
+"soit correcte. Les échappements Unicode valides sont convertis en leur "
+"caractère ASCII ou UTF8 équivalent pour du stockage&nbsp;; ceci inclut les "
+"<quote>folding surrogate pairs</quote> sur un seul caractère."
+
+#. sect1/note/para
+#: json.sgml:92
+msgid ""
+"Many of the JSON processing functions described in <xref linkend=\"functions-"
+"json\"/> will convert Unicode escapes to regular characters, and will "
+"therefore throw the same types of errors just described even if their input "
+"is of type <type>json</type> not <type>jsonb</type>. The fact that the "
+"<type>json</type> input function does not make these checks may be considered"
+" a historical artifact, although it does allow for simple storage (without "
+"processing) of JSON Unicode escapes in a database encoding that does not "
+"support the represented characters."
+msgstr ""
+"De nombreuses fonctions de traitement JSON décrites dans <xref "
+"linkend=\"functions-json\"/> convertiront les échappements Unicode vers des "
+"caractères standards, et généreront donc le même type d'erreurs décrit juste "
+"avant si leur entrée est de type <type>json</type> et non <type>jsonb</type>."
+" Le fait que la fonction d'entrée <type>json</type> ne fasse pas ces "
+"vérifications peut être considéré comme un artefact historique, bien qu'elle "
+"n'autorise pas un simple stockage (sans traitement) d'échappements Unicode "
+"JSON dans un encodage de base qui ne supporte pas les caractères représentés."
+
+#. sect1/para
+#: json.sgml:105
+msgid ""
+"When converting textual JSON input into <type>jsonb</type>, the primitive "
+"types described by <acronym>RFC</acronym> 7159 are effectively mapped onto "
+"native <productname>PostgreSQL</productname> types, as shown in <xref "
+"linkend=\"json-type-mapping-table\"/>. Therefore, there are some minor "
+"additional constraints on what constitutes valid <type>jsonb</type> data that"
+" do not apply to the <type>json</type> type, nor to JSON in the abstract, "
+"corresponding to limits on what can be represented by the underlying data "
+"type. Notably, <type>jsonb</type> will reject numbers that are outside the "
+"range of the <productname>PostgreSQL</productname> <type>numeric</type> data "
+"type, while <type>json</type> will not. Such implementation-defined "
+"restrictions are permitted by <acronym>RFC</acronym> 7159. However, in "
+"practice such problems are far more likely to occur in other implementations,"
+" as it is common to represent JSON's <type>number</type> primitive type as "
+"IEEE 754 double precision floating point (which <acronym>RFC</acronym> 7159 "
+"explicitly anticipates and allows for). When using JSON as an interchange "
+"format with such systems, the danger of losing numeric precision compared to "
+"data originally stored by <productname>PostgreSQL</productname> should be "
+"considered."
+msgstr ""
+"Lors de la conversion de données texte JSON vers <type>jsonb</type>, les "
+"types primitifs décrits par la <acronym>RFC</acronym> 7159 sont transcrits "
+"efficacement vers des types <productname>PostgreSQL</productname> natifs, "
+"comme indiqué dans <xref linkend=\"json-type-mapping-table\"/>. Par "
+"conséquent, il y a quelques contraintes additionnelles mineures sur ce qui "
+"constitue des données <type>jsonb</type> valides qui ne s'appliquent ni au "
+"type <type>json</type>, ni à JSON en définitive, correspondant aux limites de"
+" ce qui peut être représenté par le type de données sous-jacent. "
+"Spécifiquement, <type>jsonb</type> rejettera les nombres qui sont en dehors "
+"de la portée du type de données <type>numeric</type> de "
+"<productname>PostgreSQL</productname>, alors que <type>json</type> les "
+"acceptera. De telles restrictions définies par l'implémentation sont permises"
+" par la <acronym>RFC</acronym> 7159. Cependant, en pratique, de tels "
+"problèmes ont beaucoup plus de chances de se produire dans d'autres "
+"implémentations, puisqu'il est habituel de représenter les types primitifs "
+"<type>number</type> JSON comme des nombres flottants à double précision (IEEE"
+" 754 double precision floating point), ce que la <acronym>RFC</acronym> 7159 "
+"anticipe explicitement et autorise. Lorsque JSON est utilisé comme format "
+"d'échange avec de tels systèmes, le risque de perte de précision pour les "
+"valeurs numériques comparées aux données stockées à l'origine par "
+"<productname>PostgreSQL</productname> devrait être considéré."
+
+#. sect1/para
+#: json.sgml:127
+msgid ""
+"Conversely, as noted in the table there are some minor restrictions on the "
+"input format of JSON primitive types that do not apply to the corresponding "
+"<productname>PostgreSQL</productname> types."
+msgstr ""
+"À l'inverse, comme indiqué dans le tableau, il y a quelques restrictions "
+"mineures sur le format d'entrée de types primitifs JSON qui ne s'appliquent "
+"pas aux types <productname>PostgreSQL</productname> correspondants."
+
+#. sect1/table/title
+#: json.sgml:133
+msgid ""
+"JSON Primitive Types and Corresponding <productname>PostgreSQL</productname> "
+"Types"
+msgstr ""
+"Types primitifs JSON et types <productname>PostgreSQL</productname> "
+"correspondants"
+
+#. sect1/table/tgroup/thead/row/entry
+#: json.sgml:140
+msgid "JSON primitive type"
+msgstr "Type primitif JSON"
+
+#. sect1/table/tgroup/thead/row/entry
+#: json.sgml:141
+msgid "<productname>PostgreSQL</productname> type"
+msgstr "Type <productname>PostgreSQL</productname>"
+
+#. sect1/table/tgroup/thead/row/entry
+#: json.sgml:142
+msgid "Notes"
+msgstr "Notes"
+
+#. sect1/table/tgroup/tbody/row/entry
+#: json.sgml:147
+msgid "<type>string</type>"
+msgstr "<type>string</type>"
+
+#. sect1/table/tgroup/tbody/row/entry
+#: json.sgml:148
+msgid "<type>text</type>"
+msgstr "<type>text</type>"
+
+#. sect1/table/tgroup/tbody/row/entry
+#: json.sgml:149
+msgid ""
+"<literal>\\u0000</literal> is disallowed, as are Unicode escapes representing"
+" characters not available in the database encoding"
+msgstr ""
+"<literal>\\u0000</literal> est interdit, comme le sont les échappements "
+"Unicode représentant des caractères non disponibles dans l'encodage de la "
+"base"
+
+#. sect1/table/tgroup/tbody/row/entry
+#: json.sgml:153
+msgid "<type>number</type>"
+msgstr "<type>number</type>"
+
+#. sect1/table/tgroup/tbody/row/entry
+#: json.sgml:154
+msgid "<type>numeric</type>"
+msgstr "<type>numeric</type>"
+
+#. sect1/table/tgroup/tbody/row/entry
+#: json.sgml:155
+msgid ""
+"<literal>NaN</literal> and <literal>infinity</literal> values are disallowed"
+msgstr ""
+"Les valeurs <literal>NaN</literal> et <literal>infinity</literal> sont "
+"interdites"
+
+#. sect1/table/tgroup/tbody/row/entry
+#: json.sgml:158 json.sgml:159
+msgid "<type>boolean</type>"
+msgstr "<type>boolean</type>"
+
+#. sect1/table/tgroup/tbody/row/entry
+#: json.sgml:160
+msgid ""
+"Only lowercase <literal>true</literal> and <literal>false</literal> spellings"
+" are accepted"
+msgstr ""
+"Seules les versions en minuscule de <literal>true</literal> et "
+"<literal>false</literal> sont acceptées"
+
+#. sect1/table/tgroup/tbody/row/entry
+#: json.sgml:163
+msgid "<type>null</type>"
+msgstr "<type>null</type>"
+
+#. sect1/table/tgroup/tbody/row/entry
+#: json.sgml:164
+msgid "(none)"
+msgstr "(none)"
+
+#. sect1/table/tgroup/tbody/row/entry
+#: json.sgml:165
+msgid "SQL <literal>NULL</literal> is a different concept"
+msgstr "<literal>NULL</literal> dans SQL est un concept différent"
+
+#. sect1/sect2/title
+#: json.sgml:172
+msgid "JSON Input and Output Syntax"
+msgstr "Syntaxe d'entrée et de sortie JSON"
+
+#. sect1/sect2/para
+#: json.sgml:174
+msgid ""
+"The input/output syntax for the JSON data types is as specified in "
+"<acronym>RFC</acronym> 7159."
+msgstr ""
+"La syntaxe d'entrée/sortie pour les types de données JSON est identique à "
+"celle spécifiée dans la <acronym>RFC</acronym> 7159."
+
+#. sect1/sect2/para
+#: json.sgml:178
+msgid ""
+"The following are all valid <type>json</type> (or <type>jsonb</type>) "
+"expressions:"
+msgstr ""
+"Les exemples suivants sont tous des expressions <type>json</type> (ou "
+"<type>jsonb</type>) valides&nbsp;:"
+
+#. sect1/sect2/para
+#: json.sgml:197
+msgid ""
+"As previously stated, when a JSON value is input and then printed without any"
+" additional processing, <type>json</type> outputs the same text that was "
+"input, while <type>jsonb</type> does not preserve semantically-insignificant "
+"details such as whitespace. For example, note the differences here:"
+msgstr ""
+"Comme dit précédemment, quand une valeur JSON est renseignée puis affichée "
+"sans traitement additionnel, <type>json</type> renvoie le même texte qui "
+"était fourni en entrée, alors que <type>jsonb</type> ne préserve pas les "
+"détails sémantiquement non significatifs comme les espaces. Par exemple, il "
+"faut noter la différence ici&nbsp;:"
+
+#. sect1/sect2/para
+#: json.sgml:214
+msgid ""
+"One semantically-insignificant detail worth noting is that in "
+"<type>jsonb</type>, numbers will be printed according to the behavior of the "
+"underlying <type>numeric</type> type. In practice this means that numbers "
+"entered with <literal>E</literal> notation will be printed without it, for "
+"example:"
+msgstr ""
+"un détail sémantiquement non significatif qu'il faut souligner est qu'avec "
+"<type>jsonb</type>, les nombres seront affichés en fonction du type "
+"<type>numeric</type> sous-jacent. En pratique, cela signifie que les nombres "
+"renseignés avec la notation <literal>E</literal> seront affichés sans. Par "
+"exemple&nbsp;:"
+
+#. sect1/sect2/para
+#: json.sgml:226
+msgid ""
+"However, <type>jsonb</type> will preserve trailing fractional zeroes, as seen"
+" in this example, even though those are semantically insignificant for "
+"purposes such as equality checks."
+msgstr ""
+"Toutefois, <type>jsonb</type> préservera les zéros en fin de partie "
+"fractionnaire, comme on peut le voir dans cet exemple, même si ceux-ci ne "
+"sont pas sémantiquement significatifs, pour des besoins tels que des tests "
+"d'égalité."
+
+#. sect1/sect2/para
+#: json.sgml:232
+msgid ""
+"For the list of built-in functions and operators available for constructing "
+"and processing JSON values, see <xref linkend=\"functions-json\"/>."
+msgstr ""
+"Pour la liste de fonctions et opérateurs intégrés disponibles pour construire"
+" et traiter des valeurs JSON, voir <xref linkend=\"functions-json\"/>."
+
+#. sect1/sect2/title
+#: json.sgml:238
+msgid "Designing JSON Documents"
+msgstr "Concevoir des documents JSON efficacement"
+
+#. sect1/sect2/para
+#: json.sgml:240
+msgid ""
+"Representing data as JSON can be considerably more flexible than the "
+"traditional relational data model, which is compelling in environments where "
+"requirements are fluid. It is quite possible for both approaches to co-exist "
+"and complement each other within the same application. However, even for "
+"applications where maximal flexibility is desired, it is still recommended "
+"that JSON documents have a somewhat fixed structure. The structure is "
+"typically unenforced (though enforcing some business rules declaratively is "
+"possible), but having a predictable structure makes it easier to write "
+"queries that usefully summarize a set of <quote>documents</quote> (datums) in"
+" a table."
+msgstr ""
+"Représenter des données en JSON peut être considérablement plus flexible que "
+"le modèle de données relationnel traditionnel, qui est contraignant dans des "
+"environnements où les exigences sont souples. Il est tout à fait possible que"
+" ces deux approches puissent coexister, et qu'elles soient complémentaires au"
+" sein de la même application. Toutefois, même pour les applications où on "
+"désire le maximum de flexibilité, il est toujours recommandé que les "
+"documents JSON aient une structure quelque peu fixée. La structure est "
+"typiquement non vérifiée (bien que vérifier des règles métier de manière "
+"déclarative soit possible), mais le fait d'avoir une structure prévisible "
+"rend plus facile l'écriture de requêtes qui résument utilement un ensemble de"
+" <quote>documents</quote> (datums) dans une table."
+
+#. sect1/sect2/para
+#: json.sgml:253
+msgid ""
+"JSON data is subject to the same concurrency-control considerations as any "
+"other data type when stored in a table. Although storing large documents is "
+"practicable, keep in mind that any update acquires a row-level lock on the "
+"whole row. Consider limiting JSON documents to a manageable size in order to "
+"decrease lock contention among updating transactions. Ideally, JSON documents"
+" should each represent an atomic datum that business rules dictate cannot "
+"reasonably be further subdivided into smaller datums that could be modified "
+"independently."
+msgstr ""
+"Les données JSON sont sujettes aux mêmes considérations de contrôle de "
+"concurrence que pour n'importe quel autre type de données quand elles sont "
+"stockées en table. Même si stocker de gros documents est prévisible, il faut "
+"garder à l'esprit que chaque mise à jour acquiert un verrou de niveau ligne "
+"sur toute la ligne. Il faut envisager de limiter les documents JSON à une "
+"taille gérable pour réduire les contentions sur verrou lors des transactions "
+"en mise à jour. Idéalement, les documents JSON devraient chacun représenter "
+"une donnée atomique, que les règles métiers imposent de ne pas pouvoir "
+"subdiviser en données plus petites qui pourraient être modifiées séparément."
+
+#. sect1/sect2/title
+#: json.sgml:267
+msgid "<type>jsonb</type> Containment and Existence"
+msgstr "Existence et inclusion <type>jsonb</type>"
+
+#. sect1/sect2/indexterm/primary
+#: json.sgml:269 json.sgml:273 json.sgml:405
+msgid "jsonb"
+msgstr "jsonb"
+
+#. sect1/sect2/indexterm/secondary
+#: json.sgml:270
+msgid "containment"
+msgstr "inclusion"
+
+#. sect1/sect2/indexterm/secondary
+#: json.sgml:274
+msgid "existence"
+msgstr "existence"
+
+#. sect1/sect2/para
+#: json.sgml:277
+msgid ""
+"Testing <firstterm>containment</firstterm> is an important capability of "
+"<type>jsonb</type>. There is no parallel set of facilities for the "
+"<type>json</type> type. Containment tests whether one <type>jsonb</type> "
+"document has contained within it another one. These examples return true "
+"except as noted:"
+msgstr ""
+"Tester l'<firstterm>inclusion</firstterm> est une capacité importante de "
+"<type>jsonb</type>. Il n'y a pas d'ensemble de fonctionnalités parallèles "
+"pour le type <type>json</type>. L'inclusion teste si un des documents "
+"<type>jsonb</type> est contenu dans un autre. Ces exemples renvoient vrai, "
+"sauf note explicite&nbsp;:"
+
+#. sect1/sect2/para
+#: json.sgml:315
+msgid ""
+"The general principle is that the contained object must match the containing "
+"object as to structure and data contents, possibly after discarding some non-"
+"matching array elements or object key/value pairs from the containing object."
+" But remember that the order of array elements is not significant when doing "
+"a containment match, and duplicate array elements are effectively considered "
+"only once."
+msgstr ""
+"Le principe général est que l'objet inclus doit correspondre à l'objet devant"
+" le contenir à la fois pour la structure et pour les données, peut-être après"
+" la suppression d'éléments de tableau ou d'objets paires clé/valeur ne "
+"correspondant pas à l'objet contenant. Mais rappelez-vous que l'ordre des "
+"éléments dans un tableau n'est pas significatif lors d'une recherche de "
+"contenance, et que les éléments dupliqués d'un tableau ne sont réellement "
+"considérés qu'une seule fois."
+
+#. sect1/sect2/para
+#: json.sgml:325
+msgid ""
+"As a special exception to the general principle that the structures must "
+"match, an array may contain a primitive value:"
+msgstr ""
+"Comme exception qui confirme la règle que les structures doivent "
+"correspondre, un tableau peut inclure une valeur primitive&nbsp;:"
+
+#. sect1/sect2/para
+#: json.sgml:337
+msgid ""
+"<type>jsonb</type> also has an <firstterm>existence</firstterm> operator, "
+"which is a variation on the theme of containment: it tests whether a string "
+"(given as a <type>text</type> value) appears as an object key or array "
+"element at the top level of the <type>jsonb</type> value. These examples "
+"return true except as noted:"
+msgstr ""
+"<type>jsonb</type> a également un opérateur "
+"d'<firstterm>existence</firstterm>, qui est une variation sur le thème de "
+"l'inclusion&nbsp;: il teste si une chaîne (sous forme de valeur "
+"<type>text</type>) apparaît comme une clé d'objet ou un élément de tableau au"
+" niveau supérieur de la valeur <type>jsonb</type>. Ces exemples renvoient "
+"vrai; sauf note explicite&nbsp;:"
+
+#. sect1/sect2/para
+#: json.sgml:361
+msgid ""
+"JSON objects are better suited than arrays for testing containment or "
+"existence when there are many keys or elements involved, because unlike "
+"arrays they are internally optimized for searching, and do not need to be "
+"searched linearly."
+msgstr ""
+"Les objets JSON sont plus adaptés que les tableaux pour tester l'inclusion ou"
+" l'existence quand il y a de nombreux éléments ou clés impliqués, car "
+"contrairement aux tableaux, ils sont optimisés de manière interne pour la "
+"recherche et n'ont pas besoin d'être parcourus linéairement."
+
+#. sect1/sect2/tip/para
+#: json.sgml:369
+msgid ""
+"Because JSON containment is nested, an appropriate query can skip explicit "
+"selection of sub-objects. As an example, suppose that we have a "
+"<structfield>doc</structfield> column containing objects at the top level, "
+"with most objects containing <literal>tags</literal> fields that contain "
+"arrays of sub-objects. This query finds entries in which sub-objects "
+"containing both <literal>\"term\":\"paris\"</literal> and "
+"<literal>\"term\":\"food\"</literal> appear, while ignoring any such keys "
+"outside the <literal>tags</literal> array:"
+msgstr ""
+"Comme les documents JSON sont imbriqués, une requête appropriée peut ignorer "
+"une sélection explicite de sous-objets. Par exemple, supposons que nous ayons"
+" une colonne <structfield>doc</structfield> contenant des objets au plus haut"
+" niveau, avec la plupart des objets contenant les champs "
+"<literal>tags</literal> qui contiennent eux-mêmes des tableaux de sous-"
+"objets. Cette requête trouve des entrées dans lesquelles les sous-objets "
+"contiennent à la fois <literal>\"term\":\"paris\"</literal> et "
+"<literal>\"term\":\"food\"</literal>, tout en ignorant ces clés en dehors du "
+"tableau <literal>tags</literal>&nbsp;:"
+
+#. sect1/sect2/tip/para
+#: json.sgml:380
+msgid "One could accomplish the same thing with, say,"
+msgstr "Cela pourrait s'accomplir aussi ainsi&nbsp;:"
+
+#. sect1/sect2/tip/para
+#: json.sgml:385
+msgid "but that approach is less flexible, and often less efficient as well."
+msgstr ""
+"mais cette approche est moins flexible, et souvent bien moins efficace."
+
+#. sect1/sect2/tip/para
+#: json.sgml:389
+msgid ""
+"On the other hand, the JSON existence operator is not nested: it will only "
+"look for the specified key or array element at top level of the JSON value."
+msgstr ""
+"Mais l'opérateur JSON d'existence n'est pas imbriqué&nbsp;: il cherchera "
+"seulement pour la clé ou l'élément de tableau spécifié à la racine de la "
+"valeur JSON."
+
+#. sect1/sect2/para
+#: json.sgml:396
+msgid ""
+"The various containment and existence operators, along with all other JSON "
+"operators and functions are documented in <xref linkend=\"functions-json\"/>."
+msgstr ""
+"Les différents opérateurs d'inclusion d'existence, avec tous les autres "
+"opérateurs et fonctions JSON, sont documentés dans <xref linkend=\"functions-"
+"json\"/>."
+
+#. sect1/sect2/title
+#: json.sgml:403
+msgid "<type>jsonb</type> Indexing"
+msgstr "Indexation <type>jsonb</type>"
+
+#. sect1/sect2/indexterm/secondary
+#: json.sgml:406
+msgid "indexes on"
+msgstr "index"
+
+#. sect1/sect2/para
+#: json.sgml:410
+msgid ""
+"GIN indexes can be used to efficiently search for keys or key/value pairs "
+"occurring within a large number of <type>jsonb</type> documents (datums). Two"
+" GIN <quote>operator classes</quote> are provided, offering different "
+"performance and flexibility trade-offs."
+msgstr ""
+"Les index GIN peuvent être utilisés pour chercher efficacement des clés ou "
+"des paires clé/valeur se trouvant parmi un grand nombre de documents (datums)"
+" <type>jsonb</type>. Deux <quote>classes d'opérateurs</quote> GIN sont "
+"fournies, offrant différents compromis entre performances et flexibilité."
+
+#. sect1/sect2/para
+#: json.sgml:417
+msgid ""
+"The default GIN operator class for <type>jsonb</type> supports queries with "
+"the key-exists operators <literal>?</literal>, <literal>?|</literal> and "
+"<literal>?&amp;</literal>, the containment operator <literal>@&gt;</literal>,"
+" and the <type>jsonpath</type> match operators <literal>@?</literal> and "
+"<literal>@@</literal>. (For details of the semantics that these operators "
+"implement, see <xref linkend=\"functions-jsonb-op-table\"/>.) An example of "
+"creating an index with this operator class is:"
+msgstr ""
+"La classe d'opérateurs GIN par défaut pour <type>jsonb</type> supporte les "
+"requêtes avec des opérateurs clé-existe <literal>?</literal>, "
+"<literal>?|</literal> et <literal>?&amp;</literal> et l'opérateur de "
+"contenance <literal>@&gt;</literal> et les opérations de correspondance "
+"<type>jsonpath</type> <literal>@?</literal> et <literal>@@</literal>. (Pour "
+"des détails sur la sémantique que ces opérateurs implémentent, voir <xref "
+"linkend=\"functions-jsonb-op-table\"/>.) Un exemple de création d'index avec "
+"cette classe d'opérateurs est&nbsp;:"
+
+#. sect1/sect2/para
+#: json.sgml:428
+msgid ""
+"The non-default GIN operator class <literal>jsonb_path_ops</literal> does not"
+" support the key-exists operators, but it does support "
+"<literal>@&gt;</literal>, <literal>@?</literal> and <literal>@@</literal>. An"
+" example of creating an index with this operator class is:"
+msgstr ""
+"La classe d'opérateurs GIN qui n'est pas par défaut <literal>jsonb_path_ops "
+"</literal> n'accepte pas les opérateurs clé-existe, mais accepte "
+"<literal>@&gt;</literal>, <literal>@?</literal> et <literal>@@</literal>. "
+"seulement. Un exemple de création d'index avec cette classe d'opérateurs "
+"est&nbsp;:"
+
+#. sect1/sect2/para
+#: json.sgml:438
+msgid ""
+"Consider the example of a table that stores JSON documents retrieved from a "
+"third-party web service, with a documented schema definition. A typical "
+"document is:"
+msgstr ""
+"En étudiant l'exemple d'une table qui stocke des documents JSON récupérés par"
+" un service web tiers, avec une définition de schéma documentée, un document "
+"typique serait&nbsp;:"
+
+#. sect1/sect2/para
+#: json.sgml:458
+msgid ""
+"We store these documents in a table named <structname>api</structname>, in a "
+"<type>jsonb</type> column named <structfield>jdoc</structfield>. If a GIN "
+"index is created on this column, queries like the following can make use of "
+"the index:"
+msgstr ""
+"Ces documents sont stockés dans une table nommée "
+"<structname>api</structname>, dans une colonne de type <type>jsonb</type> "
+"nommée <structfield>jdoc</structfield>. Si un index GIN est créé sur cette "
+"colonne, des requêtes semblables à l'exemple suivant peuvent utiliser cet "
+"index&nbsp;:"
+
+#. sect1/sect2/para
+#: json.sgml:466
+msgid ""
+"However, the index could not be used for queries like the following, because "
+"though the operator <literal>?</literal> is indexable, it is not applied "
+"directly to the indexed column <structfield>jdoc</structfield>:"
+msgstr ""
+"Toutefois, cet index ne pourrait pas être utilisé pour des requêtes comme "
+"dans l'exemple suivant, car bien que l'opérateur <literal>?</literal> soit "
+"indexable, il n'est pas appliqué directement sur la colonne indexée "
+"<structfield>jdoc</structfield>&nbsp;:"
+
+#. sect1/sect2/para
+#: json.sgml:473
+msgid ""
+"Still, with appropriate use of expression indexes, the above query can use an"
+" index. If querying for particular items within the "
+"<literal>\"tags\"</literal> key is common, defining an index like this may be"
+" worthwhile:"
+msgstr ""
+"Toutefois, avec l'utilisation appropriée d'index sur expression, la requête "
+"ci-dessus peut utiliser un index. Si le requêtage d'éléments particuliers de "
+"la clé <literal>\"tags\"</literal> est fréquent, définir un index comme ceci "
+"pourrait être particulièrement bénéfique&nbsp;:"
+
+#. sect1/sect2/para
+#: json.sgml:480
+msgid ""
+"Now, the <literal>WHERE</literal> clause <literal>jdoc -&gt; 'tags' ? "
+"'qui'</literal> will be recognized as an application of the indexable "
+"operator <literal>?</literal> to the indexed expression <literal>jdoc -&gt; "
+"'tags'</literal>. (More information on expression indexes can be found in "
+"<xref linkend=\"indexes-expressional\"/>.)"
+msgstr ""
+"Dorénavant, la clause <literal>WHERE</literal> <literal>jdoc -&gt; 'tags' ? "
+"'qui'</literal> sera reconnue comme une application de l'opérateur indexable "
+"<literal>?</literal> pour l'expression indexée <literal>jdoc -&gt; "
+"'tags'</literal>. (Plus d'informations sur les index sur expression peuvent "
+"être trouvées dans <xref linkend=\"indexes-expressional\"/>.)"
+
+#. sect1/sect2/para
+#: json.sgml:489
+msgid "Another approach to querying is to exploit containment, for example:"
+msgstr ""
+"Une autre approche pour le requêtage et l'exploitation de l'inclusion, par "
+"exemple&nbsp;:"
+
+#. sect1/sect2/para
+#: json.sgml:494
+msgid ""
+"A simple GIN index on the <structfield>jdoc</structfield> column can support "
+"this query. But note that such an index will store copies of every key and "
+"value in the <structfield>jdoc</structfield> column, whereas the expression "
+"index of the previous example stores only data found under the "
+"<literal>tags</literal> key. While the simple-index approach is far more "
+"flexible (since it supports queries about any key), targeted expression "
+"indexes are likely to be smaller and faster to search than a simple index."
+msgstr ""
+"Un simple index GIN sur la colonne <structfield>jdoc</structfield> peut "
+"répondre à cette requête. Mais il faut noter qu'un tel index stockera des "
+"copies de chaque clé et chaque valeur de la colonne "
+"<structfield>jdoc</structfield>, alors que l'index sur expression de "
+"l'exemple précédent ne stockera que les données trouvées pour la clé "
+"<literal>tags</literal>. Alors que l'approche d'index simple est bien plus "
+"souple (puisqu'elle supporte les requêtes sur n'importe quelle clé), les "
+"index sur des expressions ciblées ont bien plus de chances d'être plus petits"
+" et plus rapides pour la recherche qu'un simple index."
+
+#. sect1/sect2/para
+#: json.sgml:505
+msgid ""
+"GIN indexes also support the <literal>@?</literal> and <literal>@@</literal> "
+"operators, which perform <type>jsonpath</type> matching. Examples are"
+msgstr ""
+"Les index GIN supportent aussi les opérateurs <literal>@?</literal> et "
+"<literal>@@</literal> qui réalisent la correspondance "
+"<literal>jsonpath</literal>. Voici des exemples&nbsp;:"
+
+#. sect1/sect2/para
+#: json.sgml:514
+msgid ""
+"For these operators, a GIN index extracts clauses of the form "
+"<literal><replaceable>accessors_chain</replaceable> == "
+"<replaceable>constant</replaceable></literal> out of the "
+"<type>jsonpath</type> pattern, and does the index search based on the keys "
+"and values mentioned in these clauses. The accessors chain may include "
+"<literal>.<replaceable>key</replaceable></literal>, <literal>[*]</literal>, "
+"and <literal>[<replaceable>index</replaceable>]</literal> accessors. The "
+"<literal>jsonb_ops</literal> operator class also supports "
+"<literal>.*</literal> and <literal>.**</literal> accessors, but the "
+"<literal>jsonb_path_ops</literal> operator class does not."
+msgstr ""
+"Pour ces opérateurs, l'index GIN extrait les clauses de la forme suivante du "
+"motif <literal>jsonpath</literal>&nbsp;: <replaceable>chaîne des "
+"accesseurs</replaceable> == <replaceable>constante</replaceable> et effectue "
+"la recherche d'index en se basant sur les clés et valeurs mentionnées dans "
+"ces clauses. La chaîne des accesseurs peut être les accesseurs "
+"<literal>.key</literal>, <literal>[*]</literal>, et "
+"<literal>[<replaceable>index</replaceable>]</literal>. La classe d'opérateurs"
+" <literal>jsonb_ops</literal> accepte aussi les accesseurs "
+"<literal>.*</literal> et <literal>.**</literal>, contrairement à la classe "
+"d'opérateur <literal>jsonb_path_ops</literal>."
+
+#. sect1/sect2/para
+#: json.sgml:528
+msgid ""
+"Although the <literal>jsonb_path_ops</literal> operator class supports only "
+"queries with the <literal>@&gt;</literal>, <literal>@?</literal> and "
+"<literal>@@</literal> operators, it has notable performance advantages over "
+"the default operator class <literal>jsonb_ops</literal>. A "
+"<literal>jsonb_path_ops</literal> index is usually much smaller than a "
+"<literal>jsonb_ops</literal> index over the same data, and the specificity of"
+" searches is better, particularly when queries contain keys that appear "
+"frequently in the data. Therefore search operations typically perform better "
+"than with the default operator class."
+msgstr ""
+"Bien que la classe d'opérateurs <literal>jsonb_path_ops</literal> ne supporte"
+" que les requêtes avec les opérateurs <literal>@&gt;</literal>, "
+"<literal>@?</literal> et <literal>@@</literal>, elle a des avantages de "
+"performances notables par rapport à la classe d'opérateurs par défaut "
+"<literal>jsonb_ops</literal>. Un index <literal>jsonb_path_ops</literal> est "
+"généralement bien plus petit qu'un index <literal>jsonb_ops</literal> pour "
+"les mêmes données, et la spécificité de la recherche est meilleure, "
+"particulièrement quand les requêtes contiennent des clés qui apparaissent "
+"fréquemment dans les données. Par conséquent, les opérations de recherche "
+"sont généralement plus performantes qu'avec la classe d'opérateurs par "
+"défaut."
+
+#. sect1/sect2/para
+#: json.sgml:541
+msgid ""
+"The technical difference between a <literal>jsonb_ops</literal> and a "
+"<literal>jsonb_path_ops</literal> GIN index is that the former creates "
+"independent index items for each key and value in the data, while the latter "
+"creates index items only for each value in the data."
+msgstr ""
+"La différence technique entre des index GIN <literal>jsonb_ops</literal> et "
+"<literal>jsonb_path_ops</literal> est que le premier crée des éléments "
+"d'index indépendants pour chaque clé et valeur dans les données, alors que le"
+" second crée des éléments d'index uniquement pour chaque valeur dans les "
+"données."
+
+#. sect1/sect2/para/footnote/para
+#: json.sgml:548
+msgid ""
+"For this purpose, the term <quote>value</quote> includes array elements, "
+"though JSON terminology sometimes considers array elements distinct from "
+"values within objects."
+msgstr ""
+"Dans ce contexte, le terme <quote>valeur</quote> inclut les éléments de "
+"tableau, bien que la terminologie JSON considère parfois que les éléments de "
+"tableaux soient distincts des valeurs dans les objets."
+
+#. sect1/sect2/para
+#: json.sgml:553
+msgid ""
+"Basically, each <literal>jsonb_path_ops</literal> index item is a hash of the"
+" value and the key(s) leading to it; for example to index <literal>{\"foo\": "
+"{\"bar\": \"baz\"}}</literal>, a single index item would be created "
+"incorporating all three of <literal>foo</literal>, <literal>bar</literal>, "
+"and <literal>baz</literal> into the hash value. Thus a containment query "
+"looking for this structure would result in an extremely specific index "
+"search; but there is no way at all to find out whether <literal>foo</literal>"
+" appears as a key. On the other hand, a <literal>jsonb_ops</literal> index "
+"would create three index items representing <literal>foo</literal>, "
+"<literal>bar</literal>, and <literal>baz</literal> separately; then to do the"
+" containment query, it would look for rows containing all three of these "
+"items. While GIN indexes can perform such an AND search fairly efficiently, "
+"it will still be less specific and slower than the equivalent "
+"<literal>jsonb_path_ops</literal> search, especially if there are a very "
+"large number of rows containing any single one of the three index items."
+msgstr ""
+"Fondamentalement, chaque élément d'index <literal>jsonb_path_ops</literal> "
+"est un hachage de la valeur et de la ou des clés y menant&nbsp;; par exemple "
+"pour indexer <literal>{\"foo\": {\"bar\": \"baz\"}}</literal>, un seul "
+"élément dans l'index sera créé, incorporant les trois <literal>foo</literal>,"
+" <literal>bar</literal> et <literal>baz</literal> dans une valeur hachée. "
+"Ainsi, une requête d'inclusion cherchant cette structure résulterait en une "
+"recherche d'index extrêmement spécifique, mais il n'y a pas d'autre moyen de "
+"savoir si <literal>foo</literal> apparaît en tant que clé. D'un autre côté, "
+"un index <literal>jsonb_ops</literal> créerait trois éléments d'index "
+"représentant <literal>foo</literal>, <literal>bar</literal> et "
+"<literal>baz</literal> séparément&nbsp;; ainsi, pour faire la requête "
+"d'inclusion, il faudrait rechercher les lignes contenant chacun des trois "
+"éléments. Bien que les index GIN puissent effectuer de telles recherches et "
+"de manière tout à fait efficace, cela sera toujours moins spécifique et plus "
+"lent que la recherche équivalente <literal>jsonb_path_ops</literal>, surtout "
+"s'il y a un très grand nombre de lignes contenant n'importe lequel des trois "
+"éléments d'index."
+
+#. sect1/sect2/para
+#: json.sgml:572
+msgid ""
+"A disadvantage of the <literal>jsonb_path_ops</literal> approach is that it "
+"produces no index entries for JSON structures not containing any values, such"
+" as <literal>{\"a\": {}}</literal>. If a search for documents containing such"
+" a structure is requested, it will require a full-index scan, which is quite "
+"slow. <literal>jsonb_path_ops</literal> is therefore ill-suited for "
+"applications that often perform such searches."
+msgstr ""
+"Un désavantage de l'approche <literal>jsonb_path_ops</literal> est qu'elle ne"
+" produit d'entrées d'index que pour les structures JSON ne contenant aucune "
+"valeur, comme <literal>{\"a\": {}}</literal>. Si une recherche pour des "
+"documents contenant une telle structure est demandée, elle nécessitera un "
+"parcours de la totalité de l'index, ce qui peut être assez long. "
+"<literal>jsonb_path_ops</literal> est donc mal adapté pour des applications "
+"qui effectuent souvent de telles recherches."
+
+#. sect1/sect2/para
+#: json.sgml:581
+msgid ""
+"<type>jsonb</type> also supports <literal>btree</literal> and "
+"<literal>hash</literal> indexes. These are usually useful only if it's "
+"important to check equality of complete JSON documents. The "
+"<literal>btree</literal> ordering for <type>jsonb</type> datums is seldom of "
+"great interest, but for completeness it is:"
+msgstr ""
+"<type>jsonb</type> supporte également les index <literal>btree</literal> et "
+"<literal>hash</literal>. Ceux-ci ne sont généralement utiles que s'il est "
+"important de vérifier l'égalité de documents JSON entiers. Le tri "
+"<literal>btree</literal> pour des données <type>jsonb</type> est rarement "
+"d'un grand intérêt, mais afin d'être exhaustif, il est&nbsp;:"
+
+#. sect1/sect2/para
+#: json.sgml:593
+msgid ""
+"with the exception that (for historical reasons) an empty top level array "
+"sorts less than <replaceable>null</replaceable>. Objects with equal numbers "
+"of pairs are compared in the order:"
+msgstr ""
+"avec l'exception que, pour des raisons historiques, un tableau vide au niveau"
+" est trié plus bas qu'un <replaceable>null</replaceable>. Les objets avec le "
+"même nombre de paires sont comparés dans cet ordre&nbsp;:"
+
+#. sect1/sect2/para
+#: json.sgml:598
+msgid ""
+"Note that object keys are compared in their storage order; in particular, "
+"since shorter keys are stored before longer keys, this can lead to results "
+"that might be unintuitive, such as:"
+msgstr ""
+"À noter que les clés d'objet sont comparées dans leur ordre de "
+"stockage&nbsp;; en particulier, puisque les clés les plus courtes sont "
+"stockées avant les clés les plus longues, cela peut amener à des résultats "
+"contre-intuitifs, tels que&nbsp;:"
+
+#. sect1/sect2/para
+#: json.sgml:604
+msgid ""
+"Similarly, arrays with equal numbers of elements are compared in the order:"
+msgstr ""
+"De la même manière, les tableaux avec le même nombre d'éléments sont comparés"
+" dans l'ordre&nbsp;:"
+
+#. sect1/sect2/para
+#: json.sgml:609
+msgid ""
+"Primitive JSON values are compared using the same comparison rules as for the"
+" underlying <productname>PostgreSQL</productname> data type. Strings are "
+"compared using the default database collation."
+msgstr ""
+"Les valeurs JSON primitives sont comparées en utilisant les mêmes règles de "
+"comparaison que pour les types de données "
+"<productname>PostgreSQL</productname> sous-jacents. Les chaînes sont "
+"comparées en utilisant la collation par défaut de la base de données."
+
+#. sect1/sect2/title
+#: json.sgml:617
+msgid "<type>jsonb</type> Subscripting"
+msgstr "Utiliser l'indiçage avec <type>jsonb</type>"
+
+#. sect1/sect2/para
+#: json.sgml:619
+msgid ""
+"The <type>jsonb</type> data type supports array-style subscripting "
+"expressions to extract and modify elements. Nested values can be indicated by"
+" chaining subscripting expressions, following the same rules as the "
+"<literal>path</literal> argument in the <literal>jsonb_set</literal> "
+"function. If a <type>jsonb</type> value is an array, numeric subscripts start"
+" at zero, and negative integers count backwards from the last element of the "
+"array. Slice expressions are not supported. The result of a subscripting "
+"expression is always of the jsonb data type."
+msgstr ""
+"Le type de données <type>jsonb</type> accepte les expressions avec indice, du"
+" style tableau, pour extraire et modifier les éléments. Les valeurs "
+"imbriquées peuvent être indiquées en chaînant les expressions à indice, en "
+"suivant les mêmes règles que l'argument <literal>path</literal> dans la "
+"fonction <literal>jsonb_set</literal>. Si une valeur <type>jsonb</type> est "
+"un tableau, les indices numériques commencent à zéro, et les nombres négatifs"
+" comptent à partir du dernier élément du tableau. Les expressions "
+"d'intervalle ne sont pas acceptées. Le résultat d'une expression par indice "
+"est toujours du type de données jsonb."
+
+#. sect1/sect2/para
+#: json.sgml:629
+msgid ""
+"<command>UPDATE</command> statements may use subscripting in the "
+"<literal>SET</literal> clause to modify <type>jsonb</type> values. Subscript "
+"paths must be traversable for all affected values insofar as they exist. For "
+"instance, the path <literal>val['a']['b']['c']</literal> can be traversed all"
+" the way to <literal>c</literal> if every <literal>val</literal>, "
+"<literal>val['a']</literal>, and <literal>val['a']['b']</literal> is an "
+"object. If any <literal>val['a']</literal> or "
+"<literal>val['a']['b']</literal> is not defined, it will be created as an "
+"empty object and filled as necessary. However, if any <literal>val</literal> "
+"itself or one of the intermediary values is defined as a non-object such as a"
+" string, number, or <literal>jsonb</literal> <literal>null</literal>, "
+"traversal cannot proceed so an error is raised and the transaction aborted."
+msgstr ""
+"Les requêtes <command>UPDATE</command> peuvent utiliser l'indiçage dans la "
+"clause <literal>SET</literal> pour modifier les valeurs <type>jsonb</type>. "
+"Les chemins d'indice doivent être parcourables pour toutes les valeurs "
+"affectées. Par exemple, le chemin <literal>val['a'] ['b']['c']</literal> peut"
+" être entièrement traversé jusqu'à <literal>c</literal> si "
+"<literal>val</literal>, <literal>val ['a']</literal> et "
+"<literal>val['a']['b']</literal> sont des objets. Si "
+"<literal>val['a']</literal> ou <literal>val['a']['b']</literal> ne sont pas "
+"définis, il sera créé comme un objet vide et rempli comme nécessaire. "
+"Néanmoins, si <literal>val</literal> lui-même ou une des valeurs "
+"intermédiaires est défini comme un non-objet (une chaîne, un nombre ou le "
+"<literal>null</literal> <literal>jsonb</literal>), la traversée ne peut pas "
+"continuer, donc une erreur est levée et la transaction est annulée."
+
+#. sect1/sect2/para
+#: json.sgml:644
+msgid "An example of subscripting syntax:"
+msgstr "Un exemple de syntaxe avec indiçage&nbsp;:"
+
+#. sect1/sect2/para
+#: json.sgml:672
+msgid ""
+"<type>jsonb</type> assignment via subscripting handles a few edge cases "
+"differently from <literal>jsonb_set</literal>. When a source "
+"<type>jsonb</type> value is <literal>NULL</literal>, assignment via "
+"subscripting will proceed as if it was an empty JSON value of the type "
+"(object or array) implied by the subscript key:"
+msgstr ""
+"L'affectation de <type>jsonb</type> via l'indiçage gère quelques cas "
+"particuliers différemment de <literal>jsonb_set</literal>. Quand une valeur "
+"source <type>jsonb</type> vaut <literal>NULL</literal>, l'affectation via "
+"l'indiçage continuera comme s'il s'agissait d'une valeur JSON vide (objet ou "
+"tableau) impliquée par la clé d'indiçage&nbsp;:"
+
+#. sect1/sect2/para
+#: json.sgml:686
+msgid ""
+"If an index is specified for an array containing too few elements, "
+"<literal>NULL</literal> elements will be appended until the index is "
+"reachable and the value can be set."
+msgstr ""
+"Si un index est indiqué pour un tableau contenant trop peu d'éléments, les "
+"éléments <literal>NULL</literal> seront ajoutés jusqu'à ce que l'index soit "
+"atteignable et que la valeur puisse être initialisée."
+
+#. sect1/sect2/para
+#: json.sgml:696
+msgid ""
+"A <type>jsonb</type> value will accept assignments to nonexistent subscript "
+"paths as long as the last existing element to be traversed is an object or "
+"array, as implied by the corresponding subscript (the element indicated by "
+"the last subscript in the path is not traversed and may be anything). Nested "
+"array and object structures will be created, and in the former case "
+"<literal>null</literal>-padded, as specified by the subscript path until the "
+"assigned value can be placed."
+msgstr ""
+"Une valeur de type <type>jsonb</type> acceptera des affectations sur des "
+"chemins indicés non existants car le dernier élément existant à être traversé"
+" est un objet ou un tableau, comme impliqué par l'indice correspondant "
+"(l'élément indiqué par le dernier indice dans le chemin n'est pas traversé et"
+" pourrait être n'improte quoi). Le tableau imbriqué et les structures d'objet"
+" seront créés et, dans le premier cas, aligné avec des "
+"<literal>null</literal>, comme spécifié par le chemin d'indice jusqu'à ce que"
+" la valeur affectée puisse être placée."
+
+#. sect1/sect2/title
+#: json.sgml:716
+msgid "Transforms"
+msgstr "Transformations"
+
+#. sect1/sect2/para
+#: json.sgml:719
+msgid ""
+"Additional extensions are available that implement transforms for the "
+"<type>jsonb</type> type for different procedural languages."
+msgstr ""
+"Des extensions supplémentaires sont disponibles pour implémenter des "
+"transformations pour le type <type>jsonb</type> pour différents langages de "
+"procédure stockée."
+
+#. sect1/sect2/para
+#: json.sgml:724
+msgid ""
+"The extensions for PL/Perl are called <literal>jsonb_plperl</literal> and "
+"<literal>jsonb_plperlu</literal>. If you use them, <type>jsonb</type> values "
+"are mapped to Perl arrays, hashes, and scalars, as appropriate."
+msgstr ""
+"Les extensions pour PL/Perl sont appelées <literal>jsonb_plperl</literal> et "
+"<literal>jsonb_plperlu</literal>. Si vous les utilisez, les valeurs "
+"<type>jsonb</type> sont transformées en tableaux, hachages et scalaires Perl,"
+" suivant le cas."
+
+#. sect1/sect2/para
+#: json.sgml:730
+msgid ""
+"The extension for PL/Python is called <literal>jsonb_plpython3u</literal>. If"
+" you use it, <type>jsonb</type> values are mapped to Python dictionaries, "
+"lists, and scalars, as appropriate."
+msgstr ""
+"L'extension pour PL/Python est appelée <literal>jsonb_plpython3u</literal>. "
+"Si vous l'utilisez, les valeurs <type>jsonb</type> sont transformées en "
+"dictionnaires, listes et scalaires Python, suivant le cas."
+
+#. sect1/sect2/para
+#: json.sgml:736
+msgid ""
+"Of these extensions, <literal>jsonb_plperl</literal> is considered "
+"<quote>trusted</quote>, that is, it can be installed by non-superusers who "
+"have <literal>CREATE</literal> privilege on the current database. The rest "
+"require superuser privilege to install."
+msgstr ""
+"Pour ces extensions, <literal>jsonb_plperl</literal> est considéré de "
+"confiance (<quote>trusted</quote>), autrement dit il peut être installé par "
+"des utilisateurs qui n'ont pas l'attribut <literal>SUPERUSER</literal> mais "
+"qui ont le droit <literal>CREATE</literal> sur la base actuelle. Le reste "
+"nécessite d'être superutilisateur pour être installé."
+
+#. sect1/sect2/title
+#: json.sgml:744
+msgid "jsonpath Type"
+msgstr "Type jsonpath"
+
+#. sect1/sect2/indexterm/primary
+#: json.sgml:747
+msgid "jsonpath"
+msgstr "jsonpath"
+
+#. sect1/sect2/para
+#: json.sgml:751
+msgid ""
+"The <type>jsonpath</type> type implements support for the SQL/JSON path "
+"language in <productname>PostgreSQL</productname> to efficiently query JSON "
+"data. It provides a binary representation of the parsed SQL/JSON path "
+"expression that specifies the items to be retrieved by the path engine from "
+"the JSON data for further processing with the SQL/JSON query functions."
+msgstr ""
+"Le type <type>jsonpath</type> implémente le support du langage SQL/JSONpath "
+"dans <productname>PostgreSQL</productname> de façon à requêter correctement "
+"dans les données JSON. Cela fournit une représentation binaire de "
+"l'expression SQL/JSONpath analysée qui spécifie les valeurs qui doivent être "
+"récupérées par le moteur de chemin depuis les données JSON pour être traités "
+"par la suite avec les fonctions de requêtage SQL/JSON."
+
+#. sect1/sect2/para
+#: json.sgml:760
+msgid ""
+"The semantics of SQL/JSON path predicates and operators generally follow SQL."
+" At the same time, to provide a natural way of working with JSON data, "
+"SQL/JSON path syntax uses some JavaScript conventions:"
+msgstr ""
+"La sémantique des prédicats et opérateurs suit généralement celle du SQL. "
+"Dans le même temps, il propose une manière naturelle de travailler avec les "
+"données JSON. En effet, la syntaxe SQL/JSONpath utilise certaines conventions"
+" JavaScript&nbsp;:"
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: json.sgml:768
+msgid "Dot (<literal>.</literal>) is used for member access."
+msgstr "Le point (<literal>.</literal>) est utilisé pour accéder à une valeur."
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: json.sgml:773
+msgid "Square brackets (<literal>[]</literal>) are used for array access."
+msgstr ""
+"Les crochets (<literal>[]</literal>) sont utilisés pour accéder à un tableau."
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: json.sgml:778
+msgid ""
+"SQL/JSON arrays are 0-relative, unlike regular SQL arrays that start from 1."
+msgstr ""
+"Les tableaux SQL/JSON commencent à partir de 0, contrairement aux tableaux "
+"SQL classiques qui commencent à 1."
+
+#. sect1/sect2/para
+#: json.sgml:784
+msgid ""
+"Numeric literals in SQL/JSON path expressions follow JavaScript rules, which "
+"are different from both SQL and JSON in some minor details. For example, "
+"SQL/JSON path allows <literal>.1</literal> and <literal>1.</literal>, which "
+"are invalid in JSON. Non-decimal integer literals and underscore separators "
+"are supported, for example, <literal>1_000_000</literal>, "
+"<literal>0x1EEE_FFFF</literal>, <literal>0o273</literal>, "
+"<literal>0b100101</literal>. In SQL/JSON path (and in JavaScript, but not in "
+"SQL proper), there must not be an underscore separator directly after the "
+"radix prefix."
+msgstr ""
+"Les numériques dans les expressions de SQL/JSON path suivent les règles de "
+"JavaScript, qui sont différentes des règles du SQL et du JSON sur des détails"
+" mineures. Par exemple, SQL/JSON path autorise <literal>.1</literal> et "
+"<literal>1.</literal>, qui sont invalides en JSON. Les entiers non décimaux "
+"et les séparateurs sous la forme de tirets bas sont acceptés, par exemple "
+"<literal>1_000_000</literal>, <literal>0x1EEE_FFFF</literal>, "
+"<literal>0o273</literal>, <literal>0b100101</literal>. Dans SQL/JSON path (et"
+" dans JavaScript, mais pas dans SQL), il ne doit pas y avoir un séparateur "
+"tiret bas après le préfixe."
+
+#. sect1/sect2/para
+#: json.sgml:796
+msgid ""
+"An SQL/JSON path expression is typically written in an SQL query as an SQL "
+"character string literal, so it must be enclosed in single quotes, and any "
+"single quotes desired within the value must be doubled (see <xref "
+"linkend=\"sql-syntax-strings\"/>). Some forms of path expressions require "
+"string literals within them. These embedded string literals follow "
+"JavaScript/ECMAScript conventions: they must be surrounded by double quotes, "
+"and backslash escapes may be used within them to represent otherwise-hard-to-"
+"type characters. In particular, the way to write a double quote within an "
+"embedded string literal is <literal>\\\"</literal>, and to write a backslash "
+"itself, you must write <literal>\\\\</literal>. Other special backslash "
+"sequences include those recognized in JavaScript strings: "
+"<literal>\\b</literal>, <literal>\\f</literal>, <literal>\\n</literal>, "
+"<literal>\\r</literal>, <literal>\\t</literal>, <literal>\\v</literal> for "
+"various ASCII control characters, "
+"<literal>\\x<replaceable>NN</replaceable></literal> for a character code "
+"written with only two hex digits, "
+"<literal>\\u<replaceable>NNNN</replaceable></literal> for a Unicode character"
+" identified by its 4-hex-digit code point, and "
+"<literal>\\u{<replaceable>N...</replaceable>}</literal> for a Unicode "
+"character code point written with 1 to 6 hex digits."
+msgstr ""
+"Une expression de chemin SQL/JSON est typiquement écrite dans une requête SQL"
+" comme une constante chaîne de caractères SQL, donc elle doit être entourée "
+"par des guillemets simples, et tout guillemet simple souhaité dans la valeur "
+"doit être doublé (voir <xref linkend=\"sql-syntax-strings\"/>). Certaines "
+"formes d'expressions de chemin requièrent des constantes de chaîne à "
+"l'intérieur. Ces constantes de chaînes intégrées suivent les conventions "
+"JavaScript/ECMAScript&nbsp;: elles doivent être entourées par des guillemets "
+"doubles et les échappements doivent être utilisées pour représenter les "
+"caractères difficiles à saisir. En particulier, la façon d'écrire un "
+"guillemet double dans une constante de type chaîne est "
+"<literal>\\\"</literal>, et pour écrire un antislash, vous devez écrire "
+"<literal>\\\\</literal>. Les autres séquences spéciales d'échappement "
+"incluent celles reconnues dans les chaînes JavaScript&nbsp;: "
+"<literal>\\b</literal>, <literal>\\f</literal>, <literal>\\n</literal>, "
+"<literal>\\r</literal>, <literal>\\t</literal>, <literal>\\v</literal> pour "
+"les différents caractères de contrôle ASCII, "
+"<literal>\\x<replaceable>NN</replaceable></literal> pour un code caractère "
+"écrit avec deux chiffres hexadécimaux, "
+"<literal>\\u<replaceable>NNNN</replaceable></literal> pour un point code "
+"caractère Unicode écrit avec 1 à 6 chiffres hexadécimaux."
+
+#. sect1/sect2/para
+#: json.sgml:824
+msgid ""
+"A path expression consists of a sequence of path elements, which can be any "
+"of the following:"
+msgstr ""
+"Une expression path consiste en une séquence d'éléments path, qui peuvent "
+"être une des suivants&nbsp;:"
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: json.sgml:829
+msgid ""
+"Path literals of JSON primitive types: Unicode text, numeric, true, false, or"
+" null."
+msgstr ""
+"Path litéral de type primitifs JSON&nbsp;: texte Unicode, numeric, true, "
+"false, ou null."
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: json.sgml:835
+msgid "Path variables listed in <xref linkend=\"type-jsonpath-variables\"/>."
+msgstr "Variables Path listées dans <xref linkend=\"type-jsonpath-variables\"/>."
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: json.sgml:840
+msgid "Accessor operators listed in <xref linkend=\"type-jsonpath-accessors\"/>."
+msgstr ""
+"Opérateurs d'accès listés dans <xref linkend=\"type-jsonpath-accessors\"/>."
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: json.sgml:845
+msgid ""
+"<type>jsonpath</type> operators and methods listed in <xref "
+"linkend=\"functions-sqljson-path-operators\"/>."
+msgstr ""
+"Opérateurs et méthodes <type>jsonpath</type> listés dans <xref "
+"linkend=\"functions-sqljson-path-operators\"/>."
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: json.sgml:851
+msgid ""
+"Parentheses, which can be used to provide filter expressions or define the "
+"order of path evaluation."
+msgstr ""
+"Les parenthèses, qui peuvent être utilisées pour filtrer des expressions ou "
+"définir l'ordre d'évaluation des Path."
+
+#. sect1/sect2/para
+#: json.sgml:859
+msgid ""
+"For details on using <type>jsonpath</type> expressions with SQL/JSON query "
+"functions, see <xref linkend=\"functions-sqljson-path\"/>."
+msgstr ""
+"Pour plus de détails concernant l'utilisation des expressions "
+"<type>jsonpath</type> avec des fonctions de requête SQL/JSON, voir <xref "
+"linkend=\"functions-sqljson-path\"/>."
+
+#. sect1/sect2/table/title
+#: json.sgml:864
+msgid "<type>jsonpath</type> Variables"
+msgstr "Variables <type>jsonpath</type>"
+
+#. sect1/sect2/table/tgroup/thead/row/entry
+#: json.sgml:870
+msgid "Variable"
+msgstr "Variable"
+
+#. sect1/sect2/table/tgroup/thead/row/entry
+#: json.sgml:871 json.sgml:909
+msgid "Description"
+msgstr "Description"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: json.sgml:877
+msgid ""
+"A variable representing the JSON value being queried (the <firstterm>context "
+"item</firstterm>)."
+msgstr ""
+"Une variable qui représente le texte JSON en cours de traitement "
+"(l'<firstterm>élément de contexte</firstterm>)."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: json.sgml:882
+msgid "<literal>$varname</literal>"
+msgstr "<literal>$varname</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: json.sgml:893
+msgid ""
+"A variable representing the result of path evaluation in filter expressions."
+msgstr ""
+"Une variable qui représente le résultat de l'évaluation du path dans un "
+"filtre."
+
+#. sect1/sect2/table/title
+#: json.sgml:902
+msgid "<type>jsonpath</type> Accessors"
+msgstr "Accesseurs <type>jsonpath</type>"
+
+#. sect1/sect2/table/tgroup/thead/row/entry
+#: json.sgml:908
+msgid "Accessor Operator"
+msgstr "Opérateurs d'accès"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: json.sgml:916
+msgid "<literal>.<replaceable>key</replaceable></literal>"
+msgstr "<literal>.<replaceable>clé</replaceable></literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: json.sgml:919
+msgid "<literal>.\"$<replaceable>varname</replaceable>\"</literal>"
+msgstr "<literal>.\"$<replaceable>nom de variable</replaceable>\"</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: json.sgml:924
+msgid ""
+"Member accessor that returns an object member with the specified key. If the "
+"key name matches some named variable starting with <literal>$</literal> or "
+"does not meet the JavaScript rules for an identifier, it must be enclosed in "
+"double quotes to make it a string literal."
+msgstr ""
+"La valeur accédée renvoie un objet avec la clé spécifiée. Si le nom de la clé"
+" correspond à certaines variables nommées commençant avec "
+"<literal>$</literal> ou qui n'est pas compatible avec les règles JavaScript "
+"d'un identifiant, ce nom doit être entouré avec des guillemets double comme "
+"une chaîne de caractères."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: json.sgml:940
+msgid ""
+"Wildcard member accessor that returns the values of all members located at "
+"the top level of the current object."
+msgstr ""
+"L'accès joker renvoie les valeurs de tous les membres se trouvant au plus "
+"haut niveau de l'objet courant."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: json.sgml:953
+msgid ""
+"Recursive wildcard member accessor that processes all levels of the JSON "
+"hierarchy of the current object and returns all the member values, regardless"
+" of their nesting level. This is a <productname>PostgreSQL</productname> "
+"extension of the SQL/JSON standard."
+msgstr ""
+"L'accès joker récursif traite tous les niveaux de l'arborescence JSON de "
+"l'objet courant, et retourne toutes les valeurs, peu importe leur niveau "
+"d'imbrication. Ceci est une extension <productname>PostgreSQL</productname> "
+"du standard SQL/JSON"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: json.sgml:964
+msgid "<literal>.**{<replaceable>level</replaceable>}</literal>"
+msgstr "<literal>.**{<replaceable>level</replaceable>}</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: json.sgml:967
+msgid ""
+"<literal>.**{<replaceable>start_level</replaceable> to "
+"<replaceable>end_level</replaceable>}</literal>"
+msgstr ""
+"<literal>.**{<replaceable>start_level</replaceable> au "
+"<replaceable>end_level</replaceable>}</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: json.sgml:973
+msgid ""
+"Like <literal>.**</literal>, but selects only the specified levels of the "
+"JSON hierarchy. Nesting levels are specified as integers. Level zero "
+"corresponds to the current object. To access the lowest nesting level, you "
+"can use the <literal>last</literal> keyword. This is a "
+"<productname>PostgreSQL</productname> extension of the SQL/JSON standard."
+msgstr ""
+"Identique à <literal>.**</literal>, mais sélectionne seulement les niveaux "
+"indiqués de la hiérarchie JSON. Les niveaux d'imbrication sont spécifiés en "
+"entier. Le niveau zéro correspond à l'objet courant. Pour accèder au dernier "
+"niveau d'imbrication, vous pouvez utiliser le mot clé "
+"<literal>last</literal>. Ceci est une extension "
+"<productname>PostgreSQL</productname> du standard SQL/JSON."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: json.sgml:985
+msgid "<literal>[<replaceable>subscript</replaceable>, ...]</literal>"
+msgstr "<literal>[<replaceable>subscript</replaceable>, ...]</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: json.sgml:990
+msgid ""
+"Array element accessor. "
+"<literal><replaceable>subscript</replaceable></literal> can be given in two "
+"forms: <literal><replaceable>index</replaceable></literal> or "
+"<literal><replaceable>start_index</replaceable> to "
+"<replaceable>end_index</replaceable></literal>. The first form returns a "
+"single array element by its index. The second form returns an array slice by "
+"the range of indexes, including the elements that correspond to the provided "
+"<replaceable>start_index</replaceable> and "
+"<replaceable>end_index</replaceable>."
+msgstr ""
+"Accès aux valeurs d'un tableau. "
+"<literal><replaceable>subscript</replaceable></literal> peut être donné sous "
+"deux formes&nbsp;: <literal><replaceable>index</replaceable></literal> ou "
+"<literal><replaceable>start_index</replaceable> à "
+"<replaceable>end_index</replaceable></literal>. La première forme renvoie une"
+" simple valeur du tableau par son index. La seconde forme renvoie un morceau "
+"de tableau provenant d'un intervalle d'index, en incluant les valeurs qui "
+"correspondent à celles fournies dans <replaceable>start_index</replaceable> "
+"et <replaceable>end_index</replaceable>."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: json.sgml:1000
+msgid ""
+"The specified <replaceable>index</replaceable> can be an integer, as well as "
+"an expression returning a single numeric value, which is automatically cast "
+"to integer. Index zero corresponds to the first array element. You can also "
+"use the <literal>last</literal> keyword to denote the last array element, "
+"which is useful for handling arrays of unknown length."
+msgstr ""
+"L'<replaceable>index</replaceable> spécifié peut être un entier, aussi bien "
+"qu'une expression renvoyant une simple valeur numérique, qui sera "
+"automatiquement transtypé vers un entier. L'index zéro correspond à la "
+"première valeur d'un tableau. Vous pouvez aussi utiliser le mot clé "
+"<literal>last</literal> pour indiquer le dernier élément, ce qui est utile "
+"pour manipuler des tableaux de longueur inconnue."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: json.sgml:1017
+msgid "Wildcard array element accessor that returns all array elements."
+msgstr "L'accès joker tableau qui renvoie toutes les valeurs du tableau."

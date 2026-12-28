@@ -1,0 +1,596 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 58 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/create_sequence.sgml:8 ref/create_sequence.sgml:12
+msgid "CREATE SEQUENCE"
+msgstr "CREATE SEQUENCE"
+
+#. refentry/refmeta
+#: ref/create_sequence.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/create_sequence.sgml:18
+msgid "<refname>CREATE SEQUENCE</refname>"
+msgstr "<refname>CREATE SEQUENCE</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/create_sequence.sgml:19
+msgid "define a new sequence generator"
+msgstr "Définir un nouveau générateur de séquence"
+
+#. refentry/refsect1/title
+#: ref/create_sequence.sgml:36
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/create_sequence.sgml:39
+msgid ""
+"<command>CREATE SEQUENCE</command> creates a new sequence number generator. "
+"This involves creating and initializing a new special single-row table with "
+"the name <replaceable class=\"parameter\">name</replaceable>. The generator "
+"will be owned by the user issuing the command."
+msgstr ""
+"<command>CREATE SEQUENCE</command> crée un nouveau générateur de séquence de "
+"nombres. Cela implique la création et l'initialisation d'une nouvelle table à"
+" une seule ligne nommée <replaceable class=\"parameter\">nom</replaceable>. "
+"Le générateur appartient à l'utilisateur qui exécute la commande."
+
+#. refentry/refsect1/para
+#: ref/create_sequence.sgml:47
+msgid ""
+"If a schema name is given then the sequence is created in the specified "
+"schema. Otherwise it is created in the current schema. Temporary sequences "
+"exist in a special schema, so a schema name cannot be given when creating a "
+"temporary sequence. The sequence name must be distinct from the name of any "
+"other relation (table, sequence, index, view, materialized view, or foreign "
+"table) in the same schema."
+msgstr ""
+"Si un nom de schéma est donné, la séquence est créée dans le schéma spécifié."
+" Sinon, elle est créée dans le schéma courant. Les séquences temporaires "
+"existent dans un schéma spécial, il n'est donc pas utile de préciser un nom "
+"de schéma lors de la création d'une séquence temporaire. Le nom de la "
+"séquence doit être distinct du nom de toute autre relation (table, séquence, "
+"index, vue, vue matérialisée ou table distante) du même schéma."
+
+#. refentry/refsect1/para
+#: ref/create_sequence.sgml:57
+msgid ""
+"After a sequence is created, you use the functions "
+"<function>nextval</function>, <function>currval</function>, and "
+"<function>setval</function> to operate on the sequence. These functions are "
+"documented in <xref linkend=\"functions-sequence\"/>."
+msgstr ""
+"Après la création d'une séquence, les fonctions <function>nextval</function>,"
+" <function>currval</function> et <function>setval</function> sont utilisées "
+"pour agir sur la séquence. Ces fonctions sont documentées dans <xref "
+"linkend=\"functions-sequence\"/>."
+
+#. refentry/refsect1/para
+#: ref/create_sequence.sgml:66
+msgid ""
+"Although you cannot update a sequence directly, you can use a query like:"
+msgstr ""
+"Bien qu'il ne soit pas possible de mettre à jour une séquence en accédant "
+"directement à la table, une requête telle que&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_sequence.sgml:72
+msgid ""
+"to examine the parameters and current state of a sequence. In particular, the"
+" <structfield>last_value</structfield> field of the sequence shows the last "
+"value allocated by any session. (Of course, this value might be obsolete by "
+"the time it's printed, if other sessions are actively doing "
+"<function>nextval</function> calls.)"
+msgstr ""
+"peut être utilisée pour examiner les paramètres et l'état courant d'une "
+"séquence. En particulier, le champ <structfield>last_value</structfield> "
+"affiche la dernière valeur allouée par une session. (Cette valeur peut être "
+"rendue obsolète à l'affichage par des appels effectifs de "
+"<function>nextval</function> dans des sessions concurrentes.)"
+
+#. refentry/refsect1/title
+#: ref/create_sequence.sgml:81
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_sequence.sgml:85
+msgid "<literal>TEMPORARY</literal> or <literal>TEMP</literal>"
+msgstr "<literal>TEMPORARY</literal> ou <literal>TEMP</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_sequence.sgml:88
+msgid ""
+"If specified, the sequence object is created only for this session, and is "
+"automatically dropped on session exit. Existing permanent sequences with the "
+"same name are not visible (in this session) while the temporary sequence "
+"exists, unless they are referenced with schema-qualified names."
+msgstr ""
+"Si ce paramètre est spécifié, l'objet séquence n'est créé que pour la session"
+" en cours et est automatiquement supprimé lors de la sortie de session. Les "
+"séquences permanentes portant le même nom ne sont pas visibles (dans cette "
+"session) tant que la séquence temporaire existe, sauf à être référencées par "
+"les noms qualifiés du schéma."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_sequence.sgml:98
+msgid "<literal>UNLOGGED</literal>"
+msgstr "<literal>UNLOGGED</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_sequence.sgml:101
+msgid ""
+"If specified, the sequence is created as an unlogged sequence. Changes to "
+"unlogged sequences are not written to the write-ahead log. They are not "
+"crash-safe: an unlogged sequence is automatically reset to its initial state "
+"after a crash or unclean shutdown. Unlogged sequences are also not replicated"
+" to standby servers."
+msgstr ""
+"Si indiqué, la séquence est créée comme une séquence non journalisée. Les "
+"modifications d'une séquence non journalisée ne sont pas écrites dans les "
+"journaux de transactions. Leur état n'est donc pas garanti en cas de "
+"crash&nbsp;: une séquence non journalisée est automatiquement ré-initialisée "
+"à son état initial après un crash ou un arrêt non propre. Les séquences non "
+"journalisées ne sont pas répliquées vers des serveurs secondaires."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_sequence.sgml:109
+msgid ""
+"Unlike unlogged tables, unlogged sequences do not offer a significant "
+"performance advantage. This option is mainly intended for sequences "
+"associated with unlogged tables via identity columns or serial columns. In "
+"those cases, it usually wouldn't make sense to have the sequence WAL-logged "
+"and replicated but not its associated table."
+msgstr ""
+"Contrairement aux tables non journalisées, les séquences non journalisées "
+"n'offrent pas d'avantages significatifs pour les performances. Cette option a"
+" principalement pour objectif d'être associée aux tables non journalisées via"
+" des colonnes d'identité ou des colonnes de type <literal>serial</literal> "
+"Dans ces cas, cela n'aurait pas de sens d'avoir la séquence journalisée et "
+"répliquée mais pas sa table associée."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_sequence.sgml:119
+msgid "<literal>IF NOT EXISTS</literal>"
+msgstr "<literal>IF NOT EXISTS</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_sequence.sgml:122
+msgid ""
+"Do not throw an error if a relation with the same name already exists. A "
+"notice is issued in this case. Note that there is no guarantee that the "
+"existing relation is anything like the sequence that would have been created "
+"&mdash; it might not even be a sequence."
+msgstr ""
+"Ne renvoie pas une erreur si une relation de même nom existe déjà. Un message"
+" d'avertissement est renvoyé dans ce cas. Notez qu'il n'y a aucune garantie "
+"que la relation existante ressemble à la séquence qui aurait été créée. Il "
+"est même possible que cela ne soit pas une séquence."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_sequence.sgml:131
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_sequence.sgml:134
+msgid "The name (optionally schema-qualified) of the sequence to be created."
+msgstr ""
+"Le nom (éventuellement qualifié du nom du schéma) de la séquence à créer."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_sequence.sgml:140
+msgid "<replaceable class=\"parameter\">data_type</replaceable>"
+msgstr "<replaceable class=\"parameter\">type_données</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_sequence.sgml:143
+msgid ""
+"The optional clause <literal>AS <replaceable "
+"class=\"parameter\">data_type</replaceable></literal> specifies the data type"
+" of the sequence. Valid types are <literal>smallint</literal>, "
+"<literal>integer</literal>, and <literal>bigint</literal>. "
+"<literal>bigint</literal> is the default. The data type determines the "
+"default minimum and maximum values of the sequence."
+msgstr ""
+"La clause facultative <literal>AS <replaceable "
+"class=\"parameter\">type_donnee</replaceable></literal> spécifie le type de "
+"donnée de la séquence. Les types valides sont <literal>smallint</literal>, "
+"<literal>integer</literal>, et <literal>bigint</literal>. "
+"<literal>bigint</literal> est le type par défault. Le type de donnée "
+"détermine les valeurs minimales et maximales par défaut pour la séquence."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_sequence.sgml:155
+msgid "<replaceable class=\"parameter\">increment</replaceable>"
+msgstr "<replaceable class=\"parameter\">incrément</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_sequence.sgml:158
+msgid ""
+"The optional clause <literal>INCREMENT BY <replaceable "
+"class=\"parameter\">increment</replaceable></literal> specifies which value "
+"is added to the current sequence value to create a new value. A positive "
+"value will make an ascending sequence, a negative one a descending sequence. "
+"The default value is 1."
+msgstr ""
+"La clause optionnelle <literal>INCREMENT BY <replaceable "
+"class=\"parameter\">incrément</replaceable></literal> précise la valeur à "
+"ajouter à la valeur courante de la séquence pour créer une nouvelle valeur. "
+"Une valeur positive crée une séquence ascendante, une valeur négative une "
+"séquence descendante. 1 est la valeur par défaut."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_sequence.sgml:168
+msgid "<replaceable class=\"parameter\">minvalue</replaceable>"
+msgstr "<replaceable class=\"parameter\">valeurmin</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_sequence.sgml:169
+msgid "<literal>NO MINVALUE</literal>"
+msgstr "<literal>NO MINVALUE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_sequence.sgml:172
+msgid ""
+"The optional clause <literal>MINVALUE <replaceable "
+"class=\"parameter\">minvalue</replaceable></literal> determines the minimum "
+"value a sequence can generate. If this clause is not supplied or <option>NO "
+"MINVALUE</option> is specified, then defaults will be used. The default for "
+"an ascending sequence is 1. The default for a descending sequence is the "
+"minimum value of the data type."
+msgstr ""
+"La clause optionnelle <literal>MINVALUE <replaceable "
+"class=\"parameter\">valeurmin</replaceable></literal> détermine la valeur "
+"minimale de la séquence. Si cette clause n'est pas fournie ou si <option>NO "
+"MINVALUE</option> est spécifié, alors les valeurs par défaut sont utilisées. "
+"La valeur par défaut pour une séquence ascendante est 1. La valeur par défaut"
+" pour une séquence descendante est la valeur minimale du type de donnée."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_sequence.sgml:183
+msgid "<replaceable class=\"parameter\">maxvalue</replaceable>"
+msgstr "<replaceable class=\"parameter\">valeurmax</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_sequence.sgml:184
+msgid "<literal>NO MAXVALUE</literal>"
+msgstr "<literal>NO MAXVALUE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_sequence.sgml:187
+msgid ""
+"The optional clause <literal>MAXVALUE <replaceable "
+"class=\"parameter\">maxvalue</replaceable></literal> determines the maximum "
+"value for the sequence. If this clause is not supplied or <option>NO "
+"MAXVALUE</option> is specified, then default values will be used. The default"
+" for an ascending sequence is the maximum value of the data type. The default"
+" for a descending sequence is -1."
+msgstr ""
+"La clause optionnelle <literal>MAXVALUE <replaceable "
+"class=\"parameter\">valeurmax</replaceable></literal> détermine la valeur "
+"maximale de la séquence. Si cette clause n'est pas fournie ou si <option>NO "
+"MAXVALUE</option> est spécifié, alors les valeurs par défaut sont utilisées. "
+"La valeur par défaut pour une séquence ascendante est la valeur maximale pour"
+" le type de données. La valeur par défaut pour une séquence descendante est "
+"-1."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_sequence.sgml:199
+msgid "<literal>CYCLE</literal>"
+msgstr "<literal>CYCLE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_sequence.sgml:200
+msgid "<literal>NO CYCLE</literal>"
+msgstr "<literal>NO CYCLE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_sequence.sgml:203
+msgid ""
+"The <literal>CYCLE</literal> option allows the sequence to wrap around when "
+"the <replaceable class=\"parameter\">maxvalue</replaceable> or <replaceable "
+"class=\"parameter\">minvalue</replaceable> has been reached by an ascending "
+"or descending sequence respectively. If the limit is reached, the next number"
+" generated will be the <replaceable "
+"class=\"parameter\">minvalue</replaceable> or <replaceable "
+"class=\"parameter\">maxvalue</replaceable>, respectively."
+msgstr ""
+"L'option <literal>CYCLE</literal> autorise la séquence à recommencer au début"
+" lorsque <replaceable class=\"parameter\">valeurmax</replaceable> ou "
+"<replaceable class=\"parameter\">valeurmin</replaceable> sont atteintes, "
+"respectivement, par une séquence ascendante ou descendante. Si la limite est "
+"atteinte, le prochain nombre engendré est respectivement <replaceable "
+"class=\"parameter\">valeurmin</replaceable> ou <replaceable "
+"class=\"parameter\">valeurmax</replaceable>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_sequence.sgml:214
+msgid ""
+"If <literal>NO CYCLE</literal> is specified, any calls to "
+"<function>nextval</function> after the sequence has reached its maximum value"
+" will return an error. If neither <literal>CYCLE</literal> or <literal>NO "
+"CYCLE</literal> are specified, <literal>NO CYCLE</literal> is the default."
+msgstr ""
+"Si <literal>NO CYCLE</literal> est spécifié, tout appel à "
+"<function>nextval</function> alors que la séquence a atteint la valeur "
+"maximale retourne une erreur. En l'absence de précision, <literal>NO "
+"CYCLE</literal> est la valeur par défaut."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_sequence.sgml:224
+msgid "<replaceable class=\"parameter\">start</replaceable>"
+msgstr "<replaceable class=\"parameter\">début</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_sequence.sgml:227
+msgid ""
+"The optional clause <literal>START WITH <replaceable "
+"class=\"parameter\">start</replaceable> </literal> allows the sequence to "
+"begin anywhere. The default starting value is <replaceable "
+"class=\"parameter\">minvalue</replaceable> for ascending sequences and "
+"<replaceable class=\"parameter\">maxvalue</replaceable> for descending ones."
+msgstr ""
+"La clause optionnelle <literal>START WITH <replaceable "
+"class=\"parameter\">début</replaceable> </literal> permet à la séquence de "
+"démarrer n'importe où. La valeur de début par défaut est <replaceable "
+"class=\"parameter\">valeurmin</replaceable> pour les séquences ascendantes et"
+" <replaceable class=\"parameter\">valeurmax</replaceable> pour les séquences "
+"descendantes."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_sequence.sgml:238
+msgid "<replaceable class=\"parameter\">cache</replaceable>"
+msgstr "<replaceable class=\"parameter\">cache</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_sequence.sgml:241
+msgid ""
+"The optional clause <literal>CACHE <replaceable "
+"class=\"parameter\">cache</replaceable></literal> specifies how many sequence"
+" numbers are to be preallocated and stored in memory for faster access. The "
+"minimum value is 1 (only one value can be generated at a time, i.e., no "
+"cache), and this is also the default."
+msgstr ""
+"La clause optionnelle <literal>CACHE <replaceable "
+"class=\"parameter\">cache</replaceable></literal> spécifie le nombre de "
+"numéros de séquence à préallouer et stocker en mémoire pour un accès plus "
+"rapide. 1 est la valeur minimale (une seule valeur est engendrée à la fois, "
+"soit pas de cache) et la valeur par défaut."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_sequence.sgml:252
+msgid ""
+"<literal>OWNED BY</literal> <replaceable "
+"class=\"parameter\">table_name</replaceable>.<replaceable "
+"class=\"parameter\">column_name</replaceable>"
+msgstr ""
+"<literal>OWNED BY</literal> <replaceable "
+"class=\"parameter\">nom_table</replaceable>.<replaceable "
+"class=\"parameter\">nom_colonne</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_sequence.sgml:253
+msgid "<literal>OWNED BY NONE</literal>"
+msgstr "<literal>OWNED BY NONE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_sequence.sgml:256
+msgid ""
+"The <literal>OWNED BY</literal> option causes the sequence to be associated "
+"with a specific table column, such that if that column (or its whole table) "
+"is dropped, the sequence will be automatically dropped as well. The specified"
+" table must have the same owner and be in the same schema as the sequence. "
+"<literal>OWNED BY NONE</literal>, the default, specifies that there is no "
+"such association."
+msgstr ""
+"L'option <literal>OWNED BY</literal> permet d'associer la séquence à une "
+"colonne de table spécifique. De cette façon, la séquence sera automatiquement"
+" supprimée si la colonne (ou la table entière) est supprimée. La table "
+"indiquée doit avoir le même propriétaire et être dans le même schéma que la "
+"séquence. <literal>OWNED BY NONE</literal>, valeur par défaut, indique qu'il "
+"n'y a pas d'association."
+
+#. refentry/refsect1/title
+#: ref/create_sequence.sgml:270
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/create_sequence.sgml:273
+msgid "Use <command>DROP SEQUENCE</command> to remove a sequence."
+msgstr ""
+"<command>DROP SEQUENCE</command> est utilisé pour supprimer une séquence."
+
+#. refentry/refsect1/para
+#: ref/create_sequence.sgml:277
+msgid ""
+"Sequences are based on <type>bigint</type> arithmetic, so the range cannot "
+"exceed the range of an eight-byte integer (-9223372036854775808 to "
+"9223372036854775807)."
+msgstr ""
+"Les séquences sont fondées sur l'arithmétique <type>bigint</type>, leur "
+"échelle ne peut donc pas excéder l'échelle d'un entier sur huit octets "
+"(-9223372036854775808 à 9223372036854775807)."
+
+#. refentry/refsect1/para
+#: ref/create_sequence.sgml:283
+msgid ""
+"Because <function>nextval</function> and <function>setval</function> calls "
+"are never rolled back, sequence objects cannot be used if "
+"<quote>gapless</quote> assignment of sequence numbers is needed. It is "
+"possible to build gapless assignment by using exclusive locking of a table "
+"containing a counter; but this solution is much more expensive than sequence "
+"objects, especially if many transactions need sequence numbers concurrently."
+msgstr ""
+"Comme les appels à <function>nextval</function> et "
+"<function>setval</function> ne sont jamais annulés, les objets séquences ne "
+"peuvent pas être utilisés si des affectations <quote>sans trous</quote> sont "
+"nécessaires. Il est possible de construire une affectation sans trou en "
+"utilisant des verrous exclusifs sur une table contenant un compteur. "
+"Cependant, cette solution est bien plus coûteuse que les objets séquences, "
+"tout spécialement si un grand nombre de transactions ont besoin de numéro de "
+"séquence en parallèle."
+
+#. refentry/refsect1/para
+#: ref/create_sequence.sgml:293
+msgid ""
+"Unexpected results might be obtained if a <replaceable "
+"class=\"parameter\">cache</replaceable> setting greater than one is used for "
+"a sequence object that will be used concurrently by multiple sessions. Each "
+"session will allocate and cache successive sequence values during one access "
+"to the sequence object and increase the sequence object's "
+"<structfield>last_value</structfield> accordingly. Then, the next "
+"<replaceable class=\"parameter\">cache</replaceable>-1 uses of "
+"<function>nextval</function> within that session simply return the "
+"preallocated values without touching the sequence object. So, any numbers "
+"allocated but not used within a session will be lost when that session ends, "
+"resulting in <quote>holes</quote> in the sequence."
+msgstr ""
+"Des résultats inattendus peuvent être obtenus dans le cas d'un paramétrage de"
+" <replaceable class=\"parameter\">cache</replaceable> supérieur à un pour une"
+" séquence utilisée concurrentiellement par plusieurs sessions. Chaque session"
+" alloue et cache des valeurs de séquences successives lors d'un accès à la "
+"séquence et augmente en conséquence la valeur de "
+"<structfield>last_value</structfield>. Les <replaceable "
+"class=\"parameter\">cache</replaceable>-1 appels suivants de "
+"<function>nextval</function> au cours de la session session retourne "
+"simplement les valeurs préallouées sans toucher à la séquence. De ce fait, "
+"tout nombre alloué mais non utilisé au cours d'une session est perdu à la fin"
+" de la session, créant ainsi des <quote>trous</quote> dans la séquence."
+
+#. refentry/refsect1/para
+#: ref/create_sequence.sgml:308
+msgid ""
+"Furthermore, although multiple sessions are guaranteed to allocate distinct "
+"sequence values, the values might be generated out of sequence when all the "
+"sessions are considered. For example, with a <replaceable "
+"class=\"parameter\">cache</replaceable> setting of 10, session A might "
+"reserve values 1..10 and return <function>nextval</function>=1, then session "
+"B might reserve values 11..20 and return <function>nextval</function>=11 "
+"before session A has generated <function>nextval</function>=2. Thus, with a "
+"<replaceable class=\"parameter\">cache</replaceable> setting of one it is "
+"safe to assume that <function>nextval</function> values are generated "
+"sequentially; with a <replaceable class=\"parameter\">cache</replaceable> "
+"setting greater than one you should only assume that the "
+"<function>nextval</function> values are all distinct, not that they are "
+"generated purely sequentially. Also, <structfield>last_value</structfield> "
+"will reflect the latest value reserved by any session, whether or not it has "
+"yet been returned by <function>nextval</function>."
+msgstr ""
+"De plus, bien qu'il soit garanti que des sessions différentes engendrent des "
+"valeurs de séquence distinctes, si l'on considère toutes les sessions, les "
+"valeurs peuvent ne pas être engendrées séquentiellement. Par exemple, avec un"
+" paramétrage du <replaceable class=\"parameter\">cache</replaceable> à 10, la"
+" session A peut réserver les valeurs 1..10 et récupérer "
+"<function>nextval</function>=1&nbsp;; la session B peut alors réserver les "
+"valeurs 11..20 et récupérer <function>nextval</function>=11 avant que la "
+"session A n'ait engendré <function>nextval</function>=2. De ce fait, un "
+"paramétrage de <replaceable class=\"parameter\">cache</replaceable> à un "
+"permet d'assumer que les valeurs retournées par <function>nextval</function> "
+"sont engendrées séquentiellement&nbsp;; avec un <replaceable "
+"class=\"parameter\">cache</replaceable> supérieur, on ne peut qu'assumer que "
+"les valeurs retournées par <function>nextval</function> sont tous distinctes,"
+" non qu'elles sont réellement engendrées séquentiellement. De plus, "
+"<structfield>last_value</structfield> reflète la dernière valeur réservée "
+"pour toutes les sessions, que <function>nextval</function> ait ou non "
+"retourné cette valeur."
+
+#. refentry/refsect1/para
+#: ref/create_sequence.sgml:328
+msgid ""
+"Another consideration is that a <function>setval</function> executed on such "
+"a sequence will not be noticed by other sessions until they have used up any "
+"preallocated values they have cached."
+msgstr ""
+"D'autre part, <function>setval</function> exécuté sur une telle séquence "
+"n'est pas pris en compte par les autres sessions avant qu'elle n'aient "
+"utilisé toutes les valeurs préallouées et cachées."
+
+#. refentry/refsect1/title
+#: ref/create_sequence.sgml:335
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/create_sequence.sgml:338
+msgid ""
+"Create an ascending sequence called <literal>serial</literal>, starting at "
+"101:"
+msgstr ""
+"Créer une séquence ascendante appelée <literal>serie</literal>, démarrant à "
+"101&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_sequence.sgml:345 ref/create_sequence.sgml:356
+msgid "Select the next number from this sequence:"
+msgstr "Sélectionner le prochain numéro de cette séquence&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_sequence.sgml:367
+msgid "Use this sequence in an <command>INSERT</command> command:"
+msgstr ""
+"Utiliser cette séquence dans une commande <command>INSERT</command>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_sequence.sgml:374
+msgid "Update the sequence value after a <command>COPY FROM</command>:"
+msgstr ""
+"Mettre à jour la valeur de la séquence après un <command>COPY "
+"FROM</command>&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/create_sequence.sgml:384
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/create_sequence.sgml:387
+msgid ""
+"<command>CREATE SEQUENCE</command> conforms to the <acronym>SQL</acronym> "
+"standard, with the following exceptions:"
+msgstr ""
+"<command>CREATE SEQUENCE</command> est conforme au standard "
+"<acronym>SQL</acronym>, exception faites des remarques suivantes&nbsp;:"
+
+#. refentry/refsect1/para/itemizedlist/listitem/para
+#: ref/create_sequence.sgml:392
+msgid ""
+"Obtaining the next value is done using the <function>nextval()</function> "
+"function instead of the standard's <command>NEXT VALUE FOR</command> "
+"expression."
+msgstr ""
+"Obtenir la prochaine valeur se fait en utilisant la fonction "
+"<function>nextval()</function> au lieu de l'expression standard <command>NEXT"
+" VALUE FOR</command>."
+
+#. refentry/refsect1/para/itemizedlist/listitem/para
+#: ref/create_sequence.sgml:399
+msgid ""
+"The <literal>OWNED BY</literal> clause is a "
+"<productname>PostgreSQL</productname> extension."
+msgstr ""
+"La clause <literal>OWNED BY</literal> est une extension "
+"<productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/title
+#: ref/create_sequence.sgml:407
+msgid "See Also"
+msgstr "Voir aussi"

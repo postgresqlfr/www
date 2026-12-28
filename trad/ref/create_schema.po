@@ -1,0 +1,296 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 1 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. refentry/refsect1/para
+#: ref/create_schema.sgml:196
+msgid ""
+"The SQL standard suggests, without saying so in so many words, that the "
+"subcommands in <command>CREATE SCHEMA</command> can appear in any order; but "
+"the only actual requirement it gives is that foreign keys referencing table "
+"definitions that appear in later <command>CREATE SCHEMA</command> subcommands"
+" should be accepted. The present <productname>PostgreSQL</productname> "
+"implementation handles that case, but does not handle all other cases of "
+"forward references in subcommands; it might sometimes be necessary to reorder"
+" the subcommands in order to avoid forward references."
+msgstr ""
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 31 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/create_schema.sgml:8 ref/create_schema.sgml:12
+msgid "CREATE SCHEMA"
+msgstr "CREATE SCHEMA"
+
+#. refentry/refmeta
+#: ref/create_schema.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/create_schema.sgml:18
+msgid "<refname>CREATE SCHEMA</refname>"
+msgstr "<refname>CREATE SCHEMA</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/create_schema.sgml:19
+msgid "define a new schema"
+msgstr "Définir un nouveau schéma"
+
+#. refentry/refsect1/title
+#: ref/create_schema.sgml:39
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/create_schema.sgml:42
+msgid ""
+"<command>CREATE SCHEMA</command> enters a new schema into the current "
+"database. The schema name must be distinct from the name of any existing "
+"schema in the current database."
+msgstr ""
+"<command>CREATE SCHEMA</command> crée un nouveau schéma dans la base de "
+"données. Le nom du schéma doit être unique au sein de la base de données."
+
+#. refentry/refsect1/para
+#: ref/create_schema.sgml:49
+msgid ""
+"A schema is essentially a namespace: it contains named objects (tables, data "
+"types, functions, and operators) whose names can duplicate those of other "
+"objects existing in other schemas. Named objects are accessed either by "
+"<quote>qualifying</quote> their names with the schema name as a prefix, or by"
+" setting a search path that includes the desired schema(s). A "
+"<literal>CREATE</literal> command specifying an unqualified object name "
+"creates the object in the current schema (the one at the front of the search "
+"path, which can be determined with the function "
+"<function>current_schema</function>)."
+msgstr ""
+"Un schéma est essentiellement un espace de noms&nbsp;: il contient des objets"
+" nommés (tables, types de données, fonctions et opérateurs) dont les noms "
+"peuvent être identiques à ceux d'objets d'autres schémas. Les objets nommés "
+"sont accessibles en préfixant leur nom de celui du schéma (on dit alors que "
+"le nom est <quote>qualifié</quote> du nom du schéma), ou par la configuration"
+" d'un chemin de recherche incluant le(s) schéma(s) désiré(s). Une commande "
+"<command>CREATE</command> qui spécifie un objet non qualifié crée l'objet "
+"dans le schéma courant (le premier dans le chemin de recherche, obtenu par la"
+" fonction <function>current_schema</function>)."
+
+#. refentry/refsect1/para
+#: ref/create_schema.sgml:61
+msgid ""
+"Optionally, <command>CREATE SCHEMA</command> can include subcommands to "
+"create objects within the new schema. The subcommands are treated essentially"
+" the same as separate commands issued after creating the schema, except that "
+"if the <literal>AUTHORIZATION</literal> clause is used, all the created "
+"objects will be owned by that user."
+msgstr ""
+"<command>CREATE SCHEMA</command> peut éventuellement inclure des sous-"
+"commandes de création d'objets dans le nouveau schéma. Les sous-commandes "
+"sont traitées à la façon de commandes séparées lancées après la création du "
+"schéma. La différence réside dans l'utilisation de la clause "
+"<literal>AUTHORIZATION</literal>. Dans ce cas, l'utilisateur est propriétaire"
+" de tous les objets créés."
+
+#. refentry/refsect1/title
+#: ref/create_schema.sgml:70
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_schema.sgml:74
+msgid "<replaceable class=\"parameter\">schema_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_schéma</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_schema.sgml:77
+msgid ""
+"The name of a schema to be created. If this is omitted, the <replaceable "
+"class=\"parameter\">user_name</replaceable> is used as the schema name. The "
+"name cannot begin with <literal>pg_</literal>, as such names are reserved for"
+" system schemas."
+msgstr ""
+"Le nom du schéma à créer. S'il est oublié, le paramètre <replaceable "
+"class=\"parameter\">nomutilisateur</replaceable> est utilisé comme nom de "
+"schéma. Le nom ne peut pas débuter par <literal>pg_</literal>, ces noms étant"
+" réservés aux schémas du système."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_schema.sgml:87
+msgid "<replaceable class=\"parameter\">user_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_utilisateur</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_schema.sgml:90
+msgid ""
+"The role name of the user who will own the new schema. If omitted, defaults "
+"to the user executing the command. To create a schema owned by another role, "
+"you must be able to <literal>SET ROLE</literal> to that role."
+msgstr ""
+"Le nom de l'utilisateur à qui appartient le schéma. Par défaut, il s'agit de "
+"l'utilisateur qui exécute la commande. Pour créer un schéma dont le "
+"propriétaire est un autre rôle, vous devez être capable d'utiliser "
+"<literal>SET ROLE</literal> vers ce rôle."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_schema.sgml:99
+msgid "<replaceable class=\"parameter\">schema_element</replaceable>"
+msgstr "<replaceable class=\"parameter\">élément_schéma</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_schema.sgml:102
+msgid ""
+"An SQL statement defining an object to be created within the schema. "
+"Currently, only <command>CREATE TABLE</command>, <command>CREATE "
+"VIEW</command>, <command>CREATE INDEX</command>, <command>CREATE "
+"SEQUENCE</command>, <command>CREATE TRIGGER</command> and "
+"<command>GRANT</command> are accepted as clauses within <command>CREATE "
+"SCHEMA</command>. Other kinds of objects may be created in separate commands "
+"after the schema is created."
+msgstr ""
+"Une instruction SQL qui définit un objet à créer dans le schéma. À ce jour, "
+"seules <command>CREATE TABLE</command>, <command>CREATE VIEW</command>, "
+"<command>CREATE SEQUENCE</command>, <command>CREATE TRIGGER</command> et "
+"<command>GRANT</command> peuvent être utilisées dans la commande "
+"<command>CREATE SCHEMA</command>. Les autres types d'objets sont créés dans "
+"des commandes séparées après la création du schéma."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_schema.sgml:114
+msgid "<literal>IF NOT EXISTS</literal>"
+msgstr "<literal>IF NOT EXISTS</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_schema.sgml:117
+msgid ""
+"Do nothing (except issuing a notice) if a schema with the same name already "
+"exists. <replaceable class=\"parameter\">schema_element</replaceable> "
+"subcommands cannot be included when this option is used."
+msgstr ""
+"Ne rien faire (en dehors de l'envoi d'un message d'avertissement) si un "
+"schéma de même nom existe déjà. Les sous-commandes <replaceable "
+"class=\"parameter\">élément_schéma</replaceable> ne peuvent pas être "
+"utilisées quand cette option est indiquée."
+
+#. refentry/refsect1/title
+#: ref/create_schema.sgml:127
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/create_schema.sgml:130
+msgid ""
+"To create a schema, the invoking user must have the <literal>CREATE</literal>"
+" privilege for the current database. (Of course, superusers bypass this "
+"check.)"
+msgstr ""
+"Pour créer un schéma, l'utilisateur doit avoir le droit "
+"<literal>CREATE</literal> sur la base de données. (Les superutilisateurs "
+"contournent cette vérification.)"
+
+#. refentry/refsect1/title
+#: ref/create_schema.sgml:137
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/create_schema.sgml:140
+msgid "Create a schema:"
+msgstr "Créer un schéma&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_schema.sgml:147
+msgid ""
+"Create a schema for user <literal>joe</literal>; the schema will also be "
+"named <literal>joe</literal>:"
+msgstr ""
+"Créer un schéma pour l'utilisateur <literal>joe</literal>, schéma nommé "
+"<literal>joe</literal> :"
+
+#. refentry/refsect1/para
+#: ref/create_schema.sgml:155
+msgid ""
+"Create a schema named <literal>test</literal> that will be owned by user "
+"<literal>joe</literal>, unless there already is a schema named "
+"<literal>test</literal>. (It does not matter whether <literal>joe</literal> "
+"owns the pre-existing schema.)"
+msgstr ""
+"Créer un schéma nommé <literal>test</literal> dont le propriétaire sera "
+"l'utilisateur <literal>joe</literal>, sauf s'il existe déjà un schéma "
+"<literal>test</literal> (peu importe si <literal>joe</literal> est le "
+"propriétaire du schéma existant)."
+
+#. refentry/refsect1/para
+#: ref/create_schema.sgml:164
+msgid "Create a schema and create a table and view within it:"
+msgstr "Créer un schéma et lui ajouter une table et une vue :"
+
+#. refentry/refsect1/para
+#: ref/create_schema.sgml:171
+msgid "Notice that the individual subcommands do not end with semicolons."
+msgstr "Les sous-commandes ne sont pas terminées par un point-virgule."
+
+#. refentry/refsect1/para
+#: ref/create_schema.sgml:175
+msgid "The following is an equivalent way of accomplishing the same result:"
+msgstr "La même chose, autre écriture&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/create_schema.sgml:186
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/create_schema.sgml:189
+msgid ""
+"The SQL standard allows a <literal>DEFAULT CHARACTER SET</literal> clause in "
+"<command>CREATE SCHEMA</command>, as well as more subcommand types than are "
+"presently accepted by <productname>PostgreSQL</productname>."
+msgstr ""
+"Le standard SQL autorise une clause <literal>DEFAULT CHARACTER SET</literal> "
+"dans <command>CREATE SCHEMA</command>, et des types de sous-commandes en plus"
+" grand nombre que ceux supportés actuellement par "
+"<productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/para
+#: ref/create_schema.sgml:208
+msgid ""
+"According to the SQL standard, the owner of a schema always owns all objects "
+"within it. <productname>PostgreSQL</productname> allows schemas to contain "
+"objects owned by users other than the schema owner. This can happen only if "
+"the schema owner grants the <literal>CREATE</literal> privilege on their "
+"schema to someone else, or a superuser chooses to create objects in it."
+msgstr ""
+"Dans le standard SQL, le propriétaire d'un schéma est également propriétaire "
+"de tous les objets qui s'y trouvent. <productname>PostgreSQL</productname> "
+"permet à un schéma de contenir des objets qui n'appartiennent pas à son "
+"propriétaire. Cela n'est possible que si le propriétaire du schéma transmet "
+"le privilège <literal>CREATE</literal> sur son schéma ou si un "
+"superutilisateur choisir d'y créer des objets."
+
+#. refentry/refsect1/para
+#: ref/create_schema.sgml:217
+msgid ""
+"The <literal>IF NOT EXISTS</literal> option is a "
+"<productname>PostgreSQL</productname> extension."
+msgstr ""
+"La clause <literal>IF NOT EXISTS</literal> est une extension "
+"<productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/title
+#: ref/create_schema.sgml:223
+msgid "See Also"
+msgstr "Voir aussi"

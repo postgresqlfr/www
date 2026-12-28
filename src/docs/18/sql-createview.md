@@ -2,7 +2,7 @@
 title: "CREATE VIEW"
 ---
 
-<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 18.6</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE VIEW</span><div class="supported-versions">Supported Versions: <strong>18</strong> / <a href="../17/sql-createview.html">17</a> / <a href="../16/sql-createview.html">16</a> / <a href="../15/sql-createview.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createusermapping.html" title="CREATE USER MAPPING">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-deallocate.html" title="DEALLOCATE">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE USER MAPPING </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 18.6">Sommaire</a></td><td width="40%" align="right" valign="top"> DEALLOCATE</td></tr></table></div><a id="SQL-CREATEVIEW"></a><div class="titlepage"></div><a id="id-1.9.3.97.1" class="indexterm"></a></div>
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 18.6</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE VIEW</span><div class="supported-versions">Supported Versions: <strong>18</strong> / <a href="../17/sql-createview.html">17</a> / <a href="../16/sql-createview.html">16</a> / <a href="../15/sql-createview.html">15</a></div><nav class="pg-nav"><a class="pg-nav-prev" href="sql-createusermapping.html" title="CREATE USER MAPPING"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> CREATE USER MAPPING</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 18.6"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="sql-commands.html" title="Commandes SQL"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/18/sql-createview.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="sql-deallocate.html" title="DEALLOCATE">DEALLOCATE <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav><a id="SQL-CREATEVIEW"></a><div class="titlepage"></div><a id="id-1.9.3.97.1" class="indexterm"></a></div>
 
 ## <span class="refentrytitle">CREATE VIEW</span>
 
@@ -154,15 +154,25 @@ est utilisée pour supprimer les vues.
 </p><p>
 Il est important de s'assurer que le nom et le type des colonnes de la vue
 correspondent à ce qui est souhaité. Ainsi :
-</p><pre class="programlisting">CREATE VIEW vista AS SELECT 'Hello World';
-</pre><p>
+</p></div>
+
+```sql
+CREATE VIEW vista AS SELECT 'Hello World';
+```
+
+<div class="pgContent"><p>
 est une mauvaise façon de procéder car le nom de la colonne vaudra par
 défaut<code class="literal">?column?</code>; de plus, le type de donnée de la colonne vaudra par défaut
 <code class="type">text</code>, ce qui pourrait ne pas être ce que vous voulez.  Un
 meilleur style pour une chaîne litérale dans le résultat d'une vue est
 quelque chose comme :
-</p><pre class="programlisting">CREATE VIEW vista AS SELECT text 'Hello World' AS hello;
-</pre><p>
+</p></div>
+
+```sql
+CREATE VIEW vista AS SELECT text 'Hello World' AS hello;
+```
+
+<div class="pgContent"><p>
 </p><p>
     Par défaut, l'accès aux relations de base sous-jacentes est déterminée par
     les droits du propriétaire de la vue. Dans certains cas, ceci peut être
@@ -336,11 +346,16 @@ les droits adéquats sur les relations de base sous-jacentes.
 <div class="pgContent"><p>
 Créer une vue composée des comédies :
 
-</p><pre class="programlisting">CREATE VIEW comedies AS
+</p></div>
+
+```sql
+CREATE VIEW comedies AS
     SELECT *
     FROM films
     WHERE genre = 'Comédie';
-</pre><p>
+```
+
+<div class="pgContent"><p>
 Cette requête crée une vue contenant les colonnes de la table
 <code class="literal">film</code> au moment de la création de la vue. Bien que l'étoile
 (<code class="literal">*</code>) soit utilisée pour créer la vue, les colonnes
@@ -349,13 +364,17 @@ partie de la vue.
 </p><p>
 Créer une vue avec l'option <code class="literal">LOCAL CHECK OPTION</code> :
 
-</p><pre class="programlisting">
+</p></div>
+
+```sql
 CREATE VIEW comedies_universelles AS
     SELECT *
     FROM comedies
     WHERE classification = 'U'
     WITH LOCAL CHECK OPTION;
-</pre><p>
+```
+
+<div class="pgContent"><p>
 Ceci créera une vue basée sur la vue <code class="literal">comedies</code>, ne montrant
 que les films pour lesquels <code class="literal">kind = 'Comedy'</code> et
 <code class="literal">classification = 'U'</code>. Toute tentative d'<code class="command">INSERT</code>
@@ -365,20 +384,26 @@ mais le type du film (colonne <code class="literal">genre</code>) ne sera pas v�
 </p><p>
 Créer une vue avec <code class="literal">CASCADED CHECK OPTION</code> :
 
-</p><pre class="programlisting">
+</p></div>
+
+```sql
 CREATE VIEW pg_comedies AS
     SELECT *
     FROM comedies
     WHERE classification = 'PG'
     WITH CASCADED CHECK OPTION;
-</pre><p>
+```
+
+<div class="pgContent"><p>
 Ceci créera une vue qui vérifie les colonnes <code class="literal">kind</code> et
 <code class="literal">classification</code> de chaque nouvelle ligne.
 </p><p>
 Créer une vue avec un ensemble de colonnes modifiables et non
 modifiables :
 
-</p><pre class="programlisting">
+</p></div>
+
+```sql
 CREATE VIEW comedies AS
     SELECT f.*,
            code_pays_a_nom(f.code_pays) AS pays,
@@ -387,7 +412,9 @@ CREATE VIEW comedies AS
             WHERE r.film_id = f.id) AS score_moyen
     FROM films f
     WHERE f.genre = 'Comedy';
-</pre><p>
+```
+
+<div class="pgContent"><p>
 Cette vue supportera les commandes <code class="command">INSERT</code>,
 <code class="command">UPDATE</code> et <code class="command">DELETE</code>. Toutes les colonnes
 de la table <code class="literal">films</code> seront modifiables, alors que les
@@ -395,12 +422,16 @@ colonnes calculées, <code class="literal">pays</code> et <code class="literal">
 seront en lecture seule.
 </p><p>
 Créer une vue récursive consistant en des nombres 1 à 100 :
-</p><pre class="programlisting">
+</p></div>
+
+```sql
 CREATE RECURSIVE VIEW public.nums_1_100 (n) AS
     VALUES (1)
 UNION ALL
-    SELECT n+1 FROM nums_1_100 WHERE n &lt; 100;
-</pre><p>
+    SELECT n+1 FROM nums_1_100 WHERE n < 100;
+```
+
+<div class="pgContent"><p>
 Notez que, bien que le nom de la vue récursive est qualifié du schéma dans
 cette commande <code class="command">CREATE</code>, sa propre référence interne n'est
 pas qualifiée du schéma. Ceci est dû au fait que le nom, implicitement
@@ -426,4 +457,4 @@ security invoker</em></span>.
 
 ## Voir aussi { id="id-1.9.3.97.10" }
 
-<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-alterview.html" title="ALTER VIEW"><span class="refentrytitle">ALTER VIEW</span></a>, <a class="xref" href="sql-dropview.html" title="DROP VIEW"><span class="refentrytitle">DROP VIEW</span></a>, <a class="xref" href="sql-creatematerializedview.html" title="CREATE MATERIALIZED VIEW"><span class="refentrytitle">CREATE MATERIALIZED VIEW</span></a></span></div>
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-alterview.html" title="ALTER VIEW"><span class="refentrytitle">ALTER VIEW</span></a>, <a class="xref" href="sql-dropview.html" title="DROP VIEW"><span class="refentrytitle">DROP VIEW</span></a>, <a class="xref" href="sql-creatematerializedview.html" title="CREATE MATERIALIZED VIEW"><span class="refentrytitle">CREATE MATERIALIZED VIEW</span></a></span><nav class="pg-nav pg-nav-bottom"><a class="pg-nav-prev" href="sql-createusermapping.html" title="CREATE USER MAPPING"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> CREATE USER MAPPING</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 18.6"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="sql-commands.html" title="Commandes SQL"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/18/sql-createview.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="sql-deallocate.html" title="DEALLOCATE">DEALLOCATE <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav><div class="pg-correction"><p class="pg-correction-title">Proposer une correction</p><ul><li><strong>Sur le fond</strong> : si vous voyez quelque chose dans la documentation qui n'est pas correct, qui ne correspond pas à votre expérience de la fonctionnalité concernée ou qui demande à être précisé, utilisez <a href="https://www.postgresql.org/account/comments/new/18/sql-createview.html">ce formulaire</a> pour signaler un problème de documentation au projet PostgreSQL (en anglais).</li><li><strong>Sur la traduction</strong> : si la traduction française est fausse, maladroite ou incomplète, <a href="https://github.com/postgresqlfr/www/edit/main/trad/ref/create_view.po">modifiez le fichier de traduction</a> sur GitHub.</li></ul></div></div>

@@ -2,7 +2,7 @@
 title: "41.2. Vues et système de règles"
 ---
 
-<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="rules.html">Système de règles</a></span> » <span class="breadcrumb-node">Vues et système de règles</span><div class="supported-versions">Supported Versions: <a href="../18/rules-views.html">18</a> / <a href="../17/rules-views.html">17</a> / <strong>16</strong> / <a href="../15/rules-views.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="querytree.html" title="41.1. Arbre de requêtes">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="rules.html" title="Chapitre 41. Système de règles">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="rules-materializedviews.html" title="41.3. Vues matérialisées">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">41.1. Arbre de requêtes </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 41.3. Vues matérialisées</td></tr></table></div></div>
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="rules.html">Système de règles</a></span> » <span class="breadcrumb-node">Vues et système de règles</span><div class="supported-versions">Supported Versions: <a href="../18/rules-views.html">18</a> / <a href="../17/rules-views.html">17</a> / <strong>16</strong> / <a href="../15/rules-views.html">15</a></div><nav class="pg-nav"><a class="pg-nav-prev" href="querytree.html" title="41.1. Arbre de requêtes"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> 41.1. Arbre de requêtes</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 16.15"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="rules.html" title="Chapitre 41. Système de règles"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/16/rules-views.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="rules-materializedviews.html" title="41.3. Vues matérialisées">41.3. Vues matérialisées <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav></div>
 
 ## 41\.2\. Vues et système de règles { id="RULES-VIEWS" }
 
@@ -14,15 +14,27 @@ title: "41.2. Vues et système de règles"
    <code class="literal">_RETURN</code>.
    Donc une vue comme
 
-   </p><pre class="programlisting">CREATE VIEW ma_vue AS SELECT * FROM ma_table;
-   </pre><p>
+   </p></div>
+
+```sql
+CREATE VIEW ma_vue AS SELECT * FROM ma_table;
+   
+```
+
+<div class="pgContent"><p>
 
    est pratiquement identique à
 
-   </p><pre class="programlisting">CREATE TABLE ma_vue (<em class="replaceable"><code>liste de colonnes identique à celle de ma_table</code></em>);
+   </p></div>
+
+```sql
+CREATE TABLE ma_vue (liste de colonnes identique à celle de ma_table);
 CREATE RULE "_RETURN" AS ON SELECT TO ma_vue DO INSTEAD
     SELECT * FROM ma_table;
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
 
    sauf que vous ne pouvez pas l'écrire ainsi car les tables ne sont pas
    autorisées à avoir des règles <code class="literal">ON SELECT</code>.
@@ -67,7 +79,10 @@ CREATE RULE "_RETURN" AS ON SELECT TO ma_vue DO INSTEAD
     Les tables réelles dont nous avons besoin dans les deux
     premières descriptions du système de règles sont les suivantes :
 
-    </p><pre class="programlisting">CREATE TABLE donnees_chaussure (
+    </p></div>
+
+```sql
+CREATE TABLE donnees_chaussure (
     nom_chaussure         text,     -- clé primaire
     dispo_chaussure       integer,  -- nombre de pairs disponibles
     couleur_chaussure     text,     -- couleur de lacet préférée
@@ -88,14 +103,20 @@ CREATE TABLE unite (
     nom_unite             text,     -- clé primaire
     facteur_unite         real      -- facteur pour le transformer en cm
 );
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
 
     Comme vous pouvez le constater, elles représentent les données d'un magasin
     de chaussures.
    </p><p>
     Les vues sont créées avec :
 
-    </p><pre class="programlisting">CREATE VIEW chaussure AS
+    </p></div>
+
+```sql
+CREATE VIEW chaussure AS
     SELECT sh.nom_chaussure,
            sh.dispo_chaussure,
            sh.couleur_chaussure,
@@ -125,9 +146,12 @@ CREATE VIEW chaussure_prete AS
            least(rsh.dispo, rsl.dispo_lacet) AS total_avail
       FROM chaussure rsh, lacet rsl
      WHERE rsl.couleur_lacet = rsh.couleur
-       AND rsl.longueur_lacet_cm &gt;= rsh.long_min_chaussure_cm
-       AND rsl.longueur_lacet_cm &lt;= rsh.long_max_chaussure_cm;
-    </pre><p>
+       AND rsl.longueur_lacet_cm >= rsh.long_min_chaussure_cm
+       AND rsl.longueur_lacet_cm <= rsh.long_max_chaussure_cm;
+    
+```
+
+<div class="pgContent"><p>
 
     La commande <code class="command">create view</code> pour la vue
     <code class="literal">lacet</code> (qui est la plus simple que nous avons) écrira
@@ -152,7 +176,10 @@ CREATE VIEW chaussure_prete AS
     <code class="literal">donnees_chaussure</code> et <code class="literal">donnees_lacet</code>,
     puis nous lançons une requête simple sur une vue :
 
-    </p><pre class="programlisting">INSERT INTO unite VALUES ('cm', 1.0);
+    </p></div>
+
+```sql
+INSERT INTO unite VALUES ('cm', 1.0);
 INSERT INTO unite VALUES ('m', 100.0);
 INSERT INTO unite VALUES ('inch', 2.54);
 
@@ -183,18 +210,27 @@ SELECT * FROM lacet;
  sl5         |           4 | brown         |              1 | m           |              100
  sl6         |           0 | brown         |            0.9 | m           |               90
 (8 rows)
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
    </p><p>
     C'est la requête <code class="command">select</code> la plus simple que vous pouvez
     lancer sur nos vues, donc nous prenons cette opportunité d'expliquer les
     bases des règles de vues. <code class="literal">select * from lacet</code> a été
     interprété par l'analyseur et a produit l'arbre de requête :
 
-    </p><pre class="programlisting">SELECT lacet.nom_lacet, lacet.dispo_lacet,
+    </p></div>
+
+```sql
+SELECT lacet.nom_lacet, lacet.dispo_lacet,
        lacet.couleur_lacet, lacet.longueur_lacet,
        lacet.unite_lacet, lacet.longueur_lacet_cm
   FROM lacet lacet;
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
 
     et ceci est transmis au système de règles. Ce système traverse la table
     d'échelle et vérifie s'il existe des règles pour chaque relation. Lors du
@@ -202,13 +238,19 @@ SELECT * FROM lacet;
     <code class="literal">lacet</code> (la seule jusqu'à maintenant), il trouve la
     règle <code class="literal">_return</code> avec l'arbre de requête :
 
-    </p><pre class="programlisting">SELECT s.nom_lacet, s.dispo_lacet,
+    </p></div>
+
+```sql
+SELECT s.nom_lacet, s.dispo_lacet,
        s.couleur_lacet, s.longueur_lacet, s.unite_lacet,
        s.longueur_lacet * u.facteur_unite AS longueur_lacet_cm
   FROM lacet old, lacet new,
        donnees_lacet s, unit u
  WHERE s.unite_lacet = u.nom_unite;
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
    </p><p>
     Pour étendre la vue, la réécriture crée simplement une entrée de la table
     d'échelle de sous-requête contenant l'arbre de requête de l'action de la règle
@@ -216,7 +258,10 @@ SELECT * FROM lacet;
     d'échelle résultant de la réécriture est pratiquement identique à celui que
     vous avez saisi :
 
-    </p><pre class="programlisting">SELECT lacet.nom_lacet, lacet.dispo_lacet,
+    </p></div>
+
+```sql
+SELECT lacet.nom_lacet, lacet.dispo_lacet,
        lacet.couleur_lacet, lacet.longueur_lacet,
        lacet.unite_lacet, lacet.longueur_lacet_cm
   FROM (SELECT s.nom_lacet,
@@ -227,7 +272,10 @@ SELECT * FROM lacet;
                s.longueur_lacet * u.facteur_unite AS longueur_lacet_cm
           FROM donnees_lacet s, unit u
          WHERE s.unite_lacet = u.nom_unite) lacet;
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
 
     Néanmoins, il y a une différence : la table d'échelles de la
     sous-requête a deux entrées supplémentaires, <code class="literal">lacet old</code> et
@@ -256,29 +304,44 @@ SELECT * FROM lacet;
     (couleur et longueur) et pour lesquels le nombre total de pairs
     correspondants exactement est supérieur ou égal à deux.
 
-    </p><pre class="programlisting">SELECT * FROM chaussure_prete WHERE total_avail &gt;= 2;
+    </p></div>
+
+```sql
+SELECT * FROM chaussure_prete WHERE total_avail >= 2;
 
  nom_chaussure | dispo | nom_lacet | dispo_lacet | total_avail
 ---------------+-------+-----------+-------------+-------------
  sh1           |     2 | sl1       |           5 |           2
  sh3           |     4 | sl7       |           7 |           4
 (2 rows)
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
    </p><p>
     Cette fois, la sortie de l'analyseur est l'arbre de requête :
 
-    </p><pre class="programlisting">SELECT chaussure_prete.nom_chaussure, chaussure_prete.dispo,
+    </p></div>
+
+```sql
+SELECT chaussure_prete.nom_chaussure, chaussure_prete.dispo,
        chaussure_prete.nom_lacet, chaussure_prete.dispo_lacet,
        chaussure_prete.total_avail
   FROM chaussure_prete chaussure_prete
- WHERE chaussure_prete.total_avail &gt;= 2;
-    </pre><p>
+ WHERE chaussure_prete.total_avail >= 2;
+    
+```
+
+<div class="pgContent"><p>
 
     La première règle appliquée sera celle de la vue
     <code class="literal">chaussure_prete</code> et cela résultera en cet arbre de
     requête :
 
-    </p><pre class="programlisting">SELECT chaussure_prete.nom_chaussure, chaussure_prete.dispo,
+    </p></div>
+
+```sql
+SELECT chaussure_prete.nom_chaussure, chaussure_prete.dispo,
        chaussure_prete.nom_lacet, chaussure_prete.dispo_lacet,
        chaussure_prete.total_avail
   FROM (SELECT rsh.nom_chaussure,
@@ -288,16 +351,22 @@ SELECT * FROM lacet;
                least(rsh.dispo, rsl.dispo_lacet) AS total_avail
           FROM chaussure rsh, lacet rsl
          WHERE rsl.couleur_lacet = rsh.couleur
-          AND rsl.longueur_lacet_cm &gt;= rsh.long_min_chaussure_cm
-          AND rsl.longueur_lacet_cm &lt;= rsh.long_max_chaussure_cm) chaussure_prete
- WHERE chaussure_prete.total_avail &gt;= 2;
-    </pre><p>
+          AND rsl.longueur_lacet_cm >= rsh.long_min_chaussure_cm
+          AND rsl.longueur_lacet_cm <= rsh.long_max_chaussure_cm) chaussure_prete
+ WHERE chaussure_prete.total_avail >= 2;
+    
+```
+
+<div class="pgContent"><p>
 
     De façon similaire, les règles pour <code class="literal">chaussure</code> et
     <code class="literal">lacet</code> sont substituées dans la table d'échelles de
     la sous-requête, amenant à l'arbre de requête final à trois niveaux :
 
-    </p><pre class="programlisting">SELECT chaussure_prete.nom_chaussure, chaussure_prete.dispo,
+    </p></div>
+
+```sql
+SELECT chaussure_prete.nom_chaussure, chaussure_prete.dispo,
        chaussure_prete.nom_lacet, chaussure_prete.dispo_lacet,
        chaussure_prete.total_avail
   FROM (SELECT rsh.nom_chaussure,
@@ -324,10 +393,13 @@ SELECT * FROM lacet;
                   FROM donnees_lacet s, unit u
                  WHERE s.unite_lacet = u.nom_unite) rsl
          WHERE rsl.couleur_lacet = rsh.couleur
-           AND rsl.longueur_lacet_cm &gt;= rsh.long_min_chaussure_cm
-           AND rsl.longueur_lacet_cm &lt;= rsh.long_max_chaussure_cm) chaussure_prete
- WHERE chaussure_prete.total_avail &gt;= 2;
-    </pre><p>
+           AND rsl.longueur_lacet_cm >= rsh.long_min_chaussure_cm
+           AND rsl.longueur_lacet_cm <= rsh.long_max_chaussure_cm) chaussure_prete
+ WHERE chaussure_prete.total_avail >= 2;
+    
+```
+
+<div class="pgContent"><p>
    </p><p>
     Ceci pourrait sembler inefficace mais le planificateur rassemblera ceci en
     un arbre de requête à un seul niveau en <span class="quote">« <span class="quote">remontant</span> »</span> les
@@ -355,10 +427,16 @@ SELECT * FROM lacet;
     colonnes <code class="literal">a</code> et <code class="literal">b</code>, les arbres de requêtes pour les
     deux commandes :
 
-    </p><pre class="programlisting">SELECT t2.b FROM t1, t2 WHERE t1.a = t2.a;
+    </p></div>
+
+```sql
+SELECT t2.b FROM t1, t2 WHERE t1.a = t2.a;
 
 UPDATE t1 SET b = t2.b FROM t2 WHERE t1.a = t2.a;
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
 
     sont pratiquement identiques. En particulier :
 
@@ -383,14 +461,26 @@ UPDATE t1 SET b = t2.b FROM t2 WHERE t1.a = t2.a;
     de <code class="literal">t1</code> sont ajoutées à la liste cible par le planificateur et
     l'arbre de requête final sera lu de cette façon :
 
-    </p><pre class="programlisting">UPDATE t1 SET a = t1.a, b = t2.b FROM t2 WHERE t1.a = t2.a;
-    </pre><p>
+    </p></div>
+
+```sql
+UPDATE t1 SET a = t1.a, b = t2.b FROM t2 WHERE t1.a = t2.a;
+    
+```
+
+<div class="pgContent"><p>
 
     et, du coup, l'exécuteur lancé sur la jointure produira exactement le même
     résultat qu'un :
 
-    </p><pre class="programlisting">SELECT t1.a, t2.b FROM t1, t2 WHERE t1.a = t2.a;
-    </pre><p>
+    </p></div>
+
+```sql
+SELECT t1.a, t2.b FROM t1, t2 WHERE t1.a = t2.a;
+    
+```
+
+<div class="pgContent"><p>
 
     Mais il existe un petit problème dans <code class="command">UPDATE</code> : la
     partie du plan d'exécution qui fait la jointure ne prête pas attention à
@@ -412,8 +502,14 @@ UPDATE t1 SET b = t2.b FROM t2 WHERE t1.a = t2.a;
     avoir ajouté le <acronym class="acronym">ctid</acronym> dans la liste cible, la requête ressemble à
     ceci :
 
-    </p><pre class="programlisting">SELECT t1.a, t2.b, t1.ctid FROM t1, t2 WHERE t1.a = t2.a;
-    </pre><p>
+    </p></div>
+
+```sql
+SELECT t1.a, t2.b, t1.ctid FROM t1, t2 WHERE t1.a = t2.a;
+    
+```
+
+<div class="pgContent"><p>
 
     Maintenant, un autre détail de <span class="productname">PostgreSQL</span> entre
     en jeu. Les anciennes lignes de la table ne sont pas surchargées et cela
@@ -527,4 +623,4 @@ UPDATE t1 SET b = t2.b FROM t2 WHERE t1.a = t2.a;
     réécriture ne peut pas réécrire automatiquement la requête sous la forme
     d'une mise à jour de la relation sous-jacente, une erreur sera renvoyée
     car l'exécuteur ne peut pas modifier une vue.
-   </p></div>
+   </p><nav class="pg-nav pg-nav-bottom"><a class="pg-nav-prev" href="querytree.html" title="41.1. Arbre de requêtes"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> 41.1. Arbre de requêtes</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 16.15"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="rules.html" title="Chapitre 41. Système de règles"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/16/rules-views.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="rules-materializedviews.html" title="41.3. Vues matérialisées">41.3. Vues matérialisées <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav><div class="pg-correction"><p class="pg-correction-title">Proposer une correction</p><ul><li><strong>Sur le fond</strong> : si vous voyez quelque chose dans la documentation qui n'est pas correct, qui ne correspond pas à votre expérience de la fonctionnalité concernée ou qui demande à être précisé, utilisez <a href="https://www.postgresql.org/account/comments/new/16/rules-views.html">ce formulaire</a> pour signaler un problème de documentation au projet PostgreSQL (en anglais).</li><li><strong>Sur la traduction</strong> : si la traduction française est fausse, maladroite ou incomplète, <a href="https://github.com/postgresqlfr/www/edit/main/trad/rules.po">modifiez le fichier de traduction</a> sur GitHub.</li></ul></div></div>

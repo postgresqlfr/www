@@ -1,0 +1,186 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 24 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/release_savepoint.sgml:8 ref/release_savepoint.sgml:17
+msgid "RELEASE SAVEPOINT"
+msgstr "RELEASE SAVEPOINT"
+
+#. refentry/indexterm/primary
+#: ref/release_savepoint.sgml:12
+msgid "savepoints"
+msgstr "point de sauvegarde"
+
+#. refentry/indexterm/secondary
+#: ref/release_savepoint.sgml:13
+msgid "releasing"
+msgstr "destruction"
+
+#. refentry/refmeta
+#: ref/release_savepoint.sgml:18
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/release_savepoint.sgml:23
+msgid "<refname>RELEASE SAVEPOINT</refname>"
+msgstr "<refname>RELEASE SAVEPOINT</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/release_savepoint.sgml:24
+msgid "release a previously defined savepoint"
+msgstr "relâche un point de sauvegarde précédemment défini"
+
+#. refentry/refsect1/title
+#: ref/release_savepoint.sgml:34
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/release_savepoint.sgml:37
+msgid ""
+"<command>RELEASE SAVEPOINT</command> releases the named savepoint and all "
+"active savepoints that were created after the named savepoint, and frees "
+"their resources. All changes made since the creation of the savepoint that "
+"didn't already get rolled back are merged into the transaction or savepoint "
+"that was active when the named savepoint was created. Changes made after "
+"<command>RELEASE SAVEPOINT</command> will also be part of this active "
+"transaction or savepoint."
+msgstr ""
+"<command>RELEASE SAVEPOINT</command> détruit aussi tous les points de "
+"sauvegarde créés ultérieurement au point de sauvegarde indiqué."
+
+#. refentry/refsect1/title
+#: ref/release_savepoint.sgml:48
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/release_savepoint.sgml:52
+msgid "<replaceable>savepoint_name</replaceable>"
+msgstr "<replaceable>nom_pointsauvegarde</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/release_savepoint.sgml:55
+msgid "The name of the savepoint to release."
+msgstr "Le nom du point de sauvegarde à relâcher."
+
+#. refentry/refsect1/title
+#: ref/release_savepoint.sgml:63
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/release_savepoint.sgml:66
+msgid ""
+"Specifying a savepoint name that was not previously defined is an error."
+msgstr ""
+"Spécifier un nom de point de sauvegarde qui n'a pas été défini est une "
+"erreur."
+
+#. refentry/refsect1/para
+#: ref/release_savepoint.sgml:70
+msgid ""
+"It is not possible to release a savepoint when the transaction is in an "
+"aborted state; to do that, use <xref linkend=\"sql-rollback-to\"/>."
+msgstr ""
+"Il n'est pas possible de relâcher un point de sauvegarde lorsque la "
+"transaction est dans un état d'annulation&nbsp;; pour ce faire, utilisez "
+"<xref linkend=\"sql-rollback-to\"/>."
+
+#. refentry/refsect1/para
+#: ref/release_savepoint.sgml:75
+msgid ""
+"If multiple savepoints have the same name, only the most recently defined "
+"unreleased one is released. Repeated commands will release progressively "
+"older savepoints."
+msgstr ""
+"Si plusieurs points de transaction ont le même nom, seul le plus récemment "
+"défini et non libéré est libéré. Des commandes répétées libéreront "
+"progressivement les anciens points de transaction."
+
+#. refentry/refsect1/title
+#: ref/release_savepoint.sgml:83
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/release_savepoint.sgml:86
+msgid "To establish and later release a savepoint:"
+msgstr "Pour établir puis relâcher un point de sauvegarde&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/release_savepoint.sgml:95
+msgid "The above transaction will insert both 3 and 4."
+msgstr "La transaction ci-dessus insère à la fois 3 et 4."
+
+#. refentry/refsect1/para
+#: ref/release_savepoint.sgml:99
+msgid "A more complex example with multiple nested subtransactions:"
+msgstr ""
+"Un exemple plus complexe avec plusieurs sous-transactions imbriquées&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/release_savepoint.sgml:110
+msgid ""
+"In this example, the application requests the release of the savepoint "
+"<literal>sp2</literal>, which inserted 3. This changes the insert's "
+"transaction context to <literal>sp1</literal>. When the statement attempting "
+"to insert value 4 generates an error, the insertion of 2 and 4 are lost "
+"because they are in the same, now-rolled back savepoint, and value 3 is in "
+"the same transaction context. The application can now only choose one of "
+"these two commands, since all other commands will be ignored:"
+msgstr ""
+"Dans cet exemple, l'application demande de relâcher le point de sauvegarde "
+"<literal>sp2</literal>, qui a inséré 3. Ceci modifie le contexte de la "
+"transaction de l'insertion en <literal>sp1</literal>. Quand l'instruction qui"
+" essaie d'insérer la valeur 4 génère une erreur, l'insertion de 2 et 4 est "
+"perdue parce qu'elles sont dans le même point de sauvegarde maintenant "
+"annulé, et la valeur 3 est dans le même contexte de transaction. "
+"L'application peut maintenant uniquement choisir une de ces deux commandes, "
+"car toutes les autres seront ignorées&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/release_savepoint.sgml:122
+msgid ""
+"Choosing <command>ROLLBACK</command> will abort everything, including value "
+"1, whereas <command>ROLLBACK TO SAVEPOINT sp1</command> will retain value 1 "
+"and allow the transaction to continue."
+msgstr ""
+"Choisir <command>ROLLBACK</command> annulera tout, ceci incluant la valeur 1 "
+"alors que <command>ROLLBACK TO SAVEPOINT sp1</command> retiendra la valeur 1 "
+"et permettra à la transaction de continuer."
+
+#. refentry/refsect1/title
+#: ref/release_savepoint.sgml:130
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/release_savepoint.sgml:133
+msgid ""
+"This command conforms to the <acronym>SQL</acronym> standard. The standard "
+"specifies that the key word <literal>SAVEPOINT</literal> is mandatory, but "
+"<productname>PostgreSQL</productname> allows it to be omitted."
+msgstr ""
+"Cette commande est conforme au standard <acronym>SQL</acronym>. Le standard "
+"impose le mot clé <literal>SAVEPOINT</literal> mais "
+"<productname>PostgreSQL</productname> autorise son omission."
+
+#. refentry/refsect1/title
+#: ref/release_savepoint.sgml:141
+msgid "See Also"
+msgstr "Voir aussi"

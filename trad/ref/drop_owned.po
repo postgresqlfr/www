@@ -1,0 +1,176 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 22 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/drop_owned.sgml:8 ref/drop_owned.sgml:12
+msgid "DROP OWNED"
+msgstr "DROP OWNED"
+
+#. refentry/refmeta
+#: ref/drop_owned.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/drop_owned.sgml:18
+msgid "<refname>DROP OWNED</refname>"
+msgstr "<refname>DROP OWNED</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/drop_owned.sgml:19
+msgid "remove database objects owned by a database role"
+msgstr "Supprimer les objets de la base possédés par un rôle"
+
+#. refentry/refsect1/title
+#: ref/drop_owned.sgml:29
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/drop_owned.sgml:32
+msgid ""
+"<command>DROP OWNED</command> drops all the objects within the current "
+"database that are owned by one of the specified roles. Any privileges granted"
+" to the given roles on objects in the current database or on shared objects "
+"(databases, tablespaces, configuration parameters) will also be revoked."
+msgstr ""
+"<command>DROP OWNED</command> supprime tous les objets de la base qui ont "
+"pour propriétaire un des rôles spécifiés. Tout droit donné à un des rôles sur"
+" ces objets ainsi qu'aux objets partagés (bases de données, tablespaces, "
+"paramètres de configuration) sera aussi supprimé."
+
+#. refentry/refsect1/title
+#: ref/drop_owned.sgml:41
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_owned.sgml:45
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_owned.sgml:48
+msgid ""
+"The name of a role whose objects will be dropped, and whose privileges will "
+"be revoked."
+msgstr ""
+"Le nom d'un rôle dont les objets seront supprimés et dont les droits seront "
+"révoqués."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_owned.sgml:55
+msgid "<literal>CASCADE</literal>"
+msgstr "<literal>CASCADE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_owned.sgml:58
+msgid ""
+"Automatically drop objects that depend on the affected objects, and in turn "
+"all objects that depend on those objects (see <xref linkend=\"ddl-"
+"depend\"/>)."
+msgstr ""
+"Supprime automatiquement les objets qui dépendent des objets affectés, ainsi "
+"que tous les objets dépendants de ces objets (voir <xref linkend=\"ddl-"
+"depend\"/>)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_owned.sgml:66
+msgid "<literal>RESTRICT</literal>"
+msgstr "<literal>RESTRICT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_owned.sgml:69
+msgid ""
+"Refuse to drop the objects owned by a role if any other database objects "
+"depend on one of the affected objects. This is the default."
+msgstr ""
+"Refuse de supprimer les objets possédés par un rôle si un autre objet de la "
+"base dépend de ces objets. C'est la valeur par défaut."
+
+#. refentry/refsect1/title
+#: ref/drop_owned.sgml:78
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/drop_owned.sgml:80
+msgid ""
+"<command>DROP OWNED</command> is often used to prepare for the removal of one"
+" or more roles. Because <command>DROP OWNED</command> only affects the "
+"objects in the current database, it is usually necessary to execute this "
+"command in each database that contains objects owned by a role that is to be "
+"removed."
+msgstr ""
+"<command>DROP OWNED</command> est souvent utilisé pour préparer la "
+"suppression d'un ou plusieurs rôles. Comme <command>DROP OWNED</command> "
+"affecte seulement les objets de la base en cours, il est généralement "
+"nécessaire d'exécuter cette commande dans chaque base contenant des objets "
+"appartenant au rôle à supprimer."
+
+#. refentry/refsect1/para
+#: ref/drop_owned.sgml:88
+msgid ""
+"Using the <literal>CASCADE</literal> option might make the command recurse to"
+" objects owned by other users."
+msgstr ""
+"Utiliser l'option <literal>CASCADE</literal> pourrait demander la suppression"
+" d'objets appartenant à d'autres utilisateurs."
+
+#. refentry/refsect1/para
+#: ref/drop_owned.sgml:93
+msgid ""
+"The <link linkend=\"sql-reassign-owned\"><command>REASSIGN "
+"OWNED</command></link> command is an alternative that reassigns the ownership"
+" of all the database objects owned by one or more roles. However, "
+"<command>REASSIGN OWNED</command> does not deal with privileges for other "
+"objects."
+msgstr ""
+"La commande <link linkend=\"sql-reassign-owned\"><command>REASSIGN "
+"OWNED</command></link> est une alternative qui ré-affecte la propriété de "
+"tous les objets de la base possédés par un ou plusieurs rôles. Néanmoins, "
+"<command>REASSIGN OWNED</command> ne gère pas les droits des autre objets."
+
+#. refentry/refsect1/para
+#: ref/drop_owned.sgml:100
+msgid "Databases and tablespaces owned by the role(s) will not be removed."
+msgstr ""
+"Les bases de données et les tablespaces appartenant au(x) rôle(s) ne seront "
+"pas supprimés."
+
+#. refentry/refsect1/para
+#: ref/drop_owned.sgml:104
+msgid "See <xref linkend=\"role-removal\"/> for more discussion."
+msgstr "Voir <xref linkend=\"role-removal\"/> pour plus d'informations."
+
+#. refentry/refsect1/title
+#: ref/drop_owned.sgml:109
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/drop_owned.sgml:112
+msgid ""
+"The <command>DROP OWNED</command> command is a "
+"<productname>PostgreSQL</productname> extension."
+msgstr ""
+"La commande <command>DROP OWNED</command> est une extension "
+"<productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/title
+#: ref/drop_owned.sgml:118
+msgid "See Also"
+msgstr "Voir aussi"

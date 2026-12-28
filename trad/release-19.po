@@ -1,0 +1,6124 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 710 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. sect1/title
+#: release-19.sgml:5
+msgid "Release 19"
+msgstr ""
+
+#. sect1/sect2/para
+#: release-19.sgml:16
+msgid ""
+"<productname>PostgreSQL</productname> 19 contains many new features and "
+"enhancements, including:"
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:23
+msgid ""
+"New <xref linkend=\"sql-repack\"/> command that reclaims disk space and "
+"reorganizes table contents, which can improve query performance. "
+"<command>REPACK (CONCURRENTLY)</command> allows repacking without blocking "
+"reads and writes to the table."
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:32
+msgid ""
+"<xref linkend=\"pgplanadvice\"/> extension for controlling query planner "
+"decisions and <xref linkend=\"pgstashadvice\"/> extension that applies plan "
+"advice automatically based on the query."
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:40
+msgid ""
+"Better performance in many areas, including automatic scaling of the number "
+"of I/O worker processes, quicker foreign-key checks, and further planning and"
+" execution optimizations."
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:48
+msgid ""
+"Logical replication can now be enabled without a server restart when <xref "
+"linkend=\"guc-wal-level\"/> is set to <literal>replica</literal>."
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:55
+msgid ""
+"Logical replication of <link linkend=\"logical-replication-"
+"sequences\">sequence values</link>."
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:62
+msgid ""
+"Support for <quote>read-your-writes</quote> consistency on standbys via the "
+"new <xref linkend=\"sql-wait\"/> command."
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:69
+msgid ""
+"<link linkend=\"guc-autovacuum-max-parallel-workers\">Parallel autovacuum of "
+"table indexes</link> and <link linkend=\"autovacuum-priority\">autovacuum "
+"prioritization</link> through a new scoring system."
+msgstr ""
+
+#. sect1/sect2/para
+#: release-19.sgml:78
+msgid ""
+"The above items and other new features of "
+"<productname>PostgreSQL</productname> 19 are explained in more detail in the "
+"sections below."
+msgstr ""
+
+#. sect1/sect2/title
+#: release-19.sgml:87
+msgid "Migration to Version 19"
+msgstr ""
+
+#. sect1/sect2/para
+#: release-19.sgml:98
+msgid ""
+"Version 19 contains a number of changes that may affect compatibility with "
+"previous releases. Observe the following incompatibilities:"
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:110
+msgid ""
+"Add server variable <link linkend=\"guc-password-expiration-warning-"
+"threshold\"><varname>password_expiration_warning_threshold</varname></link> "
+"to warn about password expiration (Gilles Darold, Nathan Bossart) <ulink "
+"url=\"&commit_baseurl;1d92e0c2c\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:117
+msgid "The default warning period is seven days."
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:128
+msgid ""
+"Issue a warning after successful MD5 password authentication (Nathan Bossart)"
+" <ulink url=\"&commit_baseurl;bc60ee860\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:134
+msgid ""
+"The warning can be disabled via server variable <link linkend=\"guc-"
+"md5-password-warnings\"><varname>md5_password_warnings</varname></link>. MD5 "
+"passwords were marked as deprecated in <productname>PostgreSQL</productname> "
+"18."
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:148
+msgid ""
+"Remove <acronym>RADIUS</acronym> support (Thomas Munro) <ulink "
+"url=\"&commit_baseurl;a1643d40b\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:153
+msgid ""
+"<productname>PostgreSQL</productname> only supported "
+"<acronym>RADIUS</acronym> over <acronym>UDP</acronym>, which is unfixably "
+"insecure."
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:166
+msgid ""
+"Force <link linkend=\"guc-standard-conforming-"
+"strings\"><varname>standard_conforming_strings</varname></link> to always be "
+"<literal>on</literal> in the database server (Tom Lane) <ulink "
+"url=\"&commit_baseurl;457620845\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:173
+msgid ""
+"Dumps created using pre-<productname>PostgreSQL</productname> 19 versions of "
+"<link linkend=\"app-pgdump\"><application>pg_dump</application></link> or "
+"<link linkend=\"app-pg-"
+"dumpall\"><application>pg_dumpall</application></link>, and using "
+"<literal>standard_conforming_strings = off</literal>, will not properly load "
+"into <productname>PostgreSQL</productname> 19 and later servers. Users should"
+" create dumps using <productname>PostgreSQL</productname> 19 or later "
+"versions of these applications, or use <literal>standard_conforming_strings ="
+" on</literal>."
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:187
+msgid ""
+"Client applications still support operations with servers having "
+"<literal>standard_conforming_strings = off</literal>, for compatibility with "
+"old servers. The server variable <varname>escape_string_warning</varname> has"
+" been removed as unnecessary."
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:202
+msgid ""
+"Disallow carriage returns and line feeds in database, role, and tablespace "
+"names (Mahendra Singh Thalor) <ulink "
+"url=\"&commit_baseurl;b380a56a3\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:208
+msgid ""
+"<link linkend=\"pgupgrade\"><application>pg_upgrade</application></link> will"
+" also disallow upgrading of clusters that use such names. This was changed to"
+" avoid security problems."
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:224
+msgid ""
+"Change the default index opclasses for <link linkend=\"datatype-net-"
+"types\"><type>inet</type></link> and <link linkend=\"datatype-net-"
+"types\"><type>cidr</type></link> data types from <xref linkend=\"btree-"
+"gist\"/> to <link linkend=\"gist\">GiST</link> (Tom Lane) <ulink "
+"url=\"&commit_baseurl;b3b0b4571\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;b352d3d80\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:234
+msgid ""
+"The <xref linkend=\"btree-gist\"/> <type>inet</type>/<type>cidr</type> "
+"opclasses are broken because they can exclude rows that should be returned. "
+"<link linkend=\"pgupgrade\"><application>pg_upgrade</application></link> will"
+" disallow upgrading of clusters with <xref linkend=\"btree-gist\"/> "
+"<type>inet</type>/<type>cidr</type> indexes."
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:250
+msgid ""
+"Disallow system columns from being used in <link linkend=\"sql-"
+"copy\"><command>COPY FROM ... WHERE</command></link> (Tom Lane) <ulink "
+"url=\"&commit_baseurl;21c69dc73\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:257
+msgid "The values of such columns were not well-defined."
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:268
+msgid ""
+"Change a <link linkend=\"functions-"
+"json\"><function>json_array()</function></link> call which returns no rows to"
+" return an empty <acronym>JSON</acronym> array (Richard Guo) <ulink "
+"url=\"&commit_baseurl;8d829f5a0\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:276
+msgid "This previously returned <literal>NULL</literal>."
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:287
+msgid ""
+"Cause transactions to pass their <literal>READ ONLY</literal> and "
+"<literal>DEFERRABLE</literal> status to <xref linkend=\"postgres-fdw\"/> "
+"sessions (Etsuro Fujita) <ulink "
+"url=\"&commit_baseurl;de28140de\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:294
+msgid ""
+"This means <literal>READ ONLY</literal> transactions can no longer modify "
+"rows processed by <xref linkend=\"postgres-fdw\"/> sessions."
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:306
+msgid ""
+"Change default of <link linkend=\"guc-max-locks-per-"
+"transaction\"><varname>max_locks_per_transaction</varname></link> from 64 to "
+"128 (Heikki Linnakangas) <ulink "
+"url=\"&commit_baseurl;79534f906\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:313
+msgid ""
+"Lock size allocation has changed, so effectively settings must now be doubled"
+" to match their capacity in previous releases."
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:325
+msgid ""
+"Remove server variable <varname>io_workers</varname> (Thomas Munro) <ulink "
+"url=\"&commit_baseurl;d1c01b79d\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:330
+msgid ""
+"This has been replaced by four new variables; see <xref "
+"linkend=\"release-19-performance\"/>."
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:342
+msgid ""
+"Change <link linkend=\"jit\"><acronym>JIT</acronym></link> to be disabled by "
+"default (Jelte Fennema-Nio) <ulink "
+"url=\"&commit_baseurl;7f8c88c2b\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:348
+msgid ""
+"Previously <acronym>JIT</acronym> was enabled by default, and activated based"
+" on optimizer costs, but this costing has been determined to be unreliable. "
+"This change requires sites that are doing many large analytical queries to "
+"manually enable <acronym>JIT</acronym>."
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:363
+msgid ""
+"Change <link linkend=\"parallel-vacuum\">parallel vacuum</link> leaders and "
+"workers to share the cost-based vacuum delay limit (Bharath Rupireddy) <ulink"
+" url=\"&commit_baseurl;8628df889\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:370
+msgid ""
+"Previously each worker process slept based only on the cost it incurred "
+"itself, so a parallel vacuum could consume several times the budget set by "
+"<link linkend=\"guc-vacuum-cost-"
+"limit\"><varname>vacuum_cost_limit</varname></link>. With this change, <link "
+"linkend=\"sql-vacuum\"><command>VACUUM</command></link> with parallel workers"
+" and cost-based delay enabled might run slower than in previous releases."
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:388
+msgid ""
+"Rename column <structfield>sync_error_count</structfield> to "
+"<structfield>sync_table_error_count</structfield> in system view <link "
+"linkend=\"pg-stat-subscription-"
+"stats\"><structname>pg_stat_subscription_stats</structname></link> (Vignesh "
+"C) <ulink url=\"&commit_baseurl;3edaf29fa\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:397
+msgid "This is necessary since sequence errors are now tracked separately."
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:408
+msgid ""
+"Rename wait event <emphasis>type</emphasis> <literal>BUFFERPIN</literal> to "
+"<literal>BUFFER</literal> and rename wait event <literal>BufferPin</literal> "
+"to <literal>BufferCleanup</literal> (Andres Freund) <ulink "
+"url=\"&commit_baseurl;6c5c393b7\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:423
+msgid ""
+"Remove wait event <literal>BufferContent</literal> and add more precise wait "
+"events <literal>BufferShared</literal>, "
+"<literal>BufferShareExclusive</literal>, and "
+"<literal>BufferExclusive</literal> (Andres Freund) <ulink "
+"url=\"&commit_baseurl;fcb9c977a\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:438
+msgid ""
+"Change index access method handlers to use a static <link "
+"linkend=\"indexam\"><structname>IndexAmRoutines</structname></link> "
+"structure, rather than dynamically allocated ones (Matthias van de Meent) "
+"<ulink url=\"&commit_baseurl;bc6374cd7\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:453
+msgid ""
+"Remove optimizer hook get_relation_info_hook and add better-placed hook "
+"build_simple_rel_hook (Robert Haas) <ulink "
+"url=\"&commit_baseurl;91f33a2ae\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:466
+msgid ""
+"Change <link linkend=\"app-psql\"><application>psql</application></link>'s "
+"<literal>\\crosstabview</literal> command to honor the <literal>\\pset "
+"null</literal> setting (Chao Li) <ulink "
+"url=\"&commit_baseurl;4df5fe383\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:481
+msgid ""
+"Change <link linkend=\"textsearch\">full text search</link> and "
+"<application><xref linkend=\"pgtrgm\"/></application> to use the database's "
+"locale provider for character classification when parsing text (Jeff Davis) "
+"<ulink url=\"&commit_baseurl;e113f9c102b\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:489
+msgid ""
+"Previously, characters were classified using libc, regardless of the locale "
+"provider. In databases with a locale provider other than libc (e.g., "
+"<literal>ICU</literal>, <literal>builtin</literal>) and where the locale "
+"configured through that locale provider behaves differently from the "
+"<literal>LC_CTYPE</literal> setting configured for the database, particularly"
+" a LC_CTYPE of <literal>C</literal>, the output of some full text search and "
+"<application>pg_trgm</application> functions could change. When upgrading "
+"such databases using <link "
+"linkend=\"pgupgrade\"><application>pg_upgrade</application></link>, it is "
+"recommended to reindex all indexes which use full text search and "
+"<application>pg_trgm</application> after the upgrade, and to recompute any "
+"stored <type>tsvector</type> values."
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:514
+msgid ""
+"Change how <xref linkend=\"fuzzystrmatch\"/> functions handle "
+"non-<acronym>ASCII</acronym> characters (Peter Eisentraut, Jeff Davis) <ulink"
+" url=\"&commit_baseurl;e39ece034\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;b96a9fd76f3\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:522
+msgid ""
+"<function>dmetaphone()</function> and <function>dmetaphone_alt()</function> "
+"now upper-case their input using the database's default collation rather than"
+" always using libc, and <function>soundex()</function>, "
+"<function>metaphone()</function>, and <function>difference()</function> now "
+"treat only <acronym>ASCII</acronym> letters as letters. When upgrading with "
+"<link linkend=\"pgupgrade\"><application>pg_upgrade</application></link>, it "
+"is recommended to reindex any indexes that use these functions after the "
+"upgrade."
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:542
+msgid ""
+"Remove <literal>MULE_INTERNAL</literal> encoding (Thomas Munro) <ulink "
+"url=\"&commit_baseurl;77645d44e\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: release-19.sgml:547
+msgid ""
+"This encoding was complex and rarely used. Databases using it will need to be"
+" dumped and restored with a different encoding."
+msgstr ""
+
+#. sect1/sect2/para
+#: release-19.sgml:560
+msgid ""
+"Below you will find a detailed account of the changes between "
+"<productname>PostgreSQL</productname> 19 and the previous major release."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:579
+msgid ""
+"Allow <literal>NOT IN</literal> clauses to be converted to more efficient "
+"<literal>ANTI JOIN</literal>s when NULLs are not present (Richard Guo) <ulink"
+" url=\"&commit_baseurl;383eb21eb\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:593
+msgid ""
+"Allow more <literal>LEFT JOIN</literal>s to be converted to <literal>ANTI "
+"JOIN</literal>s (Tender Wang, Richard Guo) <ulink "
+"url=\"&commit_baseurl;cf74558fe\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:606
+msgid ""
+"Allow use of Memoize for <literal>ANTI JOIN</literal>s with unique inner "
+"sides (Richard Guo) <ulink url=\"&commit_baseurl;0da29e4cb\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:623
+msgid ""
+"Allow some aggregate processing to be performed before joins (Richard Guo, "
+"Antonin Houska) <ulink url=\"&commit_baseurl;8e1185910\">&sect;</ulink> "
+"<ulink url=\"&commit_baseurl;bd94845e8\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;3a08a2a8b\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:631
+msgid "This can reduce the number of rows needed to be processed."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:642
+msgid ""
+"Improve hash join's handling of tuples with <literal>NULL</literal> join keys"
+" (Tom Lane) <ulink url=\"&commit_baseurl;1811f1af9\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:655
+msgid ""
+"Improve the planning of semijoins (Richard Guo) <ulink "
+"url=\"&commit_baseurl;24225ad9a\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:667
+msgid ""
+"Allow Append and MergeAppend to consider explicit incremental sorts (Richard "
+"Guo) <ulink url=\"&commit_baseurl;55a780e94\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:680
+msgid ""
+"Convert <link linkend=\"functions-comparison-pred-table\"><literal>IS [NOT] "
+"DISTINCT FROM NULL</literal></link> to <literal>IS [NOT] NULL</literal> "
+"during constant folding (Richard Guo) <ulink "
+"url=\"&commit_baseurl;f41ab5157\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:687
+msgid "The latter form is more easily optimized."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:698
+msgid ""
+"Simplify <link linkend=\"functions-comparison-pred-table\"><literal>IS [NOT] "
+"DISTINCT FROM</literal></link> to equality/inequality operators when inputs "
+"are proven non-nullable (Richard Guo) <ulink "
+"url=\"&commit_baseurl;0a3796125\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:713
+msgid ""
+"Perform earlier constant folding of <replaceable>var</replaceable> "
+"<literal>IS [NOT] NULL</literal> in the optimizer (Richard Guo) <ulink "
+"url=\"&commit_baseurl;e2debb643\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:719
+msgid "This allows for later optimizations."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:732
+msgid ""
+"Simplify <link linkend=\"functions-coalesce-nvl-"
+"ifnull\"><function>COALESCE()</function></link> and <literal>ROW(...) IS "
+"[NOT] NULL</literal> to avoid evaluating unnecessary arguments (Richard Guo) "
+"<ulink url=\"&commit_baseurl;10c4fe074\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;cb7b7ec7a\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:748
+msgid ""
+"Simplify <literal>IS [NOT] TRUE/FALSE/UNKNOWN</literal> to plain boolean "
+"expressions when the input is proven non-nullable (Richard Guo) <ulink "
+"url=\"&commit_baseurl;0aaf0de7f\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:762
+msgid ""
+"Speed up join selectivity computations for large optimizer statistics targets"
+" (Ilia Evdokimov, David Geier) <ulink "
+"url=\"&commit_baseurl;057012b20\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:775
+msgid ""
+"Add proper optimizer statistics for functions returning boolean values (Tom "
+"Lane) <ulink url=\"&commit_baseurl;1eccb9315\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:788
+msgid ""
+"Allow <link linkend=\"sql-createstatistics\">extended statistics</link> on "
+"virtual generated columns (Yugo Nagata) <ulink "
+"url=\"&commit_baseurl;f7f4052a4\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:807
+msgid ""
+"Allow function <link linkend=\"functions-admin-"
+"statsmod\"><function>pg_restore_extended_stats()</function></link> to restore"
+" optimizer extended statistics (Corey Huinker, Michael Paquier, Chao Li) "
+"<ulink url=\"&commit_baseurl;0e80f3f88\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;302879bd6\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;efbebb4e8\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;ba97bf9cb\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:825
+msgid ""
+"Add function <link linkend=\"functions-admin-"
+"statsmod\"><function>pg_clear_extended_stats()</function></link> to remove "
+"extended statistics (Corey Huinker, Michael Paquier) <ulink "
+"url=\"&commit_baseurl;d756fa101\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:839
+msgid ""
+"Adjust the optimizer to consider startup costs of partial paths (Robert Haas,"
+" Tomas Vondra) <ulink url=\"&commit_baseurl;8300d3ad4\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:852
+msgid ""
+"Allow negative values of <link linkend=\"catalog-pg-"
+"aggregate\"><structname>pg_aggregate</structname></link>.<link "
+"linkend=\"catalog-pg-"
+"aggregate\"><structfield>aggtransspace</structfield></link> to indicate "
+"unbounded memory usage (Richard Guo) <ulink "
+"url=\"&commit_baseurl;185e30426\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:860
+msgid "This information is used by the optimizer in planning memory usage."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:881
+msgid ""
+"Improve performance of foreign key constraint checks (Junwang Zhao, Amit "
+"Langote, Chao Li) <ulink url=\"&commit_baseurl;2da86c1ef\">&sect;</ulink> "
+"<ulink url=\"&commit_baseurl;e484b0eea\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:899
+msgid ""
+"Improve <link linkend=\"guc-io-method\">asynchronous I/O</link> read-ahead "
+"scheduling for large requests (Andres Freund) <ulink "
+"url=\"&commit_baseurl;a9ee66881\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;8ca147d58\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;f63ca3379\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:914
+msgid ""
+"Allow <link linkend=\"guc-io-method\"><varname>io_method</varname></link> "
+"method <literal>worker</literal> to automatically control needed background "
+"workers (Thomas Munro) <ulink "
+"url=\"&commit_baseurl;d1c01b79d\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:922
+msgid ""
+"The new server variables are <link linkend=\"guc-io-min-"
+"workers\"><varname>io_min_workers</varname></link>, <link linkend=\"guc-io-"
+"max-workers\"><varname>io_max_workers</varname></link>, <link linkend=\"guc-"
+"io-worker-idle-timeout\"><varname>io_worker_idle_timeout</varname></link>, "
+"and <link linkend=\"guc-io-worker-launch-"
+"interval\"><varname>io_worker_launch_interval</varname></link>."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:940
+msgid ""
+"Allow query table scans to mark pages as all-visible in the <link "
+"linkend=\"vacuum-for-visibility-map\">visibility map</link> (Melanie "
+"Plageman) <ulink url=\"&commit_baseurl;b46e1e54d\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:947
+msgid ""
+"Previously only <link linkend=\"sql-vacuum\"><command>VACUUM</command></link>"
+" and <link linkend=\"sql-copy\"><command>COPY ... FREEZE</command></link> "
+"could do this."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:963
+msgid ""
+"Allow <link linkend=\"autovacuum\">autovacuum</link> to use <link "
+"linkend=\"reloption-autovacuum-parallel-workers\"><varname>parallel "
+"autovacuum workers</varname></link> (Daniil Davydov) <ulink "
+"url=\"&commit_baseurl;1ff3180ca\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;2a3d2f9f6\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:971
+msgid ""
+"The maximum number of workers is controlled by server variable <link "
+"linkend=\"guc-autovacuum-max-parallel-"
+"workers\"><varname>autovacuum_max_parallel_workers</varname></link> and per-"
+"table storage parameter <varname>autovacuum_parallel_workers</varname>."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:986
+msgid ""
+"Allow <link linkend=\"datatype-oid\"><type>TID</type></link> Range Scans to "
+"be parallelized (Cary Huang, David Rowley) <ulink "
+"url=\"&commit_baseurl;0ca3b1697\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:999
+msgid ""
+"Improve <link linkend=\"sql-copy\"><command>COPY FROM</command></link> "
+"performance for text and <acronym>CSV</acronym> input using "
+"<acronym>SIMD</acronym> CPU instructions (Nazir Bilal Yavuz, Shinya Kato) "
+"<ulink url=\"&commit_baseurl;e0a3a3fd5\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1014
+msgid ""
+"Improve <link linkend=\"sql-notify\"><command>NOTIFY</command></link> to only"
+" wake up backends that are listening to specified notifications (Joel "
+"Jacobson) <ulink url=\"&commit_baseurl;282b1cde9\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1021
+msgid ""
+"Previously most backends were woken by <link linkend=\"sql-"
+"notify\"><command>NOTIFY</command></link>."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1033
+msgid ""
+"Change <link linkend=\"guc-wal-"
+"compression\"><varname>wal_compression</varname></link> equals "
+"<literal>on</literal> to use the best WAL compression method available "
+"(wenhui qiu) <ulink url=\"&commit_baseurl;5838806ce\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1041
+msgid "Previously this always used <literal>pglz</literal>."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1052
+msgid ""
+"Change the default <link linkend=\"storage-"
+"toast\"><acronym>TOAST</acronym></link> compression method from "
+"<literal>pglz</literal> to the more efficient <literal>lz4</literal> (Euler "
+"Taveira) <ulink url=\"&commit_baseurl;34dfca293\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1060
+msgid ""
+"This is done by changing the default for server variable <link linkend=\"guc-"
+"default-toast-"
+"compression\"><varname>default_toast_compression</varname></link>."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1072
+msgid ""
+"Improve performance of internal row deformation (David Rowley) <ulink "
+"url=\"&commit_baseurl;c456e3911\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1084
+msgid ""
+"Improve performance of repeated <acronym>UTF-8</acronym> case-folding "
+"operations (Andreas Karlsson) <ulink "
+"url=\"&commit_baseurl;c4ff35f10\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1099
+msgid ""
+"Improve performance of hash index bulk-deletion and <link "
+"linkend=\"gin\"><literal>GIN</literal></link> index vacuuming using streaming"
+" reads (Xuneng Zhou) <ulink url=\"&commit_baseurl;bfa3c4f10\">&sect;</ulink> "
+"<ulink url=\"&commit_baseurl;6c228755a\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1114
+msgid ""
+"Improve sort performance using radix sort (John Naylor) <ulink "
+"url=\"&commit_baseurl;ef3c3cf6d\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1128
+msgid ""
+"Improve timing performance measurements (Lukas Fittl, Andres Freund, David "
+"Geier) <ulink url=\"&commit_baseurl;294520c44\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;16fca4825\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1135
+msgid ""
+"This benefits <link linkend=\"sql-explain\"><command>EXPLAIN (ANALYZE, "
+"TIMING)</command></link> and <link "
+"linkend=\"pgtesttiming\"><application>pg_test_timing</application></link>, "
+"and is controlled via server variable <link linkend=\"guc-timing-clock-"
+"source\"><varname>timing_clock_source</varname></link>."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1150
+msgid ""
+"Optimize <link linkend=\"plpgsql\"><application>plpgsql</application></link> "
+"syntax <literal>SELECT simple-expression INTO</literal> "
+"<replaceable>var</replaceable> (Tom Lane) <ulink "
+"url=\"&commit_baseurl;ce8d5fe0e\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1173
+msgid ""
+"Add system view <link linkend=\"pg-stat-lock-"
+"view\"><structname>pg_stat_lock</structname></link> and function <link "
+"linkend=\"monitoring-pg-stat-lock-"
+"view\"><function>pg_stat_get_lock()</function></link> to report per-lock-type"
+" statistics (Bertrand Drouvot) <ulink "
+"url=\"&commit_baseurl;4019f725f\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1191
+msgid ""
+"Add system view <link linkend=\"pg-stat-recovery-"
+"view\"><structname>pg_stat_recovery</structname></link> to report recovery "
+"status (Xuneng Zhou, Shinya Kato) <ulink "
+"url=\"&commit_baseurl;01d485b14\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;2d4ead6f4\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1206
+msgid ""
+"Add system view <link linkend=\"pg-stat-progress-repack-"
+"view\"><structname>pg_stat_progress_repack</structname></link> to report the "
+"progress of <command>REPACK</command>, <command>CLUSTER</command>, and "
+"<command>VACUUM FULL</command> (Álvaro Herrera) <ulink "
+"url=\"&commit_baseurl;ac58465e0\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1222
+msgid ""
+"Add system view <link linkend=\"pg-stat-autovacuum-scores-"
+"view\"><structname>pg_stat_autovacuum_scores</structname></link> to report "
+"per-table <link linkend=\"autovacuum\">autovacuum</link> details (Sami "
+"Imseih) <ulink url=\"&commit_baseurl;87f61f0c8\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1237
+msgid ""
+"Add vacuum initiation details to system view <link linkend=\"pg-stat-"
+"progress-vacuum-"
+"view\"><structname>pg_stat_progress_vacuum</structname></link> (Shinya Kato) "
+"<ulink url=\"&commit_baseurl;0d7895206\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1244
+msgid ""
+"The new <structfield>started_by</structfield> column reports the initiator of"
+" the vacuum, and <structfield>mode</structfield> indicates its "
+"aggressiveness."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1257
+msgid ""
+"Add analyze initiation details to system view <link linkend=\"pg-stat-"
+"progress-analyze-"
+"view\"><structname>pg_stat_progress_analyze</structname></link> (Shinya Kato)"
+" <ulink url=\"&commit_baseurl;ab40db385\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1264
+msgid ""
+"The new <structfield>started_by</structfield> column reports the initiator of"
+" the analyze."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1278
+msgid ""
+"Add system view <link linkend=\"view-pg-dsm-registry-"
+"allocations\"><structname>pg_dsm_registry_allocations</structname></link> to "
+"report <link linkend=\"guc-dynamic-shared-memory-type\">dynamic shared "
+"memory</link> details (Florents Tselai, Nathan Bossart) <ulink "
+"url=\"&commit_baseurl;167ed8082\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;f894acb24\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1294
+msgid ""
+"Add <structfield>mem_exceeded_count</structfield> column to system view <link"
+" linkend=\"pg-stat-replication-slots-"
+"view\"><structname>pg_stat_replication_slots</structname></link> (Bertrand "
+"Drouvot) <ulink url=\"&commit_baseurl;d3b6183dd\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1302
+msgid ""
+"This reports the number of times that <link linkend=\"guc-logical-decoding-"
+"work-mem\"><varname>logical_decoding_work_mem</varname></link> was exceeded."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1319
+msgid ""
+"Add slot synchronization skip information to <link linkend=\"pg-stat-"
+"replication-slots-"
+"view\"><structname>pg_stat_replication_slots</structname></link> and <link "
+"linkend=\"view-pg-replication-"
+"slots\"><structname>pg_replication_slots</structname></link> (Shlok Kyal) "
+"<ulink url=\"&commit_baseurl;76b78721c\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;e68b6adad\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;5db6a344a\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1330
+msgid ""
+"The new columns are <structfield>slotsync_skip_count</structfield>, "
+"<structfield>slotsync_last_skip</structfield>, and "
+"<structfield>slotsync_skip_reason</structfield>."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1343
+msgid ""
+"Add <structfield>update_deleted</structfield> column to system view <link "
+"linkend=\"monitoring-pg-stat-subscription-"
+"stats\"><structname>pg_stat_subscription_stats</structname></link> (Zhijie "
+"Hou) <ulink url=\"&commit_baseurl;fd5a1a0c3\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1351
+msgid ""
+"This reports the number of rows where updates were ignored due to concurrent "
+"deletes. This requires the subscriber have "
+"<varname>retain_dead_tuples</varname> enabled."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1366
+msgid ""
+"Add <structfield>sync_seq_error_count</structfield> column to system view "
+"<link linkend=\"pg-stat-subscription-"
+"stats\"><structname>pg_stat_subscription_stats</structname></link> to report "
+"sequence synchronization errors (Vignesh C) <ulink "
+"url=\"&commit_baseurl;f6a4c498d\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;3edaf29fa\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1382
+msgid ""
+"Add <structfield>stats_reset</structfield> column to system views <link "
+"linkend=\"pg-stat-all-tables-"
+"view\"><structname>pg_stat_all_tables</structname></link>, <link "
+"linkend=\"pg-stat-all-indexes-"
+"view\"><structname>pg_stat_all_indexes</structname></link>, and <link "
+"linkend=\"pg-statio-all-sequences-"
+"view\"><structname>pg_statio_all_sequences</structname></link> (Bertrand "
+"Drouvot, Sami Imseih, Shihao Zhong) <ulink "
+"url=\"&commit_baseurl;a5b543258\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1394
+msgid ""
+"It also appears in the <literal>sys</literal> and <literal>user</literal> "
+"view variants."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1408
+msgid ""
+"Add <structfield>stats_reset</structfield> column to system views <link "
+"linkend=\"pg-stat-user-functions-"
+"view\"><structname>pg_stat_user_functions</structname></link> and <link "
+"linkend=\"pg-stat-database-conflicts-"
+"view\"><structname>pg_stat_database_conflicts</structname></link> (Bertrand "
+"Drouvot, Shihao Zhong) <ulink "
+"url=\"&commit_baseurl;b71bae41a\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;8fe315f18\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1426
+msgid ""
+"Add <structfield>location</structfield> column to system views <link "
+"linkend=\"view-pg-available-"
+"extensions\"><structname>pg_available_extensions</structname></link> and "
+"<link linkend=\"view-pg-available-extension-"
+"versions\"><structname>pg_available_extension_versions</structname></link> to"
+" report the file system directory of extensions (Matheus Alcantara) <ulink "
+"url=\"&commit_baseurl;f3c9e341c\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1444
+msgid ""
+"Add <structfield>backup_type</structfield> column to system view <link "
+"linkend=\"pg-stat-progress-basebackup-"
+"view\"><structname>pg_stat_progress_basebackup</structname></link> to report "
+"the type of backup (Shinya Kato) <ulink "
+"url=\"&commit_baseurl;deb674454\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1452
+msgid ""
+"Possible values are <literal>full</literal> or "
+"<literal>incremental</literal>."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1464
+msgid ""
+"Add <literal>connecting</literal> value to system view column <link "
+"linkend=\"pg-stat-wal-receiver-"
+"view\"><structname>pg_stat_wal_receiver</structname></link>.<link "
+"linkend=\"pg-stat-wal-receiver-"
+"view\"><structfield>status</structfield></link> (Xuneng Zhou) <ulink "
+"url=\"&commit_baseurl;a36164e74\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1479
+msgid ""
+"Add reporting of the bytes written to <acronym>WAL</acronym> for full page "
+"images (Shinya Kato) <ulink url=\"&commit_baseurl;f9a09aa29\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1485
+msgid ""
+"This is accessible via system view <link linkend=\"pg-stat-wal-"
+"view\"><structname>pg_stat_wal</structname></link> and function <link "
+"linkend=\"pg-stat-get-backend-"
+"wal\"><function>pg_stat_get_backend_wal()</function></link>."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1499
+msgid ""
+"Add columns to system views <link linkend=\"view-pg-"
+"stats\"><structname>pg_stats</structname></link>, <link linkend=\"view-pg-"
+"stats-ext\"><structname>pg_stats_ext</structname></link>, and <link "
+"linkend=\"view-pg-stats-ext-"
+"exprs\"><structname>pg_stats_ext_exprs</structname></link> (Corey Huinker) "
+"<ulink url=\"&commit_baseurl;3b88e50d6\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1510
+msgid ""
+"Adds table <type>OID</type> and attribute number columns to <link "
+"linkend=\"view-pg-stats\"><structname>pg_stats</structname></link>, and table"
+" <type>OID</type> and statistics object <type>OID</type> columns to the other"
+" two."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1524
+msgid ""
+"Add information about range type <link linkend=\"sql-"
+"createstatistics\">extended statistics</link> to system view <link "
+"linkend=\"view-pg-stats-ext-"
+"exprs\"><structname>pg_stats_ext_exprs</structname></link> (Corey Huinker, "
+"Michael Paquier) <ulink url=\"&commit_baseurl;307447e6d\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1547
+msgid ""
+"Allow <link linkend=\"guc-log-min-"
+"messages\"><varname>log_min_messages</varname></link> log levels to be "
+"specified by process type (Euler Taveira) <ulink "
+"url=\"&commit_baseurl;38e0190ce\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1554
+msgid ""
+"The new format is "
+"<replaceable>type</replaceable>:<replaceable>level</replaceable>. A value "
+"without a colon controls all process types, allowing backward compatibility."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1568
+msgid ""
+"Add server variable <link linkend=\"guc-log-autoanalyze-min-"
+"duration\"><varname>log_autoanalyze_min_duration</varname></link> to log "
+"long-running analyze operations by <link "
+"linkend=\"autovacuum\">autovacuum</link> operations (Shinya Kato) <ulink "
+"url=\"&commit_baseurl;dd3ae3783\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1576
+msgid ""
+"Server variable <link linkend=\"guc-log-autovacuum-min-"
+"duration\"><varname>log_autovacuum_min_duration</varname></link> now only "
+"controls logging of vacuum operations by autovacuum."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1589
+msgid ""
+"Enable server variable <link linkend=\"guc-log-lock-"
+"waits\"><varname>log_lock_waits</varname></link> by default (Laurenz Albe) "
+"<ulink url=\"&commit_baseurl;2aac62be8\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1603
+msgid ""
+"Add server variable <link linkend=\"guc-debug-print-raw-"
+"parse\"><varname>debug_print_raw_parse</varname></link> to log raw parse "
+"trees (Chao Li) <ulink url=\"&commit_baseurl;06473f5a3\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1610
+msgid ""
+"This is also enabled when the server is started with debug level three and "
+"higher."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1622
+msgid ""
+"Make messages coming from remote servers appear in the server logs in the "
+"same format as local server messages (Vignesh C) <ulink "
+"url=\"&commit_baseurl;112faf137\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1628
+msgid ""
+"These include replication, <xref linkend=\"postgres-fdw\"/>, and <xref "
+"linkend=\"dblink\"/> servers."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1640
+msgid ""
+"Add reporting of <acronym>WAL</acronym> <link linkend=\"guc-full-page-"
+"writes\">full-page write</link> bytes to <link linkend=\"sql-"
+"vacuum\"><command>VACUUM</command></link> and <link linkend=\"sql-"
+"analyze\"><command>ANALYZE</command></link> logging (Shinya Kato) <ulink "
+"url=\"&commit_baseurl;ad25744f4\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1656
+msgid ""
+"Add IO wait events for <link linkend=\"sql-copy\"><command>COPY "
+"FROM/TO</command></link> on a pipe, file, or program (Nikolay Samokhvalov) "
+"<ulink url=\"&commit_baseurl;e05a24c2d\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1672
+msgid ""
+"Add wait events for <xref linkend=\"guc-commit-delay\"/> and for "
+"<acronym>WAL</acronym> write and flush <link linkend=\"wal-"
+"internals\">LSN</link>s (Xuneng Zhou) <ulink "
+"url=\"&commit_baseurl;7a39f43d8\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;3cb5808bd\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1687
+msgid ""
+"Have <link linkend=\"func-pg-get-sequence-"
+"data\"><function>pg_get_sequence_data()</function></link> return the sequence"
+" page <link linkend=\"wal-internals\"><acronym>LSN</acronym></link> (Vignesh "
+"C) <ulink url=\"&commit_baseurl;b93172ca5\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1702
+msgid ""
+"Add function <link linkend=\"functions-info-"
+"snapshot\"><function>pg_get_multixact_stats()</function></link> to report "
+"<link linkend=\"vacuum-for-multixact-wraparound\">multixact</link> activity "
+"(Naga Appani) <ulink url=\"&commit_baseurl;97b101776\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1718
+msgid ""
+"Issue warnings when the <link linkend=\"vacuum-for-"
+"wraparound\">wraparound</link> of transaction IDs or multixacts is less than "
+"100 million away (Nathan Bossart) <ulink "
+"url=\"&commit_baseurl;48f11bfa0\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1725
+msgid ""
+"The previous warning was 40 million. Warnings are issued to clients and in "
+"the server log."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1746
+msgid ""
+"Add scoring system to control the order that tables are processed by <link "
+"linkend=\"autovacuum\">autovacuum</link> (Nathan Bossart) <ulink "
+"url=\"&commit_baseurl;d7965d65f\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1752
+msgid ""
+"The new server variables are <link linkend=\"guc-autovacuum-freeze-score-"
+"weight\"><varname>autovacuum_freeze_score_weight</varname></link>, <link "
+"linkend=\"guc-autovacuum-multixact-freeze-score-"
+"weight\"><varname>autovacuum_multixact_freeze_score_weight</varname></link>, "
+"<link linkend=\"guc-autovacuum-vacuum-score-"
+"weight\"><varname>autovacuum_vacuum_score_weight</varname></link>, <link "
+"linkend=\"guc-autovacuum-vacuum-insert-score-"
+"weight\"><varname>autovacuum_vacuum_insert_score_weight</varname></link>, and"
+" <link linkend=\"guc-autovacuum-analyze-score-"
+"weight\"><varname>autovacuum_analyze_score_weight</varname></link>."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1772
+msgid ""
+"Add server-side support for <link linkend=\"ssl-"
+"sni\"><acronym>SNI</acronym></link> (Server Name Indication) (Daniel "
+"Gustafsson, Jacob Champion) <ulink "
+"url=\"&commit_baseurl;4f433025f\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1779
+msgid ""
+"New configuration file <link linkend=\"guc-hosts-"
+"file\"><filename>PGDATA/pg_hosts.conf</filename></link> specifies "
+"hostname/key pairs."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1792
+msgid ""
+"Allow OAuth validators to register custom <link linkend=\"auth-pg-hba-"
+"conf\"><filename>pg_hba.conf</filename></link> authentication options (Jacob "
+"Champion, Zsolt Parragi) <ulink "
+"url=\"&commit_baseurl;b977bd308\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1806
+msgid ""
+"Allow roles <link linkend=\"predefined-role-pg-read-all-"
+"data\"><literal>pg_read_all_data</literal></link> and <link "
+"linkend=\"predefined-role-pg-read-all-"
+"data\"><literal>pg_write_all_data</literal></link> to read/write large "
+"objects (Nitin Motiani, Nathan Bossart) <ulink "
+"url=\"&commit_baseurl;d98197602\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1815
+msgid ""
+"These roles are designed to allow non-super users to run <link linkend=\"app-"
+"pgdump\"><application>pg_dump</application></link>."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1827
+msgid ""
+"Allow background workers to be configured to terminate before database-level "
+"operations (Aya Iwata) <ulink "
+"url=\"&commit_baseurl;f1e251be8\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1833
+msgid ""
+"This allows database-level operations to complete more quickly since blocking"
+" background workers can now be terminated."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1845
+msgid ""
+"Allow <link linkend=\"config-setting\">server variables</link> that represent"
+" lists to be emptied by setting the value to <literal>NULL</literal> (Tom "
+"Lane) <ulink url=\"&commit_baseurl;ff4597acd\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1859
+msgid ""
+"Update <link linkend=\"multibyte-charset-supported\">GB18030 encoding</link> "
+"from version 2000 to 2022 (Chao Li, Zheng Tao) <ulink "
+"url=\"&commit_baseurl;5334620ee\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1865
+msgid "See the commit message for compatibility details."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/title
+#: release-19.sgml:1874
+msgid ""
+"<link linkend=\"streaming-replication\">Streaming Replication and "
+"Recovery</link>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1886
+msgid ""
+"Add <link linkend=\"sql-wait\"><command>WAIT</command></link> command to "
+"allow standbys to wait for <link linkend=\"wal-"
+"internals\"><acronym>LSN</acronym></link> values to be written, flushed, or "
+"replayed (Kartyshov Ivan, Alexander Korotkov, Xuneng Zhou) <ulink "
+"url=\"&commit_baseurl;447aae13b\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;49a181b5d\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1903
+msgid ""
+"Improve function <link linkend=\"pg-sync-replication-"
+"slots\"><function>pg_sync_replication_slots()</function></link> to wait for "
+"replication synchronization completion (Ajin Cherian, Zhijie Hou) <ulink "
+"url=\"&commit_baseurl;0d2d4a0ec\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1911
+msgid "Previously, certain synchronization failures would not be reported."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1922
+msgid ""
+"Add server variable <link linkend=\"guc-wal-sender-shutdown-"
+"timeout\"><varname>wal_sender_shutdown_timeout</varname></link> to limit "
+"replica synchronization waits during shutdown (Andrey Silitskiy, Hayato "
+"Kuroda) <ulink url=\"&commit_baseurl;a8f45dee9\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1930
+msgid "By default, senders still wait forever for synchronization."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1953
+msgid ""
+"Allow sequence values stored in subscribers to match the publisher (Vignesh "
+"C) <ulink url=\"&commit_baseurl;f0b3573c3\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;5509055d6\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;55cefadde\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1961
+msgid ""
+"This occurs during <link linkend=\"sql-altersubscription\"><command>ALTER "
+"SUBSCRIPTION ... [ADD|SET|REFRESH|DROP] PUBLICATION</command></link>. "
+"Function <link linkend=\"func-pg-get-sequence-"
+"data\"><function>pg_get_sequence_data()</function></link> allows inspection "
+"of sequence synchronization."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1977
+msgid ""
+"Allow <link linkend=\"sql-"
+"createpublication\"><command>CREATE</command></link>/<link linkend=\"sql-"
+"alterpublication\"><command>ALTER PUBLICATION</command></link> to publish all"
+" sequences (Vignesh C, Tomas Vondra) <ulink "
+"url=\"&commit_baseurl;96b378497\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1986
+msgid "This is enabled with the <literal>ALL SEQUENCES</literal> clause."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:1997
+msgid ""
+"Allow <link linkend=\"sql-altersubscription\"><command>ALTER "
+"SUBSCRIPTION</command></link> on publications to synchronize the existence of"
+" sequences on subscribers to match the publisher (Vignesh C) <ulink "
+"url=\"&commit_baseurl;f0b3573c3\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:2005
+msgid "This is enabled with the <literal>REFRESH SEQUENCES</literal> clause."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:2023
+msgid ""
+"Allow <link linkend=\"sql-"
+"createpublication\"><command>CREATE</command></link>/<link linkend=\"sql-"
+"alterpublication\"><command>ALTER PUBLICATION</command></link> to exclude "
+"some tables (Vignesh C, Shlok Kyal) <ulink "
+"url=\"&commit_baseurl;493f8c643\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;6b0550c45\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;fd366065e\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;5984ea868\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:2035
+msgid ""
+"This is controlled with the <literal>EXCEPT</literal> clause, and is useful "
+"when specifying <literal>ALL TABLES</literal>."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:2051
+msgid ""
+"Add <link linkend=\"sql-"
+"createsubscription\"><command>CREATE</command></link>/<link linkend=\"sql-"
+"altersubscription\"><command>ALTER SUBSCRIPTION</command></link> setting "
+"<link linkend=\"sql-createsubscription-params-with-retain-dead-"
+"tuples\"><varname>retain_dead_tuples</varname></link> to retain information "
+"needed for conflict detection (Zhijie Hou) <ulink "
+"url=\"&commit_baseurl;228c37086\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;0d48d393d\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;a850be2fe\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:2063
+msgid ""
+"Also add setting <link linkend=\"sql-createsubscription-params-with-max-"
+"retention-duration\"><varname>max_retention_duration</varname></link> to "
+"limit <varname>retain_dead_tuples</varname> retention."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:2076
+msgid ""
+"Allow <link linkend=\"sql-createsubscription\"><command>CREATE "
+"SUBSCRIPTION</command></link> to use <xref linkend=\"postgres-fdw\"/> foreign"
+" data wrapper connection parameters (Jeff Davis) <ulink "
+"url=\"&commit_baseurl;8185bb534\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:2083
+msgid ""
+"The connection parameters are referenced via <link linkend=\"sql-"
+"createsubscription\"><command>CREATE SUBSCRIPTION ... "
+"SERVER</command></link>."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:2096
+msgid ""
+"When server variable <link linkend=\"guc-wal-"
+"level\"><varname>wal_level</varname></link> is <literal>replica</literal>, "
+"allow automatic enablement of logical replication when needed (Masahiko "
+"Sawada) <ulink url=\"&commit_baseurl;67c20979c\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:2104
+msgid ""
+"New server variable <link linkend=\"guc-effective-wal-"
+"level\"><varname>effective_wal_level</varname></link>, application <link "
+"linkend=\"app-"
+"pgcontroldata\"><application>pg_controldata</application></link>, and "
+"function <link linkend=\"functions-pg-control-"
+"checkpoint\"><function>pg_control_checkpoint()</function></link> report the "
+"effective <acronym>WAL</acronym> level."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:2123
+msgid ""
+"Allow <link linkend=\"guc-wal-receiver-"
+"timeout\"><varname>wal_receiver_timeout</varname></link> to be set per-"
+"subscription and user (Fujii Masao) <ulink "
+"url=\"&commit_baseurl;8a6af3ad0\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;fb80f388f\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:2131
+msgid ""
+"This allows subscribers to use different <link linkend=\"guc-wal-receiver-"
+"timeout\"><varname>wal_receiver_timeout</varname></link> values."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:2144
+msgid ""
+"Add optional pid parameter to <link linkend=\"pg-replication-origin-session-"
+"setup\"><function>pg_replication_origin_session_setup()</function></link> to "
+"allow parallelization of <acronym>SQL</acronym>-level replication solutions "
+"(Doruk Yilmaz, Hayato Kuroda) <ulink "
+"url=\"&commit_baseurl;5b148706c\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/title
+#: release-19.sgml:2159
+msgid "Query Commands"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2169
+msgid ""
+"Allow <literal>GROUP BY</literal> to process target list subqueries that have"
+" expressions referencing non-subquery columns (Tom Lane) <ulink "
+"url=\"&commit_baseurl;415100aa6\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2175
+msgid ""
+"Also fix a bug in how <link linkend=\"functions-grouping-"
+"table\"><function>GROUPING()</function></link> handles target list subquery "
+"aliases."
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2188
+msgid ""
+"Allow <link linkend=\"functions-window\">window functions</link> to ignore "
+"NULLs with the <literal>IGNORE NULLS</literal>/<literal>RESPECT "
+"NULLS</literal> clause (Oliver Ford, Tatsuo Ishii) <ulink "
+"url=\"&commit_baseurl;25a30bbd4\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2196
+msgid ""
+"Supported window functions are <function>lead()</function>, "
+"<function>lag()</function>, <function>first_value()</function>, "
+"<function>last_value()</function>, and <function>nth_value()</function>."
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2210
+msgid ""
+"Add support for <link linkend=\"sql-insert\"><command>INSERT ... ON CONFLICT "
+"DO SELECT ... RETURNING</command></link> (Andreas Karlsson, Marko Tiikkaja, "
+"Viktor Holmberg) <ulink url=\"&commit_baseurl;88327092f\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2217
+msgid ""
+"This allows conflicting rows to be returned, and optionally locked with "
+"<literal>FOR UPDATE</literal>/<literal>SHARE</literal>."
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2237
+msgid ""
+"Add <link linkend=\"sql-repack\"><command>REPACK</command></link> command "
+"which replaces <link linkend=\"sql-vacuum\"><command>VACUUM "
+"FULL</command></link> and <link linkend=\"sql-"
+"cluster\"><command>CLUSTER</command></link> (Antonin Houska) <ulink "
+"url=\"&commit_baseurl;ac58465e0\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2246
+msgid ""
+"The two former commands did similar things, but with confusing names, so "
+"unify them as <link linkend=\"sql-repack\"><command>REPACK</command></link>. "
+"The old commands have been retained for compatibility."
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2264
+msgid ""
+"Allow <link linkend=\"sql-repack\"><command>REPACK</command></link> to "
+"rebuild tables without access-exclusive locking (Antonin Houska, Mihail "
+"Nikalayeu, Álvaro Herrera) <ulink "
+"url=\"&commit_baseurl;28d534e2a\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;8fb95a8ab\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;e76d8c749\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2273
+msgid ""
+"This is enabled via the <literal>CONCURRENTLY</literal> option. Server "
+"variable <link linkend=\"guc-max-repack-replication-"
+"slots\"><varname>max_repack_replication_slots</varname></link> was also "
+"added."
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2287
+msgid ""
+"Allow <link linkend=\"sql-grant\"><command>GRANT</command></link>/<link "
+"linkend=\"sql-revoke\"><command>REVOKE</command></link> to specify the "
+"effective role performing the privileges adjustment (Nathan Bossart, Tom "
+"Lane) <ulink url=\"&commit_baseurl;dd1398f13\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2296
+msgid "The <literal>GRANTED BY</literal> clause controls this."
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2307
+msgid ""
+"Support forward references in <literal>FOREIGN KEY</literal> constraint "
+"clauses within <link linkend=\"sql-createschema\"><command>CREATE "
+"SCHEMA</command></link> (Jian He, Tom Lane) <ulink "
+"url=\"&commit_baseurl;404db8f9e\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2326
+msgid ""
+"Allow <link linkend=\"sql-checkpoint\"><command>CHECKPOINT</command></link> "
+"to accept a list of options (Christoph Berg) <ulink "
+"url=\"&commit_baseurl;a4f126516\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;2f698d7f4\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;8d33fbacb\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2335
+msgid ""
+"Supported options are <literal>MODE</literal> and "
+"<literal>FLUSH_UNLOGGED</literal>."
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2349
+msgid ""
+"Add <literal>CONNECTION</literal> clause to <link linkend=\"sql-"
+"createforeigndatawrapper\"><command>CREATE FOREIGN DATA "
+"WRAPPER</command></link> to specify a function to be called for subscription "
+"connection parameters (Jeff Davis, Noriyoshi Shinoda) <ulink "
+"url=\"&commit_baseurl;8185bb534\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;90630ec42\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2365
+msgid ""
+"Add <literal>SUPPORT</literal> clause to <link linkend=\"sql-"
+"createaggregate\"><command>CREATE AGGREGATE</command></link> so extensions "
+"can specify support functions to optimize aggregate calls (Tom Lane) <ulink "
+"url=\"&commit_baseurl;165aa5040\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2382
+msgid ""
+"Add memory usage and parallelism reporting to <link linkend=\"sql-"
+"vacuum\"><command>VACUUM (VERBOSE)</command></link> and <link "
+"linkend=\"autovacuum\">autovacuum</link> logs (Tatsuya Kawata, Daniil "
+"Davydov) <ulink url=\"&commit_baseurl;736f754ee\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;adcdbe938\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:2404
+msgid ""
+"Allow <link linkend=\"sql-altertable\"><command>ALTER TABLE ALTER CONSTRAINT "
+"... [NOT] ENFORCED</command></link> for <literal>CHECK</literal> constraints "
+"(Jian He) <ulink url=\"&commit_baseurl;342051d73\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:2411
+msgid ""
+"Previously enforcement changes were only supported for foreign key "
+"constraints."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:2423
+msgid ""
+"Allow <link linkend=\"sql-altertable\"><command>ALTER TABLE ... COLUMN SET "
+"EXPRESSION</command></link> to succeed on virtual columns with "
+"<literal>CHECK</literal> constraints (Jian He) <ulink "
+"url=\"&commit_baseurl;f80bedd52\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:2430
+msgid "This was previously prohibited."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:2448
+msgid ""
+"Allow multiple headers lines to be skipped by <link linkend=\"sql-"
+"copy\"><command>COPY FROM</command></link> (Shinya Kato, Fujii Masao) <ulink "
+"url=\"&commit_baseurl;bc2f348e8\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:2455
+msgid "Previously only a single header line could be skipped."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:2466
+msgid ""
+"Allow <link linkend=\"sql-copy\"><command>COPY FROM</command></link> to set "
+"invalid input values to <literal>NULL</literal> (Jian He, Kirill Reshke) "
+"<ulink url=\"&commit_baseurl;2a525cc97\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:2473
+msgid ""
+"This is done using the <link linkend=\"sql-"
+"copy\"><command>COPY</command></link> option <literal>ON_ERROR "
+"SET_NULL</literal>."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:2488
+msgid ""
+"Allow <link linkend=\"sql-copy\"><command>COPY TO</command></link> to output "
+"<acronym>JSON</acronym> format (Joe Conway, Jian He, Andrew Dunstan) <ulink "
+"url=\"&commit_baseurl;7dadd38cd\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;4c0390ac5\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:2496
+msgid ""
+"<acronym>JSON</acronym> output can also be a single <acronym>JSON</acronym> "
+"array using the <link linkend=\"sql-copy\"><command>COPY</command></link> "
+"option <literal>FORCE_ARRAY</literal>."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:2512
+msgid ""
+"Allow <link linkend=\"sql-copy\"><command>COPY TO</command></link> to process"
+" partitioned tables (Jian He, Ajin Cherian) <ulink "
+"url=\"&commit_baseurl;4bea91f21\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;266543a62\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:2519
+msgid ""
+"Previously <link linkend=\"sql-copy\"><command>COPY (SELECT "
+"...)</command></link> had to be used to output partitioned tables. This also "
+"improves logical replication table synchronization."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:2543
+msgid ""
+"Add <link linkend=\"sql-explain\"><command>EXPLAIN ANALYZE</command></link> "
+"option <literal>IO</literal> to report asynchronous IO activity (Tomas "
+"Vondra) <ulink url=\"&commit_baseurl;681daed93\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;3b1117d6e\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;e157fe6f7\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:2559
+msgid ""
+"Add reporting of <acronym>WAL</acronym> <link linkend=\"guc-full-page-"
+"writes\">full-page write</link> bytes to <link linkend=\"sql-"
+"explain\"><command>EXPLAIN (ANALYZE, WAL)</command></link> output (Shinya "
+"Kato) <ulink url=\"&commit_baseurl;5ab0b6a24\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:2574
+msgid ""
+"Add Memoize cache and lookup estimates to <link linkend=\"sql-"
+"explain\"><command>EXPLAIN</command></link> output (Ilia Evdokimov, Lukas "
+"Fittl) <ulink url=\"&commit_baseurl;4bc62b868\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:2581
+msgid "This can show why Memoize was chosen."
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2602
+msgid ""
+"Add the 64-bit unsigned data type <link linkend=\"datatype-"
+"oid\"><type>oid8</type></link> (Michael Paquier) <ulink "
+"url=\"&commit_baseurl;b139bd3b6\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2615
+msgid ""
+"Add more <link linkend=\"datatype-jsonpath\"><type>jsonpath</type></link> "
+"string methods (Florents Tselai, David E. Wheeler) <ulink "
+"url=\"&commit_baseurl;bd4f879a9\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2622
+msgid ""
+"They are <link linkend=\"functions-sqljson-path-"
+"operators\"><function>ltrim()</function></link>, <link linkend=\"functions-"
+"sqljson-path-operators\"><function>rtrim()</function></link>, <link "
+"linkend=\"functions-sqljson-path-"
+"operators\"><function>btrim()</function></link>, <link linkend=\"functions-"
+"sqljson-path-operators\"><function>lower()</function></link>, <link "
+"linkend=\"functions-sqljson-path-"
+"operators\"><function>upper()</function></link>, <link linkend=\"functions-"
+"sqljson-path-operators\"><function>initcap()</function></link>, <link "
+"linkend=\"functions-sqljson-path-"
+"operators\"><function>replace()</function></link>, and <link "
+"linkend=\"functions-sqljson-path-"
+"operators\"><function>split_part()</function></link>. These are immutable "
+"like their non-<acronym>JSON</acronym> string variants."
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2650
+msgid ""
+"Allow casts between <link linkend=\"datatype-"
+"binary\"><type>bytea</type></link> and <link linkend=\"datatype-"
+"uuid\"><type>uuid</type></link> data types (Dagfinn Ilmari Mannsåker, "
+"Aleksander Alekseev) <ulink url=\"&commit_baseurl;ba21f5bf8\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2665
+msgid ""
+"Add ability to cast between database names and <link linkend=\"datatype-"
+"oid\"><type>oid</type></link>s using <link linkend=\"datatype-"
+"oid\"><type>regdatabase</type></link> (Ian Lawrence Barwick) <ulink "
+"url=\"&commit_baseurl;bd09f024a\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2680
+msgid ""
+"Add functions <link linkend=\"functions-"
+"tid\"><function>tid_block()</function></link> and <link linkend=\"functions-"
+"tid\"><function>tid_offset()</function></link> to extract block numbers and "
+"offsets from <link linkend=\"datatype-oid\"><type>tid</type></link> values "
+"(Ayush Tiwari) <ulink url=\"&commit_baseurl;df6949ccf\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2707
+msgid ""
+"Add <link linkend=\"datatype-datetime\"><type>date</type></link>, <link "
+"linkend=\"datatype-datetime\"><type>timestamp</type></link>, and <link "
+"linkend=\"datatype-datetime\"><type>timestamptz</type></link> versions of "
+"<link linkend=\"functions-math-random-table\"><literal>random(min, "
+"max)</literal></link> (Damien Clochard, Dean Rasheed) <ulink "
+"url=\"&commit_baseurl;faf071b55\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;9c24111c4\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2729
+msgid ""
+"Allow <link linkend=\"functions-binarystring-"
+"conversions\"><function>encode()</function></link> and <link "
+"linkend=\"functions-binarystring-"
+"conversions\"><function>decode()</function></link> to process data in "
+"<literal>base64url</literal> and <literal>base32hex</literal> formats (Andrey"
+" Borodin, Aleksander Alekseev, Florents Tselai) <ulink "
+"url=\"&commit_baseurl;497c1170c\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;e752a2ccc\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;e1d917182\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2742
+msgid "This format retains ordering, unlike <literal>base32</literal>."
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2753
+msgid ""
+"Add functions to return a set of ranges resulting from range subtraction "
+"(Paul A. Jungwirth) <ulink url=\"&commit_baseurl;5eed8ce50\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2759
+msgid ""
+"The functions are <link linkend=\"range-functions-"
+"table\"><function>range_minus_multi()</function></link> and <link "
+"linkend=\"multirange-functions-"
+"table\"><function>multirange_minus_multi()</function></link>. This is useful "
+"to represent range subtraction results with gaps."
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2774
+msgid ""
+"Add function <link linkend=\"functions-comparison-func-"
+"table\"><function>error_on_null()</function></link> to return the supplied "
+"parameter, or error on <literal>NULL</literal> input (Joel Jacobson) <ulink "
+"url=\"&commit_baseurl;2b75c38b7\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2789
+msgid ""
+"Allow <link linkend=\"functions-sqljson-misc\"><literal>IS "
+"JSON</literal></link> to work on domains defined over supported base types "
+"(Jian He) <ulink url=\"&commit_baseurl;3b4c2b9db\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2796
+msgid ""
+"The supported base types are <link linkend=\"datatype-"
+"character\"><type>TEXT</type></link>, <link linkend=\"datatype-"
+"json\"><type>JSON</type></link>, <link linkend=\"datatype-"
+"json\"><type>JSONB</type></link>, and <link linkend=\"datatype-"
+"binary\"><type>BYTEA</type></link>."
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2811
+msgid ""
+"Add <link linkend=\"textsearch-snowball-dictionary\">full text "
+"stemmers</link> for Polish and Esperanto (Tom Lane) <ulink "
+"url=\"&commit_baseurl;7dc95cc3b\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2817
+msgid ""
+"The Dutch stemmer now uses a different algorithm, which changes the stems of "
+"many words; the previous algorithm is available via <link "
+"linkend=\"textsearch-snowball-"
+"dictionary\"><literal>dutch_porter</literal></link>."
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2823
+msgid ""
+"The English, French, German, Lithuanian, Norwegian, Spanish, Swedish, and "
+"Turkish stemmers have also been updated and produce different stems for some "
+"words."
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2836
+msgid ""
+"Allow event triggers to be written using <link "
+"linkend=\"plpython\"><application>PL/Python</application></link> (Euler "
+"Taveira, Dimitri Fontaine) <ulink "
+"url=\"&commit_baseurl;53eff471c\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2858
+msgid ""
+"Add special libpq protocol parameters for compatibility testing (Jelte "
+"Fennema-Nio, Jacob Champion) <ulink "
+"url=\"&commit_baseurl;d8d7c5dc8\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2864
+msgid ""
+"Otherwise known as <ulink "
+"url=\"https://wiki.postgresql.org/wiki/Grease\">protocol grease</ulink>, "
+"which was active during the 19 beta period. These will no longer be sent as "
+"of the <productname>PostgreSQL</productname> 19 official release, but the "
+"parameter reservations will remain for potential use in the future."
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2880
+msgid ""
+"Add libpq connection parameter <link linkend=\"libpq-connect-oauth-ca-"
+"file\"><varname>oauth_ca_file</varname></link> to specify an alternate "
+"certificate authority when communicating with OAuth providers (Jonathan "
+"Gonzalez V., Jacob Champion) <ulink "
+"url=\"&commit_baseurl;993368113\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2888
+msgid ""
+"This can also be set via the <link linkend=\"libpq-"
+"envars\"><envar>PGOAUTHCAFILE</envar></link> environment variable. The "
+"default is to use <application>curl</application>'s built-in certificates."
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2902
+msgid ""
+"Allow libpq environment variable <link linkend=\"libpq-"
+"envars\"><envar>PGOAUTHDEBUG</envar></link> to specify particular debug "
+"options (Zsolt Parragi, Jacob Champion) <ulink "
+"url=\"&commit_baseurl;6d00fb904\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2909
+msgid ""
+"The <literal>UNSAFE</literal> option still generates all debugging output."
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2923
+msgid ""
+"Improve custom OAuth client flows (Jacob Champion) <ulink "
+"url=\"&commit_baseurl;e982331b5\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;0af4d402c\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2929
+msgid ""
+"Previously, libpq reported only a generic error message during custom flow "
+"failures, and each flow implementation was required to calculate the issuer "
+"identifier independently. Add a new authdata hook type <link linkend=\"libpq-"
+"oauth-authdata-oauth-bearer-"
+"token-v2\"><literal>PQAUTHDATA_OAUTH_BEARER_TOKEN_V2</literal></link> that "
+"precomputes the issuer ID and lets hooks provide error details."
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2945
+msgid ""
+"Add libpq function <link linkend=\"libpq-"
+"threading\"><function>PQgetThreadLock()</function></link> to retrieve the "
+"current locking callback (Jacob Champion) <ulink "
+"url=\"&commit_baseurl;b8d768583\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2967
+msgid ""
+"Allow the search path to appear in the <link linkend=\"app-"
+"psql\"><application>psql</application></link> prompt via <link linkend=\"app-"
+"psql-prompting-S\"><literal>%S</literal></link> (Florents Tselai) <ulink "
+"url=\"&commit_baseurl;b3ce55f41\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2975
+msgid ""
+"This works when <link linkend=\"app-"
+"psql\"><application>psql</application></link> is connected to "
+"<productname>PostgreSQL</productname> 18 or later."
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:2988
+msgid ""
+"Allow the hot standby status to appear in the <link linkend=\"app-"
+"psql\"><application>psql</application></link> prompt via <link linkend=\"app-"
+"psql-prompting-i\"><literal>%i</literal></link> (Jim Jones) <ulink "
+"url=\"&commit_baseurl;dddbbc253\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3003
+msgid ""
+"Modify <link linkend=\"app-psql\"><application>psql</application></link> "
+"backslash commands to show comments for publications, subscriptions, and "
+"extended statistics (Fujii Masao, Jim Jones) <ulink "
+"url=\"&commit_baseurl;aecc55866\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3011
+msgid ""
+"The modified commands are <link linkend=\"app-psql-meta-command-"
+"drp\"><literal>\\dRp+</literal></link>, <link linkend=\"app-psql-meta-"
+"command-drs\"><literal>\\dRs+</literal></link>, and <link linkend=\"app-psql-"
+"meta-command-dx-uc\"><literal>\\dX+</literal></link>."
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3027
+msgid ""
+"Allow control over how booleans are displayed in <link linkend=\"app-"
+"psql\"><application>psql</application></link> (David G. Johnston) <ulink "
+"url=\"&commit_baseurl;645cb44c5\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3034
+msgid ""
+"The \\pset variables are <link linkend=\"app-psql-meta-command-pset-display-"
+"true\"><varname>display_true</varname></link> and <link linkend=\"app-psql-"
+"meta-command-pset-display-false\"><varname>display_false</varname></link>."
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3048
+msgid ""
+"Allow <link linkend=\"app-psql\"><application>psql</application></link> to "
+"more accurately determine if the <link linkend=\"app-psql-meta-command-pset-"
+"pager\">pager</link> is needed (Erik Wienhold) <ulink "
+"url=\"&commit_baseurl;27da1a796\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3090
+msgid ""
+"Add or improve <link linkend=\"app-"
+"psql\"><application>psql</application></link> tab completion (Yamaguchi "
+"Atsuo, Yugo Nagata, Haruna Miwa, Xuneng Zhou, Dagfinn Ilmari Mannsåker, Fujii"
+" Masao, Álvaro Herrera, Jian He, Tatsuya Kawata, Ian Lawrence Barwick, Vasuki"
+" M) <ulink url=\"&commit_baseurl;5fa7837d9\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;c6a7d3bab\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;81966c545\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;a1f7f91be\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;6d2ff1de4\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;02fd47dbf\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;14ee8e640\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;ff0bcb248\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;86c539c5a\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;a604affad\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;a4c10de92\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;28c4b8a05\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;0bf7d4ca9\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;344b572e3\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3127
+msgid ""
+"Allow <link linkend=\"app-pgdump\"><application>pg_dump</application></link> "
+"to include restorable extended statistics (Corey Huinker) <ulink "
+"url=\"&commit_baseurl;c32fb29e9\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3143
+msgid ""
+"Change <link linkend=\"app-"
+"vacuumdb\"><application>vacuumdb</application></link>'s <option>--analyze-"
+"only</option> and <option>--analyze-in-stages</option> options to analyze "
+"partitioned tables when no targets are specified (Laurenz Albe, Mircea "
+"Cadariu, Chao Li) <ulink url=\"&commit_baseurl;6429e5b77\">&sect;</ulink> "
+"<ulink url=\"&commit_baseurl;95b6ec52e\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3154
+msgid ""
+"Previously it skipped partitioned tables. This now matches the behavior of "
+"<link linkend=\"sql-analyze\"><command>ANALYZE</command></link>."
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3167
+msgid ""
+"Allow <link linkend=\"app-"
+"vacuumdb\"><application>vacuumdb</application></link> to report its commands "
+"without running them using option <option>--dry-run</option> (Corey Huinker) "
+"<ulink url=\"&commit_baseurl;d107176d2\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3182
+msgid ""
+"Allow <link linkend=\"app-"
+"pgverifybackup\"><application>pg_verifybackup</application></link> to read "
+"<acronym>WAL</acronym> files stored in <application>tar</application> "
+"archives (Amul Sul) <ulink url=\"&commit_baseurl;b3cf461b3\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3190
+msgid ""
+"Add option <option>--wal-path</option> as an alias for the existing and "
+"deprecated <option>--wal-directory</option> option."
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3202
+msgid ""
+"Allow <link "
+"linkend=\"pgwaldump\"><application>pg_waldump</application></link> to read "
+"<acronym>WAL</acronym> files stored in <application>tar</application> "
+"archives (Amul Sul) <ulink url=\"&commit_baseurl;b15c15139\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3223
+msgid ""
+"Improve performance of <link "
+"linkend=\"pgupgrade\"><application>pg_upgrade</application></link> copying "
+"large object metadata (Nathan Bossart) <ulink "
+"url=\"&commit_baseurl;3bcfcd815\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;158408fef\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;161a3e8b6\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;b33f75361\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3233
+msgid ""
+"Various methods are used, depending on the "
+"<productname>PostgreSQL</productname> version of the old cluster."
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3245
+msgid ""
+"Allow <link "
+"linkend=\"pgupgrade\"><application>pg_upgrade</application></link> to process"
+" non-default tablespaces stored in the <envar>PGDATA</envar> directory "
+"(Nathan Bossart) <ulink url=\"&commit_baseurl;412036c22\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3253
+msgid "Previously such tablespaces generated an error."
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3264
+msgid ""
+"Add <link linkend=\"pgbench\"><application>pgbench</application></link> "
+"option <option>--continue-on-error</option> to continue after "
+"<acronym>SQL</acronym> errors (Rintaro Ikeda, Yugo Nagata, Fujii Masao) "
+"<ulink url=\"&commit_baseurl;0ab208fa5\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3282
+msgid ""
+"Improve the usability of <link "
+"linkend=\"pgtesttiming\"><application>pg_test_timing</application></link> "
+"(Hannu Krosing, Tom Lane) <ulink "
+"url=\"&commit_baseurl;0b096e379\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;9dcc76414\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3290
+msgid ""
+"Report nanoseconds instead of microseconds. In addition to histogram output, "
+"output a second table that reports exact timings, with an optional cutoff set"
+" by <option>--cutoff</option>."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/title
+#: release-19.sgml:3299
+msgid ""
+"<link linkend=\"app-"
+"pgcreatesubscriber\"><application>pg_createsubscriber</application></link>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:3309
+msgid ""
+"Allow <link linkend=\"app-"
+"pgcreatesubscriber\"><application>pg_createsubscriber</application></link> to"
+" ignore specified publications that already exist (Shubham Khanna) <ulink "
+"url=\"&commit_baseurl;85ddcc2f4\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:3317
+msgid "Previously this generated an error."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:3328
+msgid ""
+"Change the way <link linkend=\"app-"
+"pgcreatesubscriber\"><application>pg_createsubscriber</application></link> "
+"stores recovery parameters (Alyona Vinter) <ulink "
+"url=\"&commit_baseurl;639352d90\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:3335
+msgid ""
+"Changes are stored in optionally-included "
+"<filename>pg_createsubscriber.conf</filename> rather than directly in "
+"<filename>postgresql.auto.conf</filename>."
+msgstr ""
+
+#. sect1/sect2/sect3/sect4/itemizedlist/listitem/para
+#: release-19.sgml:3348
+msgid ""
+"Add <link linkend=\"app-"
+"pgcreatesubscriber\"><application>pg_createsubscriber</application></link> "
+"option <option>-l</option>/<option>--logdir</option> to redirect output to "
+"files (Gyan Sreejith, Hayato Kuroda) <ulink "
+"url=\"&commit_baseurl;6b5b7eae3\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3375
+msgid ""
+"Restore support for <link linkend=\"installation-notes-aix\"><systemitem "
+"class=\"osname\">AIX</systemitem></link> (Aditya Kamath, Srirama "
+"Kucherlapati, Peter Eisentraut) <ulink "
+"url=\"&commit_baseurl;ecae09725\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;4a1b05caa\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3384
+msgid ""
+"This uses <application>gcc</application> and only supports 64-bit builds."
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3396
+msgid ""
+"Change <link linkend=\"installation-notes-solaris\"><systemitem "
+"class=\"osname\">Solaris</systemitem></link> to use unnamed "
+"<acronym>POSIX</acronym> semaphores (Tom Lane) <ulink "
+"url=\"&commit_baseurl;0123ce131\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3403
+msgid "Previously it used System V semaphores."
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3414
+msgid ""
+"Require <link linkend=\"installation-notes-visual-"
+"studio\"><application>Visual Studio 2019</application></link> or later (Peter"
+" Eisentraut) <ulink url=\"&commit_baseurl;8fd9bb1d9\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3428
+msgid ""
+"Allow <link linkend=\"installation-notes-visual-"
+"studio\"><productname>MSVC</productname></link> to create <link "
+"linkend=\"plpython\"><application>PL/Python</application></link> using the "
+"Python Limited <acronym>API</acronym> (Bryan Green) <ulink "
+"url=\"&commit_baseurl;2bc60f862\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3444
+msgid ""
+"Allow building on AArch64 using <link linkend=\"installation-notes-visual-"
+"studio\"><productname>MSVC</productname></link> (Niyas Sait, Greg Burd, Dave "
+"Cramer) <ulink url=\"&commit_baseurl;a516b3f00\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3458
+msgid ""
+"Allow execution stack backtraces on <link linkend=\"installation-notes-"
+"visual-studio\"><application>Windows</application></link> using "
+"<literal>DbgHelp</literal> (Bryan Green) <ulink "
+"url=\"&commit_baseurl;65707ed9a\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3474
+msgid ""
+"Change the supported C language version to C11 (Peter Eisentraut) <ulink "
+"url=\"&commit_baseurl;f5e0186f8\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;4fbe01514\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3480
+msgid "Previously C99 was used."
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3491
+msgid ""
+"Use standard C23 and C++ attributes if available (Peter Eisentraut) <ulink "
+"url=\"&commit_baseurl;76f4b92ba\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3503
+msgid ""
+"Use <acronym>AVX2</acronym> <acronym>CPU</acronym> instructions for "
+"calculating <link linkend=\"checksums\">page checksums</link> (Matthew "
+"Sterrett, Andrew Kim) <ulink url=\"&commit_baseurl;5e13b0f24\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3517
+msgid ""
+"Use <productname>ARM</productname> Crypto Extension to Compute CRC32C (John "
+"Naylor) <ulink url=\"&commit_baseurl;fbc57f2bc\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3530
+msgid ""
+"Change <link linkend=\"functions-"
+"binarystring\"><function>hex_encode()</function></link> and <link "
+"linkend=\"functions-binarystring\"><function>hex_decode()</function></link> "
+"to use <acronym>SIMD</acronym> <acronym>CPU</acronym> instructions (Nathan "
+"Bossart, Chiranmoy Bhattacharya) <ulink "
+"url=\"&commit_baseurl;ec8719ccb\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3547
+msgid ""
+"Require <link linkend=\"install-"
+"meson\"><application>Meson</application></link> version 0.57.2 or later "
+"(Peter Eisentraut) <ulink url=\"&commit_baseurl;f039c2244\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3561
+msgid ""
+"Add <application>Meson</application> option to build both shared and static "
+"libraries, or only shared (Peter Eisentraut) <ulink "
+"url=\"&commit_baseurl;78727dcba\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3574
+msgid ""
+"Update <link linkend=\"collation-managing-standard\">Unicode</link> data to "
+"version 17.0.0 (Peter Eisentraut) <ulink "
+"url=\"&commit_baseurl;57ee39795\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3589
+msgid ""
+"Add hooks <literal>planner_setup_hook</literal>, "
+"<literal>planner_shutdown_hook</literal>, "
+"<literal>joinrel_setup_hook</literal>, and "
+"<literal>join_path_setup_hook</literal> (Robert Haas) <ulink "
+"url=\"&commit_baseurl;94f3ad396\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;4020b370f\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3605
+msgid ""
+"Allow extensions to replace <link linkend=\"xfunc-sql-functions-returning-"
+"set\">set-returning functions</link> in the <literal>FROM</literal> clause "
+"with <acronym>SQL</acronym> queries (Paul A. Jungwirth) <ulink "
+"url=\"&commit_baseurl;b140c8d7a\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3620
+msgid ""
+"Make <link linkend=\"functions-info-snapshot\">multixact members</link> "
+"64-bit (Maxim Orlov) <ulink url=\"&commit_baseurl;bd8d9c9bd\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3633
+msgid ""
+"Change function prototypes to use <literal>uint*</literal> instead of "
+"<literal>bit*</literal> typedefs (Nathan Bossart) <ulink "
+"url=\"&commit_baseurl;bab2f27ea\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3646
+msgid ""
+"Allow OAuth validators to supply failure details (Jacob Champion) <ulink "
+"url=\"&commit_baseurl;d438a3659\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3651
+msgid ""
+"This is done by setting the <link linkend=\"oauth-validator-callback-"
+"validate\"><structname>ValidatorModuleResult</structname></link> structure "
+"member error_detail."
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3664
+msgid ""
+"Add simplified and improved shared memory registration function <link "
+"linkend=\"xfunc-shared-addin-at-"
+"startup\"><function>ShmemRequestStruct()</function></link> (Heikki "
+"Linnakangas, Ashutosh Bapat) <ulink "
+"url=\"&commit_baseurl;283e823f9\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3672
+msgid ""
+"Functions <link linkend=\"xfunc-shared-addin-at-"
+"startup\"><function>ShmemInitStruct()</function></link> and <link "
+"linkend=\"xfunc-shared-addin-at-"
+"startup\"><function>ShmemInitHash()</function></link> remain for backward "
+"compatibility."
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3687
+msgid ""
+"Add server variable <link linkend=\"guc-debug-exec-"
+"backend\"><varname>debug_exec_backend</varname></link> to report how "
+"parameters are passed to new backends (Daniel Gustafsson) <ulink "
+"url=\"&commit_baseurl;b3fe098d3\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3702
+msgid ""
+"Add documentation section about <link linkend=\"ddl-temporal-"
+"tables\">temporal tables</link> (Paul A. Jungwirth) <ulink "
+"url=\"&commit_baseurl;e4d8a2af0\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3716
+msgid ""
+"Document the environment variables that control the <link linkend=\"regress-"
+"run-path-substitution\">regression tests</link> (Michael Paquier) <ulink "
+"url=\"&commit_baseurl;02976b0a1\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3730
+msgid ""
+"Update documented <link linkend=\"server-start\">systemd example</link> to "
+"include a restart setting (Andrew Jackson) <ulink "
+"url=\"&commit_baseurl;b30656ce0\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3753
+msgid ""
+"Add <xref linkend=\"pgplanadvice\"/> module to stabilize and control planner "
+"decisions (Robert Haas) <ulink "
+"url=\"&commit_baseurl;5883ff30b\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;6455e55b0\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3769
+msgid ""
+"Add extension <xref linkend=\"pgstashadvice\"/> to allow per-query-id advice "
+"to be specified (Robert Haas, Lukas Fittl) <ulink "
+"url=\"&commit_baseurl;e8ec19aa3\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;c10edb102\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3783
+msgid ""
+"Show sizes of <link linkend=\"sql-fetch\"><command>FETCH</command></link> "
+"queries as constants in <xref linkend=\"pgstatstatements\"/> (Sami Imseih) "
+"<ulink url=\"&commit_baseurl;bee23ea4d\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3790
+msgid ""
+"Fetches of different sizes will now be grouped together in <xref "
+"linkend=\"pgstatstatements\"/> output."
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3802
+msgid ""
+"Add <link linkend=\"sql-prepare\">generic and custom plan</link> counts to "
+"<xref linkend=\"pgstatstatements\"/> (Sami Imseih) <ulink "
+"url=\"&commit_baseurl;3357471cf\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3815
+msgid ""
+"Refactor <xref linkend=\"pgbuffercache\"/> reporting of shared memory mapping"
+" (Bertrand Drouvot) <ulink url=\"&commit_baseurl;4b203d499\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3821
+msgid ""
+"New function <function>pg_buffercache_os_pages()</function> and system view "
+"<structname>pg_buffercache_os_pages</structname> allow reporting of shared "
+"memory mapping; the function optionally includes <acronym>NUMA</acronym> "
+"details. Function <function>pg_buffercache_numa_pages()</function> remains "
+"for backward compatibility."
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3837
+msgid ""
+"Add functions to <xref linkend=\"pgbuffercache\"/> to mark buffers as dirty "
+"(Nazir Bilal Yavuz) <ulink url=\"&commit_baseurl;9ccc049df\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3843
+msgid ""
+"The functions are <function>pg_buffercache_mark_dirty()</function>, "
+"<function>pg_buffercache_mark_dirty_relation()</function>, and "
+"<function>pg_buffercache_mark_dirty_all()</function>."
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3856
+msgid ""
+"Allow pushdown of array comparisons in <link linkend=\"sql-prepare\">prepared"
+" statements</link> to <xref linkend=\"postgres-fdw\"/> foreign servers "
+"(Alexander Pyhalov) <ulink url=\"&commit_baseurl;62c3b4cd9\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3872
+msgid ""
+"Allow the retrieval of statistics from <link linkend=\"sql-"
+"createforeigndatawrapper\">foreign data wrapper servers</link> (Corey "
+"Huinker, Etsuro Fujita) <ulink "
+"url=\"&commit_baseurl;28972b6fc\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;48965e146\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3880
+msgid ""
+"This is enabled for <xref linkend=\"postgres-fdw\"/> by using the option "
+"<literal>import_stats</literal>. The default is for <link linkend=\"sql-"
+"analyze\"><command>ANALYZE</command></link> to retrieve rows from the remote "
+"server to locally generate statistics."
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3894
+msgid ""
+"Allow <xref linkend=\"file-fdw\"/> to read files or program output that uses "
+"multi-line headers (Shinya Kato) <ulink "
+"url=\"&commit_baseurl;26cb14aea\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3907
+msgid ""
+"Add server variable <varname>auto_explain.log_io</varname> to add IO "
+"reporting to <link linkend=\"auto-"
+"explain\"><application>auto_explain</application></link> (Tomas Vondra) "
+"<ulink url=\"&commit_baseurl;61c36a34a\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3922
+msgid ""
+"Allow <link linkend=\"auto-"
+"explain\"><application>auto_explain</application></link> to add extension-"
+"specific <link linkend=\"sql-explain\"><command>EXPLAIN</command></link> "
+"options via server variable "
+"<varname>auto_explain.log_extension_options</varname> (Robert Haas) <ulink "
+"url=\"&commit_baseurl;e972dff6c\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3941
+msgid ""
+"Change <xref linkend=\"btree-gin\"/> to support all btree-supported cross-"
+"type comparisons (Tom Lane) <ulink "
+"url=\"&commit_baseurl;e2b64fcef\">&sect;</ulink> <ulink "
+"url=\"&commit_baseurl;fc896821c\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3957
+msgid ""
+"Improve performance of <xref linkend=\"bloom\"/> indexes by using streaming "
+"reads (Xuneng Zhou) <ulink url=\"&commit_baseurl;4c910f3bb\">&sect;</ulink> "
+"<ulink url=\"&commit_baseurl;d841ca2d1\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3973
+msgid ""
+"Improve performance of <xref linkend=\"pgstattuple\"/> by using streaming "
+"reads (Xuneng Zhou) <ulink url=\"&commit_baseurl;213f0079b\">&sect;</ulink> "
+"<ulink url=\"&commit_baseurl;ae58189a4\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: release-19.sgml:3987
+msgid ""
+"Modify <link linkend=\"oid2name\"><application>oid2name</application></link> "
+"<option>--extended</option> to report the relation file path (David Bidoc) "
+"<ulink url=\"&commit_baseurl;3c5ec35de\">&sect;</ulink>"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4011
+msgid "Adam Lee"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4012
+msgid "Adam Pickering"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4013
+msgid "Adam Warland"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4014
+msgid "Aditya Gollamudi"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4015
+msgid "Aditya Kamath"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4016
+msgid "Afrah Razzak"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4018
+msgid "Ajay Pal"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4020
+msgid "Akshay Joshi"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4021
+msgid "Alberto Piai"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4023
+msgid "Aleksey Solovev"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4024
+msgid "Alex Guo"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4025
+msgid "Alex Shapalov"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4026
+msgid "Alex Young"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4028
+msgid "Alexander Kjäll"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4037
+msgid "Alexandre Felipe"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4041
+msgid "Altan Birler"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4043
+msgid "Alyona Vinter"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4046
+msgid "Amjad Shahzad"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4048
+msgid "Amy Burnett"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4050
+msgid "Andreas Lind"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4051
+msgid "Andrei Klychkov"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4053
+msgid "Andrei Varashen"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4057
+msgid "Andrew Gierth"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4059
+msgid "Andrew Kim"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4060
+msgid "Andrew Krylosov"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4063
+msgid "Andrey Chernyy"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4066
+msgid "Andrey Silitskiy"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4067
+msgid "Andrzej Doros"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4069
+msgid "Anh Khoa"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4070
+msgid "Ante Kresic"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4072
+msgid "Antoine Violin"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4075
+msgid "Ants Aasma"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4076
+msgid "Arne Roland"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4078
+msgid "Artem Gavrilov"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4079
+msgid "Arthur Nascimento"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4082
+msgid "Ashutosh Sharma"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4083
+msgid "Atsuo Yamaguchi"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4086
+msgid "Ayoub Kazar"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4089
+msgid "Baji Shaik"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4090
+msgid "Ben Morris"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4094
+msgid "Bernice Southey"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4097
+msgid "Bihua Wang"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4098
+msgid "Bill Kim"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4099
+msgid "Bing Tian"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4100
+msgid "Bing’e Jin"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4101
+msgid "Bob Kline"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4102
+msgid "Bowen Shi"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4103
+msgid "Brian Carpenter"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4104
+msgid "Bruce Dang"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4106
+msgid "Bryan Fox"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4107
+msgid "Bryan Green"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4109
+msgid "Cai Mengjuan"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4110
+msgid "Cándido Antonio Martínez Descalzo"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4112
+msgid "Casey Shobe"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4113
+msgid "Chaitanya Choudhary"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4115
+msgid "Changhong Fei"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4118
+msgid "Chee Wooson"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4119
+msgid "Chengpeng Yan"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4121
+msgid "Chi Zhang"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4123
+msgid "Chong Peng"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4124
+msgid "Christian Ullrich"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4126
+msgid "Christophe Pettus"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4127
+msgid "Chuanwen Hu"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4129
+msgid "DaeMyung Kang"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4131
+msgid "Daisuke Higuchi"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4132
+msgid "Damien Clochard"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4133
+msgid "Dan Stefura"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4134
+msgid "Daniel Bakker"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4135
+msgid "Daniel Bauman"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4136
+msgid "Daniel Farkaš"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4137
+msgid "Daniel Firer"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4140
+msgid "Daniel Woelfel"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4143
+msgid "Dapeng Wang"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4146
+msgid "David Bidoc"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4148
+msgid "David Fetter"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4154
+msgid "Davin Shearer"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4156
+msgid "Dennis Björklund"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4159
+msgid "Dewei Dai"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4160
+msgid "Dharin Shah"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4161
+msgid "Dhruv Chauhan"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4163
+msgid "Diego Frias"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4165
+msgid "Dimitre Radoulov"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4166
+msgid "Dimitri Fontaine"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4169
+msgid "Dmitriy Kuzmin"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4170
+msgid "Dmitry Astapov"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4172
+msgid "Dmitry Fomin"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4173
+msgid "Dmitry Igrishin"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4176
+msgid "Dmitry Mityugov"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4178
+msgid "Domenico Sgarbossa"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4181
+msgid "Doruk Yilmaz"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4183
+msgid "Ekaterina Sokolova"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4184
+msgid "Emmanuel Sibi"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4185
+msgid "Emmanuel Touzery"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4186
+msgid "Eric Ridge"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4192
+msgid "Eugene Morgunov"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4194
+msgid "Evan Montgomery-Recht"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4197
+msgid "Evgeny Voropaev"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4198
+msgid "Ewan Young"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4199
+msgid "Fabrice Chapuis"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4201
+msgid "Feilong Meng"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4202
+msgid "Feng Wu"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4203
+msgid "Filip Janus"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4205
+msgid "Florin Irion"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4206
+msgid "Francesco Verardi"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4207
+msgid "François Jehl"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4210
+msgid "Gabriel Gibson"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4211
+msgid "Gaurav Singh"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4213
+msgid "George Tarasov"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4215
+msgid "Gilles Parc"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4216
+msgid "Giovanni Fabris"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4217
+msgid "Glauber Batista"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4218
+msgid "Gleb Kashkin"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4221
+msgid "Gregory Smith"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4222
+msgid "Grem Snoort"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4223
+msgid "Grigorev Jurij"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4224
+msgid "Grigory Smolkin"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4227
+msgid "Guoqing Yang"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4229
+msgid "Gyan Sreejith"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4230
+msgid "Haibo Yan"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4231
+msgid "Haiyang Li"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4232
+msgid "Hang Ammmkilo"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4234
+msgid "Hans Buschmann"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4235
+msgid "Haowu Ge"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4236
+msgid "Haoyan Wang"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4238
+msgid "Haruna Miwa"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4240
+msgid "Heewon Song"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4242
+msgid "Henrik TJ"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4243
+msgid "Henson Choi"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4244
+msgid "Hillai Ben Sasson"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4245
+msgid "Holger Hoffstätte"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4248
+msgid "Hüseyin Demir"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4250
+msgid "Ignat Remizov"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4251
+msgid "Igor Stepansky"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4253
+msgid "Ilia Kashintsev"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4254
+msgid "Ilya Cherdakov"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4255
+msgid "Ilya Portnov"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4256
+msgid "Ilya Staroverov"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4260
+msgid "Izumi Igi"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4261
+msgid "Jack Bonatakis"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4264
+msgid "Jacques Combrink"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4267
+msgid "Jan Nidzwetzki"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4269
+msgid "Jasper Smit"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4270
+msgid "Javier Maestro"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4273
+msgid "Jeff Janes"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4276
+msgid "Jérémie Hodnik"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4277
+msgid "Jeroen Gui"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4278
+msgid "Ji Xu"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4282
+msgid "Jie Wang"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4283
+msgid "Jihe Wang"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4288
+msgid "Jinhui Lai"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4289
+msgid "Jinyang Liu"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4290
+msgid "João Costa"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4291
+msgid "Jochen Bandhauer"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4294
+msgid "John Hsu"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4296
+msgid "Jonas Boberg"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4297
+msgid "Jonathan Gonzalez V."
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4298
+msgid "Jonathan S. Katz"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4302
+msgid "Joshua Shanks"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4304
+msgid "Julien Tachoires"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4306
+msgid "Junwen An"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4307
+msgid "Justin Kwan"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4309
+msgid "Kamil Monicz"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4310
+msgid "Karavaev Alexey"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4314
+msgid "Ke Lan"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4316
+msgid "Keith Paskett"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4317
+msgid "Kenny Chen"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4318
+msgid "Kentaro Sato"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4320
+msgid "Kevin Oommen Anish"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4321
+msgid "Kiran Kaki"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4324
+msgid "Krasiyan Andreev"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4325
+msgid "Kristian Lejao"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4326
+msgid "Kuan-Ting Kuo"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4327
+msgid "Kunpeng Yi"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4330
+msgid "Lakshmi G"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4331
+msgid "Lakshmi N"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4334
+msgid "Lauri Siltanen"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4335
+msgid "Lev Nikolaev"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4336
+msgid "Lihui Zhang"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4337
+msgid "Lori Corbani"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4338
+msgid "Lu Feng"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4339
+msgid "Lucas Velgus"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4340
+msgid "Lucio Chiessi"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4341
+msgid "Lukas Eder"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4344
+msgid "Madhukar Prasad"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4347
+msgid "Maksim Logvinenko"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4349
+msgid "Maksim Milyutin"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4351
+msgid "Manni Wood"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4352
+msgid "Manuel Reyes Bravo"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4355
+msgid "Marcus Gartner"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4356
+msgid "Marian Muller Rebeyrol"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4357
+msgid "Mario González"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4360
+msgid "Mark Frost"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4361
+msgid "Mark Wong"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4362
+msgid "Marko Grujic"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4363
+msgid "Marko Tiikkaja"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4364
+msgid "Martin Heistermann"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4369
+msgid "Masashi Kamura"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4372
+msgid "Matt Long"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4376
+msgid "Matthijs van der Vleuten"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4379
+msgid "Maxime Schoemans"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4380
+msgid "Mehmet D. Ince"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4383
+msgid "Meng Zhang"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4384
+msgid "Merlin Moncure"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4387
+msgid "Michael Malis"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4388
+msgid "Michael Paquier"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4389
+msgid "Michael Schönitzer"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4390
+msgid "Mikael Gustavsson"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4393
+msgid "Mikhail Litsarev"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4394
+msgid "Mikhail Nikalayeu"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4395
+msgid "Milosz Bieniek"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4396
+msgid "Mingyang Zhen"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4397
+msgid "Mircea Cadariu"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4398
+msgid "Mohamed Ali"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4399
+msgid "Moritz Sanft"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4400
+msgid "Muhammad Taha Naveed"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4402
+msgid "Naga Appani"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4403
+msgid "Natalya Aksman"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4406
+msgid "Neil Chen"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4408
+msgid "Niall Newman"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4410
+msgid "Nick Ivanov"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4411
+msgid "Nicolas Adenis-Lamarre"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4412
+msgid "Nikhil Kumar Veldanda"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4413
+msgid "Nikhil Sontakke"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4417
+msgid "Ning Sun"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4418
+msgid "Ning Wu"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4420
+msgid "Nishant Sharma"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4423
+msgid "Niyas Sait"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4427
+msgid "Oleg Ivanov"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4428
+msgid "Oleg Samoylov"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4430
+msgid "Oleg Tkachenko"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4432
+msgid "Oli Sennhauser"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4433
+msgid "Oliver Ford"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4434
+msgid "Oreo Yang"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4435
+msgid "Orestis Markou"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4436
+msgid "Osama Abdul Qader"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4437
+msgid "Palak Chaturvedi"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4438
+msgid "Palayret Jacques"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4439
+msgid "Patrick Reynolds"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4441
+msgid "Paul Bunn"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4442
+msgid "Paul Gerste"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4444
+msgid "Paul Kim"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4447
+msgid "Pavel Kohout"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4448
+msgid "Pavel Kopylov"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4450
+msgid "Pavel Seleznev"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4452
+msgid "Pavel Tyslacki"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4453
+msgid "Pavlo Golub"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4454
+msgid "Pedro Brantes"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4455
+msgid "Peng Wang"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4458
+msgid "Peter Mitteregger"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4460
+msgid "Pierre Ducroquet"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4461
+msgid "Pierre Forstmann"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4462
+msgid "Pierre Senellart"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4463
+msgid "Pierrick Chovelon"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4464
+msgid "Potapov Alexander"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4465
+msgid "Pradeep Kumar"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4467
+msgid "Qifan Liu"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4468
+msgid "Qing Zhang"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4469
+msgid "Quan Zongliang"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4470
+msgid "Radim Marek"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4473
+msgid "Rambabu V"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4476
+msgid "Renan Davanzo"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4477
+msgid "Renli Zou"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4478
+msgid "Renzo Dani"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4481
+msgid "Rick de Jager"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4483
+msgid "Rithvika Devisetti"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4485
+msgid "Robert Pang"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4487
+msgid "Rogers Wang"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4488
+msgid "Rohit Prasad"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4489
+msgid "Roman Khapov"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4491
+msgid "Ruben Ruiz"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4493
+msgid "Ruikai Peng"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4494
+msgid "Runyuan He"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4495
+msgid "Ruohang Feng"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4497
+msgid "Rustam Khamidullin"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4498
+msgid "Ryan Bird"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4500
+msgid "Ryo Matsumura"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4501
+msgid "Sadhuprasad Patro"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4502
+msgid "Sahitya Chandra"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4503
+msgid "Sajeeb Lohani"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4506
+msgid "Sandeep Thakkar"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4507
+msgid "Sandro Santilli"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4508
+msgid "Sanjaya Waruna"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4509
+msgid "Sarath Kumar"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4510
+msgid "Satya Narlapuram"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4512
+msgid "Sehrope Sarkuni"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4513
+msgid "Semih Dogan"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4514
+msgid "Sergei Glukhov"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4516
+msgid "Sergei Patiakin"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4517
+msgid "Sergey Fukanchik"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4518
+msgid "Sergey Koposov"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4520
+msgid "Sergey Shinderuk"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4523
+msgid "Sergey Zhuravlev"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4524
+msgid "Shengbin Zhao"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4528
+msgid "Shinya Sugamoto"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4529
+msgid "Shishir Sharma"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4530
+msgid "Shixin Wang"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4531
+msgid "Shiyu Qin"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4533
+msgid "Shruthi Gowda"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4536
+msgid "Siddharth Kothari"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4537
+msgid "Sirisha Chamarthi"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4538
+msgid "Solaimurugan V"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4539
+msgid "Songjin Zhou"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4540
+msgid "Sophie Alpert"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4541
+msgid "Soumya S Murali"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4542
+msgid "Srinath Reddy Sadipiralla"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4543
+msgid "Srirama Kucherlapati"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4545
+msgid "Stephan Springl"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4546
+msgid "Stéphane Schildknecht"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4547
+msgid "Stephane Tachoires"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4549
+msgid "Steve Baldwin"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4550
+msgid "Steve Lau"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4552
+msgid "Stolpovskikh Danil"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4553
+msgid "Sungwoo Chang"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4554
+msgid "Sunil S"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4555
+msgid "Surya Poondla"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4556
+msgid "Suyang Zhong"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4558
+msgid "Swirl Smog Dowry"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4559
+msgid "Sylvie Mayer"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4560
+msgid "Taiki Koshino"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4562
+msgid "Tan Yang"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4563
+msgid "Tan Zhen"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4564
+msgid "Tatsuhito Kasahara"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4566
+msgid "Tatsuro Yamada"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4567
+msgid "Tatsuya Kawata"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4568
+msgid "Temuri Doghonadze"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4570
+msgid "Tenglong Gu"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4572
+msgid "Thomas Gabriel de Medeiros Silva"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4573
+msgid "Thomas Kellerer"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4575
+msgid "Tianchen Zhang"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4576
+msgid "Tiancheng Ge"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4579
+msgid "Tingchuan Sun"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4580
+msgid "Tobias Bussmann"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4581
+msgid "Todd Lang"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4582
+msgid "Todd Liebenschutz-Jones"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4585
+msgid "Tomer Fichman"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4586
+msgid "Torsten Förtsch"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4587
+msgid "Torsten Rupp"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4589
+msgid "Tushar Ahuja"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4590
+msgid "Tyler Smart"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4591
+msgid "Ulisses de Mello dos Santos"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4592
+msgid "Vaibhav Dalvi"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4593
+msgid "Vaibhav Jain"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4594
+msgid "Vaibhave Sekar"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4595
+msgid "Valery Gubanov"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4596
+msgid "Varik Matevosyan"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4597
+msgid "Vasuki M"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4600
+msgid "Vik Fearing"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4602
+msgid "Viktor Leis"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4604
+msgid "Vishal Prasanna"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4605
+msgid "Vismay Tiwari"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4607
+msgid "Vlad Lesin"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4608
+msgid "Vladimir Tokarev"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4611
+msgid "Xiangyu Liang"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4612
+msgid "Xiaohui Liu"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4613
+msgid "Xiaopeng Wang"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4615
+msgid "Xingbin She"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4616
+msgid "Xingwang Xiang"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4617
+msgid "Xueyu Gao"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4619
+msgid "Xunqi Hu"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4620
+msgid "Yang Zhu"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4621
+msgid "Yanjie Zhao"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4622
+msgid "Yanliang Lei"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4626
+msgid "Yi Ding"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4627
+msgid "Yilin Zhang"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4628
+msgid "Yingying Chen"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4629
+msgid "Yiyang Liu"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4631
+msgid "Yonghwa Lee"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4632
+msgid "Yu Wang"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4633
+msgid "Yuan Li"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4634
+msgid "Yuanchao Zhang"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4635
+msgid "Yuanzhou Yang"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4636
+msgid "Yuchen Li"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4637
+msgid "Yuefei Shi"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4638
+msgid "Yuelin Wang"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4641
+msgid "Yuhang Wu"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4643
+msgid "Yuri Zamyatin"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4644
+msgid "Yuxiao Guo"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4646
+msgid "Zechman, Derek S"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4647
+msgid "Zengqi Gao"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4648
+msgid "Zepeng Zhang"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4649
+msgid "Zexin Li"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4650
+msgid "Zhang Hu"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4652
+msgid "Zheng Tao"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4653
+msgid "Zheng Wang"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4654
+msgid "Zheng Yu"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4655
+msgid "Zhenpeng Lin"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4656
+msgid "Zhenwei Shang"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4657
+msgid "Zhibai Song"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4658
+msgid "Zhibin Wang"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4661
+msgid "Zhiyuan Su"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4662
+msgid "Zhou Digoal"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4663
+msgid "Zizhen Qiao"
+msgstr ""
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4664
+msgid "Zizhuan Liu"
+msgstr ""
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 283 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/formalpara/title
+#: release-19.sgml:8
+msgid "Release date:"
+msgstr "Release date:"
+
+#. sect1/sect2/title
+#: release-19.sgml:13
+msgid "Overview"
+msgstr "Aperçu"
+
+#. sect1/sect2/para
+#: release-19.sgml:90
+msgid ""
+"A dump/restore using <xref linkend=\"app-pg-dumpall\"/> or use of <xref "
+"linkend=\"pgupgrade\"/> or logical replication is required for those wishing "
+"to migrate data from any previous release. See <xref linkend=\"upgrading\"/> "
+"for general information on migrating to new major releases."
+msgstr ""
+"A dump/restore using <xref linkend=\"app-pg-dumpall\"/> or use of <xref "
+"linkend=\"pgupgrade\"/> or logical replication is required for those wishing "
+"to migrate data from any previous release. See <xref linkend=\"upgrading\"/> "
+"for general information on migrating to new major releases."
+
+#. sect1/sect2/title
+#: release-19.sgml:557
+msgid "Changes"
+msgstr "Changes"
+
+#. sect1/sect2/sect3/title
+#: release-19.sgml:566
+msgid "Server"
+msgstr "Server"
+
+#. sect1/sect2/sect3/sect4/title
+#: release-19.sgml:569
+msgid "Optimizer"
+msgstr "Optimiseur (<foreignphrase>Optimizer</foreignphrase>)"
+
+#. sect1/sect2/sect3/sect4/title
+#: release-19.sgml:869
+msgid "General Performance"
+msgstr "General Performance"
+
+#. sect1/sect2/sect3/sect4/title
+#: release-19.sgml:1163
+msgid "System Views"
+msgstr "Vues système"
+
+#. sect1/sect2/sect3/sect4/title
+#: release-19.sgml:1537
+msgid "Monitoring"
+msgstr "Supervision"
+
+#. sect1/sect2/sect3/sect4/title
+#: release-19.sgml:1735
+msgid "Server Configuration"
+msgstr "Configuration du serveur"
+
+#. sect1/sect2/sect3/sect4/title
+#: release-19.sgml:1939
+msgid "<link linkend=\"logical-replication\">Logical Replication</link>"
+msgstr "<link linkend=\"logical-replication\">Logical Replication</link>"
+
+#. sect1/sect2/sect3/title
+#: release-19.sgml:2227
+msgid "Utility Commands"
+msgstr "Utility Commands"
+
+#. sect1/sect2/sect3/sect4/title
+#: release-19.sgml:2394
+msgid "<link linkend=\"ddl-constraints\">Constraints</link>"
+msgstr "<link linkend=\"ddl-constraints\">Constraints</link>"
+
+#. sect1/sect2/sect3/title
+#: release-19.sgml:2592
+msgid "Data Types"
+msgstr "Types de données"
+
+#. sect1/sect2/sect3/title
+#: release-19.sgml:2695
+msgid "Functions"
+msgstr "Fonctions"
+
+#. sect1/sect2/sect3/title
+#: release-19.sgml:2848
+msgid "<link linkend=\"libpq\">Libpq</link>"
+msgstr "<link linkend=\"libpq\">Libpq</link>"
+
+#. sect1/sect2/sect3/title
+#: release-19.sgml:3117
+msgid "Server Applications"
+msgstr "Applications serveurs"
+
+#. sect1/sect2/sect3/title
+#: release-19.sgml:3363
+msgid "Source Code"
+msgstr "Source Code"
+
+#. sect1/sect2/sect3/title
+#: release-19.sgml:3741
+msgid "Additional Modules"
+msgstr "Additional Modules"
+
+#. sect1/sect2/title
+#: release-19.sgml:4002
+msgid "Acknowledgments"
+msgstr "Acknowledgments"
+
+#. sect1/sect2/para
+#: release-19.sgml:4005
+msgid ""
+"The following individuals (in alphabetical order) have contributed to this "
+"release as patch authors, committers, reviewers, testers, or reporters of "
+"issues."
+msgstr ""
+"The following individuals (in alphabetical order) have contributed to this "
+"release as patch authors, committers, reviewers, testers, or reporters of "
+"issues."
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4017
+msgid "Aidar Imamov"
+msgstr "Aidar Imamov"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4019
+msgid "Ajin Cherian"
+msgstr "Ajin Cherian"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4022
+msgid "Aleksander Alekseev"
+msgstr "Aleksander Alekseev"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4027
+msgid "Alexander Borisov"
+msgstr "Alexander Borisov"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4029
+msgid "Alexander Korotkov"
+msgstr "Alexander Korotkov"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4030
+msgid "Alexander Kozhemyakin"
+msgstr "Alexander Kozhemyakin"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4031
+msgid "Alexander Kukushkin"
+msgstr "Alexander Kukushkin"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4032
+msgid "Alexander Kuzmenkov"
+msgstr "Alexander Kuzmenkov"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4033
+msgid "Alexander Kuznetsov"
+msgstr "Alexander Kuznetsov"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4034
+msgid "Alexander Lakhin"
+msgstr "Alexander Lakhin"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4035
+msgid "Alexander Pyhalov"
+msgstr "Alexander Pyhalov"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4036
+msgid "Alexandra Wang"
+msgstr "Alexandra Wang"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4038
+msgid "Alexey Makhmutov"
+msgstr "Alexey Makhmutov"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4039
+msgid "Alexey Shishkin"
+msgstr "Alexey Shishkin"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4040
+msgid "Ali Akbar"
+msgstr "Ali Akbar"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4042
+msgid "Álvaro Herrera"
+msgstr "Álvaro Herrera"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4044
+msgid "Amit Kapila"
+msgstr "Amit Kapila"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4045
+msgid "Amit Langote"
+msgstr "Amit Langote"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4047
+msgid "Amul Sul"
+msgstr "Amul Sul"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4049
+msgid "Andreas Karlsson"
+msgstr "Andreas Karlsson"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4052
+msgid "Andrei Lepikhov"
+msgstr "Andrei Lepikhov"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4054
+msgid "Andres Freund"
+msgstr "Andres Freund"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4055
+msgid "Andrew Bille"
+msgstr "Andrew Bille"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4056
+msgid "Andrew Dunstan"
+msgstr "Andrew Dunstan"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4058
+msgid "Andrew Jackson"
+msgstr "Andrew Jackson"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4061
+msgid "Andrew Watkins"
+msgstr "Andrew Watkins"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4062
+msgid "Andrey Borodin"
+msgstr "Andrey Borodin"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4064
+msgid "Andrey Rachitskiy"
+msgstr "Andrey Rachitskiy"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4065
+msgid "Andrey Rudometov"
+msgstr "Andrey Rudometov"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4068
+msgid "Andy Fan"
+msgstr "Andy Fan"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4071
+msgid "Anthonin Bonnefoy"
+msgstr "Anthonin Bonnefoy"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4073
+msgid "Anton Voloshin"
+msgstr "Anton Voloshin"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4074
+msgid "Antonin Houska"
+msgstr "Antonin Houska"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4077
+msgid "Arseniy Mukhin"
+msgstr "Arseniy Mukhin"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4080
+msgid "Artur Zakirov"
+msgstr "Artur Zakirov"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4081
+msgid "Ashutosh Bapat"
+msgstr "Ashutosh Bapat"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4084
+msgid "Atsushi Torikoshi"
+msgstr "Atsushi Torikoshi"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4085
+msgid "Aya Iwata"
+msgstr "Aya Iwata"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4087
+msgid "Ayush Tiwari"
+msgstr "Ayush Tiwari"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4088
+msgid "Ayush Vatsa"
+msgstr "Ayush Vatsa"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4091
+msgid "Benoit Lobréau"
+msgstr "Benoit Lobréau"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4092
+msgid "Bernd Helmle"
+msgstr "Bernd Helmle"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4093
+msgid "Bernd Reiß"
+msgstr "Bernd Reiß"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4095
+msgid "Bertrand Drouvot"
+msgstr "Bertrand Drouvot"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4096
+msgid "Bharath Rupireddy"
+msgstr "Bharath Rupireddy"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4105
+msgid "Bruce Momjian"
+msgstr "Bruce Momjian"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4108
+msgid "Bykov Ivan"
+msgstr "Bykov Ivan"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4111
+msgid "Cary Huang"
+msgstr "Cary Huang"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4114
+msgid "ChangAo Chen"
+msgstr "ChangAo Chen"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4116
+msgid "Chao Li"
+msgstr "Chao Li"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4117
+msgid "Charles Samborski"
+msgstr "Charles Samborski"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4120
+msgid "Chengxi Sun"
+msgstr "Chengxi Sun"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4122
+msgid "Chiranmoy Bhattacharya"
+msgstr "Chiranmoy Bhattacharya"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4125
+msgid "Christoph Berg"
+msgstr "Christoph Berg"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4128
+msgid "Corey Huinker"
+msgstr "Corey Huinker"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4130
+msgid "Dagfinn Ilmari Mannsåker"
+msgstr "Dagfinn Ilmari Mannsåker"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4138
+msgid "Daniel Gustafsson"
+msgstr "Daniel Gustafsson"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4139
+msgid "Daniel Vérité"
+msgstr "Daniel Vérité"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4141
+msgid "Daniele Varrazzo"
+msgstr "Daniele Varrazzo"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4142
+msgid "Daniil Davydov"
+msgstr "Daniil Davydov"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4144
+msgid "Daria Shanina"
+msgstr "Daria Shanina"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4145
+msgid "Dave Cramer"
+msgstr "Dave Cramer"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4147
+msgid "David Christensen"
+msgstr "David Christensen"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4149
+msgid "David G. Johnston"
+msgstr "David G. Johnston"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4150
+msgid "David Geier"
+msgstr "David Geier"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4151
+msgid "David Rowley"
+msgstr "David Rowley"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4152
+msgid "David Steele"
+msgstr "David Steele"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4153
+msgid "David Wheeler"
+msgstr "David Wheeler"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4155
+msgid "Dean Rasheed"
+msgstr "Dean Rasheed"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4157
+msgid "Devanga Susmitha"
+msgstr "Devanga Susmitha"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4158
+msgid "Devrim Gündüz"
+msgstr "Devrim Gündüz"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4162
+msgid "Dian Fay"
+msgstr "Dian Fay"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4164
+msgid "Dilip Kumar"
+msgstr "Dilip Kumar"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4167
+msgid "Dimitrios Apostolou"
+msgstr "Dimitrios Apostolou"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4168
+msgid "Dipesh Dhameliya"
+msgstr "Dipesh Dhameliya"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4171
+msgid "Dmitry Dolgov"
+msgstr "Dmitry Dolgov"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4174
+msgid "Dmitry Koval"
+msgstr "Dmitry Koval"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4175
+msgid "Dmitry Kovalenko"
+msgstr "Dmitry Kovalenko"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4177
+msgid "Dmitry Yurichev"
+msgstr "Dmitry Yurichev"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4179
+msgid "Dominique Devienne"
+msgstr "Dominique Devienne"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4180
+msgid "Donghang Lin"
+msgstr "Donghang Lin"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4182
+msgid "Egor Chindyaskin"
+msgstr "Egor Chindyaskin"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4187
+msgid "Erik Nordström"
+msgstr "Erik Nordström"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4188
+msgid "Erik Rijkers"
+msgstr "Erik Rijkers"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4189
+msgid "Erik Wienhold"
+msgstr "Erik Wienhold"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4190
+msgid "Ethan Mertz"
+msgstr "Ethan Mertz"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4191
+msgid "Etsuro Fujita"
+msgstr "Etsuro Fujita"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4193
+msgid "Euler Taveira"
+msgstr "Euler Taveira"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4195
+msgid "Evan Si"
+msgstr "Evan Si"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4196
+msgid "Evgeniy Gorbanev"
+msgstr "Evgeniy Gorbanev"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4200
+msgid "Fabrízio de Royes Mello"
+msgstr "Fabrízio de Royes Mello"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4204
+msgid "Florents Tselai"
+msgstr "Florents Tselai"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4208
+msgid "Frédéric Yhuel"
+msgstr "Frédéric Yhuel"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4209
+msgid "Fredrik Widlert"
+msgstr "Fredrik Widlert"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4212
+msgid "Gavin Panella"
+msgstr "Gavin Panella"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4214
+msgid "Gilles Darold"
+msgstr "Gilles Darold"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4219
+msgid "Greg Burd"
+msgstr "Greg Burd"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4220
+msgid "Greg Sabino Mullane"
+msgstr "Greg Sabino Mullane"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4225
+msgid "Guillaume Lelarge"
+msgstr "Guillaume Lelarge"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4226
+msgid "Gunnar Morling"
+msgstr "Gunnar Morling"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4228
+msgid "Gurjeet Singh"
+msgstr "Gurjeet Singh"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4233
+msgid "Hannu Krosing"
+msgstr "Hannu Krosing"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4237
+msgid "Haruka Takatsuka"
+msgstr "Haruka Takatsuka"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4239
+msgid "Hayato Kuroda"
+msgstr "Hayato Kuroda"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4241
+msgid "Heikki Linnakangas"
+msgstr "Heikki Linnakangas"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4246
+msgid "Hubert Lubaczewski"
+msgstr "Hubert Lubaczewski"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4247
+msgid "Hugo Dubois"
+msgstr "Hugo Dubois"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4249
+msgid "Ian Barwick"
+msgstr "Ian Barwick"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4252
+msgid "Ilia Evdokimov"
+msgstr "Ilia Evdokimov"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4257
+msgid "Ilyasov Ian"
+msgstr "Ilyasov Ian"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4258
+msgid "Imran Zaheer"
+msgstr "Imran Zaheer"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4259
+msgid "Ivan Kush"
+msgstr "Ivan Kush"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4262
+msgid "Jacob Brazeal"
+msgstr "Jacob Brazeal"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4263
+msgid "Jacob Champion"
+msgstr "Jacob Champion"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4265
+msgid "Jakob Egger"
+msgstr "Jakob Egger"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4266
+msgid "Jakub Wartak"
+msgstr "Jakub Wartak"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4268
+msgid "Japin Li"
+msgstr "Japin Li"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4271
+msgid "Jeevan Chalke"
+msgstr "Jeevan Chalke"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4272
+msgid "Jeff Davis"
+msgstr "Jeff Davis"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4274
+msgid "Jehan-Guillaume de Rorthais"
+msgstr "Jehan-Guillaume de Rorthais"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4275
+msgid "Jelte Fennema-Nio"
+msgstr "Jelte Fennema-Nio"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4279
+msgid "Jian He"
+msgstr "Jian He"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4280
+msgid "Jianghua Yang"
+msgstr "Jianghua Yang"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4281
+msgid "Jiao Shuntian"
+msgstr "Jiao Shuntian"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4284
+msgid "Jim Jones"
+msgstr "Jim Jones"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4285
+msgid "Jim Nasby"
+msgstr "Jim Nasby"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4286
+msgid "Jingtang Zhang"
+msgstr "Jingtang Zhang"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4287
+msgid "Jingzhou Fu"
+msgstr "Jingzhou Fu"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4292
+msgid "Joe Conway"
+msgstr "Joe Conway"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4293
+msgid "Joel Jacobson"
+msgstr "Joel Jacobson"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4295
+msgid "John Naylor"
+msgstr "John Naylor"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4299
+msgid "Jorge Solórzano"
+msgstr "Jorge Solórzano"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4300
+msgid "Josef Šimánek"
+msgstr "Josef Šimánek"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4301
+msgid "Joseph Koshakow"
+msgstr "Joseph Koshakow"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4303
+msgid "Julien Rouhaud"
+msgstr "Julien Rouhaud"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4305
+msgid "Junwang Zhao"
+msgstr "Junwang Zhao"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4308
+msgid "Justin Pryzby"
+msgstr "Justin Pryzby"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4311
+msgid "Karina Litskevich"
+msgstr "Karina Litskevich"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4312
+msgid "Karthik S"
+msgstr "Karthik S"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4313
+msgid "Kartyshov Ivan"
+msgstr "Kartyshov Ivan"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4315
+msgid "Keisuke Kuroda"
+msgstr "Keisuke Kuroda"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4319
+msgid "Kevin K Biju"
+msgstr "Kevin K Biju"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4322
+msgid "Kirill Reshke"
+msgstr "Kirill Reshke"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4323
+msgid "Konstantin Knizhnik"
+msgstr "Konstantin Knizhnik"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4328
+msgid "Kuntal Ghosh"
+msgstr "Kuntal Ghosh"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4329
+msgid "Kyotaro Horiguchi"
+msgstr "Kyotaro Horiguchi"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4332
+msgid "Lars Kanis"
+msgstr "Lars Kanis"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4333
+msgid "Laurenz Albe"
+msgstr "Laurenz Albe"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4342
+msgid "Lukas Fittl"
+msgstr "Lukas Fittl"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4343
+msgid "Maciek Sakrejda"
+msgstr "Maciek Sakrejda"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4345
+msgid "Magnus Hagander"
+msgstr "Magnus Hagander"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4346
+msgid "Mahendra Singh Thalor"
+msgstr "Mahendra Singh Thalor"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4348
+msgid "Maksim Melnikov"
+msgstr "Maksim Melnikov"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4350
+msgid "Man Zeng"
+msgstr "Man Zeng"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4353
+msgid "Marco Nenciarini"
+msgstr "Marco Nenciarini"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4354
+msgid "Marcos Pegoraro"
+msgstr "Marcos Pegoraro"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4358
+msgid "Mark Callaghan"
+msgstr "Mark Callaghan"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4359
+msgid "Mark Dilger"
+msgstr "Mark Dilger"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4365
+msgid "Martin Rakhmanov"
+msgstr "Martin Rakhmanov"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4366
+msgid "Masahiko Sawada"
+msgstr "Masahiko Sawada"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4367
+msgid "Masahiro Ikeda"
+msgstr "Masahiro Ikeda"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4368
+msgid "Masao Fujii"
+msgstr "Masao Fujii"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4370
+msgid "Matheus Alcantara"
+msgstr "Matheus Alcantara"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4371
+msgid "Mats Kindahl"
+msgstr "Mats Kindahl"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4373
+msgid "Matthew Sterrett"
+msgstr "Matthew Sterrett"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4374
+msgid "Matthias van de Meent"
+msgstr "Matthias van de Meent"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4375
+msgid "Matthieu Denais"
+msgstr "Matthieu Denais"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4377
+msgid "Maxim Boguk"
+msgstr "Maxim Boguk"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4378
+msgid "Maxim Orlov"
+msgstr "Maxim Orlov"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4381
+msgid "Melanie Plageman"
+msgstr "Melanie Plageman"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4382
+msgid "Melih Mutlu"
+msgstr "Melih Mutlu"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4385
+msgid "Mert Alev"
+msgstr "Mert Alev"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4386
+msgid "Michael Banck"
+msgstr "Michael Banck"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4391
+msgid "Mikhail Gribkov"
+msgstr "Mikhail Gribkov"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4392
+msgid "Mikhail Kot"
+msgstr "Mikhail Kot"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4401
+msgid "Mutaamba Maasha"
+msgstr "Mutaamba Maasha"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4404
+msgid "Nathan Bossart"
+msgstr "Nathan Bossart"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4405
+msgid "Nazir Bilal Yavuz"
+msgstr "Nazir Bilal Yavuz"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4407
+msgid "Neil Conway"
+msgstr "Neil Conway"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4409
+msgid "Niccolò Fei"
+msgstr "Niccolò Fei"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4414
+msgid "Nikita Kalinin"
+msgstr "Nikita Kalinin"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4415
+msgid "Nikolay Samokhvalov"
+msgstr "Nikolay Samokhvalov"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4416
+msgid "Nikolay Shaplov"
+msgstr "Nikolay Shaplov"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4419
+msgid "Nisha Moond"
+msgstr "Nisha Moond"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4421
+msgid "Nitin Jadhav"
+msgstr "Nitin Jadhav"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4422
+msgid "Nitin Motiani"
+msgstr "Nitin Motiani"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4424
+msgid "Noah Misch"
+msgstr "Noah Misch"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4425
+msgid "Noboru Saito"
+msgstr "Noboru Saito"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4426
+msgid "Noriyoshi Shinoda"
+msgstr "Noriyoshi Shinoda"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4429
+msgid "Oleg Sibiryakov"
+msgstr "Oleg Sibiryakov"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4431
+msgid "Oleg Tselebrovskiy"
+msgstr "Oleg Tselebrovskiy"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4440
+msgid "Patrick Stählin"
+msgstr "Patrick Stählin"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4443
+msgid "Paul Jungwirth"
+msgstr "Paul Jungwirth"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4445
+msgid "Paul Ramsey"
+msgstr "Paul Ramsey"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4446
+msgid "Pavel Borisov"
+msgstr "Pavel Borisov"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4449
+msgid "Pavel Luzanov"
+msgstr "Pavel Luzanov"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4451
+msgid "Pavel Stehule"
+msgstr "Pavel Stehule"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4456
+msgid "Peter Eisentraut"
+msgstr "Peter Eisentraut"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4457
+msgid "Peter Geoghegan"
+msgstr "Peter Geoghegan"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4459
+msgid "Peter Smith"
+msgstr "Peter Smith"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4466
+msgid "Przemyslaw Sztoch"
+msgstr "Przemyslaw Sztoch"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4471
+msgid "Rafia Sabih"
+msgstr "Rafia Sabih"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4472
+msgid "Rahila Syed"
+msgstr "Rahila Syed"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4474
+msgid "Ran Benita"
+msgstr "Ran Benita"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4475
+msgid "Ranier Vilela"
+msgstr "Ranier Vilela"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4479
+msgid "Richard Guo"
+msgstr "Richard Guo"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4480
+msgid "Richard Neill"
+msgstr "Richard Neill"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4482
+msgid "Rintaro Ikeda"
+msgstr "Rintaro Ikeda"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4484
+msgid "Robert Haas"
+msgstr "Robert Haas"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4486
+msgid "Robert Treat"
+msgstr "Robert Treat"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4490
+msgid "Ronan Dunklau"
+msgstr "Ronan Dunklau"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4492
+msgid "Rui Zhao"
+msgstr "Rui Zhao"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4496
+msgid "Rustam Allakov"
+msgstr "Rustam Allakov"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4499
+msgid "Ryo Kanbayashi"
+msgstr "Ryo Kanbayashi"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4504
+msgid "Sami Imseih"
+msgstr "Sami Imseih"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4505
+msgid "Samuel Thibault"
+msgstr "Samuel Thibault"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4511
+msgid "Satyanarayana Narlapuram"
+msgstr "Satyanarayana Narlapuram"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4515
+msgid "Sergei Kornilov"
+msgstr "Sergei Kornilov"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4519
+msgid "Sergey Prokhorenko"
+msgstr "Sergey Prokhorenko"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4521
+msgid "Sergey Soloviev"
+msgstr "Sergey Soloviev"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4522
+msgid "Sergey Tatarintsev"
+msgstr "Sergey Tatarintsev"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4525
+msgid "Shenhao Wang"
+msgstr "Shenhao Wang"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4526
+msgid "Shihao Zhong"
+msgstr "Shihao Zhong"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4527
+msgid "Shinya Kato"
+msgstr "Shinya Kato"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4532
+msgid "Shlok Kyal"
+msgstr "Shlok Kyal"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4534
+msgid "Shubham Khanna"
+msgstr "Shubham Khanna"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4535
+msgid "Shveta Malik"
+msgstr "Shveta Malik"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4544
+msgid "Stepan Neretin"
+msgstr "Stepan Neretin"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4548
+msgid "Stephen Frost"
+msgstr "Stephen Frost"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4551
+msgid "Steven Niu"
+msgstr "Steven Niu"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4557
+msgid "Sven Klemm"
+msgstr "Sven Klemm"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4561
+msgid "Takamichi Osumi"
+msgstr "Takamichi Osumi"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4565
+msgid "Tatsuo Ishii"
+msgstr "Tatsuo Ishii"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4569
+msgid "Tender Wang"
+msgstr "Tender Wang"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4571
+msgid "Thom Brown"
+msgstr "Thom Brown"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4574
+msgid "Thomas Munro"
+msgstr "Thomas Munro"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4577
+msgid "Tim Wood"
+msgstr "Tim Wood"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4578
+msgid "Timur Magomedov"
+msgstr "Timur Magomedov"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4583
+msgid "Tom Lane"
+msgstr "Tom Lane"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4584
+msgid "Tomas Vondra"
+msgstr "Tomas Vondra"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4588
+msgid "Tristan Partin"
+msgstr "Tristan Partin"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4598
+msgid "Victor Yegorov"
+msgstr "Victor Yegorov"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4599
+msgid "Vignesh C"
+msgstr "Vignesh C"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4601
+msgid "Viktor Holmberg"
+msgstr "Viktor Holmberg"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4603
+msgid "Vinod Sridharan"
+msgstr "Vinod Sridharan"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4606
+msgid "Vitaly Davydov"
+msgstr "Vitaly Davydov"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4609
+msgid "Walid Ibrahim"
+msgstr "Walid Ibrahim"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4610
+msgid "Wenhui Qiu"
+msgstr "Wenhui Qiu"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4614
+msgid "Xing Guo"
+msgstr "Xing Guo"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4618
+msgid "Xuneng Zhou"
+msgstr "Xuneng Zhou"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4623
+msgid "Yaroslav Saburov"
+msgstr "Yaroslav Saburov"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4624
+msgid "Yaroslav Syrytsia"
+msgstr "Yaroslav Syrytsia"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4625
+msgid "Yasuo Honda"
+msgstr "Yasuo Honda"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4630
+msgid "Yonghao Lee"
+msgstr "Yonghao Lee"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4639
+msgid "Yugo Nagata"
+msgstr "Yugo Nagata"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4640
+msgid "Yuhang Qiu"
+msgstr "Yuhang Qiu"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4642
+msgid "Yura Sokolov"
+msgstr "Yura Sokolov"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4645
+msgid "Zane Duffield"
+msgstr "Zane Duffield"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4651
+msgid "Zhang Mingli"
+msgstr "Zhang Mingli"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4659
+msgid "Zhihong Yu"
+msgstr "Zhihong Yu"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4660
+msgid "Zhijie Hou"
+msgstr "Zhijie Hou"
+
+#. sect1/sect2/simplelist/member
+#: release-19.sgml:4665
+msgid "Zsolt Parragi"
+msgstr "Zsolt Parragi"

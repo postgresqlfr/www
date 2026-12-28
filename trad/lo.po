@@ -1,0 +1,234 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 22 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: lo.sgml:4
+msgid "lo &mdash; manage large objects"
+msgstr "lo &mdash; gérer les Large Objects"
+
+#. sect1/indexterm/primary
+#: lo.sgml:7
+msgid "lo"
+msgstr "lo"
+
+#. sect1/para
+#: lo.sgml:11
+msgid ""
+"The <filename>lo</filename> module provides support for managing Large "
+"Objects (also called LOs or BLOBs). This includes a data type <type>lo</type>"
+" and a trigger <function>lo_manage</function>."
+msgstr ""
+"Le module <filename>lo</filename> ajoute un support des «&nbsp;Large "
+"Objects&nbsp;» (aussi appelé LO ou BLOB). Il inclut le type de données "
+"<type>lo</type> et un trigger <function>lo_manage</function>."
+
+#. sect1/para
+#: lo.sgml:17
+msgid ""
+"This module is considered <quote>trusted</quote>, that is, it can be "
+"installed by non-superusers who have <literal>CREATE</literal> privilege on "
+"the current database."
+msgstr ""
+"Ce module est considéré comme <quote>trusted</quote>, ce qui signifie qu'il "
+"peut être installé par des utilisateurs simples (sans attribut "
+"<literal>SUPERUSER</literal>) et qui ont l'attribut <literal>CREATE</literal>"
+" sur la base de données courante."
+
+#. sect1/sect2/title
+#: lo.sgml:23
+msgid "Rationale"
+msgstr "Intérêt"
+
+#. sect1/sect2/para
+#: lo.sgml:26
+msgid ""
+"One of the problems with the JDBC driver (and this affects the ODBC driver "
+"also), is that the specification assumes that references to BLOBs (Binary "
+"Large OBjects) are stored within a table, and if that entry is changed, the "
+"associated BLOB is deleted from the database."
+msgstr ""
+"Un des problèmes avec le pilote JDBC (mais cela affecte aussi le pilote ODBC)"
+" est que la spécification suppose que les références aux BLOB (Binary Large "
+"OBject) sont stockées dans une table et que, si une entrée est modifiée, le "
+"BLOB associé est supprimé de cette base."
+
+#. sect1/sect2/para
+#: lo.sgml:33
+msgid ""
+"As <productname>PostgreSQL</productname> stands, this doesn't occur. Large "
+"objects are treated as objects in their own right; a table entry can "
+"reference a large object by OID, but there can be multiple table entries "
+"referencing the same large object OID, so the system doesn't delete the large"
+" object just because you change or remove one such entry."
+msgstr ""
+"En l'état actuel de <productname>PostgreSQL</productname>, ceci n'arrive pas."
+" Les <quote>Large Objects</quote> sont traités comme des objets "
+"propres&nbsp;; une entrée de table peut référencer un <quote>Large "
+"Object</quote> par son OID, mais plusieurs tables peuvent référencer le même "
+"OID. Donc, le système ne supprime pas un <quote>Large Object</quote> "
+"simplement parce que vous modifiez ou supprimez une entrée contenant un tel "
+"OID."
+
+#. sect1/sect2/para
+#: lo.sgml:41
+msgid ""
+"Now this is fine for <productname>PostgreSQL</productname>-specific "
+"applications, but standard code using JDBC or ODBC won't delete the objects, "
+"resulting in orphan objects &mdash; objects that are not referenced by "
+"anything, and simply occupy disk space."
+msgstr ""
+"Ceci n'est pas un problème pour les applications spécifiques à "
+"<productname>PostgreSQL</productname> mais un code standard utilisant JDBC ou"
+" ODBC ne supprimera pas ces objets, ceci aboutissant à des <quote>Large "
+"Objects</quote> orphelins &mdash; des objets qui ne sont référencés par "
+"personne et occupant de la place."
+
+#. sect1/sect2/para
+#: lo.sgml:48
+msgid ""
+"The <filename>lo</filename> module allows fixing this by attaching a trigger "
+"to tables that contain LO reference columns. The trigger essentially just "
+"does a <function>lo_unlink</function> whenever you delete or modify a value "
+"referencing a large object. When you use this trigger, you are assuming that "
+"there is only one database reference to any large object that is referenced "
+"in a trigger-controlled column!"
+msgstr ""
+"Le module <filename>lo</filename> permet de corriger ceci en attachant un "
+"trigger aux tables contenant des colonnes de référence des LO. Le trigger "
+"fait essentiellement un <function>lo_unlink</function> quand vous supprimez "
+"ou modifiez une valeur référencée un <quote>Large Object</quote>. Quand vous "
+"utilisez ce trigger, vous supposez que, dans toute la base de données, il "
+"n'existe qu'une seule référence d'un <quote>Large Object</quote> référencé "
+"dans une colonne contrôlée par un trigger&nbsp;!"
+
+#. sect1/sect2/para
+#: lo.sgml:57
+msgid ""
+"The module also provides a data type <type>lo</type>, which is really just a"
+msgstr ""
+"Le module fournit aussi un type de données <type>lo</type>, qui n'est qu'un"
+
+#. sect1/sect2/para/glossterm
+#: lo.sgml:58
+msgid "domain"
+msgstr "domaine"
+
+#. sect1/sect2/para
+#: lo.sgml:58
+msgid ""
+"over the <type>oid</type> type. This is useful for differentiating database "
+"columns that hold large object references from those that are OIDs of other "
+"things. You don't have to use the <type>lo</type> type to use the trigger, "
+"but it may be convenient to use it to keep track of which columns in your "
+"database represent large objects that you are managing with the trigger. It "
+"is also rumored that the ODBC driver gets confused if you don't use "
+"<type>lo</type> for BLOB columns."
+msgstr ""
+"sur le type <type>oid</type>. Il est utile pour différencier les colonnes de "
+"la base qui contiennent des références d'objet de ceux qui contiennent des "
+"OID sur d'autres choses. Vous n'avez pas besoin d'utiliser le type "
+"<type>lo</type> pour utiliser le trigger mais cela facilite le travail pour "
+"garder la trace des colonnes de votre base qui représentent des <quote>Large "
+"Objects</quote> que vous gérez avec le trigger. Une rumeur dit aussi que le "
+"pilote ODBC a du mal si vous n'utilisez pas le type <type>lo</type> pour les "
+"colonnes BLOB."
+
+#. sect1/sect2/title
+#: lo.sgml:70
+msgid "How to Use It"
+msgstr "Comment l'utiliser"
+
+#. sect1/sect2/para
+#: lo.sgml:73
+msgid "Here's a simple example of usage:"
+msgstr "Voici un exemple simple d'utilisation&nbsp;:"
+
+#. sect1/sect2/para
+#: lo.sgml:84
+msgid ""
+"For each column that will contain unique references to large objects, create "
+"a <literal>BEFORE UPDATE OR DELETE</literal> trigger, and give the column "
+"name as the sole trigger argument. You can also restrict the trigger to only "
+"execute on updates to the column by using <literal>BEFORE UPDATE OF</literal>"
+" <replaceable class=\"parameter\">column_name</replaceable>. If you need "
+"multiple <type>lo</type> columns in the same table, create a separate trigger"
+" for each one, remembering to give a different name to each trigger on the "
+"same table."
+msgstr ""
+"Pour chaque colonne qui contiendra des références uniques aux <quote>Large "
+"Objects</quote>, créez un trigger <literal>BEFORE UPDATE OR DELETE</literal> "
+"trigger, et donnez le nom de la colonne comme argument du trigger. Vous "
+"pouvez aussi restreindre le trigger pour ne s'exécuter que sur les mises à "
+"jour de la colonne en utilisant <literal>BEFORE UPDATE OF</literal> "
+"<replaceable class=\"parameter\">nom_colonne</replaceable>. Si vous avez "
+"plusieurs colonnes <type>lo</type> dans la même table, créez un trigger "
+"séparé pour chacune en vous souvenant de donner un nom différent à chaque "
+"trigger sur la même table."
+
+#. sect1/sect2/title
+#: lo.sgml:96
+msgid "Limitations"
+msgstr "Limitations"
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: lo.sgml:101
+msgid ""
+"Dropping a table will still orphan any objects it contains, as the trigger is"
+" not executed. You can avoid this by preceding the <command>DROP "
+"TABLE</command> with <command>DELETE FROM "
+"<replaceable>table</replaceable></command>."
+msgstr ""
+"Supprimer une table résultera quand même en des objets orphelins pour tous "
+"les objets qu'elle contient, car le trigger n'est pas exécuté. Vous pouvez "
+"éviter ceci en faisant précéder le <command>DROP TABLE</command> avec "
+"<command>DELETE FROM <replaceable>table</replaceable></command>."
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: lo.sgml:107
+msgid "<command>TRUNCATE</command> has the same hazard."
+msgstr "<command>TRUNCATE</command> présente le même danger."
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: lo.sgml:111
+msgid ""
+"If you already have, or suspect you have, orphaned large objects, see the "
+"<xref linkend=\"vacuumlo\"/> module to help you clean them up. It's a good "
+"idea to run <application>vacuumlo</application> occasionally as a back-stop "
+"to the <function>lo_manage</function> trigger."
+msgstr ""
+"Si vous avez déjà, ou suspectez avoir, des <quote>Large Objects</quote> "
+"orphelins, voir le module <xref linkend=\"vacuumlo\"/> (<xref "
+"linkend=\"vacuumlo\"/>) pour vous aider à les nettoyer. Une bonne idée est "
+"d'exécuter <application>vacuumlo</application> occasionnellement pour "
+"s'assurer du ménage réalisé par le trigger <function>lo_manage</function>."
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: lo.sgml:120
+msgid ""
+"Some frontends may create their own tables, and will not create the "
+"associated trigger(s). Also, users may not remember (or know) to create the "
+"triggers."
+msgstr ""
+"Quelques interfaces peuvent créer leurs propres tables et n'ajouteront pas "
+"les triggers associés. De plus, les utilisateurs peuvent oublier de créer les"
+" triggers, ou ne pas savoir le faire."
+
+#. sect1/sect2/title
+#: lo.sgml:129
+msgid "Author"
+msgstr "Auteur"
+
+#. sect1/sect2/para
+#: lo.sgml:132
+msgid "Peter Mount <email>peter@retep.org.uk</email>"
+msgstr "Peter Mount <email>peter@retep.org.uk</email>"

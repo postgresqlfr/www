@@ -2,20 +2,26 @@
 title: "45.1. Fonctions et arguments PL/Perl"
 ---
 
-<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="plperl.html">PL/Perl  --  Langage de procédures Perl</a></span> » <span class="breadcrumb-node">Fonctions et arguments PL/Perl</span><div class="supported-versions">Supported Versions: <a href="../18/plperl-funcs.html">18</a> / <a href="../17/plperl-funcs.html">17</a> / <strong>16</strong> / <a href="../15/plperl-funcs.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="plperl.html" title="Chapitre 45. PL/Perl  --  Langage de procédures Perl">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="plperl.html" title="Chapitre 45. PL/Perl  --  Langage de procédures Perl">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="plperl-data.html" title="45.2. Valeurs en PL/Perl">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">Chapitre 45. PL/Perl  --  Langage de procédures Perl </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 45.2. Valeurs en PL/Perl</td></tr></table></div></div>
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="plperl.html">PL/Perl  --  Langage de procédures Perl</a></span> » <span class="breadcrumb-node">Fonctions et arguments PL/Perl</span><div class="supported-versions">Supported Versions: <a href="../18/plperl-funcs.html">18</a> / <a href="../17/plperl-funcs.html">17</a> / <strong>16</strong> / <a href="../15/plperl-funcs.html">15</a></div><nav class="pg-nav"><a class="pg-nav-prev" href="plperl.html" title="Chapitre 45. PL/Perl  --  Langage de procédures Perl"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> Chapitre 45. PL/Perl  --  Langage de procédures Perl</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 16.15"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="plperl.html" title="Chapitre 45. PL/Perl  --  Langage de procédures Perl"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/16/plperl-funcs.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="plperl-data.html" title="45.2. Valeurs en PL/Perl">45.2. Valeurs en PL/Perl <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav></div>
 
 ## 45\.1\. Fonctions et arguments PL/Perl { id="PLPERL-FUNCS" }
 
 <div class="pgContent"><p>
    Pour créer une fonction dans le langage PL/Perl, utilisez la syntaxe
    standard <a class="xref" href="sql-createfunction.html" title="CREATE FUNCTION"><span class="refentrytitle">CREATE FUNCTION</span></a> :
-   </p><pre class="programlisting">CREATE FUNCTION <em class="replaceable"><code>nom_fonction</code></em> (<em class="replaceable"><code>types-arguments</code></em>) RETURNS
-<em class="replaceable"><code>type-retour</code></em>
+   </p></div>
+
+```sql
+CREATE FUNCTION nom_fonction (types-arguments) RETURNS
+type-retour
 -- attributs de fonction
 AS $$
     # Corps de la fonction PL/Perl
 $$ LANGUAGE plperl;
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
    Le corps de la fonction est du code Perl normal. En fait, le code
    supplémentaire PL/Perl l'emballe dans une sous-routine Perl. Une fonction
    PL/Perl est appelée dans un contexte scalaire, il ne peut donc pas retourner
@@ -28,11 +34,16 @@ $$ LANGUAGE plperl;
    PL/Perl peut aussi être utilisé au sein de blocs de procédures anonymes avec
    l'ordre <a class="xref" href="sql-do.html" title="DO"><span class="refentrytitle">DO</span></a> :
 
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 DO $$
     # PL/Perl code
 $$ LANGUAGE plperl;
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
 
    Un bloc de procédure anonyme ne prend pas d'arguments et toute valeur
    retournée est ignorée. Ceci, mis à part, il se comporte comme une fonction
@@ -66,11 +77,17 @@ $$ LANGUAGE plperl;
    Par exemple, une fonction retournant le plus grand de deux entiers
    peut être définie comme suit :
 
-   </p><pre class="programlisting">CREATE FUNCTION perl_max (integer, integer) RETURNS integer AS $$
-    if ($_[0] &gt; $_[1]) { return $_[0]; }
+   </p></div>
+
+```sql
+CREATE FUNCTION perl_max (integer, integer) RETURNS integer AS $$
+    if ($_[0] > $_[1]) { return $_[0]; }
     return $_[1];
 $$ LANGUAGE plperl;
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p><div class="note"><h3 class="title">Note</h3><p>
     Les arguments seront convertis de l'encodage de la base de données en
     UTF-8 pour être utilisé par PL/perl, puis converti de l'UTF-8 vers
@@ -90,17 +107,23 @@ $$ LANGUAGE plperl;
    non NULL retourne une valeur non NULL plutôt qu'une valeur NULL, on aurait
    écrit :
 
-   </p><pre class="programlisting">CREATE FUNCTION perl_max (integer, integer) RETURNS integer AS $$
+   </p></div>
+
+```sql
+CREATE FUNCTION perl_max (integer, integer) RETURNS integer AS $$
     my ($x, $y) = @_;
     if (not defined $x) {
         return undef if not defined $y;
         return $y;
     }
     return $x if not defined $y;
-    return $x if $x &gt; $y;
+    return $x if $x > $y;
     return $y;
 $$ LANGUAGE plperl;
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
    Comme le montre l'exemple ci-dessus, passer une valeur NULL en SQL
    à une fonction en PL/Perl retourne une valeur non définie. Et ceci,
    que la fonction soit déclarée stricte ou non.
@@ -130,20 +153,30 @@ $$ LANGUAGE plperl;
    les choses en utilisant une <span class="quote">« <span class="quote">transformation</span> »</span> (voir <a class="xref" href="sql-createtransform.html" title="CREATE TRANSFORM"><span class="refentrytitle">CREATE TRANSFORM</span></a>). Des transformations intéressantes sont
    fournies par l'extension <code class="filename">bool_plperl</code>. Pour l'utiliser,
    installez l'extension :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 CREATE EXTENSION bool_plperl;  -- or bool_plperlu for PL/PerlU
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
    Puis utilisez l'attribut de fonction <code class="literal">TRANSFORM</code> pour une
    fonction PL/Perl qui prend ou renvoie une donnée de type <code class="type">bool</code>,
    par exemple :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 CREATE FUNCTION perl_and(bool, bool) RETURNS bool
 TRANSFORM FOR TYPE bool
 AS $$
   my ($a, $b) = @_;
-  return $a &amp;&amp; $b;
+  return $a && $b;
 $$ LANGUAGE plperl;
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
    Quand cette transformation est appliquée, les arguments <code class="type">bool</code>
    seront vues par Perl comme valant <code class="literal">1</code> ou vide, soit des
    valeurs true ou false propres. Si le résultat de la fonction renvoie le
@@ -155,13 +188,19 @@ $$ LANGUAGE plperl;
    Perl peut renvoyer des tableaux <span class="productname">PostgreSQL</span>
    comme référence à des tableaux Perl. Voici un exemple :
 
-   </p><pre class="programlisting">CREATE OR REPLACE function renvoit_tableau()
+   </p></div>
+
+```sql
+CREATE OR REPLACE function renvoit_tableau()
 RETURNS text[][] AS $$
     return [['a"b','c,d'],['e\\f','g']];
 $$ LANGUAGE plperl;
 
 select renvoit_tableau();
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p><p>
    Perl utilise les tableaux <span class="productname">PostgreSQL</span> comme des
    objets <code class="type">PostgreSQL::InServer::ARRAY</code>. Cet objet sera traité comme une référence
@@ -169,7 +208,9 @@ select renvoit_tableau();
    le code Perl écrit pour les versions de <span class="productname">PostgreSQL</span>
    antérieures à la 9.1. Par exemple :
 
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 CREATE OR REPLACE FUNCTION concat_array_elements(text[]) RETURNS TEXT AS $$
     my $arg = shift;
     my $result = "";
@@ -187,7 +228,10 @@ CREATE OR REPLACE FUNCTION concat_array_elements(text[]) RETURNS TEXT AS $$
 $$ LANGUAGE plperl;
 
 SELECT concat_array_elements(ARRAY['PL','/','Perl']);
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
 
    </p><div class="note"><h3 class="title">Note</h3><p>
      Les tableaux multi-dimensionnels sont représentés comme des références à
@@ -199,7 +243,10 @@ SELECT concat_array_elements(ARRAY['PL','/','Perl']);
    références d'un tableau de découpage, les clés du tableau de découpage étant
    les noms des attributs du type composé. Voici un exemple :
 
-   </p><pre class="programlisting">CREATE TABLE employe (
+   </p></div>
+
+```sql
+CREATE TABLE employe (
     nom text,
     basesalaire integer,
     bonus integer
@@ -207,24 +254,33 @@ SELECT concat_array_elements(ARRAY['PL','/','Perl']);
 
 CREATE FUNCTION empcomp(employe) RETURNS integer AS $$
     my ($emp) = @_;
-    return $emp-&gt;{basesalaire} + $emp-&gt;{bonus};
+    return $emp->{basesalaire} + $emp->{bonus};
 $$ LANGUAGE plperl;
 
 SELECT nom, empcomp(employe.*) FROM employe;
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p><p>
    Une fonction PL/Perl peut renvoyer un résultat de type composite en utilisant
    la même approche : renvoyer une référence à un hachage qui a les
    attributs requis. Par exemple 
 
-   </p><pre class="programlisting">      CREATE TYPE testligneperl AS (f1 integer, f2 text, f3 text);
+   </p></div>
+
+```sql
+      CREATE TYPE testligneperl AS (f1 integer, f2 text, f3 text);
 
       CREATE OR REPLACE FUNCTION perl_ligne() RETURNS test_ligne_perl AS $$
-      return {f2 =&gt; 'hello', f1 =&gt; 1, f3 =&gt; 'world'};
+      return {f2 => 'hello', f1 => 1, f3 => 'world'};
       $$ LANGUAGE plperl;
 
       SELECT * FROM perl_row();
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
 
    Toute colonne dans le type de données déclaré du résultat qui n'est pas
    présente dans le hachage sera renvoyée NULL.
@@ -232,14 +288,19 @@ SELECT nom, empcomp(employe.*) FROM employe;
    De façon similaire, les arguments en sortie des procédures peuvent être
    renvoyés sous la format d'une référence hash :
 
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 CREATE PROCEDURE perl_triple(INOUT a integer, INOUT b integer) AS $$
     my ($a, $b) = @_;
-    return {a =&gt; $a * 3, b =&gt; $b * 3};
+    return {a => $a * 3, b => $b * 3};
 $$ LANGUAGE plperl;
 
 CALL perl_triple(5, 10);
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p><p>
    Les fonctions PL/Perl peuvent aussi renvoyer des ensembles de types
    scalaires ou composites. Habituellement, vous voulez renvoyer une ligne à
@@ -250,7 +311,10 @@ CALL perl_triple(5, 10);
    placer soit <code class="literal">return</code> soit (encore mieux) <code class="literal">return
     undef</code>.
 
-   </p><pre class="programlisting">CREATE OR REPLACE FUNCTION perl_set_int(int)
+   </p></div>
+
+```sql
+CREATE OR REPLACE FUNCTION perl_set_int(int)
 RETURNS SETOF INTEGER AS $$
     foreach (0..$_[0]) {
         return_next($_);
@@ -262,12 +326,15 @@ SELECT * FROM perl_set_int(5);
 
 CREATE OR REPLACE FUNCTION perl_set()
 RETURNS SETOF test_ligne_perl AS $$
-    return_next({ f1 =&gt; 1, f2 =&gt; 'Hello', f3 =&gt; 'World' });
-    return_next({ f1 =&gt; 2, f2 =&gt; 'Hello', f3 =&gt; 'PostgreSQL' });
-    return_next({ f1 =&gt; 3, f2 =&gt; 'Hello', f3 =&gt; 'PL/Perl' });
+    return_next({ f1 => 1, f2 => 'Hello', f3 => 'World' });
+    return_next({ f1 => 2, f2 => 'Hello', f3 => 'PostgreSQL' });
+    return_next({ f1 => 3, f2 => 'Hello', f3 => 'PL/Perl' });
     return undef;
 $$ LANGUAGE plperl;
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
 
    Pour les petits ensembles de résultats, vous pouvez renvoyer une référence
    à un tableau contenant soit des scalaires, soit des références à des
@@ -276,7 +343,10 @@ $$ LANGUAGE plperl;
    renvoyer l'ensemble complet du résultant en tant que référence de
    tableau :
 
-   </p><pre class="programlisting">CREATE OR REPLACE FUNCTION perl_set_int(int) RETURNS SETOF INTEGER AS $$
+   </p></div>
+
+```sql
+CREATE OR REPLACE FUNCTION perl_set_int(int) RETURNS SETOF INTEGER AS $$
       return [0..$_[0]];
 $$ LANGUAGE plperl;
 
@@ -284,13 +354,16 @@ SELECT * FROM perl_set_int(5);
 
 CREATE OR REPLACE FUNCTION perl_set() RETURNS SETOF testligneperl AS $$
 return [
-      { f1 =&gt; 1, f2 =&gt; 'Bonjour', f3 =&gt; 'Monde' },
-      { f1 =&gt; 2, f2 =&gt; 'Bonjour', f3 =&gt; 'PostgreSQL' },
-      { f1 =&gt; 3, f2 =&gt; 'Bonjour', f3 =&gt; 'PL/Perl' }
+      { f1 => 1, f2 => 'Bonjour', f3 => 'Monde' },
+      { f1 => 2, f2 => 'Bonjour', f3 => 'PostgreSQL' },
+      { f1 => 3, f2 => 'Bonjour', f3 => 'PL/Perl' }
       ];
 $$  LANGUAGE plperl;
 
-SELECT * FROM perl_set();</pre><p>
+SELECT * FROM perl_set();
+```
+
+<div class="pgContent"><p>
 
   </p><p>
    Si vous souhaitez utiliser le pragma <code class="literal">strict</code> dans votre code,
@@ -307,4 +380,4 @@ SELECT * FROM perl_set();</pre><p>
    en haut du corps de la fonction.
   </p><p>
    Le pragma <code class="literal">feature</code> est aussi disponible avec <code class="function">use</code> si votre version de Perl est 5.10.0 ou supérieur.
-  </p></div>
+  </p><nav class="pg-nav pg-nav-bottom"><a class="pg-nav-prev" href="plperl.html" title="Chapitre 45. PL/Perl  --  Langage de procédures Perl"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> Chapitre 45. PL/Perl  --  Langage de procédures Perl</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 16.15"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="plperl.html" title="Chapitre 45. PL/Perl  --  Langage de procédures Perl"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/16/plperl-funcs.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="plperl-data.html" title="45.2. Valeurs en PL/Perl">45.2. Valeurs en PL/Perl <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav><div class="pg-correction"><p class="pg-correction-title">Proposer une correction</p><ul><li><strong>Sur le fond</strong> : si vous voyez quelque chose dans la documentation qui n'est pas correct, qui ne correspond pas à votre expérience de la fonctionnalité concernée ou qui demande à être précisé, utilisez <a href="https://www.postgresql.org/account/comments/new/16/plperl-funcs.html">ce formulaire</a> pour signaler un problème de documentation au projet PostgreSQL (en anglais).</li><li><strong>Sur la traduction</strong> : si la traduction française est fausse, maladroite ou incomplète, <a href="https://github.com/postgresqlfr/www/edit/main/trad/plperl.po">modifiez le fichier de traduction</a> sur GitHub.</li></ul></div></div>

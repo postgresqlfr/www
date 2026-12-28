@@ -1,0 +1,54 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 5 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: appendix-obsolete-pgresetxlog.sgml:7
+msgid ""
+"<command>pg_resetxlog</command> renamed to <command>pg_resetwal</command>"
+msgstr ""
+"<command>pg_resetxlog</command> renommé en <command>pg_resetwal</command>"
+
+#. sect1/indexterm/primary
+#: appendix-obsolete-pgresetxlog.sgml:10 appendix-obsolete-pgresetxlog.sgml:17
+msgid "pg_resetxlog"
+msgstr "pg_resetxlog"
+
+#. sect1/indexterm/see
+#: appendix-obsolete-pgresetxlog.sgml:11
+msgid "pg_resetwal"
+msgstr "pg_resetwal"
+
+#. sect1/para
+#: appendix-obsolete-pgresetxlog.sgml:15
+msgid ""
+"PostgreSQL 9.6 and below provided a command named "
+"<command>pg_resetxlog</command>"
+msgstr ""
+"PostgreSQL 9.6 et les versions antérieures fournissaient une commande nommée "
+"<command>pg_resetxlog</command>"
+
+#. sect1/para
+#: appendix-obsolete-pgresetxlog.sgml:18
+msgid ""
+"to reset the write-ahead-log (WAL) files. This command was renamed to "
+"<command>pg_resetwal</command>, see <xref linkend=\"app-pgresetwal\"/> for "
+"documentation of <command>pg_resetwal</command> and see <link "
+"linkend=\"release-prior\">the release notes for PostgreSQL 10</link> for "
+"details on this change."
+msgstr ""
+"pour réinitialiser les fichiers des journaux de transactions (WAL). Cette "
+"commande a été renommée en <command>pg_resetwal</command>, voir <xref "
+"linkend=\"app-pgresetwal\"/> pour la documentation de "
+"<command>pg_resetwal</command> et voir les <link linkend=\"release-"
+"prior\">notes de version de PostgreSQL 10</link> pour les détails sur ce "
+"changement."

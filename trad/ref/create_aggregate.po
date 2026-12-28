@@ -1,0 +1,1269 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 2 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_aggregate.sgml:388
+msgid ""
+"The approximate average size (in bytes) of the aggregate's state value. If "
+"this parameter is omitted or is zero, a default estimate is used based on the"
+" <replaceable>state_data_type</replaceable>. If set to a negative value, it "
+"indicates the state data can grow unboundedly in size, such as when the "
+"aggregate accumulates input rows (e.g., array_agg, string_agg). The planner "
+"uses this value to estimate the memory required for a grouped aggregate query"
+" and to avoid optimizations that may cause excessive memory usage."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_aggregate.sgml:638
+msgid ""
+"The name (optionally schema-qualified) of a <firstterm>planner support "
+"function</firstterm> to use for this aggregate. See <xref linkend=\"xfunc-"
+"optimization\"/> for details. You must be superuser to use this option."
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 2 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_aggregate.sgml:576
+#, fuzzy
+#| msgid ""
+#| "The approximate average size (in bytes) of the aggregate's state value, when "
+#| "using moving-aggregate mode. This works the same as "
+#| "<replaceable>state_data_size</replaceable>."
+msgid ""
+"The approximate average size (in bytes) of the aggregate's state value, when "
+"using moving-aggregate mode. This works the same as "
+"<replaceable>state_data_size</replaceable>, except that negative values are "
+"not used to indicate unbounded state size."
+msgstr ""
+"La taille moyenne approximative (en octets) de la valeur d'état de l'agrégat."
+" Ceci fonctionne de la même façon que "
+"<replaceable>taille_données_état</replaceable>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_aggregate.sgml:635
+#, fuzzy
+#| msgid "<replaceable class=\"parameter\">sfunc</replaceable>"
+msgid "<replaceable class=\"parameter\">support_function</replaceable>"
+msgstr "<replaceable class=\"parameter\">sfonc</replaceable>"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 91 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/create_aggregate.sgml:8 ref/create_aggregate.sgml:12
+msgid "CREATE AGGREGATE"
+msgstr "CREATE AGGREGATE"
+
+#. refentry/refmeta
+#: ref/create_aggregate.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/create_aggregate.sgml:18
+msgid "<refname>CREATE AGGREGATE</refname>"
+msgstr "<refname>CREATE AGGREGATE</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/create_aggregate.sgml:19
+msgid "define a new aggregate function"
+msgstr "Définir une nouvelle fonction d'agrégat"
+
+#. refentry/refsect1/title
+#: ref/create_aggregate.sgml:91
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/create_aggregate.sgml:94
+msgid ""
+"<command>CREATE AGGREGATE</command> defines a new aggregate function. "
+"<command>CREATE OR REPLACE AGGREGATE</command> will either define a new "
+"aggregate function or replace an existing definition. Some basic and "
+"commonly-used aggregate functions are included with the distribution; they "
+"are documented in <xref linkend=\"functions-aggregate\"/>. If one defines new"
+" types or needs an aggregate function not already provided, then "
+"<command>CREATE AGGREGATE</command> can be used to provide the desired "
+"features."
+msgstr ""
+"<command>CREATE AGGREGATE</command> définit une nouvelle fonction d'agrégat. "
+"<command>CREATE OR REPLACE AGGREGATE</command> définit une nouvelle fonction "
+"d'agrégat ou remplace une définition existante. Quelques fonctions d'agrégat "
+"basiques et largement utilisées sont fournies dans la distribution "
+"standard&nbsp;; elles sont documentées dans le <xref linkend=\"functions-"
+"aggregate\"/>. <command>CREATE AGGREGATE</command> est utilisée pour ajouter "
+"des fonctionnalités lors de la définition de nouveaux types ou si une "
+"fonction d'agrégat n'est pas fournie."
+
+#. refentry/refsect1/para
+#: ref/create_aggregate.sgml:105
+msgid ""
+"When replacing an existing definition, the argument types, result type, and "
+"number of direct arguments may not be changed. Also, the new definition must "
+"be of the same kind (ordinary aggregate, ordered-set aggregate, or "
+"hypothetical-set aggregate) as the old one."
+msgstr ""
+"Lorsqu'une définition existante est remplacée, les types d'arguments, le type"
+" de résultat, et le nombre d'arguments directs ne peuvent être changés. La "
+"nouvelle définition doit également être du même type (agrégat ordinaire, ou "
+"d'ensemble trié, ou d'ensemble hypothétique) que l'ancien."
+
+#. refentry/refsect1/para
+#: ref/create_aggregate.sgml:112
+msgid ""
+"If a schema name is given (for example, <literal>CREATE AGGREGATE "
+"myschema.myagg ...</literal>) then the aggregate function is created in the "
+"specified schema. Otherwise it is created in the current schema."
+msgstr ""
+"Si un nom de schéma est donné (par exemple, <literal>CREATE AGGREGATE "
+"monschema.monagg ...</literal>), alors la fonction d'agrégat est créée dans "
+"le schéma précisé. Sinon, elle est créée dans le schéma courant. Ce "
+"comportement est identique à la surcharge de noms de fonctions ordinaires "
+"(voir <xref linkend=\"sql-createfunction\"/>)."
+
+#. refentry/refsect1/para
+#: ref/create_aggregate.sgml:118
+msgid ""
+"An aggregate function is identified by its name and input data type(s). Two "
+"aggregates in the same schema can have the same name if they operate on "
+"different input types. The name and input data type(s) of an aggregate must "
+"also be distinct from the name and input data type(s) of every ordinary "
+"function in the same schema. This behavior is identical to overloading of "
+"ordinary function names (see <xref linkend=\"sql-createfunction\"/>)."
+msgstr ""
+"Une fonction d'agrégat simple est identifiée par son nom et son (ou ses) "
+"types de données en entrée. Deux agrégats dans le même schéma peuvent avoir "
+"le même nom s'ils opèrent sur des types différents en entrée. Le nom et le(s)"
+" type(s) de données en entrée d'un agrégat doivent aussi être distincts du "
+"nom et du type de données de toutes les fonctions ordinaires du même schéma."
+
+#. refentry/refsect1/para
+#: ref/create_aggregate.sgml:129
+msgid ""
+"A simple aggregate function is made from one or two ordinary functions: a "
+"state transition function <replaceable "
+"class=\"parameter\">sfunc</replaceable>, and an optional final calculation "
+"function <replaceable class=\"parameter\">ffunc</replaceable>. These are used"
+" as follows:"
+msgstr ""
+"Une fonction d'agrégat est réalisée à partir d'une ou deux fonctions "
+"ordinaires&nbsp;: une fonction de transition d'état <replaceable "
+"class=\"parameter\">sfonc</replaceable>, et une fonction de traitement final "
+"optionnelle <replaceable class=\"parameter\">ffonc</replaceable>. Elles sont "
+"utilisées ainsi&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_aggregate.sgml:143
+msgid ""
+"<productname>PostgreSQL</productname> creates a temporary variable of data "
+"type <replaceable class=\"parameter\">stype</replaceable> to hold the current"
+" internal state of the aggregate. At each input row, the aggregate argument "
+"value(s) are calculated and the state transition function is invoked with the"
+" current state value and the new argument value(s) to calculate a new "
+"internal state value. After all the rows have been processed, the final "
+"function is invoked once to calculate the aggregate's return value. If there "
+"is no final function then the ending state value is returned as-is."
+msgstr ""
+"<productname>PostgreSQL</productname> crée une variable temporaire de type "
+"<replaceable class=\"parameter\">stype</replaceable> pour contenir l'état "
+"interne courant de l'agrégat. À chaque ligne en entrée, la valeur de "
+"l'argument de l'agrégat est calculée et la fonction de transition d'état est "
+"appelé avec la valeur d'état courante et la valeur du nouvel argument pour "
+"calculer une nouvelle valeur d'état interne. Une fois que toutes les lignes "
+"sont traitées, la fonction finale est appelée une seule fois pour calculer la"
+" valeur de retour de l'agrégat. S'il n'existe pas de fonction finale, alors "
+"la valeur d'état final est retournée en l'état."
+
+#. refentry/refsect1/para
+#: ref/create_aggregate.sgml:156
+msgid ""
+"An aggregate function can provide an initial condition, that is, an initial "
+"value for the internal state value. This is specified and stored in the "
+"database as a value of type <type>text</type>, but it must be a valid "
+"external representation of a constant of the state value data type. If it is "
+"not supplied then the state value starts out null."
+msgstr ""
+"Une fonction d'agrégat peut fournir une condition initiale, c'est-à-dire une "
+"valeur initiale pour la valeur de l'état interne. Elle est spécifiée et "
+"stockée en base comme une valeur de type <type>text</type> mais doit être une"
+" représentation externe valide d'une constante du type de donnée de la valeur"
+" d'état. Si elle n'est pas fournie, la valeur d'état est initialement "
+"positionnée à NULL."
+
+#. refentry/refsect1/para
+#: ref/create_aggregate.sgml:165
+msgid ""
+"If the state transition function is declared <quote>strict</quote>, then it "
+"cannot be called with null inputs. With such a transition function, aggregate"
+" execution behaves as follows. Rows with any null input values are ignored "
+"(the function is not called and the previous state value is retained). If the"
+" initial state value is null, then at the first row with all-nonnull input "
+"values, the first argument value replaces the state value, and the transition"
+" function is invoked at each subsequent row with all-nonnull input values. "
+"This is handy for implementing aggregates like <function>max</function>. Note"
+" that this behavior is only available when <replaceable "
+"class=\"parameter\">state_data_type</replaceable> is the same as the first "
+"<replaceable class=\"parameter\">arg_data_type</replaceable>. When these "
+"types are different, you must supply a nonnull initial condition or use a "
+"nonstrict transition function."
+msgstr ""
+"Si la fonction de transition d'état est déclarée <quote>strict</quote>, alors"
+" elle ne peut pas être appelée avec des entrées NULL. Avec une telle fonction"
+" de transition, l'exécution d'agrégat se comporte comme suit. Les lignes avec"
+" une valeur NULL en entrée sont ignorées (la fonction n'est pas appelé et la "
+"valeur de l'état précédent est conservé). Si la valeur de l'état initial est "
+"NULL, alors, à la première ligne sans valeur NULL, la première valeur de "
+"l'argument remplace la valeur de l'état, et la fonction de transition est "
+"appelée pour chacune des lignes suivantes avec toutes les valeurs non NULL en"
+" entrée. Cela est pratique pour implémenter des agrégats comme "
+"<function>max</function>. Ce comportement n'est possible que quand "
+"<replaceable class=\"parameter\">type_donnée_état</replaceable> est identique"
+" au premier <replaceable "
+"class=\"parameter\">type_donnée_argument</replaceable>. Lorsque ces types "
+"sont différents, une condition initiale non NULL doit être fournie, ou une "
+"fonction de transition non stricte utilisée."
+
+#. refentry/refsect1/para
+#: ref/create_aggregate.sgml:183
+msgid ""
+"If the state transition function is not strict, then it will be called "
+"unconditionally at each input row, and must deal with null inputs and null "
+"state values for itself. This allows the aggregate author to have full "
+"control over the aggregate's handling of null values."
+msgstr ""
+"Si la fonction de transition d'état n'est pas stricte, alors elle sera "
+"appelée sans condition pour chaque ligne en entrée et devra gérer les entrées"
+" NULL et les valeurs de transition NULL. Cela permet à l'auteur de l'agrégat "
+"d'avoir le contrôle complet sur la gestion des valeurs NULL par l'agrégat."
+
+#. refentry/refsect1/para
+#: ref/create_aggregate.sgml:190
+msgid ""
+"If the final function is declared <quote>strict</quote>, then it will not be "
+"called when the ending state value is null; instead a null result will be "
+"returned automatically. (Of course this is just the normal behavior of strict"
+" functions.) In any case the final function has the option of returning a "
+"null value. For example, the final function for <function>avg</function> "
+"returns null when it sees there were zero input rows."
+msgstr ""
+"Si la fonction finale est déclarée <quote>strict</quote>, alors elle ne sera "
+"pas appelée quand la valeur d'état finale est NULL&nbsp;; à la place, un "
+"résultat NULL sera retourné automatiquement. C'est le comportement normal de "
+"fonctions strictes. Dans tous les cas, la fonction finale peut retourner une "
+"valeur NULL. Par exemple, la fonction finale pour <function>avg</function> "
+"renvoie NULL lorsqu'elle n'a aucune lignes en entrée."
+
+#. refentry/refsect1/para
+#: ref/create_aggregate.sgml:200
+msgid ""
+"Sometimes it is useful to declare the final function as taking not just the "
+"state value, but extra parameters corresponding to the aggregate's input "
+"values. The main reason for doing this is if the final function is "
+"polymorphic and the state value's data type would be inadequate to pin down "
+"the result type. These extra parameters are always passed as NULL (and so the"
+" final function must not be strict when the "
+"<literal>FINALFUNC_EXTRA</literal> option is used), but nonetheless they are "
+"valid parameters. The final function could for example make use of "
+"<function>get_fn_expr_argtype</function> to identify the actual argument type"
+" in the current call."
+msgstr ""
+"Quelque fois, il est utile de déclarer la fonction finale comme ne retournant"
+" pas seulement la valeur d'état, mais des paramètres supplémentaires "
+"correspondant aux valeurs en entrée de l'agrégat. La raison principale pour "
+"faire ainsi est si la fonction finale est polymorphique et que le type de "
+"données de la valeur de l'état serait inadéquate pour trouver le type du "
+"résultat. Ces paramètres supplémentaires sont toujours passés en tant que "
+"valeurs NULL (et donc la fonction finale ne doit pas être stricte quand "
+"l'option <literal>FINALFUNC_EXTRA</literal> est utilisée). Néanmoins, ce sont"
+" des paramètres valides. Par exemple, la fonction finale pourrait faire usage"
+" de <function>get_fn_expr_argtype</function> pour identifier le type "
+"d'argument réel dans l'appel actuel."
+
+#. refentry/refsect1/para
+#: ref/create_aggregate.sgml:213
+msgid ""
+"An aggregate can optionally support <firstterm>moving-aggregate "
+"mode</firstterm>, as described in <xref linkend=\"xaggr-moving-"
+"aggregates\"/>. This requires specifying the <literal>MSFUNC</literal>, "
+"<literal>MINVFUNC</literal>, and <literal>MSTYPE</literal> parameters, and "
+"optionally the <literal>MSSPACE</literal>, <literal>MFINALFUNC</literal>, "
+"<literal>MFINALFUNC_EXTRA</literal>, <literal>MFINALFUNC_MODIFY</literal>, "
+"and <literal>MINITCOND</literal> parameters. Except for "
+"<literal>MINVFUNC</literal>, these parameters work like the corresponding "
+"simple-aggregate parameters without <literal>M</literal>; they define a "
+"separate implementation of the aggregate that includes an inverse transition "
+"function."
+msgstr ""
+"Un agrégat peut accepter en option un <firstterm>mode d'agrégat "
+"glissant</firstterm>, comme décrit dans <xref linkend=\"xaggr-moving-"
+"aggregates\"/>. Ceci requiert de spécifier les paramètres "
+"<literal>MSFUNC</literal>, <literal>MINVFUNC</literal>, et "
+"<literal>MSTYPE</literal> et, en option, les paramètres "
+"<literal>MSSPACE</literal>, <literal>MFINALFUNC</literal>, "
+"<literal>MFINALFUNC_EXTRA</literal>, <literal>MFINALFUNC_MODIFY</literal>, et"
+" <literal>MINITCOND</literal>. En dehors de <literal>MINVFUNC</literal>, ces "
+"paramètres fonctionnement comme les paramètres d'agrégat simple sans "
+"<literal>M</literal>&nbsp;; ils définissent une implémentation séparée de "
+"l'agrégat qui inclut une fonction de transition inverse."
+
+#. refentry/refsect1/para
+#: ref/create_aggregate.sgml:226
+msgid ""
+"The syntax with <literal>ORDER BY</literal> in the parameter list creates a "
+"special type of aggregate called an <firstterm>ordered-set "
+"aggregate</firstterm>; or if <literal>HYPOTHETICAL</literal> is specified, "
+"then a <firstterm>hypothetical-set aggregate</firstterm> is created. These "
+"aggregates operate over groups of sorted values in order-dependent ways, so "
+"that specification of an input sort order is an essential part of a call. "
+"Also, they can have <firstterm>direct</firstterm> arguments, which are "
+"arguments that are evaluated only once per aggregation rather than once per "
+"input row. Hypothetical-set aggregates are a subclass of ordered-set "
+"aggregates in which some of the direct arguments are required to match, in "
+"number and data types, the aggregated argument columns. This allows the "
+"values of those direct arguments to be added to the collection of aggregate-"
+"input rows as an additional <quote>hypothetical</quote> row."
+msgstr ""
+"La syntaxe avec <literal>ORDER BY</literal> dans la liste des paramètres crée"
+" un type spécial d'agrégat appelé un <firstterm>agrégat d'ensemble "
+"trié</firstterm>. Si le mot clé <literal>HYPOTHETICAL</literal> est ajouté, "
+"un <firstterm>agrégat d'ensemble hypothétique</firstterm> est créé. Ces "
+"agrégats opèrent sur des groupes de valeurs triées, donc la spécification "
+"d'un ordre de tri en entrée est une partie essentielle d'un appel. De plus, "
+"ils peuvent avoir des arguments <firstterm>directs</firstterm>, qui sont des "
+"arguments évalués une fois seulement par agrégat plutôt qu'une fois par ligne"
+" en entrée. Les agrégats d'ensemble hypothétique sont une sous-classe des "
+"agrégats d'ensemble trié pour lesquels certains des arguments directs doivent"
+" correspondre, en nombre et type de données aux colonnes en argument de "
+"l'agrégat. Ceci permet aux valeurs de ces arguments directs d'être ajoutées à"
+" la collection de lignes en entrée de l'agrégat comme des lignes "
+"supplémentaires <quote>hypothétiques</quote>."
+
+#. refentry/refsect1/para
+#: ref/create_aggregate.sgml:242
+msgid ""
+"An aggregate can optionally support <firstterm>partial "
+"aggregation</firstterm>, as described in <xref linkend=\"xaggr-partial-"
+"aggregates\"/>. This requires specifying the <literal>COMBINEFUNC</literal> "
+"parameter. If the <replaceable "
+"class=\"parameter\">state_data_type</replaceable> is <type>internal</type>, "
+"it's usually also appropriate to provide the <literal>SERIALFUNC</literal> "
+"and <literal>DESERIALFUNC</literal> parameters so that parallel aggregation "
+"is possible. Note that the aggregate must also be marked <literal>PARALLEL "
+"SAFE</literal> to enable parallel aggregation."
+msgstr ""
+"Un agrégat peut supporter en option l'<firstterm>agrégat partiel</firstterm>,"
+" comme décrit dans <xref linkend=\"xaggr-partial-aggregates\"/>. Ceci "
+"requiert la spécification du paramètre <literal>COMBINEFUNC</literal>. Si le "
+"paramètre <replaceable class=\"parameter\">state_data_type</replaceable> vaut"
+" <type>internal</type>, il est généralement approprié de fournir les "
+"paramètres <literal>SERIALFUNC</literal> et <literal>DESERIALFUNC</literal> "
+"pour qu'un agrégat parallèle soit possible. Notez que l'agrégat doit aussi "
+"être marqué <literal>PARALLEL SAFE</literal> pour activer l'agrégation "
+"parallélisée."
+
+#. refentry/refsect1/para
+#: ref/create_aggregate.sgml:253
+msgid ""
+"Aggregates that behave like <function>MIN</function> or "
+"<function>MAX</function> can sometimes be optimized by looking into an index "
+"instead of scanning every input row. If this aggregate can be so optimized, "
+"indicate it by specifying a <firstterm>sort operator</firstterm>. The basic "
+"requirement is that the aggregate must yield the first element in the sort "
+"ordering induced by the operator; in other words:"
+msgstr ""
+"Les agrégats qui se comportent comme <function>MIN</function> ou "
+"<function>MAX</function> peuvent parfois être optimisés en cherchant un index"
+" au lieu de parcourir toutes les lignes en entrée. Si un agrégat peut être "
+"optimisé, un <firstterm>opérateur de tri</firstterm> est spécifié. Dans ce "
+"cas, il est nécessaire que l'agrégat fournisse le premier élément dans "
+"l'ordre imposé par l'opérateur&nbsp;; en d'autres mots&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_aggregate.sgml:262
+msgid "must be equivalent to:"
+msgstr "doit être équivalent à&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_aggregate.sgml:266
+msgid ""
+"Further assumptions are that the aggregate ignores null inputs, and that it "
+"delivers a null result if and only if there were no non-null inputs. "
+"Ordinarily, a data type's <literal>&lt;</literal> operator is the proper sort"
+" operator for <function>MIN</function>, and <literal>&gt;</literal> is the "
+"proper sort operator for <function>MAX</function>. Note that the optimization"
+" will never actually take effect unless the specified operator is the "
+"<quote>less than</quote> or <quote>greater than</quote> strategy member of a "
+"B-tree index operator class."
+msgstr ""
+"On suppose également que l'agrégat ignore les entrées NULL et qu'il fournit "
+"un résultat NULL si et seulement s'il n'y a aucune entrée NULL. D'ordinaire, "
+"l'opérateur <literal>&lt;</literal> d'un type de données est le bon opérateur"
+" de tri pour <function>MIN</function> et <literal>&gt;</literal> celui pour "
+"<function>MAX</function>. L'optimisation ne prend jamais effet sauf si "
+"l'opérateur spécifié est membre de la stratégie <quote>less than</quote> "
+"(NdT&nbsp;: plus petit que) ou <quote>greater than</quote> (NdT&nbsp;: plus "
+"grand que) d'une classe d'opérateurs pour un index B-tree."
+
+#. refentry/refsect1/para
+#: ref/create_aggregate.sgml:277
+msgid ""
+"To be able to create an aggregate function, you must have "
+"<literal>USAGE</literal> privilege on the argument types, the state type(s), "
+"and the return type, as well as <literal>EXECUTE</literal> privilege on the "
+"supporting functions."
+msgstr ""
+"Pour pouvoir créer une fonction d'agrégat, vous devez avoir le droit "
+"<literal>USAGE</literal> sur le type des arguments, le type de l'état et le "
+"type du code retour. Vous devez aussi voir le droit "
+"<literal>EXECUTE</literal> sur les fonction de support."
+
+#. refentry/refsect1/title
+#: ref/create_aggregate.sgml:285
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_aggregate.sgml:289
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_aggregate.sgml:292
+msgid ""
+"The name (optionally schema-qualified) of the aggregate function to create."
+msgstr ""
+"Le nom de la fonction d'agrégat à créer (éventuellement qualifié du nom du "
+"schéma)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_aggregate.sgml:299
+msgid "<replaceable class=\"parameter\">argmode</replaceable>"
+msgstr "<replaceable class=\"parameter\">mode_arg</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_aggregate.sgml:303
+msgid ""
+"The mode of an argument: <literal>IN</literal> or "
+"<literal>VARIADIC</literal>. (Aggregate functions do not support "
+"<literal>OUT</literal> arguments.) If omitted, the default is "
+"<literal>IN</literal>. Only the last argument can be marked "
+"<literal>VARIADIC</literal>."
+msgstr ""
+"Le mode d'un argument&nbsp;: <literal>IN</literal> ou "
+"<literal>VARIADIC</literal>. (Les fonctions d'agrégat n'acceptent pas les "
+"arguments <literal>OUT</literal>.) Si le mode est omis, la valeur par défaut "
+"est <literal>IN</literal>. Seul le dernier argument peut être marqué comme "
+"<literal>VARIADIC</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_aggregate.sgml:312
+msgid "<replaceable class=\"parameter\">argname</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_arg</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_aggregate.sgml:316
+msgid ""
+"The name of an argument. This is currently only useful for documentation "
+"purposes. If omitted, the argument has no name."
+msgstr ""
+"Le nom d'un argument. Ceci est seulement utile pour de la documentation. S'il"
+" est omis, l'argument n'a pas de nom."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_aggregate.sgml:323
+msgid "<replaceable class=\"parameter\">arg_data_type</replaceable>"
+msgstr "<replaceable class=\"parameter\">type_données_arg</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_aggregate.sgml:326
+msgid ""
+"An input data type on which this aggregate function operates. To create a "
+"zero-argument aggregate function, write <literal>*</literal> in place of the "
+"list of argument specifications. (An example of such an aggregate is "
+"<function>count(*)</function>.)"
+msgstr ""
+"Un type de donnée en entrée sur lequel opère la fonction d'agrégat. Pour "
+"créer une fonction d'agrégat sans argument, placez <literal>*</literal> à la "
+"place de la liste des types de données en argument. (la fonction "
+"<function>count(*)</function> en est un bon exemple.)"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_aggregate.sgml:335
+msgid "<replaceable class=\"parameter\">base_type</replaceable>"
+msgstr "<replaceable class=\"parameter\">type_base</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_aggregate.sgml:338
+msgid ""
+"In the old syntax for <command>CREATE AGGREGATE</command>, the input data "
+"type is specified by a <literal>basetype</literal> parameter rather than "
+"being written next to the aggregate name. Note that this syntax allows only "
+"one input parameter. To define a zero-argument aggregate function with this "
+"syntax, specify the <literal>basetype</literal> as <literal>\"ANY\"</literal>"
+" (not <literal>*</literal>). Ordered-set aggregates cannot be defined with "
+"the old syntax."
+msgstr ""
+"Dans l'ancienne syntaxe de <command>CREATE AGGREGATE</command>, le type de "
+"données en entrée est spécifiée par un paramètre <literal>type_base</literal>"
+" plutôt que d'être écrit à la suite du nom de l'agrégat. Notez que cette "
+"syntaxe autorise seulement un paramètre en entrée. Pour définir une fonction "
+"d'agrégat sans argument avec cette syntaxe, indiquez seulement un paramètre "
+"en entrée. Pour définir une fonction d'agrégat sans argument, utilisez "
+"<literal>\"ANY\"</literal> (et non pas <literal>*</literal>) pour le "
+"<literal>type_base</literal>. Les agrégats d'ensemble trié ne peuvent pas "
+"être définis avec l'ancienne syntaxe."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_aggregate.sgml:350
+msgid "<replaceable class=\"parameter\">sfunc</replaceable>"
+msgstr "<replaceable class=\"parameter\">sfonc</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_aggregate.sgml:353
+msgid ""
+"The name of the state transition function to be called for each input row. "
+"For a normal <replaceable class=\"parameter\">N</replaceable>-argument "
+"aggregate function, the <replaceable class=\"parameter\">sfunc</replaceable> "
+"must take <replaceable class=\"parameter\">N</replaceable>+1 arguments, the "
+"first being of type <replaceable "
+"class=\"parameter\">state_data_type</replaceable> and the rest matching the "
+"declared input data type(s) of the aggregate. The function must return a "
+"value of type <replaceable class=\"parameter\">state_data_type</replaceable>."
+" This function takes the current state value and the current input data "
+"value(s), and returns the next state value."
+msgstr ""
+"Le nom de la fonction de transition de l'état à appeler pour chaque ligne en "
+"entrée. Pour une fonction d'agrégat simple avec <replaceable "
+"class=\"parameter\">N</replaceable> arguments, <replaceable "
+"class=\"parameter\">sfonc</replaceable> doit prendre <replaceable "
+"class=\"parameter\">N</replaceable>+1 arguments, le premier étant de type "
+"<replaceable class=\"parameter\">type_données_état</replaceable> et le reste "
+"devant correspondre aux types de données en entrée déclarés pour l'agrégat. "
+"La fonction doit renvoyer une valeur de type <replaceable "
+"class=\"parameter\">type_données_état</replaceable>. Cette fonction prend la "
+"valeur actuelle de l'état et les valeurs actuelles des données en entrée. "
+"Elle renvoie la prochaine valeur de l'état."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_aggregate.sgml:367
+msgid ""
+"For ordered-set (including hypothetical-set) aggregates, the state transition"
+" function receives only the current state value and the aggregated arguments,"
+" not the direct arguments. Otherwise it is the same."
+msgstr ""
+"Pour les agrégats d'ensemble trié (incluant les ensembles hypothétiques), la "
+"fonction de transition d'état reçoit seulement la valeur de l'état actuel et "
+"les arguments agrégés, pas les arguments directs."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_aggregate.sgml:376
+msgid "<replaceable class=\"parameter\">state_data_type</replaceable>"
+msgstr "<replaceable class=\"parameter\">type_donnée_état</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_aggregate.sgml:379
+msgid "The data type for the aggregate's state value."
+msgstr "Le type de donnée pour la valeur d'état de l'agrégat."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_aggregate.sgml:385
+msgid "<replaceable class=\"parameter\">state_data_size</replaceable>"
+msgstr "<replaceable class=\"parameter\">taille_données_état</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_aggregate.sgml:402
+msgid "<replaceable class=\"parameter\">ffunc</replaceable>"
+msgstr "<replaceable class=\"parameter\">ffonc</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_aggregate.sgml:405
+msgid ""
+"The name of the final function called to compute the aggregate's result after"
+" all input rows have been traversed. For a normal aggregate, this function "
+"must take a single argument of type <replaceable "
+"class=\"parameter\">state_data_type</replaceable>. The return data type of "
+"the aggregate is defined as the return type of this function. If <replaceable"
+" class=\"parameter\">ffunc</replaceable> is not specified, then the ending "
+"state value is used as the aggregate's result, and the return type is "
+"<replaceable class=\"parameter\">state_data_type</replaceable>."
+msgstr ""
+"Le nom de la fonction finale à appeler pour traiter le résultat de l'agrégat "
+"une fois que toutes les lignes en entrée ont été parcourues. Pour un agrégat "
+"normal, la fonction prend un seul argument de type <replaceable "
+"class=\"parameter\">type_donnée_état</replaceable>. Le type de retour de "
+"l'agrégat de la fonction est défini comme le type de retour de cette "
+"fonction. Si <replaceable class=\"parameter\">ffonc</replaceable> n'est pas "
+"spécifiée, alors la valeur d'état finale est utilisée comme résultat de "
+"l'agrégat et le type de retour est <replaceable "
+"class=\"parameter\">type_donnée_état</replaceable>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_aggregate.sgml:418
+msgid ""
+"For ordered-set (including hypothetical-set) aggregates, the final function "
+"receives not only the final state value, but also the values of all the "
+"direct arguments."
+msgstr ""
+"Pour les agrégats d'ensemble trié (incluant les ensembles hypothétiques), la "
+"fonction finale reçoit non seulement la valeur de l'état final, mais aussi "
+"les valeurs de tous les arguments directs."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_aggregate.sgml:424
+msgid ""
+"If <literal>FINALFUNC_EXTRA</literal> is specified, then in addition to the "
+"final state value and any direct arguments, the final function receives extra"
+" NULL values corresponding to the aggregate's regular (aggregated) arguments."
+" This is mainly useful to allow correct resolution of the aggregate result "
+"type when a polymorphic aggregate is being defined."
+msgstr ""
+"Si <literal>FINALFUNC_EXTRA</literal> est indiqué, en plus de la valeur de "
+"l'état final et des arguments directs, la fonction finale reçoit des valeurs "
+"NULL supplémentaires correspondant aux arguments agrégés standards de "
+"l'agrégat. Ceci est principalement utile pour permettre une bonne résolution "
+"du type de données pour le résultat agrégé quand un agrégat polymorphique est"
+" en cours de définition."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_aggregate.sgml:435
+msgid ""
+"<literal>FINALFUNC_MODIFY</literal> = { <literal>READ_ONLY</literal> | "
+"<literal>SHAREABLE</literal> | <literal>READ_WRITE</literal> }"
+msgstr ""
+"<literal>FINALFUNC_MODIFY</literal> = { <literal>READ_ONLY</literal> | "
+"<literal>SHAREABLE</literal> | <literal>READ_WRITE</literal> }"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_aggregate.sgml:438
+msgid ""
+"This option specifies whether the final function is a pure function that does"
+" not modify its arguments. <literal>READ_ONLY</literal> indicates it does "
+"not; the other two values indicate that it may change the transition state "
+"value. See <xref linkend=\"sql-createaggregate-notes\"/> below for more "
+"detail. The default is <literal>READ_ONLY</literal>, except for ordered-set "
+"aggregates, for which the default is <literal>READ_WRITE</literal>."
+msgstr ""
+"Cette option spécifie si la fonction finale est une fonction pure qui ne "
+"modifie pas ses arguments. <literal>READ_ONLY</literal> indique qu'il n'y a "
+"pas de modification. Les deux autres valeurs indiquent la valeur d'état de "
+"transition pourrait changer. Voir <xref linkend=\"sql-createaggregate-"
+"notes\"/> ci-dessous pour plus de détail. La valeur par défaut est "
+"<literal>READ_ONLY</literal>, sauf pour les agrégats à ensemble ordonné dont "
+"la valeur par défaut est <literal>READ_WRITE</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_aggregate.sgml:450
+msgid "<replaceable class=\"parameter\">combinefunc</replaceable>"
+msgstr "<replaceable class=\"parameter\">combinefunc</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_aggregate.sgml:453
+msgid ""
+"The <replaceable class=\"parameter\">combinefunc</replaceable> function may "
+"optionally be specified to allow the aggregate function to support partial "
+"aggregation. If provided, the <replaceable "
+"class=\"parameter\">combinefunc</replaceable> must combine two <replaceable "
+"class=\"parameter\">state_data_type</replaceable> values, each containing the"
+" result of aggregation over some subset of the input values, to produce a new"
+" <replaceable class=\"parameter\">state_data_type</replaceable> that "
+"represents the result of aggregating over both sets of inputs. This function "
+"can be thought of as an <replaceable class=\"parameter\">sfunc</replaceable>,"
+" where instead of acting upon an individual input row and adding it to the "
+"running aggregate state, it adds another aggregate state to the running "
+"state."
+msgstr ""
+"La fonction <replaceable class=\"parameter\">combinefunc</replaceable> peut "
+"être indiquée en option pour permettre à la fonction d'agrégat de supporter "
+"l'agrégation partielle. Si elle est fournie, la fonction <replaceable "
+"class=\"parameter\">combinefunc</replaceable> doit combiner deux valeurs "
+"<replaceable class=\"parameter\">state_data_type</replaceable>, chacune "
+"contenant le résultat de l'agrégation sur un certain sous-ensemble des "
+"valeurs en entrée pour produire un nouveau <replaceable "
+"class=\"parameter\">state_data_type</replaceable> qui représente le résultat "
+"de l'agrégation sur les différents ensembles en entrée. Cette fonction peut "
+"être vue comme un <replaceable class=\"parameter\">sfunc</replaceable>, où, "
+"au lieu d'agir sur une ligne individuelle en entrée et de l'ajouter à l'état "
+"de l'agrégat en cours, elle ajoute un autre état d'agrégat à l'état en cours."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_aggregate.sgml:469
+msgid ""
+"The <replaceable class=\"parameter\">combinefunc</replaceable> must be "
+"declared as taking two arguments of the <replaceable "
+"class=\"parameter\">state_data_type</replaceable> and returning a value of "
+"the <replaceable class=\"parameter\">state_data_type</replaceable>. "
+"Optionally this function may be <quote>strict</quote>. In this case the "
+"function will not be called when either of the input states are null; the "
+"other state will be taken as the correct result."
+msgstr ""
+"La fonction <replaceable class=\"parameter\">combinefunc</replaceable> doit "
+"être déclarée comme prenant deux arguments de type <replaceable "
+"class=\"parameter\">state_data_type</replaceable> et renvoyant une valeur de "
+"type <replaceable class=\"parameter\">state_data_type</replaceable>. En "
+"option, cette fonction pourrait être <quote>strict</quote>. Dans ce cas, la "
+"fonction ne sera pas appelé quand l'un des états en entrée est null&nbsp;; "
+"l'autre état sera utilisé comme résultat."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_aggregate.sgml:480
+msgid ""
+"For aggregate functions whose <replaceable "
+"class=\"parameter\">state_data_type</replaceable> is <type>internal</type>, "
+"the <replaceable class=\"parameter\">combinefunc</replaceable> must not be "
+"strict. In this case the <replaceable "
+"class=\"parameter\">combinefunc</replaceable> must ensure that null states "
+"are handled correctly and that the state being returned is properly stored in"
+" the aggregate memory context."
+msgstr ""
+"Pour les fonctions d'agrégat où <replaceable "
+"class=\"parameter\">state_data_type</replaceable> vaut <type>internal</type>,"
+" la fonction <replaceable class=\"parameter\">combinefunc</replaceable> ne "
+"doit pas être stricte. Dans ce cas, la fonction <replaceable "
+"class=\"parameter\">combinefunc</replaceable> doit s'assurer que les états "
+"null sont gérés correctement et que l'état à renvoyer est correctement "
+"enregistré dans le contexte mémoire de l'agrégat."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_aggregate.sgml:493
+msgid "<replaceable class=\"parameter\">serialfunc</replaceable>"
+msgstr "<replaceable class=\"parameter\">serialfunc</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_aggregate.sgml:496
+msgid ""
+"An aggregate function whose <replaceable "
+"class=\"parameter\">state_data_type</replaceable> is <type>internal</type> "
+"can participate in parallel aggregation only if it has a <replaceable "
+"class=\"parameter\">serialfunc</replaceable> function, which must serialize "
+"the aggregate state into a <type>bytea</type> value for transmission to "
+"another process. This function must take a single argument of type "
+"<type>internal</type> and return type <type>bytea</type>. A corresponding "
+"<replaceable class=\"parameter\">deserialfunc</replaceable> is also required."
+msgstr ""
+"Une fonction d'agrégat dont <replaceable "
+"class=\"parameter\">state_data_type</replaceable> est <type>internal</type> "
+"peut participer à une agrégation en parallèle seulement si elle a une "
+"fonction <replaceable class=\"parameter\">serialfunc</replaceable>, qui doit "
+"sérialiser l'état d'agrégat en une valeur <type>bytea</type> pour sa "
+"transmission à un autre processus. Cette fonction doit prendre un seul "
+"argument de type <type>internal</type> et renvoyer le <type>bytea</type>. Une"
+" fonction <replaceable class=\"parameter\">deserialfunc</replaceable> "
+"correspondante est aussi requise."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_aggregate.sgml:510
+msgid "<replaceable class=\"parameter\">deserialfunc</replaceable>"
+msgstr "<replaceable class=\"parameter\">deserialfunc</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_aggregate.sgml:513
+msgid ""
+"Deserialize a previously serialized aggregate state back into <replaceable "
+"class=\"parameter\">state_data_type</replaceable>. This function must take "
+"two arguments of types <type>bytea</type> and <type>internal</type>, and "
+"produce a result of type <type>internal</type>. (Note: the second, "
+"<type>internal</type> argument is unused, but is required for type safety "
+"reasons.)"
+msgstr ""
+"Désérialise un état d'agrégat préalablement sérialisé dans son type "
+"<replaceable class=\"parameter\">state_data_type</replaceable>. Cette "
+"fonction doit prendre deux arguments de type <type>bytea</type> et "
+"<type>internal</type>, et produire un résultat de type <type>internal</type>."
+" (Note&nbsp;: le second argument, de type <type>internal</type>, n'est pas "
+"utilisé mais est requis pour des raisons de sécurité.)"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_aggregate.sgml:524
+msgid "<replaceable class=\"parameter\">initial_condition</replaceable>"
+msgstr "<replaceable class=\"parameter\">condition_initiale</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_aggregate.sgml:527
+msgid ""
+"The initial setting for the state value. This must be a string constant in "
+"the form accepted for the data type <replaceable "
+"class=\"parameter\">state_data_type</replaceable>. If not specified, the "
+"state value starts out null."
+msgstr ""
+"La configuration initiale pour la valeur de l'état. Elle doit être une "
+"constante de type chaîne de caractères dans la forme acceptée par le type de "
+"données <replaceable class=\"parameter\">type_donnée_état</replaceable>. Si "
+"non spécifié, la valeur d'état est initialement positionnée à NULL."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_aggregate.sgml:536
+msgid "<replaceable class=\"parameter\">msfunc</replaceable>"
+msgstr "<replaceable class=\"parameter\">msfonc</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_aggregate.sgml:539
+msgid ""
+"The name of the forward state transition function to be called for each input"
+" row in moving-aggregate mode. This is exactly like the regular transition "
+"function, except that its first argument and result are of type "
+"<replaceable>mstate_data_type</replaceable>, which might be different from "
+"<replaceable>state_data_type</replaceable>."
+msgstr ""
+"Le nom de la fonction de transition d'état à appeler pour chaque ligne en "
+"entrée dans le mode d'agrégat en déplacement. Elle est identique à la "
+"fonction de transition standard, sauf que son premier argument et son "
+"résultat sont de type <replaceable>type_données_état_m</replaceable>, qui "
+"pourrait être différent de <replaceable>type_données_état</replaceable>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_aggregate.sgml:549
+msgid "<replaceable class=\"parameter\">minvfunc</replaceable>"
+msgstr "<replaceable class=\"parameter\">minvfonc</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_aggregate.sgml:552
+msgid ""
+"The name of the inverse state transition function to be used in moving-"
+"aggregate mode. This function has the same argument and result types as "
+"<replaceable>msfunc</replaceable>, but it is used to remove a value from the "
+"current aggregate state, rather than add a value to it. The inverse "
+"transition function must have the same strictness attribute as the forward "
+"state transition function."
+msgstr ""
+"Le nom de la fonction de transition d'état inverse à utiliser dans le mode "
+"d'agrégat en déplacement. Cette fonction a les mêmes types d'argument et de "
+"résultat que <replaceable>msfonc</replaceable>, mais il est utilisé pour "
+"supprimer une valeur de l'état courant de l'agrégat, plutôt que pour y "
+"ajouter une valeur. La fonction de transition inverse doit avoir le même "
+"attribut strict que la fonction de transaction d'état."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_aggregate.sgml:563
+msgid "<replaceable class=\"parameter\">mstate_data_type</replaceable>"
+msgstr "<replaceable class=\"parameter\">type_données_état_m</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_aggregate.sgml:566
+msgid ""
+"The data type for the aggregate's state value, when using moving-aggregate "
+"mode."
+msgstr ""
+"Le type de données pour la valeur d'état de l'agrégat dans le mode d'agrégat "
+"en déplacement."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_aggregate.sgml:573
+msgid "<replaceable class=\"parameter\">mstate_data_size</replaceable>"
+msgstr "<replaceable class=\"parameter\">taille_données_état_m</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_aggregate.sgml:585
+msgid "<replaceable class=\"parameter\">mffunc</replaceable>"
+msgstr "<replaceable class=\"parameter\">mffonc</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_aggregate.sgml:588
+msgid ""
+"The name of the final function called to compute the aggregate's result after"
+" all input rows have been traversed, when using moving-aggregate mode. This "
+"works the same as <replaceable>ffunc</replaceable>, except that its first "
+"argument's type is <replaceable>mstate_data_type</replaceable> and extra "
+"dummy arguments are specified by writing <literal>MFINALFUNC_EXTRA</literal>."
+" The aggregate result type determined by <replaceable>mffunc</replaceable> or"
+" <replaceable>mstate_data_type</replaceable> must match that determined by "
+"the aggregate's regular implementation."
+msgstr ""
+"Le nom de la fonction finale appelée pour calculer le résultat de l'agrégat "
+"après que toutes les lignes en entrée aient été traversées, lors de "
+"l'utilisation du mode d'agrégat en déplacement. Ceci fonctionne de la même "
+"façon que <replaceable>ffonc</replaceable>, sauf que le type du premier "
+"argument est <replaceable>type_données_état_m</replaceable> et des arguments "
+"supplémentaires sont indiqués en écrivant "
+"<literal>MFINALFUNC_EXTRA</literal>. Le type en résultat de l'agrégat "
+"déterminé par <replaceable>mffonc</replaceable> ou "
+"<replaceable>mstate_data_type</replaceable> doit correspondre à celui "
+"déterminé par l'implémentation standard de l'agrégat."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_aggregate.sgml:602
+msgid ""
+"<literal>MFINALFUNC_MODIFY</literal> = { <literal>READ_ONLY</literal> | "
+"<literal>SHAREABLE</literal> | <literal>READ_WRITE</literal> }"
+msgstr ""
+"<literal>MFINALFUNC_MODIFY</literal> = { <literal>READ_ONLY</literal> | "
+"<literal>SHAREABLE</literal> | <literal>READ_WRITE</literal> }"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_aggregate.sgml:605
+msgid ""
+"This option is like <literal>FINALFUNC_MODIFY</literal>, but it describes the"
+" behavior of the moving-aggregate final function."
+msgstr ""
+"Cette option est identique à <literal>FINALFUNC_MODIFY</literal>, mais elle "
+"décrit le comportement de la fonction finale pour un agrégat en déplacement."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_aggregate.sgml:612
+msgid "<replaceable class=\"parameter\">minitial_condition</replaceable>"
+msgstr "<replaceable class=\"parameter\">condition_initiale_m</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_aggregate.sgml:615
+msgid ""
+"The initial setting for the state value, when using moving-aggregate mode. "
+"This works the same as <replaceable>initial_condition</replaceable>."
+msgstr ""
+"La configuration initiale de la valeur d'état lors de l'utilisation du mode "
+"d'agrégat en déplacement. Ceci fonctionne de la même façon que "
+"<replaceable>condition_initiale</replaceable>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_aggregate.sgml:622
+msgid "<replaceable class=\"parameter\">sort_operator</replaceable>"
+msgstr "<replaceable class=\"parameter\">sort_operator</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_aggregate.sgml:625
+msgid ""
+"The associated sort operator for a <function>MIN</function>- or "
+"<function>MAX</function>-like aggregate. This is just an operator name "
+"(possibly schema-qualified). The operator is assumed to have the same input "
+"data types as the aggregate (which must be a single-argument normal "
+"aggregate)."
+msgstr ""
+"L'opérateur de tri associé pour un agrégat de type <function>MIN</function> "
+"ou <function>MAX</function>. C'est seulement le nom de l'opérateur "
+"(éventuellement qualifié du nom du schéma). L'opérateur est supposé avoir les"
+" mêmes types de données en entrée que l'agrégat (qui doit être un agrégat "
+"normal à un seul argument)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_aggregate.sgml:647
+msgid ""
+"<literal>PARALLEL =</literal> { <literal>SAFE</literal> | "
+"<literal>RESTRICTED</literal> | <literal>UNSAFE</literal> }"
+msgstr "<literal>PARALLEL</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_aggregate.sgml:650
+msgid ""
+"The meanings of <literal>PARALLEL SAFE</literal>, <literal>PARALLEL "
+"RESTRICTED</literal>, and <literal>PARALLEL UNSAFE</literal> are the same as "
+"in <link linkend=\"sql-createfunction\"><command>CREATE "
+"FUNCTION</command></link>. An aggregate will not be considered for "
+"parallelization if it is marked <literal>PARALLEL UNSAFE</literal> (which is "
+"the default!) or <literal>PARALLEL RESTRICTED</literal>. Note that the "
+"parallel-safety markings of the aggregate's support functions are not "
+"consulted by the planner, only the marking of the aggregate itself."
+msgstr ""
+"La signification de <literal>PARALLEL SAFE</literal>, <literal>PARALLEL "
+"RESTRICTED</literal> et <literal>PARALLEL UNSAFE</literal> est la même que "
+"pour <link linkend=\"sql-createfunction\"><command>CREATE "
+"FUNCTION</command></link>. Un agrégat ne sera pas considéré pour la "
+"parallélisation s'il est marqué <literal>PARALLEL UNSAFE</literal> (ce qui "
+"est le cas par défaut&nbsp;!) ou <literal>PARALLEL RESTRICTED</literal>. "
+"Notez que le marquage de parallélisation des fonctions de support des "
+"agrégats ne sont pas consultés par le planificateur. Ce dernier ne prend en "
+"considération que le marquage de l'agrégat lui-même."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_aggregate.sgml:663
+msgid "<literal>HYPOTHETICAL</literal>"
+msgstr "<literal>HYPOTHETICAL</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_aggregate.sgml:666
+msgid ""
+"For ordered-set aggregates only, this flag specifies that the aggregate "
+"arguments are to be processed according to the requirements for hypothetical-"
+"set aggregates: that is, the last few direct arguments must match the data "
+"types of the aggregated (<literal>WITHIN GROUP</literal>) arguments. The "
+"<literal>HYPOTHETICAL</literal> flag has no effect on run-time behavior, only"
+" on parse-time resolution of the data types and collations of the aggregate's"
+" arguments."
+msgstr ""
+"Pour les agrégats d'ensembles triés seulement, cette option indique que les "
+"arguments de l'agrégat sont à traiter suivant les prérequis des agrégats "
+"d'ensembles hypothétiques&nbsp;: les derniers arguments directs doivent "
+"correspondre aux types de données des arguments agrégés (<literal>WITHIN "
+"GROUP</literal>). L'option <literal>HYPOTHETICAL</literal> n'a pas d'effet "
+"sur le comportement à l'exécution, seulement sur la durée de résolution de "
+"l'analyse des types de données et des collationnements des arguments de "
+"l'agrégat."
+
+#. refentry/refsect1/para
+#: ref/create_aggregate.sgml:679
+msgid ""
+"The parameters of <command>CREATE AGGREGATE</command> can be written in any "
+"order, not just the order illustrated above."
+msgstr ""
+"Les paramètres de <command>CREATE AGGREGATE</command> peuvent être écrits "
+"dans n'importe quel ordre, pas uniquement dans l'ordre illustré ci-dessus."
+
+#. refentry/refsect1/title
+#: ref/create_aggregate.sgml:685
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/create_aggregate.sgml:688
+msgid ""
+"In parameters that specify support function names, you can write a schema "
+"name if needed, for example <literal>SFUNC = public.sum</literal>. Do not "
+"write argument types there, however &mdash; the argument types of the support"
+" functions are determined from other parameters."
+msgstr ""
+"Dans les paramètres qui indiquent les noms de fonction de support, vous "
+"pouvez écrire un nom de schéma si nécessaire, par exemple <literal>SFUNC = "
+"public.sum</literal>. N'écrivez pas de types d'argument ici, néanmoins "
+"&mdash; les types d'argument des fonctions de support sont déterminés avec "
+"d'autres paramètres."
+
+#. refentry/refsect1/para
+#: ref/create_aggregate.sgml:695
+msgid ""
+"Ordinarily, PostgreSQL functions are expected to be true functions that do "
+"not modify their input values. However, an aggregate transition function, "
+"<emphasis>when used in the context of an aggregate</emphasis>, is allowed to "
+"cheat and modify its transition-state argument in place. This can provide "
+"substantial performance benefits compared to making a fresh copy of the "
+"transition state each time."
+msgstr ""
+"D'ordinaire, les fonctions PostgreSQL sont de vraies fonctions qui ne "
+"modifient pas leurs valeurs en entrée. Néanmoins, une fonction transition "
+"d'agrégat, <emphasis>quand elle est utilisée dans le contexte d'un "
+"agrégat</emphasis>, est autorisée à tricher et à modifier son argument d'état"
+" de transition. Ceci apporte des améliorations substantielles de performance "
+"en comparaison à une copie fraîche de l'état de transition à chaque "
+"exécution."
+
+#. refentry/refsect1/para
+#: ref/create_aggregate.sgml:704
+msgid ""
+"Likewise, while an aggregate final function is normally expected not to "
+"modify its input values, sometimes it is impractical to avoid modifying the "
+"transition-state argument. Such behavior must be declared using the "
+"<literal>FINALFUNC_MODIFY</literal> parameter. The "
+"<literal>READ_WRITE</literal> value indicates that the final function "
+"modifies the transition state in unspecified ways. This value prevents use of"
+" the aggregate as a window function, and it also prevents merging of "
+"transition states for aggregate calls that share the same input values and "
+"transition functions. The <literal>SHAREABLE</literal> value indicates that "
+"the transition function cannot be applied after the final function, but "
+"multiple final-function calls can be performed on the ending transition state"
+" value. This value prevents use of the aggregate as a window function, but it"
+" allows merging of transition states. (That is, the optimization of interest "
+"here is not applying the same final function repeatedly, but applying "
+"different final functions to the same ending transition state value. This is "
+"allowed as long as none of the final functions are marked "
+"<literal>READ_WRITE</literal>.)"
+msgstr ""
+"De la même façon, quand une fonction finale d'agrégat ne modifie pas "
+"habituellement ses arguments, il n'est parfois pas pratique d'éviter la "
+"modification de l'argument d'état de transition. Un tel comportement doit "
+"être déclaré en utilisant le paramètre <literal>FINALFUNC_MODIFY</literal>. "
+"La valeur <literal>READ_WRITE</literal> indique que la fonction finale "
+"modifie l'état de transaction de façon non spécifiée. Cette valeur empêche "
+"l'utilisation de l'agrégat comme fonction de fenêtrage et il empêche aussi "
+"l'assemblage des états de transition pour les appels d'agrégat qui partagent "
+"les mêmes valeurs en entrée et de transition. La valeur "
+"<literal>SHAREABLE</literal> indique que la fonction de transition ne peut "
+"être appliquée après la fonction finale mais que plusieurs appels de la "
+"fonction finale peuvent être réalisés sur la valeur d'état de transition "
+"final. Cette valeur empêche l'utilisation de l'agrégat comme fonction de "
+"fenêtrage mais permet l'assemblage des états des transition. (l'optimisation "
+"intéressante ici n'est pas d'appliquer la même fonction finale de façon "
+"répétée mais d'appliquer plusieurs fonctions finales différentes à la même "
+"valeur d'état de transition final. Ceci est permis tant qu'aucune des "
+"fonctions finales n'est marquées <literal>READ_WRITE</literal>.)"
+
+#. refentry/refsect1/para
+#: ref/create_aggregate.sgml:724
+msgid ""
+"If an aggregate supports moving-aggregate mode, it will improve calculation "
+"efficiency when the aggregate is used as a window function for a window with "
+"moving frame start (that is, a frame start mode other than <literal>UNBOUNDED"
+" PRECEDING</literal>). Conceptually, the forward transition function adds "
+"input values to the aggregate's state when they enter the window frame from "
+"the bottom, and the inverse transition function removes them again when they "
+"leave the frame at the top. So, when values are removed, they are always "
+"removed in the same order they were added. Whenever the inverse transition "
+"function is invoked, it will thus receive the earliest added but not yet "
+"removed argument value(s). The inverse transition function can assume that at"
+" least one row will remain in the current state after it removes the oldest "
+"row. (When this would not be the case, the window function mechanism simply "
+"starts a fresh aggregation, rather than using the inverse transition "
+"function.)"
+msgstr ""
+"Si un agrégat accepte le mode d'agrégat par déplacement, cela améliorera "
+"l'efficacité du calcul quand l'agrégat est utilisé comme fonction de "
+"fenêtrage pour une fenêtre avec un début d'échelle qui se déplace (autrement "
+"dit, un mode de début d'échelle autre que <literal>UNBOUNDED "
+"PRECEDING</literal>). Conceptuellement, la fonction de transition ajoute des "
+"valeurs en entrée à l'état de l'agrégat quand elles entrent dans la fenêtre à"
+" partir du bas, et la fonction de transition inverse les supprime de nouveau "
+"quand elles quittent la fenêtre par le haut. Donc, quand les valeurs sont "
+"supprimées, elles sont toujours supprimées dans le même ordre qu'elles ont "
+"été ajoutées. Quand la fonction de transition inverse est appelée, elle va de"
+" ce fait recevoir l'entrée la plus récemment ajoutée, mais pas supprimée. La "
+"fonction de transition inverse peut assumer qu'au moins une ligne restera "
+"dans l'état courant après avoir supprimé la ligne la plus ancienne. (Quand "
+"cela n'est pas le cas, le mécanisme de la fonction de fenêtrage lance une "
+"nouvelle agrégation, plutôt que d'utiliser la fonction de transition "
+"inverse.)"
+
+#. refentry/refsect1/para
+#: ref/create_aggregate.sgml:741
+msgid ""
+"The forward transition function for moving-aggregate mode is not allowed to "
+"return NULL as the new state value. If the inverse transition function "
+"returns NULL, this is taken as an indication that the inverse function cannot"
+" reverse the state calculation for this particular input, and so the "
+"aggregate calculation will be redone from scratch for the current frame "
+"starting position. This convention allows moving-aggregate mode to be used in"
+" situations where there are some infrequent cases that are impractical to "
+"reverse out of the running state value."
+msgstr ""
+"La fonction de transition pour le mode d'agrégat en déplacement n'est pas "
+"autorisée NULL comme nouvelle valeur d'état. Si la fonction de transition "
+"inverse renvoie NULL, c'est pris comme une indication que la fonction inverse"
+" ne peut pas inverser le calcul d'état pour cette entrée particulière et donc"
+" que le calcul d'agrégat sera fait depuis le début à partir du début de "
+"l'échelle. Cette convention permet l'utilisation du mode d'agrégat en "
+"déplacement dans des situations où il existe certains cas peu courants où il "
+"serait difficile d'inverser la valeur d'état courante."
+
+#. refentry/refsect1/para
+#: ref/create_aggregate.sgml:753
+msgid ""
+"If no moving-aggregate implementation is supplied, the aggregate can still be"
+" used with moving frames, but <productname>PostgreSQL</productname> will "
+"recompute the whole aggregation whenever the start of the frame moves. Note "
+"that whether or not the aggregate supports moving-aggregate mode, "
+"<productname>PostgreSQL</productname> can handle a moving frame end without "
+"recalculation; this is done by continuing to add new values to the "
+"aggregate's state. This is why use of an aggregate as a window function "
+"requires that the final function be read-only: it must not damage the "
+"aggregate's state value, so that the aggregation can be continued even after "
+"an aggregate result value has been obtained for one set of frame boundaries."
+msgstr ""
+"Si aucune implémentation des agrégats en déplacement n'est fournie, l'agrégat"
+" peut toujours être utilisé avec des échelles en déplacement mais "
+"<productname>PostgreSQL</productname> devra recalculer l'agrégat complet à "
+"partir du débat du déplacement de l'échelle. Notez que si l'agrégat supporte "
+"ou non le mode d'agrégat en déplacement, "
+"<productname>PostgreSQL</productname> peut gérer la fin d'une échelle en "
+"déplacement sans recalcul&nbsp;; ceci se fait en continuant d'ajouter de "
+"nouvelles valeurs à l'état de l'agrégat. C'est pourquoi l'utilisation d'un "
+"agrégat comme fonction de fenêtrage nécessite que la fonction finale soit en "
+"lecture seule&nbsp;: elle ne doit pas endommager la valeur d'état de "
+"l'agrégat, pour que l'agrégation puisse être continuée même après qu'une "
+"valeur de résultat de l'agrégat soit obtenue par un ensemble."
+
+#. refentry/refsect1/para
+#: ref/create_aggregate.sgml:768
+msgid ""
+"The syntax for ordered-set aggregates allows <literal>VARIADIC</literal> to "
+"be specified for both the last direct parameter and the last aggregated "
+"(<literal>WITHIN GROUP</literal>) parameter. However, the current "
+"implementation restricts use of <literal>VARIADIC</literal> in two ways. "
+"First, ordered-set aggregates can only use <literal>VARIADIC "
+"\"any\"</literal>, not other variadic array types. Second, if the last direct"
+" parameter is <literal>VARIADIC \"any\"</literal>, then there can be only one"
+" aggregated parameter and it must also be <literal>VARIADIC "
+"\"any\"</literal>. (In the representation used in the system catalogs, these "
+"two parameters are merged into a single <literal>VARIADIC \"any\"</literal> "
+"item, since <structname>pg_proc</structname> cannot represent functions with "
+"more than one <literal>VARIADIC</literal> parameter.) If the aggregate is a "
+"hypothetical-set aggregate, the direct arguments that match the "
+"<literal>VARIADIC \"any\"</literal> parameter are the hypothetical ones; any "
+"preceding parameters represent additional direct arguments that are not "
+"constrained to match the aggregated arguments."
+msgstr ""
+"La syntaxe pour des agrégats d'ensemble trié permet d'utiliser "
+"<literal>VARIADIC</literal> pour à la fois le dernier paramètre direct et le "
+"dernier paramètre agrégé (<literal>WITHIN GROUP</literal>). Néanmoins, "
+"l'implémentation actuelle restreint l'utilisation de "
+"<literal>VARIADIC</literal> de deux façons. Tout d'abord, les agrégats "
+"d'ensemble trié peuvent seulement utiliser <literal>VARIADIC "
+"\"any\"</literal>, et pas les autres types de tableaux variadiques. Ensuite, "
+"si le dernier paramètre direct est <literal>VARIADIC \"any\"</literal>, alors"
+" il peut y avoir seulement un paramètre agrégé et il doit aussi être "
+"<literal>VARIADIC \"any\"</literal>. (Dans la représentation utilisée dans "
+"les catalogues systèmes, ces deux paramètres sont assemblés en un seul "
+"élément <literal>VARIADIC \"any\"</literal>, car "
+"<structname>pg_proc</structname> ne peut pas représenter des fonctions avec "
+"plus d'un argument <literal>VARIADIC</literal>.) Si l'agrégat est un agrégat "
+"d'ensemble hypothétique, les arguments directs qui correspondent au paramètre"
+" <literal>VARIADIC \"any\"</literal> sont les paramètres hypothétiques. Tous "
+"les paramètres précédents représentent des arguments directs supplémentaires "
+"qui ne sont pas contraint à correspondre aux arguments agrégés."
+
+#. refentry/refsect1/para
+#: ref/create_aggregate.sgml:787
+msgid ""
+"Currently, ordered-set aggregates do not need to support moving-aggregate "
+"mode, since they cannot be used as window functions."
+msgstr ""
+"Actuellement, les agrégats d'ensemble trié neont pas besoin de supporter le "
+"mode d'agrégat en déplacement puisqu'elles ne peuvent pas être utilisées en "
+"tant que fonction de fenêtrage."
+
+#. refentry/refsect1/para
+#: ref/create_aggregate.sgml:792
+msgid ""
+"Partial (including parallel) aggregation is currently not supported for "
+"ordered-set aggregates. Also, it will never be used for aggregate calls that "
+"include <literal>DISTINCT</literal> or <literal>ORDER BY</literal> clauses, "
+"since those semantics cannot be supported during partial aggregation."
+msgstr ""
+"L'agrégat partiel (y compris parallélisé) n'est pas encore supporté pour les "
+"agrégats avec des ensembles de données triés. De plus, il ne sera jamais "
+"utilisé pour les appels d'agrégat incluant les clauses "
+"<literal>DISTINCT</literal> ou <literal>ORDER BY</literal> car ces "
+"sémantiques ne peuvent pas être supportées lors d'un agrégat partiel."
+
+#. refentry/refsect1/title
+#: ref/create_aggregate.sgml:800
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/create_aggregate.sgml:803
+msgid "See <xref linkend=\"xaggr\"/>."
+msgstr "Voir <xref linkend=\"xaggr\"/>."
+
+#. refentry/refsect1/title
+#: ref/create_aggregate.sgml:808
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/create_aggregate.sgml:811
+msgid ""
+"<command>CREATE AGGREGATE</command> is a "
+"<productname>PostgreSQL</productname> language extension. The SQL standard "
+"does not provide for user-defined aggregate functions."
+msgstr ""
+"<command>CREATE AGGREGATE</command> est une extension "
+"<productname>PostgreSQL</productname>. Le standard SQL ne fournit pas de "
+"fonctions d'agrégat utilisateur."
+
+#. refentry/refsect1/title
+#: ref/create_aggregate.sgml:818
+msgid "See Also"
+msgstr "Voir aussi"

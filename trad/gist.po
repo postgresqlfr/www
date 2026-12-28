@@ -1,0 +1,1735 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 16 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. sect1/sect2/para
+#: gist.sgml:268
+msgid ""
+"There are five methods that an index operator class for "
+"<acronym>GiST</acronym> must provide, and seven that are optional. "
+"Correctness of the index is ensured by proper implementation of the "
+"<function>same</function>, <function>consistent</function> and "
+"<function>union</function> methods, while efficiency (size and speed) of the "
+"index will depend on the <function>penalty</function> and "
+"<function>picksplit</function> methods. Two optional methods are "
+"<function>compress</function> and <function>decompress</function>, which "
+"allow an index to store keys that are of a different type than the data it "
+"indexes, or are a compressed representation of that type. The optional eighth"
+" method <function>distance</function> is needed if the operator class wishes "
+"to support ordered scans (nearest-neighbor searches). The optional ninth "
+"method <function>fetch</function> is needed if the operator class wishes to "
+"support index-only scans, except when the <function>compress</function> "
+"method is omitted. The optional tenth method <function>options</function> is "
+"needed if the operator class has user-specified parameters. The optional "
+"eleventh method <function>sortsupport</function> is used to speed up building"
+" a <acronym>GiST</acronym> index. The optional twelfth method "
+"<function>stratnum</function> is used to translate compare types (from "
+"<filename>src/include/access/cmptype.h</filename>) into strategy numbers used"
+" by the operator class. This lets the core code look up operators for "
+"temporal constraint indexes. All these methods are described in more detail "
+"below."
+msgstr ""
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:485
+msgid ""
+"Use the <literal>STORAGE</literal> option of the <command>CREATE OPERATOR "
+"CLASS</command> command to define the data type that is stored in the index, "
+"if it is different from the data type being indexed. Be aware however that "
+"the <literal>STORAGE</literal> data type is only used to define the physical "
+"properties of the index entries (their <replaceable>typlen</replaceable>, "
+"<replaceable>typbyval</replaceable>, and <replaceable>typalign</replaceable> "
+"attributes). What is actually in the index datums is under the control of the"
+" <function>compress</function> and <function>decompress</function> methods, "
+"so long as the stored datums match those properties. It is allowed for "
+"<function>compress</function> to produce different representations for leaf "
+"keys than for keys on higher-level index pages, so long as both "
+"representations match the <literal>STORAGE</literal> data type."
+msgstr ""
+
+#. sect1/sect2/para/variablelist/varlistentry/term
+#: gist.sgml:1362
+msgid "<filename>btree_gist</filename>"
+msgstr ""
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: gist.sgml:1364
+msgid "B-tree equivalent functionality for several data types"
+msgstr ""
+
+#. sect1/sect2/para/variablelist/varlistentry/term
+#: gist.sgml:1369
+msgid "<filename>cube</filename>"
+msgstr ""
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: gist.sgml:1371
+msgid "Indexing for multidimensional cubes"
+msgstr ""
+
+#. sect1/sect2/para/variablelist/varlistentry/term
+#: gist.sgml:1376
+msgid "<filename>hstore</filename>"
+msgstr ""
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: gist.sgml:1378
+msgid "Module for storing (key, value) pairs"
+msgstr ""
+
+#. sect1/sect2/para/variablelist/varlistentry/term
+#: gist.sgml:1383
+msgid "<filename>intarray</filename>"
+msgstr ""
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: gist.sgml:1385
+msgid "RD-Tree for one-dimensional array of int4 values"
+msgstr ""
+
+#. sect1/sect2/para/variablelist/varlistentry/term
+#: gist.sgml:1390
+msgid "<filename>ltree</filename>"
+msgstr ""
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: gist.sgml:1392
+msgid "Indexing for tree-like structures"
+msgstr ""
+
+#. sect1/sect2/para/variablelist/varlistentry/term
+#: gist.sgml:1397
+msgid "<filename>pg_trgm</filename>"
+msgstr ""
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: gist.sgml:1399
+msgid "Text similarity using trigram matching"
+msgstr ""
+
+#. sect1/sect2/para/variablelist/varlistentry/term
+#: gist.sgml:1404
+msgid "<filename>seg</filename>"
+msgstr ""
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: gist.sgml:1406
+msgid "Indexing for <quote>float ranges</quote>"
+msgstr ""
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 189 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: gist.sgml:4
+msgid "GiST Indexes"
+msgstr "Index GiST"
+
+#. sect1/indexterm/primary
+#: gist.sgml:7
+msgid "index"
+msgstr "index"
+
+#. sect1/indexterm/secondary
+#: gist.sgml:8
+msgid "GiST"
+msgstr "GiST"
+
+#. sect1/sect2/title
+#: gist.sgml:12
+msgid "Introduction"
+msgstr "Introduction"
+
+#. sect1/sect2/para
+#: gist.sgml:15
+msgid ""
+"<acronym>GiST</acronym> stands for Generalized Search Tree. It is a balanced,"
+" tree-structured access method, that acts as a base template in which to "
+"implement arbitrary indexing schemes. B-trees, R-trees and many other "
+"indexing schemes can be implemented in <acronym>GiST</acronym>."
+msgstr ""
+"<acronym>GiST</acronym> est un acronyme de <foreignphrase>Generalized Search "
+"Tree</foreignphrase>, c'est-à-dire arbre de recherche généralisé. C'est une "
+"méthode d'accès balancée à structure de type arbre, qui agit comme un modèle "
+"de base dans lequel il est possible d'implanter des schémas d'indexage "
+"arbitraires. B-trees, R-trees et de nombreux autres schémas d'indexage "
+"peuvent être implantés en <acronym>GiST</acronym>."
+
+#. sect1/sect2/para
+#: gist.sgml:22
+msgid ""
+"One advantage of <acronym>GiST</acronym> is that it allows the development of"
+" custom data types with the appropriate access methods, by an expert in the "
+"domain of the data type, rather than a database expert."
+msgstr ""
+"<acronym>GiST</acronym> a pour avantage d'autoriser le développement de types"
+" de données personnalisés avec les méthodes d'accès appropriées, par un "
+"expert en types de données, plutôt que par un expert en bases de données."
+
+#. sect1/sect2/para
+#: gist.sgml:28
+msgid ""
+"Some of the information here is derived from the University of California at "
+"Berkeley's GiST Indexing Project <ulink "
+"url=\"http://gist.cs.berkeley.edu/\">web site</ulink> and Marcel Kornacker's "
+"thesis, <ulink "
+"url=\"http://www.sai.msu.su/~megera/postgres/gist/papers/concurrency/access-"
+"methods-for-next-generation.pdf.gz\"> Access Methods for Next-Generation "
+"Database Systems</ulink>. The <acronym>GiST</acronym> implementation in "
+"<productname>PostgreSQL</productname> is primarily maintained by Teodor "
+"Sigaev and Oleg Bartunov, and there is more information on their <ulink "
+"url=\"http://www.sai.msu.su/~megera/postgres/gist/\">web site</ulink>."
+msgstr ""
+"Quelques informations disponibles ici sont dérivées du <ulink "
+"url=\"http://gist.cs.berkeley.edu/\">site web</ulink> du projet d'indexage "
+"GiST de l'université de Californie à Berkeley et de la <ulink "
+"url=\"http://www.sai.msu.su/~megera/postgres/gist/papers/concurrency/access-"
+"methods-for-next-generation.pdf.gz\">thèse de Marcel Kornacker, Méthodes "
+"d'accès pour les systèmes de bases de données de la prochaine "
+"génération</ulink>. L'implantation <acronym>GiST</acronym> de "
+"<productname>PostgreSQL</productname> est principalement maintenu par Teodor "
+"Sigaev et Oleg Bartunov. Leur <ulink "
+"url=\"http://www.sai.msu.su/~megera/postgres/gist/\">site web</ulink> fournit"
+" de plus amples informations."
+
+#. sect1/sect2/title
+#: gist.sgml:44
+msgid "Built-in Operator Classes"
+msgstr "Classes d'opérateurs intégrées"
+
+#. sect1/sect2/para
+#: gist.sgml:47
+msgid ""
+"The core <productname>PostgreSQL</productname> distribution includes the "
+"<acronym>GiST</acronym> operator classes shown in <xref linkend=\"gist-"
+"builtin-opclasses-table\"/>. (Some of the optional modules described in <xref"
+" linkend=\"contrib\"/> provide additional <acronym>GiST</acronym> operator "
+"classes.)"
+msgstr ""
+"La distribution de <productname>PostgreSQL</productname> inclut les classes "
+"d'opérateur <acronym>GiST</acronym> indiquées dans <xref linkend=\"gist-"
+"builtin-opclasses-table\"/>. (Quelques modules optionnels décrits dans <xref "
+"linkend=\"contrib\"/> fournissent des classes d'opérateurs "
+"<acronym>GiST</acronym> supplémentaires.)"
+
+#. sect1/sect2/table/title
+#: gist.sgml:55
+msgid "Built-in <acronym>GiST</acronym> Operator Classes"
+msgstr "Classes d'opérateurs <acronym>GiST</acronym> internes"
+
+#. sect1/sect2/table/tgroup/thead/row/entry
+#: gist.sgml:62
+msgid "Name"
+msgstr "Nom"
+
+#. sect1/sect2/table/tgroup/thead/row/entry
+#: gist.sgml:63
+msgid "Indexable Operators"
+msgstr "Opérateurs indexables"
+
+#. sect1/sect2/table/tgroup/thead/row/entry
+#: gist.sgml:64
+msgid "Ordering Operators"
+msgstr "Opérateurs de tri"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:69
+msgid "<literal>box_ops</literal>"
+msgstr "<literal>box_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:70
+msgid "<literal>&lt;&lt; (box, box)</literal>"
+msgstr "<literal>&lt;&lt; (box, box)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:71
+msgid "<literal>&lt;-&gt; (box, point)</literal>"
+msgstr "<literal>&lt;-&gt; (box, point)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:73
+msgid "<literal>&amp;&lt; (box, box)</literal>"
+msgstr "<literal>&amp;&lt; (box, box)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:74
+msgid "<literal>&amp;&amp; (box, box)</literal>"
+msgstr "<literal>&amp;&amp; (box, box)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:75
+msgid "<literal>&amp;&gt; (box, box)</literal>"
+msgstr "<literal>&amp;&gt; (box, box)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:76
+msgid "<literal>&gt;&gt; (box, box)</literal>"
+msgstr "<literal>&gt;&gt; (box, box)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:77
+msgid "<literal>~= (box, box)</literal>"
+msgstr "<literal>~= (box, box)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:78
+msgid "<literal>@&gt; (box, box)</literal>"
+msgstr "<literal>@&gt; (box, box)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:79
+msgid "<literal>&lt;@ (box, box)</literal>"
+msgstr "<literal>&lt;@ (box, box)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:80
+msgid "<literal>&amp;&lt;| (box, box)</literal>"
+msgstr "<literal>&amp;&lt;| (box, box)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:81
+msgid "<literal>&lt;&lt;| (box, box)</literal>"
+msgstr "<literal>&lt;&lt;| (box, box)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:82
+msgid "<literal>|&gt;&gt; (box, box)</literal>"
+msgstr "<literal>|&gt;&gt; (box, box)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:83
+msgid "<literal>|&amp;&gt; (box, box)</literal>"
+msgstr "<literal>|&amp;&gt; (box, box)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:86
+msgid "<literal>circle_ops</literal>"
+msgstr "<literal>circle_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:87
+msgid "<literal>&lt;&lt; (circle, circle)</literal>"
+msgstr "<literal>&lt;&lt; (circle, circle)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:88
+msgid "<literal>&lt;-&gt; (circle, point)</literal>"
+msgstr "<literal>&lt;-&gt; (circle, point)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:90
+msgid "<literal>&amp;&lt; (circle, circle)</literal>"
+msgstr "<literal>&amp;&lt; (circle, circle)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:91
+msgid "<literal>&amp;&gt; (circle, circle)</literal>"
+msgstr "<literal>&amp;&gt; (circle, circle)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:92
+msgid "<literal>&gt;&gt; (circle, circle)</literal>"
+msgstr "<literal>&gt;&gt; (circle, circle)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:93
+msgid "<literal>&lt;@ (circle, circle)</literal>"
+msgstr "<literal>&lt;@ (circle, circle)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:94
+msgid "<literal>@&gt; (circle, circle)</literal>"
+msgstr "<literal>@&gt; (circle, circle)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:95
+msgid "<literal>~= (circle, circle)</literal>"
+msgstr "<literal>~= (circle, circle)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:96
+msgid "<literal>&amp;&amp; (circle, circle)</literal>"
+msgstr "<literal>&amp;&amp; (circle, circle)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:97
+msgid "<literal>|&gt;&gt; (circle, circle)</literal>"
+msgstr "<literal>|&gt;&gt; (circle, circle)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:98
+msgid "<literal>&lt;&lt;| (circle, circle)</literal>"
+msgstr "<literal>&lt;&lt;| (circle, circle)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:99
+msgid "<literal>&amp;&lt;| (circle, circle)</literal>"
+msgstr "<literal>&amp;&lt;| (circle, circle)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:100
+msgid "<literal>|&amp;&gt; (circle, circle)</literal>"
+msgstr "<literal>|&amp;&gt; (circle, circle)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:103
+msgid "<literal>inet_ops</literal>"
+msgstr "<literal>inet_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:104
+msgid "<literal>&lt;&lt; (inet, inet)</literal>"
+msgstr "<literal>&lt;&lt; (inet, inet)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:107
+msgid "<literal>&lt;&lt;= (inet, inet)</literal>"
+msgstr "<literal>&lt;&lt;= (inet, inet)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:108
+msgid "<literal>&gt;&gt; (inet, inet)</literal>"
+msgstr "<literal>&gt;&gt; (inet, inet)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:109
+msgid "<literal>&gt;&gt;= (inet, inet)</literal>"
+msgstr "<literal>&gt;&gt;= (inet, inet)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:110
+msgid "<literal>= (inet, inet)</literal>"
+msgstr "<literal>= (inet, inet)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:111
+msgid "<literal>&lt;&gt; (inet, inet)</literal>"
+msgstr "<literal>&lt;&gt; (inet, inet)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:112
+msgid "<literal>&lt; (inet, inet)</literal>"
+msgstr "<literal>&lt; (inet, inet)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:113
+msgid "<literal>&lt;= (inet, inet)</literal>"
+msgstr "<literal>&lt;= (inet, inet)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:114
+msgid "<literal>&gt; (inet, inet)</literal>"
+msgstr "<literal>&gt; (inet, inet)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:115
+msgid "<literal>&gt;= (inet, inet)</literal>"
+msgstr "<literal>&gt;= (inet, inet)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:116
+msgid "<literal>&amp;&amp; (inet, inet)</literal>"
+msgstr "<literal>&amp;&amp; (inet, inet)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:119
+msgid "<literal>multirange_ops</literal>"
+msgstr "<literal>multirange_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:120
+msgid "<literal>= (anymultirange, anymultirange)</literal>"
+msgstr "<literal>= (anymultirange, anymultirange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:123
+msgid "<literal>&amp;&amp; (anymultirange, anymultirange)</literal>"
+msgstr "<literal>&amp;&amp; (anymultirange, anymultirange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:124
+msgid "<literal>&amp;&amp; (anymultirange, anyrange)</literal>"
+msgstr "<literal>&amp;&amp; (anymultirange, anyrange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:125
+msgid "<literal>@&gt; (anymultirange, anyelement)</literal>"
+msgstr "<literal>@&gt; (anymultirange, anyelement)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:126
+msgid "<literal>@&gt; (anymultirange, anymultirange)</literal>"
+msgstr "<literal>@&gt; (anymultirange, anymultirange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:127
+msgid "<literal>@&gt; (anymultirange, anyrange)</literal>"
+msgstr "<literal>@&gt; (anymultirange, anyrange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:128
+msgid "<literal>&lt;@ (anymultirange, anymultirange)</literal>"
+msgstr "<literal>&lt;@ (anymultirange, anymultirange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:129
+msgid "<literal>&lt;@ (anymultirange, anyrange)</literal>"
+msgstr "<literal>&lt;@ (anymultirange, anyrange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:130
+msgid "<literal>&lt;&lt; (anymultirange, anymultirange)</literal>"
+msgstr "<literal>&lt;&lt; (anymultirange, anymultirange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:131
+msgid "<literal>&lt;&lt; (anymultirange, anyrange)</literal>"
+msgstr "<literal>&lt;&lt; (anymultirange, anyrange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:132
+msgid "<literal>&gt;&gt; (anymultirange, anymultirange)</literal>"
+msgstr "<literal>&gt;&gt; (anymultirange, anymultirange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:133
+msgid "<literal>&gt;&gt; (anymultirange, anyrange)</literal>"
+msgstr "<literal>&gt;&gt; (anymultirange, anyrange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:134
+msgid "<literal>&amp;&lt; (anymultirange, anymultirange)</literal>"
+msgstr "<literal>&amp;&lt; (anymultirange, anymultirange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:135
+msgid "<literal>&amp;&lt; (anymultirange, anyrange)</literal>"
+msgstr "<literal>&amp;&lt; (anymultirange, anyrange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:136
+msgid "<literal>&amp;&gt; (anymultirange, anymultirange)</literal>"
+msgstr "<literal>&amp;&gt; (anymultirange, anymultirange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:137
+msgid "<literal>&amp;&gt; (anymultirange, anyrange)</literal>"
+msgstr "<literal>&amp;&gt; (anymultirange, anyrange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:138
+msgid "<literal>-|- (anymultirange, anymultirange)</literal>"
+msgstr "<literal>-|- (anymultirange, anymultirange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:139
+msgid "<literal>-|- (anymultirange, anyrange)</literal>"
+msgstr "<literal>-|- (anymultirange, anyrange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:142
+msgid "<literal>point_ops</literal>"
+msgstr "<literal>point_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:143
+msgid "<literal>|&gt;&gt; (point, point)</literal>"
+msgstr "<literal>|&gt;&gt; (point, point)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:144
+msgid "<literal>&lt;-&gt; (point, point)</literal>"
+msgstr "<literal>&lt;-&gt; (point, point)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:146
+msgid "<literal>&lt;&lt; (point, point)</literal>"
+msgstr "<literal>&lt;&lt; (point, point)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:147
+msgid "<literal>&gt;&gt; (point, point)</literal>"
+msgstr "<literal>&gt;&gt; (point, point)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:148
+msgid "<literal>&lt;&lt;| (point, point)</literal>"
+msgstr "<literal>&lt;&lt;| (point, point)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:149
+msgid "<literal>~= (point, point)</literal>"
+msgstr "<literal>~= (point, point)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:150
+msgid "<literal>&lt;@ (point, box)</literal>"
+msgstr "<literal>&lt;@ (point, box)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:151
+msgid "<literal>&lt;@ (point, polygon)</literal>"
+msgstr "<literal>&lt;@ (point, polygon)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:152
+msgid "<literal>&lt;@ (point, circle)</literal>"
+msgstr "<literal>&lt;@ (point, circle)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:155
+msgid "<literal>poly_ops</literal>"
+msgstr "<literal>poly_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:156
+msgid "<literal>&lt;&lt; (polygon, polygon)</literal>"
+msgstr "<literal>&lt;&lt; (polygon, polygon)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:157
+msgid "<literal>&lt;-&gt; (polygon, point)</literal>"
+msgstr "<literal>&lt;-&gt; (polygon, point)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:159
+msgid "<literal>&amp;&lt; (polygon, polygon)</literal>"
+msgstr "<literal>&amp;&lt; (polygon, polygon)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:160
+msgid "<literal>&amp;&gt; (polygon, polygon)</literal>"
+msgstr "<literal>&amp;&gt; (polygon, polygon)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:161
+msgid "<literal>&gt;&gt; (polygon, polygon)</literal>"
+msgstr "<literal>&gt;&gt; (polygon, polygon)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:162
+msgid "<literal>&lt;@ (polygon, polygon)</literal>"
+msgstr "<literal>&lt;@ (polygon, polygon)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:163
+msgid "<literal>@&gt; (polygon, polygon)</literal>"
+msgstr "<literal>@&gt; (polygon, polygon)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:164
+msgid "<literal>~= (polygon, polygon)</literal>"
+msgstr "<literal>~= (polygon, polygon)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:165
+msgid "<literal>&amp;&amp; (polygon, polygon)</literal>"
+msgstr "<literal>&amp;&amp; (polygon, polygon)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:166
+msgid "<literal>&lt;&lt;| (polygon, polygon)</literal>"
+msgstr "<literal>&lt;&lt;| (polygon, polygon)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:167
+msgid "<literal>&amp;&lt;| (polygon, polygon)</literal>"
+msgstr "<literal>&amp;&lt;| (polygon, polygon)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:168
+msgid "<literal>|&amp;&gt; (polygon, polygon)</literal>"
+msgstr "<literal>|&amp;&gt; (polygon, polygon)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:169
+msgid "<literal>|&gt;&gt; (polygon, polygon)</literal>"
+msgstr "<literal>|&gt;&gt; (polygon, polygon)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:172
+msgid "<literal>range_ops</literal>"
+msgstr "<literal>range_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:173
+msgid "<literal>= (anyrange, anyrange)</literal>"
+msgstr "<literal>= (anyrange, anyrange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:176
+msgid "<literal>&amp;&amp; (anyrange, anyrange)</literal>"
+msgstr "<literal>&amp;&amp; (anyrange, anyrange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:177
+msgid "<literal>&amp;&amp; (anyrange, anymultirange)</literal>"
+msgstr "<literal>&amp;&amp; (anyrange, anymultirange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:178
+msgid "<literal>@&gt; (anyrange, anyelement)</literal>"
+msgstr "<literal>@&gt; (anyrange, anyelement)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:179
+msgid "<literal>@&gt; (anyrange, anyrange)</literal>"
+msgstr "<literal>@&gt; (anyrange, anyrange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:180
+msgid "<literal>@&gt; (anyrange, anymultirange)</literal>"
+msgstr "<literal>@&gt; (anyrange, anymultirange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:181
+msgid "<literal>&lt;@ (anyrange, anyrange)</literal>"
+msgstr "<literal>&lt;@ (anyrange, anyrange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:182
+msgid "<literal>&lt;@ (anyrange, anymultirange)</literal>"
+msgstr "<literal>&lt;@ (anyrange, anymultirange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:183
+msgid "<literal>&lt;&lt; (anyrange, anyrange)</literal>"
+msgstr "<literal>&lt;&lt; (anyrange, anyrange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:184
+msgid "<literal>&lt;&lt; (anyrange, anymultirange)</literal>"
+msgstr "<literal>&lt;&lt; (anyrange, anymultirange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:185
+msgid "<literal>&gt;&gt; (anyrange, anyrange)</literal>"
+msgstr "<literal>&gt;&gt; (anyrange, anyrange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:186
+msgid "<literal>&gt;&gt; (anyrange, anymultirange)</literal>"
+msgstr "<literal>&gt;&gt; (anyrange, anymultirange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:187
+msgid "<literal>&amp;&lt; (anyrange, anyrange)</literal>"
+msgstr "<literal>&amp;&lt; (anyrange, anyrange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:188
+msgid "<literal>&amp;&lt; (anyrange, anymultirange)</literal>"
+msgstr "<literal>&amp;&lt; (anyrange, anymultirange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:189
+msgid "<literal>&amp;&gt; (anyrange, anyrange)</literal>"
+msgstr "<literal>&amp;&gt; (anyrange, anyrange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:190
+msgid "<literal>&amp;&gt; (anyrange, anymultirange)</literal>"
+msgstr "<literal>&amp;&gt; (anyrange, anymultirange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:191
+msgid "<literal>-|- (anyrange, anyrange)</literal>"
+msgstr "<literal>-|- (anyrange, anyrange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:192
+msgid "<literal>-|- (anyrange, anymultirange)</literal>"
+msgstr "<literal>-|- (anyrange, anymultirange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:195
+msgid "<literal>tsquery_ops</literal>"
+msgstr "<literal>tsquery_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:196
+msgid "<literal>&lt;@ (tsquery, tsquery)</literal>"
+msgstr "<literal>&lt;@ (tsquery, tsquery)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:199
+msgid "<literal>@&gt; (tsquery, tsquery)</literal>"
+msgstr "<literal>@&gt; (tsquery, tsquery)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:201
+msgid "<literal>tsvector_ops</literal>"
+msgstr "<literal>tsvector_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: gist.sgml:202
+msgid "<literal>@@ (tsvector, tsquery)</literal>"
+msgstr "<literal>@@ (tsvector, tsquery)</literal>"
+
+#. sect1/sect2/para
+#: gist.sgml:210
+msgid ""
+"For historical reasons, the <literal>inet_ops</literal> operator class is not"
+" the default class for types <type>inet</type> and <type>cidr</type>. To use "
+"it, mention the class name in <command>CREATE INDEX</command>, for example"
+msgstr ""
+"Pour des raisons historiques, la classe d'opérateurs "
+"<literal>inet_ops</literal> n'est pas la classe par défaut pour les types "
+"<type>inet</type> et <type>cidr</type>. Pour l'utiliser, mentionnez le nom de"
+" la classe dans la commande <command>CREATE INDEX</command>, par exemple"
+
+#. sect1/sect2/title
+#: gist.sgml:222
+msgid "Extensibility"
+msgstr "Extensibilité"
+
+#. sect1/sect2/para
+#: gist.sgml:225
+msgid ""
+"Traditionally, implementing a new index access method meant a lot of "
+"difficult work. It was necessary to understand the inner workings of the "
+"database, such as the lock manager and Write-Ahead Log. The "
+"<acronym>GiST</acronym> interface has a high level of abstraction, requiring "
+"the access method implementer only to implement the semantics of the data "
+"type being accessed. The <acronym>GiST</acronym> layer itself takes care of "
+"concurrency, logging and searching the tree structure."
+msgstr ""
+"L'implantation d'une nouvelle méthode d'accès à un index a toujours été un "
+"travail complexe. Il est, en effet, nécessaire de comprendre le "
+"fonctionnement interne de la base de données, tel que le gestionnaire de "
+"verrous ou le WAL."
+
+#. sect1/sect2/para
+#: gist.sgml:235
+msgid ""
+"This extensibility should not be confused with the extensibility of the other"
+" standard search trees in terms of the data they can handle. For example, "
+"<productname>PostgreSQL</productname> supports extensible B-trees and hash "
+"indexes. That means that you can use <productname>PostgreSQL</productname> to"
+" build a B-tree or hash over any data type you want. But B-trees only support"
+" range predicates (<literal>&lt;</literal>, <literal>=</literal>, "
+"<literal>&gt;</literal>), and hash indexes only support equality queries."
+msgstr ""
+"L'interface <acronym>GiST</acronym> dispose d'un haut niveau d'abstraction, "
+"ce qui autorise le codeur de la méthode d'accès à ne coder que la sémantique "
+"du type de données accédé. La couche <acronym>GiST</acronym> se charge elle-"
+"même de la gestion des accès concurrents, des traces et de la recherche dans "
+"la structure en arbre."
+
+#. sect1/sect2/para
+#: gist.sgml:246
+msgid ""
+"So if you index, say, an image collection with a "
+"<productname>PostgreSQL</productname> B-tree, you can only issue queries such"
+" as <quote>is imagex equal to imagey</quote>, <quote>is imagex less than "
+"imagey</quote> and <quote>is imagex greater than imagey</quote>. Depending on"
+" how you define <quote>equals</quote>, <quote>less than</quote> and "
+"<quote>greater than</quote> in this context, this could be useful. However, "
+"by using a <acronym>GiST</acronym> based index, you could create ways to ask "
+"domain-specific questions, perhaps <quote>find all images of horses</quote> "
+"or <quote>find all over-exposed images</quote>."
+msgstr ""
+"Cette extensibilité n'est pas comparable à celle des autres arbres de "
+"recherche standard en termes de données gérées. Par exemple, "
+"<productname>PostgreSQL</productname> supporte les B-trees et les index de "
+"hachage extensibles. Cela signifie qu'il est possible d'utiliser "
+"<productname>PostgreSQL</productname> pour construire un B-tree ou un hachage"
+" sur tout type de données. Mais, les B-trees ne supportent que les prédicats "
+"d'échelle (<literal>&lt;</literal>, <literal>=</literal>, "
+"<literal>&gt;</literal>), les index de hachage que les requêtes d'égalité."
+
+#. sect1/sect2/para
+#: gist.sgml:258
+msgid ""
+"All it takes to get a <acronym>GiST</acronym> access method up and running is"
+" to implement several user-defined methods, which define the behavior of keys"
+" in the tree. Of course these methods have to be pretty fancy to support "
+"fancy queries, but for all the standard queries (B-trees, R-trees, etc.) "
+"they're relatively straightforward. In short, <acronym>GiST</acronym> "
+"combines extensibility along with generality, code reuse, and a clean "
+"interface."
+msgstr ""
+"Donc, lors de l'indexation d'une collection d'images, par exemple, avec un "
+"B-tree <productname>PostgreSQL</productname>, seules peuvent être lancées des"
+" requêtes de type <quote>est-ce que imagex est égale à imagey</quote>, "
+"<quote>est-ce que imagex est plus petite que imagey</quote> et <quote>est-ce "
+"que imagex est plus grande que imagey</quote>. En fonction de la définition "
+"donnée à <quote>égale à</quote>, <quote>inférieure à</quote> ou "
+"<quote>supérieure à</quote>, cela peut avoir une utilité. Néanmoins, "
+"l'utilisation d'un index basé sur <acronym>GiST</acronym> permet de créer de "
+"nombreuses possibilités de poser des questions spécifiques au domaine, telles"
+" que <quote>trouver toutes les images de chevaux</quote> ou <quote>trouver "
+"toutes les images surexposées</quote>."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: gist.sgml:298
+msgid "<function>consistent</function>"
+msgstr "<function>consistent</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:301
+msgid ""
+"Given an index entry <literal>p</literal> and a query value "
+"<literal>q</literal>, this function determines whether the index entry is "
+"<quote>consistent</quote> with the query; that is, could the predicate "
+"<quote><replaceable>indexed_column</replaceable> "
+"<replaceable>indexable_operator</replaceable> <literal>q</literal></quote> be"
+" true for any row represented by the index entry? For a leaf index entry this"
+" is equivalent to testing the indexable condition, while for an internal tree"
+" node this determines whether it is necessary to scan the subtree of the "
+"index represented by the tree node. When the result is "
+"<literal>true</literal>, a <literal>recheck</literal> flag must also be "
+"returned. This indicates whether the predicate is certainly true or only "
+"possibly true. If <literal>recheck</literal> = <literal>false</literal> then "
+"the index has tested the predicate condition exactly, whereas if "
+"<literal>recheck</literal> = <literal>true</literal> the row is only a "
+"candidate match. In that case the system will automatically evaluate the "
+"<replaceable>indexable_operator</replaceable> against the actual row value to"
+" see if it is really a match. This convention allows <acronym>GiST</acronym> "
+"to support both lossless and lossy index structures."
+msgstr ""
+"Étant donné une entrée d'index <literal>p</literal> et une valeur de requête "
+"<literal>q</literal>, cette fonction détermine si l'entrée de l'index est "
+"cohérente (<quote>consistent</quote> en anglais) avec la requête&nbsp;; "
+"c'est-à-dire, est-ce que le prédicat "
+"<quote><replaceable>colonne_indexée</replaceable> "
+"<replaceable>opérateur_indexable</replaceable> <literal>q</literal></quote> "
+"soit vrai pour toute ligne représentée par l'entrée de l'index&nbsp;? Pour "
+"une entrée de l'index de type feuille, c'est l'équivalent pour tester la "
+"condition indexable, alors que pour un nœud interne de l'arbre, ceci "
+"détermine s'il est nécessaire de parcourir le sous-arbre de l'index "
+"représenté par le nœud. Quand le résultat est <literal>true</literal>, un "
+"drapeau <literal>recheck</literal> doit aussi être renvoyé. Ceci indique si "
+"le prédicat est vrai à coup sûr ou seulement peut-être vrai. Si "
+"<literal>recheck</literal> = <literal>false</literal>, alors l'index a testé "
+"exactement la condition du prédicat, alors que si <literal>recheck</literal> "
+"= <literal>true</literal>, la ligne est seulement un correspondance de "
+"candidat. Dans ce cas, le système évaluera automatiquement "
+"l'<replaceable>opérateur_indexable</replaceable> avec la valeur actuelle de "
+"la ligne pour voir s'il s'agit réellement d'une correspondance. Cette "
+"convention permet à <acronym>GiST</acronym> de supporter à la fois les "
+"structures sans pertes et celles avec perte de l'index."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:323 gist.sgml:398 gist.sgml:503 gist.sgml:571 gist.sgml:611
+#: gist.sgml:665 gist.sgml:778 gist.sgml:830 gist.sgml:909 gist.sgml:977
+#: gist.sgml:1141 gist.sgml:1222
+msgid ""
+"The <acronym>SQL</acronym> declaration of the function must look like this:"
+msgstr ""
+"La déclaration <acronym>SQL</acronym> de la fonction doit ressembler à "
+"ceci&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:332 gist.sgml:407 gist.sgml:512 gist.sgml:580 gist.sgml:620
+#: gist.sgml:674 gist.sgml:787 gist.sgml:839
+msgid "And the matching code in the C module could then follow this skeleton:"
+msgstr ""
+"Et le code correspondant dans le module C peut alors suivre ce "
+"squelette&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:365
+msgid ""
+"Here, <varname>key</varname> is an element in the index and "
+"<varname>query</varname> the value being looked up in the index. The "
+"<literal>StrategyNumber</literal> parameter indicates which operator of your "
+"operator class is being applied &mdash; it matches one of the operator "
+"numbers in the <command>CREATE OPERATOR CLASS</command> command."
+msgstr ""
+"Ici, <varname>key</varname> est un élément dans l'index et "
+"<varname>query</varname> la valeur la recherchée dans l'index. Le paramètre "
+"<literal>StrategyNumber</literal> indique l'opérateur appliqué de votre "
+"classe d'opérateurs. Il correspond à un des nombres d'opérateurs dans la "
+"commande <command>CREATE OPERATOR CLASS</command>."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:373
+msgid ""
+"Depending on which operators you have included in the class, the data type of"
+" <varname>query</varname> could vary with the operator, since it will be "
+"whatever type is on the right-hand side of the operator, which might be "
+"different from the indexed data type appearing on the left-hand side. (The "
+"above code skeleton assumes that only one type is possible; if not, fetching "
+"the <varname>query</varname> argument value would have to depend on the "
+"operator.) It is recommended that the SQL declaration of the "
+"<function>consistent</function> function use the opclass's indexed data type "
+"for the <varname>query</varname> argument, even though the actual type might "
+"be something else depending on the operator."
+msgstr ""
+"Suivant les opérateurs inclus dans la classe, le type de données de "
+"<varname>query</varname> pourrait varier avec l'opérateur car il sera du type"
+" de ce qui se trouver sur le côté droit de l'opérateur, qui pourrait être "
+"différent du type de la donnée indexée apparaissant du côté gauche. (Le "
+"squelette de code ci-dessus suppose qu'un seul type est possible&nbsp;; dans "
+"le cas contraire, récupérer la valeur de l'argument <varname>query</varname> "
+"pourrait devoir dépendre de l'opérateur.) Il est recommendé que la "
+"déclaration SQL de la fonction <function>consistent</function> utilise le "
+"type de la donnée indexée de la classe d'opérateurs pour l'argument "
+"<varname>query</varname>, même si le type réel pourrait être différent "
+"suivant l'opérateur."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: gist.sgml:389
+msgid "<function>union</function>"
+msgstr "<function>union</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:392
+msgid ""
+"This method consolidates information in the tree. Given a set of entries, "
+"this function generates a new index entry that represents all the given "
+"entries."
+msgstr ""
+"Cette méthode consolide l'information dans l'arbre. Suivant un ensemble "
+"d'entrées, cette fonction génère une nouvelle entrée d'index qui représente "
+"toutes les entrées données."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:447
+msgid ""
+"As you can see, in this skeleton we're dealing with a data type where "
+"<literal>union(X, Y, Z) = union(union(X, Y), Z)</literal>. It's easy enough "
+"to support data types where this is not the case, by implementing the proper "
+"union algorithm in this <acronym>GiST</acronym> support method."
+msgstr ""
+"Comme vous pouvez le voir dans ce squelette, nous gérons un type de données "
+"où <literal>union(X, Y, Z) = union(union(X, Y), Z)</literal>. C'est assez "
+"simple pour supporter les types de données où ce n'est pas le cas, en "
+"implantant un autre algorithme d'union dans cette méthode de support "
+"<acronym>GiST</acronym>."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:455
+msgid ""
+"The result of the <function>union</function> function must be a value of the "
+"index's storage type, whatever that is (it might or might not be different "
+"from the indexed column's type). The <function>union</function> function "
+"should return a pointer to newly <function>palloc()</function>ed memory. You "
+"can't just return the input value as-is, even if there is no type change."
+msgstr ""
+"Le résultat de la fonction <function>union</function> doit être une valeur du"
+" type de stockage de l'index, quelqu'il soit (il pourrait être ou non "
+"différent du type de la colonne indexée). La fonction "
+"<function>union</function> doit renvoyer un pointeur vers la mémoire "
+"nouvellement allouée avec <function>palloc()</function>. Vous ne pouvez pas "
+"seulement renvoyer la valeur en entrée directement, même s'il n'y a pas de "
+"changement de type."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:464
+msgid ""
+"As shown above, the <function>union</function> function's first "
+"<type>internal</type> argument is actually a "
+"<structname>GistEntryVector</structname> pointer. The second argument is a "
+"pointer to an integer variable, which can be ignored. (It used to be required"
+" that the <function>union</function> function store the size of its result "
+"value into that variable, but this is no longer necessary.)"
+msgstr ""
+"Comme indiqué ci-dessus, le premier argument <type>internal</type> de la "
+"fonction <function>union</function> est en réalité un pointeur "
+"<structname>GistEntryVector</structname>. Le deuxième argument est un "
+"pointeur vers une variable entière qui peut être ignorée. (Il était requis "
+"que la fonction <function>union</function> enregistre la taille de sa valeur "
+"résultat dans cette variable, mais ce n'est plus nécessaire.)"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: gist.sgml:475
+msgid "<function>compress</function>"
+msgstr "<function>compress</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:478
+msgid ""
+"Converts a data item into a format suitable for physical storage in an index "
+"page. If the <function>compress</function> method is omitted, data items are "
+"stored in the index without modification."
+msgstr ""
+"Convertit l'élément de données dans un format compatible avec le stockage "
+"physique dans une page d'index. Si la méthode <function>compress</function> "
+"est omise, les éléments des données sont enregistrés dans l'index sans "
+"modification."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:546
+msgid ""
+"You have to adapt <replaceable>compressed_data_type</replaceable> to the "
+"specific type you're converting to in order to compress your leaf nodes, of "
+"course."
+msgstr ""
+"Vous devez adapter <replaceable>compressed_data_type</replaceable> au type "
+"spécifique que vous essayez d'obtenir pour compresser les nœuds finaux."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: gist.sgml:554
+msgid "<function>decompress</function>"
+msgstr "<function>decompress</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:557
+msgid ""
+"Converts the stored representation of a data item into a format that can be "
+"manipulated by the other GiST methods in the operator class. If the "
+"<function>decompress</function> method is omitted, it is assumed that the "
+"other GiST methods can work directly on the stored data format. "
+"(<function>decompress</function> is not necessarily the reverse of the "
+"<function>compress</function> method; in particular, if "
+"<function>compress</function> is lossy then it's impossible for "
+"<function>decompress</function> to exactly reconstruct the original data. "
+"<function>decompress</function> is not necessarily equivalent to "
+"<function>fetch</function>, either, since the other GiST methods might not "
+"require full reconstruction of the data.)"
+msgstr ""
+"Convertit la représentation enregistrée d'un élément des données dans un "
+"format manipulable par les autres méthodes GiST dans la classe d'opérateur. "
+"Si la méthode <function>decompress</function> est omise, il est supposé que "
+"les autres méthodes GiST peuvent fonctionner directement dans le format de la"
+" donnée. (<function>decompress</function> n'est pas nécessairement l'inverse "
+"de la méthode <function>compress</function>&nbsp;; en particulier, si "
+"<function>compress</function> est à perte, alors il est impossible pour "
+"<function>decompress</function> de reconstruire exactement la donnée "
+"originale. <function>decompress</function> n'est pas nécessairement "
+"équivalent à <function>fetch</function>, car les autres méthodes GiST "
+"pourraient ne pas nécessiter la reconstruction complète des données.)"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:592
+msgid ""
+"The above skeleton is suitable for the case where no decompression is needed."
+" (But, of course, omitting the method altogether is even easier, and is "
+"recommended in such cases.)"
+msgstr ""
+"Le squelette ci-dessus est convenable dans le cas iù aucune décompression "
+"n'est nécessaire. (Mais, bien sûr, omettre la méthode est encore plus simple "
+"et même recommendé dans ce cas.)"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: gist.sgml:600
+msgid "<function>penalty</function>"
+msgstr "<function>penalty</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:603
+msgid ""
+"Returns a value indicating the <quote>cost</quote> of inserting the new entry"
+" into a particular branch of the tree. Items will be inserted down the path "
+"of least <function>penalty</function> in the tree. Values returned by "
+"<function>penalty</function> should be non-negative. If a negative value is "
+"returned, it will be treated as zero."
+msgstr ""
+"Renvoie une valeur indiquant le <quote>coût</quote> d'insertion d'une "
+"nouvelle entrée dans une branche particulière de l'arbre. Les éléments seront"
+" insérés dans l'ordre des pénalités moindres (<function>penalty</function>) "
+"de l'arbre. Les valeurs renvoyées par <function>penalty</function> doivent "
+"être positives ou nulles. Si une valeur négative est renvoyée, elle sera "
+"traitée comme valant zéro."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:639
+msgid ""
+"For historical reasons, the <function>penalty</function> function doesn't "
+"just return a <type>float</type> result; instead it has to store the value at"
+" the location indicated by the third argument. The return value per se is "
+"ignored, though it's conventional to pass back the address of that argument."
+msgstr ""
+"Pour des raisons historiques, la fonction <function>penalty</function> ne "
+"renvoie pas seulement un résultat de type <type>float</type>&nbsp;; à la "
+"place, il enregistre la valeur à l'emplacement indiqué par le troisième "
+"argument. La valeur de retour est ignorée, bien que, par convention, "
+"l'adresse de l'argument est renvoyée."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:647
+msgid ""
+"The <function>penalty</function> function is crucial to good performance of "
+"the index. It'll get used at insertion time to determine which branch to "
+"follow when choosing where to add the new entry in the tree. At query time, "
+"the more balanced the index, the quicker the lookup."
+msgstr ""
+"La fonction <function>penalty</function> est crucial pour de bonnes "
+"performances de l'index. Elle sera utilisée lors de l'insertion pour "
+"déterminer la branche à suivre pour savoir où ajouter la nouvelle entrée dans"
+" l'arbre. Lors de l'exécution de la requête, plus l'arbre sera bien balancé, "
+"plus l'exécution sera rapide."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: gist.sgml:656
+msgid "<function>picksplit</function>"
+msgstr "<function>picksplit</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:659
+msgid ""
+"When an index page split is necessary, this function decides which entries on"
+" the page are to stay on the old page, and which are to move to the new page."
+msgstr ""
+"Quand une division de page est nécessaire pour un index, cette fonction "
+"décide des entrées de la page qui resteront sur l'ancienne page et de celles "
+"qui seront déplacées sur la nouvelle page."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:752
+msgid ""
+"Notice that the <function>picksplit</function> function's result is delivered"
+" by modifying the passed-in <structname>v</structname> structure. The return "
+"value per se is ignored, though it's conventional to pass back the address of"
+" <structname>v</structname>."
+msgstr ""
+"Notez que le résultat de la fonction <function>picksplit</function> est "
+"fourni en modifiant la structure <structname>v</structname> en référence. La "
+"valeur de retour réelle est ignorée, bien que la convention est de passer "
+"l'adresse de <structname>v</structname>."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:759
+msgid ""
+"Like <function>penalty</function>, the <function>picksplit</function> "
+"function is crucial to good performance of the index. Designing suitable "
+"<function>penalty</function> and <function>picksplit</function> "
+"implementations is where the challenge of implementing well-performing "
+"<acronym>GiST</acronym> indexes lies."
+msgstr ""
+"Comme <function>penalty</function>, la fonction "
+"<function>picksplit</function> est cruciale pour de bonnes performances de "
+"l'index. Concevoir des implantations convenables des fonctions "
+"<function>penalty</function> et <function>picksplit</function> est le "
+"challenge d'un index <acronym>GiST</acronym> performant."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: gist.sgml:769
+msgid "<function>same</function>"
+msgstr "<function>same</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:772
+msgid ""
+"Returns true if two index entries are identical, false otherwise. (An "
+"<quote>index entry</quote> is a value of the index's storage type, not "
+"necessarily the original indexed column's type.)"
+msgstr ""
+"Renvoie true si les deux entrées de l'index sont identiques, faux sinon. (Un "
+"<quote>enregistrement d'index</quote> est une valeur du type de stockage de "
+"l'index, pas nécessairement le type original de la colonne indexée.)"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:804
+msgid ""
+"For historical reasons, the <function>same</function> function doesn't just "
+"return a Boolean result; instead it has to store the flag at the location "
+"indicated by the third argument. The return value per se is ignored, though "
+"it's conventional to pass back the address of that argument."
+msgstr ""
+"Pour des raisons historiques, la fonction <function>same</function> ne "
+"renvoie pas seulement un résultat booléen&nbsp;; à la place, il doit "
+"enregistrer le drapeau à l'emplacement indiqué par le troisième argument. La "
+"valeur de retour est ignoré, bien qu'il soit par convention de passer "
+"l'adresse de cet argument."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: gist.sgml:814
+msgid "<function>distance</function>"
+msgstr "<function>distance</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:817
+msgid ""
+"Given an index entry <literal>p</literal> and a query value "
+"<literal>q</literal>, this function determines the index entry's "
+"<quote>distance</quote> from the query value. This function must be supplied "
+"if the operator class contains any ordering operators. A query using the "
+"ordering operator will be implemented by returning index entries with the "
+"smallest <quote>distance</quote> values first, so the results must be "
+"consistent with the operator's semantics. For a leaf index entry the result "
+"just represents the distance to the index entry; for an internal tree node, "
+"the result must be the smallest distance that any child entry could have."
+msgstr ""
+"À partir d'une entrée d'index <literal>p</literal> et une valeur recherchée "
+"<literal>q</literal>, cette fonction détermine la <quote>distance</quote> "
+"entre l'entrée de l'index et la valeur recherchée. Cette fonction doit être "
+"fournie si la classe d'opérateurs contient des opérateurs de tri. Une requête"
+" utilisant l'opérateur de tri sera implémentée en renvoyant les entrées "
+"d'index dont les valeurs de <quote>distance</quote> sont les plus petites, "
+"donc les résultats doivent être cohérents avec la sémantique de l'opérateur. "
+"Pour une entrée d'index de type feuille, le résultat représente seulement la "
+"distance vers l'entrée d'index. Pour un nœud de l'arbre interne, le résultat "
+"doit être la plus petite distance que toute entrée enfant représente."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:865
+msgid ""
+"The arguments to the <function>distance</function> function are identical to "
+"the arguments of the <function>consistent</function> function."
+msgstr ""
+"Les arguments de la fonction <function>distance</function> sont identiques "
+"aux arguments de la fonction <function>consistent</function>."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:870
+msgid ""
+"Some approximation is allowed when determining the distance, so long as the "
+"result is never greater than the entry's actual distance. Thus, for example, "
+"distance to a bounding box is usually sufficient in geometric applications. "
+"For an internal tree node, the distance returned must not be greater than the"
+" distance to any of the child nodes. If the returned distance is not exact, "
+"the function must set <literal>*recheck</literal> to true. (This is not "
+"necessary for internal tree nodes; for them, the calculation is always "
+"assumed to be inexact.) In this case the executor will calculate the accurate"
+" distance after fetching the tuple from the heap, and reorder the tuples if "
+"necessary."
+msgstr ""
+"Quelques approximations sont autorisées pour déterminer la distance, pour que"
+" le résultat ne soit jamais plus grand que la distance réelle de l'entrée. De"
+" ce fait, par exemple, une distance dans une <foreignphrase>bounding "
+"box</foreignphrase> est généralement suffisante dans les applications "
+"géométriques. Pour un nœud d'un arbre interne, la distance renvoyée ne doit "
+"pas être plus grande que la distance vers tous les nœuds cibles. Si la "
+"distance renvoyée n'est pas exacte, la fonction doit configurer "
+"<literal>*recheck</literal> à true. (Ceci n'est pas nécessaire pour les nœuds"
+" de l'arbre interne&nbsp;; en ce qui les concerne, le calcul est supposé "
+"toujours inexact.) Dans ce cas, l'exécuteur calculera la distance précise "
+"après la récupération de la ligne à partir de la pile, et réordonnera les "
+"lignes si nécessaires."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:883
+msgid ""
+"If the distance function returns <literal>*recheck = true</literal> for any "
+"leaf node, the original ordering operator's return type must be "
+"<type>float8</type> or <type>float4</type>, and the distance function's "
+"result values must be comparable to those of the original ordering operator, "
+"since the executor will sort using both distance function results and "
+"recalculated ordering-operator results. Otherwise, the distance function's "
+"result values can be any finite <type>float8</type> values, so long as the "
+"relative order of the result values matches the order returned by the "
+"ordering operator. (Infinity and minus infinity are used internally to handle"
+" cases such as nulls, so it is not recommended that "
+"<function>distance</function> functions return these values.)"
+msgstr ""
+"Si la fonction distance renvoie <literal>*recheck = true</literal> pour tout "
+"nœud feuille, le type de retour de l'opération de tri original doit être "
+"<type>float8</type> ou <type>float4</type>, et les valeurs résultats de la "
+"fonction distance doivent être comparables à ceux de l'opérateur original de "
+"tri, car l'exécuteur triera en utilisant les résultats de la fonction de "
+"distance et les résultats recalculés de l'opérateur de tri. Dans le cas "
+"contraire, les valeurs de résultats de la fonction distance peuvent être "
+"toute valeur <type>float8</type> finie, tant est que l'ordre relatif des "
+"valeurs résultats correspond à l'ordre renvoyé par l'opérateur de tri. "
+"(l'infinité, positif comme négatif, est utilisé en interne pour gérer des cas"
+" comme les valeurs NULL, donc il n'est pas recommandé que les fonctions "
+"<function>distance</function> renvoient ces valeurs.)"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: gist.sgml:900
+msgid "<function>fetch</function>"
+msgstr "<function>fetch</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:903
+msgid ""
+"Converts the compressed index representation of a data item into the original"
+" data type, for index-only scans. The returned data must be an exact, non-"
+"lossy copy of the originally indexed value."
+msgstr ""
+"Convertit la représentation compressée de l'index pour un élément de données "
+"vers le type de données original pour les parcours d'index seuls. Les données"
+" renvoyées doivent être une copie exacte, sans perte de la valeur indexée à "
+"l'origine."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:918
+msgid ""
+"The argument is a pointer to a <structname>GISTENTRY</structname> struct. On "
+"entry, its <structfield>key</structfield> field contains a non-NULL leaf "
+"datum in compressed form. The return value is another "
+"<structname>GISTENTRY</structname> struct, whose "
+"<structfield>key</structfield> field contains the same datum in its original,"
+" uncompressed form. If the opclass's compress function does nothing for leaf "
+"entries, the <function>fetch</function> method can return the argument as-is."
+" Or, if the opclass does not have a compress function, the "
+"<function>fetch</function> method can be omitted as well, since it would "
+"necessarily be a no-op."
+msgstr ""
+"L'argument est un pointeur vers une structure "
+"<structname>GISTENTRY</structname>. En entrée, son champ "
+"<structfield>key</structfield> contient une donnée non NULL compressée. La "
+"valeur de retour est une autre structure <structname>GISTENTRY</structname> "
+"dont le champ <structfield>key</structfield> contient la même donnée que "
+"l'original, mais non compressée. Si la fonction de compression de la classe "
+"d'opérateurs ne fait rien pour les enregistrements feuilles, la méthode "
+"<function>fetch</function> peut renvoyer l'argument tel quel. Ou, si la "
+"classe d'opérateurs n'a pas de fonction de compression, la méthode "
+"<function>fetch</function> peut aussi être omise car elle ne ferait rien de "
+"toute façon."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:930 gist.sgml:1162 gist.sgml:1240
+msgid "The matching code in the C module could then follow this skeleton:"
+msgstr ""
+"Le code correspondant dans le module C doit alors suivre ce squelette&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:960
+msgid ""
+"If the compress method is lossy for leaf entries, the operator class cannot "
+"support index-only scans, and must not define a <function>fetch</function> "
+"function."
+msgstr ""
+"Si la méthode de compression est à perte pour les entrées feuilles, la classe"
+" d'opérateurs ne supporte pas les parcours d'index seuls, et ne doit pas "
+"définir une fonction <function>fetch</function>."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: gist.sgml:969
+msgid "<function>options</function>"
+msgstr "<function>options</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:972
+msgid ""
+"Allows definition of user-visible parameters that control operator class "
+"behavior."
+msgstr ""
+"Permet la définition des paramètres visibles par l'utilisateur et contrôlant "
+"le comportement des classes d'opérateurs."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:988
+msgid ""
+"The function is passed a pointer to a <structname>local_relopts</structname> "
+"struct, which needs to be filled with a set of operator class specific "
+"options. The options can be accessed from other support functions using the "
+"<literal>PG_HAS_OPCLASS_OPTIONS()</literal> and "
+"<literal>PG_GET_OPCLASS_OPTIONS()</literal> macros."
+msgstr ""
+"La fonction se voit fournie un pointeur vers une structure "
+"<structname>local_relopts</structname> qui doit être remplie avec un ensemble"
+" d'options spécifiques à une classe d'opérateurs. Les options sont "
+"accessibles à partir des autres fonctions de support en utilisant les macros "
+"<literal>PG_HAS_OPCLASS_OPTIONS()</literal> et "
+"<literal>PG_GET_OPCLASS_OPTIONS()</literal>."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:996
+msgid ""
+"An example implementation of my_options() and parameters use from other "
+"support functions are given below:"
+msgstr ""
+"Un exemple d'implémentation de my_options() et de l'utilisation des "
+"paramètres depuis une autre fonction support est donné ci-dessous&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:1115
+msgid ""
+"Since the representation of the key in <acronym>GiST</acronym> is flexible, "
+"it may depend on user-specified parameters. For instance, the length of key "
+"signature may be specified. See <literal>gtsvector_options()</literal> for "
+"example."
+msgstr ""
+"Comme la représentation de la clé dans <acronym>GiST</acronym> est flexible, "
+"elle peut dépendre des paramètres définis par l'utilisateur. Voir "
+"<literal>gtsvector_options()</literal> pour exemple."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: gist.sgml:1124
+msgid "<function>sortsupport</function>"
+msgstr "<function>sortsupport</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:1127
+msgid ""
+"Returns a comparator function to sort data in a way that preserves locality. "
+"It is used by <command>CREATE INDEX</command> and <command>REINDEX</command> "
+"commands. The quality of the created index depends on how well the sort order"
+" determined by the comparator function preserves locality of the inputs."
+msgstr ""
+"Renvoie une fonction de comparaison pour trier lesdonnées d'une façon qui "
+"préserve l'emplacement. Elle est utilisée par les commandes <command>CREATE "
+"INDEX</command> et <command>REINDEX</command>. La qualité de l'index créé "
+"dépend decomment l'ordre de tri déterminé par la fonction de comparaison "
+"préserve l'emplacement des entrées."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:1134
+msgid ""
+"The <function>sortsupport</function> method is optional. If it is not "
+"provided, <command>CREATE INDEX</command> builds the index by inserting each "
+"tuple to the tree using the <function>penalty</function> and "
+"<function>picksplit</function> functions, which is much slower."
+msgstr ""
+"La méthode <function>sortsupport</function> est optionnelle. Si elle n'est "
+"pas fournie, <command>CREATE INDEX</command> construit l'index en insérant "
+"chaque ligne dans l'arbre en utilisant les fonctions "
+"<function>penalty</function> et <function>picksplit</function>, qui sont plus"
+" lentes."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:1151
+msgid ""
+"The argument is a pointer to a <structname>SortSupport</structname> struct. "
+"At a minimum, the function must fill in its comparator field. The comparator "
+"takes three arguments: two Datums to compare, and a pointer to the "
+"<structname>SortSupport</structname> struct. The Datums are the two indexed "
+"values in the format that they are stored in the index; that is, in the "
+"format returned by the <function>compress</function> method. The full API is "
+"defined in <filename>src/include/utils/sortsupport.h</filename>."
+msgstr ""
+"L'argument est un pointeur vers une structure "
+"<structname>SortSupport</structname>. Au minimum, la fonction doit remplir "
+"son champ de comparaison. La fonction prends trois arguments&nbsp;: deux "
+"Datums à comparer, et un pointeur vers la structure "
+"<structname>SortSupport</structname>. Les Datums sont les deux valeurs "
+"indexées dans le format où elles sont stockées dans l'index&nbsp;; c'est-à-"
+"dire dans le format renvoyé par la méthode <function>compress</function>. "
+"L'API complète est définie dans "
+"<filename>src/include/utils/sortsupport.h</filename>."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: gist.sgml:1192
+msgid "<function>translate_cmptype</function>"
+msgstr "<function>translate_cmptype</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:1195
+msgid ""
+"Given a <literal>CompareType</literal> value from "
+"<filename>src/include/access/cmptype.h</filename>, returns a strategy number "
+"used by this operator class for matching functionality. The function should "
+"return <literal>InvalidStrategy</literal> if the operator class has no "
+"matching strategy."
+msgstr ""
+"En partant d'une valeur <literal>CompareType</literal> provenant de "
+"<filename>src/include/access/cmptype.h</filename>, renvoie un numéro de "
+"stratégie utilisé par cette classe d'opérateur pour la fonctionnalité "
+"correspondante. La fonction doit renvoyer <literal>InvalidStrategy</literal> "
+"si la classe d'opérateur n'a pas une stratégie associée."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:1203
+msgid ""
+"This is used for temporal index constraints (i.e., <literal>PRIMARY "
+"KEY</literal> and <literal>UNIQUE</literal>). If the operator class provides "
+"this function and it returns results for <literal>COMPARE_EQ</literal>, it "
+"can be used in the non-<literal>WITHOUT OVERLAPS</literal> part(s) of an "
+"index constraint."
+msgstr ""
+"C'est utilise pour les contraintes d'index temporel (c'est-à-dire "
+"<literal>PRIMARY KEY</literal> et <literal>UNIQUE</literal>). Si la classe "
+"d'opérateur fournit cette fonction et qu'elle renvoie des résultats pour "
+"<literal>COMPARE_EQ</literal>, elle peut être utilisée dans des parties non "
+"<literal>WITHOUT OVERLAPS</literal> d'une contrainte d'index."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:1211
+msgid ""
+"This support function corresponds to the index access method callback "
+"function <structfield>amtranslatecmptype</structfield> (see <xref "
+"linkend=\"index-functions\"/>). The "
+"<structfield>amtranslatecmptype</structfield> callback function for GiST "
+"indexes merely calls down to the <function>translate_cmptype</function> "
+"support function of the respective operator family, since the GiST index "
+"access method has no fixed strategy numbers itself."
+msgstr ""
+"Cette fonction de support correspond à la fonction callback "
+"<structfield>amtranslatecmptype</structfield> des méthodes d'accès aux index "
+"(voir <xref linkend=\"index-functions\"/>). La fonction callback "
+"<structfield>amtranslatecmptype</structfield> pour les index GiST fait appel "
+"simplement à la fonction de support <function>translate_cmptype</function> de"
+" la famille d'opérateur respective, car la méthode d'accès aux index GiST n'a"
+" pas de numéro de stratégie fixé."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:1232
+msgid "And the operator family registration must look like this:"
+msgstr ""
+"et l'enregistrement de la famille d'opérateur doit ressembler à ceci&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: gist.sgml:1263
+msgid ""
+"One translation function is provided by "
+"<productname>PostgreSQL</productname>: "
+"<literal>gist_translate_cmptype_common</literal> is for operator classes that"
+" use the <literal>RT*StrategyNumber</literal> constants. The "
+"<literal>btree_gist</literal> extension defines a second translation "
+"function, <literal>gist_translate_cmptype_btree</literal>, for operator "
+"classes that use the <literal>BT*StrategyNumber</literal> constants."
+msgstr ""
+"Une fonction de traduction est fournie par "
+"<productname>PostgreSQL</productname>&nbsp;: "
+"<literal>gist_translate_cmptype_common</literal> est pour les classes "
+"d'opérateur qui utilisent les constantes "
+"<literal>RT*StrategyNumber</literal>. L'extension "
+"<literal>btree_gist</literal> fournit une deuxième fonction de traduction, "
+"<literal>gist_translate_cmptype_btree</literal>, pour les classes d'opérateur"
+" qui utilisent les constantes <literal>BT*StrategyNumber</literal>."
+
+#. sect1/sect2/para
+#: gist.sgml:1277
+msgid ""
+"All the GiST support methods are normally called in short-lived memory "
+"contexts; that is, <varname>CurrentMemoryContext</varname> will get reset "
+"after each tuple is processed. It is therefore not very important to worry "
+"about pfree'ing everything you palloc. However, in some cases it's useful for"
+" a support method to cache data across repeated calls. To do that, allocate "
+"the longer-lived data in <literal>fcinfo-&gt;flinfo-&gt;fn_mcxt</literal>, "
+"and keep a pointer to it in "
+"<literal>fcinfo-&gt;flinfo-&gt;fn_extra</literal>. Such data will survive for"
+" the life of the index operation (e.g., a single GiST index scan, index "
+"build, or index tuple insertion). Be careful to pfree the previous value when"
+" replacing a <literal>fn_extra</literal> value, or the leak will accumulate "
+"for the duration of the operation."
+msgstr ""
+"Toutes les méthodes de support GiST sont habituellement appelées dans des "
+"contextes mémoires à durée limitée. En fait, "
+"<varname>CurrentMemoryContext</varname> sera réinitialisé après le traitement"
+" de chaque ligne. Il n'est donc pas très important de s'inquiéter de libérer "
+"avec pfree tout ce que vous avez alloué avec palloc. Néanmoins, dans certains"
+" cas, une méthode de support peut avoir besoin de cacher des données à "
+"utiliser lors des prochains appels. Pour cela, allouez les données à durée de"
+" vie longue dans <literal>fcinfo-&gt;flinfo-&gt;fn_mcxt</literal> et "
+"conservez un pointeur vers ces données dans "
+"<literal>fcinfo-&gt;flinfo-&gt;fn_extra</literal>. Ce type de données va "
+"survivre pendant toute la durée de l'opération sur l'index (par exemple, un "
+"seul parcours d'index GiST, une construction d'index ou l'insertion d'une "
+"ligne dans un index). Faites attention à libérer avec pfree la valeur "
+"précédente lors du remplacement d'une valeur <literal>fn_extra</literal>. "
+"Dans le cas contraire, une perte mémoire s'accumulera pendant la durée de "
+"l'opération."
+
+#. sect1/sect2/title
+#: gist.sgml:1293
+msgid "Implementation"
+msgstr "Implémentation"
+
+#. sect1/sect2/sect3/title
+#: gist.sgml:1296
+msgid "GiST Index Build Methods"
+msgstr "Méthodes de construction d'index GiST"
+
+#. sect1/sect2/sect3/para
+#: gist.sgml:1299
+msgid ""
+"The simplest way to build a GiST index is just to insert all the entries, one"
+" by one. This tends to be slow for large indexes, because if the index tuples"
+" are scattered across the index and the index is large enough to not fit in "
+"cache, a lot of random I/O will be needed. "
+"<productname>PostgreSQL</productname> supports two alternative methods for "
+"initial build of a GiST index: <firstterm>sorted</firstterm> and "
+"<firstterm>buffered</firstterm> modes."
+msgstr ""
+"La façon la plus simple de construire un index GiST est justement d'insérer "
+"toutes les entrées, une par une. Ceci tend à être lent pour les index "
+"volumineux parce que, si les entrées d'index sont réparties partout dans "
+"l'index et que l'index est suffisamment gros pour ne pas tenir en cache, un "
+"grand nombre d'accès disque aléatoires seront nécessaires. "
+"<productname>PostgreSQL</productname> accepte deux méthodes alternatives pour"
+" une construction initiale d'un indexGiST&nbsp;: le mode "
+"<firstterm>sorted</firstterm> (trié) et le mode "
+"<firstterm>buffered</firstterm> (tampon)."
+
+#. sect1/sect2/sect3/para
+#: gist.sgml:1309
+msgid ""
+"The sorted method is only available if each of the opclasses used by the "
+"index provides a <function>sortsupport</function> function, as described in "
+"<xref linkend=\"gist-extensibility\"/>. If they do, this method is usually "
+"the best, so it is used by default."
+msgstr ""
+"La méthode par tri est seulement disponible si chacune des classes "
+"d'opérateur utilisée par l'index fournit une fonction "
+"<function>sortsupport</function>, comme décrit dans <xref linkend=\"gist-"
+"extensibility\"/>. Si c'est le cas, cette méthode est généralement la "
+"meilleure, donc elle est utilisée par défaut."
+
+#. sect1/sect2/sect3/para
+#: gist.sgml:1316
+msgid ""
+"The buffered method works by not inserting tuples directly into the index "
+"right away. It can dramatically reduce the amount of random I/O needed for "
+"non-ordered data sets. For well-ordered data sets the benefit is smaller or "
+"non-existent, because only a small number of pages receive new tuples at a "
+"time, and those pages fit in cache even if the index as a whole does not."
+msgstr ""
+"La méthode par cache fonctionne en n'insérant pas les lignes directement et "
+"immédiatement dans l'index. Il peut réduire fortement la quantité d'accès "
+"disques aléatoires nécessaire pour les ensembles de données non triés. Pour "
+"les ensembles de données bien triés, le bénéfice est plus petit, voire "
+"inexistant car seul un petit nombre de blocs reçoit de nouvelles lignes à un "
+"instant t, et ces blocs tiennent en cache même si l'index complet ne le peut "
+"pas."
+
+#. sect1/sect2/sect3/para
+#: gist.sgml:1325
+msgid ""
+"The buffered method needs to call the <function>penalty</function> function "
+"more often than the simple method does, which consumes some extra CPU "
+"resources. Also, the buffers need temporary disk space, up to the size of the"
+" resulting index. Buffering can also influence the quality of the resulting "
+"index, in both positive and negative directions. That influence depends on "
+"various factors, like the distribution of the input data and the operator "
+"class implementation."
+msgstr ""
+"La méthode par cache a besoin d'appeler la fonction "
+"<function>penalty</function> plus souvent que ne le fait la méthode simple, "
+"ce qui consomme des ressources CPU supplémentaires. De plus, le cache a "
+"besoin d'un espace disque supplémentaire allant jusqu'à la taille de l'index "
+"résultant. L'utilisation de tampons peut aussi influencer la qualité de "
+"l'index résultant, de façon positive et négative. Cette influence dépend de "
+"plusieurs facteurs, comme la distribution des données en entrée et de "
+"l'implémentation de la classe d'opérateurs."
+
+#. sect1/sect2/sect3/para
+#: gist.sgml:1335
+msgid ""
+"If sorting is not possible, then by default a GiST index build switches to "
+"the buffering method when the index size reaches <xref linkend=\"guc-"
+"effective-cache-size\"/>. Buffering can be manually forced or prevented by "
+"the <literal>buffering</literal> parameter to the CREATE INDEX command. The "
+"default behavior is good for most cases, but turning buffering off might "
+"speed up the build somewhat if the input data is ordered."
+msgstr ""
+"Si le tri n'est pas possible, alors par défaut la construction d'un index "
+"GiST bascule sur la méthode par cache quand la taille de l'index atteint "
+"<xref linkend=\"guc-effective-cache-size\"/>. L'utilisation du cache peut "
+"être forcée ou empêchée manuellement avec le paramètre "
+"<literal>buffering</literal> de la commande CREATE INDEX. Le comportement par"
+" défaut est bon dans la plupart des cas mais désactiver le cache pourrait "
+"accélérer un peu la construction si les données en entrée sont triées."
+
+#. sect1/sect2/title
+#: gist.sgml:1348
+msgid "Examples"
+msgstr "Exemples"
+
+#. sect1/sect2/para
+#: gist.sgml:1351
+msgid ""
+"The <productname>PostgreSQL</productname> source distribution includes "
+"several examples of index methods implemented using <acronym>GiST</acronym>. "
+"The core system currently provides text search support (indexing for "
+"<type>tsvector</type> and <type>tsquery</type>) as well as R-Tree equivalent "
+"functionality for some of the built-in geometric data types (see "
+"<filename>src/backend/access/gist/gistproc.c</filename>). The following "
+"<filename>contrib</filename> modules also contain <acronym>GiST</acronym> "
+"operator classes:"
+msgstr ""
+"La distribution source de <productname>PostgreSQL</productname> inclut "
+"plusieurs exemples de méthodes d'indexation implémentées selon "
+"<acronym>GiST</acronym>. Le système principal fournit des fonctionnalités de "
+"recherche plein texte (indexation des <type>tsvector</type> et "
+"<type>tsquery</type>) ainsi que des fonctionnalités équivalentes aux R-Tree "
+"pour certains types de données géométriques (voir "
+"<filename>src/backend/access/gist/gistproc.c</filename>). Les modules "
+"<filename>contrib</filename> suivants contiennent aussi des classes "
+"d'opérateurs <acronym>GiST</acronym>&nbsp;:"

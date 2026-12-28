@@ -1,0 +1,95 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 8 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#: legal.sgml:3
+msgid ""
+"<date>2026</date> <copyright> <year>1996&ndash;2026</year> <holder>The "
+"PostgreSQL Global Development Group</holder> </copyright> <legalnotice "
+"id=\"legalnotice\">"
+msgstr ""
+"<date>2026</date> <copyright> <year>1996&ndash;2026</year> <holder>The "
+"PostgreSQL Global Development Group</holder> </copyright> <legalnotice "
+"id=\"legalnotice\">"
+
+#. title
+#: legal.sgml:11
+msgid "Legal Notice"
+msgstr "Legal Notice"
+
+#. para
+#: legal.sgml:14
+msgid ""
+"<productname>PostgreSQL</productname> Database Management System (also known "
+"as Postgres, formerly known as Postgres95)"
+msgstr ""
+"<productname>PostgreSQL</productname> Database Management System (also known "
+"as Postgres, formerly known as Postgres95)"
+
+#. para
+#: legal.sgml:19
+msgid ""
+"Portions Copyright &copy; 1996-2026, PostgreSQL Global Development Group"
+msgstr ""
+"Portions Copyright &copy; 1996-2026, PostgreSQL Global Development Group"
+
+#. para
+#: legal.sgml:22
+msgid ""
+"Portions Copyright &copy; 1994, The Regents of the University of California"
+msgstr ""
+"Portions Copyright &copy; 1994, The Regents of the University of California"
+
+#. para
+#: legal.sgml:26
+msgid ""
+"Permission to use, copy, modify, and distribute this software and its "
+"documentation for any purpose, without fee, and without a written agreement "
+"is hereby granted, provided that the above copyright notice and this "
+"paragraph and the following two paragraphs appear in all copies."
+msgstr ""
+"Permission to use, copy, modify, and distribute this software and its "
+"documentation for any purpose, without fee, and without a written agreement "
+"is hereby granted, provided that the above copyright notice and this "
+"paragraph and the following two paragraphs appear in all copies."
+
+#. para
+#: legal.sgml:34
+msgid ""
+"IN NO EVENT SHALL THE UNIVERSITY OF CALIFORNIA BE LIABLE TO ANY PARTY FOR "
+"DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, INCLUDING "
+"LOST PROFITS, ARISING OUT OF THE USE OF THIS SOFTWARE AND ITS DOCUMENTATION, "
+"EVEN IF THE UNIVERSITY OF CALIFORNIA HAS BEEN ADVISED OF THE POSSIBILITY OF "
+"SUCH DAMAGE."
+msgstr ""
+"IN NO EVENT SHALL THE UNIVERSITY OF CALIFORNIA BE LIABLE TO ANY PARTY FOR "
+"DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, INCLUDING "
+"LOST PROFITS, ARISING OUT OF THE USE OF THIS SOFTWARE AND ITS DOCUMENTATION, "
+"EVEN IF THE UNIVERSITY OF CALIFORNIA HAS BEEN ADVISED OF THE POSSIBILITY OF "
+"SUCH DAMAGE."
+
+#. para
+#: legal.sgml:42
+msgid ""
+"THE UNIVERSITY OF CALIFORNIA SPECIFICALLY DISCLAIMS ANY WARRANTIES, "
+"INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND "
+"FITNESS FOR A PARTICULAR PURPOSE. THE SOFTWARE PROVIDED HEREUNDER IS ON AN "
+"<quote>AS-IS</quote> BASIS, AND THE UNIVERSITY OF CALIFORNIA HAS NO "
+"OBLIGATIONS TO PROVIDE MAINTENANCE, SUPPORT, UPDATES, ENHANCEMENTS, OR "
+"MODIFICATIONS."
+msgstr ""
+"THE UNIVERSITY OF CALIFORNIA SPECIFICALLY DISCLAIMS ANY WARRANTIES, "
+"INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND "
+"FITNESS FOR A PARTICULAR PURPOSE. THE SOFTWARE PROVIDED HEREUNDER IS ON AN "
+"<quote>AS-IS</quote> BASIS, AND THE UNIVERSITY OF CALIFORNIA HAS NO "
+"OBLIGATIONS TO PROVIDE MAINTENANCE, SUPPORT, UPDATES, ENHANCEMENTS, OR "
+"MODIFICATIONS."

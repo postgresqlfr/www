@@ -1,0 +1,231 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 30 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/alter_tsconfig.sgml:8 ref/alter_tsconfig.sgml:12
+msgid "ALTER TEXT SEARCH CONFIGURATION"
+msgstr "ALTER TEXT SEARCH CONFIGURATION"
+
+#. refentry/refmeta
+#: ref/alter_tsconfig.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/alter_tsconfig.sgml:18
+msgid "<refname>ALTER TEXT SEARCH CONFIGURATION</refname>"
+msgstr "<refname>ALTER TEXT SEARCH CONFIGURATION</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/alter_tsconfig.sgml:19
+msgid "change the definition of a text search configuration"
+msgstr "modifier la définition d'une configuration de recherche plein texte"
+
+#. refentry/refsect1/title
+#: ref/alter_tsconfig.sgml:41
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/alter_tsconfig.sgml:44
+msgid ""
+"<command>ALTER TEXT SEARCH CONFIGURATION</command> changes the definition of "
+"a text search configuration. You can modify its mappings from token types to "
+"dictionaries, or change the configuration's name or owner."
+msgstr ""
+"<command>ALTER TEXT SEARCH CONFIGURATION</command> modifie la définition "
+"d'une configuration de recherche plein texte. Vous pouvez modifier les "
+"correspondances à partir des types de jeton vers des dictionnaires, ou "
+"modifier le nom ou le propriétaire de la configuration."
+
+#. refentry/refsect1/para
+#: ref/alter_tsconfig.sgml:51
+msgid ""
+"You must be the owner of the configuration to use <command>ALTER TEXT SEARCH "
+"CONFIGURATION</command>."
+msgstr ""
+"Vous devez être le propriétaire de la configuration pour utiliser "
+"<command>ALTER TEXT SEARCH CONFIGURATION</command>."
+
+#. refentry/refsect1/title
+#: ref/alter_tsconfig.sgml:57
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_tsconfig.sgml:61
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_tsconfig.sgml:64
+msgid ""
+"The name (optionally schema-qualified) of an existing text search "
+"configuration."
+msgstr ""
+"Le nom de la configuration de recherche plein texte (pouvant être qualifié du"
+" schéma)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_tsconfig.sgml:71
+msgid "<replaceable class=\"parameter\">token_type</replaceable>"
+msgstr "<replaceable class=\"parameter\">type_jeton</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_tsconfig.sgml:74
+msgid "The name of a token type that is emitted by the configuration's parser."
+msgstr ""
+"Le nom d'un type de jeton qui est émis par l'analyseur de configuration."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_tsconfig.sgml:81
+msgid "<replaceable class=\"parameter\">dictionary_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_dictionnaire</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_tsconfig.sgml:84
+msgid ""
+"The name of a text search dictionary to be consulted for the specified token "
+"type(s). If multiple dictionaries are listed, they are consulted in the "
+"specified order."
+msgstr ""
+"Le nom d'un dictionnaire de recherche plein texte à consulter pour le type de"
+" jeton spécifié. Si plusieurs dictionnaires sont listés, ils sont consultés "
+"dans l'ordre d'apparence."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_tsconfig.sgml:92
+msgid "<replaceable class=\"parameter\">old_dictionary</replaceable>"
+msgstr "<replaceable class=\"parameter\">ancien_dictionnaire</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_tsconfig.sgml:95
+msgid "The name of a text search dictionary to be replaced in the mapping."
+msgstr ""
+"Le nom d'un dictionnaire de recherche plein texte à remplacer dans la "
+"correspondance."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_tsconfig.sgml:101
+msgid "<replaceable class=\"parameter\">new_dictionary</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_dictionnaire</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_tsconfig.sgml:104
+msgid ""
+"The name of a text search dictionary to be substituted for <replaceable "
+"class=\"parameter\">old_dictionary</replaceable>."
+msgstr ""
+"Le nom d'un dictionnaire de recherche plein texte à substituer à <replaceable"
+" class=\"parameter\">ancien_dictionnaire</replaceable>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_tsconfig.sgml:111
+msgid "<replaceable class=\"parameter\">new_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_nom</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_tsconfig.sgml:114
+msgid "The new name of the text search configuration."
+msgstr "Le nouveau nom de la configuration de recherche plein texte."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_tsconfig.sgml:120
+msgid "<replaceable class=\"parameter\">new_owner</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_propriétaire</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_tsconfig.sgml:123
+msgid "The new owner of the text search configuration."
+msgstr "Le nouveau propriétaire de la configuration de recherche plein texte."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_tsconfig.sgml:129
+msgid "<replaceable class=\"parameter\">new_schema</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_schema</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_tsconfig.sgml:132
+msgid "The new schema for the text search configuration."
+msgstr "Le nouveau schéma de la configuration de recherche plein texte."
+
+#. refentry/refsect1/para
+#: ref/alter_tsconfig.sgml:139
+msgid ""
+"The <literal>ADD MAPPING FOR</literal> form installs a list of dictionaries "
+"to be consulted for the specified token type(s); it is an error if there is "
+"already a mapping for any of the token types. The <literal>ALTER MAPPING "
+"FOR</literal> form does the same, but first removing any existing mapping for"
+" those token types. The <literal>ALTER MAPPING REPLACE</literal> forms "
+"substitute <replaceable class=\"parameter\">new_dictionary</replaceable> for "
+"<replaceable class=\"parameter\">old_dictionary</replaceable> anywhere the "
+"latter appears. This is done for only the specified token types when "
+"<literal>FOR</literal> appears, or for all mappings of the configuration when"
+" it doesn't. The <literal>DROP MAPPING</literal> form removes all "
+"dictionaries for the specified token type(s), causing tokens of those types "
+"to be ignored by the text search configuration. It is an error if there is no"
+" mapping for the token types, unless <literal>IF EXISTS</literal> appears."
+msgstr ""
+"La forme <literal>ADD MAPPING FOR</literal> installe une liste de "
+"dictionnaires à consulter pour les types de jeton indiqués&nbsp;; il y a une "
+"erreur s'il y a déjà une correspondance pour un des types de jeton. La forme "
+"<literal>ALTER MAPPING FOR</literal> fait de même mais en commençant par "
+"supprimer toute correspondance existante avec ces types de jeton. Les formes "
+"<literal>ALTER MAPPING REPLACE</literal> substituent <replaceable "
+"class=\"parameter\">nouveau_dictionnaire</replaceable> par <replaceable "
+"class=\"parameter\">ancien_dictionnaire</replaceable> partout où ce dernier "
+"apparaît. Ceci se fait pour les seuls types de jeton indiqués quand "
+"<literal>FOR</literal> apparaît ou pour toutes les correspondances de la "
+"configuration dans le cas contraire. La forme <literal>DROP MAPPING</literal>"
+" supprime tous les dictionnaires pour les types de jeton spécifiés, faisant "
+"en sorte que les jetons de ces types soient ignorés par la configuration de "
+"recherche plein texte. Il y a une erreur s'il n'y a pas de correspondance "
+"pour les types de jeton sauf si <literal>IF EXISTS</literal> a été ajouté."
+
+#. refentry/refsect1/title
+#: ref/alter_tsconfig.sgml:158
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/alter_tsconfig.sgml:161
+msgid ""
+"The following example replaces the <literal>english</literal> dictionary with"
+" the <literal>swedish</literal> dictionary anywhere that "
+"<literal>english</literal> is used within <literal>my_config</literal>."
+msgstr ""
+"L'exemple suivant remplace le dictionnaire <literal>english</literal> avec le"
+" dictionnaire <literal>swedish</literal> partout où "
+"<literal>english</literal> est utilisé dans <literal>ma_config</literal>."
+
+#. refentry/refsect1/title
+#: ref/alter_tsconfig.sgml:173
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/alter_tsconfig.sgml:176
+msgid ""
+"There is no <command>ALTER TEXT SEARCH CONFIGURATION</command> statement in "
+"the SQL standard."
+msgstr ""
+"Il n'existe pas d'instructions <command>ALTER TEXT SEARCH "
+"CONFIGURATION</command> dans le standard SQL."
+
+#. refentry/refsect1/title
+#: ref/alter_tsconfig.sgml:182
+msgid "See Also"
+msgstr "Voir aussi"

@@ -1,0 +1,600 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 52 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/declare.sgml:8 ref/declare.sgml:13 ref/declare.sgml:18
+#: ref/declare.sgml:22
+msgid "DECLARE"
+msgstr "DECLARE"
+
+#. refentry/indexterm/primary
+#: ref/declare.sgml:12
+msgid "cursor"
+msgstr "curseur"
+
+#. refentry/indexterm/primary
+#: ref/declare.sgml:17
+msgid "portal"
+msgstr "portail"
+
+#. refentry/refmeta
+#: ref/declare.sgml:23
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/declare.sgml:28
+msgid "<refname>DECLARE</refname>"
+msgstr "<refname>DECLARE</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/declare.sgml:29
+msgid "define a cursor"
+msgstr "définit un curseur"
+
+#. refentry/refsect1/title
+#: ref/declare.sgml:40
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/declare.sgml:43
+msgid ""
+"<command>DECLARE</command> allows a user to create cursors, which can be used"
+" to retrieve a small number of rows at a time out of a larger query. After "
+"the cursor is created, rows are fetched from it using <link linkend=\"sql-"
+"fetch\"><command>FETCH</command></link>."
+msgstr ""
+"<command>DECLARE</command> permet à un utilisateur de créer des curseurs. Ils"
+" peuvent être utilisés pour récupérer un petit nombre de lignes à la fois à "
+"partir d'une requête plus importante. Après la création du curseur, les "
+"lignes sont récupérées en utilisant <link linkend=\"sql-"
+"fetch\"><command>FETCH</command></link>."
+
+#. refentry/refsect1/note/para
+#: ref/declare.sgml:52
+msgid ""
+"This page describes usage of cursors at the SQL command level. If you are "
+"trying to use cursors inside a <application>PL/pgSQL</application> function, "
+"the rules are different &mdash; see <xref linkend=\"plpgsql-cursors\"/>."
+msgstr ""
+"Cette page décrit l'utilisation des curseurs au niveau de la commande SQL. Si"
+" vous voulez utiliser des curseurs dans une fonction "
+"<application>PL/pgSQL</application>, les règles sont différentes &mdash; voir"
+" <xref linkend=\"plpgsql-cursors\"/>."
+
+#. refentry/refsect1/title
+#: ref/declare.sgml:61
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/declare.sgml:65
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/declare.sgml:68
+msgid ""
+"The name of the cursor to be created. This must be different from any other "
+"active cursor name in the session."
+msgstr ""
+"Le nom du curseur à créer. Il doit être différent de tout autre nom de "
+"curseur actif dans la session."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/declare.sgml:76
+msgid "<literal>BINARY</literal>"
+msgstr "<literal>BINARY</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/declare.sgml:79
+msgid "Causes the cursor to return data in binary rather than in text format."
+msgstr "Le curseur retourne les données au format binaire."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/declare.sgml:85
+msgid "<literal>ASENSITIVE</literal>"
+msgstr "<literal>ASENSITIVE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/declare.sgml:86
+msgid "<literal>INSENSITIVE</literal>"
+msgstr "<literal>INSENSITIVE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/declare.sgml:89
+msgid ""
+"Cursor sensitivity determines whether changes to the data underlying the "
+"cursor, done in the same transaction, after the cursor has been declared, are"
+" visible in the cursor. <literal>INSENSITIVE</literal> means they are not "
+"visible, <literal>ASENSITIVE</literal> means the behavior is implementation-"
+"dependent. A third behavior, <literal>SENSITIVE</literal>, meaning that such "
+"changes are visible in the cursor, is not available in "
+"<productname>PostgreSQL</productname>. In "
+"<productname>PostgreSQL</productname>, all cursors are insensitive; so these "
+"key words have no effect and are only accepted for compatibility with the SQL"
+" standard."
+msgstr ""
+"La sensibilité du curseur détermine si les changements de données sous le "
+"curseur, réalisés pendant la même transaction, une fois que le curseur a été "
+"déclaré, sont visibles dans le curseur. <literal>INSENSITIVE</literal> "
+"signifie qu'elles ne sont pas visibles, <literal>ASENSITIVE</literal> "
+"signifie que le comportement est dépendant de l'implémentation. Un troisième "
+"comportement, <literal>SENSITIVE</literal>, signifiant que les changements "
+"sont visibles dans le curseur, n'est pas disponible avec "
+"<productname>PostgreSQL</productname>. Dans "
+"<productname>PostgreSQL</productname>, tous les curseurs sont "
+"insensibles&nbsp;; donc ces mots clés n'ont pas d'effet et sont seulement "
+"acceptés pour la compatibilité avec le standard SQL."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/declare.sgml:102
+msgid ""
+"Specifying <literal>INSENSITIVE</literal> together with <literal>FOR "
+"UPDATE</literal> or <literal>FOR SHARE</literal> is an error."
+msgstr ""
+"Indiquer <literal>INSENSITIVE</literal> avec <literal>FOR UPDATE</literal> ou"
+" <literal>FOR SHARE</literal> renvoie une erreur."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/declare.sgml:109
+msgid "<literal>SCROLL</literal>"
+msgstr "<literal>SCROLL</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/declare.sgml:110
+msgid "<literal>NO SCROLL</literal>"
+msgstr "<literal>NO SCROLL</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/declare.sgml:112
+msgid ""
+"<literal>SCROLL</literal> specifies that the cursor can be used to retrieve "
+"rows in a nonsequential fashion (e.g., backward). Depending upon the "
+"complexity of the query's execution plan, specifying "
+"<literal>SCROLL</literal> might impose a performance penalty on the query's "
+"execution time. <literal>NO SCROLL</literal> specifies that the cursor cannot"
+" be used to retrieve rows in a nonsequential fashion. The default is to allow"
+" scrolling in some cases; this is not the same as specifying "
+"<literal>SCROLL</literal>. See <xref linkend=\"sql-declare-notes\"/> below "
+"for details."
+msgstr ""
+"<literal>SCROLL</literal> indique une utilisation possible du curseur pour "
+"récupérer des lignes de façon non séquentielle (c'est-à-dire en remontant la "
+"liste). En fonction de la complexité du plan d'exécution de la requête, "
+"<literal>SCROLL</literal> peut induire des pertes de performance sur le temps"
+" d'exécution de la requête. <literal>NO SCROLL</literal> indique que le "
+"curseur ne peut pas être utilisé pour récupérer des lignes de façon non "
+"séquentielle. La valeur par défaut autorise la non-séquentialité du curseur "
+"dans certains cas&nbsp;; ce n'est pas la même chose que de spécifier "
+"<literal>SCROLL</literal>. Voir <xref linkend=\"sql-declare-notes\"/> pour "
+"les détails."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/declare.sgml:127
+msgid "<literal>WITH HOLD</literal>"
+msgstr "<literal>WITH HOLD</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/declare.sgml:128
+msgid "<literal>WITHOUT HOLD</literal>"
+msgstr "<literal>WITHOUT HOLD</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/declare.sgml:130
+msgid ""
+"<literal>WITH HOLD</literal> specifies that the cursor can continue to be "
+"used after the transaction that created it successfully commits. "
+"<literal>WITHOUT HOLD</literal> specifies that the cursor cannot be used "
+"outside of the transaction that created it. If neither <literal>WITHOUT "
+"HOLD</literal> nor <literal>WITH HOLD</literal> is specified, "
+"<literal>WITHOUT HOLD</literal> is the default."
+msgstr ""
+"<literal>WITH HOLD</literal> (NDT&nbsp;: persistant) indique une utilisation "
+"possible du curseur après la validation de la transaction qui l'a créé. "
+"<literal>WITHOUT HOLD</literal> (NDT&nbsp;: volatil) interdit l'utilisation "
+"du curseur en dehors de la transaction qui l'a créé. <literal>WITHOUT "
+"HOLD</literal> est la valeur par défaut."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/declare.sgml:142
+msgid "<replaceable class=\"parameter\">query</replaceable>"
+msgstr "<replaceable class=\"parameter\">query</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/declare.sgml:145
+msgid ""
+"A <link linkend=\"sql-select\"><command>SELECT</command></link> or <link "
+"linkend=\"sql-values\"><command>VALUES</command></link> command which will "
+"provide the rows to be returned by the cursor."
+msgstr ""
+"Une commande <link linkend=\"sql-select\"><command>SELECT</command></link> ou"
+" <link linkend=\"sql-values\"><command>VALUES</command></link> qui fournira "
+"les lignes à renvoyer par le curseur."
+
+#. refentry/refsect1/para
+#: ref/declare.sgml:154
+msgid ""
+"The key words <literal>ASENSITIVE</literal>, <literal>BINARY</literal>, "
+"<literal>INSENSITIVE</literal>, and <literal>SCROLL</literal> can appear in "
+"any order."
+msgstr ""
+"Les mots clés <literal>ASENSITIVE</literal>, <literal>BINARY</literal>, "
+"<literal>INSENSITIVE</literal> et <literal>SCROLL</literal> peuvent "
+"apparaître dans n'importe quel ordre."
+
+#. refentry/refsect1/title
+#: ref/declare.sgml:161
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/declare.sgml:164
+msgid ""
+"Normal cursors return data in text format, the same as a "
+"<command>SELECT</command> would produce. The <literal>BINARY</literal> option"
+" specifies that the cursor should return data in binary format. This reduces "
+"conversion effort for both the server and client, at the cost of more "
+"programmer effort to deal with platform-dependent binary data formats. As an "
+"example, if a query returns a value of one from an integer column, you would "
+"get a string of <literal>1</literal> with a default cursor, whereas with a "
+"binary cursor you would get a 4-byte field containing the internal "
+"representation of the value (in big-endian byte order)."
+msgstr ""
+"Les curseurs normaux renvoient les données au format texte, le même que "
+"produirait un <command>SELECT</command>. L'option <literal>BINARY</literal> "
+"spécifie que le curseur doit renvoyer les données au format binaire. Ceci "
+"réduit les efforts de conversion pour le serveur et le client, au coût d'un "
+"effort particulier de développement pour la gestion des formats de données "
+"binaires dépendants des plateformes. Comme exemple, si une requête renvoie "
+"une valeur de un dans une colonne de type integer, vous obtiendrez une chaîne"
+" <literal>1</literal> avec un curseur par défaut. Avec un curseur binaire, "
+"vous obtiendrez un champ sur quatre octet contenant la représentation interne"
+" de la valeur (dans l'ordre big-endian)."
+
+#. refentry/refsect1/para
+#: ref/declare.sgml:178
+msgid ""
+"Binary cursors should be used carefully. Many applications, including "
+"<application>psql</application>, are not prepared to handle binary cursors "
+"and expect data to come back in the text format."
+msgstr ""
+"Les curseurs binaires doivent être utilisés en faisant très attention. "
+"Beaucoup d'applications, incluant <application>psql</application>, ne sont "
+"pas préparées à gérer des curseurs binaires et s'attendent à ce que les "
+"données reviennent dans le format texte."
+
+#. refentry/refsect1/note/para
+#: ref/declare.sgml:186
+msgid ""
+"When the client application uses the <quote>extended query</quote> protocol "
+"to issue a <command>FETCH</command> command, the Bind protocol message "
+"specifies whether data is to be retrieved in text or binary format. This "
+"choice overrides the way that the cursor is defined. The concept of a binary "
+"cursor as such is thus obsolete when using extended query protocol &mdash; "
+"any cursor can be treated as either text or binary."
+msgstr ""
+"Quand l'application cliente utilise le protocole des <quote>requêtes "
+"étendues</quote> pour exécuter la commande <command>FETCH</command>, le "
+"message Bind du protocole spécifie si les données sont à récupérer au format "
+"texte ou binaire. Ce choix surcharge la façon dont le curseur est défini. Le "
+"concept de curseur binaire est donc obsolète lors de l'utilisation du "
+"protocole des requêtes étendues &mdash; tout curseur peut être traité soit en"
+" texte soit en binaire."
+
+#. refentry/refsect1/para
+#: ref/declare.sgml:196
+msgid ""
+"Unless <literal>WITH HOLD</literal> is specified, the cursor created by this "
+"command can only be used within the current transaction. Thus, "
+"<command>DECLARE</command> without <literal>WITH HOLD</literal> is useless "
+"outside a transaction block: the cursor would survive only to the completion "
+"of the statement. Therefore <productname>PostgreSQL</productname> reports an "
+"error if such a command is used outside a transaction block. Use <link "
+"linkend=\"sql-begin\"><command>BEGIN</command></link> and <link "
+"linkend=\"sql-commit\"><command>COMMIT</command></link> (or <link "
+"linkend=\"sql-rollback\"><command>ROLLBACK</command></link>) to define a "
+"transaction block."
+msgstr ""
+"Si la clause <literal>WITH HOLD</literal> n'est pas précisée, le curseur créé"
+" par cette commande ne peut être utilisé qu'à l'intérieur d'une transaction. "
+"Ainsi, <command>DECLARE</command> sans <literal>WITH HOLD</literal> est "
+"inutile à l'extérieur d'un bloc de transaction&nbsp;: le curseur survivrait "
+"seulement jusqu'à la fin de l'instruction. "
+"<productname>PostgreSQL</productname> rapporte donc une erreur si cette "
+"commande est utilisée en dehors d'un bloc de transactions. On utilise <link "
+"linkend=\"sql-begin\"><command>BEGIN</command></link> et <link linkend=\"sql-"
+"commit\"><command>COMMIT</command></link> (ou <link linkend=\"sql-"
+"rollback\"><command>ROLLBACK</command></link>) pour définir un bloc de "
+"transaction."
+
+#. refentry/refsect1/para
+#: ref/declare.sgml:211
+msgid ""
+"If <literal>WITH HOLD</literal> is specified and the transaction that created"
+" the cursor successfully commits, the cursor can continue to be accessed by "
+"subsequent transactions in the same session. (But if the creating transaction"
+" is aborted, the cursor is removed.) A cursor created with <literal>WITH "
+"HOLD</literal> is closed when an explicit <command>CLOSE</command> command is"
+" issued on it, or the session ends. In the current implementation, the rows "
+"represented by a held cursor are copied into a temporary file or memory area "
+"so that they remain available for subsequent transactions."
+msgstr ""
+"Si la clause <literal>WITH HOLD</literal> est précisée, et que la transaction"
+" qui a créé le curseur est validée, ce dernier reste accessible par les "
+"transactions ultérieures de la session. Au contraire, si la transaction "
+"initiale est annulée, le curseur est supprimé. Un curseur créé avec la clause"
+" <literal>WITH HOLD</literal> est fermé soit par un appel explicite à la "
+"commande <command>CLOSE</command>, soit par la fin de la session. Dans "
+"l'implantation actuelle, les lignes représentées par un curseur persistant "
+"(<literal>WITH HOLD</literal>) sont copiées dans un fichier temporaire ou en "
+"mémoire afin de garantir leur disponibilité pour les transactions suivantes."
+
+#. refentry/refsect1/para
+#: ref/declare.sgml:224
+msgid ""
+"<literal>WITH HOLD</literal> may not be specified when the query includes "
+"<literal>FOR UPDATE</literal> or <literal>FOR SHARE</literal>."
+msgstr ""
+"<literal>WITH HOLD</literal> n'est pas utilisable quand la requête contient "
+"déjà <literal>FOR UPDATE</literal> ou <literal>FOR SHARE</literal>."
+
+#. refentry/refsect1/para
+#: ref/declare.sgml:229
+msgid ""
+"The <literal>SCROLL</literal> option should be specified when defining a "
+"cursor that will be used to fetch backwards. This is required by the SQL "
+"standard. However, for compatibility with earlier versions, "
+"<productname>PostgreSQL</productname> will allow backward fetches without "
+"<literal>SCROLL</literal>, if the cursor's query plan is simple enough that "
+"no extra overhead is needed to support it. However, application developers "
+"are advised not to rely on using backward fetches from a cursor that has not "
+"been created with <literal>SCROLL</literal>. If <literal>NO SCROLL</literal> "
+"is specified, then backward fetches are disallowed in any case."
+msgstr ""
+"L'option <literal>SCROLL</literal> est nécessaire à la définition de curseurs"
+" utilisés en récupération remontante (retour dans la liste des résultats, "
+"backward fetch), comme précisé par le standard SQL. Néanmoins, pour des "
+"raisons de compatibilité avec les versions antérieures, "
+"<productname>PostgreSQL</productname> autorise les récupérations remontantes "
+"sans que l'option <literal>SCROLL</literal> ne soit précisé, sous réserve que"
+" le plan d'exécution du curseur soit suffisamment simple pour être géré sans "
+"surcharge. Toutefois, il est fortement conseillé aux développeurs "
+"d'application ne pas utiliser les récupérations remontantes avec des curseurs"
+" qui n'ont pas été créés avec l'option <literal>SCROLL</literal>. Si "
+"<literal>NO SCROLL</literal> est spécifié, les récupérations remontantes sont"
+" toujours dévalidées."
+
+#. refentry/refsect1/para
+#: ref/declare.sgml:242
+msgid ""
+"Backward fetches are also disallowed when the query includes <literal>FOR "
+"UPDATE</literal> or <literal>FOR SHARE</literal>; therefore "
+"<literal>SCROLL</literal> may not be specified in this case."
+msgstr ""
+"Les parcours inverses sont aussi interdits lorsque la requête inclut les "
+"clauses <literal>FOR UPDATE</literal> et <literal>FOR SHARE</literal>&nbsp;; "
+"donc <literal>SCROLL</literal> peut ne pas être indiqué dans ce cas."
+
+#. refentry/refsect1/caution/para
+#: ref/declare.sgml:249
+msgid ""
+"Scrollable cursors may give unexpected results if they invoke any volatile "
+"functions (see <xref linkend=\"xfunc-volatility\"/>). When a previously "
+"fetched row is re-fetched, the functions might be re-executed, perhaps "
+"leading to results different from the first time. It's best to specify "
+"<literal>NO SCROLL</literal> for a query involving volatile functions. If "
+"that is not practical, one workaround is to declare the cursor "
+"<literal>SCROLL WITH HOLD</literal> and commit the transaction before reading"
+" any rows from it. This will force the entire output of the cursor to be "
+"materialized in temporary storage, so that volatile functions are executed "
+"exactly once for each row."
+msgstr ""
+"Les curseurs scrollables pourraient donner des résultats inattendues s'ils "
+"font appel à des fonctions volatiles (voir <xref linkend=\"xfunc-"
+"volatility\"/>). Quand une ligne précédemment récupérée est de nouveau "
+"récupérée, la fonction pourrait être ré-exécutée, amenant peut-être des "
+"résultats différentes de la première exécution. Il est préférable d'indiquer "
+"<literal>NO SCROLL</literal> pour une requête impliquant des fonctions "
+"volatiles. Si ce n'est pas pratique, un contournement est de déclarer le "
+"curseur <literal>SCROLL WITH HOLD</literal> et de valider la transaction "
+"avant de lire toute ligne de ce curseur. Cela forcera la sortie entière du "
+"cuseur à être matérialisée dans un stockage temporaire, pour que les "
+"fonctions volatiles soient exécutées exactement une fois pour chaque ligne."
+
+#. refentry/refsect1/para
+#: ref/declare.sgml:264
+msgid ""
+"If the cursor's query includes <literal>FOR UPDATE</literal> or <literal>FOR "
+"SHARE</literal>, then returned rows are locked at the time they are first "
+"fetched, in the same way as for a regular <link linkend=\"sql-"
+"select\"><command>SELECT</command></link> command with these options. In "
+"addition, the returned rows will be the most up-to-date versions."
+msgstr ""
+"Si la requête du curseur inclut les clauses <literal>FOR UPDATE</literal> ou "
+"<literal>FOR SHARE</literal>, alors les lignes renvoyées sont verrouillées au"
+" moment où elles sont récupérées, de la même façon qu'une commande <link "
+"linkend=\"sql-select\"><command>SELECT</command></link> standard avec ces "
+"options. De plus, les lignes renvoyées seront les versions les plus à jour."
+
+#. refentry/refsect1/caution/para
+#: ref/declare.sgml:274
+msgid ""
+"It is generally recommended to use <literal>FOR UPDATE</literal> if the "
+"cursor is intended to be used with <command>UPDATE ... WHERE CURRENT "
+"OF</command> or <command>DELETE ... WHERE CURRENT OF</command>. Using "
+"<literal>FOR UPDATE</literal> prevents other sessions from changing the rows "
+"between the time they are fetched and the time they are updated. Without "
+"<literal>FOR UPDATE</literal>, a subsequent <literal>WHERE CURRENT "
+"OF</literal> command will have no effect if the row was changed since the "
+"cursor was created."
+msgstr ""
+"Il est généralement recommandé d'utiliser <literal>FOR UPDATE</literal> si le"
+" curseur doit être utilisé avec <command>UPDATE ... WHERE CURRENT "
+"OF</command> ou <command>DELETE ... WHERE CURRENT OF</command>. Utiliser "
+"<literal>FOR UPDATE</literal> empêche les autres sessions de modifier les "
+"lignes entre le moment où elles sont récupérées et celui où elles sont "
+"modifiées. Sans <literal>FOR UPDATE</literal>, une commande <literal>WHERE "
+"CURRENT OF</literal> suivante n'aura pas d'effet si la ligne a été modifiée "
+"depuis la création du curseur."
+
+#. refentry/refsect1/caution/para
+#: ref/declare.sgml:284
+msgid ""
+"Another reason to use <literal>FOR UPDATE</literal> is that without it, a "
+"subsequent <literal>WHERE CURRENT OF</literal> might fail if the cursor query"
+" does not meet the SQL standard's rules for being <quote>simply "
+"updatable</quote> (in particular, the cursor must reference just one table "
+"and not use grouping or <literal>ORDER BY</literal>). Cursors that are not "
+"simply updatable might work, or might not, depending on plan choice details; "
+"so in the worst case, an application might work in testing and then fail in "
+"production. If <literal>FOR UPDATE</literal> is specified, the cursor is "
+"guaranteed to be updatable."
+msgstr ""
+"Une autre raison d'utiliser <literal>FOR UPDATE</literal> est que, sans ce "
+"dernier, un appel suivant à <literal>WHERE CURRENT OF</literal> pourrait "
+"échouer si la requête curseur ne répond pas aux règles du standard SQL d'être"
+" <quote>mise à jour simplement</quote> (en particulier, le curseur doit "
+"référencer une seule table et ne pas utiliser de regroupement ou de tri comme"
+" <literal>ORDER BY</literal>). Les curseurs qui ne peuvent pas être mis à "
+"jour pourraient fonctionner, ou pas, suivant les détails du plan "
+"choisi&nbsp;; dans le pire des cas, une application pourrait fonctionner lors"
+" des tests puis échouer en production. Si <literal>FOR UPDATE</literal> est "
+"indiqué, le curseur est garanti être modifiable."
+
+#. refentry/refsect1/caution/para
+#: ref/declare.sgml:296
+msgid ""
+"The main reason not to use <literal>FOR UPDATE</literal> with <literal>WHERE "
+"CURRENT OF</literal> is if you need the cursor to be scrollable, or to be "
+"isolated from concurrent updates (that is, continue to show the old data). If"
+" this is a requirement, pay close heed to the caveats shown above."
+msgstr ""
+"La principale raison de ne pas utiliser <literal>FOR UPDATE</literal> avec "
+"<literal>WHERE CURRENT OF</literal> est si vous avez besoin que le curseur "
+"soit déplaçable ou qu'il soit isolé des mises à jour suivantes (c'est-à-dire "
+"qu'il continue à afficher les anciennes données). Si c'est un prérequis, "
+"faites très attention aux problèmes expliqués ci-dessus."
+
+#. refentry/refsect1/para
+#: ref/declare.sgml:305
+msgid ""
+"The SQL standard only makes provisions for cursors in embedded "
+"<acronym>SQL</acronym>. The <productname>PostgreSQL</productname> server does"
+" not implement an <command>OPEN</command> statement for cursors; a cursor is "
+"considered to be open when it is declared. However, "
+"<application>ECPG</application>, the embedded SQL preprocessor for "
+"<productname>PostgreSQL</productname>, supports the standard SQL cursor "
+"conventions, including those involving <command>DECLARE</command> and "
+"<command>OPEN</command> statements."
+msgstr ""
+"Le standard SQL ne mentionne les curseurs que pour le <acronym>SQL</acronym> "
+"embarqué. <productname>PostgreSQL</productname> n'implante pas l'instruction "
+"<command>OPEN</command> pour les curseurs&nbsp;; un curseur est considéré "
+"ouvert à sa déclaration. Néanmoins, <application>ECPG</application>, le "
+"préprocesseur de SQL embarqué pour <productname>PostgreSQL</productname>, "
+"supporte les conventions du standard SQL relatives aux curseurs, dont celles "
+"utilisant les instructions <command>DECLARE</command> et "
+"<command>OPEN</command>."
+
+#. refentry/refsect1/para
+#: ref/declare.sgml:316
+msgid ""
+"The server data structure underlying an open cursor is called a "
+"<firstterm>portal</firstterm>. Portal names are exposed in the client "
+"protocol: a client can fetch rows directly from an open portal, if it knows "
+"the portal name. When creating a cursor with <command>DECLARE</command>, the "
+"portal name is the same as the cursor name."
+msgstr ""
+"La structure de données du serveur sous un curseur ouvert est appelé un "
+"<firstterm>portail</firstterm>. Les noms de portail sont exposés dans le "
+"protocole client&nbsp;: un client peut récupérer les lignes directement d'un "
+"portail ouvert s'il connaît le nom du portail. Lors de la création d'un "
+"curseur avec l'instruction <command>DECLARE</command>, le nom du portail est "
+"le même que le nom du curseur."
+
+#. refentry/refsect1/para
+#: ref/declare.sgml:325
+msgid ""
+"You can see all available cursors by querying the <link linkend=\"view-pg-"
+"cursors\"><structname>pg_cursors</structname></link> system view."
+msgstr ""
+"Vous pouvez voir tous les curseurs disponibles en exécutant une requête sur "
+"la vue système <link linkend=\"view-pg-"
+"cursors\"><structname>pg_cursors</structname></link>."
+
+#. refentry/refsect1/title
+#: ref/declare.sgml:332
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/declare.sgml:335
+msgid "To declare a cursor:"
+msgstr "Déclarer un curseur&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/declare.sgml:339
+msgid "See <xref linkend=\"sql-fetch\"/> for more examples of cursor usage."
+msgstr ""
+"Voir <xref linkend=\"sql-fetch\"/> pour plus d'exemples sur l'utilisation des"
+" curseurs."
+
+#. refentry/refsect1/title
+#: ref/declare.sgml:345
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/declare.sgml:348
+msgid ""
+"The SQL standard allows cursors only in embedded <acronym>SQL</acronym> and "
+"in modules. <productname>PostgreSQL</productname> permits cursors to be used "
+"interactively."
+msgstr ""
+"Le standard SQL n'autorise les curseurs que dans le <acronym>SQL</acronym> "
+"embarqué et dans les modules. <productname>PostgreSQL</productname> permet "
+"une utilisation interactive des curseurs."
+
+#. refentry/refsect1/para
+#: ref/declare.sgml:354
+msgid ""
+"According to the SQL standard, changes made to insensitive cursors by "
+"<literal>UPDATE ... WHERE CURRENT OF</literal> and <literal>DELETE ... WHERE "
+"CURRENT OF</literal> statements are visible in that same cursor. "
+"<productname>PostgreSQL</productname> treats these statements like all other "
+"data changing statements in that they are not visible in insensitive cursors."
+msgstr ""
+"Le standard SQL autorise les curseurs à mettre à jour les données d'une "
+"table. Tous les curseurs <productname>PostgreSQL</productname> sont en "
+"lecture seule."
+
+#. refentry/refsect1/para
+#: ref/declare.sgml:363
+msgid "Binary cursors are a <productname>PostgreSQL</productname> extension."
+msgstr ""
+"D'après le standard SQL, les modifications faites à des curseurs insensibles "
+"par les instructions <literal>UPDATE ... WHERE CURRENT OF</literal> et "
+"<literal>DELETE ... WHERE CURRENT OF</literal> sont visibles dans ce même "
+"curseur. <productname>PostgreSQL</productname> traite ces instructions comme "
+"toutes les autres instructions de changement de données, dans le sens où "
+"elles ne sont pas visibles dans les curseurs insensibles."
+
+#. refentry/refsect1/title
+#: ref/declare.sgml:369
+msgid "See Also"
+msgstr "Voir aussi"

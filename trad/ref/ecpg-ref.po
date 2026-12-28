@@ -1,0 +1,399 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 48 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/ecpg-ref.sgml:8
+msgid "ecpg"
+msgstr "ecpg"
+
+#. refentry/refmeta/refentrytitle
+#: ref/ecpg-ref.sgml:12
+msgid "<application>ecpg</application>"
+msgstr "<application>ecpg</application>"
+
+#. refentry/refmeta
+#: ref/ecpg-ref.sgml:13
+msgid "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+msgstr "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/ecpg-ref.sgml:18
+msgid "<refname><application>ecpg</application></refname>"
+msgstr "<refname><application>ecpg</application></refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/ecpg-ref.sgml:19
+msgid "embedded SQL C preprocessor"
+msgstr "Préprocesseur C pour le SQL embarqué"
+
+#. refentry/refsect1/title
+#: ref/ecpg-ref.sgml:32
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/ecpg-ref.sgml:35
+msgid ""
+"<command>ecpg</command> is the embedded SQL preprocessor for C programs. It "
+"converts C programs with embedded SQL statements to normal C code by "
+"replacing the SQL invocations with special function calls. The output files "
+"can then be processed with any C compiler tool chain."
+msgstr ""
+"<command>ecpg</command> est le préprocesseur du SQL embarqué pour les "
+"programmes écrits en C. Il convertit des programmes écrits en C contenant des"
+" instructions SQL embarqué en code C normal. Pour se faire, les appels au SQL"
+" sont remplacés par des appels spéciaux de fonctions. Les fichiers en sortie "
+"peuvent être traités par n'importe quel compilateur C."
+
+#. refentry/refsect1/para
+#: ref/ecpg-ref.sgml:43
+msgid ""
+"<command>ecpg</command> will convert each input file given on the command "
+"line to the corresponding C output file. If an input file name does not have "
+"any extension, <filename>.pgc</filename> is assumed. The file's extension "
+"will be replaced by <filename>.c</filename> to construct the output file "
+"name. But the output file name can be overridden using the "
+"<option>-o</option> option."
+msgstr ""
+"<command>ecpg</command> convertit chaque fichier en entrée, donné sur la "
+"ligne de commande, en un fichier C correspondant. Si le nom d'un fichier en "
+"entrée n'a pas d'extension, <filename>.pgc</filename> est supposé. "
+"L'extension du fichier sera remplacée par <filename>.c</filename> pour "
+"construire le nom du fichier en sortie. Mais ce nom peut aussi être surchargé"
+" en utilisant l'option <option>-o</option>."
+
+#. refentry/refsect1/para
+#: ref/ecpg-ref.sgml:53
+msgid ""
+"If an input file name is just <literal>-</literal>, <command>ecpg</command> "
+"reads the program from standard input (and writes to standard output, unless "
+"that is overridden with <option>-o</option>)."
+msgstr ""
+"Si un nom de fichier en entrée est simplement <literal>-</literal>, "
+"<command>ecpg</command> lit le source du programme à partir de l'entrée "
+"standard (et écrit sur la sortie standard, sauf si ce comportement est "
+"surchargé avec l'option <option>-o</option>)."
+
+#. refentry/refsect1/para
+#: ref/ecpg-ref.sgml:60
+msgid ""
+"This reference page does not describe the embedded SQL language. See <xref "
+"linkend=\"ecpg\"/> for more information on that topic."
+msgstr ""
+"Cette page de référence ne décrit pas le langage SQL embarqué. Voir <xref "
+"linkend=\"ecpg\"/> pour plus d'informations sur ce thème."
+
+#. refentry/refsect1/title
+#: ref/ecpg-ref.sgml:67
+msgid "Options"
+msgstr "Options"
+
+#. refentry/refsect1/para
+#: ref/ecpg-ref.sgml:70
+msgid "<command>ecpg</command> accepts the following command-line arguments:"
+msgstr ""
+"<command>ecpg</command> accepte les arguments suivants en ligne de "
+"commande&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/ecpg-ref.sgml:75
+msgid "<option>-c</option>"
+msgstr "<option>-c</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/ecpg-ref.sgml:78
+msgid ""
+"Automatically generate certain C code from SQL code. Currently, this works "
+"for <literal>EXEC SQL TYPE</literal>."
+msgstr ""
+"Engendre automatiquement du code C à partir de code SQL. Actuellement, cela "
+"fonctionne pour <literal>EXEC SQL TYPE</literal>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/ecpg-ref.sgml:85
+msgid "<option>-C <replaceable>mode</replaceable></option>"
+msgstr "<option>-C <replaceable>mode</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/ecpg-ref.sgml:88
+msgid ""
+"Set a compatibility mode. <replaceable>mode</replaceable> can be "
+"<literal>INFORMIX</literal>, <literal>INFORMIX_SE</literal>, or "
+"<literal>ORACLE</literal>."
+msgstr ""
+"Initialise un mode de compatibilité. <replaceable>mode</replaceable> peut "
+"être <literal>INFORMIX</literal>, <literal>INFORMIX_SE</literal> ou "
+"<literal>ORACLE</literal>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/ecpg-ref.sgml:96
+msgid ""
+"<option>-D "
+"<replaceable>symbol</replaceable>[=<replaceable>value</replaceable>]</option>"
+msgstr ""
+"<option>-D "
+"<replaceable>symbole</replaceable>[=<replaceable>valeur</replaceable>]</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/ecpg-ref.sgml:99
+msgid ""
+"Define a preprocessor symbol, equivalently to the <command>EXEC SQL "
+"DEFINE</command> directive. If no <replaceable>value</replaceable> is "
+"specified, the symbol is defined with the value <literal>1</literal>."
+msgstr ""
+"Définit un symbole du préprocesseur, tout comme la directive <command>EXEC "
+"SQL DEFINE</command> directive. Si aucune <replaceable>valeur</replaceable> "
+"n'a été indiqué, le symbole est défini avec la valeur <literal>1</literal>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/ecpg-ref.sgml:107
+msgid "<option>-h</option>"
+msgstr "<option>-h</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/ecpg-ref.sgml:110
+msgid ""
+"Process header files. When this option is specified, the output file "
+"extension becomes <literal>.h</literal> not <literal>.c</literal>, and the "
+"default input file extension is <literal>.pgh</literal> not "
+"<literal>.pgc</literal>. Also, the <option>-c</option> option is forced on."
+msgstr ""
+"Traite les fichiers d'en-tête. Quand cette option est utilisée, l'extension "
+"du fichier en sortie devient <literal>.h</literal>, et non pas "
+"<literal>.c</literal>, et l'extension par défaut du fichier en entrée est "
+"<literal>.pgh</literal>, et non pas <literal>.pgc</literal>. De plus, "
+"l'option <option>-c</option> est forcée."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/ecpg-ref.sgml:120
+msgid "<option>-i</option>"
+msgstr "<option>-i</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/ecpg-ref.sgml:123
+msgid "Parse system include files as well."
+msgstr "Les fichiers d'en-tête du système sont également analysés."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/ecpg-ref.sgml:129
+msgid ""
+"<option>-I <replaceable class=\"parameter\">directory</replaceable></option>"
+msgstr ""
+"<option>-I <replaceable class=\"parameter\">répertoire</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/ecpg-ref.sgml:132
+msgid ""
+"Specify an additional include path, used to find files included via "
+"<literal>EXEC SQL INCLUDE</literal>. Defaults are <filename>.</filename> "
+"(current directory), <filename>/usr/local/include</filename>, the "
+"<productname>PostgreSQL</productname> include directory which is defined at "
+"compile time (default: <filename>/usr/local/pgsql/include</filename>), and "
+"<filename>/usr/include</filename>, in that order."
+msgstr ""
+"Spécifie un chemin d'inclusion supplémentaire, utilisé pour trouver les "
+"fichiers inclus via <literal>EXEC SQL INCLUDE</literal>. Par défaut, il "
+"s'agit de <filename>.</filename> (répertoire courant), "
+"<filename>/usr/local/include</filename>, du répertoire de fichiers entêtes de"
+" <productname>PostgreSQL</productname> défini à la compilation (par "
+"défaut&nbsp;: <filename>/usr/local/pgsql/include</filename>), puis de "
+"<filename>/usr/include</filename>, dans cet ordre."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/ecpg-ref.sgml:145
+msgid "<option>-o <replaceable>filename</replaceable></option>"
+msgstr "<option>-o <replaceable>nom_fichier</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/ecpg-ref.sgml:148
+msgid ""
+"Specifies that <command>ecpg</command> should write all its output to the "
+"given <replaceable>filename</replaceable>. Write <literal>-o -</literal> to "
+"send all output to standard output."
+msgstr ""
+"Indique le nom du fichier de sortie, <replaceable>nom_fichier</replaceable>, "
+"utilisé par <command>ecpg</command>. Écrire <literal>-o -</literal> pour "
+"envoyer toute la sortie sur la sortie standard."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/ecpg-ref.sgml:156
+msgid "<option>-r <replaceable>option</replaceable></option>"
+msgstr "<option>-r <replaceable>option</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/ecpg-ref.sgml:159
+msgid ""
+"Selects run-time behavior. <replaceable>Option</replaceable> can be one of "
+"the following:"
+msgstr ""
+"Sélectionne un comportement en exécution. <replaceable>option</replaceable> "
+"peut avoir une des valeurs suivantes&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/ecpg-ref.sgml:163
+msgid "<option>no_indicator</option>"
+msgstr "<option>no_indicator</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/ecpg-ref.sgml:166
+msgid ""
+"Do not use indicators but instead use special values to represent null "
+"values. Historically there have been databases using this approach."
+msgstr ""
+"Ne pas utiliser d'indicateurs mais utiliser à la place des valeurs spéciales "
+"pour représenter les valeurs NULL. Historiquement, certaines bases de données"
+" utilisent cette approche."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/ecpg-ref.sgml:172
+msgid "<option>prepare</option>"
+msgstr "<option>prepare</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/ecpg-ref.sgml:175
+msgid ""
+"Prepare all statements before using them. Libecpg will keep a cache of "
+"prepared statements and reuse a statement if it gets executed again. If the "
+"cache runs full, libecpg will free the least used statement."
+msgstr ""
+"Préparer toutes les instructions avant de les utiliser. Libecpg conservera un"
+" cache d'instructions préparées et réutilisera une instruction si elle est de"
+" nouveau exécutée. Si le cache est plein, libecpg libérera l'instruction la "
+"moins utilisée."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/ecpg-ref.sgml:182
+msgid "<option>questionmarks</option>"
+msgstr "<option>questionmarks</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/ecpg-ref.sgml:185
+msgid ""
+"Allow question mark as placeholder for compatibility reasons. This used to be"
+" the default long ago."
+msgstr ""
+"Autoriser les points d'interrogation comme marqueur pour des raisons de "
+"compatibilité. C'était la valeur par défaut il y a longtemps."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/ecpg-ref.sgml:195
+msgid "<option>-t</option>"
+msgstr "<option>-t</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/ecpg-ref.sgml:198
+msgid ""
+"Turn on autocommit of transactions. In this mode, each SQL command is "
+"automatically committed unless it is inside an explicit transaction block. In"
+" the default mode, commands are committed only when <command>EXEC SQL "
+"COMMIT</command> is issued."
+msgstr ""
+"Active la validation automatique (autocommit) des transactions. Dans ce mode,"
+" chaque commande SQL est validée automatiquement, sauf si elle est à "
+"l'intérieur d'un bloc de transaction explicite. Dans le mode par défaut, les "
+"commandes ne sont validées qu'à l'exécution de <command>EXEC SQL "
+"COMMIT</command>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/ecpg-ref.sgml:207
+msgid "<option>-v</option>"
+msgstr "<option>-v</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/ecpg-ref.sgml:210
+msgid ""
+"Print additional information including the version and the \"include\" path."
+msgstr ""
+"Affiche des informations supplémentaires dont la version et le chemin des "
+"entêtes."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/ecpg-ref.sgml:217
+msgid "<option>--version</option>"
+msgstr "<option>--version</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/ecpg-ref.sgml:220
+msgid "Print the <application>ecpg</application> version and exit."
+msgstr "Affiche la version de <application>ecpg</application> et quitte."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/ecpg-ref.sgml:227
+msgid "<option>--help</option>"
+msgstr "<option>--help</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/ecpg-ref.sgml:230
+msgid ""
+"Show help about <application>ecpg</application> command line arguments, and "
+"exit."
+msgstr ""
+"Affiche l'aide sur les arguments en ligne de commande de "
+"<application>ecpg</application> et quitte."
+
+#. refentry/refsect1/title
+#: ref/ecpg-ref.sgml:242
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/ecpg-ref.sgml:245
+msgid ""
+"When compiling the preprocessed C code files, the compiler needs to be able "
+"to find the <application>ECPG</application> header files in the "
+"<productname>PostgreSQL</productname> include directory. Therefore, you might"
+" have to use the <option>-I</option> option when invoking the compiler (e.g.,"
+" <literal>-I/usr/local/pgsql/include</literal>)."
+msgstr ""
+"Lors de la compilation de fichiers C prétraités, le compilateur a besoin de "
+"trouver les fichiers d'en-tête <application>ECPG</application> dans le "
+"répertoire des entêtes de <productname>PostgreSQL</productname>. De ce fait, "
+"il faut généralement utiliser l'option <option>-I</option> lors de l'appel du"
+" compilateur (c'est-à-dire <literal>-I/usr/local/pgsql/include</literal>)."
+
+#. refentry/refsect1/para
+#: ref/ecpg-ref.sgml:253
+msgid ""
+"Programs using C code with embedded SQL have to be linked against the "
+"<filename>libecpg</filename> library, for example using the linker options "
+"<literal>-L/usr/local/pgsql/lib -lecpg</literal>."
+msgstr ""
+"Les programmes C qui utilisent du SQL embarqué doivent être liés avec la "
+"bibliothèque <filename>libecpg</filename>. Cela peut peut être effectué, par "
+"exemple, en utilisant les options de l'éditeur de liens "
+"<literal>-L/usr/local/pgsql/lib -lecpg</literal>."
+
+#. refentry/refsect1/para
+#: ref/ecpg-ref.sgml:259
+msgid ""
+"The value of either of these directories that is appropriate for the "
+"installation can be found out using <xref linkend=\"app-pgconfig\"/>."
+msgstr ""
+"La valeur réelle des répertoires, fonction de l'installation, peut être "
+"obtenue par l'utilisation de la commande <xref linkend=\"app-pgconfig\"/>."
+
+#. refentry/refsect1/title
+#: ref/ecpg-ref.sgml:267
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/ecpg-ref.sgml:270
+msgid ""
+"If you have an embedded SQL C source file named "
+"<filename>prog1.pgc</filename>, you can create an executable program using "
+"the following sequence of commands:"
+msgstr ""
+"Soit un fichier source C contenant du SQL embarqué nommé "
+"<filename>prog1.pgc</filename>. Il peut être transformé en programme "
+"exécutable à l'aide des commandes suivantes&nbsp;:"
